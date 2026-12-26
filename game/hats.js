@@ -14,7 +14,7 @@ const CUT={
   peaked:()=>[[0x202c44,.85,at(cyl(1.4,1.1,.34),0,.42,.02,.1)],[0x202c44,.85,at(cyl(1.09,1.09,.3),0,.12,0,0,0,[1,1,1.05])],[0xc49a48,.35,at(cyl(1.1,1.1,.06),0,.24,0,0,0,[1,1,1.05])],[0x101418,.25,at(cyl(.95,.95,.05,24),0,-.02,.7,.34,0,[1,1,.66])],[0xd8b860,.25,at(cyl(.15,.15,.05,16),0,.3,1.13,1.4)]],
   base:()=>[[0x2a4a9a,.9,at(dome(1.08),0,-.02,0,0,0,[1,.86,1.06])],[0x2a4a9a,.9,at(cyl(.8,.8,.055,24),0,.04,1.02,.1,0,[1,1,1])],[0xf0ece0,.9,at(new T.TorusGeometry(.2,.055,8,20),0,.44,1.0,-.42)],[0x2a4a9a,.9,at(new T.SphereGeometry(.08,8,6),0,.92,0)]],
   knit:()=>[[0x9a3a34,1,at(dome(1.12),0,-.04,0,0,0,[1,.98,1.06])],[0xe8dcc4,1,at(cyl(1.15,1.15,.3,28,true),0,.04,0,0,0,[1,1,1.05])],[0xe8dcc4,1,at(new T.IcosahedronGeometry(.27,1),0,1.14,0)]]};
-export const HAT={card:'skull',fitch:'big',tib:'visor',gage:'peaked',motor:'peaked',kidc:'base',ump:'base',donal:'flat',sten:'knit',nils:'knit',lund2:'knit'};
+export const HAT={card:'skull',tib:'visor',gage:'peaked',motor:'peaked',kidc:'base',ump:'base',donal:'flat',sten:'knit',nils:'knit',lund2:'knit'};
 const cache=new Map();
 export function wear(body,kind,sit=.42){let mesh=null;body.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o});if(!mesh)return;const i=mesh.skeleton.bones.findIndex(b=>b.name==='Head');if(i<0)return;let h;try{h=headOf(mesh)}catch{return}if(!(h.h.y>0))return;
   const parts=cache.get(kind)||cache.set(kind,CUT[kind]().map(([c,r,g])=>[g,new T.MeshStandardMaterial({color:c,roughness:r,side:T.DoubleSide})])).get(kind),g=new T.Group();for(const[a,m]of parts){const q=new T.Mesh(a,m);q.castShadow=true;q.userData.keep=true;g.add(q)}
