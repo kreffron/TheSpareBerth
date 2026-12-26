@@ -32,7 +32,7 @@ export function dress(p,{lib,stage,above,wall,open,pos,blocks,TS,roof,lamps,W,H}
     for(const[dx,dy]of DIRS){const flat=dy!==0,A=flat?H:W,B=flat?W:H;for(let a=0;a<A;a++){let run=[];const end=()=>{if(run.length>1)stretch(run,dx,dy,flat);run=[]};for(let b=0;b<B;b++){const x=flat?b:a,y=flat?a:b;if(open(x-dx,y-dy)&&(wall(x,y)||door(x,y))&&!door(x-dx,y-dy))run.push([x,y]);else end()}end()}}
     function stretch(run,dx,dy,flat){const turn=Math.atan2(-dx,-dy),set=look.high[Math.floor(R()*look.high.length)],along=flat?0:Math.PI/2;
       for(let i=0;i<run.length-1;i++){const[x,y]=run[i],[x2,y2]=run[i+1];pos(x,y,c);const ax=c.x,az=c.z;pos(x2,y2,c);const mx=(ax+c.x)/2,mz=(az+c.z)/2,at=nearest(mx,mz),solid=wall(x,y)&&wall(x2,y2);
-        for(const[n,h,o]of set)add(n,mx-dx*(.13+o),h,mz-dy*(.13+o),along,TS/2/HALF[n]+.005,1,1,at,2.2);
+        for(const[n,h0,o]of set){const h=n==='crown'&&roof?roof-.2:h0;add(n,mx-dx*(.13+o),h,mz-dy*(.13+o),along,TS/2/HALF[n]+.005,1,1,at,2.2)}
         if(!solid)continue;const jx=mx,jz=mz;
         if(R()<look.risers&&set.some(s=>s[0]==='pipeh')){const top=set.find(s=>s[0]==='pipeh')[1]+.1,cx=jx-dx*.25,cz=jz-dy*.25;add('pipev',cx,0,cz,turn,1,top/1.95,1,at,2.2);if(R()<.75)add('valve',cx,1.15,cz,turn,1.12,1.12,1.12,at,2.2)}
         else if(R()<look.fan)add('ventfan',jx-dx*.16,1.42,jz-dy*.16,turn,1.15,1.15,1,at,2.1);
