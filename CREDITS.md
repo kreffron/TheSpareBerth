@@ -41,7 +41,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Buildings, plants, animals, machines and movement
 
-- **[Quaternius](https://quaternius.com)**: Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, and Universal Animation Library 1 and 2. CC0.
+- **[Quaternius](https://quaternius.com)**: Universal Base Characters, for the crowds, the children and many of the smaller parts, dressed here. Modular Trains, Cars, Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, and Universal Animation Library 1 and 2. CC0.
 
 ## Mines, mining trucks, boats and village pieces
 
@@ -83,7 +83,9 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[soundmary](https://freesound.org/s/194939/)**: “hens running about”, heard on the terraces. CC BY 4.0. Shortened and made quieter.
 - **[Leoctiurs](https://freesound.org/s/428230/)**: “100-Murmur joy Crowd”, heard at the ball game. CC BY 4.0. Shortened and made quieter.
 - **[klankbeeld](https://freesound.org/s/181166/)**: “CityLake Winterday 130310_01”, heard by the lake. CC BY 4.0. Shortened, looped and made quieter.
-- **[kyles, llopez8, flood-mix, clif_creates and Yin_Yang_Jake007, on Freesound](https://freesound.org)**: Halls, crowds, a Red Line train, a harbor and the wind. CC0.
+- **[Eelke](https://freesound.org/s/266640/)**: “baseball-hit-02” and “baseball-hit-03”, heard at the ball game. CC BY 4.0. Shortened and made louder.
+- **[Glaneur de sons](https://freesound.org/s/34378/)**: “Baseball.ogg”, the crowd at the ball game. CC BY 4.0. Shortened, looped and made quieter.
+- **[kyles, llopez8, flood-mix, clif_creates, Yin_Yang_Jake007, TRP, Luisa_Sanchez, musicbrain, richwise, j_p_higgins, felix.blume, Bowesy and wlabarron, on Freesound](https://freesound.org)**: Halls, crowds, a Red Line train, a harbor, the wind, gulls, frogs, night insects, cracking ice, a foghorn, a glove, engines and sliding doors. CC0.
 - **[OpenGameArt](https://opengameart.org)**: Swamp Environment Audio, Rain (loopable) and Crickets (loopable). CC0.
 
 ## Rules
