@@ -1,4 +1,6 @@
-# Sci-fi RPG
+# The Spare Berth
+
+A sci-fi role-playing game in three acts, played in the browser. Everyone whose work is in it is listed in [CREDITS.md](CREDITS.md).
 
 Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story is playable, from the first card to the last line, in one saved game: character creation; Act 1 (seventeen areas); Act 2, four worlds (the *Perpetua*, Ombra, Tern and Brendan's Rest, eleven or twelve areas each); and Act 3, Secunda (eight areas) and then Chicago (ten). By estimate the main story is about fifteen hours, and wandering with the side missions takes eighteen or more. The main menu can also start any part of Acts 2 and 3 with a ready-made crew, and there are practice fights at level 3, 10 or 20.
 
@@ -23,7 +25,7 @@ Run it with any local web server from this folder, for example `npx serve`, then
 
 ## Credits (keep these in the game)
 
-The game shows these from the main menu and rolls them at the end. The list it uses is in `game/credits.js`: add to that one too.
+The game shows these from the main menu and rolls them at the end. The list it uses is in `game/credits.js`. Add to that one, then run `node tools/credits.mjs` to bring [CREDITS.md](CREDITS.md) up to date. What follows says which file each piece is in.
 
 - Music by Scott Buckley, released under CC BY 4.0, www.scottbuckley.com.au. Changes: made quieter, long pieces faded out at four minutes, and re-encoded at 72 kbps (`tools/music.py`). `assets/music/` names each file after where it plays, and `game/credits.js` lists every title.
 - three.js, MIT License. Saira and Saira Condensed by Omnibus-Type, SIL Open Font License 1.1.
@@ -55,6 +57,5 @@ The game shows these from the main menu and rolls them at the end. The list it u
 - Sci-Fi Sounds, Interface Sounds, RPG Audio, Casino Audio and Particle Pack by Kenney, CC0.
 - Sci-fi ambience SFX by Fun Gi Development, CC0.
 - Dark Sci-Fi Audio Pack by SRG774, CC0.
-- Characters waiting for Act 2 are in `assets-act2/`: Moru. Cass is in the game. Achterberg is in the game as a stand-in for Director Solheim. Caldis, Ledger and Ilya are in the game already. All made with Meshy.
-- Juno, Tomas, Neve, Rusk, Sable, Haskin, Orlan, Reyes, Ivo, Tikk, Hadda, Oriel, Crane, Thorne, Dov, Amal, Dr. Voss, Bram, Wen, Sefa, Brother Anselm, Marrable, Quist, Mull, Ms. Holt, Hollis, Jory, Gerald, Honor Whitcombe, Miss Okafor, Lupe, Augie, Mr. Papadakis, Magnus, Ragna, Colm, Captain Tovar, the miners and townsfolk, the Echo, the company guards, hired guns, masked soldiers and the six captains (the `p-` files) were made with Meshy (https://www.meshy.ai). A badge on the male captain's armor was painted out because it looked like a film studio's emblem. `tools/opt6.mjs` compresses a Meshy character for the game.
+- All the named characters, the crowds, the company guards, the masked soldiers, the Echo and the six captains (the `p-` files) were made with Meshy (https://www.meshy.ai). A badge on the male captain's armor was painted out because it looked like a film studio's emblem. `tools/opt6.mjs` compresses a Meshy character for the game.
 - This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
