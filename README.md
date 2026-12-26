@@ -13,6 +13,7 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `rules/games.js`, `race.js` and `play.js` with `game/parlor.js` and `game/race.js` are the mini games: cards, slots and the Orrery aboard the liner, punt racing on Ombra, ice yachts on Tern, and change ringing on Brendan's Rest (`bells.js` in both folders).
 - `game/things.js` makes the objects that belong to one place only. Where they stand is the `THINGS` table in `places.js`.
 - `game/ice.js` builds Tern: snow, the upturned hulls, the lighthouse, the green world under the ice and the sky.
+- `game/plates.js` paints the eight kinds of metal wall panel. `game/surface.js` holds the real surfaces, and the rock, moss and turf that go over any shape.
 - `game/homes.js` says what people keep where they live: kitchens, crops, animals, stalls, furniture, and the fish under Tern.
 - `game/isle.js` builds Brendan's Rest: turf, dry stone walls, the red Door, the orchard, the library's shelves, and the island after dark.
 - `game/grand.js` builds the liner's furniture, finishes and hull in code. `game/wild.js` builds the forest and the terraces.
