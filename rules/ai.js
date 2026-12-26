@@ -22,6 +22,8 @@ function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u))
   if(E.friends(s,u).some(a=>dist(a,c)<=p.radius))continue;const hit=E.foes(s,u).filter(e=>dist(e,c)<=p.radius);const n=id==='emp'?hit.filter(e=>e.sp>3||e.machine).length:hit.length;if(!b||n>b.n)b={n,c}}}return b}
 // Steps to the nearest of these tiles from everywhere, ignoring people
 function field(s,to){const m=new Map(),q=[];for(const p of to)for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if(s.goal.type==='reach'&&(dx||dy))continue;const x=p.x+dx,y=p.y+dy;if(E.open(E.at(s,x,y))&&!m.has(y*100+x)){m.set(y*100+x,0);q.push({x,y})}}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if((dx||dy)&&!m.has(y*100+x)&&E.open(E.at(s,x,y))){m.set(y*100+x,d);q.push({x,y})}}}return m}
+// Steps to the nearest foe the way you’d really have to walk it, round the walls and through the doors
+function trail(s,to){const m=new Map(),q=[];for(const p of to){m.set(p.y*100+p.x,0);q.push(p)}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if(!dx&&!dy||m.has(y*100+x)||!E.open(E.at(s,x,y))||dx&&dy&&!E.open(E.at(s,p.x+dx,p.y))&&!E.open(E.at(s,p.x,p.y+dy)))continue;m.set(y*100+x,d);q.push({x,y})}}return m}
 export function takeTurn(s,u){
   if(!E.startTurn(s,u)){E.endTurn(s,u);return}
   const hero=u.side==='hero',allies=E.friends(s,u);
@@ -66,7 +68,7 @@ export function takeTurn(s,u){
   if(b&&u.action){if(E.move(s,u,path(b.p))){if(b.p.d>u.move)u.bonus=0;if(!b.t.dead&&!b.t.down&&E.canHit(s,u,b.t,b.w))strike(s,u,b);
       for(let k=0;k<2&&u.overdrive&&!E.over(s);k++){u.overdrive--;const c=best(s,{...u,move:u.moved});const again=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w))[0];if(c&&again)strike(s,u,{t:again,w:b.w})}}
   }else if(!b){const f=E.foes(s,u).sort((a,c)=>dist(a,u)-dist(c,u))[0];
-    if(f){let g=null;for(const p of E.reach(s,u,u.move-u.moved).values()){const v=dist(p,f)*10-(E.cover(s,f,p));if(!g||v<g.v)g={v,p}}
+    if(f){let g=null;const way=trail(s,E.foes(s,u));for(const p of E.reach(s,u,u.move-u.moved).values()){const v=(way.get(p.y*100+p.x)??50+dist(p,f))*10-(E.cover(s,f,p));if(!g||v<g.v)g={v,p}}
       if(E.move(s,u,path(g.p))&&u.action&&u.weapons.some(w=>!w.melee)){u.overwatch=true;u.action=0;s.on&&s.on({t:'note',u,text:'Overwatch'})}}}
   if(hero&&u.cls==='marshal'&&u.bonus&&!u.down&&!E.over(s)){const low=E.friends(s,u).filter(a=>!a.down&&dist(a,u)<=6&&a.spMax-a.sp>=Math.min(a.spMax,4+u.level*.6)).length;let g=null;for(const t of E.foes(s,u)){const l=E.answer(s,u,t),v=l.reduce((x,o)=>x+o.v,0);if(l.length&&(!g||v>g.v))g={v,t}}if(u.rallies&&low>=2)E.rally(s,u);else if(g)E.order(s,u,g.t)}
   if(!u.down&&!u.dead)E.endTurn(s,u)}

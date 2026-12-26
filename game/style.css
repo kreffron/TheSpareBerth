@@ -166,3 +166,5 @@ body.racing #hud,body.racing #crew,body.racing #cam,body.racing #stick,body.raci
 #credits p{margin:.45em 0;line-height:1.5;text-wrap:pretty}#credits .lead{font-size:1.15em;opacity:.85}#credits small{display:block;font-size:.86em;opacity:.7}#credits a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
 #credits .tune{margin:.75em 0}#credits .end{padding-bottom:36vh}
 #credits button{position:fixed;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 14px);min-height:44px;padding:0 20px;font:700 17px/1 "Saira Condensed",sans-serif;background:#262c36;color:#fff;border:0}
+
+.ball{background:none;grid-template-rows:auto 1fr auto auto}.ball header{background:linear-gradient(#0c0a08d8,#0c0a0800);padding-bottom:18px}.ball .gap{min-height:0;touch-action:none}.ball .told{background:#0c0a08c8;border-radius:10px;padding:8px 14px;min-height:0;margin-bottom:8px}

@@ -154,10 +154,27 @@ const LAST={
   intake:[['n_comp',19.6,8.4,0,.95],['n_mil',2.2,8.6,.3,1]],
   hulk:[['n_mil',21.4,1.2,.2,1]],crew:[['n_broom',25.9,8.6,-1,1.1],['n_box',19.2,8.6,.2,1]],drive:[['n_tool',12.4,1.2,.3,1.2],['n_comp',30.8,11,0,1]]};
 for(const k in LAST)MORE[k]=[...(MORE[k]||[]),...LAST[k]];
+// Gardens, sheds and boxes. And there's a gnome. He gets about: there's one of him in every world.
+const YARD={
+  town:[['u_box1',13.2,6.7,0,1.05],['u_box2',18.6,11.2,0,1],['u_gnome',5.2,11.4,.6,1],['u_carton',9.6,6.4,.4,1.2]],
+  kestrel:[['u_dart',10.6,.56,0,1.5,1.6]],under:[['u_tv',20.8,12.6,0,1],['u_carton',5,1.2,.4,1.2]],
+  works:[['u_shelf3',12,.98,0,1],['u_chest',15,1,.1,1.2],['u_power',9,.56,0,1.3,1.5]],six:[['u_power',12.6,.56,0,1.3,1.5],['u_chest',8.6,1.1,.2,1.1]],intake:[['u_shelf',22.3,2,-1.571,1],['u_power',5,.56,0,1.3,1.5]],
+  crew:[['u_shelf3',21,8.95,0,.95]],drive:[['u_shelf3',25.4,1.2,0,.95],['u_chest',11.2,1.3,.2,1.1],['u_power',5,.56,0,1.3,1.5]],baggage:[['u_carton',6.4,2.2,.3,1.3],['u_carton',7,2.6,.9,1.2],['u_carton',6.6,2.35,1.4,1,.44]],
+  terrace:[['u_can',9.4,8.6,.6,1.4],['u_bags',13.2,10.2,.3,1.1],['u_box1',4.6,11.4,.1,1.1],['u_gnome',24.4,10.4,-.6,1]],eleven:[['u_can',14.4,8.4,2,1.4],['u_bag2',8.6,9.6,.4,1.1],['u_box3',19.4,10.4,0,1]],
+  seedhouse:[['u_shelf',12,1,0,1],['u_box1',14,1.1,0,1.1],['u_can',16.4,2.4,.7,1.4],['u_bag1',4.4,9.4,.4,1.1]],
+  garden:[['u_box2',3.2,10.6,1.571,1],['u_hose',23.4,4,-1.571,1.2,1.1],['u_can',19.4,10.6,.4,1.4],['u_gnome',2.6,2.4,.8,1.05]],
+  skerry:[['u_gnome',13.8,8.8,.5,1],['u_carton',20,5.8,.3,1.2]],larder:[['u_shelf',4,3.4,0,1]],
+  door:[['u_bags',19.4,12.4,.5,1],['u_gnome',10.4,11.4,.4,1]],orchard:[['u_can',11.4,4.6,.8,1.4],['u_bag2',6.4,3.6,.3,1.1],['u_box1',19.4,10.4,.1,1.1]],cloister:[['u_box2',8.4,6.4,0,1],['u_can',11,5.6,1,1.3]],
+  cells:[['u_stool',9.4,4.4,.3,1.1]],refectory:[['u_table',2,9,1.571,1]],
+  long:[['u_box3',7,2.4,0,1.1],['u_box3',19,2.4,0,1.1],['u_gnome',26.4,10.4,-.6,1]],arrivals:[['u_carton',9.4,2.2,.3,1.3],['u_carton',10,2.5,1,1.2],['u_box2',24,11.6,0,1]],residence:[['u_lamp',8.6,1.3,.4,1,.78],['u_table',23.6,12.3,3.14,1]],
+  loop:[['u_box3',27.6,3,0,1],['u_carton',12.7,2,.3,1.2],['u_carton',1.8,11,1,1.2],['u_power',16.6,.56,0,1.4,1.4],['u_gnome',31.8,2,-.7,1]],union:[['u_carton',27.8,16.2,.4,1.3],['u_carton',28.4,16.6,1.1,1.2],['u_tv',28,20,3.14,1],['u_dart',30.5,.56,0,1.5,1.6]],
+  lungs:[['u_shelf3',24.6,17.1,0,.95],['u_chest',7.4,13.4,.2,1.2],['u_power',9,.56,0,1.5,1.5]],tunnel:[['u_carton',31.6,7.6,.4,1.2],['u_chest',23,3,.2,1.1]],dunes:[['u_gnome',22.4,7.4,-.8,1]],
+  mine:[['u_pick',7.4,5.6,.3,1.1],['u_spade',7.8,5.5,1,1.1]],gallery:[['u_pick',12.4,6.4,.3,1.1]]};
+for(const k in YARD)MORE[k]=[...(MORE[k]||[]),...YARD[k]];
 for(const k in MORE){const h=HOMES[k]||={};h.add=[...(h.add||[]),...MORE[k]]}
 const TABLES=f=>Array.from({length:36*20},(_,i)=>f({x:i%36,y:Math.floor(i/36)})).filter((v,i,a)=>a.indexOf(v)===i);
 const hash=(x,y)=>{const a=Math.sin(x*12.9898+y*78.233)*43758.5453;return a-Math.floor(a)};
-export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
+export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_'],['yard','u_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
 export function swap(p,o){if(p.id==='chamber'&&o.n==='s_bench')return{...o,n:'s_seat',r:Math.atan2(14-o.x,8-o.y)};const l=HOMES[p.id]?.swap?.[o.n];if(!l)return o;if(typeof l==='function'){const n=l(o);return n===o.n?o:{...o,n,s:SIZE[n]||1}}const n=l[Math.floor(hash(o.x,o.y)*l.length)];return{...o,n,s:SIZE[n]||1,r:o.r==='wall'?'wall':hash(o.y,o.x)*6.3}}
 const ALIVE=/^fm_(hens|cow|goat|sheep|pig|duck)$/;
 export function lay(p,{put,stage,pos,TS,piece,anim,open}){const h=HOMES[p.id];if(!h)return;const L={},c=new T.Vector3(),ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);stage.updateMatrixWorld(true);

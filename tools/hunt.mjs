@@ -1,0 +1,19 @@
+// Looks for bugs in every place: node hunt.mjs [place…]
+import {launch,port,srv} from './shot.mjs';import fs from 'fs';const only=process.argv.slice(2),b=await launch(),c=await b.newContext({viewport:{width:640,height:400}}),p=await c.newPage();let where='';p.on('pageerror',e=>console.log(where,'ERR',e.message,e.stack?.split('\n').slice(1,3).join('|')));p.on('console',m=>m.type()==='error'&&!/ERR_/.test(m.text())&&console.log(where,'CON',m.text().slice(0,300)));
+await p.route(/cdn\.jsdelivr\.net\/npm\/three@0\.180\.0/,r=>r.fulfill({body:fs.readFileSync('/home/claude/proto/node_modules/three/'+r.request().url().split('three@0.180.0/')[1]),contentType:'text/javascript'}));await p.route(/fonts\./,r=>r.abort());
+const U=JSON.parse(fs.readFileSync('/tmp/allused.json','utf8'));await p.goto(`http://localhost:${port()}/scifi-rpg/index.html`);await p.waitForFunction('window.ready',null,{timeout:120000});await p.evaluate(()=>{window.hold=1;document.getElementById('menu').hidden=true;dev.V.renderer.render=()=>{};dev.V.renderer.shadowMap.enabled=false});
+const L=fs.readFileSync('/tmp/audit.txt','utf8').trim().split('\n').map(l=>l.split(' ')).filter(l=>!only.length||only.includes(l[0]));
+for(const[id]of L){where=id;const used=Object.entries(U[id]||{}).filter(([,w])=>w.some(x=>/who|foe|ward|arrive/.test(x))).map(([k,w])=>[...k.split(',').map(Number),w.join(' ').slice(0,60)]);
+ try{await p.evaluate(s=>{dev.V.clear();window.done=0;dev.X.resume(s).then(()=>done=1).catch(e=>{console.error('SCENE '+e.stack);done=1})},fs.readFileSync(`/tmp/q_${id}.json`,'utf8'));await p.waitForFunction('dev.X.walking()&&dev.V.place.id==='+JSON.stringify(id),null,{timeout:60000});await p.waitForTimeout(1500);
+ const o=await p.evaluate(async used=>{const V=dev.V,X=dev.X,B=V.Bump,TS=V.TS,out=[],m=V.place.map,W=m[0].length,H=m.length;const at=(x,y)=>V.pos(x,y).clone(),L=B.list();out.push('solid '+L.length);
+  // people who’d be standing inside something
+  const bad=new Map();for(const[x,y,w]of used){const q=at(x,y);if(B.hit(q.x,q.z)){const h=L.filter(k=>{const dx=q.x-k.x,dz=q.z-k.z,c=Math.cos(k.r),n=Math.sin(k.r);return Math.abs(dx*c-dz*n)<k.a+.12&&Math.abs(dx*n+dz*c)<k.b+.12}).map(k=>k.name+'@'+(k.x/TS+W/2-.5).toFixed(1)+','+(k.z/TS+H/2-.5).toFixed(1));if(h.length)bad.set(x+','+y,h.join('+')+' '+w)}}for(const[k,v]of bad)out.push('IN '+k+' '+v);
+  // walk about at random and see if anything goes wrong
+  const lead=X.dev.party[0],f=V.fig(lead);let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const seen=new Set();let stuck=0,worst=0,wall=0,apart=0,last=f.root.position.clone(),t=0;const now0=performance.now();let clock=now0;const real=performance.now.bind(performance);performance.now=()=>clock;const oT=dev.tick;
+  for(let k=0;k<70;k++){const a=R()*6.283;X.stick.x=Math.cos(a);X.stick.y=Math.sin(a);const p0=f.root.position.clone();for(let i=0;i<26;i++){clock+=33;dev.tick();V.Phys.step?.(0);t++;const p=f.root.position;const c=m[Math.floor(p.z/TS+H/2)]?.[Math.floor(p.x/TS+W/2)];if(!c||!'.^'.includes(c))wall++;if(!isFinite(p.x+p.y+p.z)){out.push('NaN');k=99;break}seen.add(Math.floor(p.x/TS+W/2)+','+Math.floor(p.z/TS+H/2));if(p.y>1.1||p.y<-.2)out.push('HEIGHT '+p.y.toFixed(2))}
+    if(f.root.position.distanceTo(p0)<.12)stuck++;for(const u of X.dev.party.slice(1)){const g=V.fig(u);if(g){const d=g.root.position.distanceTo(f.root.position);apart=Math.max(apart,d)}}}
+  X.stick.x=X.stick.y=0;for(let i=0;i<20;i++){clock+=33;dev.tick()}performance.now=real;out.push(`went to ${seen.size} tiles, stuck ${stuck}/70, in walls ${wall}, furthest friend ${apart.toFixed(1)}`);
+  // loose things resting on top of walls or under the floor
+  let hi=0;for(const q of V.Phys.list())if(q.m.position.y>1.6||q.m.position.y<-.1)hi++;if(hi)out.push('LOOSE '+hi);return out},used);
+ console.log(id,o.join(' | '))}catch(e){console.log(id,'FAILED',e.message.slice(0,200));}}
+await b.close();srv.close();process.exit(0)

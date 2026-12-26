@@ -24,7 +24,7 @@ const COLORS=[0x7a2f2a,0x2f4a5c,0x4a5a3a,0xb09a6a,0x3a3430,0x8a5a34,0xc8bfa8,0x5
 export function dress(p,{lib,stage,above,wall,open,pos,blocks,TS,roof,lamps,W,H}){
   const look=(LOOKS[p.id]||LOOKS[p.style]),src=lib.dress?.scene;if(!src)return null;
   let seed=[...p.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,17)>>>0||1;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=l=>{let n=R()*l.reduce((a,[,w])=>a+w,0);for(const[k,w]of l)if((n-=w)<0)return k;return l[0][0]};
-  const put={},books=[],c=new V3(),q=new T.Quaternion(),Y=new V3(0,1,0),add=(n,x,y,z,turn,sx=1,sy=sx,sz=sx,at=-1,need=2.1)=>(put[n]??=[]).push({m:new T.Matrix4().compose(new V3(x,y,z),new T.Quaternion().setFromAxisAngle(Y,turn),new V3(sx,sy,sz)),at,need});
+  const put={},books=[],collars=[],c=new V3(),q=new T.Quaternion(),Y=new V3(0,1,0),add=(n,x,y,z,turn,sx=1,sy=sx,sz=sx,at=-1,need=2.1)=>(put[n]??=[]).push({m:new T.Matrix4().compose(new V3(x,y,z),new T.Quaternion().setFromAxisAngle(Y,turn),new V3(sx,sy,sz)),at,need});
   const nearest=(x,z)=>{if(!blocks)return-1;let b=-1,d=9;blocks.list.forEach((w,i)=>{const e=Math.hypot(w[0]-x,w[1]-z);if(e<d){d=e;b=i}});return b};
   const door=(x,y)=>open(x,y)&&(wall(x-1,y)&&wall(x+1,y)||wall(x,y-1)&&wall(x,y+1)),plain=(x,y)=>p.grid[y]?.[x]==='.'&&open(x,y);
   if(look&&blocks){
@@ -32,7 +32,9 @@ export function dress(p,{lib,stage,above,wall,open,pos,blocks,TS,roof,lamps,W,H}
     for(const[dx,dy]of DIRS){const flat=dy!==0,A=flat?H:W,B=flat?W:H;for(let a=0;a<A;a++){let run=[];const end=()=>{if(run.length>1)stretch(run,dx,dy,flat);run=[]};for(let b=0;b<B;b++){const x=flat?b:a,y=flat?a:b;if(open(x-dx,y-dy)&&(wall(x,y)||door(x,y))&&!door(x-dx,y-dy))run.push([x,y]);else end()}end()}}
     function stretch(run,dx,dy,flat){const turn=Math.atan2(-dx,-dy),set=look.high[Math.floor(R()*look.high.length)],along=flat?0:Math.PI/2;
       for(let i=0;i<run.length-1;i++){const[x,y]=run[i],[x2,y2]=run[i+1];pos(x,y,c);const ax=c.x,az=c.z;pos(x2,y2,c);const mx=(ax+c.x)/2,mz=(az+c.z)/2,at=nearest(mx,mz),solid=wall(x,y)&&wall(x2,y2);
-        for(const[n,h0,o]of set){const h=n==='crown'&&roof?roof-.2:h0;add(n,mx-dx*(.13+o),h,mz-dy*(.13+o),along,TS/2/HALF[n]+.005,1,1,at,2.2)}
+        for(const[n,h0,o]of set){const h=n==='crown'&&roof?roof-.2:h0;add(n,mx-dx*(.13+o),h,mz-dy*(.13+o),along,TS/2/HALF[n]+.005,1,1,at,2.2);
+          // where the wall bends away, the pipe turns into it: a collar over the open end
+          if(n!=='crown')for(const k of[-1,1]){const j=i+k;let end=j<0||j>run.length-2;if(!end){pos(...run[j],c);const ex=c.x,ez=c.z;pos(...run[j+1],c);const g=nearest((ex+c.x)/2,(ez+c.z)/2);end=g>=0&&!!blocks.list[g].gone}if(end&&!blocks.list[at]?.gone)collars.push({x:mx-dx*(.13+o)+(flat?k*TS/2:0),y:h,z:mz-dy*(.13+o)+(flat?0:k*TS/2),flat,r:n==='duct'?.27:n==='tube'?.2:.09,sq:n==='duct',at})}}
         if(!solid)continue;const jx=mx,jz=mz;
         if(R()<look.risers&&set.some(s=>s[0]==='pipeh')){const top=set.find(s=>s[0]==='pipeh')[1]+.1,cx=jx-dx*.25,cz=jz-dy*.25;add('pipev',cx,0,cz,turn,1,top/1.95,1,at,2.2);if(R()<.75)add('valve',cx,1.15,cz,turn,1.12,1.12,1.12,at,2.2)}
         else if(R()<look.fan)add('ventfan',jx-dx*.16,1.42,jz-dy*.16,turn,1.15,1.15,1,at,2.1);
@@ -54,6 +56,7 @@ export function dress(p,{lib,stage,above,wall,open,pos,blocks,TS,roof,lamps,W,H}
       const im=new T.InstancedMesh(m.geometry,mat,L.length);im.frustumCulled=false;im.receiveShadow=true;im.castShadow=/rack|shelf|drum|keg|chest|book|display|steps|flood/.test(n);L.forEach((s,i)=>im.setMatrixAt(i,s.full=s.m.clone().multiply(local)));(L[0].up?above:stage).add(im);if(!L[0].up)made.push({im,L:L.map(s=>({m:s.full,at:s.at,need:s.need,on:true}))})})}
   const unit=(list,mat,parent)=>{const im=new T.InstancedMesh(new T.BoxGeometry(1,1,1),mat,list.length);im.userData.own=true;im.frustumCulled=false;parent.add(im);return im};
   if(books.length){const im=unit(books,new T.MeshStandardMaterial({roughness:.85}),stage),col=new T.Color();im.receiveShadow=true;made.push({im,L:books.map((b,i)=>{const m=new T.Matrix4().compose(new V3(b.x,b.y,b.z),new T.Quaternion().setFromAxisAngle(Y,b.turn),new V3(...b.s));im.setMatrixAt(i,m);im.setColorAt(i,col.set(b.c));return{m,at:b.at,need:.9,on:true}})})}
+  if(collars.length){const im=new T.InstancedMesh(new T.CylinderGeometry(1,1,.07,20).rotateZ(Math.PI/2),new T.MeshStandardMaterial({color:0x3c4144,roughness:.5,metalness:.5}),collars.length);im.userData.own=true;im.frustumCulled=false;stage.add(im);made.push({im,L:collars.map((b,i)=>{const m=new T.Matrix4().compose(new V3(b.x,b.y,b.z),new T.Quaternion().setFromAxisAngle(Y,b.flat?0:Math.PI/2),new V3(1,b.r*1.15,b.r*1.15));im.setMatrixAt(i,m);return{m,at:b.at,need:2.2,on:true}})})}
   if(glow.length){const im=unit(glow,new T.MeshBasicMaterial({color:0xffffff}),above),col=new T.Color();glow.forEach((g,i)=>{im.setMatrixAt(i,new T.Matrix4().compose(new V3(g[0],g[1],g[2]),new T.Quaternion().setFromAxisAngle(Y,g[3]),new V3(...g[4])));im.setColorAt(i,col.set(g[5]).lerp(new T.Color(0xffffff),.55))})}
   const none=new T.Matrix4().makeScale(0,0,0);
   return now=>{for(const{im,L}of made){let dirty=false;for(let i=0;i<L.length;i++){const s=L[i],on=s.at<0||now[s.at]>=s.need;if(on!==s.on){s.on=on;im.setMatrixAt(i,on?s.m:none);dirty=true}}if(dirty)im.instanceMatrix.needsUpdate=true}}}

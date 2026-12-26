@@ -12,7 +12,7 @@ library:[['h_books',.66,2.6,Math.PI/2,1],['h_books',.66,4.2,Math.PI/2,1],['h_boo
   meadow:[['h_stag',16,3,.4,.95]],
   river:[['h_tug',10,19,1.57,2.2,-2.4],['h_row',18,18.4,1.4,1,-2]]};
 export const used=id=>!!AT[id];
-const TINT={Stone:0xb9ac94,Main:0x8a857a,Black:0x5f5a52,Highlights:0xa8a294,Wood:0x6a4526,DarkWood:0x3a2415,Metal:0x3c4046,Metal_Light:0x7a8088,Candle:0xe8dcb8,Red_Roof:0x4a5058,Dark_Red_Roof:0x3a4048,spacebits_texture:0xc4a48c};
+const TINT={Stone:0xb9ac94,Main:0x8a857a,Black:0x5f5a52,Highlights:0xa8a294,Wood:0x6a4526,DarkWood:0x3a2415,Metal:0x3c4046,Metal_Light:0x7a8088,Candle:0xe8dcb8,Red_Roof:0x4a5058,Dark_Red_Roof:0x3a4048,Wood_Light:0x9a7048,Wood_Medium:0x7d5836,Wood_Dark:0x5e4028,Wood_Darker:0x4a3220,Straw:0xc8a85a,Burlap:0xa08c62,spacebits_texture:0xc4a48c};
 let cache=null;
 function mat(m,melt){cache??={};if(cache[m.name])return cache[m.name];const c=m.clone();c.metalness=Math.min(.35,c.metalness||0);c.roughness=Math.max(.45,c.roughness??.9);const k=Object.keys(TINT).find(k=>k===m.name);if(k)c.color.set(TINT[k]);if(/Light$|Candlelight|Lamp_White|Window$/.test(m.name)&&!/Metal|Wood|Stone|Gray/.test(m.name)){c.emissive=new T.Color(0xffb860);c.emissiveIntensity=1.1}melt?.(c);c.name=m.name;return cache[m.name]=c}
 // On Tern, everything has snow on top

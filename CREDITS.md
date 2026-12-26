@@ -53,7 +53,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 ## Main characters, and the things they hold
 
 - **[Made with Meshy](https://www.meshy.ai)**
-- **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar and the piano, typing, crying, shaking hands and paddling.
+- **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar, piano, violin and drums, singing, batting and pitching, fishing, leaning, sulking, limping, chatting on a bench, typing, crying, shaking hands and paddling.
 
 ## Voices
 
@@ -66,8 +66,8 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Skies, light, metal and stone
 
-- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things. CC0.
-- **[ambientCG](https://ambientcg.com)**: Floors, rusted metal, concrete, forest ground, wood, marble, onyx, cobbles, brick, plaster, snow and ice. CC0.
+- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things, and the garden, workshop and shed things, gnome included. CC0.
+- **[ambientCG](https://ambientcg.com)**: Floors, tiles, carpets, rusted metal, concrete, forest ground, wood, marble, onyx, cobbles, brick, plaster, snow and ice. CC0.
 
 ## Sound
 
@@ -78,6 +78,12 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[TinyWorlds](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud)**: Different steps on wood, stone, leaves, gravel and mud. CC0.
 - **[Corsica_S](https://opengameart.org/content/42-snow-and-gravel-footsteps)**: Steps in snow, extracted by Iwan Gabovitch. CC0.
 - **[RandomMind](https://opengameart.org/content/sea-and-river-wave-sounds)**: Sea and river wave sounds. CC0.
+- **[iainmccurdy](https://freesound.org/s/636461/)**: “Church Bells, Prague”, heard far off in Chicago. CC BY 4.0. Shortened and made quieter.
+- **[Thimblerig](https://freesound.org/s/702710/)**: “Coffee Shop, No Voices”, heard in the canteens and cafés. CC BY 4.0. Shortened, looped and made quieter.
+- **[soundmary](https://freesound.org/s/194939/)**: “hens running about”, heard on the terraces. CC BY 4.0. Shortened and made quieter.
+- **[Leoctiurs](https://freesound.org/s/428230/)**: “100-Murmur joy Crowd”, heard at the ball game. CC BY 4.0. Shortened and made quieter.
+- **[klankbeeld](https://freesound.org/s/181166/)**: “CityLake Winterday 130310_01”, heard by the lake. CC BY 4.0. Shortened, looped and made quieter.
+- **[kyles, llopez8, flood-mix, clif_creates and Yin_Yang_Jake007, on Freesound](https://freesound.org)**: Halls, crowds, a Red Line train, a harbor and the wind. CC0.
 - **[OpenGameArt](https://opengameart.org)**: Swamp Environment Audio, Rain (loopable) and Crickets (loopable). CC0.
 
 ## Rules

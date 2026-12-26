@@ -16,7 +16,7 @@ export function craggy(m,{moss=.6,scale=.42}={}){const was=m.onBeforeCompile;m.o
 varying vec3 vRp,vRn;uniform sampler2D uRk,uMs;vec3 tri(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}float rkH,rkM;`)
   .replace('#include <map_fragment>',`#include <map_fragment>
 {vec3 n=normalize(vRn),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;vec3 a=tri(uRk,vRp*${scale.toFixed(3)},w),b=tri(uRk,vRp*${(scale*.27).toFixed(3)}+.4,w);float l=dot(a,vec3(.33)),k=dot(b,vec3(.33));vec3 g=tri(uMs,vRp*.8,w);
-rkM=smoothstep(.62-${moss.toFixed(2)}*.5,.95-${moss.toFixed(2)}*.35,n.y+(k-.4)*1.1+(l-.4)*.5);rkH=l*(1.-rkM*.6)+rkM*dot(g,vec3(.33))*.8;vec3 rock=diffuseColor.rgb*(.2+l*1.5)*(.5+k*1.1);rock*=.72+.28*smoothstep(-.6,.5,n.y);diffuseColor.rgb=mix(rock,g*vec3(.72,1.02,.5)*1.15,rkM);}`)
+rkM=smoothstep(${(.62-moss*.5).toFixed(3)},${(.95-moss*.35).toFixed(3)},n.y+(k-.4)*1.1+(l-.4)*.5);rkH=l*(1.-rkM*.6)+rkM*dot(g,vec3(.33))*.8;vec3 rock=diffuseColor.rgb*(.2+l*1.5)*(.5+k*1.1);rock*=.72+.28*smoothstep(-.6,.5,n.y);diffuseColor.rgb=mix(rock,g*vec3(.72,1.02,.5)*1.15,rkM);}`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec2 dh=vec2(dFdx(rkH),dFdy(rkH))*.12;normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}`)};
   m.customProgramCacheKey=()=>'crag'+moss+scale+(was?was.toString().length:0);m.flatShading=false;return m}
