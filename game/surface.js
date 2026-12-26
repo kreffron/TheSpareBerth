@@ -1,10 +1,12 @@
 // Real surfaces from ambientCG (CC0): colour, relief and shine, fetched the first time a room needs them.
 import * as T from 'three';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+// Stone, cloth and earth are one dullness all over, so they come without a shine map: this is how dull. Carpets have no relief either.
+export const DULL={bark:1,beige:1,cobble:.95,conc:.95,cut:.95,deck:.75,green:.38,hexb:.42,hext:.6,ice:.3,leaves:1,moss:1,navy:1,oldbrick:1,peel:.95,rock:1,sand:1,sett:.95,shore:1,snow:.9,soil:1,sootbrick:1,teal:1},SMOOTH=new Set(['beige','navy','teal']);
 const got={},tex={},mats={},blank=()=>{const t=new T.DataTexture(new Uint8Array([168,168,168,255]),1,1);t.needsUpdate=true;return t};
 const load=(f,col)=>tex[f]??=new Promise(ok=>{const i=new Image();i.onload=()=>{const t=new T.Texture(i);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(col)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;got[f]=t;ok(t)};i.onerror=()=>ok(null);i.src=`assets/light/f-${f}.webp`});
 // A material with the real thing on it. flat: only a picture, no relief. The colour stands in until it arrives.
-export function cover(n,{color=0xffffff,rough=1,metal=0,flat=false,bump=1,wait=0x8a8074}={}){const k=[n,color,rough,metal,bump].join();if(mats[k])return mats[k];const m=mats[k]=new T.MeshStandardMaterial({color:wait,roughness:flat?rough:1,metalness:metal});m.ready=Promise.all([load(n+'-c',true),flat?null:load(n+'-n'),flat?null:load(n+'-r')]).then(([c,b,r])=>{if(c){m.map=c;m.color.set(color)}if(b){m.normalMap=b;m.normalScale.set(bump,bump)}if(r){m.roughnessMap=r;m.roughness=rough}m.needsUpdate=true});return m}
+export function cover(n,{color=0xffffff,rough=1,metal=0,flat=false,bump=1,wait=0x8a8074}={}){const k=[n,color,rough,metal,bump].join();if(mats[k])return mats[k];const m=mats[k]=new T.MeshStandardMaterial({color:wait,roughness:flat?rough:(DULL[n]||1)*(DULL[n]?rough:1),metalness:metal});m.ready=Promise.all([load(n+'-c',true),flat?null:load(n+'-n'),flat||DULL[n]?null:load(n+'-r')]).then(([c,b,r])=>{if(c){m.map=c;m.color.set(color)}if(b){m.normalMap=b;m.normalScale.set(bump,bump)}if(r){m.roughnessMap=r;m.roughness=rough}m.needsUpdate=true});return m}
 // The same pictures for a shader to look at
 export function look(n){if(got[n+'-c'])return{value:got[n+'-c']};const u={value:blank()};load(n+'-c',false).then(t=>{if(t)u.value=t});return u}
 
