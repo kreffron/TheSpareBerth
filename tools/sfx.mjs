@@ -1,0 +1,3 @@
+// node tools/sfx.mjs   puts every sound that’s needed from the first tap into one file: a length, a list of [name, start, size], then the sounds end to end
+import fs from 'fs';const A=new URL('../assets/audio/',import.meta.url),src=fs.readFileSync(new URL('../game/sound.js',import.meta.url),'utf8'),names=[...src.match(/const names=\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]),L=[],B=[];let o=0;
+for(const n of names){const b=fs.readFileSync(new URL(n+'.mp3',A));L.push([n,o,b.length]);B.push(b);o+=b.length}const h=Buffer.from(JSON.stringify(L)),z=Buffer.alloc(4);z.writeUInt32LE(h.length);fs.writeFileSync(new URL('sfx.bin',A),Buffer.concat([z,h,...B]));console.log(names.length,'sounds',(o/1024).toFixed(0),'KB');
