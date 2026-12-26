@@ -1,0 +1,14 @@
+import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import * as F from '@gltf-transform/functions';import {MeshoptSimplifier} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),A='/home/claude/assets/',O='/home/claude/scifi-rpg/assets/';await MeshoptSimplifier.ready;
+const K=A+'megakit/Modular SciFi MegaKit[Standard]/glTF/',find=(n)=>{const r=[];const w=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true}))f.isDirectory()?w(d+'/'+f.name):f.name===n+'.gltf'&&r.push(d+'/'+f.name)};w(A+'ess');return r[0]};
+const strip=d=>{for(const m of d.getRoot().listMaterials()){for(const e of m.listExtensions())if(!/Emissive/.test(e.extensionName))e.dispose()}};
+async function save(d,name,{size=512,ratio=1,anim=false}={}){if(!anim)d.getRoot().listAnimations().forEach(a=>a.dispose());strip(d);
+ const fx=[F.dedup()];if(ratio<1)fx.push(F.weld(),F.simplify({simplifier:MeshoptSimplifier,ratio,error:.004}));fx.push(F.resample(),F.prune(),F.textureCompress({encoder:sharp,targetFormat:'webp',resize:[size,size],quality:80}),F.quantize());await d.transform(...fx);await io.write(O+name+'.glb',d);
+ console.log(name,(fs.statSync(O+name+'.glb').size/1024|0)+'KB',d.getRoot().listMeshes().flatMap(m=>m.listPrimitives()).reduce((a,p)=>a+p.getIndices().getCount()/3,0)|0)}
+for(const[n,r]of Object.entries({'exo-suit-soldier':.55,'stealth-operative':.6,'sci-fi-engineer':.55,'scifi-soldier':.25,'desert-legionnaire':.55,'sci-fi-trooper':.55,'shock-trooper':.5,'sci-fi-heavy-trooper':.55}))await save(await io.read(A+'chars/'+n+'.glb'),n,{ratio:r,size:512});
+for(const n of['Enemy_EyeDrone','Enemy_QuadShell'])await save(await io.read(find(n)),n,{anim:true,size:1024});
+const kit=new Document(),scene=kit.createScene('kit');
+const add=async(f,n)=>{const d=await io.read(f);d.getRoot().listAnimations().forEach(a=>a.dispose());const map=F.mergeDocuments(kit,d);for(const sc of d.getRoot().listScenes()){const s2=map.get(sc);const g=kit.createNode(n);for(const c of s2.listChildren()){s2.removeChild(c);g.addChild(c)}scene.addChild(g);s2.dispose()}};
+for(const n of['Platforms/Platform_Metal','Platforms/Platform_DarkPlates','Platforms/Platform_Squares','Platforms/Platform_CenterPlate','Walls/WallAstra_Straight','Walls/WallAstra_Straight_Window','Walls/WallBand_Straight','Walls/ShortWall_AccentStrip_Straight','Columns/Column_Pipes','Platforms/Door_Frame_Square','Platforms/Door_Metal','Props/Prop_Computer','Props/Prop_Crate3','Props/Prop_Crate4','Props/Prop_Barrel_Large','Props/Prop_Chest'])await add(K+n+'.gltf',n.split('/')[1]);
+for(const n of['Gun_Pistol','Gun_Rifle','Prop_Crate_Tarp','Prop_Crate','Prop_Crate_Large','Prop_Locker'])await add(find(n),n);
+const b=kit.getRoot().listBuffers();kit.getRoot().listAccessors().forEach(a=>a.setBuffer(b[0]));b.slice(1).forEach(x=>x.dispose());await save(kit,'kit',{size:512});

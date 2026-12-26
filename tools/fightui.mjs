@@ -1,0 +1,14 @@
+import {open} from './play2.mjs';const phone=process.argv[2]==='phone',{p,close}=await open(phone?390:1200,phone?844:760,phone),T=phone?'fp_':'fd_';
+await p.evaluate(()=>{window.quick=1;const r=dev.V.renderer,f=r.render.bind(r);window.real=on=>r.render=on?f:()=>{};});
+await p.evaluate(async()=>{const {Story}=await import('./rules/story.js'),{CLASS}=await import('./rules/hero.js');const s=new Story({party(){},note(){}},5);s.begin({name:'Ada',look:'helm',origin:'station',background:'soldier',cls:'marshal',path:null});s.S.crew=['juno','tomas','neve'];s.S.level=5;for(const f of['dockdone','fire','fireout','answered','dock-end-won','plate-heard','tunnel','summoned','floor-in','holt-book'])s.S.flags.add(f);s.S.goal='Search the Company Floor.';s.S.place='floor';s.S.x=9;s.S.y=7;s.S.hero.path=Object.keys(CLASS.marshal.paths)[0];s.S.bag={frag:2,cryo:1,spike:1};s.S.money=400;s.muster();localStorage.setItem('spare-berth-1',s.save())});
+await p.evaluate(()=>document.getElementById('resume').click());await p.waitForFunction('dev.X.walking()',null,{timeout:120000});await p.evaluate(()=>{real(false);window.quick=0});
+const run=ms=>p.evaluate(async ms=>{const t=performance.now();while(performance.now()-t<ms){dev.V.draw();dev.tick();document.body.classList.toggle('behind',dev.V.cam.mode==='follow'&&dev.X.walking());await new Promise(r=>setTimeout(r,16))}},ms);
+const snap=async f=>{await run(120);await p.evaluate(()=>{real(true);dev.V.draw()});await p.screenshot({path:`shots/${T}${f}.png`,timeout:90000});await p.evaluate(()=>real(false))};
+await run(300);await snap('floor');
+await p.evaluate(()=>{window.quick=1;dev.V.setSpeed(20);const S=dev.X.dev.S;window.res=0;S.fight([['trooper',6,6,'Sock Guard 1'],['trooper',5,7,'Sock Guard 2'],['gunner',4,6,'Sock Gunner'],['raider',15,6,'Crane’s Man 4'],['drone',10,6,'Desk Drone']],{goal:{type:'reach',need:3,from:4,zone:[[0,6],[0,7],[1,6],[1,7],[2,6],[2,7]],text:'Get three of you to the lift.'}}).then(w=>window.res=w?'won':'lost')});
+await p.waitForFunction('dev.B.state.me',null,{timeout:120000,polling:100});await p.evaluate(()=>{document.getElementById('tip').hidden=true});await snap('fight');
+console.log(await p.evaluate(()=>JSON.stringify({now:dev.B.state.me.name,order:dev.B.state.s.order.map(u=>u.name),ready:[...document.querySelectorAll('#crew .ready .nm')].map(e=>e.textContent)})));
+const sw=await p.evaluate(()=>{const b=document.querySelector('#crew .ready');if(!b)return'nobody else ready';b.click();return dev.B.state.me.name});console.log('switched to',sw);
+await p.evaluate(()=>{const st=dev.B.state;dev.B.choose({mode:'grenade',id:'frag'});const f=dev.E.foes(st.s,st.me).sort((a,b)=>dev.E.dist(a,st.me)-dev.E.dist(b,st.me))[0];st.spot({x:f.x,y:f.y})});await snap('grenade');
+await p.evaluate(()=>{window.quick=0;dev.V.setSpeed(1);dev.B.confirm()});await run(1500);await snap('bang');console.log('bag',await p.evaluate(()=>JSON.stringify(dev.B.state.s.bag)));
+await close();process.exit(0)

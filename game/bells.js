@@ -1,0 +1,41 @@
+// The ringing chamber: eight ropes, a line to follow, and the moment when it’s your turn.
+import {Ring,METHODS,rows} from '../rules/bells.js';
+import {toll} from './sound.js';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},wait=ms=>new Promise(r=>setTimeout(r,window.quick?0:ms));
+// A bell’s note, one step down the scale from the last
+const NOTE=[0,2,4,5,7,9,11,12,14],pitch=(b,n)=>880*Math.pow(2,-NOTE[b-1]/12)*(n>6?.84:1);
+export async function bells(id){
+  const G=new Ring(id),M=METHODS[id],R=rows(id),n=M.n,box=el('section','bells');box.id='bells';box.innerHTML='<header><h2></h2><p class="score"></p><button class="x">Stop</button></header><canvas></canvas><p class="told" aria-live="polite"></p><div class="pull"></div>';document.body.append(box);
+  const q=s=>box.querySelector(s),cv=q('canvas'),x=cv.getContext('2d');q('h2').textContent=M.name;q('.told').textContent=M.text;
+  const touch=matchMedia('(pointer:coarse)').matches,btns=M.mine.map((b,i)=>{const e=el('button','rope',M.mine.length>1?`Bell ${b}`:'Pull');e.onpointerdown=v=>{v.preventDefault();pull(b)};q('.pull').append(e);return e});
+  const mine=new Set(M.mine),swing=Array(n+1).fill(9),flash=[],dust=[];let quit=false,raf,last=performance.now(),said='';
+  const say=t=>{if(t!==said)q('.told').textContent=said=t};
+  const pull=b=>{if(G.done)return;const r=G.pull(b);if(r==='early'){say('Not yet. Wait for her.');flash.push({b,t:0,c:'#7a8a96',w:'Wait'});return}toll(pitch(b,n),r==='good'?.5:.36);swing[b]=0;flash.push({b,t:0,c:r==='good'?'#ffd98a':'#c8d4dc',w:r==='good'?'Yes':'Nearly'});if(r==='good')for(let i=0;i<9;i++)dust.push([b,Math.random(),Math.random()*6,0]);btns[M.mine.indexOf(b)].classList.add('down');setTimeout(()=>btns[M.mine.indexOf(b)].classList.remove('down'),110)};
+  const kd=e=>{if(e.repeat)return;const two=M.mine.length>1;if(!two&&/^(Space|Enter|Arrow|Key[A-Z])/.test(e.code)){e.preventDefault();e.stopPropagation();pull(M.mine[0])}else if(two&&/^(KeyA|ArrowLeft|KeyF)$/.test(e.code)){e.preventDefault();e.stopPropagation();pull(M.mine[0])}else if(two&&/^(KeyD|ArrowRight|KeyJ|Space)$/.test(e.code)){e.preventDefault();e.stopPropagation();pull(M.mine[1])}};addEventListener('keydown',kd,true);q('.x').onclick=()=>quit=true;
+  if(!touch)say(M.mine.length>1?`${M.text} A for bell ${M.mine[0]}, D for bell ${M.mine[1]}.`:`${M.text} Press Space when your bell reaches the rope.`);else say(`${M.text} Pull when your bell reaches the rope.`);
+  // ---------- drawing ----------
+  const draw=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);
+    const tall=h>w*.95,top=tall?h*.40:h*.46,g=x.createLinearGradient(0,0,0,top);g.addColorStop(0,'#1a130e');g.addColorStop(1,'#4a3626');x.fillStyle=g;x.fillRect(0,0,w,top);
+    // the stone room, a window, and the ropes
+    x.fillStyle='#00000030';for(let j=0;j<6;j++)for(let i=0;i<14;i++){const a=((i*83+j*37)%w),b=j*top/6;x.strokeStyle='#0003';x.strokeRect(a,b,83,top/6)}
+    const wx=w*.5,ww=Math.min(70,w*.12);const lg=x.createRadialGradient(wx,top*.3,4,wx,top*.3,w*.5);lg.addColorStop(0,'#ffe9b855');lg.addColorStop(1,'#ffe9b800');x.fillStyle=lg;x.fillRect(0,0,w,top);x.fillStyle='#bcd8e4';x.beginPath();x.moveTo(wx-ww/2,top*.62);x.lineTo(wx-ww/2,top*.3);x.arc(wx,top*.3,ww/2,Math.PI,0);x.lineTo(wx+ww/2,top*.62);x.fill();x.fillStyle='#2f6f8a';x.fillRect(wx-ww/2,top*.5,ww,top*.12);x.strokeStyle='#2a1c12';x.lineWidth=4;x.strokeRect(wx-1,top*.08,2,top*.54);
+    x.fillStyle='#2a1c12';x.fillRect(0,0,w,top*.07);x.fillStyle='#6a4a30';x.fillRect(0,top*.93,w,top*.07);
+    const rx=b=>w*(.07+.86*(b-.5)/n);
+    for(let b=1;b<=n;b++){const s=swing[b],k=s<1.1?Math.sin(Math.min(1,s/1.1)*Math.PI):0,X=rx(b),me=mine.has(b),y=top*(.52+.2*(s<.35?s/.35:Math.max(0,1-(s-.35)*1.3)))-k*top*.12,wave=Math.sin(s*9)*5*Math.exp(-s*2);
+      // the bell, up in the dark
+      x.save();x.translate(X,top*.1);x.rotate(k*(b%2?1:-1)*.9);const z=(tall?w/n*.30:top*.085)*(1.15-.04*(n-b)*.6);x.fillStyle=me?'#e8b85a':'#a8803c';x.beginPath();x.moveTo(-z*.45,0);x.quadraticCurveTo(-z*.5,z*.9,-z,z*1.35);x.lineTo(z,z*1.35);x.quadraticCurveTo(z*.5,z*.9,z*.45,0);x.fill();x.fillStyle='#3a2a14';x.fillRect(-z,z*1.22,z*2,z*.16);x.beginPath();x.arc(0,z*1.45,z*.2,0,7);x.fill();x.restore();
+      x.strokeStyle='#cbb48a';x.lineWidth=2.4;x.beginPath();x.moveTo(X,top*.12);x.quadraticCurveTo(X+wave,(top*.12+y)/2,X,y);x.lineTo(X+wave*.4,top*.92);x.stroke();
+      const sw=me?13:9,sh=top*.2;for(let i=0;i<6;i++){x.fillStyle=me?(i%2?'#f4ead4':'#c8342c'):(i%2?'#d8d0c0':['#3a6a8a','#5a7a4a','#8a5a7a','#a87a3a'][b%4]);x.beginPath();x.roundRect(X-sw/2,y+i*sh/6,sw,sh/6+1,2);x.fill()}
+      x.fillStyle=me?'#ffe2a0':'#e8dcc4';x.font=`700 ${me?17:14}px system-ui,sans-serif`;x.textAlign='center';x.fillText(b,X,top*.985)}
+    for(const p of dust){p[3]+=.016;const X=rx(p[0])+(p[1]-.5)*50*p[3]*2;x.fillStyle=`rgba(255,224,150,${Math.max(0,.8-p[3])})`;x.beginPath();x.arc(X,top*.6-p[3]*50+Math.sin(p[2]+p[3]*9)*5,2,0,7);x.fill()}while(dust[0]?.[3]>1)dust.shift();
+    // the line: time runs right to left, first place at the top
+    const y0=top+(h-top)*.09,lh=(h-top)*.82/(n-1),now=w*(tall?.24:.2),sp=(tall?w*.17:Math.min(110,w*.1))/ .5,X=t=>now+(t-G.t)*sp,Y=p=>y0+p*lh;x.fillStyle='#f4ecd8';x.fillRect(0,top,w,h-top);x.strokeStyle='#dccfb0';x.lineWidth=1;for(let p=0;p<n;p++){x.beginPath();x.moveTo(0,Y(p));x.lineTo(w,Y(p));x.stroke()}
+    x.fillStyle='#c8342c22';x.fillRect(now-M.ease*sp,top,M.ease*2*sp,h-top);x.fillStyle='#c8342c';x.fillRect(now-1.5,top,3,h-top);
+    for(const b of mine){x.strokeStyle=b===M.mine[0]?'#2a5aa8':'#2f7a4c';x.lineWidth=5;x.lineJoin='round';x.beginPath();let go=false;for(const s of G.S)if(s.bell===b){const a=X(s.t);if(a<-200||a>w+200){if(a>w+200)break;continue}go?x.lineTo(a,Y(s.pos)):x.moveTo(a,Y(s.pos));go=true}x.stroke()}
+    for(const s of G.S){const a=X(s.t);if(a<-30)continue;if(a>w+30)break;const me=s.mine,past=s.t<G.t,r=me?(tall?15:17):tall?9:11;const st=me&&s.got;x.globalAlpha=past&&!me?.35:1;x.fillStyle=me?(st==='good'?'#d89a1c':st==='near'?'#8a98a4':st==='late'?'#b0a894':s.bell===M.mine[0]?'#2a5aa8':'#2f7a4c'):'#fffaf0';x.strokeStyle=me?'#fffaf0':'#8a7a5c';x.lineWidth=2;x.beginPath();x.arc(a,Y(s.pos),r,0,7);x.fill();x.stroke();x.fillStyle=me?'#fff':'#5a4a34';x.font=`700 ${me?16:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.bell,a,Y(s.pos)+1);x.textBaseline='alphabetic';x.globalAlpha=1}
+    for(const f of flash){f.t+=.016;x.globalAlpha=Math.max(0,1-f.t*1.5);x.fillStyle='#2a1c12';x.font='800 24px system-ui,sans-serif';x.textAlign='left';x.fillText(f.w,now+20,top+30-f.t*16);x.globalAlpha=1}while(flash[0]?.t>.7)flash.shift()};
+  const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;for(let b=1;b<=n;b++)swing[b]+=dt;for(const s of G.step(dt)){if(s.lost){say('Missed her. She’ll come round again.');continue}toll(pitch(s.bell,n),.3);swing[s.bell]=0}
+    const nx=G.next();if(nx&&!said.startsWith('Missed')&&G.t>3){const p=nx.pos+1;if(nx.t-G.t<1.6&&nx.t-G.t>1.2)say(p===1?'You’re leading. First.':p===n?'Right at the back. Wait… wait…':`You’re ${['','first','second','third','fourth','fifth','sixth','seventh','eighth'][p]}, after ${G.S[G.S.indexOf(nx)-1]?.bell}.`)}else if(nx&&nx.t-G.t<1&&said.startsWith('Missed'))said='';
+    for(const[i,b]of M.mine.entries()){const m=G.mine.find(s=>!s.got&&s.bell===b);btns[i].classList.toggle('soon',!!m&&m.t-G.t<.5)}q('.score').textContent=`${G.hits+G.near} of ${G.mine.length}`;draw();if(!G.done&&!quit)raf=requestAnimationFrame(tick)};
+  window.ring=G;window.ringPull=pull;raf=requestAnimationFrame(t=>{last=t;tick(t)});while(!G.done&&!quit)await wait(120);const r=G.result();if(!quit){await wait(500);say(r.all?'Every one. The whole tower’s humming.':r.good?'That was ringing. You could feel it in the floor.':'It fell over, a bit. It generally does. Again?');draw();const b=el('button','rope done','Let go of the rope');q('.pull').replaceChildren(b);await new Promise(s=>b.onclick=s)}
+  cancelAnimationFrame(raf);removeEventListener('keydown',kd,true);box.remove();return quit?null:r}

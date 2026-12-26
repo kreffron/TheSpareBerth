@@ -1,0 +1,29 @@
+// Hats, cut to fit whoever’s wearing them. Everything’s measured in heads: x and z of 1 is the side of the head, y of 1 is the top of the hair.
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {headOf} from './echo.js';
+const cyl=(a,b,h,n=28,open)=>new T.CylinderGeometry(a,b,h,n,1,!!open),dome=(r,n=28,th=Math.PI/2)=>new T.SphereGeometry(r,n,14,0,Math.PI*2,0,th),at=(g,x,y,z,rx=0,rz=0,s)=>{if(s)g.scale(...s);if(rx)g.rotateX(rx);if(rz)g.rotateZ(rz);return g.translate(x,y,z)};
+// [color, roughness, geometry], y=0 is where the band sits
+const CUT={
+  felt:()=>[[0x22345a,.95,at(dome(1.08),0,.02,0,0,0,[1,.82,1.08])],[0x22345a,.95,at(cyl(1.42,1.5,.07),0,.03,.04,.05)],[0x8a5a78,.8,at(cyl(1.11,1.13,.2),0,.14,0,0,0,[1,1,1.07])],[0xe8d8a8,.3,at(cyl(.02,.02,1.2,6),.62,.34,.7,1.1,.9)],[0xf4ecd8,.3,at(new T.SphereGeometry(.09,10,8),1.05,.55,.98)]],
+  paper:()=>[[0xf6f3ea,.9,at(cyl(1.0,1.08,.62,4),0,.3,0,0,0,[.98,1,1.35])],[0xf6f3ea,.9,at(cyl(1.13,1.13,.34,4,true),0,.12,0,0,0,[1,1,1.35])],[0xc4332c,.9,at(cyl(1.14,1.14,.06,4,true),0,.2,0,0,0,[1,1,1.35])]],
+  flat:()=>[[0x5a5044,1,at(dome(1.16),0,-.02,.1,.12,0,[1,.42,1.16])],[0x4a4238,1,at(cyl(.92,.92,.07,24),0,0,.72,.22,0,[1,1,.72])],[0x5a5044,1,at(new T.SphereGeometry(.09,8,6),0,.46,.08)]],
+  skull:()=>[[0xb01e2a,.75,at(dome(.72,24,1.15),0,.12,-.22,-.34,0,[1,.86,1])],[0xb01e2a,.75,at(cyl(.02,.03,.1,6),0,.84,-.44)]],
+  big:()=>[[0x4a5a3a,.95,at(cyl(.86,1.08,1.05),0,.5,0,-.08)],[0x4a5a3a,.95,at(cyl(2.3,2.42,.07,40),0,.03,0,.07,.05)],[0xc48a2c,.8,at(cyl(1.08,1.12,.22),0,.17,0,-.08)],[0xe8e0d0,.9,at(new T.ConeGeometry(.17,1.7,8),1.02,1.0,-.2,-.5,-.34,[.35,1,1])]],
+  visor:()=>[[0x3a2e22,.8,at(cyl(1.1,1.1,.17,28,true),0,.02,0,0,0,[1,1,1.08])],[0x2f7a4c,.35,at(cyl(1.02,1.02,.035,28),0,0,.72,.3,0,[1,1,.85])]],
+  peaked:()=>[[0x202c44,.85,at(cyl(1.4,1.1,.34),0,.42,.02,.1)],[0x202c44,.85,at(cyl(1.09,1.09,.3),0,.12,0,0,0,[1,1,1.05])],[0xc49a48,.35,at(cyl(1.1,1.1,.06),0,.24,0,0,0,[1,1,1.05])],[0x101418,.25,at(cyl(.95,.95,.05,24),0,-.02,.7,.34,0,[1,1,.66])],[0xd8b860,.25,at(cyl(.15,.15,.05,16),0,.3,1.13,1.4)]],
+  base:()=>[[0x2a4a9a,.9,at(dome(1.08),0,-.02,0,0,0,[1,.86,1.06])],[0x2a4a9a,.9,at(cyl(.8,.8,.055,24),0,.04,1.02,.1,0,[1,1,1])],[0xf0ece0,.9,at(new T.TorusGeometry(.2,.055,8,20),0,.44,1.0,-.42)],[0x2a4a9a,.9,at(new T.SphereGeometry(.08,8,6),0,.92,0)]],
+  knit:()=>[[0x9a3a34,1,at(dome(1.12),0,-.04,0,0,0,[1,.98,1.06])],[0xe8dcc4,1,at(cyl(1.15,1.15,.3,28,true),0,.04,0,0,0,[1,1,1.05])],[0xe8dcc4,1,at(new T.IcosahedronGeometry(.27,1),0,1.14,0)]]};
+export const HAT={card:'skull',fitch:'big',tib:'visor',gage:'peaked',motor:'peaked',kidc:'base',ump:'base',donal:'flat',sten:'knit',nils:'knit',lund2:'knit'};
+const cache=new Map();
+export function wear(body,kind,sit=.42){let mesh=null;body.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o});if(!mesh)return;const i=mesh.skeleton.bones.findIndex(b=>b.name==='Head');if(i<0)return;let h;try{h=headOf(mesh)}catch{return}if(!(h.h.y>0))return;
+  const parts=cache.get(kind)||cache.set(kind,CUT[kind]().map(([c,r,g])=>[g,new T.MeshStandardMaterial({color:c,roughness:r,side:T.DoubleSide})])).get(kind),g=new T.Group();for(const[a,m]of parts){const q=new T.Mesh(a,m);q.castShadow=true;q.userData.keep=true;g.add(q)}
+  // Bone space, by way of the pose the body was sewn in
+  const r=Math.min(h.h.x,h.h.z)*1.04;g.matrixAutoUpdate=false;g.matrix.copy(mesh.skeleton.boneInverses[i]).multiply(mesh.bindMatrix).multiply(new T.Matrix4().makeTranslation(h.c.x,h.c.y+h.h.y*sit,h.c.z)).multiply(new T.Matrix4().makeScale(r,r,r));mesh.skeleton.bones[i].add(g);return g}
+
+// The Ship-Lifter: a cage for the driver, a jib, and two padded arms that were made for picking up tugboats
+export function lifter(f){const M=(c,r=.55,m=.3,e=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,emissiveIntensity:e?1.4:0}),yel=M(0xd99a1c),nav=M(0x22324e),iron=M(0x3a4046,.45,.7),pad=M(0x2a1c16,.95,0),lamp=M(0xfff0c8,.3,0,0xffe0a0),box=(w,h,d)=>new T.BoxGeometry(w,h,d),g=new T.Group(),put=(p,geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=true;p.add(q);return q};
+  const b=new T.Box3().setFromObject(f.body),top=b.max.y-.42;g.position.y=top-.25;put(g,box(2.5,.22,.3),iron,0,.02,.05);put(g,box(2.7,.1,.4),yel,0,.17,.05);
+  put(g,cyl(.62,.7,.3,20),nav,0,.1,-.1);put(g,box(1.05,.12,1.05),yel,0,.3,-.1);for(const x of[-.46,.46])for(const z of[-.56,.36])put(g,box(.07,.95,.07),yel,x,.8,z);put(g,box(1.12,.09,1.12),yel,0,1.3,-.1);put(g,box(.5,.5,.4),nav,0,.6,-.25);for(const x of[-.34,.34])put(g,cyl(.1,.12,.14,14),lamp,x,1.42,.36,Math.PI/2);for(let i=0;i<5;i++)put(g,box(.96,.03,.03),iron,0,.45+i*.18,.38);
+  f.arms=[];for(const s of[-1,1]){const a=new T.Group();a.position.set(s*1.2,.12,.1);g.add(a);put(a,cyl(.24,.24,.36,18),iron,0,0,0,0,0,Math.PI/2);const up=put(a,box(.26,.3,1.35),yel,s*.1,.3,.55,-.45);for(let i=0;i<3;i++)put(a,box(.28,.31,.1),nav,s*.1,.12+i*.2,.2+i*.38,-.45);put(a,cyl(.055,.055,1.05,10),iron,s*.1,.02,.6,Math.PI/2-.35);const e=new T.Group();e.position.set(s*.1,.58,1.1);a.add(e);put(e,cyl(.17,.17,.4,16),iron,0,0,0,0,0,Math.PI/2);put(e,box(.22,.24,1.05),yel,0,-.32,.42,.62);const c=new T.Group();c.position.set(0,-.66,.88);e.add(c);put(c,cyl(.2,.26,.2,16),iron,0,0,0,.3);for(const t of[-1,1]){put(c,box(.14,.16,.62),nav,t*.24,-.16,.24,.35,t*.35);put(c,box(.1,.34,.44),pad,t*.2,-.3,.46,.2,t*.1)}f.arms.push([a,e,s])}
+  f.root.add(g);f.rigg=g;const t0=Math.random()*9;f.body.onBeforeRender=null;g.traverse(o=>{if(o.isMesh&&!g.tick){g.tick=o;o.frustumCulled=false;o.onBeforeRender=()=>{const t=performance.now()/1000+t0;for(const[a,e,s]of f.arms){a.rotation.x=Math.sin(t*.9+s)*.07;e.rotation.x=Math.sin(t*1.3+s*2)*.09;a.rotation.y=s*(.08+Math.sin(t*.7)*.05)}g.position.y=top-.25+Math.sin(t*2.2)*.015;g.visible=f.body.visible}}})}

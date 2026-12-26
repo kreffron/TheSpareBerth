@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sci-fi RPG</title>
+<meta name="claude:search" content="A sci-fi role-playing game in 3D, on fifth-edition style d20 rules. The player creates a captain, walks a small courier ship, talks with companions, puts out a fire, then frees sealed miners and a locked ship across seventeen areas of a waystation and a mining moon, with a mine rescue, a public hearing and many side missions, through conversation, stealth or turn-based tactical combat. Act 1 and three worlds of Act 2: a luxury space liner with a working casino, a dark forest world with punt racing, and a frozen town with ice yachts. Also practice fights. Cream, red and charcoal look. Similar in genre to KOTOR and Baldur&#39;s Gate 3.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="game/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="view"></canvas><div id="tags"></div><div id="spots"></div>
+<header id="top" hidden><div id="order"></div><p id="fgoal" hidden></p><p id="ticker" aria-live="polite"></p></header>
+<section id="hud" hidden><div id="goals"><p id="goal"><span></span></p><p id="job" hidden><span></span></p></div><canvas id="mini" role="button" tabindex="0" aria-label="Open the map"></canvas><button id="open-menu">Menu</button><button id="rest" hidden></button></section>
+<div id="crew" role="group" aria-label="Your party" hidden></div>
+<nav id="cam" hidden><button id="rl" aria-label="Rotate left">⟲</button><button id="rr" aria-label="Rotate right">⟳</button><button id="spd" aria-label="Fight speed">1×</button><button id="mute" aria-label="Sound on or off">♪</button></nav>
+<div id="stick" hidden><div id="ring"><i></i></div></div><button id="use" hidden></button><p id="tip" role="status" hidden></p>
+<section id="panel" hidden><div id="who"></div><div id="aim"><p id="aimtext"></p><button id="go">Confirm</button><button id="cancel">Cancel</button></div><div id="acts"></div></section>
+<section id="talk" hidden aria-live="polite"><div id="said"><div id="face"></div><div><h2 id="speaker"></h2><p id="words"></p></div></div><p id="roll"></p><div id="picks"></div><button id="next">Continue</button></section>
+<section id="sheet" hidden></section><section id="pause" hidden aria-label="Menu"></section><p id="toast" role="status" hidden></p><div id="sway" role="status" hidden><span></span><i><b></b></i><span></span></div><p id="bark" hidden><i></i><b></b><span></span></p><div id="fade"></div>
+<main id="menu"><div>
+<h1>The Spare Berth</h1>
+<p>The Hyades, 2847. You fly the mail, an old debt and a sealed letter from Earth. Nobody has told you what the letter says.</p>
+<p id="result" role="status" hidden></p><p id="load" role="status">Loading…</p>
+<div id="fights" hidden><button id="resume" hidden>Continue<small>From where you last stood</small></button><button id="loadgame" hidden>Load game<small>Your saved games</small></button><button id="open">New game<small>Make your captain and begin the prologue</small></button>
+<button id="perp">Act 2: the Perpetua<small>A luxury liner with a secret and a casino. Ready-made crew, its own save</small></button><button id="perp-new" hidden>Start the Perpetua again<small>From the first card</small></button>
+<button id="omb">Act 2: Ombra<small>Farms in the light, and a forest that answers back. Ready-made crew, its own save</small></button><button id="omb-new" hidden>Start Ombra again<small>From the first card</small></button>
+<button id="tern">Act 2: Tern<small>A frozen town with a lamp in every window. Ready-made crew, its own save</small></button><button id="tern-new" hidden>Start Tern again<small>From the first card</small></button>
+<button id="brest">Act 2: Brendan’s Rest<small>An island that has never shut its door. Ready-made crew, its own save</small></button><button id="rest-new" hidden>Start Brendan’s Rest again<small>From the first card</small></button>
+<button id="actthree">Act 3: Secunda and Chicago<small>The second page of the letter, and where it came from. Ready-made crew, its own save</small></button><button id="ring-new" hidden>Start Act 3 again<small>From the first card</small></button>
+<button id="echo">The Candlemas<small>One scene from Act 1. Best in the dark, with headphones</small></button><button id="credit">Credits<small>Everybody whose work is in the game, and the licenses</small></button><details id="arena"><summary>Practice fights</summary><div id="lv"><span>Party level</span><button data-lv="3" aria-pressed="true">3</button><button data-lv="10" aria-pressed="false">10</button><button data-lv="20" aria-pressed="false">20</button></div></details></div>
+<ul><li><b>Walk:</b> drag on the left of the screen, or use W A S D. You can also tap the floor or a name.</li><li><b>Look:</b> drag anywhere else. Pinch or scroll to zoom.</li><li><b>Fight:</b> tap a lit tile, an enemy or a barrel, then confirm.</li></ul>
+
+</div></main>
+<script type="module" src="game/main.js"></script>
+</body></html>

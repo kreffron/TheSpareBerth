@@ -1,0 +1,26 @@
+// Every way out of an indoor place gets a real doorway: a deep frame, a pair of closed leaves, a lit transom.
+// Without one, the edge of the map shows as a black slit.
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const box=(w,h,d,x=0,y=0,z=0)=>new T.BoxGeometry(w,h,d).translate(x,y,z);
+// how the leaves are made: [kind, leaf, trim, frame, glow]
+const STYLE={ship:['steel',0xe4dfd2,0x2f8f98,0x4a525a,0x7fe0e8],below:['steel',0xdde4e2,0x2c8a88,0x4a5458,0x8ff0e6],under:['steel',0x6b6058,0xb5432f,0x2c2622,0xffa060],works:['steel',0xb2b6b0,0xd99a1c,0x3a3f44,0xffc860],kestrel:['steel',0xcac2d8,0x7b5fb0,0x3a3448,0xc0a0ff],cutter:['steel',0x566070,0x9aa7b8,0x22262c,0xffb070],wreck:['steel',0x33383c,0x20262a,0x16191c,0],
+  ring:['panel',0xe8e2d2,0xc49a48,0x263a5c,0xfff0c4],city:['oak',0x6a4026,0xb88a3c,0x8a8272,0xffdca0],grand:['oak',0x4a2a1a,0xc9a45a,0x3a2116,0xffe0a8]};
+const SELF={residence:['oak',0x6a4026,0xb88a3c,0x4a2f1c,0xffe0a8],spine:['steel',0x5a666e,0xd99a1c,0x20272c,0xffb060],dark:['panel',0x8a867c,0x6a5a34,0x161e2c,0],lungs:['steel',0x4a565e,0xd99a1c,0x161c20,0x9ad8ff],tunnel:['steel',0x4c5254,0xb5432f,0x1c2020,0xffb060],tower:['steel',0x5a5064,0xb88a3c,0x1c1824,0xffd8a0],post:['steel',0xd8dee6,0x2f5fa8,0x2a3444,0xa0d0ff],crew:['steel',0xf0e0b8,0xb8542f,0x4a3a30,0xffd890],baggage:['steel',0xcdb890,0x7a3a24,0x3c2c22,0xffd890],hulk:['steel',0x8aa4b6,0x4a7a9a,0x202c38,0],plague:['steel',0xb0b0a0,0x7a94a0,0x34383a,0xffd8a0],undercroft:['steel',0x6f8076,0xa8623a,0x242c2a,0xffb070]};
+const INDOOR=new Set(['ship','below','under','works','kestrel','cutter','wreck','grand']),MADE={arrivals:4.4,lanes:5.2,residence:3,chamber:5,spine:3.2,dark:4,union:7,nave:7,tower:3.4,lungs:7,tunnel:5};
+export function build(p,{above,TS,W,H,roof,anim,eye}){const inside=INDOOR.has(p.style),made=MADE[p.id];if(!inside&&!made)return;
+  const [kind,leaf,trim,frame,lit]=SELF[p.id]||STYLE[p.style],high=made||roof||3,open=(x,y)=>{const q=p.grid[y]?.[x];return q!==undefined&&q!=='#'&&q!==' '},runs=[];
+  for(const[n,at,side]of[[H,i=>[0,i],0],[H,i=>[W-1,i],1],[W,i=>[i,0],2],[W,i=>[i,H-1],3]])for(let i=0;i<n;i++){if(!open(...at(i)))continue;let j=i;while(j+1<n&&open(...at(j+1)))j++;runs.push([side,i,j]);i=j}
+  if(!runs.length)return;const mats={leaf:new T.MeshStandardMaterial({color:leaf,roughness:kind==='oak'?.5:.45,metalness:kind==='steel'?.35:.05}),dark:new T.MeshStandardMaterial({color:new T.Color(leaf).multiplyScalar(kind==='oak'?.62:.78),roughness:.6,metalness:kind==='steel'?.4:.05}),trim:new T.MeshStandardMaterial({color:trim,roughness:.35,metalness:kind==='steel'?.4:.85}),frame:new T.MeshStandardMaterial({color:frame,roughness:.7,metalness:kind==='steel'?.4:.05}),glow:new T.MeshStandardMaterial({color:lit||0x15181a,emissive:lit||0,emissiveIntensity:lit?.85:0,roughness:.6})};
+  for(const[side,a,b]of runs){if(p.id==='opera'&&side===2)continue;const n=b-a+1,wide=inside?(n+1)*TS-.24:n*TS,deep=inside?.62:.02,set=inside?0:TS/2,mid=(a+b)/2,G={leaf:[],dark:[],trim:[],frame:[],glow:[]},put=(m,...q)=>G[m].push(box(...q));
+    // seen from inside, looking out along -z: the doorway fills x from -wide/2 to wide/2
+    const tall=Math.min(high-.35,high>4?3.1:2.45),jamb=Math.min(.24,wide*.09),clear=wide-jamb*2,pairs=Math.max(1,Math.round(clear/2.5)),w=clear/(pairs*2);
+    for(const s of[-1,1]){put('frame',jamb,high,deep+.1,s*(wide-jamb)/2,high/2,-deep/2);put('trim',.035,tall,.03,s*(clear/2+.018),tall/2,-deep+.075)}
+    put('frame',wide,high-tall-.02,.12,0,(high+tall)/2,-deep-.02);put('trim',clear,.06,.05,0,tall+.03,-deep+.06);
+    if(high-tall>.9){const h=Math.min(.9,high-tall-.4);put('glow',clear*.9,h,.03,0,tall+.22+h/2,-deep+.05);for(let i=0;i<=pairs*4;i++)put('frame',.05,h,.04,-clear*.45+clear*.9*i/(pairs*4),tall+.22+h/2,-deep+.07);put('trim',clear*.92,.05,.05,0,tall+.22+h,-deep+.07)}else put('glow',Math.min(1.1,clear*.4),.09,.03,0,tall+Math.min(.2,(high-tall)/2),-deep+.05);
+    for(let k=0;k<pairs*2;k++){const x=-clear/2+(k+.5)*w,s=k%2?-1:1,z=-deep-.01;put('leaf',w-.025,tall,.07,x,tall/2,z);
+      if(kind==='steel'){put('dark',w*.72,tall*.34,.02,x,tall*.24,z+.045);put('trim',w-.03,.09,.02,x,tall*.48,z+.045);put('dark',w*.5,tall*.16,.02,x,tall*.76,z+.045);for(let r=0;r<3;r++)put('frame',w*.6,.025,.02,x,tall*(.12+r*.07),z+.06);put('frame',.05,.42,.05,x+s*w*.36,tall*.44,z+.06)}
+      else{for(const[y,h]of kind==='oak'?[[.17,.24],[.42,.18],[.74,.36]]:[[.2,.28],[.68,.52]]){put('trim',w*.72,tall*h,.012,x,tall*y,z+.036);put(kind==='oak'?'dark':'leaf',w*.67,tall*h-.06,.02,x,tall*y,z+.04)}if(kind==='panel')put('frame',w-.03,.34,.015,x,.19,z+.05);put('trim',.035,.4,.05,x+s*w*.4,tall*.4,z+.08)}}
+    const g=new T.Group();for(const m in G){if(!G[m].length)continue;const q=new T.Mesh(mergeGeometries(G[m]),mats[m]);q.userData.own=true;q.receiveShadow=true;g.add(q)}
+    const X=q=>(q-W/2+.5)*TS,Z=q=>(q-H/2+.5)*TS;g.rotation.y=[Math.PI/2,-Math.PI/2,0,Math.PI][side];g.position.set(side===0?X(0)-set:side===1?X(W-1)+set:X(mid),0,side===2?Z(0)-set:side===3?Z(H-1)+set:Z(mid));above.add(g);
+    const nx=Math.sin(g.rotation.y),nz=Math.cos(g.rotation.y);anim.push(()=>{g.visible=(eye.position.x-g.position.x)*nx+(eye.position.z-g.position.z)*nz>-.5})}}

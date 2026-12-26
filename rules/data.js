@@ -1,0 +1,131 @@
+// All tunable numbers live here. Distances are in tiles (1 tile = 5 ft).
+export const SKILLS = {
+  athletics:'str', acrobatics:'dex', piloting:'dex', sleight:'dex', stealth:'dex',
+  engineering:'int', lore:'int', science:'int', systems:'int',
+  insight:'wis', medicine:'wis', perception:'wis', survival:'wis',
+  deception:'cha', intimidation:'cha', persuasion:'cha',
+};
+export const WEAPONS = {
+  knife:      {name:'Utility knife', dice:'1d4', type:'kinetic', melee:true, finesse:true, simple:true},
+  baton:      {name:'Shock baton', dice:'1d6', type:'shock', melee:true, finesse:true, simple:true},
+  monoblade:  {name:'Monoblade', dice:'1d8', type:'kinetic', melee:true, finesse:true},
+  riftblade:  {name:'Rift blade', dice:'1d8', type:'force', melee:true, finesse:true},
+  maul:       {name:'Power maul', dice:'1d12', type:'kinetic', melee:true, twoHanded:true},
+  pistol:     {name:'Sidearm', dice:'1d6', type:'kinetic', range:[8,16], close:true, simple:true},
+  laspistol:  {name:'Beam pistol', dice:'1d6', type:'thermal', range:[10,20], close:true, simple:true},
+  smg:        {name:'Machine pistol', dice:'1d8', type:'kinetic', range:[6,12], close:true},
+  carbine:    {name:'Carbine', dice:'1d8', type:'kinetic', range:[14,28], simple:true, twoHanded:true},
+  beamrifle:  {name:'Beam rifle', dice:'1d8', type:'thermal', range:[16,32], twoHanded:true},
+  arcgun:     {name:'Arc gun', dice:'1d10', type:'shock', range:[8,16], twoHanded:true},
+  longrifle:  {name:'Long rifle', dice:'1d12', type:'kinetic', range:[30,60], twoHanded:true, braced:true},
+  scattergun: {name:'Scattergun', dice:'2d6', type:'kinetic', range:[4,8], twoHanded:true, heavy:true, close:true},
+  autocannon: {name:'Autocannon', dice:'1d12', type:'kinetic', range:[14,28], twoHanded:true, heavy:true, braced:true, suppress:true},
+};
+// Named weapons found in Act 1. Each is a common weapon with one thing about it that people remember.
+// plus: to hit and damage. push: knocks back on a hit unless they pass a Strength save. crit: lowest roll that is a critical. pierce: ignores low cover.
+const named=(base,o)=>({...WEAPONS[base],base,...o});
+Object.assign(WEAPONS,{
+  overseer:  named('carbine',{name:'Rusk’s Carbine', plus:1, note:'+1. Company issue, lovingly kept.'}),
+  marrow:    named('smg',{name:'Twin Sevens', crit:19, note:'Critical on 19 or 20.'}),
+  goodbye:   named('longrifle',{name:'The Long Goodbye', pierce:true, note:'Shoots through low cover.'}),
+  burner:    named('beamrifle',{name:'Slag Burner', dice:'1d10', range:[10,20], note:'Hotter than a beam rifle, and shorter.'}),
+  coil:      named('arcgun',{name:'Sweeper Coil', push:1, note:'Knocks its target back a tile.'}),
+  notice:    named('scattergun',{name:'Eviction Notice', push:1, note:'Knocks its target back a tile.'}),
+  quiet:     named('laspistol',{name:'Quiet Word', plus:1, crit:19, note:'+1. Critical on 19 or 20.'}),
+  tooth:     named('maul',{name:'Grinder’s Tooth', push:2, note:'Knocks its target back two tiles.'}),
+  harry:     named('monoblade',{name:'Harry’s Knife', crit:19, plus:1, note:'+1. Critical on 19 or 20. It’s been waiting for somebody.'}),
+  surveyor:  named('monoblade',{name:'Lund’s Edge', plus:1, note:'+1. Made for cutting cable.'}),
+});
+export const ARMOR = {
+  flightsuit:{name:'Flight suit', base:11, dexMax:9, tier:'light'},
+  weave:     {name:'Weave vest', base:12, dexMax:9, tier:'light'},
+  composite: {name:'Composite', base:14, dexMax:2, tier:'medium'},
+  assault:   {name:'Assault plate', base:16, dexMax:0, tier:'heavy', str:13, loud:true},
+  siege:     {name:'Siege plate', base:17, dexMax:0, tier:'heavy', str:15, loud:true},
+};
+// Armor found or bought in Act 1. plus: armor points on top. quiet: a bonus to Stealth. fast: extra movement.
+const suit=(base,o)=>({...ARMOR[base],base:ARMOR[base].base,like:base,...o});
+Object.assign(ARMOR,{
+  coat:    suit('weave',{name:'Smuggler’s Coat', plus:1, quiet:2, note:'+1 armor, +2 Stealth. Eleven pockets. One of them is a secret.'}),
+  runner:  suit('weave',{name:'Parcel Runner’s Vest', fast:1, note:'+1 movement. Pia swears by hers.'}),
+  polecoat:suit('composite',{name:'Harry’s Good Jacket', plus:1, fast:1, note:'+1 armor, +1 movement. There’s a crust in the pocket.'}),
+  veil:    suit('weave',{name:'Beekeeper’s Coat', plus:2, note:'+2 armor. It’s white, and it hums a little.'}),
+  lampcoat:suit('composite',{name:'Lamplighter’s Oilskin', plus:2, quiet:1, note:'+2 armor, +1 Stealth. It smells of the mere.'}),
+  harness: suit('composite',{name:'Rescue Harness', plus:1, note:'+1 armor. Rated to hold two people.'}),
+  survey:  suit('composite',{name:'Survey Shell', fast:1, note:'+1 movement. Light, and nearly airtight.'}),
+  bulkhead:suit('siege',{name:'Bulkhead Plate', plus:1, note:'+1 armor. It used to be a door.'}),
+});
+// Thrown things. Everybody shares one bag of them.
+export const GRENADES = {
+  frag: {name:'Blast charge', type:'thermal', save:'dex', radius:1, range:8, knock:true, note:'Thermal damage, and throws people a tile'},
+  cryo: {name:'Cold charge', type:'force', save:'con', radius:1, range:8, half:true, pin:true, note:'Half damage, and freezes them in place'},
+  spike:{name:'Spike charge', type:'shock', save:'dex', radius:2, range:8, note:'Shock. Strips shields and breaks machines'},
+};
+// What things cost, in marks
+export const PRICE = {medkit:40, ration:70, frag:35, cryo:35, spike:45, coat:160, runner:140, harness:170, survey:150, bulkhead:190, quiet:150, marrow:180, burner:170, surveyor:140};
+export const GOODS = {medkit:['Medkit','Goes to whoever has fewest'], ration:['Hot meal','One more breather, once']};
+export const SHIELDS = {
+  none:{name:'None', max:0, rec:0}, light:{name:'Light emitter', max:4, rec:2},
+  standard:{name:'Standard emitter', max:8, rec:4}, heavy:{name:'Heavy emitter', max:12, rec:4},
+  fleet:{name:'Fleet emitter', max:24, rec:8}, aegis:{name:'Aegis emitter', max:40, rec:12},
+};
+export const CLASSES = {
+  vanguard:   {name:'Vanguard', die:10, saves:['str','con'], armor:['light','medium','heavy']},
+  infiltrator:{name:'Infiltrator', die:8, saves:['dex','int'], armor:['light']},
+  fieldtech:  {name:'Fieldtech', die:8, saves:['con','int'], armor:['light','medium'], power:'int'},
+  adept:      {name:'Adept', die:8, saves:['wis','cha'], armor:['light'], power:'wis'},
+  pathfinder: {name:'Pathfinder', die:8, saves:['dex','wis'], armor:['light','medium']},
+  keeper:     {name:'Keeper', die:10, saves:['con','wis'], armor:['light','medium','heavy']},
+  marshal:    {name:'Marshal', die:8, saves:['wis','cha'], armor:['light','medium']},
+  riftblade:  {name:'Riftblade', die:10, saves:['dex','wis'], armor:['light','medium'], charge:true},
+};
+export const POWERS = {
+  arcbolt: {name:'Arc Bolt', list:'tech', tier:0, cost:0, cast:'action', range:12},
+  patch:   {name:'Patch', list:'tech', tier:1, cost:1, cast:'bonus', range:6, heal:'1d4'},
+  recharge:{name:'Shield Boost', list:'tech', tier:1, cost:1, cast:'bonus', range:6, shield:'1d8'},
+  jam:     {name:'Jam', list:'tech', tier:1, cost:1, cast:'action', range:12, save:'int'},
+  emp:     {name:'EMP Burst', list:'tech', tier:2, cost:2, cast:'action', range:12, radius:2, dice:'3d8', type:'shock', save:'dex'},
+  drone:   {name:'Sentry Drone', list:'tech', tier:2, cost:2, cast:'bonus', range:12, dice:'1d8', type:'thermal', sustained:true},
+  plasma:  {name:'Plasma Charge', list:'tech', tier:3, cost:3, cast:'action', range:16, radius:3, dice:'6d6', type:'thermal', save:'dex'},
+  swarm:   {name:'Repair Swarm', list:'tech', tier:4, cost:4, cast:'action', range:6, heal:'4d8'},
+  lance:   {name:'Solar Lance', list:'tech', tier:5, cost:5, cast:'action', range:30, radius:2, dice:'14d6', type:'thermal', save:'dex'},
+  pulse:   {name:'Pulse', list:'gift', tier:0, cost:0, cast:'action', range:10, dice:'1d8', type:'force'},
+  steady:  {name:'Steady', list:'gift', tier:1, cost:1, cast:'action', range:6, sustained:true},
+  shove:   {name:'Shove', list:'gift', tier:1, cost:1, cast:'action', range:6, dice:'2d8', type:'force', save:'str'},
+  ward:    {name:'Ward', list:'gift', tier:1, cost:1, cast:'reaction'},
+  hold:    {name:'Hold', list:'gift', tier:2, cost:2, cast:'action', range:10, save:'wis', sustained:true, livingOnly:true},
+  well:    {name:'Gravity Well', list:'gift', tier:3, cost:3, cast:'action', range:12, radius:3, dice:'5d6', type:'force', save:'str'},
+  sunder:  {name:'Sunder', list:'gift', tier:4, cost:4, cast:'action', range:12, dice:'8d8', type:'force', save:'str'},
+  still:   {name:'Stillness', list:'gift', tier:5, cost:5, cast:'action', range:12, radius:3, save:'wis', sustained:true, livingOnly:true},
+};
+const w=(id,atk,bonus,extra={})=>({...WEAPONS[id],...extra,id,atk,bonus});
+export const ENEMIES = {
+  thug:    {name:'Dock Thug', hp:9, ac:12, speed:6, mods:{str:1,dex:1,con:1,int:0,wis:0,cha:0}, weapons:[w('pistol',3,1),w('knife',3,1)]},
+  raider:  {name:'Raider', hp:13, ac:13, speed:6, mods:{str:1,dex:2,con:1,int:0,wis:0,cha:0}, weapons:[w('carbine',4,2)]},
+  drone:   {name:'Security Drone', hp:12, ac:14, speed:7, machine:true, mods:{str:0,dex:2,con:1,int:-2,wis:0,cha:-4}, weapons:[w('laspistol',4,2)]},
+  stalker: {name:'Void Stalker', hp:24, ac:13, speed:8, rush:true, mods:{str:3,dex:2,con:2,int:-3,wis:1,cha:-2}, weapons:[{id:'claws',name:'Claws',dice:'1d8',type:'kinetic',melee:true,atk:5,bonus:3}]},
+  trooper: {name:'Shield Trooper', hp:20, ac:15, sp:8, rec:4, speed:6, mods:{str:2,dex:2,con:2,int:0,wis:1,cha:0}, weapons:[w('beamrifle',4,2)]},
+  gunner:  {name:'Gunner', hp:27, ac:14, speed:5, mods:{str:3,dex:1,con:2,int:0,wis:0,cha:0}, weapons:[w('autocannon',5,3)]},
+  enforcer:{name:'Enforcer', hp:52, ac:15, sp:8, rec:4, speed:6, rush:true, attacks:2, mods:{str:4,dex:1,con:3,int:0,wis:1,cha:1}, weapons:[w('maul',6,4),w('pistol',4,1)]},
+  rogue:   {name:'Rogue Adept', hp:44, ac:14, sp:8, rec:4, speed:6, attacks:2, mods:{str:0,dex:3,con:2,int:1,wis:4,cha:2}, weapons:[{id:'pulse',name:'Pulse',dice:'2d6',type:'force',range:[10,10],atk:6,bonus:3,close:true}]},
+  burner:  {name:'Burner', hp:30, ac:13, sp:4, rec:2, speed:5, role:'burn', mods:{str:2,dex:1,con:3,int:0,wis:0,cha:0}, weapons:[{id:'flamer',name:'Flamethrower',dice:'1d10',type:'thermal',range:[4,4],close:true,atk:4,bonus:2}]},
+  mender:  {name:'Mender', hp:18, ac:14, sp:8, rec:4, speed:6, role:'mend', mods:{str:0,dex:2,con:1,int:2,wis:2,cha:0}, weapons:[w('laspistol',4,2)]},
+  spotter: {name:'Spotter', hp:15, ac:13, speed:6, role:'spot', pb:2, markDice:1, path:'spotter', mods:{str:0,dex:3,con:1,int:0,wis:2,cha:0}, weapons:[w('longrifle',5,3)]},
+  walker:  {name:'Siege Walker', hp:95, ac:17, speed:5, attacks:2, machine:true, mods:{str:5,dex:-1,con:4,int:-3,wis:1,cha:-4}, weapons:[{id:'cannon',name:'Twin cannon',dice:'2d8',type:'kinetic',range:[16,32],atk:7,bonus:4},{id:'stomp',name:'Stomp',dice:'2d8',type:'kinetic',melee:true,atk:7,bonus:5}]},
+};
+// One clear gain per level, in a three-beat rhythm after level 1:
+// 2,5,8,11,14,17,20 class feature | 3,6,9,12,15,18 talent (the first is your Path) | 4,7,10,13,16,19 ability increase
+export const beat=l=>l===1?'start':l%3===2?'feature':l%3===0?'talent':'ability';
+export const maxTier=l=>l>=17?5:l>=11?4:l>=5?3:l>=3?2:1;
+// Enemy ranks keep the same Threat score. The budget table assumes the rank that matches the party's level.
+export const RANKS=[null,{name:'',hp:1,atk:0,ac:0,dice:0,dmg:0,sp:1,save:0},{name:'Veteran',hp:1.7,atk:2,ac:1,dice:1,dmg:1,sp:2,save:1},{name:'Elite',hp:2.8,atk:4,ac:2,dice:2,dmg:2,sp:3.5,save:2},{name:'Apex',hp:4.4,atk:6,ac:3,dice:3,dmg:3,sp:5,save:4}];
+export const rankFor=l=>Math.min(4,Math.ceil(l/5));
+// Talents with number effects. The rulebook lists the full set.
+export const TALENTS={tough:{name:'Tough'},marksman:{name:'Sharpshooter'},critical:{name:'Killer Instinct'},tuner:{name:'Shield Tuner'},reserves:{name:'Deep Reserves'},swift:{name:'Swift'}};
+// Threat comes from thousands of simulated fights (npm run sim). Change an enemy, then re-check its score.
+export const THREAT = {thug:1, raider:2, drone:2, stalker:4, trooper:4, gunner:4, enforcer:12, rogue:14, walker:20, burner:5, mender:4, spotter:4};
+export const BUDGET = {1:[10,14,18], 2:[14,18,22], 3:[22,26,30], 4:[26,30,38], 5:[48,60,74],
+  6:[24,32,40], 7:[26,36,42], 8:[28,38,48], 9:[36,48,60], 10:[48,60,80], // Veteran enemies
+  11:[34,42,56], 12:[36,48,56], 13:[40,52,64], 14:[44,52,72], 15:[48,62,80], // Elite
+  16:[30,40,50], 17:[36,46,58], 18:[38,48,64], 19:[40,52,70], 20:[44,58,72]}; // Apex
+ // normal, hard, deadly

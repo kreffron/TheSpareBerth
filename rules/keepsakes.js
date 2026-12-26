@@ -1,0 +1,33 @@
+// Things in your pockets that aren't for fighting with. [name, what it is, when you have it]
+export const KEEPSAKES=[
+  ['A sealed letter','Heavy paper, real wax. To Resident M. Achterberg, Secunda. By hand only.',$=>!$.has('act2')&&(!$.has('letter-gone')||$.has('letter-back'))],
+  ['Three parcels','For Marrable, Quill and Brother Anselm, on Kestrel.',$=>$.has('kestrel')&&!$.any('varo-done','act2')],
+  ['Brother Anselm’s bell','For somebody who’ll be frightened. Ring it, and somebody comes.',$=>$.has('bell')&&!$.has('g-kids')],
+  ['Recycler log','Nineteen minutes past. OFF. An overseer’s wrist code.',$=>$.has('dock-log')],
+  ['Dr. Voss’s charts','Two hundred and six patients. The same six words at the bottom of each.',$=>$.has('charts')],
+  ['Bond ledger','Every name, every parent, every child.',$=>$.has('ledger')],
+  ['Release codes','On a sticky note. People are wonderful.',$=>$.has('codes')&&!$.any('order-paper','lock-order')],
+  ['Release order','Signed. It wants a seal.',$=>$.has('order-paper')&&!$.has('lock-order')],
+  ['Company seal','Brass, the size of a fist.',$=>$.has('co-seal')&&!$.has('lock-order')],
+  ['Diplomatic pouch','For Haskin. Somebody opened it first.',$=>$.has('pouch')&&!$.has('haskin-knows')],
+  ['An old air tank','Borrowed eighty-one years ago. Tikk’s family would like it returned.',$=>$.has('tank')&&!$.has('tank-given')],
+  ['A law-harp','Vashenti. It has eleven strings and an opinion.',$=>$.has('harp')&&$.active('harp')],
+  ['Regulator log','The hours when somebody sold the town’s air.',$=>$.has('pumplog')],
+  ['Undelivered letters','From Tomas, to Ilya. None of them sent.',$=>$.has('letter-found')&&!$.has('ilya-code')],
+  ['A clamp pin','PROPERTY OF THE DOCK. DO NOT REMOVE. Neve kept one.',$=>$.has('bytunnel')],
+  ['A photograph','Two children outside a noodle shop. One of them is wearing one glove.',$=>$.has('photo-taken')],
+  ['The letter, part one of four','You carried this one yourself.',$=>$.has('act2')],
+  ['The letter, part two','From Madam Varma’s vault. “We are closing the lanes ourselves.”',$=>$.has('letter-2')],
+  ['The letter, part three','From Ombra. “There will be no fleet. There will be no money.” It smells of rain.',$=>$.has('letter-3')],
+  ['A card in Ilya’s hand','“I have been a coward for two years and I would like to stop.”',$=>$.has('act2')&&!$.has('pp-ilya')],
+  ['A key on a ribbon','The lift to the Ninth Deck.',$=>$.has('pp-key')&&!$.has('pp-end')],
+  ['A maker’s mark','A V in a circle, rubbed from a cut coupling.',$=>$.has('pp-mark')&&!$.has('pp-end')],
+  ['Sione’s letters','Nineteen of them, all to Meleane.',$=>$.has('sio-post')&&!$.has('sione-friend')],
+  ['A letter to a cook on Halfway','Four lines, from a man who mends nets. Juno has it.',$=>$.has('len-write')],
+  ['The letter, part four','From a sewing box. “We have all found it useful.” There’s something laid across the words. It wants a key.',$=>$.has('letter-4')&&!$.has('letter-whole')],
+  ['A very small mitten','It had a boiled egg in it.',$=>$.has('tn-egg')],
+  ['The letter, whole','“There will be no fleet. Look to one another.” At the foot of it, very small: one of two.',$=>$.has('letter-whole')],
+  ['A very old joke','The one about the priest. Moru has made you write it down.',$=>$.has('mo-joke')],
+  ['A red valve handle','It came off. It was like that when you got there.',$=>$.has('valve6')]
+];
+export const pockets=$=>KEEPSAKES.filter(k=>k[2]($));

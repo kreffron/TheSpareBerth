@@ -1,0 +1,4 @@
+import {open} from './play2.mjs';const{p,close}=await open(960,600,false);
+await p.evaluate(()=>{window.quick=1});
+const pic=async(pl,x,y,turn,f)=>{await p.evaluate(async({pl,x,y,turn})=>{const V=dev.V;V.clear();await V.setPlace(pl);const u={id:'a',look:'scout',cls:'marshal',side:'npc',x,y,calm:true,hp:1,hpMax:1,sp:0,spMax:0};await V.prep([u]);const g=new V.Figure(u);g.lead=true;g.turn=g.root.rotation.y=turn;V.cam.behind=true;V.cam.mode='shot';V.behindBack(turn);V.stroll(g.root.position);V.cut();const r=V.renderer.render;V.renderer.render=()=>{};for(let i=0;i<20;i++)V.draw();V.renderer.render=r;document.getElementById('menu').hidden=true;V.draw()},{pl,x,y,turn});await p.screenshot({path:`shots/l_${f}.png`,timeout:90000})};
+await pic('floor',17,2,2.4,'fa');await pic('floor',17,10,1.57,'fb');await pic('gallery',6,5,1.57,'ga');await pic('gallery',22,4,-1.57,'gb');await pic('skin',4,5,1.57,'sk');await pic('kestrel',5,2,0,'ke');await close();process.exit(0)

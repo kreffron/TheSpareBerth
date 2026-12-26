@@ -1,0 +1,8 @@
+import {open} from './play2.mjs';const{p,close}=await open(390,844,true);
+const D=()=>p.evaluate(async()=>{for(let i=0;i<14;i++){dev.V.draw();dev.tick?.();await new Promise(r=>setTimeout(r,20))}});
+await p.evaluate(async()=>{window.quick=1;const {Story}=await import('./rules/story.js');const s=new Story({party(){},note(){}},5);s.begin({name:'Ada',look:'armor-f',origin:'station',background:'soldier',cls:'marshal',path:null});s.S.crew=['juno','tomas','neve'];s.S.level=4;for(const f of['dockdone','fire','fireout','answered','dock-end-won'])s.S.flags.add(f);s.S.place='under';s.S.x=6;s.S.y=10;s.muster();localStorage.setItem('spare-berth-1',s.save())});
+await p.evaluate(()=>document.getElementById('resume').click());await p.waitForFunction('dev.X.walking()',null,{timeout:120000});
+const talk=async(id,n)=>{await p.evaluate(id=>dev.X.dev.go(dev.X.dev.marks.find(m=>m.id===id)),id).catch(e=>console.log(e.message.slice(0,90)));await p.waitForFunction("!document.getElementById('talk').hidden",null,{timeout:90000});await p.waitForTimeout(1500);await D();await p.screenshot({path:`shots/mt_${n}.png`,timeout:120000});for(let i=0;i<40;i++){const done=await p.evaluate(()=>{if(document.getElementById('talk').hidden)return true;const c=[...document.getElementById('picks').children];if(c.length){(c.find(b=>/^(bye|back|later|no)$/.test(b.dataset.id))||c[c.length-1]).click()}else document.getElementById('next').click()});if(done&&await p.evaluate(()=>dev.X.walking()))break;await p.waitForTimeout(400)}};
+//
+await p.waitForTimeout(1500);await talk('hadda',5);await talk('oriel',6);await talk('tikk',4);
+console.log('ok');await close();process.exit(0)

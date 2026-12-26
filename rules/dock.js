@@ -1,0 +1,51 @@
+// Act 1, Cutter's Dock. Speakers: rusk, orr (the hired hands), wen (inside the container), juno, neve, tomas, you, and '' for narration.
+export const FACTION={protectorate:'Earth Protectorate',dray:'Dray Consolidated',oyelaran:'Oyelaran Transit',meliora:'Meliora',landfall:'Landfall'};
+export const DOCK={
+  patience:3,
+  intro:[
+    ['box','Cutter’s Dock, Inari. The knocking comes from the big container: three, then three, then three.'],
+    ['neve','You came. I called every ship in range, and you’re the one that came.'],
+    ['neve','Neve Calloway. I move people who need moving. I was going to have them out an hour ago. Then she showed up.'],
+    ['rusk','Abara. I might have known I’d find you with them. Thirty-one bond-breakers in a Dray container, on a Dray dock.'],
+    ['rusk','Turn your ship around, Captain. Nobody has to be hurt here.'],
+    ['box','The gauge on the container’s side reads forty minutes of air.'],
+  ],
+  snap:[['rusk','Enough. I gave you every minute I had.'],['','Her hand drops. The hired guns move.']],
+  options:[
+    {id:'wen',text:'Talk to the people inside.',win:{set:['wen'],lines:[['you','You in there. Who am I talking to?'],['wen','Wen. I ran the night shift. There are thirty-one of us. Four are children, and one of those is eleven days old.'],['wen','We’re not asking for a side. We’re asking for a door.'],['','One of the hired gunmen lowers his rifle an inch.']]}},
+    {id:'log',skill:'systems',dc:13,text:'Check why the air recycler stopped.',
+      win:{set:['log'],lines:[['@','It didn’t fail. It was switched off from outside, nineteen minutes ago. The order came from her wrist.'],['rusk','I turned it down, not off. I wanted them to come out.'],['@','The unit’s thirty years old. Down is off.']]},
+      lose:{lines:[['@','I’m locked out. And she knows I tried.'],['rusk','Hands off company systems.']]}},
+    {id:'hands',skill:'insight',dc:13,text:'Watch the hired guns, not Rusk.',
+      win:{set:['hands'],lines:[['','They aren’t looking at you. They’re looking at the air gauge. One of them is counting under his breath.'],['neve','Those aren’t Dray regulars. Day hires. Miners’ sons, by the boots.']]},
+      lose:{lines:[['','You stare too long. Rusk steps between you and her crew.'],['rusk','Talk to me, Captain. Not to them.']]}},
+    {id:'med',skill:'medicine',dc:10,need:'wen',text:'Ask Wen how people are breathing.',
+      win:{set:['fever'],lines:[['wen','Fast. Headaches. Some are flushed, and the old ones are asleep and won’t wake.'],['@','That’s bad air. From out here, though, it would look exactly like a fever.']]},
+      lose:{lines:[['wen','I don’t know what you’re asking me. Please hurry.'],['rusk','She’s stalling. So are you.']]}},
+    {id:'walk',skill:'persuasion',dc:15,need:['hands','wen'],lever:['hands'],text:'Ask the hired guns to walk away.',
+      win:{set:['walked'],lines:[['@','You’re not paid enough to listen to that knocking for the rest of your lives.'],['orr','No. We’re not.'],['','The two gunmen sling their rifles and leave by the side door. Neither looks at Rusk.'],['rusk','Fine. I never needed them.']],standing:{dray:-1}},
+      lose:{lines:[['orr','I’ve got a bond too, Captain. Mine’s got six years on it.'],['','He raises the rifle again. He doesn’t look happy about it.']]}},
+    {id:'air',skill:'persuasion',dc:16,lever:['log','wen'],text:'Call on the Common Air. Nobody is refused.',
+      win:{end:'air',lines:[['@','You’ve answered distress calls, Overseer. What did you ask them for before you opened the door?'],['','Rusk looks at the gauge for a long time.'],['rusk','Nothing. You never ask them anything.'],['rusk','Open it. I’ll write that I found it open.']],standing:{protectorate:1,dray:-1}},
+      lose:{lines:[['rusk','I pulled eleven crews out of the dark last year. Don’t recite that law to me like I’ve never heard it.'],['rusk','If I let one shift walk, there’s no company. Then who comes when the next shaft falls?']]}},
+    {id:'fever',skill:'deception',dc:16,lever:['fever'],text:'Claim there is fever inside.',
+      win:{end:'fever',lines:[['@','Flushed skin, headaches, sleepers who won’t wake. You want that on your dock?'],['rusk','…How long?'],['@','Long enough. We’ll take them. You were never near it.'],['rusk','Seal your hatch behind you. And don’t dock on this moon again until you’re clean.']],standing:{landfall:1}},
+      lose:{lines:[['rusk','I’ve seen fever. I’ve seen bad air, too. Try me again and I’ll stop listening.']]}},
+    {id:'court',skill:'intimidation',dc:16,lever:['log'],text:'Threaten her with a Protectorate court.',
+      win:{end:'court',lines:[['@','You cut the air, Rusk. That isn’t a bond matter. That’s thirty-one counts, with your name on every one.'],['rusk','There hasn’t been a court on Inari in two years.'],['@','Then you’d better hope it stays that way. Because I’ll wait.'],['','Rusk keys the lock open, and will not look at anyone.']],standing:{protectorate:1,dray:-2}},
+      lose:{lines:[['rusk','What court? The last judge left on the last ship. You’re the only one here who thinks they’re coming back.']]}},
+    {id:'trade',need:'wen',text:'Ask what she would accept.',win:{set:['offer'],lines:[['rusk','Wen. She planned it. Give me Wen, and the rest were never here.'],['wen','…Captain? If that opens the door, say yes.'],['neve','Don’t you dare.']]}},
+    {id:'give',need:'offer',text:'Give up Wen. Thirty go free.',win:{end:'give',lines:[['','Wen comes out first, hands open. She puts the baby in Juno’s arms and doesn’t say whose it is.'],['rusk','Thirty. I count well enough, and I count thirty.'],['neve','I’ll sail with you, Captain. I won’t forget it, though.']],standing:{dray:1,landfall:-2}}},
+    {id:'draw',text:'Enough talk. Draw your weapons.',win:{end:'fight',lines:[['you','Juno. Get that door.'],['rusk','So that’s your answer. All right.']],standing:{dray:-2}}},
+  ],
+  endings:{
+    air:['Everyone breathes','Thirty-one people walked out of the container because an overseer remembered who she was. She will have to explain it to Dray, and Dray will remember that too.'],
+    fever:['Everyone breathes','Thirty-one people are aboard your ship. By tonight all of Inari will believe there is plague on the docks, and someone will lose work because of it.'],
+    court:['Everyone breathes','Thirty-one people walked free on the strength of a court that may not exist. If Rusk ever learns how empty the bench is, she will not forgive the bluff.'],
+    give:['Thirty breathe','You bought thirty lives with one. Wen will work a deeper shaft than before. Nobody aboard has said her name since the hatch closed.'],
+    won:['The door is open','The bay is quiet, and thirty-one people are breathing. Some of those you fought were miners’ sons. Dray will send more than an overseer next time.'],
+    lost:['The knocking stopped','All four of you are down. The gauge kept falling while you fought.'],
+  },
+};
+// Where people stand while they talk. If it comes to blows, the fight starts right here.
+export const STAGE={heroes:[[4,7],[4,9],[3,8],[5,7]],foes:[[8,7],[10,8],[12,7],[13,9],[11,6]],list:['enforcer','trooper','raider','raider','drone']};

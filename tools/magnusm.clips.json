@@ -1,0 +1,8 @@
+{"limp":{"c":"Injured_Walk","fps":15,"from":2.75,"to":4.2,"blend":0.2,"drift":1},
+"sip":{"c":"Sit_and_Drink","fps":10,"still":1,"from":0.4,"to":11.0,"blend":0.3},
+"drink":{"c":"Stand_and_Drink","fps":10,"from":0.05,"to":8.8},
+"sclap":{"c":"Sitting_Clap","fps":20,"still":1,"from":0.35,"to":2.45,"blend":0.25},
+"rant":{"c":"Stand_Talking_Angry","fps":12,"from":5.7,"to":16.5,"blend":0.4},
+"rise":{"c":"Sit_to_Stand_Transition_F","fps":12,"from":0.9,"to":2.8,"drift":1},
+"down":{"c":"Stand_to_Sit_Transition_M","fps":12,"from":1.0,"to":3.7,"drift":1},
+"door":{"c":"open_door","fps":12,"from":0.5,"to":3.6}}

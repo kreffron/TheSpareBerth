@@ -1,0 +1,11 @@
+// node rooms.mjs w h place[,place]  "x,y,yawdeg,dist,lift,pitch;…"
+import {launch,port,srv} from './shot.mjs';import fs from 'fs';
+const[w,h]=process.argv.slice(2,4).map(Number),places=process.argv[4].split(','),b=await launch(),c=await b.newContext({viewport:{width:w,height:h}}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message,e.stack?.split('\n').slice(1,4).join('|')));p.on('console',m=>{if(/error|warning/.test(m.type())&&!/ERR_FAILED|404|GPU stall|GL Driver/.test(m.text()))console.log(m.type(),m.text().slice(0,300))});
+await p.clock.install();await p.route(/cdn\.jsdelivr\.net\/npm\/three@0\.180\.0/,r=>r.fulfill({body:fs.readFileSync('/home/claude/proto/node_modules/three/'+r.request().url().split('three@0.180.0/')[1]),contentType:'text/javascript'}));await p.route(/fonts\./,r=>r.abort());
+await p.goto(`http://localhost:${port()}/scifi-rpg/index.html`);await p.waitForFunction('window.ready',null,{timeout:120000});
+for(const k of places){await p.evaluate(s=>{window.hold=1;document.getElementById('menu').hidden=true;dev.V.slide(false);dev.V.clear();window.R??=dev.V.renderer.render;dev.X.resume(s).catch(e=>console.error('SCENE '+e.stack))},fs.readFileSync(`/tmp/p_${k}.json`,'utf8'));
+  await p.waitForFunction(k=>dev.X.walking()&&dev.V.place.id===k,k,{timeout:60000});await p.clock.pauseAt(new Date(await p.evaluate(()=>Date.now())+3000));
+  const run=async ms=>{for(let t=0;t<ms;t+=50){await p.clock.runFor(50);await p.evaluate(()=>{const V=dev.V;V.renderer.render=()=>{};V.draw();dev.tick();V.renderer.render=R})}};await run(900);await p.evaluate(()=>dev.V.draw());await p.screenshot({path:`shots/rm_${k}_0.png`,timeout:90000});
+  const cams=(process.argv[5]||'').split(';').filter(Boolean);let i=0;for(const q of cams){const[x,y,yaw,d,l,pi]=q.split(',').map(Number);await p.evaluate(([x,y,yaw,d,l,pi])=>{const V=dev.V;V.shot(V.pos(x,y).clone(),yaw*Math.PI/180,d,pi??.1,l??1.3);V.cut()},[x,y,yaw,d,l,pi]);await run(200);await p.evaluate(()=>dev.V.draw());await p.screenshot({path:`shots/rm_${k}_${++i}.png`,timeout:90000})}
+  console.log(k,await p.evaluate(()=>JSON.stringify(dev.V.renderer.info.render)));await p.clock.resume()}
+await b.close();srv.close();process.exit(0)

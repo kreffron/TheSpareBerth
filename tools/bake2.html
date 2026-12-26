@@ -1,0 +1,58 @@
+<script type="importmap">{"imports":{"three":"/proto/node_modules/three/build/three.module.js","three/addons/":"/proto/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Takes motions off a Meshy character and writes them the way moves.json keeps them, for both kinds of body.
+import * as T from 'three';import{FBXLoader}from'three/addons/loaders/FBXLoader.js';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+const q=new URLSearchParams(location.search),fbx=q.get('file').startsWith('mix/'),G=fbx?await new FBXLoader().loadAsync('/assets/'+q.get('file')+'.fbx'):await new GLTFLoader().loadAsync('/assets/meshy/'+q.get('file')+'.glb'),root=fbx?G:G.scene,C=JSON.parse(q.get('clips'));root.traverse(o=>{o.name=o.name.replace(/^mixamorig:?/,'')});const RE={Spine:'Spine2',Spine01:'Spine1',Spine02:'Spine',neck:'Neck'};let alt=false;root.traverse(o=>{if(o.name==='Spine01')alt=true});if(alt)root.traverse(o=>{o.name=RE[o.name]||o.name});
+for(const a of G.animations)for(const t of a.tracks){let[n,k]=t.name.split('.');n=n.replace(/^mixamorig:?/,'');if(alt)n=RE[n]||n;t.name=n+'.'+k}
+const at=n=>root.getObjectByName(n),wq=o=>o.getWorldQuaternion(new T.Quaternion()),wp=o=>o.getWorldPosition(new T.Vector3());root.updateMatrixWorld(true);
+// the sewn-in pose is the rest pose
+root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.pose()});root.updateMatrixWorld(true);
+const M=await(await fetch('/scifi-rpg/assets/moves.json')).json(),B=M.rigs.b.bones,A17=M.rigs.a.bones,A={},V=(x,y,z)=>new T.Vector3(x,y,z).normalize(),Q=(a,b)=>new T.Quaternion().setFromUnitVectors(a,b);
+const par={Spine:'Hips',Spine1:'Spine',Spine2:'Spine1',Neck:'Spine2',Head:'Neck'};for(const[s,k]of[['Left',1],['Right',-1]]){Object.assign(par,{[s+'Shoulder']:'Spine2',[s+'Arm']:s+'Shoulder',[s+'ForeArm']:s+'Arm',[s+'Hand']:s+'ForeArm',[s+'UpLeg']:'Hips',[s+'Leg']:s+'UpLeg',[s+'Foot']:s+'Leg'});const d=(a,b)=>Q(wp(at(b)).sub(wp(at(a))).normalize(),new T.Vector3(k,0,0));A[s+'Arm']=d(s+'Arm',s+'ForeArm');A[s+'ForeArm']=A[s+'Hand']=d(s+'ForeArm',s+'Hand')}
+const inv={};for(const n of B)inv[n]=(A[n]?.clone()||new T.Quaternion()).multiply(wq(at(n))).invert();const h0=wp(at('Hips'));
+const map17={Hips:'Hips',Spine:'Spine',Chest:'Spine2',Neck:'Neck',Head:'Head'},par17={Spine:'Hips',Chest:'Spine',Neck:'Chest',Head:'Neck'},X17={};for(const[s,p,k]of[['L','Left',1],['R','Right',-1]]){Object.assign(map17,{['UpperArm_'+s]:p+'Arm',['LowerArm_'+s]:p+'ForeArm',['Hand_'+s]:p+'Hand',['UpperLeg_'+s]:p+'UpLeg',['LowerLeg_'+s]:p+'Leg',['Foot_'+s]:p+'Foot'});Object.assign(par17,{['UpperArm_'+s]:'Chest',['LowerArm_'+s]:'UpperArm_'+s,['Hand_'+s]:'LowerArm_'+s,['UpperLeg_'+s]:'Hips',['LowerLeg_'+s]:'UpperLeg_'+s,['Foot_'+s]:'LowerLeg_'+s});X17['UpperArm_'+s]=Q(V(.2*k,-.23,0),V(k,0,0));X17['LowerArm_'+s]=X17['Hand_'+s]=Q(V(.17*k,-.2,0),V(k,0,0))}
+
+// Arms (and backs) placed by hand. Directions are the way the chest is facing: x out from the middle of the body, y up, z forward.
+const basis=(k,f,pn)=>{const F=new T.Vector3(f[0]*k,f[1],f[2]).normalize(),P=new T.Vector3(pn[0]*k,pn[1],pn[2]);P.addScaledVector(F,-P.dot(F)).normalize();const X=F.clone().multiplyScalar(k),Yy=P.clone().negate(),Z=new T.Vector3().crossVectors(X,Yy);return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X,Yy,Z))};
+const aim=(k,u)=>Q(new T.Vector3(k,0,0),new T.Vector3(u[0]*k,u[1],u[2]).normalize());
+let LEVEL=false;const level=q=>{const f=new T.Vector3(0,0,1).applyQuaternion(q);return new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.atan2(f.x,f.z))};
+function arm(W,s,u,f,palm,w=1,hand){const k=s==='Left'?1:-1,C=LEVEL?level(W.Spine2):W.Spine2,mix=(n,q)=>W[n]=W[n].clone().slerp(C.clone().multiply(q),w);mix(s+'Arm',aim(k,u));mix(s+'ForeArm',basis(k,f,palm));mix(s+'Hand',basis(k,hand||f,palm))}
+const UP=['Spine','Spine1','Spine2','Neck','Head','LeftShoulder','RightShoulder','LeftArm','RightArm','LeftForeArm','RightForeArm','LeftHand','RightHand'];
+function bend(W,x,y=0,z=0,head=1){['Spine','Spine1','Spine2'].forEach((n,i)=>{const q=new T.Quaternion().setFromEuler(new T.Euler(x/3,y/3,z/3));for(const m of UP.slice(i))W[m]=q.clone().multiply(W[m])});const h=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),x*(head-1));W.Head=h.multiply(W.Head)}
+const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},sin=(s,per,ph=0)=>Math.sin((s/per+ph)*Math.PI*2);
+const HAND={
+ sweep(W,s,L){const k=sin(s,L);bend(W,.24,.42*k,0,1.2);arm(W,'Right',[.02,-.78,.58],[-.42,.62,.62],[-1,0,.3]);arm(W,'Left',[.1,-.9,.35],[-.34,-.3,.9],[-.7,0,-.6])},
+ squeeze(W,s,L){const o=.5+.5*sin(s,L/2),b=.05*sin(s,L);bend(W,-.04,.12*sin(s,L),b,1);for(const a of['Left','Right'])arm(W,a,[.16+.26*o,-.9,.34],[-.42+.5*o,.3,.86],[-1,0,0],1,[-.1+.2*o,.25,.95])},
+ doze(W,s,L){bend(W,.62+.02*sin(s,L),0,0,.8)},
+ abed(W,s,L){bend(W,1.12+.02*sin(s,L),0,0,1.25);LEVEL=true;for(const a of['Left','Right'])arm(W,a,[.12,-.8,.5],[-.42,-.32,.85],[0,-1,.2]);LEVEL=false},
+ read(W,s,L){bend(W,.06+.01*sin(s,L),0,0,5.5);for(const a of['Left','Right'])arm(W,a,[.04,-.93,.34],[-.12,.42,.9],[-.45,.75,-.35],1,[-.1,.5,.85])},
+ give(W,s){const w=ease(.05,.5,s)*(1-ease(1.6,2.1,s));bend(W,.1*w);arm(W,'Right',[.08,-.82,.55],[-.12,.12,1],[-.25,1,.1],w)},
+ think(W,s,L){const w=ease(0,.45,s)*(1-ease(L-.5,L,s));bend(W,.05*w,0,0,2);arm(W,'Left',[.12,-.95,.3],[-.95,.05,.42],[0,-.6,-1],w);arm(W,'Right',[.02,-.8,.6],[-.18,.95,.12],[-.3,0,-1],w,[-.15,.9,-.1])},
+ laugh(W,s,L){const w=ease(0,.25,s)*(1-ease(L-.6,L,s));bend(W,w*(-.12+.05*sin(s,.23)+.22*ease(.8,1.3,s)),0,0,1.3);arm(W,'Right',[.2,-.9,.3],[-.88,-.02,.5],[0,0,-1],w)},
+ weep(W,s,L){bend(W,.24+.03*sin(s,L/4),0,0,1.9);for(const a of['Left','Right'])arm(W,a,[-.05,-.78,.6],[-.34,.93,.02],[-.1,0,-1],1,[-.28,.95,.1])},
+ shrug(W,s){const w=ease(.05,.4,s)*(1-ease(.9,1.4,s));W.Head=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),.14*w).multiply(W.Head);for(const a of['Left','Right'])arm(W,a,[.3,-.9,.12],[.62,.28,.72],[0,1,.15],w)},
+ pray(W,s,L){bend(W,.12+.02*sin(s,L),0,0,1.7);for(const a of['Left','Right'])arm(W,a,[-.02,-.86,.5],[-.6,.55,.6],[-1,0,.1],1,[-.12,.9,.42])},
+ salute(W,s){const w=ease(.05,.4,s)*(1-ease(1.7,2.15,s));arm(W,'Right',[.86,-.1,.42],[-.72,.62,.12],[-.25,-.7,.5],w,[-.8,.52,.1])},
+ clap(W,s){const c=.5+.5*sin(s,.42);for(const a of['Left','Right'])arm(W,a,[.12+.06*c,-.8,.55],[-.62+.3*c,.32,.72],[-1,a==='Left'?.35:-.1,0],1,[-.2+.15*c,.5,.85])},
+ cheer(W,s){const c=sin(s,.55);bend(W,-.08,0,.04*sin(s,1.1),1);arm(W,'Right',[.55,.75+.1*c,.25],[-.05,1,.12+.2*c],[0,0,1]);arm(W,'Left',[.55,.7-.1*c,.25],[-.05,1,.12-.2*c],[0,0,1])},
+ bow(W,s){const w=ease(.05,.7,s)*(1-ease(1.35,2.1,s));bend(W,.72*w,0,0,.9);arm(W,'Right',[.1,-.85,.4],[-.92,.05,.45],[0,.2,-1],w);arm(W,'Left',[.18,-.95,-.3],[-.2,-.8,-.4],[-.4,0,-1],w*.8)},
+ grieve(W,s,L){bend(W,.16+.025*sin(s,L/2),0,0,1.9);for(const a of['Left','Right'])arm(W,a,[-.05,-.62,.78],[-.36,.93,-.12],[-.1,0,-1],1,[-.3,.95,.05])},
+ row(W,s,L){const p=s/L,pull=p<.42?ease(0,.42,p):1-ease(.45,1,p);bend(W,.42-.78*pull,0,0,.4);for(const a of['Left','Right'])arm(W,a,[.3+.35*pull,-.35-.4*pull,.88-1.1*pull],[-.12-.25*pull,.12+.25*pull,1],[0,-1,0])},
+ hug(W,s){const w=ease(0,.55,s)*(1-ease(2.7,3.2,s));bend(W,.1*w,0,0,1);arm(W,'Left',[.38,-.2,.9],[-.72,.05,.7],[-.6,0,-.8],w);arm(W,'Right',[.42,.05,.9],[-.8,.12,.6],[-.6,0,-.8],w)},
+ shake(W,s){const w=ease(0,.4,s)*(1-ease(1.6,2.1,s)),c=sin(s,.45)*ease(.4,.6,s)*(1-ease(1.4,1.6,s));bend(W,.08*w);arm(W,'Right',[.05,-.85+.06*c,.5],[-.2,.12+.16*c,.95],[-1,0,0],w)},
+ lead(W){for(const a of[0])arm(W,'Left',[.85,-.25,.45],[.1,.5,.85],[0,-.3,1],1,[.2,.3,.9]);arm(W,'Right',[.55,-.45,.72],[-.75,.02,.68],[-.5,0,-.85])},
+ follow(W){arm(W,'Right',[.85,-.25,.45],[.1,.5,.85],[0,-.8,.3],1,[.2,.3,.9]);arm(W,'Left',[.5,-.15,.85],[-.35,.3,.9],[0,-1,-.1])},
+ point(W,s){const w=ease(0,.4,s)*(1-ease(1.8,2.3,s));arm(W,'Right',[.3,-.12,.94],[-.05,.1,1],[-.4,-.9,0],w)},
+ comfort(W,s){const w=ease(0,.5,s)*(1-ease(2.4,3,s));bend(W,.1*w);arm(W,'Right',[.12,-.3,.95],[-.05,.14,1],[0,-1,-.15],w,[-.05,-.2,1])}
+};
+const mx=new T.AnimationMixer(root),r3=v=>Math.round(v*1e4)/1e4,b64=a=>{const u=new Uint8Array(Int16Array.from(a,v=>Math.max(-32767,Math.min(32767,Math.round(v*32767)))).buffer);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},rep={};
+for(const[name,o]of Object.entries(C)){const clip=(o.c?G.animations.find(a=>a.name===o.c):G.animations.slice().sort((a,b)=>b.tracks.length-a.tracks.length)[0]);if(!clip){rep[name]='missing '+o.c;continue}const act=mx.clipAction(clip);act.play();const D=clip.duration,at0=t=>{act.time=Math.min(D*.9999,Math.max(0,t));mx.update(0);root.updateMatrixWorld(true)};
+ if(o.loop){const N=Math.round(D*20),P=[];for(let f=0;f<=N;f++){at0(f/20);P.push(['Hips','Spine2','Head','LeftHand','RightHand','LeftForeArm','RightForeArm','LeftFoot','RightFoot','LeftLeg','RightLeg'].flatMap(n=>{const v=wp(at(n));if(o.drift)v.sub(wp(at('Hips')));return v.toArray()}))}const df=(a,b)=>Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0));const l=[];for(let i=1;i<N;i++)for(let j=i+o.loop*20;j<N;j++)l.push([df(P[i],P[j])+df(P[i-1],P[j-1])+df(P[i+1],P[j+1]),i/20,j/20]);l.sort((x,y)=>x[0]-y[0]);rep[name+' loops']=l.slice(0,400).filter((v,i,a)=>!a.slice(0,i).some(u=>Math.abs(u[1]-v[1])<.4&&Math.abs(u[2]-v[2])<.4)).slice(0,6).map(v=>v.map(x=>x.toFixed(2)).join('/')).join('  ')}
+ const fps=o.fps||20,a=o.from??0,b=o.to??D,times=[];const n=Math.max(1,Math.round((o.len||b-a)*fps));for(let f=0;f<=n;f++){const u=f/n;times.push(o.len?a+(b-a)*(o.sway?.5-.5*Math.cos(u*Math.PI*2):u):o.rev?b-(b-a)*u:a+(b-a)*u)}if(o.ping)for(let f=n-1;f>=0;f--)times.push(times[f]);const slow=o.slow||1;
+ // walking on the spot: take out however far they went
+ at0(a);const p0=wp(at('Hips'));at0(b);const p1=wp(at('Hips'));let HB=null;const HA=new T.Vector3();const ms=[],oa={d:0,hip:[],q:[]},ob={d:0,hip:[],q:[]};times.forEach((t,i)=>{at0(t);const W={};for(const n of B)W[n]=wq(at(n)).multiply(inv[n]);if(o.blend&&t>b-o.blend){const w=(t-(b-o.blend))/o.blend;HB=wp(at('Hips'));at0(a-(b-t));for(const n of B)W[n].slerp(wq(at(n)).multiply(inv[n]),w);at('Hips').getWorldPosition(HA);HB.lerp(HA,w)}else HB=null;LEVEL=!/bow|grieve|weep|row|pray|doze/.test(o.hand);if(o.hand)HAND[o.hand](W,i/fps*slow,(times.length-1)/fps*slow);for(const n of B)ob.q.push(...(par[n]?W[par[n]].clone().invert().multiply(W[n]):W[n]).toArray().map(r3));const w={};for(const n of A17){w[n]=W[map17[n]].clone();if(X17[n])w[n].multiply(X17[n])}for(const n of A17)oa.q.push(...(par17[n]?w[par17[n]].clone().invert().multiply(w[n]):w[n]).toArray().map(r3));
+  const p=HB||wp(at('Hips')),k=(t-a)/(b-a||1);p.x-=o.drift?p1.x*k+p0.x*(1-k)-h0.x:(o.still?p0.x-h0.x:0);p.z-=o.drift?p1.z*k+p0.z*(1-k)-h0.z:(o.still?p0.z-h0.z:0);const h=p.sub(h0).divideScalar(h0.y).toArray().map(r3);ms.push(h[1]);oa.hip.push(...h);ob.hip.push(...h)});
+ for(const[k,c]of[['a',oa],['b',ob]]){c.d=+((times.length-1)/fps*slow).toFixed(3);c.n=c.hip.length/3;c.hip=b64(c.hip.map(v=>v/2));c.q=b64(c.q);M.rigs[k].clips[name]=c}
+ rep[name]=[D.toFixed(2),'went',[p1.x-p0.x,p1.y-p0.y,p1.z-p0.z].map(v=>(v/h0.y).toFixed(2)).join(),'height every .25s',ms.filter((_,i)=>i%5===0).map(v=>v.toFixed(2)).join(' ')].join(' ');act.stop()}
+window.REP=rep;window.OUT=JSON.stringify(M);window.done=1;
+</script>
