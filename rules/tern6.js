@@ -9,7 +9,7 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
  {f:'sp-1',at:['larder',17,9,'A door at the back, with a wreath on it'],who:[['solveig',17,10,3]],text:'You can\'t dig a grave in forty feet of ice. So Tern\'s dead are kept at the back of the Store until there\'s a thaw. There hasn\'t been one for forty years.',run:async $=>{await tell($,`There's frost on the hinges. It's very quiet in there, and there's a chair.
    solveig: Come in, come in. They don't bite.
    They're on shelves. They're wrapped up in good blankets. They've all got a card, with a name on it, and somebody's done a small drawing.
-   solveig: We say that they're waiting for spring. You can't get a spade in it, you see. My mother said, "It'll be next year." And *her* mother said it.
+   solveig: We say they're waiting for spring. You can't get a spade in it, you see. My mother said, "It'll be next year." And *her* mother said it.
    solveig: Only, there's nine on the end that I can't do. They came in with the hulls. There's nobody left who knew them.
    The cards are there. They've got a drawing each. There isn't any writing on them.
    ledger: May I?`);
@@ -21,12 +21,12 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
   {f:'sp-a',at:['strand',8,13,'The oldest hull, with a book in the wall'],run:async $=>{await tell($,`It's a log. Somebody's used it to stop a draft. The first page says THE PATIENT GRISELDA. OUT OF PELL. NINETY SOULS.`);
     await choose($,'It\'s frozen shut.',{warm:['Put it inside your coat, and wait.',`It takes an hour. It's like carrying a fish. But it opens, one page at a time, and there's a list.
       ledger: Five. There are five here who did not get off.`,{like:['ledger',1]}],
-      force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit. The names are all on the one side.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor, with Ledger. He says that it's the nicest evening that he's had for *years*.`}]})}},
+      force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit. The names are all on the one side.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor, with Ledger. He says it's the nicest evening he's had for *years*.`}]})}},
   {f:'sp-b',at:['skerry',6,8,'Old Hanne, who never forgets a hat'],who:[['hanne',7,9,-1.2]],run:async $=>{await tell($,`hanne: The one with the red hair, that was the cook. I had a dance with him. He was called… He'd got a silly name. Percival. Percival *Snow*.
     hanne: And there was a woman with a baby coat, and no baby. I never asked. I've thought about that. I ought to have asked.
     It's in her pocket. She's been carrying it since. There's a name sewn into the collar.`)}},
   {f:'sp-c',at:['hulk',12,2,'A row of lockers that nobody\'s opened'],if:'tn-hulk',run:async $=>{await tell($,`It's the *Griselda*'s spare crew kit. She must have swapped it, for coal. There are three jackets. They've all got something in the pocket.
-    There's a ticket. There's a tooth, in a twist of paper. There's a note that says, "Buy EGGS."
+    A ticket. A tooth, in a twist of paper. A note that says, "Buy EGGS."
     juno: I can't look at the eggs one.`)}},
   {f:'sp-d',at:['farlight',5,8,'The stones that haven\'t got names on'],run:async $=>{await tell($,`Three stones. They were put up for people that nobody had found. *A SAILOR. A SAILOR. A BOY.*
     cass: There's a date, sir. That's the same week. They'd made them stones, and all the time they'd *got* them. They just didn't know which was which.`)}}]},
@@ -50,7 +50,7 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
    ilse: They came up the cliff on Thursday. They'd got maps. They'd got them the wrong way up.
    pris1: Name, rank and number. That's all you'll… Is that *soup*?
    ilse: They're mine. It's fair. I won't hurt them, and I won't give them back. They eat like horses.
-   There's a chessboard on a crate. It's been carved out of ice. It's beautiful, and it's very slightly melting.
+   There's a chessboard on a crate, carved out of ice. It's beautiful, and it's very slightly melting.
    ilse: Unless somebody would like to *play* for them.
    caldis!: Oh, I say.`);
    await choose($,'She\'s already put the kettle on.',{cal:['"Caldis plays."',`caldis!: I ought to warn you, madam. I'm the best loser in the Hyades.
@@ -63,11 +63,11 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
      She looks up, for the first time.
      ilse: Who taught *you?*`],ask:['"Why d\'you want me to have it?"',`ilse: Because then I'll know what you're like.
      She moves it back, all the same.`,{like:['caldis',1]}]});if(a.id!=='take')n++;
-   await tell($,`It's an hour in. There's a puddle. The bishops are getting shorter.`);
+   await tell($,`An hour in, there's a puddle. The bishops are getting shorter.`);
    const b=await choose($,'You could win a queen. It\'d cost you all of your pawns.',{queen:['Spend the pawns.',`ilse: Yes. That's what *he* does.
      She doesn't look at Rask. She doesn't look at him quite hard.`],pawns:['Keep the pawns.',`ilse: They're only pawns.
-     You say that they'd probably put it differently.
-     One of the marines has stopped eating.`,{like:['juno',1]}],bold:['Do something that isn\'t in any of the books.','',{skill:'deception',dc:20,win:`It's a terrible move. It's so terrible that she thinks about it for eleven minutes.`,lose:`It's a terrible move. It turns out that that's all it is.`,won:'ki2-odd'}]});if(b.id==='pawns'||f($,'ki2-odd'))n++;
+     You say they'd probably put it differently.
+     One of the marines has stopped eating.`,{like:['juno',1]}],bold:['Do something that isn\'t in any of the books.','',{skill:'deception',dc:20,win:`It's a terrible move. It's so terrible that she thinks about it for thirteen minutes.`,lose:`It's a terrible move. It turns out that that's all it is.`,won:'ki2-odd'}]});if(b.id==='pawns'||f($,'ki2-odd'))n++;
    const c=await choose($,'There are nine pieces left, and most of them are just water with a hat on.',{end:['Finish it.','',{skill:'insight',dc:n>1?15:20,win:`There's nowhere for her king to go. He's sitting in the corner, in about an inch of water.
      ilse: Well.
      ilse: *Well*. Would you look at that.`,lose:`She puts out her hand to move. There's nothing there. It's gone. It's all gone. It's a wet board.
@@ -77,11 +77,11 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
      She thinks it over. It seems to be a new sort of idea.
      ilse: You can have them. They've been singing.`,{set:'ki2-draw',like:['caldis',2]}]});
    await tell($,`pris2: We can go? Can we… Would it be all right if we had the end of the soup?`);if(f($,'ki2-cal'))$.like('caldis',2);$.pay(70);$.stand('protectorate',1)}},
- {f:'ki2-3',at:['post',5,8,'Two marines, who don\'t want to go'],wait:'ki2-2',who:[['pris1',5,7,1],['pris2',6,8,-1.2]],text:$=>f($,'ki2-home')?'The two marines went back to their ship. They took Ilse\'s recipe. It was the first thing that anybody aboard had thanked Landfall for.':'The two marines haven\'t reported in. There are two new people peeling potatoes in Skerry. One of them\'s got half of a mustache.',run:async $=>{await tell($,`pris1: We've been talking, sir. It's just, they told us that they were animals. And then she gave me her *gloves*.
+ {f:'ki2-3',at:['post',5,8,'Two marines, who don\'t want to go'],wait:'ki2-2',who:[['pris1',5,7,1],['pris2',6,8,-1.2]],text:$=>f($,'ki2-home')?'The two marines went back to their ship. They took Ilse\'s recipe. It was the first thing that anybody aboard had thanked Landfall for.':'The two marines haven\'t reported in. There are two new people peeling potatoes in Skerry. One of them\'s got half of a mustache.',run:async $=>{await tell($,`pris1: We've been talking, sir. It's just, they told us they were animals. And then she gave me her *gloves*.
    pris2: If we go back, then we'll have to go up that cliff again.`);await choose($,'They\'re about nineteen. They\'ve both gone very red.',{home:['"Go back. Tell everyone about the soup."',`pris1: …Just the soup?
-     You say that you'd be surprised how far it gets.`,{set:'ki2-home',like:['cass',2]}],
+     You say you'd be surprised how far it gets.`,{set:'ki2-home',like:['cass',2]}],
      stay:['"There\'s a town down there that needs people who can lift things."',`cass: That's desertion, sir.
-     There's a pause.
+     He looks down at his boots for rather a long time.
      cass: I didn't hear it. I was doing my bootlace.`,{set:'ki2-stay',like:['neve',1]}]})}}]);
 // ---------- somebody who’s owed something ----------
 T.side('marit','Number Seventy-Two',['co-done'],[
@@ -99,25 +99,25 @@ T.side('marit','Number Seventy-Two',['co-done'],[
      neve!: Seventy-two. Kari Holm. She'd got a loose tooth.
      Marit's arm's still up. It's as though she'd forgotten what it was for.`,{set:'mr-name',like:['neve',2]}],
      let:['Don\'t do anything.',`She hits her again. Then she stops. She looks at her own hand.
-     marit: I thought that it'd be… I've been thinking about that for *five years*.
+     marit: I thought it'd be… I've been thinking about that for *five years*.
      neve!: I know. Did it help?
      marit: No!`]});
    await tell($,`marit: There's a thing. I can't lift it. It's on the Mile. I've come to ask somebody, and it might as well be *you*.`)}},
- {f:'mr-2',at:['mile',27,4,'Something under a tarpaulin, on a sledge'],who:[['marit',26,4,1.4]],text:'It was a bell. Marit had cast it herself, out of saucepans. The Mile\'s got things on it that like metal.',run:async $=>{await tell($,`It's a bell. It's not very round. It's about as high as your waist.
+ {f:'mr-2',at:['mile',27,4,'Something under a tarpaulin, on a sledge'],who:[['marit',26,4,1.4]],text:'It was a bell. Marit had cast it herself, out of saucepans. The Mile\'s got things on it that like metal.',run:async $=>{await tell($,`It's a bell, about as high as your waist. It's not very round.
    marit: It's pans. It's everybody's pans. I'm not a *bell* maker. I wanted a noise that'd carry.
-   There's writing round the rim, in very small letters. It's two hundred and six names.
+   Round the rim, in very small letters, there are two hundred and six names.
    marit: The runner's gone through the ice. I can't…
    And there's a sort of clanking. It's coming from three sides. It's old, and it's rusty, and it's spent forty years looking for scrap.`);
    await battle($,[['walker',32,7,'The Digger'],['stalker',30,2,'Grit Spreader 1'],['stalker',22,8,'Grit Spreader 2'],['drone',31,4,'Gaff Drone 1'],['stalker',24,2,'Ice Corer'],['drone',20,6,'Gaff Drone 2']],{scale:.88,goal:{type:'guard',ward:['mender',26,5,'Marit','marit'],text:'They want the bell. Marit won\'t let go of it.'}},`You wake up under the tarpaulin, with the bell. It's humming, very quietly, all by itself. Somebody's holding your hand. It's Marit. She lets go of it as soon as she notices.`);
    await tell($,`Neve's got the rope over her shoulder. She's got blood on her chin. She's already pulling.
-   marit: You're *little*. I'd thought that you'd be… In my head, you're about nine feet tall.`)}},
+   marit: You're *little*. I'd thought you'd be… In my head, you're about nine feet tall.`)}},
  {f:'mr-3',at:['farlight',15,11,'A frame, looking out over the ice'],who:[['marit',14,11,1.2]],text:$=>f($,'mr-neve')?'Neve rings the bell at Farewell Light, whenever she\'s on Tern. It takes two hundred and six pulls. Marit brings her a cup of tea at about sixty.':f($,'mr-both')?'They rang it together. They still don\'t like each other very much. They write.':'Marit rings the bell herself. You can hear it from the Mile. She says that she\'s getting used to the sound.',run:async $=>{await tell($,`It's up. It's facing the place in the sky where Corrigan used to be. You can't see anything there. You wouldn't know.
    marit: There. It wants ringing.
    She's got the rope. She's not doing anything with it.
    marit: I can't. I've come all this way. I've *made* the thing, and I can't.`);
    await choose($,'There\'s no wind at all.',{both:['"Together."',`neve!: She won't want…
      marit: Get *hold* of it, girl.
-     It's an awful noise. It's like somebody dropping a kitchen. They do it two hundred and six times. By about the thirtieth, it's the best sound that you've ever heard.`,{set:'mr-both',like:['neve',3]}],
+     It's an awful noise. It's like somebody dropping a kitchen. They do it two hundred and six times. By about the thirtieth, it's the best sound you've ever heard.`,{set:'mr-both',like:['neve',3]}],
      neve:['"Neve. You know what order they go in."',`Neve takes it. She shuts her eyes.
      neve!: One. Peter Abbot. He'd got odd socks.
      *Clang*.
@@ -145,13 +145,13 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
    await choose($,'Someone\'s handed you a fork.',{eat:['Eat a slice of every one of them.',`There's the sponge. There's a sort of a tart, made of candle. There's something with raisins in it, and they aren't raisins. There's a thing that rings when you cut it.
      You have a second helping of the third one. Nobody breathes.
      "It's a bit dry," you say.
-     It's the biggest cheer that you've ever had for *anything*.`,{set:'ck-ate',like:['juno',2]}],
+     It's the biggest cheer you've ever had for *anything*.`,{set:'ck-ate',like:['juno',2]}],
      say:['"There isn\'t any cake here, is there?"',`There's a horrible pause.
      gudrun: …No.
      gudrun: No, there isn't. There's not been any for two years. I made mine out of *plaster*.
-     dora: I thought that I was the *only one!*
+     dora: I thought I was the *only one!*
      And then somebody's crying, and somebody's got the giggles, and it's all coming out. It's about time that it did.`,{set:'ck-said',like:['cass',1]}],
-     share:['Empty your pockets onto the table.',`It's ration biscuit. It's a bit fluffy. There's enough for about a crumb each.
+     share:['Empty your pockets onto the table.',`It's ration biscuit, and a bit fluffy, and there's enough for about a crumb each.
      magnus: That's *cheating*. That's got *flour* in it!
      They cut it with a ruler.`,{set:'ck-shared',like:['juno',1]}]})}},
  {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus won, with a cake made out of ledger paper. You could still read the numbers. That was the point.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and nineteen years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.
@@ -171,10 +171,10 @@ T.side('wrong','A Light in the Wrong Place',['tn-chase'],[
    He's right. There's the big one behind you, going round. And there's another, away off on the Mile, and it's going round at just the same speed.
    cass: That's on the Teeth, sir. If you steered by that, then you'd be…
    donal: You'd be *kindling*.`)}},
- {f:'wl-2',at:['mile',31,11,'A lighthouse, made of bedsheets'],text:'It was a bedsheet, a stove and a bicycle. The Smoke had been using it to bring ships down onto the ice, so that they could be sorry about it afterwards, and sell the coal.',run:async $=>{await tell($,`It's a sheet, on a mast, with a stove behind it. There's a boy on a bicycle. He's what makes it go round.
+ {f:'wl-2',at:['mile',31,11,'A lighthouse, made of bedsheets'],text:'It was a bedsheet, a stove and a bicycle. The Smoke had been using it to bring ships down onto the ice, so that they could be sorry about it afterwards, and sell the coal.',run:async $=>{await tell($,`They've hung a sheet on a mast, with a stove behind it. A boy on a bicycle makes it all go round.
    smith2: I'm not allowed to stop.
    smoke: No more he is. Evening, all! Captain Pike. Salvage and removals.
-   She's got a very long scarf, and eleven friends.
+   She's got a very long scarf, and seven friends.
    smoke: We don't *wreck* anybody. We just put a light on. What people do about it is up to them.
    cass: Sir. There's a boat.
    There is. It's small, and it's coming in fast, and it's turning towards you.`);

@@ -66,7 +66,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Skies, light, metal and stone
 
-- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools. CC0.
+- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things. CC0.
 - **[ambientCG](https://ambientcg.com)**: Floors, rusted metal, concrete, forest ground, wood, marble, onyx, cobbles, brick, plaster, snow and ice. CC0.
 
 ## Sound

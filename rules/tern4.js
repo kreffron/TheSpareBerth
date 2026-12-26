@@ -10,10 +10,10 @@ T.side('light','The Left Half and the Right Half','tn-meet1',[
  {f:'li-1',at:['farlight',7,7,'A lighthouse keeper, facing left'],who:[['donal',6,8,-1.2],['fitz',21,8,1.2]],text:'Donal and Fitz have kept Farewell Light for thirty years. They haven\'t spoken for nine of them. Donal would like you to tell Fitz that he\'s a stubborn old goat.'.replace(/'/g,'’'),run:async $=>{await tell($,`There's a line painted down the middle of the lighthouse. It goes across the yard, and over the wood pile, and up the door.
    donal: Mind the line. You're on the right side of it. That's to say, the left. *His* is the wrong side.
    donal: We don't speak. It's nothing personal. It's nine years in March.
-   donal: You're going round there, are you? Tell him he's a stubborn old goat. And tell him that his chimney wants doing.`)}},
+   donal: You're going round there, are you? Tell him he's a stubborn old goat. And tell him his chimney wants doing.`)}},
  {f:'li-2',at:['farlight',19,10,'A lighthouse keeper, facing right'],who:[['fitz',18,10,1.2],['donal',6,8,-1.2]],text:'Fitz says that Donal knows perfectly well what he did. It was bishop to queen four.',run:async $=>{await tell($,`fitz: Did he? Did he say *old*?
    He looks delighted. Then he remembers.
-   fitz: Tell him that he knows perfectly well what he did. It was bishop to queen four, and he took his hand off it. He took his *hand* off. And then he put it back on.
+   fitz: Tell him he knows perfectly well what he did. It was bishop to queen four, and he took his hand off it. He took his *hand* off. And then he put it back on.
    fitz: Is he still coughing?`);
    await choose($,'There\'s a chessboard on the windowsill. It\'s exactly on the line. There\'s nine years of dust on it, except for one square.',{cough:['"He\'s coughing. He says that your chimney wants doing."',`fitz: He's one to talk.
      He goes in, and you can hear him moving things about. He comes out with a jar. "That's not for him," he says. "That's just a jar that I've got too much of."`,{set:'li-jar'}],
@@ -38,7 +38,7 @@ T.side('light','The Left Half and the Right Half','tn-meet1',[
    await tell($,`The *Marie* goes by, close enough to read. Somebody on the deck takes off a hat.
     donal: You've got thin.
     fitz: You've got *deaf*.`);$.pay(80);$.like('cass',1)}}]);
-T.talk('farlight','donal',11,5,.6,'Donal','li-3',chat('tdon',`donal: He moved his *rook*. In nine years, that's the best that he could come up with.`,`donal: We've painted over the line. You can still see it. We've agreed that you can't.`)).talk('farlight','fitz',13,5,-.6,'Fitz','li-3',chat('tfit',`fitz: Did you know that he sings? He's been doing it the whole time. I thought that it was the *wind*.`));
+T.talk('farlight','donal',11,5,.6,'Donal','li-3',chat('tdon',`donal: He moved his *rook*. In nine years, that's the best he could come up with.`,`donal: We've painted over the line. You can still see it. We've agreed that you can't.`)).talk('farlight','fitz',13,5,-.6,'Fitz','li-3',chat('tfit',`fitz: Did you know he sings? He's been doing it the whole time. I thought it was the *wind*.`));
 // ---------- the lemon ----------
 T.side('lemon','Tern\'s Lemon'.replace("'",'’'),['kt-lemon','tn-kettle'],[
  {f:'le-1',at:['kettle',19,2,'Gudrun, with a watering can'],who:[['gudrun',20,2,-1.2]],text:'The one lemon on Tern is ripe. Everybody\'s got an idea about who should have it. Nobody will say who.'.replace(/'/g,'’'),run:async $=>{await tell($,`gudrun: It's ripe. It's been ripe since Friday. I haven't told anyone.
@@ -48,7 +48,7 @@ T.side('lemon','Tern\'s Lemon'.replace("'",'’'),['kt-lemon','tn-kettle'],[
    await choose($,'It comes off in your hand, as if it had been waiting to be asked.',{tea:['Harald Sorley. He\'s had a cough all winter.',`ragna: A *lemon*? For Harald?
      She has to sit down on a crate. She holds it in both hands, all the way home, like a bird.`,{if:!f($,'tn-lost'),set:'le-tea',like:['cass',1]}],
      seed:['Sister Solveig. There are twelve of them. And there are pips.',`solveig: Well now. Who wants to pull a face?
-     Fourteen slices. You can nearly see through them. There's a silence, and then there's a noise like a very small riot.
+     Fourteen slices. You can nearly see through them. Twelve faces fold up like umbrellas. And then there's a noise like a very small riot.
      solveig: And we'll have those pips back, please. *All* of them. Nils. Open.`,{set:'le-seed',like:['juno',1]}],
      cass:['"Cass. Have you ever had one?"',`cass: Me? No, sir. I've read about them.
      He eats it like an apple. All of it. His whole face goes in.
@@ -75,11 +75,11 @@ T.side('bear','The Bear',['tn-houses'],[
       bear: OH. GOOD.
       It sits down so suddenly that the ice cracks.`,lose:`bear: THAT. IS. LAST CENTURY'S. SIGN. OFF.`,won:'be-kind'}],
      fight:['Get round it, and get the box.','']});
-   if(!f($,'be-kind'))await battle($,[['walker',22,12,'The Bear'],['drone',18,15,'Survey Drone 1'],['drone',25,10,'Survey Drone 2'],['stalker',24,15,'Ice Corer']],{scale:.62},`It's put you outside its circle. It's drawn a line in the snow with one foot, and you're on the other side of it. It's given you your hat back.`);
+   if(!f($,'be-kind'))await battle($,[['walker',22,12,'The Bear'],['drone',18,15,'Survey Drone 1'],['drone',25,10,'Survey Drone 2'],['stalker',24,15,'Ice Corer']],{scale:.62},`You've been put outside its circle. It's drawn a line in the snow with one foot, and you're on the other side of it. It's given you your hat back.`);
    await tell($,`There's a label on the box. "SEED POTATOES. DO NOT EAT. (THIS MEANS YOU, OLAF.)"
     ledger: They have been frozen for forty-one years. About a third of them are only asleep.`);$.set('tn-potatoes');$.loot('polecoat')}},
  {f:'be-3',at:['skerry',4,14,'Nils, on guard'],who:[['nils',5,14,-1.5]],text:'Nils didn\'t catch a bear. He\'s got forty-one rows of potatoes instead, and he\'s counting them.'.replace(/'/g,'’'),run:async $=>{await tell($,`nils: Did you get it?
-   You tell him that it isn't that sort of bear. You give him the box.
+   You tell him it isn't that sort of bear. You give him the box.
    nils: They're *stones*.
    juno: You put one in the ground, and you get ten.
    He thinks about it. You can see the whole sum go across his face, all six hundred and eleven of it.
@@ -89,16 +89,16 @@ T.side('bear','The Bear',['tn-houses'],[
 T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
  {f:'hk-1',at:['post',2,4,'Eleven hooks, with names over them'],text:'Eleven people left Post Eleven. Cass has kept their hooks. He\'d like to know that they\'re all right, and he\'d never ask.'.replace(/'/g,'’'),run:async $=>{await tell($,`LUND. FINCH. OKORO. BRISK. DAHL, twice. PEARSON. TOKAREV. WU. SMALL. ANKER.
    They've been dusted.
-   cass: I know where Lotte is. I don't like to ask about the rest of them, sir. In case they think that I'm *counting*.
+   cass: I know where Lotte is. I don't like to ask about the rest of them, sir. In case they think I'm *counting*.
    ledger: I am always counting. People get used to it. May I help?`)}},
  {f:'hk-2',goal:'Find what happened to three of them.',text:'You\'ve found three of the eleven. One\'s a wreck, one\'s a grave, and one\'s been sending him his oil.'.replace(/'/g,'’'),parts:[
   {f:'hk-a',at:['strand',26,14,'A hull, with PEARSON on the mailbox'],run:async $=>tell($,`There's a man asleep in there with his boots on. There are a lot of bottles. They've all been washed.
-    There's a patrol jacket on the back of the door. It's been brushed.
+    The patrol jacket on the back of the door's been brushed.
     You leave a biscuit on the step. When you look back, there's a hand coming out for it.`)},
   {f:'hk-b',at:['farlight',5,5,'A cairn, facing the sea'],run:async $=>tell($,`TOKAREV. SHE WENT BACK FOR THE DOG.
-    There's a collar hung on it. It's got a tag that says SERGEANT.
-    cass: She sent me a card. At midwinter. It said, "See you in the spring, if they let you out." I thought that she'd just been *busy*.`)},
-  {f:'hk-c',at:['kettle',21,12,'A drum of lamp oil, addressed to Post Eleven'],run:async $=>tell($,`There's one every month. He's always thought that they came from Supply. There's a docket. "To the lad upstairs. Keep it lit. We can see it from the yard. L."
+    There's a collar hung on it, with a tag that says SERGEANT.
+    cass: She sent me a card. At midwinter. It said, "See you in the spring, if they let you out." I thought she'd just been *busy*.`)},
+  {f:'hk-c',at:['kettle',21,12,'A drum of lamp oil, addressed to Post Eleven'],run:async $=>tell($,`There's one every month. He's always thought they came from Supply. There's a docket. "To the lad upstairs. Keep it lit. We can see it from the yard. L."
     cass: That's Sergeant Lund's writing.
     cass: That's… She *left*. She was the first one who left.`)}]},
  {f:'hk-3',at:['kettle',17,11,'A woman, filling a drum'],who:[['lund2',18,11,-1.2]],text:'Sergeant Lund left first because she knew that if she stayed, she\'d have to order him to go. She\'s sent the oil every month. She\'d like her hook back.'.replace(/'/g,'’'),run:async $=>{await tell($,`She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she *stands up*.
@@ -118,19 +118,19 @@ T.side('batch2','Number Twenty-Two',['tn-strand'],[
  {f:'ba-1',at:['mile',6,6,'Bare footprints, in the snow'],wait:'tn-kettle',text:'Somebody\'s walking about on Tern with no shoes on.'.replace(/'/g,'’'),run:async $=>{await tell($,`They're bare feet. They go off across the ice in a straight line, quite slowly, as if somebody were out for a stroll. It's thirty below.
    neve: …
    She's taken her glove off. She's put her hand in one. It's the same size as hers.
-   neve: There were forty of us. They made us so that we'd not feel the cold. I've never… I always thought that I'd got a *condition*.`)}},
+   neve: There were forty of us. They made us so that we'd not feel the cold. I've never… I always thought I'd got a *condition*.`)}},
  {f:'ba-2',at:['mile',5,14,'A man, sitting on the ice in his shirt'],who:[['sten',4,14,-1]],text:$=>f($,'ba-neve')?'Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears.':'Sten is Number Twenty-Two, of forty. He’s a postman. He says that it’s a very good job for it.',run:async $=>{await tell($,`He's about thirty. He's got red hair, and a mailbag, and he's eating snow with a spoon.
    sten: Sorry. Don't mind me. I know what it looks like. I run a bit *hot*.
    He stops. He's looking at Neve. She's got the same freckles.`);
    if(crew($,'neve')){await tell($,`neve: Behind the right ear.
      sten: …Twenty-two. You?
      neve: Forty.
-     sten: The *last* one? We thought… They told us that there'd only been thirty-nine.
+     sten: The *last* one? We thought… They told us there'd only been thirty-nine.
      sten: Did you… Did yours ever come *back*? I used to think, if I was very good…
      neve: No. Mine was a ferry pilot. She found me in a cargo lock. She gave me two names.
      sten: I got a postman. He gave me a *round*.`);$.set('ba-neve');$.like('neve',3)}else await tell($,`sten: Have you got a… No. It doesn't matter. You just reminded me of somebody who's not with you.
      He gives you a letter for Post Eleven. It's from his mum.`);
-   await tell($,`sten: Folk think that it's sad. It's not. I've got nine hundred square miles, and I can do them in my socks. There's a woman out at the eastern hulls who cries when she sees me. I bring her *seeds*.`);$.pay(70)}}]);
+   await tell($,`sten: Folk think it's sad. It's not. I've got nine hundred square miles, and I can do them in my socks. There's a woman out at the eastern hulls who cries when she sees me. I bring her *seeds*.`);$.pay(70)}}]);
 // ---------- the band ----------
 T.side('band2','The Slow One',['co-done'],[
  {f:'bd-1',at:['thing',4,7,'A bandstand, with a gap in it'],who:[['gudrun',5,8,-1.5],['birk',5,6,-1.5]],text:'The Skerry Band has got a drum, a squeezebox and half a tuba. It hasn\'t got a clarinet.'.replace(/'/g,'’'),run:async $=>{await tell($,`birk: We've got a drum, and we've got a squeezebox, and we've got half of a tuba. The other half's a stove.
@@ -152,16 +152,16 @@ T.side('band2','The Slow One',['co-done'],[
 // ---------- bonds ----------
 T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
  {f:'pa-1',at:['strand',27,10,'A man in a good coat, crying'],who:[['bond',27,9,.4]],text:'There\'s a bond clerk on the Strand with nine drawers of other people\'s debts, and no way home.'.replace(/'/g,'’'),run:async $=>{await tell($,`He's sitting on a filing cabinet. It's on a sledge.
-   bond: They've left me behind. They said that I was slowing them down. It's the *drawers*.
+   bond: They've left me behind. They said I was slowing them down. It's the *drawers*.
    bond: There's four hundred and six households in here. I've got to serve them all by Friday, or it goes on mine. I've got one of my own. It's for a piano.`);
    await choose($,'There\'s a stove going, thirty feet away, in a barrel.',{burn:['Look at the drawers. Look at the barrel.',`He looks at them as well. He looks for quite a long time.
-     bond: They'd say that I'd *lost* them.
-     You say that it's very windy.
+     bond: They'd say I'd *lost* them.
+     You say it's very windy.
      bond: It is, isn't it? It's *shocking*.`,{set:'pa-burn',like:['juno',2]}],
      cake:['"Come and have some supper."',`bond: I can't. I've got a paper on the *table*.
      But he comes. It's Ragna. She gives him the good plate. She knows just who he is.
      ragna: He's got nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},
- {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:'Four hundred and six debts went up in a barrel, and the bond clerk plays the piano at the Keel on Saturdays. He hasn\'t paid for it either.'.replace(/'/g,'’'),run:async $=>{await tell($,`There's a queue. It's very orderly. Everybody's brought something to toast.
+ {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:'Four hundred and six debts went up in a barrel, and the bond clerk plays the piano at the Keel on Saturdays. He hasn\'t paid for it either.'.replace(/'/g,'’'),run:async $=>{await tell($,`The queue's very orderly. Everybody's brought something to toast.
    bond: Sorley, H. One stove. One boat. One… I don't know what this is. It just says "hope".
    ragna: That's my *middle name*, you daft lad. Put it in.
    juno: Can I do one?
@@ -181,7 +181,7 @@ T.side('seven','Seven Places Laid',['tn-hulk'],[
      He's quiet. "And how old's this Ilse?" he says. "Ah. And she counts them, does she? Well. That's two of us, then."`,{if:any($,'ilse-true','ilse-turned'),set:'se7-ilse'}]});
    await tell($,`vane: I came here to take these people's *air*.`)}},
  {f:'se7-3',wait:'tn-relief',at:['farlight',4,6,'Seven stones'],who:[['solveig',4,5,2],['vane',3,7,.4],['una',6,5,-1.4],['eskil',7,6,-1.4]],text:'Seven stones, at Farewell Light, facing the way they were going. There\'s an eighth, with nothing on it. It\'s for sitting on.'.replace(/'/g,'’'),run:async $=>{await tell($,`It's a small crowd. Then you turn round, and it isn't. It's everybody.
-   solveig: Lord, they came a long way with their arms full, and nobody opened the door. You'll have opened it by now. We're sorry that we weren't in.
+   solveig: Lord, they came a long way with their arms full, and nobody opened the door. You'll have opened it by now. We're sorry we weren't in.
    Nobody speaks. There's the wind, and there's the big light going round.
    una: I read her name off the bow. I'd like to read the rest of them now. If that's allowed.
    vane: I'd like that.
@@ -198,8 +198,8 @@ T.side('goat','Not the Goat',['tn-meet1'],[
    eskil: He came on the first ship. Well. His *gran* did.`);
    await choose($,'The goat\'s come down to listen. It\'s got a button in its mouth. It\'s one of yours.',{look:['Have a proper look at the goat.','',{skill:'medicine',dc:18,win:`You have a proper look. You stand up again.
       "When did anybody last *milk* him?" you say.
-      There's a long, long silence.
-      eskil: …We did think that he was a bit *moody*.`,lose:`He bites you. It's a very thorough bite.`,won:'go-milk'}],
+      They all look at the goat. The goat looks at them.
+      eskil: …We did think he was a bit *moody*.`,lose:`He bites you. It's a very thorough bite.`,won:'go-milk'}],
      cass:['"Patrolman. Is there a vacancy at Post Eleven?"',`cass: There's eleven, sir!
       He finds the form. The goat eats the first copy, and he takes that as a signature.`,{if:crew($,'cass'),like:['cass',2]}],
      name:['"What\'s he called?"',`It's a dreadful thing to have asked. They look at one another.
@@ -209,19 +209,19 @@ T.side('goat','Not the Goat',['tn-meet1'],[
 T.side('green','The Green Lamp',['tn-rask'],[
  {f:'gr-1',at:['skerry',28,3,'A hull with nobody\'s lamp in it'],who:[['hanne',29,3,-1.2]],text:'Hanne Rask hasn\'t lit her lamp since her son left. She says that she\'s run out of oil.'.replace(/'/g,'’'),run:async $=>{await tell($,`She's very small. She's got Aksel's eyes, and she's sweeping the snow off a step that hasn't got any on it.
    hanne: You'll be the ones who've been up to the quarry. Is he eating?
-   You say that he's eating.
+   You say he's eating.
    hanne: I know what he did. They came round, one at a time, to not tell me.
    hanne: I'd light it. I've run out of *oil*.
    There's a full can beside the door.`)}},
  {f:'gr-2',at:['redoubt',14,13,'A green lampshade, in a sewing box'],text:$=>f($,'gr-ask')?'You asked Aksel Rask what he was hungry for. It took him most of the afternoon.':'You took Hanne her green lampshade. She put it in the window, and she didn’t light it, and she didn’t put it away.',run:async $=>{await tell($,`It's under the pincushion. He'd taken it with him. He's wrapped it in three jumpers. There's a bit of paper pinned to it, with a child's writing. "MUM'S. DO NOT BREAK. A."`);
    if(!f($,'rask-gone')){await choose($,f($,'rask-home')?'He\'s at the sink, at home, with his sleeves up. He\'s got to do all of them. There are three hundred.':'He\'s in the cell at Post Eleven. It smells of thyme.',{ask:['"What are you hungry for, Aksel?"',`He laughs. And then he doesn't.
-     rask: I wanted them to *ask* me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say that they needed me.
-     rask: And I knew that they wouldn't. I *knew* it. I'd got one in my own window.`,{set:'gr-ask',like:['neve',1]}],give:['Give it to him, and go.',`He holds it up to the light. There's a crack in it, and it's been mended, badly, by somebody who was about six.`]})}
+     rask: I wanted them to *ask* me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say they needed me.
+     rask: And I knew they wouldn't. I *knew* it. I'd got one in my own window.`,{set:'gr-ask',like:['neve',1]}],give:['Give it to him, and go.',`He holds it up to the light. There's a crack in it, and it's been mended, badly, by somebody who was about six.`]})}
    $.like('cass',1)}},
  {f:'gr-3',at:['skerry',28,3,'Hanne Rask'],who:[['hanne',29,3,-1.2]],text:$=>f($,'gr-ask')?'The green lamp’s out. It’s the first time that Hanne’s ever asked anybody for anything. She asked for her son.':'There’s a green lampshade in Hanne Rask’s window.',run:async $=>{await tell($,f($,'gr-ask')?`You tell her what he said. She goes on sweeping for a bit.
    hanne: Three winters. He was waiting for me, and I was waiting for him. We're a very *polite* family.
    She lights it. It's green, all over the snow. She looks at it. And then she licks her finger, and puts it out again.
-   hanne: There. Now go and tell him that his mother *needs* something.`:`hanne: Oh, you've brought it back.
+   hanne: There. Now go and tell him his mother *needs* something.`:`hanne: Oh, you've brought it back.
    She doesn't say what. She puts it in the window, and turns it round, so that the crack's at the back.`);$.pay(60)}}]);
 // ---------- the regatta ----------
 Object.assign(COURSES,{
@@ -234,12 +234,12 @@ import {EXTRA} from './guide.js';EXTRA.sails=$=>['mile','sails'];
 async function yachts($){const R=$.S.race||={best:{},won:{}};
   if(!f($,'sa-met')){$.set('sa-met');await tell($,`They're made out of bits of ship. They've got a runner on each side, and one at the back, and a sail that used to be somebody's curtains.
     pip: You know what this is? It's a kite that you sit on.
-    pip: We race them at Breakup. That's when the ice goes. We haven't raced for two years. Nobody's felt that they could spare the *porridge*. Go on. Steer with your feet, and lean into the wind, and if you hear a crack, then go *faster*.`);$.quest('sails',T.titles.sails,'There’s a race on Tern, when the ice breaks up. Pipaluk, Sten and Bertha the snowplow are all in it. There are three courses.')}
+    pip: We race them at Breakup. That's when the ice goes. We haven't raced for two years. Nobody's felt they could spare the *porridge*. Go on. Steer with your feet, and lean into the wind, and if you hear a crack, then go *faster*.`);$.quest('sails',T.titles.sails,'There’s a race on Tern, when the ice breaks up. Pipaluk, Sten and Bertha the snowplow are all in it. There are three courses.')}
   const pick=['bay','teeth','whole'],nx=pick.find(k=>!R.won[k]),o={};for(const k of pick){const C=COURSES[k];if(k==='teeth'&&!R.won.bay||k==='whole'&&!R.won.teeth)continue;o[k]=[`${C.name}. ${C.stake} marks to enter, ${C.purse} to win.`,'',{if:($.S.money||0)>=C.stake}]}o.no=['Not today.',''];
   const a=await choose($,nx?'The sails are slapping. Everything on the ice wants to be going somewhere.':'You\'ve won them all. Pipaluk would like another go at you.',o);if(a.id==='no')return;const C=COURSES[a.id];$.pay(-C.stake);
   const r=$.ui.race?await $.ui.race(a.id):autoRace(a.id,Math.floor($.r()*1e6),1.2);const best=R.best[a.id];if(r.time&&(!best||r.time<best))R.best[a.id]=r.time;
   if(r.place===1){const first=!R.won[a.id];R.won[a.id]=1;$.pay(C.purse);await tell($,first?{bay:`pip: You've done that before.
-     You tell her that you haven't.
+     You tell her you haven't.
      pip: Then don't tell anybody. They'll put you in the *choir*.`,teeth:`sten: That was my best sail! It was my *mum's*!
      He's laughing so much that he's had to sit down in the snow. It hisses.`,whole:`You go through the flags so fast that you take one with you. Somewhere behind you, there's a long, low, musical groan, and a crack runs down the whole of the White Mile, like a pencil line.
      "THE COUNCIL," says Bertha, coming in third, "IS *VERY* PROUD."

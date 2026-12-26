@@ -95,9 +95,69 @@ export const HOMES={
   seabed:{swim:[['f_one',8,7,1.4,3,.5,4],['f_two',20,5,1.9,3.4,.6,7],['f_one',14,13,1.6,3.4,.5,4],['f_two',25,11,2.4,2.6,.7,6],['f_manta',12,6,3.4,6,.16,1],['f_shark',22,9,4.6,9,.14,1],['f_whale',13,-8,7,17,.05,1]]},
   mere:{swim:[['f_one',5,3,-.42,2.2,.35,3],['f_two',13,6,-.4,2.4,.4,5],['f_three',21,13,-.42,2,.35,3]]},
   seedhouse:{add:[['q_shelf_small_bottles',7,.62,0,1.1,1.4],['q_shelf_small_bottles',19,.62,0,1.1,1.4],['q_book_stack_1',9,3.8,0,1.2]]}};
+// Real streets and quaysides (Poly Haven): lamps, shutters, fire escapes, and somebody's car under a sheet
+const MORE={
+  loop:[...[[2.3,5.3,3.14],[13.2,5.3,3.14],[20.6,5.3,3.14],[7.8,10.8,0],[20.4,10.8,0],[29.4,10.8,0]].map(([x,y,r])=>['s_lamp1',x,y,r,1.05]),['s_trash',5.4,1.8,.4,1.05],['s_trash2',12.2,2.7,2,1.05],['s_trash2',31.3,3,1,1.05],['s_trash',1.1,11.6,2,1.05],['s_tyre',15.3,1,.4,1.1],['s_shutter',6,.5,0,1.1,.1],['s_shutter',15,.5,0,1.1,.1],['s_shutter',19.6,.5,0,1.1,.1],['s_shutter',29,.5,0,1.1,.1],['s_shutter',3,1.5,0,1.1,2.9],['s_aircon',7.4,.52,0,1,3],['s_aircon2',13.6,.52,0,1,2.8],['s_aircon',26.6,.52,0,1,4.6],['s_aircon2',21,.52,0,1,5.2],['s_escape',17.4,.62,0,.72,3.1],['s_escape',4.6,.62,0,.72,3.1],['s_util1',13,.8,0,1.05],['s_util2',25.7,1.75,0,1.05],['s_util2',8.6,1.75,0,1.05],['s_camera',21.4,.6,0,1.2,3],['s_camera',28,.6,0,1.2,3],['s_car',18.4,13.1,1.62,.98],['s_barrier',31.6,11.6,1.2,1],['s_barrier',31.8,10.6,1.7,1],['s_boombox',11.3,3.1,.3,.8],['s_stove',26.4,2.9,0,1.1]],
+  river:[...[[3,3.4,3.14],[10.4,3.4,3.14],[17.4,3.4,3.14],[27.4,3.4,3.14],[4,11.2,0],[24.6,11.2,0]].map(([x,y,r])=>['s_lamp1',x,y,r,1.05]),['s_stove',19,11.8,0,1.15],['s_trash',8.4,1.2,0,1.05],['s_trash2',30.4,12,1,1.05],['s_util2',14,.8,0,1.05],['s_util1',26,.8,0,1.05],['s_tyre',12.2,12.3,1,1.1],['s_tyre',12.7,12.1,2,1.1],['s_shutter',5,.5,0,1.1,.1],['s_shutter',21,.5,0,1.1,.1],['s_escape',12.4,.62,0,.72,3.1],['s_aircon',18.6,.52,0,1,3],['s_barrier',31.4,8.7,1.57,1]],
+  pier:[['y_barrels',16.6,2.2,.4,.95],['y_crate1',14.2,11.7,.3,1.3],['y_crate2',5.2,12.4,1.2,1.1],['y_bucket1',7.4,3.6,0,1.1],['y_lantern',5.9,3.5,.4,1.1,1],['s_stove',20.8,8.7,0,1.15],['s_trash',24.4,2.2,0,1.05],['s_tyre',30.4,10,0,1.1],['s_boombox',9.8,1.2,3,.9]],
+  union:[['s_stove',27.8,19.6,0,1.15],['s_trash',5.8,16.7,0,1.05],['s_boombox',16.8,17.1,.4,.9],['y_crate1',29,20,.4,1.3]],
+  tunnel:[['s_rat',6,3.4,.8,2.4],['s_rat',6.4,3.7,2,2.2],['s_rat',18,7.4,4,2.4],['s_stove',30.4,7.6,0,1],['y_bucket2',27,3.4,0,1.1],['s_tyre',12.6,3.2,1,1.1]],
+  el:[['s_boombox',9.4,1.1,.2,.8]],
+  stair:[['y_barrels',2.2,9,.6,.9],['y_crate1',7.6,11.4,.4,1.4],['y_crate2',8,11.9,1.4,1.2],['y_bucket2',8.6,9.4,0,1.1],['y_lantern',10.4,8.5,.4,1.2,0],['y_chest',5.6,12.6,.7,1]],
+  strand:[['y_barrels',24.6,7.8,.5,.9],['y_crate1',11.4,4.7,.4,1.4],['y_crate2',14.2,4.6,1.2,1.2],['y_lantern',12.4,4.2,.4,1.1,1],['y_bucket1',21.6,11.3,0,1.2],['y_chest',4.2,12.3,.8,.9]],
+  door:[['y_lantern',11,9.8,.3,1.3],['y_bucket2',17,9.9,0,1.1],['y_barrels',23.4,11.8,.3,.85]],
+  cloister:[['y_door',12,.62,0,1.15],['y_lantern',10.6,.9,.3,1.2],['y_bucket1',14,.9,0,1.1]],
+  refectory:[['y_barrels',2.2,1.8,.4,.8]],
+  garden:[['y_pachira1',5,4.6,0,1.5],['y_pachira2',20.4,5.4,1,1.7],['y_calathea',10,8.6,.5,1.7],['y_anthurium',17,8.2,2,1.6],['y_calathea',22,9.4,1,1.5],['y_anthurium',4,9.4,0,1.5],['y_pachira2',8.2,2,2,1.5]],
+  seedhouse:[['y_calathea',6.6,1.4,0,1.6],['y_anthurium',24,9,1,1.6],['y_pachira1',2,11.4,0,1.4]],
+  prom:[['y_pachira2',11.4,1.3,0,1.6],['y_pachira2',18.4,1.3,2,1.6]],
+  meadow:[['y_anthurium',24,5.4,0,1.5]],
+  under:[['s_stove',14.2,6.4,0,1.1],['s_rat',9,9.6,1,2]],town:[['s_trash2',9.4,2.8,.4,1.05]]};
+// Factory fittings, office things and things from the shed (Poly Haven)
+const row=(n,xs,...r)=>xs.map(x=>[n,x,...r]),pipe=(x,y,h=4)=>Array.from({length:h},(_,i)=>['x_pipe',x,y,0,1,.1+i]);
+const LATER={
+  helm:[['z_clock',11.5,.56,0,3.2,2]],
+  loop:[['x_roll',10.4,1.5,0,1.05],['x_roll2',23.6,1.5,0,1.05],...pipe(9.1,1.56),...pipe(24.9,1.56),...pipe(18.6,.56,5),['x_manhole',14.6,8.6,.4,1.15,.01],['x_manhole',26.4,6.8,1,1.15,.01],['z_bag',11.9,2.3,.4,1.1],['z_bag',12.3,2.2,2,1],['z_bag',24.7,2.3,1,1.1],['z_bag',1.7,11.9,2,1.1],['x_barrier',31.2,12.6,1.2,1],['x_gate',14.5,14.42,0,1],['z_crate',6.2,2,.3,1.1],['z_crate',6.2,2.05,.5,1.1,.27]],
+  river:[['x_manhole',8,6.6,0,1.15,.01],['x_manhole',22.6,7,1,1.15,.01],['x_roll2',16,.5,0,1.05],['x_shut2',8,.5,0,1.1,.1],['x_shut2g',24,.5,0,1.1,.1],['z_bag',9.3,1.1,0,1.1],['z_bag',29.8,12.3,1,1.1],...pipe(19.8,.56,5)],
+  lungs:[...row('x_window',[7,15,23],.56,0,1.1,3.1),...row('x_duct',Array.from({length:26},(_,i)=>3+i*.98),.95,1.571,1.7,7),...row('x_fan',[11,19],.6,0,2.6,4.2),['z_cart',9.4,13,.2,1],['x_wrench',4.9,12.45,.5,1.2,.79],['z_oil',3.9,12.5,.6,1.3,.78],['z_gen',25.2,13.8,.3,1.15],['z_flood',18.6,6.3,.4,1.05],['v_gas',29.5,12.9,0,1.1],['v_cart',17.8,14.2,0,.9],['v_ladder',12.6,1,0,1.3],['z_rack',21,17,0,1],['z_crate',22.2,17,0,1.1]],
+  tunnel:[['z_clock',32.46,4.6,-1.571,2.2,1.9],['z_flood',13.2,8.3,2.9,1.05],['z_gen',14.4,8.4,.3,1.1],['v_ladder',9,3,.2,1.2],['z_cart',21.4,3,.1,.95],['z_rack',32.2,6.4,-1.57,.95],['v_tube',30,1.7,0,1.5,2.7]],
+  union:[['z_clock',16.5,.56,0,5,3.2],['x_bat',20.7,13.8,.4,1.3],['z_daybed',25,16.2,0,1],['z_bed',22,19.7,1.571,.95],['z_bag',31.4,13.6,.5,1.1]],
+  post:[['z_clock',9.4,.56,0,1.8,1.7],['z_rack',21.4,.95,0,1],['z_crate',20.4,1,.2,1.2],['z_crate',20.4,1,.4,1.2,.3],['v_gas',1,8.9,0,1.1]],
+  ship:[['z_clock',10.4,4.52,0,1.5,1.75],['z_oil',20.8,10.5,.4,1.3]],
+  moot:[['v_whale',13,1.05,.3,1.5],['v_shark',29.1,3.4,.6,1.9]],
+  wards:[['z_desk',28.2,3.7,3.1416,.85],['v_chem',28.8,3.7,3.1416,1,.67],['v_pens',27.6,3.65,.4,1.3,.67],['z_binder',28,3.75,3,1.2,.67],['z_rack',25.6,4.25,3.1416,1]],
+  plague:[['z_bed',15.4,13,0,1],['v_gas',9.2,10.9,0,1.1],['z_rack',10.6,1,0,1]],
+  stones:[['z_statue',15.4,2.4,0,1.25]],
+  residence:[['z_daybed',20.4,10,0,1]],
+  drive:[['z_cart',13.6,1.2,.2,1]],
+  intake:[['v_cart',10,1.4,.1,.95],['z_rack',15.4,.95,0,1],['v_mil',21.6,8.7,.4,1.1],['v_mil2',20.4,8.8,-.2,1.1]],
+  hulk:[['v_mil',1.7,4,.3,1.1],['v_mil2',2.8,4.1,-.2,1.1],['z_bed',14.6,10.8,0,.9]],
+  six:[['z_rack',20,9.95,0,1],['z_crate',18.8,10,.3,1.1]],
+  town:[['v_gas',1,11.2,0,1.1],['z_bag',26.2,6.2,.5,1.1]]};
+for(const k in LATER)MORE[k]=[...(MORE[k]||[]),...LATER[k]];
+const LAST={
+  post:[['z_desk',9,.95,0,.85],['n_radio',8.8,.9,0,1.4,.68],['n_clip',9.6,.95,.3,1.2,.68],['n_boots',2.4,8.7,.6,1.2],['n_bino',7.9,.9,.4,1.3,0]],
+  stair:[['n_buoy',24.6,10.6,.4,1.05,-.75],['n_jacket',15.4,3.6,-.4,1,.1],['n_box2',9.2,11.4,.3,1.1]],
+  strand:[['n_hat',12.3,4.6,.4,1.2,.02],['n_boots2',13.4,4.4,.3,1.2],['n_box',26.4,12.4,.4,1]],
+  pier:[['n_buoy',12.6,11.4,.3,.9],['n_jacket',7.4,.56,0,1.1,1.2],['n_jacket',8.2,.56,0,1.1,1.2],['n_tool',5.8,3.7,.4,1.2],['n_box2',21.4,8.8,.4,1.1]],
+  lungs:[['n_crane',15,10.4,0,1.35,5.4],['n_tool',5.6,12.5,-.2,1.2,0],['n_comp',28.8,5.2,1.571,1],['n_stool',6.4,13.1,0,.9],...row('n_sconce',[5,13,21,29],.56,0,1.2,2.6)],
+  tunnel:[['n_comp',19,8.4,1.571,.95],['n_broom2',32.3,3.2,-1.4,1.1],['n_pan',32,3.7,.4,1.1],['n_boots2',28.2,5.8,.4,1.2],...row('n_sconce',[5,12,19,26],2.56,0,1.2,2.2)],
+  union:[['n_broom2',31.9,9.4,-1.4,1.1],['n_pan',31.8,10,.3,1.1],['n_box',19.6,17.4,.3,1]],
+  loop:[['n_stool',10.9,3.4,0,.85],['n_box2',8.9,2.1,.3,1.1]],
+  moot:[...[9.4,10.1,10.8].map((x,i)=>[i%2?'n_boots2':'n_boots',x,12.4,3.1,1.2]),['n_broom',14.4,12.3,3,1.1],['n_pot',23.2,11.4,0,1.1]],
+  wards:[['n_scope',28.4,3.6,3.1416,1,.67],['n_clip',29,3.8,.4,1.2,.67],['n_broom',21.8,12.2,1,1.1]],
+  cloister:[['n_broom',22.4,4.6,-1.57,1.1],['n_pot',5.4,1.1,0,1.2],['n_pot',18,1.1,1,1.2]],
+  refectory:[['n_broom',6.4,10.9,.4,1.1],['n_boots',24,8.4,-1.5,1.2],['n_boots2',24,7.8,-1.5,1.2]],
+  garden:[['n_pot',3.4,3.4,0,1.3],['n_pot',22.8,3,1,1.3],['n_broom',2,8.4,1.4,1.1]],
+  farlight:[['n_boots2',9.4,2.4,0,1.2],['n_hat',5.4,8.8,.4,1.2,.02]],
+  floor:[['z_desk',20.2,10.7,3.1416,.9],['z_laptop',20.2,10.8,3.1416,.75,.71],['z_binder',20.9,10.7,3,1.2,.71],['z_rack',22,8.95,0,1]],
+  intake:[['n_comp',19.6,8.4,0,.95],['n_mil',2.2,8.6,.3,1]],
+  hulk:[['n_mil',21.4,1.2,.2,1]],crew:[['n_broom',25.9,8.6,-1,1.1],['n_box',19.2,8.6,.2,1]],drive:[['n_tool',12.4,1.2,.3,1.2],['n_comp',30.8,11,0,1]]};
+for(const k in LAST)MORE[k]=[...(MORE[k]||[]),...LAST[k]];
+for(const k in MORE){const h=HOMES[k]||={};h.add=[...(h.add||[]),...MORE[k]]}
 const TABLES=f=>Array.from({length:36*20},(_,i)=>f({x:i%36,y:Math.floor(i/36)})).filter((v,i,a)=>a.indexOf(v)===i);
 const hash=(x,y)=>{const a=Math.sin(x*12.9898+y*78.233)*43758.5453;return a-Math.floor(a)};
-export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
+export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
 export function swap(p,o){if(p.id==='chamber'&&o.n==='s_bench')return{...o,n:'s_seat',r:Math.atan2(14-o.x,8-o.y)};const l=HOMES[p.id]?.swap?.[o.n];if(!l)return o;if(typeof l==='function'){const n=l(o);return n===o.n?o:{...o,n,s:SIZE[n]||1}}const n=l[Math.floor(hash(o.x,o.y)*l.length)];return{...o,n,s:SIZE[n]||1,r:o.r==='wall'?'wall':hash(o.y,o.x)*6.3}}
 const ALIVE=/^fm_(hens|cow|goat|sheep|pig|duck)$/;
 export function lay(p,{put,stage,pos,TS,piece,anim,open}){const h=HOMES[p.id];if(!h)return;const L={},c=new T.Vector3(),ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);stage.updateMatrixWorld(true);

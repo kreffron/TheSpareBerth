@@ -27,7 +27,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
   {f:'au-w1',at:['lantern',8,6,'Wick, about a machine'],run:async $=>{await tell($,`wick: Is he a *what?*
      wick: He came down here with that hat on, and I said, "You'll want a lamp, love," and he said, "I have one built in." And then he took mine. So as not to hurt my feelings. You show me the shelf that you buy *that* off.`)}},
   {f:'au-w2',at:['thirteen',15,8,'Nan Orla, about a machine'],if:'om-thirteen',run:async $=>{await tell($,`orla: He asked me how to spell my mother. Nobody's done that. Two hundred years, and they've all just *guessed*.
-     orla: He's got a mark on his arm for every one of us that he couldn't find. He does it with a nail. I've told him that it'll go septic.`)}},
+     orla: He's got a mark on his arm for every one of us that he couldn't find. He does it with a nail. I've told him it'll go septic.`)}},
   {f:'au-w3',at:['terrace',14,12,'Farid, about a machine'],run:async $=>{await tell($,`farid: I don't hold with machines. It was a machine that shut the rain off.
      farid: …He sits with me on Tuesdays. For the Rs. He doesn't say anything. When it gets to Parisa, he turns his light down.
      farid: I'll come. I'm not wearing a tie.`)}},
@@ -35,31 +35,31 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      hale: He sent me a birthday card. It was on the right *day*. I'd only written it down once, on a form, in the box marked "Other."
      He's already got his coat.`)}}]},
  {f:'au-3',at:['moot',13,2,'The hearing'],who:[['invoice',12,2,.6],['nasrin',14,2,0],['farid',10,4,.4]],text:$=>f($,'au-stay')?'Invoice lost. Then she asked if there were any vacancies. She\'s doing the valley\'s books, and she\'s got a hat.':f($,'au-free')?'The barn found that Ledger isn\'t property. It took four minutes. Three of them were about the biscuits.':'The barn found for Ledger. Meliora sent some men to appeal. They\'ve gone home.',run:async $=>{await tell($,`It's full. They've all brought their knitting.
-   nasrin: Right. This one says that he's a *thing*. That one says that he isn't. Has anybody got a thing at home that remembers their birthday?
+   nasrin: Right. This one says he's a *thing*. That one says he isn't. Has anybody got a thing at home that remembers their birthday?
    There's a mutter. Somebody's got a clock that does.
    invoice: I shall ask only one question. Unit Forty. If I open your casing, what shall I find?
    ledger!: Four thousand, one hundred and eighteen people. And a button.`);
-   const a=await choose($,'It\'s your turn. Invoice has got her pencil up.',{turn:['"Invoice. If I open *yours?*"','',{skill:'insight',dc:16,win:`She doesn't answer. It's the first time that she's needed more than a second for anything.
+   const a=await choose($,'It\'s your turn. Invoice has got her pencil up.',{turn:['"Invoice. If I open *yours?*"','',{skill:'insight',dc:16,win:`She doesn't answer. It's the first time she's needed more than a second for anything.
      invoice: I counted the steps, coming down. Nobody had asked me to. There are two hundred and nine.
      invoice: I had not put that on the *form*.
      ledger!: There are eleven that are not really there. I will show you.`,lose:`invoice: A warranty card.
      But her pencil's stopped moving.`,won:'au-stay'}],
      price:['Put the price on the table. In coins.',`nasrin: What's that for?
      You say that if he's a thing, then you've just bought him. And you'd like to give him to himself.
-     There's a silence. And then there's quite a lot of noise. Somebody's thrown their knitting.
+     The noise starts at the back, and it gets to the front quite quickly. Somebody's thrown their knitting.
      ledger!: I… May I have the *receipt*?`,{if:($.S.money||0)>=60,set:['au-free','au-bought'],like:['ledger',4]}],
      names:['"Ledger. Read them the names."',`ledger!: There are four thousand, one hundred and eighteen.
      nasrin: We've got all night.
      He gets as far as the Cs. By then, Invoice has put her pencil away.`,{set:'au-free',like:['ledger',3]}]});
    if(f($,'au-bought'))$.S.money-=60;
-   if(!any($,'au-stay','au-free')){await tell($,`nasrin: All those who think that he's a person, say aye. All those who think that he's a kettle…
+   if(!any($,'au-stay','au-free')){await tell($,`nasrin: All those who think he's a person, say aye. All those who think he's a kettle…
      AYE, says the barn.
      And the doors come open, all at once, and it's mint green out there.
      invoice: I did not send for them. I would like that noted.`);
      await battle($,[['enforcer',22,8,'Clearance Sergeant'],['trooper',20,10,'Clearance Hand 1'],['trooper',24,8,'Clearance Hand 2'],['gunner',23,6,'Clearance Gunner'],['burner',19,8,'Clearance Burner'],['drone',16,11,'Office Drone']],{scale:.76},`You wake up on a hay bale. Forty people are arguing about whether you're dead. "He's *breathing*," says Ledger. "I have been counting."`);
      await tell($,`invoice: That was not in the procedure. I shall be writing a very *stiff* letter.`)}
    else if(f($,'au-stay'))await tell($,`invoice: I find for the… I find that I do not have a box for this.
-     She takes the form. She folds it, very neatly, into a small paper hat. You don't think that she'd known that she was going to.
+     She takes the form. She folds it, very neatly, into a small paper hat. You don't think she'd known that she was going to.
      invoice: Is there a vacancy?`);$.pay(90);$.like('ledger',1)}}]);
 O2.talk('moot','invoice',22,3,-1.2,'Invoice, doing the books','au-stay',chat('xinv',`invoice: You have eleven years of receipts here in a *boot*.`,`invoice: Somebody has given me a biscuit. I do not eat. I have filed it under B.`,`invoice: Unit Forty says that I will find that I like something, sooner or later. I am keeping a list of what it is not.`));
 // ---------- a lesson in hiding ----------
@@ -98,7 +98,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
    if(n>=3){$.set('hd-win');await tell($,`They come through. They're very close. One of them stops for a sandwich.
      "There's soup," says somebody.
      "It's *horrible*," says somebody else.
-     They go off after it. It's eleven minutes before anybody breathes. And then a tree says, "Can we do it *again?*"
+     They go off after it. It's thirteen minutes before anybody breathes. And then a tree says, "Can we do it *again?*"
      neve!: …
      Neve's sat down on the floor. She's got both her hands over her mouth. She isn't upset. It just takes you a minute to see it.
      neve!: Nobody got found. *Nobody got found!*`);$.like('neve',4)}
@@ -120,18 +120,18 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done'),[
      off:['"He doesn\'t have to."',`caldis!: No. I don't, do I?
      He thinks about it. It's a new thing, not having to. He turns it over.
      caldis!: What sort of cake?`,{like:['caldis',2]}]})}},
- {f:'cs-2',at:['moot',12,6,'The first case: a wall'],who:[['tully',11,6,1.4],['perrin',14,6,-1.4],['nasrin',15,3,0]],text:'You divided a wall between a brother and a sister who\'ve each been moving it in the night for eleven years.',run:async $=>{await tell($,`tully: She moves it.
+ {f:'cs-2',at:['moot',12,6,'The first case: a wall'],who:[['tully',11,6,1.4],['perrin',14,6,-1.4],['nasrin',15,3,0]],text:'You divided a wall between a brother and a sister who\'ve each been moving it in the night for twelve years.',run:async $=>{await tell($,`tully: She moves it.
    perrin: *He* moves it.
    nasrin: It's gone forty feet. It's in the pond.
    caldis!: Which of you started?
    They both point. They've got the same finger.`);
    await choose($,'Caldis leans over. "What would you do?" he says, behind his hand.',{swap:['"Swap houses."',`There's a terrible pause.
      tully: Mine's got the good *stove*.
-     perrin: You said that it was *broken*!
+     perrin: You said it was *broken*!
      They go off, shouting. By the evening, they've had supper in both.`,{set:'cs-swap'}],
      mend:['"Mend it together. In daylight."',`perrin: I'd have to *see* him.
      caldis!: Yes. That's the sentence.`,{like:['caldis',1]}],
-     take:['"Take it down."',`They look at each other. You don't think that it had ever come up.
+     take:['"Take it down."',`They look at each other. You don't think it had ever come up.
      tully: Where'd I put my *cup?*`,{like:['neve',1]}]})}},
  {f:'cs-3',at:['moot',10,8,'The second case: a rabbit'],who:[['lindy',9,8,1.3],['nasrin',15,3,0]],text:'A rabbit called Admiral ate a prize marrow. He\'s been bound over to keep the peace.',run:async $=>{await tell($,`lindy: He didn't *mean* to.
    The accused is in a bucket. He's very large. He's still chewing.
@@ -141,7 +141,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done'),[
    await choose($,'Lindy\'s about seven. Her chin\'s going.',{serve:['"Community service. He can eat the weeds on row nine."',`lindy: He'd *love* that.
      caldis!: He isn't *supposed* to love it. …Very well. He may love it a little.`],
      truth:['"What did it taste like?"',`lindy: I don't know! I only had a *bit!*
-     There's a silence. It goes on for some time.
+     The whole valley's got its hand over its mouth. So has the plaintiff. So, a moment later, has the judge.
      caldis!: The court will take a very short recess, so that it can laugh.`,{like:['caldis',1]}]})}},
  {f:'cs-4',at:['moot',18,8,'The third case'],who:[['gosse',18,7,.2],['vera',20,8,-1.5],['nasrin',15,3,.6]],text:$=>f($,'cs-tell')?'Old Gosse stood up at the reading of the names, and he said what he\'d done. Vera Sands held the page for him.':f($,'cs-water')?'Old Gosse carries Vera\'s water. He\'ll do it every day until one of them dies. He asked if he could.':'You sent Old Gosse away from the valley. He went. Vera Sands watched him go, and she didn\'t look any lighter.',run:async $=>{await tell($,`Nobody's knitting.
    gosse: I'd like to be tried, please.
@@ -180,7 +180,7 @@ O2.side('eel','The One That Got Everybody\'s Hat',['bo-done'],[
    juno: You've got a sea monster.
    len: Lake.`)}},
  {f:'ee-2',goal:'Three people have seen the thing in the mere up close. Find out what it wants.',need:3,text:'It only takes things that are loose. It leaves the living alone. And it hums while it does it.',parts:[
-  {f:'ee-a',at:['mere',12,9,'A raft, with a bite out of it'],run:async $=>{await tell($,`It's a perfectly round bite. There aren't any tooth marks. It's *polished*.`);await choose($,'You put your hand in the hole. The edge is as smooth as a cup.',{eng:['It isn\'t a bite.','',{skill:'engineering',dc:14,win:`It's an intake. It's a meter across. Somebody built it, to go up something exactly that wide.
+  {f:'ee-a',at:['mere',12,9,'A raft, with a bite out of it'],run:async $=>{await tell($,`It's a perfectly round bite. There aren't any tooth marks. It's *polished*.`);await choose($,'You put your hand in the hole. The edge is as smooth as a cup.',{eng:['It isn\'t a bite.','',{skill:'engineering',dc:14,win:`It's an intake, a meter across. Somebody built it, to go up something exactly that wide.
       tomas: That's a *main!* That's the width of a rain main!`,lose:`It's a very neat monster.`,won:'ee-pipe'}],hat:['There\'s a hat in it.',`It's a good hat. It's been washed.`]})}},
   {f:'ee-b',at:['mere',25,11,'A row of hats, drying on a branch'],run:async $=>{await tell($,`There are thirteen of them. They're in order of size. Somebody's pegged them out.
     neve: That's… Monsters don't do *laundry*.`)}},
@@ -193,11 +193,11 @@ O2.side('eel','The One That Got Everybody\'s Hat',['bo-done'],[
    "Stand clear!" says somebody in mint green. "That's *salvage!*"`);
    await battle($,[['enforcer',15,11,'Clearance Whaler'],['gunner',6,3,'Clearance Gunner'],['trooper',11,8,'Clearance Hand 1'],['trooper',9,6,'Clearance Hand 2'],['drone',7,6,'Net Drone 1'],['drone',4,5,'Net Drone 2']],{scale:.82,goal:{type:'guard',ward:['walker',5,5,'Unit Three','eel'],text:'They want to cut Unit Three up for parts. Keep them off it.'}},`You wake up in something wet and round, and you're being very carefully *brushed*. It puts you down on the bank. It's done behind your ears.`);
    await tell($,`They've gone. It's stopped humming. It puts its great round head down on the bank, next to Len, and it opens.
-   There's a small brass tray inside. There's a net on it, folded. There's a pipe, and a set of teeth, and a ring.
+   Inside there's a small brass tray, and on it there's a net, folded, and a pipe, and a set of teeth, and a ring.
    len: …
    He puts it on. He turns it round, twice.
    eel: *All clear?*
-   It's the first time that it's gone up at the end.`);
+   It's the first time it's gone up at the end.`);
    await choose($,'Nobody\'s told it anything for two hundred years.',{work:['"No. There\'s lots to do. Would you like to?"',`It thinks about it. All the brushes go round at once.
      It goes down the main like a letter through a door. In a minute or two, every tap in the valley starts to sing.`,{set:'ee-work',like:['tomas',2]}],
      rest:['"All clear. You did it. You can stop now."',`eel: *All clear.*

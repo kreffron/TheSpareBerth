@@ -6,7 +6,7 @@ import {S3} from './ring.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[['kidr',15,8,-1],['kidr2',12,8,1],['larka',22,8,-1.5],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],goal:'You\'ve come up in a field. There\'s grass. There\'s a girl, on a pony.',run:async $=>{
   if(aboard($,'neve'))await must($,'neve','Neve\'s come up beside you. She\'s stopped with one foot still on the ladder.');
-  await tell($,`There's a lake, and a hill. The far side of the ring goes over the top of it like a bridge. It's the most beautiful place that you've seen in a year.
+  await tell($,`There's a lake, and a hill. The far side of the ring goes over the top of it like a bridge. It's the most beautiful place you've seen in a year.
    There are thirty children. They've all got red hair.
    neve: Oh.
    kidr: You're not *staff*.
@@ -28,7 +28,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      larka: I named that one. It wasn't in the budget. I wasn't supposed to *name* things.
      She puts her keys down on the grass. She walks off, over the hill. She's still got her good shoes on.`,{set:'sc-larka',like:['neve',2]}]});
   await battle($,[['enforcer',24,10,'Masked Handler'],['trooper',23,6,'Masked Groom 1'],['trooper',25,13,'Masked Groom 2'],['rogue',20,14,'Masked Catcher'],['spotter',27,8,'Masked Matron'],['gunner',26,5,'Masked Marksman'],['mender',28,11,'Masked School Nurse']],{scale:f($,'fo2-list')?.66:.74,goal:{type:'guard',ward:['mender',13,8,'A girl on a pony','kid'],text:'They\'ve come for the children. Keep them off the girl on the pony.'}},`You wake up in long grass. There's a pony, breathing on you. There are thirty children, sitting round in a circle. "He's *up*," says the one with the clipboard. He ticks something.`);
-  if(f($,'fo2-list','fo2-3'))await tell($,`There's a shout from the lake. There's a boat coming across it. There are eleven people in it, and they've all got red hair, and a spade each.
+  if(f($,'fo2-list','fo2-3'))await tell($,`Somebody shouts from the lake. There's a boat coming across it. There are fourteen people in it, and they've all got red hair, and a spade each.
     k11: That's *us!* There's a list! We've got a list!
     neve: You're *late!*
     k30: We stopped for chips!`),$.like('neve',2);
@@ -36,11 +36,11 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    neve: I dunno. You decide. It's horrible. You'll love it.
    The gate at the end of the field has been locked for twenty years. The girl rides up to it. She gives it a kick.`);$.pay(80)}},
 {f:'a3-lanes',id:'tank2',at:['lanes',13,8,'A model of everywhere'],who:[['wilf',17,6,-1.2]],goal:'Go through the gate, into the Lane Hall. That\'s where all of the power\'s going.',run:async $=>{
-  await tell($,`It's round. It's as big as a cathedral. And in the middle of it, turning, there's *everywhere*.
+  await tell($,`The room's round, and as big as a cathedral. And in the middle of it, turning, there's *everywhere*.
    Every star in the Hyades is a little brass ball. There are wires of light, going from one to the next. They're the lanes. There ought to be forty-one. You can count nineteen.
    While you're looking, one of them goes out. It makes a very small noise, like somebody blowing on a candle.
    wilf: You *came!* I'm Wilf! I brought you some tea. It's cold. It was hot when I set off.`);
-  await tell($,`tomas: It isn't us. I thought that it'd be us. I thought that she was closing them. Look at the needle. It's all coming from the *other end*.
+  await tell($,`tomas: It isn't us. I thought it'd be us. I thought she was closing them. Look at the needle. It's all coming from the *other end*.
    ledger: Earth is closing the lanes. We knew this. It was on page one.
    tomas: Yes. But look at what *she's* doing. Look where the power's going. It's all of it, it's the whole city, it's going down one wire. She's holding one of them *open*.
    There's one wire that's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that somebody's cut in the wall.
@@ -50,7 +50,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     long:['"How long can it hold?"',`tomas: At this rate? Till the ring comes apart. About three hours.
      tomas: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be *asked*.
      wilf: Um. I'm Control. I could ask you?`,{set:'la-tomas',like:['tomas',3]}]});
-  if($.ui.bells||1)await tell($,`There's a click. It's every speaker on the ring.
+  if($.ui.bells||1)await tell($,`Every speaker on the ring clicks, all at once.
    slade: *The Resident has ordered the last lane to be cut, for the good of all. Lane Hall staff will stand aside.*
    wilf: She *hasn't*. I'd have it in the book.
    wilf: I'm the Lane Hall staff.
@@ -60,7 +60,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    wilf: And they *did*. For about a second.`);$.pay(90)}},
 {f:'a3-door',id:'mat',at:['residence',5,7,'A mat, a bell, and eleven weeks of milk'],goal:'There\'s a plain little door, at the back of the Lane Hall. Ring the bell.',run:async $=>{
   if(aboard($,'caldis'))await must($,'caldis','Caldis has straightened his cuffs. He\'s written to her every week for a year. He\'s never seen her kitchen.');
-  await tell($,`It isn't grand. You'd thought that it would be grand. It's a hall, with a bicycle in it.
+  await tell($,`It isn't grand. You'd thought it would be grand. It's a hall, with a bicycle in it.
    There are cups. They're on the stairs, and on the piano, and along the top of all the books. Every one of them's got an inch of cold tea in it.
    maren!: It's open. It's been open for eleven weeks. Nobody ever *tried* it.`);
   await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. She's about seventy. She's got a good suit on, and no shoes.
@@ -86,7 +86,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      The masks come in at every window at once.`,won:'sl-down'}],
     bluff:['"Good stance. You\'ve left the catch on."',`He looks down. He turns it over, to see. He's holding it by the wrong end, by now.
      Neve takes it out of his hand. She's very gentle about it. She might be taking a wasp off a baby.
-     neve: There isn't one, she says. Not on this sort.
+     neve: There isn't one. Not on this sort.
      slade: …Oh.
      He sits down on the bottom stair. He looks about nineteen.`,{if:known($,'w'),tag:'Known for being shrewd',lean:'w2',set:'sl-down',like:['neve',2]}],
     maren:['Look at her. "It\'s your house."',`She gets up. It takes her a while. She's got odd socks on.
@@ -108,8 +108,13 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    ledger!: "So we're shutting ourselves in. It seemed the decent thing.
    ledger!: "This isn't an order. We haven't got any more of those. It's only that a few of us thought that somebody ought to know. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
    ledger!: "Chicago. Tuesday."`);
-  await tell($,`There's a tap dripping.
-   juno: They were dying. And they said that it was the *weather*.
+  await tell($,`It's a small kitchen. For a while, all that you can hear is the tap.
+   juno!: They were dying. They were *dying*, and they said it was the weather.
+   neve!: They could've asked. Why didn't they just —
+   tomas!: You don't, though. Do you? You think that you'll get it fixed first, and then you'll mention it. I've done it with a boiler.
+   neve!: It's a *planet*, Tomas.
+   tomas!: It was quite a big boiler.
+   caldis!: Four billion people sat down and wrote us an apology for the noise. I've known a great many aristocrats. I never met one with manners like that.
    maren: I read that, and I turned the city off, and I put it all into the one lane. I thought, I can't save them, and I can't tell anybody. But I can hold the door.
    maren: I've been holding it ever since. I don't know what I'm holding it *for*.`);
   await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas: We *do*. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't *make*.
@@ -127,31 +132,41 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren: I haven't got any *shoes* on.`);if(aboard($,'moru'))await tell($,`moru!: Mine are too big. But they are warm.`)}},
 // ---------- the night before ----------
 {f:'a3-eve',id:'juno3',at:['ship',14,8,'Supper'],who:[['ilune',17,7,-1.5],['maren',10,6,1]],goal:'The Assembly will open at first bell. It\'s been a long day. Go back to the Spare Berth.',run:async $=>{
-  await tell($,`There are eleven for supper. There are nine chairs. Somebody's put a plank across two crates.
-   maren: You do this every night?
+  await tell($,`Eleven for supper, and nine chairs. Tomas has put a plank across two crates, and he's asked everybody to sit down on it at the same time.
+   maren: Do you do this every night?
    neve: When there's food.
-   caldis: And, with rather more *enthusiasm*, when there isn't.`);
-  await tell($,`juno: So what are you going to say? Tomorrow?
-   It's gone quiet. They've all been wondering. You can tell by how hard they're looking at the potatoes.
-   juno: 'Cause you'll have to say *something*. They'll all be shouting, and then they'll stop, and they'll look at you. They always do. I've noticed.`);
-  await choose($,'Nine faces, and a sheep.',{you:['"What would you say?"',`juno: Me? I'd say… My dad paid for his air till the day that he ran out of it. And the man who was selling it to him was *sorry*. They're always sorry.
+   caldis: And, with a good deal more *conversation*, when there isn't. Would you pass the — no, the other — thank you. Has anybody else noticed that the salt's in a grease tin?
+   tomas: It's a clean one.
+   caldis: It says GREASE on it, dear fellow.
+   tomas: It says that on the *outside*.`);
+  await tell($,`Nobody's mentioned tomorrow. They've talked about the potatoes, and whose turn it is to wash up, and whether a sheep can be said to have a *side* of the table. Cass has polished his spoon twice.
+   juno: All right. Is somebody going to say it, or am I?
+   ledger: I had been waiting for a suitable gap.
+   juno: They'll shout. You know they will: Vane, and Rusk, and that lot with the drum. And then they'll run out, and it'll go quiet, and three thousand people are going to turn round and look at *you*. So what are you going to say?
+   caldis: One might let the poor creature finish its —
+   juno: No, one *mightn't*. I'm not being mean. I want to know. I've got to stand next to it.
+   moru: I am thinking that the Captain does not know.
+   She's helping herself to the last potato.
+   moru: I am thinking that this is why they will be looking.`);
+  await choose($,'Nine faces, and a sheep.',{you:['"What would you say?"',`juno: Me? I'd say… My dad paid for his air till the day he ran out of it. And the man who was selling it to him was *sorry*. They're always sorry.
      juno: I'd say, whoever's got hold of it, we've all got to be able to get our hands on it as well. That's what I'd say.
      tomas: I'd vote for her.`,{set:'ev-juno',like:['juno',4]}],
     scared:['"I don\'t know. I\'m frightened."',`Nobody laughs.
      cass: So am I, sir.
-     neve: So am I. I'm always frightened. I thought that it was just the *hair*.
+     neve: So am I. I'm always frightened. I thought it was just the *hair*.
      moru: I am sixty years frightened. You put your boots on. It comes with you. It is quite small, once it is outside.`,{set:'ev-true',like:['cass',3]}],
-    thanks:['"I\'d say that I\'d had a very good crew."',`There's a silence.
+    thanks:['"I\'d say that I\'d had a very good crew."',`Cass gets very interested in his spoon.
      caldis: Now look what you've done. Tomas is *leaking*.
      tomas: It's the onions.
-     There aren't any onions.`,{set:'ev-thanks',like:['tomas',3]}]});
+     neve: There aren't any —
+     juno: Neve. It's the onions.`,{set:'ev-thanks',like:['tomas',3]}]});
   await tell($,`Much later, when it's dark, you hear somebody on the stairs. They've stopped outside your cabin. They don't knock.
-   It's only Ledger. It's going round, and it's looking in at every door, and it's counting.
+   It's only Ledger, going round, looking in at every door, and counting.
    ledger: Eleven. All present.
    ledger: I do it every night. I find that I sleep better. I do not *sleep*. But I find that I do it better.`);$.rest(true)}},
 // ---------- the Assembly ----------
 {f:'a3-session',id:'speaker',at:['chamber',14,8,'The floor of the Assembly'],who:[['speaker',14,5,0],['maren',11,6,.5],['slade',10,4,.4],['drayman',22,8,-1.5],['voll',21,11,-2],['una',7,9,1.5],['nasrin',6,11,1.6],['vane',18,4,-.4]],goal:'It\'s first bell. Go up the front steps, and into the Assembly.',run:async $=>{
-  await tell($,`It's been shut since the spring. There's a pigeon in it.
+  await tell($,`Nobody's been in since the spring, except for a pigeon.
    It was built for four hundred. There are three thousand in here. They're on the stairs, and they're in the lights. Mrs. Pruett's on the door. She's stamping *hands*.
    speaker: Order! I… Has anyone seen the *bell?*
    Moru holds something out. It's very small, and it's cracked. It used to be the Amity's.
@@ -161,12 +176,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    There's a sort of laugh.
    maren: I had a letter, and I hid it, because I thought that you'd be frightened. I expect that you will be. I ought to have let you get on with it. I'm going to read it now. And then I'm going to sit down, and I don't think that I shall get up again. Not in that chair.
    She reads it. She does it very badly. Nobody minds.`);
-  await tell($,`Nobody's shouting. That's what's so odd. You can hear three thousand people breathing. They've all noticed that they're doing it.
+  await tell($,`Nobody's shouting. That's what's so odd. You can hear three thousand people breathing. They've all noticed they're doing it.
    voll: So they cut us loose. They *cut us loose!* Then we're *free!* There's nothing to hold us!
    drayman: There's nothing to *feed* you, either. One charter. One price. I can have the lights on by Monday.
    vane: There's a flag. It meant something. It could *again*, if it told the truth. I'd carry it.
    una: Or we could just do it ourselves. Nineteen worlds, and a room. And a kettle.
-   And then they do what Juno said that they would. They stop. And they all look at you.`);
+   And then they do what Juno said they would. They stop. And they all look at you.`);
   const a=await choose($,'You\'re only the post.',{league:['"Una\'s right. Nineteen worlds, and a room. Nobody above, and nobody left out."',`una: Seconded.
      una: And I won't be chairing it. I'm *seventy*. It'll go round. It'll be Nasrin first.
      nasrin: It'll be *what?*`,{set:'end-league',like:['tomas',3]}],
@@ -183,7 +198,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`speaker: It's been moved! Those in *favor?*
    It isn't everyone. It wouldn't ever be everyone. But it starts on the left, with nineteen people who came on a mail boat. And then it goes up the stairs, and along the lights, and there are *hands*, right up into the dark, like something growing.
    ledger: I make it two thousand, two hundred and eleven. And one pigeon.
-   There's somebody who isn't counting. There's somebody who's left.`);$.pay(120)}},
+   One of them isn't counting. One of them has left.`);$.pay(120)}},
 {f:'a3-coup',id:'switch',at:['lanes',13,8,'Whoever lost'],goal:'All the lights have dipped. Somebody\'s in the Lane Hall. Run!',run:async $=>{
   const w=any($,'end-reform','end-charter');
   if(w)await tell($,`It's Voll. He's got twenty of Landfall with him, and a cutting torch. He's crying. He doesn't seem to have noticed.
@@ -220,10 +235,10 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     una!: It's only us. The others are thinking about it.`);
   const hd=top($,8);await tell($,hd==='m'&&`There's one ship that you don't know. It's black, and it's got the marks painted out. You let its captain go, once. He's flashing his lamp. It says, "SORRY." It says it four times.`,
    hd==='s'&&`They're in line. Nobody told them to be. They're all exactly the same distance apart, and nobody's cutting in.`,
-   hd==='h'&&`Every one of them's got its log open, on the common channel, for anybody to read. You didn't ask them to. "We thought that you'd want it *straight*," says somebody.`,
+   hd==='h'&&`Every one of them's got its log open, on the common channel, for anybody to read. You didn't ask them to. "We thought you'd want it *straight*," says somebody.`,
    hd==='w'&&`There's one that shouldn't be there at all. It's meant to be in dry dock. It's meant to be in *pieces*. "We told them it was a parade," says a voice. "We learned it off you."`,
-   hd==='p'&&`They're not warships. They're not anything. They're ferries, and tugs, and a thing that used to be a bus. They've all got somebody waving in the window. You think that you know every one of them by name.`,
-   hd==='d'&&`"You said that you'd deliver it," says the radio. "We thought that somebody ought to see you to the *door*."`);
+   hd==='p'&&`They're not warships. They're not anything. They're ferries, and tugs, and a thing that used to be a bus. They've all got somebody waving in the window. You think you know every one of them by name.`,
+   hd==='d'&&`"You said you'd deliver it," says the radio. "We thought somebody ought to see you to the *door*."`);
   await tell($,`tomas: It's a hundred and fifty years, for the light. It'll be about eleven *days*, for us. I'd hold on to something.
    ledger: I should like to note, for the log, that this ship was built to carry *cabbages*.
    There's a small blue star, dead ahead. It gets bigger.

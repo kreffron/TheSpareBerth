@@ -9,7 +9,7 @@ const D=(...a)=>B.door(...a);
 D('ship','stair',20,2,'Down to Brendan\'s Rest',[1,9],'br-call');D('stair','ship',0,9,'Your ship',[20,2]);
 D('stair','door',13,1,'Up the Stair',[10,15],'br-land',$=>tell($,`There are two hundred steps, and there are people sitting on most of them. They've got numbers.
   colm: You'll want to talk to me first. It's not a rule. It's just that I'm lonely.`));D('door','stair',10,16,'Down the Stair',[13,2]);
-D('door','cloister',19,1,'In through the Door',[12,13],'br-door',$=>tell($,`It's a door. It's the biggest one you've ever seen. It's as high as a ship, and it's round at the corners, and it's standing wide open.
+D('door','cloister',19,1,'In through the Door',[12,13],'br-door',$=>tell($,`You've never seen a bigger door. It's as high as a ship, and it's round at the corners, and it's standing wide open.
   There's somebody sitting in front of it.`));D('cloister','door',12,14,'Out through the Door',[19,2]);
 D('door','stones',29,7,'The Field of Bells',[1,7],'br-door');D('stones','door',0,7,'Back to the Door',[28,7]);
 D('door','orchard',29,11,'The Orchard',[1,6],'br-door');D('orchard','door',0,6,'Back to the Door',[28,11]);
@@ -17,9 +17,9 @@ D('orchard','cells',13,14,'The path to the headland',[1,6],'br-door');D('cells',
 D('cloister','refectory',0,7,'The Kitchen',[24,9],'br-door');D('refectory','cloister',25,9,'The Cloister',[1,7]);
 D('cloister','wards',23,7,'The Long Ward',[1,6],'br-door');D('wards','cloister',0,6,'The Cloister',[22,7]);
 D('cloister','library',5,0,'The Scriptorium',[1,7],'br-door');D('library','cloister',0,7,'The Cloister',[5,1]);
-D('library','undercroft',24,7,'A stair, behind a bookcase',[1,6],'br-gray0',$=>tell($,`There's a bookcase. There's a draft coming from behind it. It smells of iron, and of a very long time ago.
+D('library','undercroft',24,7,'A stair, behind a bookcase',[1,6],'br-gray0',$=>tell($,`A draft's coming from behind the bookcase. It smells of iron, and of a very long time ago.
   It isn't locked. Nothing is. There's just a card. "PLEASE ASK MORU."`));D('undercroft','library',0,6,'Up into the light',[23,7]);
-D('stair','causeway',13,15,'The Causeway, at low water',[1,6],'br-under',$=>tell($,`It's under eleven feet of sea. There's a sign. "WAIT."`));D('causeway','stair',0,6,'Back to the Stair',[12,15]);
+D('stair','causeway',13,15,'The Causeway, at low water',[1,6],'br-under',$=>tell($,`Under eleven feet of sea, there's a sign. "WAIT."`));D('causeway','stair',0,6,'Back to the Stair',[12,15]);
 D('ship','plague',19,3,'Across to the Second Wind',[1,7],$=>f($,'br-hail')&&!f($,'br-cause'));D('plague','ship',0,7,'Your ship',[20,2],'!br-cause');
 D('causeway','plague',37,7,'The Second Wind, on the sand',[1,7],'br-cause');D('plague','causeway',0,7,'Out onto the sand',[36,7],'br-cause');
 
@@ -30,7 +30,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    ledger: It is on every chart. "If lost, listen for the bell." It was put there for the first ships, and nobody has ever thought of a reason to stop.
    juno: Who rings it?
    ledger: Somebody has to get up. I have always found that *remarkable*.`);
-  await tell($,`There's a voice, after the bell. It's a warm one, and it's a bit too near the microphone.
+  await tell($,`After the bell there's a voice: a warm one, and a bit too near the microphone.
    holiday: Hello? Is this the button? This is Anselm. From Kestrel. I am on my holidays. If that is Captain, then come to dinner! And if you have any socks, please bring them, there are eleven hundred people, and it is *forty beds*.
    holiday: Four hundred beds. I am sorry. I have not slept. It is a very *nice* holiday.`);
   await choose($,'Outside, there\'s a little green world, with a great deal of gray sea on it. It\'s raining. It looks as if it had been raining since the beginning, and was enjoying it.',{letter:['"The mark on the letter. It\'s theirs."',`ledger: A ship, with a cross on the sail. Yes. If there is a key to it, then it is here. I believe that somebody has been *keeping* it for us.`],
@@ -69,7 +69,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    She does nothing. It takes her a while. She does it beautifully.
    moru: That is all. The hard part is *sitting*.`);
   await choose($,'There isn\'t a lock on it. There isn\'t a handle. There\'s a hinge as thick as your body, and somebody\'s oiled it, every day, for a very long time.',{shut:['"Does it shut?"',`moru: Yes.
-     It's the shortest thing that she's said. She's looking at the hinge.
+     It's the shortest thing she's said. She's looking at the hinge.
      moru: It is shutting very well. It is a good door.`,{set:'mo-shut'}],
     bells:['"What are the bells for?"',`moru: They are people. I am sitting with them, and then they are going, and I am getting out my needle.
      moru: Two hundred and eleven. This one is snoring. This one is afraid of birds. They are very quiet, today. They are *looking* at you.`,{set:'mo-bells',like:['moru',1]}],
@@ -93,11 +93,11 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      brakes:['"Give me that trolley."',`It's got one bad wheel, and it's had it since before he was born. You take it off, and you put it back on the right way round.
       It goes down the whole length of the ward by itself, without a sound. Everybody claps.`,{like:['tomas',1]}]})}},
  {f:'fu-kitchen',at:['refectory',5,6,'A nun, with a ladle like an oar'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],run:async $=>{await tell($,`oonagh: You! Can you peel?
-    You say that you can peel.
+    You say you can peel.
     oonagh: Can you peel and *listen*? Because he doesn't stop.
     Brother Anselm's at the sink, with his sleeves rolled up. He's got suds in his beard. He's so pleased to see you that he drops a pot.
     holiday: Captain! You came! Look at this. *Look* at it. I am having such a rest!`);
-   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think that it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. You peel for an hour and ten minutes. Nobody asks you a single thing about yourself, and at the end of it you find that you've told Sister Oonagh about your mother.
+   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think that it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. You peel for an hour and ten minutes. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
       oonagh: That's what they're *for*. You can't tell a person anything across a desk.`,{like:['moru',1]}],
      socks:['Give Anselm the socks.',`He holds them against his chest. He's got tears in his eyes.
       holiday: There is a man in bed forty, he has one foot, he has been *so patient*. One moment. I will be one moment!
@@ -112,25 +112,25 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    await choose($,'There\'s a baby crying in the next one, and somebody\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon. He shows you: it's a stone, and then it's a bit of moss, and then it's a bad word, and then it's another stone.
       By the time that the light goes, you can put a candle down in Saint Kevin's, and it stands up straight.`,{like:['moru',1]}],
      goats:['"What do they eat?"',`cuddy: Apples. Honey. Whatever Oonagh's got. There was a man here who only ate the *weather*. He was very holy. He died.
-      He gives you an apple. It's small, and it's green, and it's the best one that you'll ever have.`],
+      He gives you an apple. It's small, and it's green, and it's the best one you'll ever have.`],
      bees:['"You\'re the beekeeper. You\'ve got veils on the hook, and you\'re not wearing one."',`cuddy: They're not flying.
       He says it as though he hadn't been going to.
-      cuddy: Nine days. They're sat in there with their arms folded. It's April. I've never known it. They don't like the *air*.`,{set:'fu-bees'}]})}}],run:async $=>{await tell($,`There's a bell. It's the big one. You feel it in your feet. Everything stops, all over the island, for about as long as it takes to breathe in. And then it all goes on again.
+      cuddy: Nine days. They're sat in there with their arms folded. It's April. I've never known it. They don't like the *air*.`,{set:'fu-bees'}]})}}],run:async $=>{await tell($,`The big bell goes. You feel it in your feet. Everything stops, all over the island, for about as long as it takes to breathe in. And then it all goes on again.
    moru: That is you. Mother is ready. She is in the books.`)}},
 {f:'br-mother',id:'ita',at:['library',12,6,'Mother Ita, up a ladder'],who:[['ita',12,8,3.14]],goal:'Mother Ita will see you, in the Scriptorium.',run:async $=>{
   await tell($,`ita: Is that the captain? Hold that.
-   It's a bucket. There's a drip.
-   She comes down. She's about seventy, and she's built like a tugboat, and she's got a pencil through her hair. She flew freight for thirty years, before. You can tell by the way that she looks at the ceiling.
+   A bucket, and a drip.
+   She comes down. She's about seventy, and she's built like a tugboat, and she's got a pencil through her hair. She flew freight for thirty years, before. You can tell by the way she looks at the ceiling.
    ita: Ita. You'll have eaten? Good. You've got four bits of paper that say the same thing as a good many people have been trying not to.`);
   await tell($,`You put them on the table. She doesn't read them. She turns them over, and she holds them up to the lamp.
    ita: There, now. Look at the pinholes. That's *us*. That's a ringing sheet.
-   ita: Somebody on Earth wanted to be sure that it'd only be read by people who'd bother. So they wrote it across the changes. It's eight bells, in an order. If you ring it right, then you know which hole's which, and it reads like a shopping list.
+   ita: Somebody on Earth wanted to be sure it'd only be read by people who'd bother. So they wrote it across the changes. It's eight bells, in an order. If you ring it right, then you know which hole's which, and it reads like a shopping list.
    ita: There's a tune that goes with it. "Brendan's Voyage." There are sixty-four changes. I know the first nine.`);
   await choose($,'It\'s still dripping. You\'ve still got the bucket.',{who:['"Who knows the rest?"',`ita: Brother Malachy. He was a hundred and one. He'd got it all in his head. He wouldn't write it down; he said it was *vain*.
      ita: He died on Tuesday. He was very cross about it.`],
     trust:['"Do you know what it says?"',`ita: I can guess. I've been here a while, and I can count ships.
      ita: I'll tell you what I tell everyone who comes up that stair with a letter. You'll know a hard thing after you've read it, that you didn't know before. That's all that it can do to you.`,{like:['moru',1]}],
-    help:['"What do you need, Mother? Before any of that."',`She stops. She takes the pencil out of her hair. You don't think that she gets asked very often.
+    help:['"What do you need, Mother? Before any of that."',`She stops. She takes the pencil out of her hair. You don't think she gets asked very often.
      ita: Six hundred beds. A dry roof. A fortnight's sleep. And I'd like somebody to tell Fintan that it isn't his fault.
      ita: You're a *nice* child. Put the bucket down.`,{set:'ita-ask',like:['moru',2]}]});
   await tell($,`ita: He left it about, though. He'd have thought that that was funny. There's a bit of it in here, and there's a bit of it on his stone. And he taught a bit of it to the bees.

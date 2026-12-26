@@ -11,13 +11,13 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
    caldis!: Serel. You look *marvelous*. You look as though you hadn't slept since I was nine.
    serel: The House of Annath sent me to ask for forty thousand marks. It's what you've lost at cards since the spring.
    caldis!: Is that all? I've been *trying*.
-   serel: Yes. That's just it. I've added it up. I'm afraid that I add things up, it's a habit.
+   serel: Yes. That's just it. I've added it up. I'm afraid I add things up, it's a habit.
    She turns the ledger round. It's a very neat column.
    serel: Every week, he loses the same sum. To the *mark*. Nobody's that unlucky, Captain. It'd take an artist.`);
    await choose($,'He\'s stopped smiling. It\'s only for about as long as it takes to notice.',{ask:['"Lose it to whom?"',`serel: To the house. And then, every Friday, the house pays exactly that much to a "medical trust." It hasn't got a name on it. It's got two letters.
      caldis!: Serel. Please.
      serel: I. A.
-     It's the first time that you've heard him say please as if he meant it.`,{set:'pd-ia'}],
+     It's the first time you've heard him say please as if he meant it.`,{set:'pd-ia'}],
      wit:['"What happens if nobody pays?"',`serel: Some young men come and hit him. I'm to say it nicely. They're in the Baggage Hold. They've had a very long trip, and they've not been given any lunch.`],
      cal:['Look at Caldis. Wait.',`caldis!: …It's an old servant of the family's. She's not well. I'd be so grateful if we could talk about *literally* anything else.
      It's a good lie. He's even got her coughing.`,{if:crew($,'caldis'),like:['caldis',1]}]})}},
@@ -29,11 +29,11 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
  {f:'pd-3',at:['baggage',15,7,'Some young men who haven\'t had lunch'],text:'The House of Annath\'s young men have gone home. Serel sent them, in the end. She used the bell.',run:async $=>{await tell($,`There are six of them. They've got beautiful coats on. They're sitting on somebody's trunks, passing round a single biscuit.
    "Prince," says the one with the sword. "It's nothing *personal*."
    caldis!: Hallo, Oren. How's your mother?
-   "She says that you still owe her a *letter*."`);
+   "She says you still owe her a *letter*."`);
    await battle($,[['rogue',19,6,'House Blade Oren'],['rogue',18,10,'House Blade of Annath'],['trooper',21,7,'Annath Guard 1'],['trooper',17,2,'Annath Guard 2'],['gunner',23,7,'Annath Rifle'],['mender',24,4,'Annath Physician']],{scale:.84},`You wake up inside a trunk. It's full of somebody's scarves. It's actually quite comfortable. There's a note pinned to you. It says "Sorry. O."`);
-   await tell($,`There's a small, clear ring. It's the bell.
+   await tell($,`A small, clear ring. That's the bell.
    serel: That will do. Oren, tuck your shirt in.
-   serel: I was sent to find out if he'd pay. I wasn't sent to find out *why*. I shall say that he was very rude to me.`)}},
+   serel: I was sent to find out if he'd pay. I wasn't sent to find out *why*. I shall say he was very rude to me.`)}},
  {f:'pd-4',at:['prom',17,6,'Caldis, throwing bread at a mechanical swan'],if:$=>aboard($,'caldis'),wait:$=>f($,'pp-truth')||f($,'gd-walk')||f($,'job-done'),who:[['caldis',17,7,-1.5]],text:$=>f($,'pd-left')?'You didn\'t ask Caldis about the two letters. He noticed. He\'ll remember it.':f($,'pd-paid')?'You put your own money into a trust with two letters on it. Caldis can\'t think of anything funny to say about it.':'You asked Caldis who the two letters were. He nearly told you.',run:async $=>{await tell($,`There's a tin swan in the fountain. It goes round. The bread's got rather soggy.
    caldis!: They're terribly overrated, swans. All neck and no conversation.
    caldis!: You're going to ask me about the letters. You've been carrying it about since Tuesday, like a hot dish.`);
@@ -43,9 +43,9 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
      caldis!: Another time. When I've had some practice.`,{set:'pd-asked',like:['caldis',1]}],
      leave:['"I\'m not going to ask."',`caldis!: No?
      caldis!: That's… How extraordinarily inconvenient of you. I'd got a *speech*.
-     He sits down next to you. He doesn't make a single joke for eleven whole minutes. It's the longest that anybody's ever known.`,{set:'pd-left',like:['caldis',3]}],
+     He sits down next to you. He doesn't make a single joke for nine whole minutes. It's the longest anybody's ever known.`,{set:'pd-left',like:['caldis',3]}],
      pay:['Put a hundred marks on the bench. "For the trust."',`caldis!: You don't know who it's for.
-     You say that you know who it's *from*.
+     You say you know who it's *from*.
      He picks it up. He counts it, as if it might go off. His hands aren't quite steady.`,{if:($.S.money||0)>=100,set:'pd-paid',like:['caldis',3]}]});
    if(f($,'pd-paid'))$.S.money-=100;else $.pay(60)}}]);
 // ---------- the clever child ----------
@@ -64,7 +64,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
    wrenm: And I could come at half-term?
    They look at one another. It's very quick.
    larka: We find that it unsettles them.
-   There's a pen. It's already in Mrs. Wren's hand. It's the sort of pen that you're allowed to keep.`);
+   The pen's already in Mrs. Wren's hand. It's the sort of pen that you're allowed to keep.`);
    await choose($,'The brochure\'s on the table. There\'s a picture of forty children, on a lawn. They\'re all looking slightly to the left.',{look:['Look at the picture.','',{skill:'perception',dc:13,win:`They're looking at somebody who's holding something. You can see its shadow. And the child on the end, with the red hair, has got a number on her sock.
      neve: That's my *sock*.`,lose:`It's a lovely lawn. It's extremely flat.`,won:'ly-sock'}],
      neve:['"Neve. Tell her."',`neve: It's not a lake. It's a tank. They fill it up, and they see how long.
@@ -89,12 +89,12 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
  {f:'ly-4',at:['suites',24,6,'The Larks\' luggage has got legs'],if:$=>!f($,'ly-good')||f($,'ly-told')||f($,'ly-sock'),who:[],text:'The Larks\' boys tried to take her out in a laundry hamper. Mrs. Wren hit one of them with an ottoman.',run:async $=>{await tell($,`There are four large men in the corridor, with a laundry hamper. It's giggling. Then it stops.
    wren: *Neve?* I don't like this game.
    neve!: No.
-   It's all that she says. The lights go down, all along the corridor, one after another, like somebody walking.`);
+   It's all she says. The lights go down, all along the corridor, one after another, like somebody walking.`);
    await battle($,[['enforcer',22,5,'Academy Porter'],['trooper',20,6,'Academy Boy 1'],['trooper',24,5,'Academy Boy 2'],['raider',18,5,'Academy Boy 3'],['spotter',26,6,'Mr. Lark'],['mender',27,5,'Mrs. Lark']],{scale:.84,goal:{type:'reach',zone:[[24,6],[25,6],[26,6],[25,5],[26,5]],text:'Get to the hamper before they get it to the lift.'}},`You wake up in the hamper. It's empty. There's a very small shoe in it. Down the corridor, somebody's shouting, "Not on *my* floor!" and there's the crunch of a tray.`);
    await tell($,`larka: You've no idea what you're doing. Do you know what she'd be *worth*?
    wrenm: I do, actually.
    And she picks up an ottoman.`);$.like('neve',2)}},
- {f:'ly-5',at:['prom',6,5,'Cordelia, not counting'],who:[['wren',6,6,.4],['wrenm',7,5,-1.4]],text:$=>f($,'ly-pell')?'Cordelia\'s going to Neve\'s people, on Pell. They\'ve got forty bunks, and nobody there wears a number.':f($,'ly-stay')?'Cordelia\'s staying with her mother, and practicing being ordinary. She\'s getting quite bad at hide-and-seek.':'Cordelia\'s coming to see Neve on Saturdays, until the liner turns round.',run:async $=>{await tell($,`wrenm: I thought that I was doing the *right* thing. They'd got a crest.
+ {f:'ly-5',at:['prom',6,5,'Cordelia, not counting'],who:[['wren',6,6,.4],['wrenm',7,5,-1.4]],text:$=>f($,'ly-pell')?'Cordelia\'s going to Neve\'s people, on Pell. They\'ve got forty bunks, and nobody there wears a number.':f($,'ly-stay')?'Cordelia\'s staying with her mother, and practicing being ordinary. She\'s getting quite bad at hide-and-seek.':'Cordelia\'s coming to see Neve on Saturdays, until the liner turns round.',run:async $=>{await tell($,`wrenm: I thought I was doing the *right* thing. They'd got a crest.
    wrenm: What do I do? Everybody's going to find out. She told the *Captain* what he was having for lunch.`);
    await choose($,'She\'s holding her daughter\'s hood, as if there were a wind.',{pell:['"There are people on Pell. They know what she is. They\'d take you both."',`neve!: You'd have to work. It's mostly washing up. But there's a rule. Nobody's allowed to say "gifted." You put a mark in the jar.
      wren: Can I bring my rabbit?
@@ -113,7 +113,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    ambrose: They're only good in the Meridian Room. And if I go in the Meridian Room without a tray, then I'm trespassing.
    juno: That's scrip. That's *scrip!* They did that to my nan!
    tilly: We'd want it in money, please. That's all. And we'd want somebody to look at us when they said good morning.`);
-   await choose($,'Somewhere up there, four thousand people are about to want their lunch.',{back:['"What do you need?"',`tilly: Proof. She'll say that she never knew. They never *do* know, do they? It'll be written down in the cage, behind the cashier.`,{like:['juno',1]}],
+   await choose($,'Somewhere up there, four thousand people are about to want their lunch.',{back:['"What do you need?"',`tilly: Proof. She'll say she never knew. They never *do* know, do they? It'll be written down in the cage, behind the cashier.`,{like:['juno',1]}],
      med:['"Let me talk to Odile."',`ambrose: Miss Marchand? She's in the same boat, sir. It's the same *chips*. She just folds them nicer.`],
      cold:['"You\'ve picked a bad week."',`tilly: There's never been a good one. We did look.`]})}},
  {f:'st-2',at:['casino',24,3,'The cashier\'s cage'],text:'It\'s all in the cage book. The Varmas have been paying the crew in chips for eleven years. They\'ve been calling it "Morale."',run:async $=>{await tell($,`It's brass, and it's got a very small window, and behind it there's a very big book.`);
@@ -138,7 +138,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
      tilly: I'd want the bit with the kitchens.`,lose:`ambrose: That's lovely, sir. Can you eat it?
      odile: He's quite right.
      She stamps the bill.`,won:'st-share'}],
-     wait:['"After the gala. You have my word."',`tilly: That's eleven years of *after*.
+     wait:['"After the gala. You have my word."',`tilly: That's thirteen years of *after*.
      She looks at you for some time.
      tilly: All right. But you'll write it down.`,{set:'st-late'}]});
    if(!any($,'st-share','st-late'))$.set('st-won');$.pay(100)}}]);
@@ -147,14 +147,14 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
  {f:'kt-1',at:['prom',25,8,'A gentleman, selling a field'],who:[['foss',26,8,-1.5],['bibi',27,9,-1.6]],text:'Sir Peregrine Foss is selling plots of land on Earth. They\'ve got roses. They\'re going very fast.',run:async $=>{await tell($,`foss: *Kent*, madam. The garden of England. Two acres, with a stream. You can hear the church.
    bibi: I've bought *four*.
    foss: When the lanes close, there'll be those who are out here, and there'll be those who are *home*.
-   There's a queue. There are people in it with jewel boxes.
+   A queue's formed. Some of the people in it have brought jewel boxes.
    tomas: I've been to Kent. I went for a conference. It was… There was a lot of *concrete*.
    foss: This is the *other* part.`);
    await choose($,'He\'s got a photograph. It\'s green. It\'s so green that everybody\'s leaning towards it, like plants.',{when:['"When was that taken?"',`foss: Oh, *recently*.
      There's a car in it. Tomas looks at the car for a long time.
      tomas: That's got *wheels*.`,{like:['tomas',1]}],
      buy:['"Put me down for one."',`foss: A sound man! Ten marks, to hold it.
-     It's a beautiful certificate. It's got a seal on it, and a small drawing of a sheep.`,{if:($.S.money||0)>=10,set:'ea-deed'}],
+     It's a beautiful certificate, with a seal on it, and a small drawing of a sheep.`,{if:($.S.money||0)>=10,set:'ea-deed'}],
      old:['Look at who isn\'t in the queue.',`There's a very old lady, on a bench, on her own. She's got a stick. She's looking at the picture, and she's crying, without making any noise about it.`,{set:'ea-edda'}]});if(f($,'ea-deed'))$.S.money-=10}},
  {f:'kt-2',at:['prom',3,10,'A very old lady on a bench'],who:[['edda',2,10,1.4]],text:'Mrs. Lyle left Kent six years ago. There aren\'t any roses. Nobody\'s been outdoors there since she was seventy.',run:async $=>{await tell($,`edda: It's a lovely photograph. That's Tenterden. I was married in that church.
    edda: He's selling it, is he? He's welcome. You can't *stand* in it.
@@ -163,8 +163,8 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
    tomas: They bring *what* round?
    She pats his hand.
    edda: The air.`);
-   await choose($,'She says it exactly as you\'d say "the milk."',{more:['"Mrs. Lyle. How long has it been like that?"',`edda: Oh, it was always *going* to. They said that it was only the summers. And then it was only London.
-     edda: We were told not to mention it, when we left. They gave us a form. They said that it'd only upset people.
+   await choose($,'She says it exactly as you\'d say "the milk."',{more:['"Mrs. Lyle. How long has it been like that?"',`edda: Oh, it was always *going* to. They said it was only the summers. And then it was only London.
+     edda: We were told not to mention it, when we left. They gave us a form. They said it'd only upset people.
      tomas: …Captain. That isn't on any of the news. I'd have *seen* that.`,{set:'ea-air',like:['tomas',2]}],
      home:['"Do you miss it?"',`edda: Every minute.
      edda: I miss *drizzle*.`,{set:'ea-air'}]});await tell($,`It's a small thing. She goes back to her tea. But Tomas has got his notebook out, and he's written it down, and he's underlined it twice. He doesn't say why.`)}},
@@ -174,7 +174,7 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
    He sees you. He doesn't jump. He just gets very slightly smaller.
    foss: I've never been, you know. To Earth. I was born on a barge. I had that picture over my bed. I used to think, if I could only get enough of them to believe it…`);
    await choose($,'The Contessa\'s got a hand in her bag. It isn\'t for a handkerchief.',{back:['"Give it back. All of it. In person."','',{skill:'persuasion',dc:14,win:`bibi: Peregrine. He's got a *point*.
-     He goes down the whole queue, with a tray. He knows everyone's name. He says that the stream had turned out to be *seasonal*.`,lose:`bibi: I'll give *you* back.
+     He goes down the whole queue, with a tray. He knows everyone's name. He says the stream had turned out to be *seasonal*.`,lose:`bibi: I'll give *you* back.
      It's a very small pistol. Your coat's got a hole in it. But she's crying, and he's taken it off her, and he's already sorting the rings.`,set:'ea-back'}],
      stow:['"There are thirty people living behind a wall. They could use this more than a duke could."',`foss: Behind a *wall*? For how long?
      It takes him about a second. He's already putting the lid on.
@@ -196,7 +196,7 @@ L.side('trays','Forty Trays',['pp-below'],[
    There's a long pause. One of them goes forward. It puts down a sugar lump.
    tomas: Oh, my word. They don't… Nobody *programmed* that.`);
    const a=await choose($,'They\'ve seen you. Thirty-nine little lights have all come round.',{hat:['Take off your hat.',`You haven't got a hat. You do it anyway.
-     There's a pause. Then they all move up. There's a gap in the ring. It's about as wide as you are.`,{set:'tr-in',like:['tomas',1]}],
+     Thirty-nine lights go down, and come up again. Then they all shuffle along. They've left a gap in the ring, about as wide as you are.`,{set:'tr-in',like:['tomas',1]}],
      fix:['"Tomas. Can he be mended?"','',{skill:'engineering',dc:15,win:`It takes an hour. There's a good deal of tape. And then there's a very small hum, and Number Nine comes up off the napkin, sideways, like a crab.
      trays: *BIP!*
      You've never heard forty of anything be so happy.`,lose:`tomas: No. I'm sorry. The gimbal's gone right through his… No.

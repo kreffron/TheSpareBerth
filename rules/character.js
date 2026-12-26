@@ -167,7 +167,7 @@ w1|“They’re Osei Mark Ones. They’ve got a stop
 h1|“Write to your son. Halfway’s not Dray’s.
 m1|“Nobody will hear it from us.”
 p1|“There are people living out here.”
-h1|Tell her that it worked.
+h1|Tell her it worked.
 d1|Nobody gets past the first door.
 w1|“Squad! Ground arms!”
 m2|Throw them the rope.
@@ -220,7 +220,7 @@ d2|“It was sent with good wishes. Say thank you, and sign
 s1|“Rask was right about one thing.
 h1|“You ought to know who did it.”
 d1|“You’re relieved, Sergeant. We’ve got the watch.”
-m1|“Yes. I think that she did.”
+m1|“Yes. I think she did.”
 h3|“Tell them what it is. And tell them what
 d1|“It’s your saint, Mother. You’ll know.”
 m1|Look at Brother Cuddy. He’s bursting.
@@ -242,7 +242,7 @@ s2|“There are eleven hundred people in there, Caldis.”
 m2|Send them home. All of them.
 d2|“Start with *Abara*.”
 p1|“You two stay there. I’ll do the round.”
-m2|“I think that you’ve paid it.”
+m2|“I think you’ve paid it.”
 h1|“Come and tell her. I’ll come with you.”
 h2|“Read it again. On the radio. To everybody.”
 d1|“Take the ships. Tear up the paper.”
@@ -384,11 +384,11 @@ export const cool=(S,c)=>!!S.soul?.cool?.[c];
 // What they mutter as you walk away: [what they can’t stand, what they like]
 const BARK={
   juno:[[['juno','I wouldn’t have done that.'],['juno','Clever. I never did trust clever.'],['juno','I’m not saying anything. I’m only walking.']],[['juno','Good.'],['juno','That’s what I’d have done. I’d have been ruder.'],['juno','…All right. I’ll carry your bag.']]],
-  tomas:[[['tomas','I do wish that you hadn’t had to do that.'],['tomas','Oh, dear. I’ll put the kettle on, shall I?'],['tomas','I expect that you had a reason. I’d like to hear it, some time.']],[['tomas','That was kindly done.'],['tomas','I’m going to write that one down.'],['tomas','Do you know, I’d quite forgotten that people could just *say* it.']]],
+  tomas:[[['tomas','I do wish you hadn’t had to do that.'],['tomas','Oh, dear. I’ll put the kettle on, shall I?'],['tomas','I expect you had a reason. I’d like to hear it, some time.']],[['tomas','That was kindly done.'],['tomas','I’m going to write that one down.'],['tomas','Do you know, I’d quite forgotten that people could just *say* it.']]],
   neve:[[['neve','That’s what the *rules* are for? Making somebody feel like that?'],['neve','You sounded like a form.'],['neve','I’m not cross. I’m walking over *here*, that’s all.']],[['neve','Did you see their *face?*'],['neve','That’s going in the top five. Definitely the top five.'],['neve','I’d have gone in through the roof. But that was *good*.']]],
   caldis:[[['caldis','You sounded exactly like my uncle. He’s a statue now. It suited him.'],['caldis','How very *upright* of us.'],['caldis','I shall need a drink, and somebody less correct to have it with.']],[['caldis','Oh, that was *beautifully* done.'],['caldis','I have known dukes who couldn’t have managed that.'],['caldis','Do it again. I wasn’t watching your hands.']]],
   ledger:[[['ledger','I have written that down. I have not written down that I approve.'],['ledger','That is not what happened. I was there.'],['ledger','I shall enter it under “Miscellaneous.” I am not happy about it.']],[['ledger','Correct.'],['ledger','That balances. Very few things do.'],['ledger','I have given you a tick. It is quite a large one.']]],
-  cass:[[['cass','I don’t think that we’re meant to do that, sir.'],['cass','I’d not have put that in the log. I’d not have known how to *spell* it.'],['cass','It’s not for me to say, sir. I’m just walking a bit loud.']],[['cass','Yes, sir. *That’s* how it goes, sir.'],['cass','I stood up straight. I didn’t mean to. It just happened.'],['cass','You said that you would, and you did. That’s the whole book, that is.']]],
+  cass:[[['cass','I don’t think we’re meant to do that, sir.'],['cass','I’d not have put that in the log. I’d not have known how to *spell* it.'],['cass','It’s not for me to say, sir. I’m just walking a bit loud.']],[['cass','Yes, sir. *That’s* how it goes, sir.'],['cass','I stood up straight. I didn’t mean to. It just happened.'],['cass','You said you would, and you did. That’s the whole book, that is.']]],
   moru:[[['moru','You are shutting a door. I am hearing it.'],['moru','Hm. They were cold, that one.'],['moru','I am not angry. I am heavy. It is different.']],[['moru','Ada is ringing. She is liking you.'],['moru','Good. There is always room.'],['moru','You are leaving it open behind you. I am seeing that.']]]};
 
 // ---------- who you turned out to be ----------

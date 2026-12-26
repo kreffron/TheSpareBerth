@@ -9,7 +9,7 @@ B.cast({osei2:['Mrs. Osei','osei2'],pyrrhus:['A man in bed nineteen','osric'],wr
 // ---------- the ropes ----------
 B.thing('door','tower',18,3,$=>f($,'be-won')?'The ringing chamber':'Eight ropes, with woolly stripes','br-full',ringers);
 B.titles.ring='Up to the Back, and Home Again';EXTRA.ring=()=>['door','tower'];
-async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set('ri-met');await tell($,`kit7: Are you here to *ring*? Oh, please say that you're here to ring. We've got eight ropes, and there's me, and there's Colm, and there's a man who's only here for the warm.
+async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set('ri-met');await tell($,`kit7: Are you here to *ring*? Oh, please say you're here to ring. We've got eight ropes, and there's me, and there's Colm, and there's a man who's only here for the warm.
    kit7: It's easy! It's only counting. You wait, and you wait, and then it's *you*. And then it isn't.
    kit7: I've been doing it for a year. I've only been up to the ceiling twice.`);$.quest('ring',B.titles.ring,'There are eight ropes in the tower, and not enough hands. There are three things to learn: Plain Hunt, Kestrel Bob, and Two Ropes.')}
   const pick=['hunt','bob','two'],o={};for(const k of pick){if(k==='bob'&&!R.best.hunt||k==='two'&&!R.best.bob)continue;o[k]=[`${METHODS[k].name}. ${METHODS[k].text}`,'']}o.no=['Listen for a bit.',`You sit on the bench. It goes round and round over your head, like something being woven. After a while, you couldn't say how long you've been there.`];
@@ -17,10 +17,10 @@ async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set
   if(first){if(METHODS[a.id].pay)$.pay(METHODS[a.id].pay);await tell($,{hunt:`kit7: You did it! You went all the way to the *back!*
      colm: And nobody went up to the ceiling.
      He sounds a bit disappointed.`,bob:`colm: Now. *That's* ringing. My father'd have cried. He cried at everything, mind you.
-     You find that you're grinning. Your hands hurt. You'd like to do it again.`,two:`There's a silence, afterward. There's a hum in the wood, and it takes a long time to go.
+     You find you're grinning. Your hands hurt. You'd like to do it again.`,two:`Afterward, there's a hum in the wood. It takes a long time to go.
      ita: Who was on three and six?
      She's come all the way down from the Scriptorium. She's still got the bucket.
-     ita: That was Malachy's pair. I'd not thought that I'd hear those two talking to each other again.`}[a.id]);if(a.id==='two'){$.set('be-won');$.like('moru',2);$.perk('sp');$.quest('ring',B.titles.ring,'You’ve rung Malachy’s pair. They’ve carved your name on the beam. It’s spelled wrong. It’s an honor: they spell everybody’s wrong.',true)}}
+     ita: That was Malachy's pair. I'd not thought I'd hear those two talking to each other again.`}[a.id]);if(a.id==='two'){$.set('be-won');$.like('moru',2);$.perk('sp');$.quest('ring',B.titles.ring,'You’ve rung Malachy’s pair. They’ve carved your name on the beam. It’s spelled wrong. It’s an honor: they spell everybody’s wrong.',true)}}
   else await tell($,r.good?`kit7: Again! That was *lovely!* Again!`:$.next('rib',[`You come down again, by and by.
    kit7: That's *twice* as high as I went!`,`colm: You were thinking about it. You've to think about your *dinner*.`]))}
 // ---------- the joke ----------
@@ -48,11 +48,11 @@ B.side('joke','The One About the Priest',['mo-bells'],[
    She's laughing so hard that a wren falls off the wall.`);$.set('jo-knows');$.like('moru',3);$.pay(60)}}]);
 // ---------- bed nineteen ----------
 B.side('nineteen2','Bed Nineteen',['fu-ward','br-tune'],[
- {f:'nn-1',at:['wards',20,8,'A man in bed nineteen, who asked not to be told'],who:[['pyrrhus',20,7,0]],text:'The man in bed nineteen was in Brother Fintan\'s tent, on Pell. He\'s known Fintan since the day that he got here. He hasn\'t said.',run:async $=>{await tell($,`pyrrhus: Is he looking? No? Good. I've been here for six weeks. I've got a different *name* on the chart.
-   pyrrhus: There were thirty of us in that tent. He says that there were thirty dead. It's on his face. He says it when he drops a spoon.
+ {f:'nn-1',at:['wards',20,8,'A man in bed nineteen, who asked not to be told'],who:[['pyrrhus',20,7,0]],text:'The man in bed nineteen was in Brother Fintan\'s tent, on Pell. He\'s known Fintan since the day he got here. He hasn\'t said.',run:async $=>{await tell($,`pyrrhus: Is he looking? No? Good. I've been here for six weeks. I've got a different *name* on the chart.
+   pyrrhus: There were thirty of us in that tent. He says there were thirty dead. It's on his face. He says it when he drops a spoon.
    pyrrhus: There were twenty-nine. I'd gone out as well. I'd gone the other way. I was having a *smoke*.`);
-   await choose($,'He\'s got one lung. He\'s looking at Fintan, the way that you\'d look at a dog that you\'d once run over.',{why:['"Why haven\'t you told him?"',`pyrrhus: And say what? "Cheer up"? He's built a *hospital* on it.
-     pyrrhus: I thought, if you take that out from under him, what does he stand on?`],now:['"You should tell him. Today."',`pyrrhus: I know that I should. I've been saying "today" since March.`,{like:['moru',1]}]})}},
+   await choose($,'He\'s got one lung. He\'s looking at Fintan, the way you\'d look at a dog that you\'d once run over.',{why:['"Why haven\'t you told him?"',`pyrrhus: And say what? "Cheer up"? He's built a *hospital* on it.
+     pyrrhus: I thought, if you take that out from under him, what does he stand on?`],now:['"You should tell him. Today."',`pyrrhus: I know I should. I've been saying "today" since March.`,{like:['moru',1]}]})}},
  {f:'nn-2',at:['orchard',19,9,'Brother Fintan, in the middle of the maze'],who:[['fintan',18,9,1.4]],text:'Fintan goes and stands in the walled garden when he can\'t breathe. There\'s nobody buried there. He\'s planted thirty trees.',run:async $=>{await tell($,`fintan: There's one each. That's B-Barrow. That's Little Tom. He was six foot four. I come and tell them what's for d-dinner.
    There are thirty. They're all in leaf, except for one. It's dead. It's been dead since it was planted. He's got a cane on it, and a bit of string, and he's been watering it.
    fintan: That one's Osric. It's never t-taken. I don't know what I'm doing wrong.`)}},
@@ -67,7 +67,7 @@ B.side('nineteen2','Bed Nineteen',['fu-ward','br-tune'],[
 B.side('wreck','The Other Light',['br-door','tu-stone'],[
  {f:'wr-1',at:['cells',26,8,'A light, where there oughtn\'t to be one'],who:[['cuddy',23,9,1.2]],text:'Somebody\'s been lighting a second lamp on the headland. Ships steer by it, and they find the rocks.',run:async $=>{await tell($,`cuddy: That's not ours. We don't light that side. That side's all *teeth*.
    There's a pile of ash, and there's a very big lantern. And down below, there's a ship with her back broken. She's called the *Happy Return*.
-   cuddy: That's three this month. I'd thought that it was only the *weather*.`)}},
+   cuddy: That's three this month. I'd thought it was only the *weather*.`)}},
  {f:'wr-2',at:['causeway',31,3,'A shed full of other people\'s luggage'],wait:'br-under',text:'They were wreckers. They\'d been taking luggage from people on their way to a hospital. Half of them had been patients.',run:async $=>{await tell($,`There are suitcases, stacked up to the roof. They've been opened. Somebody's sorted out the toys, and put them on a shelf.
    wreck: That's far enough. We don't *hurt* anyone. We pull them out. We always pull them out.
    juno: You put them *in*.
@@ -85,14 +85,14 @@ B.side('wheels','Mostly a Flare',['br-mother'],[
  {f:'wh-1',at:['stair',8,6,'Pilar, taking something apart'],who:[['pilar',9,6,-1.4]],text:'Pilar would like to go faster. She needs a turbine, a gyroscope, and somebody who isn\'t going to tell Fintan.',run:async $=>{await tell($,`pilar: Pass me that. No, the *other* one. Do I look like I want sympathy?
    You pass her the other one.
    pilar: I was a dispatch rider. On Secunda. I was the *fastest*. And then I was under a truck.
-   pilar: Everyone's so careful. They move the *chairs*. I want somebody to say, "That's a really stupid idea, Pilar." And then I want them to hold the torch.`);await choose($,'It\'s a wheelchair. It\'s got a bracket on the back. There\'s nothing on the bracket yet.',{stupid:['"That\'s a really stupid idea, Pilar. Where do you want the torch?"',`She doesn't say anything. She holds out her fist. You bump it with yours. You think that you've been promoted.`,{like:['juno',1]}],plan:['"What does it need?"',`pilar: Everything. It needs a *turbine*. It needs to not tip over. I've done the drawings. They're on my cast.`,{like:['tomas',1]}]})}},
+   pilar: Everyone's so careful. They move the *chairs*. I want somebody to say, "That's a really stupid idea, Pilar." And then I want them to hold the torch.`);await choose($,'It\'s a wheelchair. It\'s got a bracket on the back. There\'s nothing on the bracket yet.',{stupid:['"That\'s a really stupid idea, Pilar. Where do you want the torch?"',`She doesn't say anything. She holds out her fist. You bump it with yours. You think you've been promoted.`,{like:['juno',1]}],plan:['"What does it need?"',`pilar: Everything. It needs a *turbine*. It needs to not tip over. I've done the drawings. They're on my cast.`,{like:['tomas',1]}]})}},
  {f:'wh-2',goal:'A turbine, and something to keep it upright.',text:'You\'ve got a turbine out of a drone, and a gyroscope out of a very old Orun.',parts:[
-  {f:'wh-a',at:['causeway',12,7,'A cordon drone, face down in a pool'],wait:'br-under',if:'br-under',run:async $=>{await tell($,`It's dead. It's got a lovely little turbine in it. You've just got it loose, when the pool gets up.
-     It's a crab. It isn't one of anybody's. It's about as big as a bus, and it's *wearing* the drone. It seems to be very fond of it.`);await battle($,[['walker',14,5,'The Big Crab'],['stalker',9,4,'Mule Crab 1'],['stalker',16,8,'Mule Crab 2'],['drone',18,6,'A Hat Drone']],{scale:.78},`It's put you in a different pool. It's arranged some shells round you. You think that you've been collected.`)}},
-  {f:'wh-b',at:['undercroft',4,9,'An old Orun gyroscope'],if:'br-under',run:async $=>tell($,`It's still going round. It's been going round for two hundred years. It's about as big as a dinner plate, and when you pick it up, it leans over, and has a look at you.
+  {f:'wh-a',at:['causeway',12,7,'A cordon drone, face down in a pool'],wait:'br-under',if:'br-under',run:async $=>{await tell($,`There's a lovely little turbine in it. You've just got it loose, when the pool gets up.
+     It's a crab, and it isn't one of anybody's. It's about as big as a bus, and it's *wearing* the drone. It seems to be very fond of it.`);await battle($,[['walker',14,5,'The Big Crab'],['stalker',9,4,'Mule Crab 1'],['stalker',16,8,'Mule Crab 2'],['drone',18,6,'A Hat Drone']],{scale:.78},`It's put you in a different pool. It's arranged some shells round you. You think you've been collected.`)}},
+  {f:'wh-b',at:['undercroft',4,9,'An old Orun gyroscope'],if:'br-under',run:async $=>tell($,`It's still going round. It has been for two hundred years. It's about as big as a dinner plate, and when you pick it up, it leans over, and has a look at you.
      moru: That is the *balance*. It is out of the galley. It is so that the soup is not falling over.
      moru: Take it. It is bored.`)},
-  {f:'wh-c',at:['orchard',14,5,'A turbine, being used as a bird bath'],if:'!br-under',run:async $=>tell($,`It's off a very small ship. It's full of water, and it's full of wrens. You wait until they've finished.
+  {f:'wh-c',at:['orchard',14,5,'A turbine, being used as a bird bath'],if:'!br-under',run:async $=>tell($,`It came off a very small ship. It's full of water, and wrens. You wait until they've finished.
      cuddy: You'll bring me another one? They're particular. They like a bit of *depth*.`)}]},
  {f:'wh-3',at:['stair',4,8,'The top of a very long slope'],who:[['pilar',4,7,.4],['fintan',2,8,1.4]],wait:'br-mother',text:'It goes like a rocket. That\'s because it mostly is one. Fintan held the torch.',run:async $=>{await tell($,`fintan: What's th-that?
    pilar: It's a chair.
@@ -109,12 +109,12 @@ B.side('book2','Ninety-One Years Overdue',['br-mother'],[
    ledger: The fine is now four hundred and eleven thousand marks. May I say that I think that it's been *very* well kept?`)}},
  {f:'bk-2',at:['cells',8,5,'A cell with a lot of books in it'],who:[['cuddy',9,4,-1]],text:'Brother Cuddy\'s got it. He\'s been trying to give it back since he was nine.',run:async $=>{await tell($,`cuddy: *Oh*.
    He's gone white. He's a hundred years old, and he's gone white.
-   cuddy: I dropped it in the honey. I was only *little*. I thought that they'd send me away. So I thought, I'll just learn it. Then it won't matter. I'll learn all of it, and I'll do it so well that nobody'll ever need to look it up.
-   It's stuck shut. It smells wonderful.`);await choose($,'There are nine hives in that orchard. There are four thousand trees on the island. There isn\'t anything else in the Hyades like it.',{pay:['"I think that you\'ve paid it."',`He sits down on the bed. He opens and shuts his mouth.
+   cuddy: I dropped it in the honey. I was only *little*. I thought they'd send me away. So I thought, I'll just learn it. Then it won't matter. I'll learn all of it, and I'll do it so well that nobody'll ever need to look it up.
+   It's stuck shut. It smells wonderful.`);await choose($,'There are nine hives in that orchard. There are four thousand trees on the island. There isn\'t anything else in the Hyades like it.',{pay:['"I think you\'ve paid it."',`He sits down on the bed. He opens and shuts his mouth.
      cuddy: Have I? D'you think? I never knew when to *stop*.`,{like:['moru',2]}],back:['"Come and tell her. I\'ll come with you."',`cuddy: Will you hold the *book?*
      You hold the book. He holds your sleeve, all the way down the hill.`,{set:'bk-went',like:['cass',2]}]})}},
  {f:'bk-3',at:['library',4,4,'The returns desk'],who:[['kit7',3,5,1.2],['cuddy',5,5,-1.4]],text:'Volume two\'s back on the shelf. It won\'t open. It doesn\'t matter: he\'s dictating it.',run:async $=>{await tell($,`kit7: But this is *sticky*.
-   cuddy: "Chapter one. A bee doesn't know that she's in low gravity. Don't tell her."
+   cuddy: "Chapter one. A bee doesn't know she's in low gravity. Don't tell her."
    He's got his eyes shut. He knows every word. The novice has got her pencil out before he's got to the end of the line.
    ledger: I have looked into the fine. It appears that there was a clerical error. The decimal point has got *honey* on it.`);$.like('ledger',2);$.perk('kits')}}]);
 // ---------- Anselm's holiday ----------
@@ -124,10 +124,10 @@ B.side('hol','Brother Anselm\'s Day Off',['fu-kitchen'],[
    holiday: I am hearing you. I am not tired! I am only *leaning*.`)}},
  {f:'an-2',at:['stair',15,15,'A jetty, two rods and a sandwich'],who:[['holiday',14,15,1.4]],text:'Brother Anselm sat still for an afternoon. It took him most of it to find out how.',run:async $=>{await tell($,`He sits. He looks at the water. He looks at it as though it might need something.
    holiday: That man has got no hat.
-   You tell him that he's got to stop.
+   You tell him he's got to stop.
    holiday: Yes. Yes. I stop.
-   There's a silence. It's about four seconds long.
-   holiday: Is it… When you are not doing it. How do you know that you are *good*?`);
+   It manages about four seconds.
+   holiday: Is it… When you are not doing it. How do you know you are *good*?`);
    await choose($,'He\'s smiling. He\'s always smiling. It\'s just that his hands are holding on to each other.',{fish:['"You\'re not being good. You\'re being fishing."',`holiday: Ah.
      holiday: *Ah*. But that is terrible. That is *wonderful*.
      He leans back. Something in his spine goes off, like a gun.`,{like:['moru',1]}],who:['"Who told you that you had to be?"',`He thinks about it for a very long time.
@@ -175,10 +175,10 @@ B.side('sit','We\'ll Go and Sit Down',['br-under','wi-amity'],[
  {f:'si-1',at:['undercroft',21,3,'A hatch that\'s been welded'],text:'The *Amity* was towed in after the first ship. She\'s down there. Nobody\'s been aboard for two hundred years.',run:async $=>{await tell($,`It's behind the reactor. It's been welded from the outside, very carefully, by somebody who was crying: you can see where the line wobbles.
    moru: She is in there. I am bringing her home, and I am putting her where it is warm. I am not going in. I have been meaning to.
    ros: Could I?
-   moru: …Yes. I would like to hold the *light*.`);await tell($,`It's small. It's so *small*. It's like getting into a wardrobe. There are nineteen seats, in rows, and there's dust on all of them.
+   moru: …Yes. I would like to hold the *light*.`);await tell($,`It's so *small*. It's like getting into a wardrobe. There are nineteen seats, in rows, and there's dust on all of them.
    And something wakes up. It's a very little machine, and it's got a duster. It's been keeping them tidy, for two hundred years. It doesn't know who you are. It's called its friends.`);await battle($,[['drone',19,7,'Steward 1'],['drone',14,3,'Steward 2'],['stalker',17,2,'Bell Hop'],['walker',22,7,'The Old Purser'],['mender',13,6,'First-Aid Box']],{scale:.86},`You've been put in a seat. You've been strapped in. There's a blanket on your knees, and somebody's left you a mint.`)}},
  {f:'si-2',at:['undercroft',20,3,'Nineteen seats'],who:[['ros',19,4,1]],text:'They\'d sat down in rows. They\'d put the children in the middle. Rosalind Tovar read the rest of the log, out loud, to all of them.',run:async $=>{await tell($,`amity: This is Lena Tovar. I've turned the pump off, so that it'll be quiet. They've asked for a story. I'm doing the one about the whale.
-   amity: There's a girl on the other side of the glass. I hope that somebody's being kind to her. I'd like her to know that it was a very good *whale*.
+   amity: There's a girl on the other side of the glass. I hope somebody's being kind to her. I'd like her to know it was a very good *whale*.
    Moru's holding the lamp. It's as steady as a rock. She's got her other hand over her mouth.
    ros: "And he opened his mouth, and it was as big as a door. And he said, 'Come in. There's plenty of room.'"`);await choose($,'Nobody moves for a while.',{sit:['Sit down, in one of the seats. Listen to the rest.',`It's a good story. It takes about ten minutes. It's got a happy end.`,{like:['moru',3]}],open:['Cut the weld off. All of it.',`Juno does it. It takes her an hour. There's air going through there, by the end. It smells of apples.
       moru: Now they can go in and *out*.`,{like:['juno',2]}]});$.like('moru',1);$.pay(60)}}]);
