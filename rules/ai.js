@@ -25,8 +25,8 @@ function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u))
 function field(s,to){const m=new Map(),q=[];for(const p of to)for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if(s.goal.type==='reach'&&(dx||dy))continue;const x=p.x+dx,y=p.y+dy;if(E.open(E.at(s,x,y))&&!m.has(y*100+x)){m.set(y*100+x,0);q.push({x,y})}}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if((dx||dy)&&!m.has(y*100+x)&&E.open(E.at(s,x,y))){m.set(y*100+x,d);q.push({x,y})}}}return m}
 // Steps to the nearest foe the way you’d really have to walk it, round the walls and through the doors
 function trail(s,to){const m=new Map(),q=[];for(const p of to){m.set(p.y*100+p.x,0);q.push(p)}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if(!dx&&!dy||m.has(y*100+x)||!E.open(E.at(s,x,y))||dx&&dy&&!E.open(E.at(s,p.x+dx,p.y))&&!E.open(E.at(s,p.x,p.y+dy)))continue;m.set(y*100+x,d);q.push({x,y})}}return m}
-export function takeTurn(s,u){
-  if(!E.startTurn(s,u)){E.endTurn(s,u);return}
+export function takeTurn(s,u,begun=false){
+  if(!begun&&!E.startTurn(s,u)){E.endTurn(s,u);return}
   const hero=u.side==='hero',allies=E.friends(s,u);
   if(!hero&&(u.boss||u.trick)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
   if(hero){
@@ -35,7 +35,7 @@ export function takeTurn(s,u){
     else if(u.surge&&u.hp<u.hpMax*.5)E.adrenal(s,u)
     else if(u.kits&&u.hp<u.hpMax*.4)E.medkit(s,u)
     if(u.cls==='fieldtech'&&u.level>=3&&u.bonus&&!u.sustain&&u.charge>=4&&E.foes(s,u).length>1){E.power(s,u,'drone');u.bonus=0}
-    E.droneShot(s,u);if(u.level>=8)E.droneShot(s,u);
+    if(!begun){E.droneShot(s,u);if(u.level>=8)E.droneShot(s,u)}
     if(u.cls==='adept'||u.cls==='fieldtech'){
       const T=maxTier(u.level),spare=Math.max(0,Math.min(T-3,Math.floor(u.charge*.35)-3));
       if(T>=4&&u.cls==='fieldtech'&&u.charge>=4&&allies.filter(a=>dist(a,u)<=6&&(a.down||a.hp<a.hpMax*.45)).length>=2){E.power(s,u,'swarm',allies.filter(a=>dist(a,u)<=6).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax).slice(0,4));u.action=0}
@@ -44,7 +44,7 @@ export function takeTurn(s,u){
       if(u.action&&T>=4&&u.charge>=8&&u.cls==='adept'){const t=E.foes(s,u).filter(f=>f.hp+f.sp>=60&&dist(u,f)<=12&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'sunder',t);u.action=0}}
       const area=u.action&&u.level>=5&&u.charge>=3?blast(s,u,u.cls==='adept'?'well':'plasma'):null;
       const emp=u.action&&u.cls==='fieldtech'&&u.level>=3&&u.charge>=2?blast(s,u,'emp'):null;
-      if(area?.n>=2){E.power(s,u,u.cls==='adept'?'well':'plasma',area.c,spare);u.action=0}
+      if(area?.n>=2||area?.n===1&&u.charge>u.chargeMax*.5&&E.foes(s,u).some(f=>f.hp+f.sp>=25)){E.power(s,u,u.cls==='adept'?'well':'plasma',area.c,spare);u.action=0}
       else if(emp&&(emp.n>=2||emp.n===1&&E.foes(s,u).some(f=>f.kind==='walker'))){E.power(s,u,'emp',emp.c);u.action=0}
       else if(u.action&&u.cls==='adept'&&u.level>=3&&u.charge>=2&&!u.sustain){const t=E.foes(s,u).filter(f=>!f.machine&&f.hp>=20&&dist(u,f)<=10&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'hold',t);u.action=0}}
       if(u.action&&u.cls==='adept'&&!u.sustain&&u.charge>=1&&E.foes(s,u).length>1&&s.round<3){const g=allies.filter(a=>!a.down&&dist(a,u)<=6).slice(0,3);if(g.length>1){E.power(s,u,'steady',g);u.action=0}}

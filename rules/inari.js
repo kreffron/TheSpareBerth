@@ -32,7 +32,7 @@ const CACHE={bay:[[15,11,'Coat on a hook','Somebody left this dock in a hurry, y
 
 export const spots={
   add($,place,p){for(const u of people[place]?.($)||[])if(/^a\d/.test(u.id))p(u.id,u.x,u.y,FOLK[u.id][0],bark(u.id));
-    (CACHE[place]||[]).forEach(([x,y,label,text,arm],i)=>{const f=`cache-${place}-${i}`;if($.has('dockdone')&&!$.has(f))p(f,x,y,label,async()=>{$.set(f);await $.say([['',text]]);$.find();if(arm)$.loot(arm)})})},
+    (CACHE[place]||[]).forEach(([x,y,label,text,arm],i)=>{const f=`cache-${place}-${i}`;if($.has('dockdone')&&$.has(f))p(f,x,y,label+' (empty)',$=>$.ui.note?.('It’s empty'));else if($.has('dockdone'))p(f,x,y,label,async()=>{$.set(f);await $.say([['',text]]);$.find();if(arm)$.loot(arm)})})},
   under($,p){p('up',0,7,'Stairs to the town',()=>$.move('town',13,10),true);p('works',25,7,'To the Air Works',()=>$.move('works',1,7),true);
     p('hadda',8,6,'Hadda, an Orun',hadda);p('tikk',7,8,'Tikk, a Sael',tikk);p('oriel',16,3,'Advocate Oriel',oriel);p('sefa',2,12,'Sefa',sefa);if($.active('plate')&&!$.any('hollis-home','hollis-stay'))p('hollis',22,12,'Someone hiding',hollis);if($.has('hollis-stay'))p('hollis',22,12,'Hollis',async()=>$.say([['hollis','I wash both plates now. It seemed fair.']]));if($.has('jory-home'))p('jory',3,12,'Jory',async()=>$.say([['jory','She won’t let me out of her sight. I’m thirty-one. I’m not complaining.']]));
     if(!$.has('dock-end-give'))p('wen',22,2,'Wen',wen);},

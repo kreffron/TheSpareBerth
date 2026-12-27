@@ -1,6 +1,6 @@
 // The panels where the player decides who they are: creation, leveling up, and the end of an act.
 import {asks,gift,known} from '../rules/moves.js';import * as V from './view.js';
-import {ABILITIES,LOOKS,BODY,ORIGINS,BACKGROUNDS,CLASS,TALENT,build,news} from '../rules/hero.js';
+import {ABILITIES,LOOKS,BODY,ORIGINS,BACKGROUNDS,CLASS,TALENT,build,news,total,fairScores} from '../rules/hero.js';
 import {FACTIONS} from '../rules/story.js';
 import {SKILL_NAME} from '../rules/talk.js';
 import {play} from './sound.js';
@@ -25,7 +25,7 @@ export async function create(){const me={name:'',look:'pilot-f',origin:'station'
   for(let i=0;i<steps.length;){const d=await new Promise(r=>{steps[i]();const n=foot($('sheet'),i<4?'Next':'Begin',()=>r(-1));n.onclick=()=>{play('confirm');r(1)}});i+=d;if(i<0){V.slide(false);close();V.drop(u);return null}}
   V.slide(false);close();V.drop(u);me.name||='Captain';return me}
 
-export async function levelUp(l,hero,S){const was=build(hero,l-1),c=CLASS[hero.cls],up=[`Hit points ${was.hpMax} to `];const talk=news(hero.cls,l);
+export async function levelUp(l,hero,S,again){const ask3=l===3||l>=4&&(l-1)%3===0||l>=6&&l%3===0;if(again&&!ask3&&!asks(hero,l,build(hero,l-1).chargeMax).length)return;const was=build(hero,l-1),c=CLASS[hero.cls],up=[`Hit points ${was.hpMax} to `];const talk=news(hero.cls,l);
   play('victory2');open(`Level ${l}`);const sh=$('sheet');let ready=()=>true,n;const open_=[],check=()=>{if(n)n.disabled=!(ready()&&open_.every(f=>f()))};
   const list=el('ul');sh.append(list);
   if(l===3){sh.append(el('h3','',`Choose your ${c.name.toLowerCase()} path`));let p=null;choices(sh,Object.entries(c.paths).map(([k,v])=>[k,v[0],v[1]]),null,k=>{p=k;hero.path=k;check()});ready=()=>!!p}
@@ -37,5 +37,17 @@ export async function levelUp(l,hero,S){const was=build(hero,l-1),c=CLASS[hero.c
   if(l>=6&&l%3===0){sh.append(el('h3','','Choose a talent'));let p=null;const slot=l/3-2;choices(sh,Object.entries(TALENT).filter(([k])=>!(hero.talents||[]).slice(0,slot).includes(k)&&(k!=='reserves'||was.chargeMax)).map(([k,v])=>[k,v[0],v[1]]),null,k=>{p=k;(hero.talents??=[])[slot]=k;check()});ready=()=>!!p}
   const now=build(hero,l);list.append(el('li','',`Hit points ${was.hpMax} to ${now.hpMax}`));if(now.chargeMax>was.chargeMax)list.append(el('li','',`Charge ${was.chargeMax} to ${now.chargeMax}`));if(now.spMax>was.spMax)list.append(el('li','',`Shield ${was.spMax} to ${now.spMax}`));for(const t of talk)list.append(el('li','',t));if(l>=6&&l%3===0&&S.S.crew.length)list.append(el('li','','Everyone in your crew learned a talent too. You can pick a different one in the menu, under Character'));
   n=foot(sh,'Continue');check();await new Promise(r=>n.onclick=()=>{play('confirm');r()});close()}
+// Starting again. Resolves to true if they went through with it.
+export async function afresh(S,id){const me=id==='you',u0=S.party.find(p=>p.id===id);let cls=u0.cls,sc=null;
+  if(me){const go=await new Promise(r=>{open('Start again','Everything you know, put down on the floor in front of you. How do you want to fight?');choices($('sheet'),Object.entries(CLASS).map(([k,v])=>[k,v.name,v.text]),cls,k=>cls=k);foot($('sheet'),'Next',()=>r(false)).onclick=()=>{play('confirm');r(true)}});if(!go){close();return false}}
+  sc={...(cls===u0.cls&&(me?S.S.hero.scores:S.S.train?.[id]?.scores)||CLASS[cls].scores)};
+  const ok=await new Promise(r=>{const sh=open('Six numbers',`They always come to ${total(cls)}. One can go up to 17, and the rest to 15. ${CLASS[cls].name}s mostly want ${ABILITIES[CLASS[cls].main]}.`),g=el('div','steps'),left=el('p','money');sh.append(left,g);const n=foot(sh,me?'That’s me':'That’s '+u0.name,()=>r(false)),usual=el('button','back','The usual');n.before(usual);usual.onclick=()=>{play('select');sc={...CLASS[cls].scores};draw()};
+    const draw=()=>{const sum=Object.values(sc).reduce((a,b)=>a+b,0),rest=total(cls)-sum;left.innerHTML='';left.append(el('b','',String(rest)),rest===1?' point left':' points left');g.innerHTML='';for(const k in ABILITIES){const r=el('div','step'),dn=el('button','','−'),up=el('button','','+'),big=Object.entries(sc).some(([q,v])=>q!==k&&v>15);dn.disabled=sc[k]<=8;up.disabled=rest<=0||sc[k]>=17||sc[k]>=15&&big;dn.setAttribute('aria-label',ABILITIES[k]+' down');up.setAttribute('aria-label',ABILITIES[k]+' up');dn.onclick=()=>{play('click');sc[k]--;draw()};up.onclick=()=>{play('click');sc[k]++;draw()};const m=Math.floor((sc[k]-10)/2);r.append(el('b','',ABILITIES[k]),dn,el('span','',String(sc[k])),up,el('small','',`${m<0?'−':'+'}${Math.abs(m)}${k===CLASS[cls].main?', main':''}`));g.append(r)}n.disabled=!fairScores(cls,sc)};draw();n.onclick=()=>{play('confirm');r(true)}});
+  if(!ok||!S.afresh(id,{cls,scores:sc})){close();return false}
+  const l=S.S.level,h=S.S.hero;if(!me||l<2){close();S.muster(false);return true}
+  // Every level since the first, one after another, or let somebody else fill the form in
+  const all=await new Promise(r=>{const sh=open(`Level 1 to level ${l}`,'You’ve still been through all of it. What did you learn from it?');let k='some';choices(sh,[['some','Choose again','Each level’s choices, one after another. You can change them later under Character.'],['none','Fill it in for me','Sensible answers. You can change any of them later under Character.']],k,q=>k=q);foot(sh,'Go on').onclick=()=>{play('confirm');r(k==='some')}});
+  if(all){h.path=null;for(let i=2;i<=l;i++)await levelUp(i,h,S,true)}else{h.path=Object.keys(CLASS[h.cls].paths)[0];const k=known({...h,id:'friend'},l,true);h.moves=k.moves;h.knacks=k.knacks;h.last=k.last}
+  close();S.muster(false);return true}
 const scoresOf=(h,l)=>{const u=build(h,l),c=CLASS[h.cls],o={};for(const k in ABILITIES)o[k]=u.scores[k];return o};
 export async function summaryCard(list,S,card){play('victory');const sh=card?open(card.title,card.text):open('End of Act 1','Nobody is coming from Earth. The Hyades is on its own.'),u=el('ul');for(const t of list)u.append(el('li','',t));sh.append(u);const f=Object.entries(S.S.standing).filter(x=>x[1]);if(f.length)sh.append(el('p','',`Standing: ${f.map(([k,v])=>`${FACTIONS[k]} ${v>0?'+':'−'}${Math.abs(v)}`).join(', ')}`));if(card?.note)sh.append(el('p','',card.note));if(!card)sh.append(el('p','','Act 2 begins at Halfway Station. Your game is saved here, so you can stop for the night.'));let go=false;const n=foot(sh,card?'Main menu':'Begin Act 2');await new Promise(r=>{n.onclick=()=>{play('confirm');go=true;r()};if(!card){const m=el('button','back','Main menu');n.before(m);m.onclick=()=>{play('click');r()}}});close();return go}

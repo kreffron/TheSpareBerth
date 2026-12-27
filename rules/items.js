@@ -1,0 +1,44 @@
+// Everything a person can carry or wear, and how good an example of it this one is.
+// Everyday weapons and suits come in three qualities above what you’re issued with. Their ids are the plain id, a dot, and the quality: carbine.2
+import {WEAPONS,ARMOR,PRICE} from './data.js';
+export const QUALITY=['Issued','Fine','Superior','Masterwork'];
+const ORD={baton:70,monoblade:90,riftblade:110,maul:100,pistol:60,laspistol:80,smg:90,carbine:90,beamrifle:110,arcgun:110,longrifle:120,scattergun:100,autocannon:130,handcannon:100,needler:100,burstrifle:100,railrifle:140,riftgun:130,torch:120,heatknife:80,cutlass:90,fork:120,pike:110,arcmaul:120},SUIT={weave:110,composite:140,assault:170,siege:190,scoutshell:120,voidsuit:130,marineplate:160,exoframe:200};
+const title=(q,n)=>`${QUALITY[q]} ${n[0].toLowerCase()+n.slice(1)}`;
+for(const k in ORD)for(let q=1;q<4;q++){WEAPONS[`${k}.${q}`]={...WEAPONS[k],base:k,common:true,q,name:title(q,WEAPONS[k].name),plus:q,note:`+${q} to hit and damage.${WEAPONS[k].note?' '+WEAPONS[k].note:''}`};PRICE[`${k}.${q}`]=Math.round(ORD[k]*[0,1.2,3.2,6.4][q]/10)*10}
+for(const k in SUIT)for(let q=1;q<4;q++){ARMOR[`${k}.${q}`]={...ARMOR[k],like:k,common:true,q,name:title(q,ARMOR[k].name),plus:q,note:`+${q} armor.${ARMOR[k].note?' '+ARMOR[k].note.replace(/^\+/,'+'):''}`};PRICE[`${k}.${q}`]=Math.round(SUIT[k]*[0,1.2,3.2,6.4][q]/10)*10}
+// The rest of you. [slot, name, what it does, how much it matters (0 to 3), price, effect]
+// fx: ac, sp, rec, hp, speed, kits, charge, hit, dmg, crit, first (acting sooner), skill:{…}
+export const WEAR={
+  // ---- shield: a small box on your collarbone
+  tuned:['shield','Tuned emitter','+4 shield',0,140,{sp:4}],quickset:['shield','Quick-set emitter','+3 shield, and it comes back 2 faster',0,170,{sp:3,rec:2}],patched:['shield','Patched emitter','+2 shield, +4 hit points',0,120,{sp:2,hp:4}],
+  deep:['shield','Deep emitter','+9 shield',1,340,{sp:9}],courier:['shield','Courier’s emitter','+5 shield, +1 movement',1,400,{sp:5,speed:1}],reef:['shield','Reef emitter','+6 shield, and it comes back 4 faster',1,390,{sp:6,rec:4}],choirbox:['shield','Choir box','+5 shield, +4 Charge',1,380,{sp:5,charge:4}],
+  ward:['shield','Bulwark emitter','+12 shield, +1 armor',2,680,{sp:12,ac:1}],lodestone:['shield','Lodestone','+14 shield, +1 on every save',2,700,{sp:14,save:1}],
+  chapel:['shield','Lane emitter','+20 shield, and it comes back 4 faster',3,980,{sp:20,rec:4}],mirrorbox:['shield','The Silvering','+15 shield, +2 armor',3,1040,{sp:15,ac:2}],
+  // ---- head
+  goggles:['head','Spotter’s goggles','+3 Perception, +2 to act first',0,120,{skill:{perception:3},first:2}],hardhat:['head','Miner’s hard hat','+6 hit points',0,110,{hp:6}],earpiece:['head','Interpreter’s earpiece','+2 Persuasion, Insight and Lore',0,160,{skill:{persuasion:2,insight:2,lore:2}}],cap:['head','Dockhand’s cap','+2 Engineering, Survival and Athletics',0,120,{skill:{engineering:2,survival:2,athletics:2}}],loupe:['head','Jeweler’s loupe','+3 Sleight of Hand, +2 Science',0,130,{skill:{sleight:3,science:2}}],
+  visor:['head','Targeting visor','+1 to hit',1,380,{hit:1}],breach:['head','Breacher’s helmet','+16 hit points',1,360,{hp:16}],furhat:['head','Tern fur hat','+10 hit points, +3 Survival',1,300,{hp:10,skill:{survival:3}}],mask:['head','Quarantine mask','+2 on every save',1,370,{save:2}],hood:['head','Burglar’s hood','+3 Stealth, +4 to act first',1,340,{skill:{stealth:3},first:4}],welding:['head','Welding mask','You can’t be set alight, and +8 hit points',1,300,{cool:true,hp:8}],
+  crown:['head','Neural band','+3 Charge, +2 Science and Systems',2,620,{charge:3,skill:{science:2,systems:2}}],marinehelm:['head','Marine helmet','+1 armor, +16 hit points',2,660,{ac:1,hp:16}],tricorne:['head','An admiral’s hat','+4 Persuasion and Intimidation, +1 on every save',2,580,{save:1,skill:{persuasion:4,intimidation:4}}],
+  halo:['head','Marksman’s visor','+1 to hit, and criticals on one number lower',3,980,{hit:1,crit:1}],lampcrown:['head','Lamplighter’s crown','+2 to hit, +5 Perception',3,1000,{hit:2,skill:{perception:5}}],
+  // ---- hands
+  picks:['hands','Safecracker’s gloves','+3 Sleight of Hand',0,130,{skill:{sleight:3}}],medic:['hands','Medic’s gloves','+3 Medicine, and one more medkit',0,170,{skill:{medicine:3},kits:1}],welder:['hands','Welding gauntlets','+1 damage, +2 Engineering',0,180,{dmg:1,skill:{engineering:2}}],mittens:['hands','Knitted mittens','+3 hit points, +2 Survival and Persuasion',0,60,{hp:3,skill:{survival:2,persuasion:2}}],climbing:['hands','Climbing gloves','+3 Athletics and Acrobatics',0,120,{skill:{athletics:3,acrobatics:3}}],
+  steady:['hands','Steady gloves','+1 to hit',1,380,{hit:1}],keys:['hands','Keyman’s gloves','+4 Systems',1,320,{skill:{systems:4}}],knuckles:['hands','Weighted knuckles','+2 damage',1,360,{dmg:2}],static:['hands','Static gloves','+4 Charge, +2 Science',1,360,{charge:4,skill:{science:2}}],surgeon:['hands','Surgeon’s gloves','+5 Medicine, and two more medkits',1,400,{skill:{medicine:5},kits:2}],
+  servo:['hands','Servo gauntlets','+3 damage, +3 Athletics',2,680,{dmg:3,skill:{athletics:3}}],duel:['hands','Dueling gloves','+1 to hit, +1 damage, +1 armor',2,720,{hit:1,dmg:1,ac:1}],
+  maker:['hands','Clockmaker’s gloves','+1 to hit, +3 damage',3,980,{hit:1,dmg:3}],giant:['hands','Loader’s fists','+5 damage',3,1000,{dmg:5}],
+  // ---- belt
+  tools:['belt','Tool belt','+3 Engineering',0,120,{skill:{engineering:3}}],pouch:['belt','Medic’s pouch','One more medkit',0,150,{kits:1}],soft:['belt','Soft-soled harness','+3 Stealth',0,150,{skill:{stealth:3}}],canteen:['belt','A good canteen','+5 hit points, +2 Survival',0,100,{hp:5,skill:{survival:2}}],
+  sash:['belt','Runner’s sash','+1 movement, +2 to act first',1,360,{speed:1,first:2}],plate:['belt','Kidney plate','+1 armor',1,420,{ac:1}],cells:['belt','Cell belt','+4 Charge, +4 shield',1,400,{charge:4,sp:4}],bandolier:['belt','Bandolier','+5 to act first, +1 damage',1,370,{first:5,dmg:1}],drip:['belt','Slow drip','You get back a few hit points at the start of every turn',1,430,{regen:.02}],
+  grav:['belt','Grav belt','+2 movement, +3 Acrobatics',2,640,{speed:2,skill:{acrobatics:3}}],bulk:['belt','Bulkhead brace','+22 hit points',2,640,{hp:22}],
+  reactor:['belt','Reactor belt','+8 shield, +6 Charge, +1 armor',3,980,{sp:8,charge:6,ac:1}],lifeline:['belt','The Lifeline','+1 armor, +2 on every save, and you mend every turn',3,1060,{ac:1,save:2,regen:.03}]};
+for(const k in WEAR)PRICE['w.'+k]=WEAR[k][4];
+export const worn=id=>id.startsWith('w.')?WEAR[id.slice(2)]:null;
+export const SLOTS={gun:'Gun',blade:'Blade',suit:'Armor',shield:'Shield',head:'Head',hands:'Hands',belt:'Belt'};
+export const slotFor=id=>worn(id)?.[0]||(ARMOR[id]?'suit':WEAPONS[id]?.melee?'blade':'gun');
+export const itemName=id=>worn(id)?.[1]||(WEAPONS[id]||ARMOR[id]).name;
+export const itemNote=id=>{const w=WEAPONS[id],a=ARMOR[id];return worn(id)?worn(id)[2]+'.':w?`${w.dice} ${w.type}${w.melee?', melee':`, ${w.range[0]} tiles`}. ${w.note||''}`:`${a.base+(a.plus||0)} armor, ${a.tier}. ${a.note||''}`};
+export const isItem=id=>!!(worn(id)||WEAPONS[id]||ARMOR[id]);
+export const isRare=id=>worn(id)?worn(id)[3]>1:!(WEAPONS[id]||ARMOR[id]).common||(WEAPONS[id]||ARMOR[id]).q>2;
+export function dress(u,ids=[]){for(const id of ids){const w=worn(id);if(!w)continue;const x=w[5];u.ac+=x.ac||0;u.speed+=x.speed||0;u.kits+=x.kits||0;u.spMax=u.sp+=x.sp||0;if(x.rec)u.rec=(u.rec||0)+x.rec;if(x.hp)u.hp=u.hpMax+=x.hp;if(x.charge&&u.chargeMax)u.charge=u.chargeMax+=x.charge;if(x.cool)u.cool=true;if(x.regen)u.regen=(u.regen||0)+Math.ceil(u.hpMax*x.regen);if(x.save)for(const k in u.saves)u.saves[k]+=x.save;if(x.first)u.sling=(u.sling||0)+x.first;if(x.crit)u.critOn=Math.max(17,(u.critOn||20)-x.crit);if(x.hit||x.dmg)for(const g of u.weapons){g.atk+=x.hit||0;if(!g.power)g.bonus+=x.dmg||0}for(const k in x.skill)u.skill[k]+=x.skill[k]}return u}
+// What somebody of this kind would be carrying
+const ARMS={thug:['pistol','baton','smg','handcannon','heatknife'],raider:['carbine','pistol','weave','burstrifle','cutlass','scoutshell','handcannon'],trooper:['beamrifle','laspistol','composite','burstrifle','voidsuit','pike','marineplate'],gunner:['autocannon','scattergun','assault','torch','marineplate'],burner:['laspistol','composite','torch','heatknife','voidsuit'],mender:['laspistol','weave','needler','arcgun'],spotter:['longrifle','weave','railrifle','needler','scoutshell'],enforcer:['maul','siege','scattergun','arcmaul','exoframe','pike'],rogue:['monoblade','laspistol','weave','cutlass','fork','riftgun','scoutshell']};
+export function armsOf(kind,q,r){const l=ARMS[kind]||['carbine','composite'];return`${l[Math.floor(r()*l.length)]}.${Math.max(1,Math.min(3,q))}`}
+export const wearOf=(t,r)=>{const l=Object.keys(WEAR).filter(k=>WEAR[k][3]<=t&&WEAR[k][3]>=t-1);return'w.'+l[Math.floor(r()*l.length)]};

@@ -1,0 +1,6 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS,EXTMeshoptCompression as X} from '@gltf-transform/extensions';import {reorder} from '@gltf-transform/functions';import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';import fs from 'fs';
+await MeshoptEncoder.ready;await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
+const [,,src,out]=process.argv;fs.mkdirSync(out,{recursive:true});let a=0,b=0;
+for(const f of fs.readdirSync(src).filter(f=>f.endsWith('.glb'))){try{const raw=fs.readFileSync(`${src}/${f}`),d=await io.readBinary(raw);if(d.getRoot().listExtensionsUsed().some(e=>e.extensionName==='EXT_meshopt_compression'))continue;
+  await d.transform(reorder({encoder:MeshoptEncoder,target:'size'}));d.createExtension(X).setRequired(true).setEncoderOptions({method:X.EncoderMethod.QUANTIZE});const o=await io.writeBinary(d);const use=o.length<raw.length*.95;a+=raw.length;b+=use?o.length:raw.length;if(use)fs.writeFileSync(`${out}/${f}`,o);else console.log('kept',f,raw.length,o.length)}catch(e){console.log('ERR',f,e.message)}}
+console.log((a/2**20).toFixed(1),'→',(b/2**20).toFixed(1));

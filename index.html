@@ -10,9 +10,9 @@
 <header id="top" hidden><div id="order"></div><p id="fgoal" hidden></p><p id="ticker" aria-live="polite"></p></header>
 <section id="hud" hidden><div id="goals"><p id="goal"><span></span></p><p id="job" hidden><span></span></p></div><canvas id="mini" role="button" tabindex="0" aria-label="Open the map"></canvas><button id="open-menu">Menu</button><button id="rest" hidden></button></section>
 <div id="crew" role="group" aria-label="Your party" hidden></div>
-<nav id="cam" hidden><button id="rl" aria-label="Rotate left">⟲</button><button id="rr" aria-label="Rotate right">⟳</button><button id="spd" aria-label="Fight speed">1×</button><button id="mute" aria-label="Sound on or off">♪</button></nav>
+<nav id="cam" hidden><button id="rl" aria-label="Rotate left">⟲</button><button id="rr" aria-label="Rotate right">⟳</button><button id="spd" aria-label="Fight speed">1×</button><button id="mute" aria-label="Sound on or off">♪</button><button id="auto" aria-label="Let your crew fight for themselves" aria-pressed="false">Auto</button><button id="hist" aria-label="What’s happened so far">Log</button></nav>
 <div id="stick" hidden><div id="ring"><i></i></div></div><button id="use" hidden></button><p id="tip" role="status" hidden></p>
-<section id="panel" hidden><div id="who"></div><div id="aim"><p id="aimtext"></p><button id="go">Confirm</button><button id="cancel">Cancel</button></div><div id="acts"></div></section>
+<section id="panel" hidden><div id="who"></div><div id="aim"><p id="aimtext"></p><button id="about" aria-label="Who is that?" hidden>?</button><button id="go">Confirm</button><button id="cancel">Cancel</button></div><div id="acts"></div></section>
 <section id="talk" hidden aria-live="polite"><div id="said"><div id="face"></div><div><h2 id="speaker"></h2><p id="words"></p></div></div><p id="roll"></p><div id="picks"></div><button id="next">Continue</button></section>
 <section id="sheet" hidden></section><section id="pause" hidden aria-label="Menu"></section><p id="toast" role="status" hidden></p><div id="sway" role="status" hidden><span></span><i><b></b></i><span></span></div><p id="bark" hidden><i></i><b></b><span></span></p><div id="fade"></div>
 <main id="menu"><div>
@@ -26,7 +26,7 @@
 <button id="brest">Act 2: Brendan’s Rest<small>An island that has never shut its door. Ready-made crew, its own save</small></button><button id="rest-new" hidden>Start Brendan’s Rest again<small>From the first card</small></button>
 <button id="actthree">Act 3: Secunda and Chicago<small>The second page of the letter, and where it came from. Ready-made crew, its own save</small></button><button id="ring-new" hidden>Start Act 3 again<small>From the first card</small></button>
 <button id="echo">The Candlemas<small>One scene from Act 1. Best in the dark, with headphones</small></button><button id="credit">Credits<small>Everybody whose work is in the game, and the licenses</small></button><details id="arena"><summary>Practice fights</summary><div id="lv"><span>Party level</span><button data-lv="3" aria-pressed="true">3</button><button data-lv="10" aria-pressed="false">10</button><button data-lv="20" aria-pressed="false">20</button></div></details></div>
-<ul><li><b>Walk:</b> drag on the left of the screen, or use W A S D. You can also tap the floor or a name.</li><li><b>Look:</b> drag anywhere else. Pinch or scroll to zoom.</li><li><b>Fight:</b> tap a lit tile, an enemy or a barrel, then confirm.</li></ul>
+<ul><li><b>Walk:</b> drag on the left of the screen, or use W A S D. You can also tap the floor or a name.</li><li><b>Look:</b> drag anywhere else. Pinch or scroll to zoom.</li><li><b>Fight:</b> tap a lit tile, an enemy or a barrel, then confirm. Hold a finger on somebody, or right-click, to see who they are.</li></ul>
 
 </div></main>
 <script type="module" src="game/main.js"></script>

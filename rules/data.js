@@ -19,6 +19,18 @@ export const WEAPONS = {
   arcgun:     {name:'Arc gun', dice:'1d10', type:'shock', range:[8,16], twoHanded:true},
   longrifle:  {name:'Long rifle', dice:'1d12', type:'kinetic', range:[30,60], twoHanded:true, braced:true},
   scattergun: {name:'Scattergun', dice:'2d6', type:'kinetic', range:[4,8], twoHanded:true, heavy:true, close:true},
+  // Less common, and somebody’s favorite
+  handcannon: {name:'Hand cannon', dice:'1d10', type:'kinetic', range:[6,12], close:true},
+  needler:    {name:'Needler', dice:'1d6', type:'kinetic', range:[8,16], close:true, crit:19, note:'Critical on 19 or 20.'},
+  burstrifle: {name:'Burst rifle', dice:'2d4', type:'kinetic', range:[12,24], twoHanded:true},
+  railrifle:  {name:'Rail rifle', dice:'1d10', type:'kinetic', range:[24,48], twoHanded:true, braced:true, pierce:true, note:'Shoots through low cover.'},
+  riftgun:    {name:'Rift carbine', dice:'1d8', type:'force', range:[10,20], twoHanded:true},
+  torch:      {name:'Cutting torch', dice:'2d6', type:'thermal', range:[3,6], twoHanded:true, heavy:true, close:true},
+  heatknife:  {name:'Heat knife', dice:'1d6', type:'thermal', melee:true, finesse:true, simple:true},
+  cutlass:    {name:'Boarding cutlass', dice:'1d8', type:'kinetic', melee:true, finesse:true},
+  fork:       {name:'Tuning fork', dice:'1d8', type:'force', melee:true, finesse:true},
+  pike:       {name:'Boarding pike', dice:'1d10', type:'kinetic', melee:true, twoHanded:true, crit:19, note:'Critical on 19 or 20.'},
+  arcmaul:    {name:'Arc hammer', dice:'1d10', type:'shock', melee:true, twoHanded:true},
   autocannon: {name:'Autocannon', dice:'1d12', type:'kinetic', range:[14,28], twoHanded:true, heavy:true, braced:true, suppress:true},
 };
 // Named weapons found in Act 1. Each is a common weapon with one thing about it that people remember.
@@ -45,6 +57,19 @@ Object.assign(WEAPONS,{
   paperknife:named('monoblade',{name:'Paper Knife', plus:2, crit:19, note:'+2. Critical on 19 or 20. For opening letters.'}),
   neighbor:  named('longrifle',{name:'Quiet Neighbor', plus:2, crit:19, pierce:true, note:'+2. Critical on 19 or 20, and shoots through low cover.'}),
   wabash:    named('carbine',{name:'The Wabash Special', plus:3, note:'+3. Never been late.'}),
+  // Things that turn up. Each of them belonged to somebody.
+  lastorders:named('handcannon',{name:'Last Orders', plus:1, push:1, note:'+1. Knocks its target back a tile. It hung behind a bar.'}),
+  seamstress:named('needler',{name:'The Seamstress', plus:1, crit:18, note:'+1. Critical on 18 or better. Very small, very neat holes.'}),
+  chorus:    named('burstrifle',{name:'Second Verse', plus:1, dice:'2d6', note:'+1. Two at a time, and never quite together.'}),
+  plumbline: named('railrifle',{name:'Plumb Line', plus:2, note:'+2. Shoots through low cover. A surveyor built it, to settle an argument.'}),
+  lullaby:   named('riftgun',{name:'Lullaby', plus:1, push:1, note:'+1. Knocks its target back a tile. It’s very quiet about it.'}),
+  baker:     named('torch',{name:'The Baker’s Friend', plus:1, range:[4,8], note:'+1. Reaches further than a torch ought to.'}),
+  toast:     named('heatknife',{name:'Toast', plus:2, note:'+2. It’s also very good at toast.'}),
+  captains:  named('cutlass',{name:'Captain’s Privilege', plus:2, crit:19, note:'+2. Critical on 19 or 20. For weddings, mostly.'}),
+  middlec:   named('fork',{name:'Middle C', plus:2, push:1, note:'+2. Knocks its target back a tile, and it’s in tune.'}),
+  gatepost:  named('pike',{name:'The Gatepost', plus:2, crit:18, note:'+2. Critical on 18 or better. Nobody ever got past the man who held it.'}),
+  doorbell:  named('arcmaul',{name:'The Doorbell', plus:2, push:1, note:'+2. Knocks its target back a tile. Somebody always answers.'}),
+  oldmoney:  named('laspistol',{name:'Old Money', plus:3, crit:19, note:'+3. Critical on 19 or 20. Gold, all of it, and it still works.'}),
   thunder:   named('beamrifle',{name:'Weather', dice:'1d10', plus:2, note:'+2. A wide, bright beam. You’ll feel it coming.'}),
 });
 export const ARMOR = {
@@ -52,6 +77,10 @@ export const ARMOR = {
   weave:     {name:'Weave vest', base:12, dexMax:9, tier:'light'},
   composite: {name:'Composite', base:14, dexMax:2, tier:'medium'},
   assault:   {name:'Assault plate', base:16, dexMax:0, tier:'heavy', str:13, loud:true},
+  scoutshell:{name:'Scout shell', base:11, dexMax:9, tier:'light', fast:1, quiet:1, note:'+1 movement, +1 Stealth.'},
+  voidsuit:  {name:'Vacuum suit', base:13, dexMax:4, tier:'medium'},
+  marineplate:{name:'Marine plate', base:15, dexMax:1, tier:'heavy', str:13},
+  exoframe:  {name:'Exo frame', base:16, dexMax:0, tier:'heavy', str:15, loud:true, fast:1, note:'+1 movement. It does some of the walking.'},
   siege:     {name:'Siege plate', base:17, dexMax:0, tier:'heavy', str:15, loud:true},
 };
 // Armor found or bought in Act 1. plus: armor points on top. quiet: a bonus to Stealth. fast: extra movement.
@@ -67,16 +96,25 @@ Object.assign(ARMOR,{
   bulkhead:suit('siege',{name:'Bulkhead Plate', plus:1, note:'+1 armor. It used to be a door.'}),
   parka:   suit('composite',{name:'Tern Parka', plus:2, fast:1, note:'+2 armor, +1 movement. Somebody’s sewn a name in it.'}),
   habit:   suit('weave',{name:'Gardener’s Habit', plus:3, quiet:2, note:'+3 armor, +2 Stealth. It was brown to begin with.'}),
+  tailcoat:suit('weave',{name:'Second-Best Tailcoat', plus:2, note:'+2 armor. Woven steel, and very good lapels.'}),
+  shadow:  suit('scoutshell',{name:'Nobody’s Coat', plus:2, quiet:4, note:'+2 armor, +1 movement, +4 Stealth. You keep forgetting that you’re wearing it.'}),
+  diver:   suit('voidsuit',{name:'Salvage Diver’s Suit', plus:2, note:'+2 armor. Somebody’s painted a fish on the helmet.'}),
+  parade:  suit('marineplate',{name:'Parade Dress', plus:2, note:'+2 armor. Polished by somebody who was told to.'}),
+  walker:  suit('exoframe',{name:'The Long Walk Home', plus:2, fast:2, note:'+2 armor, +2 movement. It knows the way.'}),
   icebreaker:suit('siege',{name:'Hull Plate', plus:2, fast:1, note:'+2 armor, +1 movement. Off a ship that didn’t need it any more.'}),
 });
 // Thrown things. Everybody shares one bag of them.
 export const GRENADES = {
   frag: {name:'Blast charge', type:'thermal', save:'dex', radius:1, range:8, knock:true, note:'Thermal damage, and throws people a tile'},
   cryo: {name:'Cold charge', type:'force', save:'con', radius:1, range:8, half:true, pin:true, note:'Half damage, and freezes them in place'},
+  flash:{name:'Flash charge', type:'force', save:'con', radius:2, range:8, none:true, daze:true, note:'No damage. Everybody caught in it has trouble hitting anything for two turns'},
+  fire: {name:'Burner charge', type:'thermal', save:'dex', radius:1, range:8, half:true, burn:true, note:'Half damage, and sets them alight'},
+  pull: {name:'Rift charge', type:'force', save:'str', radius:2, range:8, half:true, pull:true, note:'Half damage, and drags everybody into the middle'},
+  breach:{name:'Breaching charge', type:'thermal', save:'dex', radius:1, range:4, heavy:true, knock:true, note:'Twice the dice of a blast charge. You can’t throw it far'},
   spike:{name:'Spike charge', type:'shock', save:'dex', radius:2, range:8, note:'Shock. Strips shields and breaks machines'},
 };
 // What things cost, in marks
-export const PRICE = {medkit:40, ration:70, frag:35, cryo:35, spike:45, coat:160, runner:140, harness:170, survey:150, bulkhead:190, quiet:150, marrow:180, burner:170, surveyor:140, lamplight:380, opinion:340, lowtide:420, iceaxe:440, metronome:560, psalter:560, paperknife:520, neighbor:680, wabash:760, thunder:760, parka:460, habit:620, icebreaker:640};
+export const PRICE = {medkit:40, ration:70, frag:35, cryo:35, spike:45, flash:35, fire:45, pull:55, breach:75, lastorders:260, seamstress:300, chorus:340, plumbline:520, lullaby:320, baker:360, toast:300, captains:480, middlec:460, gatepost:560, doorbell:540, oldmoney:720, tailcoat:360, shadow:560, diver:380, parade:460, walker:680, coat:160, runner:140, harness:170, survey:150, bulkhead:190, quiet:150, marrow:180, burner:170, surveyor:140, lamplight:380, opinion:340, lowtide:420, iceaxe:440, metronome:560, psalter:560, paperknife:520, neighbor:680, wabash:760, thunder:760, parka:460, habit:620, icebreaker:640};
 export const GOODS = {medkit:['Medkit','Goes to whoever has fewest'], ration:['Hot meal','One more breather, once']};
 export const SHIELDS = {
   none:{name:'None', max:0, rec:0}, light:{name:'Light emitter', max:4, rec:2},

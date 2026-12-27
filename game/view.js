@@ -1,6 +1,6 @@
 // Everything you can see: the bay, the figures, the effects and the camera. No rules in here.
 import * as T from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {unpacker} from './unpack.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {unpacker} from './unpack.js';import * as Worn from './worn.js';import {WEAPONS as WEAPONS_} from '../rules/data.js';
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js';import * as Folk from './folk.js';import {NAMED,HATS} from './wardrobe.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PLACES,KEY,voidAt} from '../rules/places.js';
@@ -70,7 +70,7 @@ export async function load(progress){
   scene=new T.Scene();scene.background=new T.Color(0x0c0e12);pmrem=new T.PMREMGenerator(renderer);scene.environment=studio=pmrem.fromScene(new RoomEnvironment()).texture;scene.environmentIntensity=.6;
   camera=new T.PerspectiveCamera(42,1,.5,300);
   // Load textures as plain images: hosts with strict page security block the loader's faster route.
-  window.createImageBitmap=undefined;L=new GLTFLoader();L.setMeshoptDecoder(await unpacker);let n=0;const first=['kit','shipkit','furn'];
+  window.createImageBitmap=undefined;L=new GLTFLoader();L.setMeshoptDecoder(await unpacker);let n=0;const first=['kit','shipkit','furn','armory'];
   [moves]=await Promise.all([fetch('assets/moves.json').then(r=>r.json()),...first.map(f=>need([f]).then(()=>progress(++n/first.length)))]);
   const un=(t,k)=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return Float32Array.from(new Int16Array(u.buffer),x=>x/32767*k)};for(const k in moves.rigs){moves.rigs[k].made={};for(const n in moves.rigs[k].clips){const c=moves.rigs[k].clips[n];c.hip=un(c.hip,2);c.q=un(c.q,1)}}
   atlas=await new T.TextureLoader().loadAsync('assets/sparks.webp');atlas.colorSpace=T.SRGBColorSpace;
@@ -400,12 +400,14 @@ export function drums(p,turn){const g=new T.Group(),red=woodM(0x9c1f24),skin=woo
  drum(.27,.36,0,.28,.74,Math.PI/2);drum(.17,.13,.34,.62,.36,.12,-.06);drum(.14,.18,-.16,.82,.62,.3);drum(.15,.2,.16,.82,.62,.3);drum(.2,.36,-.46,.5,.4);for(const[x,y,z,r]of[[.62,1.06,.56,.2],[-.58,1.12,.62,.23]]){const c=new T.Mesh(new T.CylinderGeometry(.02,r,.022,26),brass);c.position.set(x,y,z);c.rotation.set(.22,0,x>0?.12:-.12);const l=new T.Mesh(new T.CylinderGeometry(.01,.01,y,6),steel);l.position.set(x,y/2,z);g.add(c,l)}
  const s=new T.Mesh(new T.CylinderGeometry(.18,.16,.09,18),woodM(0x1c1c20)),q=new T.Mesh(new T.CylinderGeometry(.02,.05,.5,8),steel);s.position.set(0,.54,-.08);q.position.set(0,.25,-.08);g.add(s,q);g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});g.position.copy(p);g.rotation.y=turn;g.userData.own=1;stage.add(g)}
 const sheet=new T.PlaneGeometry(.2,.27),paperM=new T.MeshStandardMaterial({color:0xf2ecda,roughness:.9,side:T.DoubleSide});
+// Where you’d leave the gun at the door
+const POLITE=new Set('ship prom casino suites opera crew ninth door cloister refectory library cells orchard wards undercroft nave residence chamber moot thing post union tower kestrel dunes'.split(' '));
 export class Figure{
   constructor(u){let[file,rig,gun,size,gsize,tint]=LOOK[key(u)];if(gun===0)[gun,gsize]=HERO_GUN[u.cls]||(u.side==='enemy'?['Gun_Rifle',1.1]:[null,1]);this.cls=key(u);this.u=u;this.rig=rig;this.file=file;this.side=0;this.root=new T.Group();this.body=cloneRig(lib[file].scene);this.body.scale.multiplyScalar(size);this.root.add(this.body);scene.add(this.root);if(tint)this.body.traverse(o=>{if(o.isMesh)o.material=dyed(o.material,tint,rig)});this.acts={};this.size=size;
     this.mixer=new T.AnimationMixer(this.body);mixers.add(this.mixer);this.tall=rig==='bot'?(u.kind==='walker'?2.5:1.9):(key(u)==='hadda'?2.35:file.startsWith('fk-')?lib[file].high*1.07:1.95)*size;
     if(key(u)==='lifter')Hats.lifter(this);
     if(HOODED.has(key(u)))helmet(this.body);if(Hats.HAT[key(u)])Hats.wear(this.body,Hats.HAT[key(u)]);if(rig!=='bot'){this.body.updateMatrixWorld(true);this.hips=this.body.getObjectByName('Hips');this.h0=this.hips.position.y;this.hand=this.body.getObjectByName('Hand_R')||this.body.getObjectByName('RightHand');
-      if(gun){this.mixer.clipAction(this.make('aim')).play();this.mixer.update(0);this.body.updateMatrixWorld(true);const q=this.hand.getWorldQuaternion(new T.Quaternion()).invert(),g=HERO_HAND.has(gun)?handmade(gun):piece(gun).clone();const w=new T.Group();w.add(g);w.quaternion.copy(q).multiply(new T.Quaternion().setFromAxisAngle(Y,Math.PI/2));this.blade=HERO_HAND.has(gun);const s=gsize/size;w.scale.setScalar(s);w.position.copy(new V3(0,.03,.1).applyQuaternion(q)).divideScalar(1);g.traverse(o=>{if(o.isMesh)o.castShadow=true});this.hand.add(w);this.gun=w;this.mixer.stopAllAction()}
+      if(this.mine())this.arm(u);else if(gun)this.gun=this.hold(HERO_HAND.has(gun)?handmade(gun):piece(gun).clone(),gsize,this.blade=HERO_HAND.has(gun));
       this.fist()}
     else{if(u.kind==='drone'&&!/legs|turret/.test(file))this.body.position.y=1.15;this.clips=Object.fromEntries(lib[file].animations.map(a=>[a.name,a]))}
     if(key(u)==='nasrin')need(['held']).then(()=>{if(!this.root.parent)return;const g=piece('q_held_crutch').clone(),k=.74*this.tall/1.95;g.position.set(-.27*this.size,.95*k,.04);g.scale.setScalar(k);g.rotation.set(0,Math.PI/2,.07);g.traverse(o=>{if(o.isMesh)o.castShadow=true});this.root.add(g)}).catch(()=>{});
@@ -418,8 +420,18 @@ export class Figure{
     this.tag=document.createElement('div');this.tag.className='tag '+(u.side==='hero'?'':'foe');this.tag.innerHTML='<span></span><i class="sp"><b></b></i><i><b></b></i>';tags.append(this.tag);this.tag.hidden=!!u.calm;
     this.hp=u.hp;this.sp=u.sp;pos(u.x,u.y,this.root.position);this.turn=this.root.rotation.y=u.side==='hero'?Math.PI/2:-Math.PI/2;
     if(u.turn!==undefined)this.turn=this.root.rotation.y=u.turn;if(u.calm)this.setCalm(true);this.idle();this.bars();views.set(u,this)}
+  // Party members show what they’ve actually got: the gun, the blade, and whatever’s been found to wear
+  mine(){return this.u.side==='hero'&&!!this.u.scores&&!!this.u.weapons&&!this.u.ward&&this.rig!=='bot'}
+  hold(g,gsize){if(!this.palm){this.mixer.stopAllAction();this.mixer.clipAction(this.make('aim')).play();this.mixer.update(0);this.body.updateMatrixWorld(true);this.palm=this.hand.getWorldQuaternion(new T.Quaternion()).invert();this.mixer.stopAllAction();this.cur=null}const q=this.palm,w=new T.Group();w.add(g);w.quaternion.copy(q).multiply(new T.Quaternion().setFromAxisAngle(Y,Math.PI/2));w.scale.setScalar(gsize/this.size);w.position.copy(new V3(0,.03,.1).applyQuaternion(q));g.traverse(o=>{if(o.isMesh)o.castShadow=true});this.hand.add(w);return w}
+  arm(u){const g=u.weapons.find(w=>!w.melee&&!w.power)?.id,b=u.weapons.find(w=>w.melee&&!w.power)?.id,sig=[g,b,...(u.gear||[])].join();if(sig===this.sig)return;this.sig=sig;const off=o=>{o?.parent?.remove(o)};off(this.own?.gun);off(this.own?.blade);off(this.own?.back);for(const o of this.wearing||[])off(o);
+    const G=g&&Worn.gun(lib.armory,g),B=b&&Worn.blade(b),own=this.own={gun:G&&this.hold(G,1),blade:B&&this.hold(B,1)};own.first=['keeper','riftblade'].includes(u.cls)&&own.blade||!own.gun?'blade':'gun';this.wearing=Worn.put(this,u.gear,this.file);
+    // Between fights, whatever they shoot with rides on the back or the hip
+    const sp=this.body.getObjectByName('Spine2'),hip=this.body.getObjectByName('RightUpLeg'),long=WEAPONS_[g]?.twoHanded;if(G&&(long?sp:hip)){const h=G.clone(),z=this.tall/1.95,W=new T.Group();W.add(h);this.body.updateMatrixWorld(true);const o=long?sp:hip,m=o.matrixWorld.clone().invert(),r=this.root,p=r.worldToLocal(o.getWorldPosition(new V3()));const at_=new T.Matrix4().compose(long?new V3(p.x+.02,p.y+.03*z,p.z-.2*z):new V3(p.x-.13*z,p.y-.04*z,p.z+.02),new T.Quaternion().setFromEuler(long?new T.Euler(0,0,-.95):new T.Euler(0,-Math.PI/2,-1.35,'YXZ')),new V3(1,1,1).multiplyScalar(long?.86:.8));W.matrixAutoUpdate=false;W.matrix.copy(m).multiply(r.matrixWorld).multiply(at_);o.add(W);own.back=W}
+    this.draw_(own.first)}
+  // Which one’s in the hand
+  draw_(k){const o=this.own;if(!o)return;if(!o[k])k=o.first;this.gun=o[k];this.blade=k==='blade';for(const n of['gun','blade'])if(o[n])o[n].visible=n===k&&!this.calm;if(o.back)o.back.visible=this.calm?!POLITE.has(place.id):k!=='gun'}
   // At ease: no ring, no weapon up
-  setCalm(v){this.calm=v;this.ring.visible=!v;if(this.gun)this.gun.visible=!v;if(this.rig==='m')this.fist()}
+  setCalm(v){this.calm=v;this.ring.visible=!v;if(this.own)this.draw_(this.own.first);else if(this.gun)this.gun.visible=!v;if(this.rig==='m')this.fist()}
   // Curl the fingers about the line of the knuckles: a full grip on the right, a looser hand on the left
   fist(){if(this.rig==='m'){const L_=lib[this.file],F=L_.fingers||=fingers(L_.scene),grip=this.gun&&!this.calm;for(const[n,a,q0,p,side]of F){const b=this.body.getObjectByName(n);if(!b)continue;const t=n.includes('Thumb'),k=(side==='Right'&&grip?1.15:.42)*(t?.35:1);b.quaternion.copy(p).invert().multiply(new T.Quaternion().setFromAxisAngle(a,k)).multiply(p).multiply(q0)}return}if(this.rig!=='b')return;for(const f of['Index','Middle','Ring','Pinky'])for(const n of[1,2,3])for(const[s,k]of[['Left',-1],['Right',1]]){const b=this.body.getObjectByName(s+'Hand'+f+n);if(b)b.rotation.z=k*(s==='Right'?1.1:.5)}}
   make(n){const m=this.rig==='m',c=m?clipM(this.file,n):clip(this.rig,n);return new T.AnimationClip(n,c.duration,[...c.tracks,hipTrack(m?'b':this.rig,n,this.h0)])}
@@ -481,7 +493,7 @@ const gQ=new T.Quaternion(),gR=new T.Quaternion(),gP=new T.Quaternion(),gV=new V
 // Everyone looks at whoever is talking; whoever is talking looks at you
 export function attend(f,back){for(const v of views.values())v.eye=!f?null:v===f?back?headAt(back):null:headAt(f)}
 const headAt=f=>f.root.position.clone().setY(f.root.position.y+1.6*f.size);
-export const fig=u=>views.get(u);export const swap=(a,b)=>{const f=views.get(a);if(!f)return;views.delete(a);f.u=b;f.hp=b.hp;f.sp=b.sp;views.set(b,f)};
+export const fig=u=>views.get(u);export const swap=(a,b)=>{const f=views.get(a);if(!f)return;views.delete(a);f.u=b;f.hp=b.hp;f.sp=b.sp;views.set(b,f);if(f.own&&f.mine())f.arm(b)};
 export function drop(u){const v=views.get(u);if(!v)return;scene.remove(v.root);v.tag.remove();mixers.delete(v.mixer);views.delete(u)}
 export function clear(){for(const v of views.values()){scene.remove(v.root);v.tag.remove();mixers.delete(v.mixer)}views.clear();thrown.clear();show([]);mark([]);beacons([]);zone([]);danger([])}
 const thrown=new Set();
@@ -497,6 +509,12 @@ let dread=null;export function danger(tiles){if(dread){scene.remove(dread);dread
   for(const t of tiles){const k=t.x+','+t.y;if(seen.has(k))continue;seen.add(k);const q=new T.Mesh(new T.PlaneGeometry(TS*.98,TS*.98).rotateX(-Math.PI/2),m);pos(t.x,t.y,q.position);q.position.y+=.045;dread.add(q);pos(t.x,t.y,c);const o=(x,z)=>pts.push(new T.Vector3(c.x+x*h,c.y+.06,c.z+z*h));for(const[dx,dy,a,b]of[[0,-1,[-1,-1],[1,-1]],[0,1,[-1,1],[1,1]],[-1,0,[-1,-1],[-1,1]],[1,0,[1,-1],[1,1]]])if(!has(t.x+dx,t.y+dy)){o(...a);o(...b)}}
   const l=new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),e);dread.add(l);l.onBeforeRender=()=>{m.opacity=.5+.16*Math.sin(performance.now()/170)};scene.add(dread)}
 let zoned=null;export function zone(tiles){if(zoned){scene.remove(zoned);zoned.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});zoned=null}if(!tiles?.length)return;zoned=new T.Group();for(const t of tiles){const m=new T.Mesh(new T.PlaneGeometry(TS*.94,TS*.94).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x58e08a,transparent:true,opacity:.4,depthWrite:false}));pos(t.x,t.y,m.position);m.position.y+=.035;zoned.add(m)}scene.add(zoned)}
+// What’s been left on the floor: a pack, or a heap of parts. It glints until somebody’s been through it.
+let sacks=null;export function packs(list){if(sacks){scene.remove(sacks);sacks.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});sacks=null}if(!list.length)return;sacks=new T.Group();for(const q of list){const g=new T.Group(),full=q.items.length>0,m=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,metalness:.1,...o}),add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const k=new T.Mesh(geo,mat);k.position.set(x,y,z);k.rotation.set(rx,ry,rz);k.castShadow=true;g.add(k);return k};
+    if(q.scrap){const a=m(0x6a7076,{metalness:.7,roughness:.45}),b=m(0xa8642c,{metalness:.4});for(let i=0;i<7;i++){const s=Math.abs(Math.sin(q.x*7+q.y*3+i*2.3)),t=i*2.4;add(i%3?new T.BoxGeometry(.18+s*.16,.05,.12+s*.1):new T.CylinderGeometry(.05,.05,.24,8),i%2?a:b,Math.cos(t)*.22*(i/4),.05+(i<3?.07:0),Math.sin(t)*.22*(i/4),s,t,s*.7)}}
+    else{const c=m([0x4a5240,0x5a4632,0x3a4450][(q.x+q.y)%3]),d=m(0x22262a),l=add(new T.CapsuleGeometry(.17,.3,5,12),c,0,full?.17:.1,0,0,0,Math.PI/2);l.scale.y=1;if(!full)l.scale.x=.55;for(const x of[-.13,.13])add(new T.TorusGeometry(.175,.018,6,18),d,x,full?.17:.1,0,0,Math.PI/2,0).scale.y=full?1:.55;add(new T.BoxGeometry(.16,.05,.05),d,0,full?.34:.2,0);if(!full)add(new T.PlaneGeometry(.3,.2),m(0x15181a,{side:T.DoubleSide}),0,.19,.06,-1.1)}
+    if(full){const r=new T.Mesh(new T.RingGeometry(.4,.47,28).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffc56e,transparent:true,opacity:.7,depthWrite:false}));r.position.y=.03;r.onBeforeRender=()=>{r.material.opacity=.35+.35*Math.abs(Math.sin(performance.now()/600))};g.add(r)}
+    pos(q.x,q.y,g.position);g.position.y=Math.max(0,solid(g.position.x,g.position.z)<.4?solid(g.position.x,g.position.z):0);g.rotation.y=(q.x*5+q.y*11)%6;g.scale.setScalar(1.15);sacks.add(g)}scene.add(sacks)}
 // Markers that float over the next step of a mission, seen through walls
 let lights=[];const LIT={main:0xff4452,side:0x4fc3ff,zone:0x58e08a};export function beacons(list){for(const b of lights){scene.remove(b);b.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})}lights=list.map(q=>{const g=new T.Group(),c=LIT[q.kind],d=new T.Mesh(new T.OctahedronGeometry(.2),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.95,depthTest:false})),r=new T.Mesh(new T.CylinderGeometry(.05,.34,2.5,12,1,true),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}));d.renderOrder=6;d.scale.y=1.5;r.position.y=1.25;pos(q.x,q.y,g.position);g.userData.h=q.h||2.75;d.position.y=g.userData.h;g.add(r,d);scene.add(g);return g})}
 export function mark(tiles,color=0xffb300,opacity=.45){while(marks.children.length){const c=marks.children[0];marks.remove(c);c.geometry.dispose();c.material.dispose()}for(const t of tiles){const m=new T.Mesh(new T.PlaneGeometry(TS*.9,TS*.9).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false}));pos(t.x,t.y,m.position);m.position.y+=.045;marks.add(m)}}
@@ -577,5 +595,9 @@ export function portraits(kinds){const S=new T.Scene();S.background=new T.Color(
 
 // A planted mine: a small amber puck
 export function mine(x,y){const m=new T.Mesh(new T.CylinderGeometry(.22,.28,.12,16),new T.MeshStandardMaterial({color:0x33383d,emissive:0xff8a1a,emissiveIntensity:.8}));pos(x,y,m.position);m.position.y+=.07;scene.add(m);return m}
-export function unmine(m){if(m){scene.remove(m);m.geometry.dispose();m.material.dispose()}}
+// A tripwire: a thread across, and the box it belongs to. Amber for theirs, cyan once it’s been turned round
+export function wire(x,y,across,side){const g=new T.Group(),c=side==='hero'?0x52d8ca:0xff8a1a,m=new T.MeshStandardMaterial({color:0x33383d,roughness:.6,metalness:.4}),l=new T.MeshBasicMaterial({color:c,transparent:true,opacity:.75});for(const k of[-1,1]){const b=new T.Mesh(new T.BoxGeometry(.14,.3,.14),m);b.position.set(0,.15,k*TS*.46);const d=new T.Mesh(new T.SphereGeometry(.035,8,6),new T.MeshBasicMaterial({color:c}));d.position.set(.08,.24,k*TS*.46);g.add(b,d)}const w=new T.Mesh(new T.CylinderGeometry(.008,.008,TS*.92,5).rotateX(Math.PI/2),l);w.position.y=.24;g.add(w);pos(x,y,g.position);g.rotation.y=across?Math.PI/2:0;g.userData.wire=1;scene.add(g);return g}
+const strung=new Map();export function wires(list){const want=new Set(list.map(w=>w.id+w.side));for(const[k,g]of strung)if(!want.has(k)){unmine(g);strung.delete(k)}for(const w of list)if(!strung.has(w.id+w.side))strung.set(w.id+w.side,w.box?redbox(w.x,w.y):wire(w.x,w.y,w.across,w.side))}
+function redbox(x,y){const g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(.42,.56,.14),new T.MeshStandardMaterial({color:0xb02a22,roughness:.45,metalness:.3})),d=new T.Mesh(new T.SphereGeometry(.05,10,8),new T.MeshBasicMaterial({color:0x7dff9a}));d.position.set(.1,.16,.09);b.add(d);pos(x,y,g.position);b.position.set(0,1.45,-TS*.5+.08);b.castShadow=true;g.add(b);scene.add(g);return g}
+export function unmine(m){if(m?.isGroup){scene.remove(m);m.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});return}if(m){scene.remove(m);m.geometry.dispose();m.material.dispose()}}
 export const everyone=()=>[...views.values()];

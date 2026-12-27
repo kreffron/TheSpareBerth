@@ -2,11 +2,11 @@
 //  2 knack   3 path   4 abilities   5 move   6 talent   7 abilities, and your path grows   8 move   9 talent   10 abilities and a knack
 // 11 move   12 talent   13 abilities, path   14 move   15 talent   16 abilities, knack   17 move   18 talent   19 abilities, path   20 the last word
 export const MOVE={
-  cleave:['Follow Through','When you hit with a blade, a maul or a baton, somebody else beside them takes half as much.'],
+  cleave:['Follow Through','When you hit with a blade, a maul or a baton, somebody else beside them takes three quarters as much.'],
   opener:['First Word','Your first hit on anybody who hasn’t been hurt yet does extra damage equal to your level.'],
-  closer:['Last Word','+2 to hit, and extra damage equal to half your level, against anybody below a third of their hit points.'],
-  chain:['Arc Jump','Shock, thermal and force hits jump to one more enemy within 2 tiles, for half as much.'],
-  press:['Press On','When you put somebody down, you get your bonus action back, and 3 more tiles.'],
+  closer:['Last Word','+2 to hit, and extra damage equal to half your level, against anybody below half their hit points.'],
+  chain:['Arc Jump','Shock, thermal and force hits jump to one more enemy within 3 tiles, for just as much.'],
+  press:['Press On','When you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack.'],
   trip:['Low Blow','Your first hit each turn can knock them flat.'],
   nail:['Heads Down','Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again.'],
   breath:['Breathe Out','If you haven’t moved this turn, your guns have +2 to hit, and extra damage equal to half your level.'],
@@ -15,8 +15,8 @@ export const MOVE={
   riposte:['Give and Take','Once a round, when somebody beside you hits you, you hit them back.'],
   notoday:['Not Today','Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points.'],
   shoulder:['Shoulder to Shoulder','+1 to hit for each friend beside you, up to 2.'],
-  mendself:['Walk It Off','If nobody’s hurt you since your last turn, you get back hit points equal to your level.'],
-  cell:['Spare Cell','You get a Charge back whenever you roll a critical, or put somebody down.'],
+  mendself:['Walk It Off','If nobody’s hurt you since your last turn, you get back hit points equal to twice your level.'],
+  cell:['Spare Cell','You get 2 Charge back whenever you roll a critical, or put somebody down.'],
   shields:['Shields Up','Your whole crew starts every fight with extra shields equal to half your level.'],
   vanish:['Out of Sight','You start every fight hidden.'],
   hands:['Field Hands','Your medkits, and anything else you heal with, put back shields equal to your level as well.']};

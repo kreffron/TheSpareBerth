@@ -1,3 +1,4 @@
+import {WEAPONS,ARMOR} from './data.js';import {WEAR} from './items.js';
 // What the other side has learned since Act 1. Some of them carry something, or lead somebody; the big ones wind up before they hit.
 // A wind-up is a promise: the squares it’s going to land on are lit for a whole round first, so nobody is ever hit by something they couldn’t have walked away from.
 import * as E from './engine.js';
@@ -23,6 +24,10 @@ export function arm(list,level,r,waves=[]){if(level<4)return;if(level>6)list.for
   // By now you’ve had shops, and they’ve had shops
   if(level>7)for(const u of list)if(!u.boss){u.hp=u.hpMax=Math.round(u.hpMax*(level>12?1.14:1.08));for(const w of u.weapons)w.bonus+=level>12?2:1}
   let n=level>=13?3:level>=8?2:1;const pool=list.filter(u=>!u.boss&&FITS[u.kind]);while(n>0&&pool.length){const u=pool.splice(Math.floor(r()*pool.length),1)[0],k=FITS[u.kind][Math.floor(r()*FITS[u.kind].length)];if(k==='leader'&&list.some(v=>v.trick==='leader')||k==='leader'&&list.length<4)continue;u.trick=k;n--}}
+// How well turned out you all are: a point for each step up on everything you’re holding, wearing, or have had bolted on. An ordinary person is 0, and the best there is comes to about 35.
+export const turnout=(arms=[],fit={})=>arms.reduce((t,id)=>{const w=WEAPONS[id]||ARMOR[id];return t+(w?Math.max(1,w.plus||0):WEAR[id.slice(2)]?WEAR[id.slice(2)][3]+1:0)},0)+Object.values(fit).filter(Boolean).reduce((t,m)=>t+(/2$/.test(m)?2:1),0);
+// Word gets round. What you’ve found still helps a great deal, but they turn up a bit better dressed as well.
+export function match(list,n,k=1){n*=k;if(n<2)return;for(const u of list){u.hp=u.hpMax=Math.round(u.hpMax*(1+.014*n));const a=Math.round(n/16),d=Math.round(n/6.5);for(const w of u.weapons){w.atk+=a;w.bonus+=d}if(u.saves)for(const s in u.saves)u.saves[s]+=Math.round(n/18);if(n>14)u.ac+=Math.round(n/24)}}
 const say=(s,t,o)=>s.on&&s.on({t,...o});
 export const inDanger=(s,x,y,u)=>s.danger?.some(d=>d.side!==u.side&&d.tiles.some(t=>t.x===x&&t.y===y));
 const square=(s,c,r)=>{const o=[];for(let y=c.y-r;y<=c.y+r;y++)for(let x=c.x-r;x<=c.x+r;x++)if(E.open(E.at(s,x,y)))o.push({x,y});return o};

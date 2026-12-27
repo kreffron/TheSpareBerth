@@ -10,6 +10,6 @@ test('each move does what it says',()=>{const map=['..........','..........','..
   a=mk(['press']);b=foe(1,0,1);s=E.newFight({map,units:[a,b,foe(5,2)],seed:4});E.startTurn(s,a);a.bonus=0;for(let i=0;i<6&&!b.dead;i++)E.attack(s,a,b,maul);assert(b.dead&&a.bonus===1,'press');
   a=mk(['nail']);b=foe(4,0);s=E.newFight({map,units:[a,b],seed:5});E.startTurn(s,a);const gun=a.weapons.find(w=>!w.melee);for(let i=0;i<6;i++){a.usedMove=false;E.attack(s,a,b,gun)}assert(b.cond.pinned===a,'nail');
   a=mk(['notoday']);b=mk([],2,0,'adept');s=E.newFight({map,units:[a,b,foe(8,2)],seed:6});b.sp=0;E.damage(s,b,b.hp+50,'thermal',null);assert(!b.down&&b.hp===22,'not today '+b.hp);b.sp=0;E.damage(s,b,b.hp+50,'thermal',null);assert(b.down,'only once');E.fresh(a);
-  a=mk(['mendself']);a.hp-=30;s=E.newFight({map,units:[a,foe(8,2)],seed:7});s.round=2;const h=a.hp;E.startTurn(s,a);assert.equal(a.hp,h+11,'walk it off');
+  a=mk(['mendself']);a.hp-=30;s=E.newFight({map,units:[a,foe(8,2)],seed:7});s.round=2;const h=a.hp;E.startTurn(s,a);assert.equal(a.hp,h+22,'walk it off');
   a=mk(['vanish','shields']);b=mk([],3,0,'adept');s=E.newFight({map,units:[a,b,foe(8,2)],seed:8});assert(a.cond.hidden&&b.sp===b.spMax+6,'the start of a fight');
   a=mk(['riposte']);b=foe(1,0);b.weapons=[{...b.weapons[0],melee:true,atk:40,dice:'1d4',bonus:0}];s=E.newFight({map,units:[a,b],seed:9});E.startTurn(s,a);a.sp=0;E.attack(s,b,a,b.weapons[0]);assert(!a.react,'give and take')});

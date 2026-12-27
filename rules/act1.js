@@ -7,7 +7,7 @@ import * as R from './road.js';
 import * as H from './hearing.js';
 import * as F from './favors.js';
 import * as M from './more.js';
-import * as A from './aboard.js';import * as D from './deeper.js';import * as K from './shops.js';
+import * as Loot from './loot.js';import * as Wires from './wires.js';import * as A from './aboard.js';import * as D from './deeper.js';import * as K from './shops.js';
 import * as C from './candle.js';
 import * as N from './canteen.js';
 import * as P from './perpetua.js';
@@ -56,10 +56,11 @@ const ALL=Object.keys(PLACES),late=$=>$.has('dockdone');
 const MODS=[I,H,F,M,D,K,C,P,O];
 const more=($,id,l,k=[])=>{const e=[...EXTRAS.flatMap(w=>w.people($,id)),...k];return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
 export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
-export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);return o}]));
+export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);else loot($,id,o,p);return o}]));
+function loot($,id,o,p){Wires.spots($,id,(k,x,y,...r)=>{if(!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)});Loot.spots($,id,(k,x,y,...r)=>{if(!/^cup/.test(k)||!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)})}
 // Act 2: only what belongs to it, and the ship you live in
 const HOME=/^(rest|imani|talk-|caldiscabin|crewpick|tender|star|leave|ledgercabin)/;
-function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);K.late.spots[id]?.($,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x));A.spots.ship($,p)}return o}
+function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);K.late.spots[id]?.($,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x));A.spots.ship($,p)}else loot($,id,o,p);return o}
 // Quick travel from the journal, between places already seen
 const ENTRY={ship:[20,2],bay:[2,6],town:[26,9],under:[1,7],works:[1,7],flats:[1,5],mine:[1,6]};
 const ENTRY2={ship:[20,2],prom:[15,2],casino:[26,7],suites:[1,5],opera:[13,13],crew:[1,5],drive:[1,6],baggage:[1,6]};
