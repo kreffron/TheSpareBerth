@@ -141,7 +141,6 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
    juno: Captain. I think that these are…
    gudrun: The Harvest Tea has been held in this hall for *a hundred and nineteen years*.
    They're all looking at you. They've got their good collars on.`);
-   const names={plaster:'plaster of Paris',boot:'a boot'};
    await choose($,'Someone\'s handed you a fork.',{eat:['Eat a slice of every one of them.',`There's the sponge. There's a sort of a tart, made of candle. There's something with raisins in it, and they aren't raisins. There's a thing that rings when you cut it.
      You have a second helping of the third one. Nobody breathes.
      "It's a bit dry," you say.

@@ -32,7 +32,7 @@ B.side('joke','The One About the Priest',['mo-bells'],[
   {f:'jo-a',at:['wards',6,3,'A man who had the bed opposite'],run:async $=>tell($,`"A priest goes into a pub," he says. "And there's a *goose*."
     He starts to shake. It takes him a while to stop.
     "That's as far as I ever got," he says.`)},
-  {f:'jo-b',at:['refectory',14,4,'A nun, who shouldn\'t have been listening'],run:async $=>tell($,`She looks round. She lowers her voice.
+  {f:'jo-b',at:['refectory',16,4,'A nun, who shouldn\'t have been listening'],run:async $=>tell($,`She looks round. She lowers her voice.
     "The goose has got a *bicycle*," she says.
     She goes bright red, and she leaves by the wrong door.`)},
   {f:'jo-c',at:['cells',16,7,'Somebody on a silent retreat'],run:async $=>tell($,`He's not spoken for nine weeks. You ask him. He thinks about it. You can see him struggling.

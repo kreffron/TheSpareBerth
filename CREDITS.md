@@ -95,7 +95,8 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 ## Underneath it all
 
 - **[three.js](https://threejs.org)**: The library that draws it. MIT License. Copyright © 2010–2025 three.js authors.
-- **[Saira and Saira Condensed](https://fonts.google.com/specimen/Saira)**: Typefaces by Omnibus-Type. SIL Open Font License 1.1.
+- **[Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch)**: Typeface by Cadson Demak. SIL Open Font License 1.1.
+- **[Saira Semi Condensed](https://fonts.google.com/specimen/Saira)**: Typefaces by Omnibus-Type. SIL Open Font License 1.1.
 
 ## Licenses
 

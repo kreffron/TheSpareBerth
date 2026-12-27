@@ -15,7 +15,9 @@ const say=t=>$('ticker').textContent=t,name=u=>u.side==='enemy'&&s.units.filter(
 
 // ---------- playback: turn rule events into motion ----------
 let blow=null; // the last thing that could throw somebody: where it came from and how hard
-async function playback(){while(events.length)await act(events.shift());crew();blow=null;for(const u of s.units){const f=V.fig(u);f.hp=u.hp;f.sp=u.sp;f.bars();f.drone(E.hasDrone(u));if(!u.dead&&!u.down)f.lie(!!u.cond.prone)}labels();order()}
+// One broken picture must never stop a fight: whatever goes wrong or takes too long is skipped, because the rules have already happened
+const safely=e=>new Promise(r=>{let t=0;const i=setInterval(()=>{if(!document.hidden&&(t+=500)>=14000){clearInterval(i);console.warn('skipped '+e.t);r()}},500);(async()=>act(e))().catch(x=>console.error(x)).then(()=>{clearInterval(i);r()})});
+async function playback(){while(events.length)await safely(events.shift());crew();blow=null;for(const u of s.units){const f=V.fig(u);f.hp=u.hp;f.sp=u.sp;f.bars();f.drone(E.hasDrone(u));if(!u.dead&&!u.down)f.lie(!!u.cond.prone)}labels();order()}
 async function act(e){const f=e.u&&V.fig(e.u);
   switch(e.t){
     case'step':if(!f.walking){f.walking=true;if(!inView(f.root.position))V.look(f.root.position)}await f.step(e.x,e.y);if(events[0]?.t!=='step'||events[0].u!==e.u){f.walking=false;f.idle();const n=nearest(e.u);if(n)f.face(V.fig(n).root.position)}break;
@@ -141,7 +143,7 @@ function paint(){const a=area();V.show([]);V.mark([]);let txt='',go='';
   else{const n=targets().length;txt=n?'Tap a highlighted target':'Nothing in range or in sight';V.mark(targets(),0xffb300,.35)}
   $('aimtext').innerHTML=txt;$('go').hidden=!go;$('go').textContent=go;$('cancel').hidden=sel.mode==='move'&&!sel.tile}
 const targetsLeft=()=>E.foes(s,me).some(t=>t.cond.marked!==me&&E.sees(s,me,t));
-async function spend(fn){busy=true;$('panel').classList.add('busy');const keep=sel;sel={mode:'move'};V.show([]);V.mark([]);fn(keep);await playback();busy=false;
+async function spend(fn){busy=true;$('panel').classList.add('busy');const keep=sel;sel={mode:'move'};V.show([]);V.mark([]);try{fn(keep)}catch(x){console.error(x)}await playback();busy=false;
   if(E.over(s)||me.down||me.dead)return endTurn();if(!canShoot()&&!me.bonus&&!left()&&!me.overdrive&&!(me.freeMark&&targetsLeft()))return endTurn();refresh()}
 function confirm(){if(busy||!me||$('go').hidden)return;play('confirm');const m=me,quick=m.cls==='infiltrator'&&m.bonus,pay=()=>{if(quick)m.bonus=0;else m.action=0};
   spend(k=>{switch(k.mode){
@@ -178,7 +180,7 @@ export async function battle(heroes,foes,place,level,{seed=Date.now(),goal=null,
   $('crew').style.top='';V.high();$('cam').classList.remove('hush');$('top').hidden=false;V.tagsOn(true);music(V.place.id==='lungs'?'final':goal||foes.length>6||foes.some(f=>/enforcer|walker|rogue/.test(f.kind))?'battle':'ana2');order();labels();zones();crew();let win=E.over(s);if(goal){say(goalText());await wait(1600)}
   while(!win){const list=[...s.order];
     for(let i=0;i<list.length&&!win;i++){const u=list[i];if(u.dead)continue;s.now=u;order();
-      if(u.side==='enemy'||u.ward){busy=true;say(`${name(u)}’s turn`);const p=V.fig(u).root.position;if(!inView(p))V.look(p);labels();crew();await wait(350);takeTurn(s,u);await playback();busy=false}
+      if(u.side==='enemy'||u.ward){busy=true;say(`${name(u)}’s turn`);const p=V.fig(u).root.position;if(!inView(p))V.look(p);labels();crew();await wait(350);try{takeTurn(s,u)}catch(x){console.error(x);try{E.endTurn(s,u)}catch{}}await playback();busy=false}
       else{const group=[u];while(list[i+1]&&(list[i+1].dead||list[i+1].side==='hero'&&!list[i+1].ward)){i++;if(!list[i].dead)group.push(list[i])}ready=[];
         for(const g of group){s.now=g;g.sl=0;const ok=E.startTurn(s,g);if(ok)for(let k=g.level>=8?2:1;k--;)E.droneShot(s,g);await playback();if(ok)ready.push(g);else E.endTurn(s,g);if(win=E.over(s))break}
         while(!win&&ready.length){const v=ready.find(x=>!x.down&&!x.dead);if(!v){for(const g of ready)E.endTurn(s,g);break}const m=await playerTurn(v);E.endTurn(s,m);ready=ready.filter(x=>x!==m);await playback();win=E.over(s)}ready=[]}

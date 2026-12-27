@@ -191,7 +191,7 @@ O2.side('eel','The One That Got Everybody\'s Hat',['bo-done'],[
    It's got a light in the middle. It looks at you. It looks at your *hat*.
    And behind it, in the reeds, there's an engine, and a harpoon.
    "Stand clear!" says somebody in mint green. "That's *salvage!*"`);
-   await battle($,[['enforcer',15,11,'Clearance Whaler'],['gunner',6,3,'Clearance Gunner'],['trooper',11,8,'Clearance Hand 1'],['trooper',9,6,'Clearance Hand 2'],['drone',7,6,'Net Drone 1'],['drone',4,5,'Net Drone 2']],{scale:.82,goal:{type:'guard',ward:['walker',5,5,'Unit Three','eel'],text:'They want to cut Unit Three up for parts. Keep them off it.'}},`You wake up in something wet and round, and you're being very carefully *brushed*. It puts you down on the bank. It's done behind your ears.`);
+   await battle($,[['enforcer',15,11,'Clearance Whaler'],['gunner',6,3,'Clearance Gunner'],['trooper',11,8,'Clearance Hand 1'],['trooper',9,6,'Clearance Hand 2'],['drone',7,6,'Net Drone 1'],['drone',4,5,'Net Drone 2']],{scale:.82,goal:{type:'guard',ward:['walker',5,5,'Unit Three','walker'],text:'They want to cut Unit Three up for parts. Keep them off it.'}},`You wake up in something wet and round, and you're being very carefully *brushed*. It puts you down on the bank. It's done behind your ears.`);
    await tell($,`They've gone. It's stopped humming. It puts its great round head down on the bank, next to Len, and it opens.
    Inside there's a small brass tray, and on it there's a net, folded, and a pipe, and a set of teeth, and a ring.
    len: …

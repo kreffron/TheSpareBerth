@@ -50,7 +50,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     long:['"How long can it hold?"',`tomas: At this rate? Till the ring comes apart. About three hours.
      tomas: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be *asked*.
      wilf: Um. I'm Control. I could ask you?`,{set:'la-tomas',like:['tomas',3]}]});
-  if($.ui.bells||1)await tell($,`Every speaker on the ring clicks, all at once.
+  await tell($,`Every speaker on the ring clicks, all at once.
    slade: *The Resident has ordered the last lane to be cut, for the good of all. Lane Hall staff will stand aside.*
    wilf: She *hasn't*. I'd have it in the book.
    wilf: I'm the Lane Hall staff.

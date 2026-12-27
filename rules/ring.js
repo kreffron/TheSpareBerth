@@ -156,12 +156,12 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    There's a wall where the street was. It's come down out of the ceiling like a knife. There's half of a hat shop on this side of it. Everything loose has started to roll, very gently, towards the crack.
    ilune: That's the last one. That's the *fire* door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
    ilune: I *wrote* that plan. It was only meant to be for if there was nobody in it.`);
-  const a=await choose($,'You can see the stars through it. It\'s quite a pretty noise. It\'s like somebody blowing across a bottle.',{plug:['"What have we got that\'s flat?"','',{skill:'tech',dc:20,as:'tomas',win:`tomas: Counters! Shop counters! They're steel!
+  const a=await choose($,'You can see the stars through it. It\'s quite a pretty noise. It\'s like somebody blowing across a bottle.',{plug:['"What have we got that\'s flat?"','',{skill:'engineering',dc:20,win:`tomas!: Counters! Shop counters! They're steel!
      It takes two hundred people. It takes a hatter, and a cellist, and thirty of the order guard. By the time that they've finished, it looks like the worst fence in the world.
      The noise stops.
-     tomas: Four hours. It'll hold for four hours. Oh, well *done*.`,lose:`tomas: Counters! And *hats!*
+     tomas!: Four hours. It'll hold for four hours. Oh, well *done*.`,lose:`tomas!: Counters! And *hats!*
      It's mostly hats. They get sucked in, one after another. There's a bowler. There's a thing with a bird on it. The noise goes up, and up, and it stops.
-     tomas: Three hours. If nobody *sneezes*.`,won:'cr-plug'}],
+     tomas!: Three hours. If nobody *sneezes*.`,won:'cr-plug'}],
     out:['"Get them to the docks. All of them."',`neve: They'll never fit.
      una: They will if they breathe in.
      There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking towards them, with prams.
@@ -181,7 +181,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     halb: You told my passengers that it was a small *adjustment*. They found out, in the end. They always do.
     halb: I'm sorry, Captain. They took a vote. It's the first that they've ever had. They'd like you to try the other door.
     There isn't another door.`);
-    await choose($,'Neve\'s looking at the hinges.',{cut:['Cut it.','',{skill:'tech',dc:21,win:`It takes the torch, and the spare torch. It falls in with a noise like the end of the world. There's nobody there. They've left a tray. It's got fourteen glasses of water on it.`,lose:`It takes all of the torches, and most of the skin off your hands. When it does go, there's something on the other side that had been waiting for it.`}],
+    await choose($,'Neve\'s looking at the hinges.',{cut:['Cut it.','',{skill:'engineering',dc:21,win:`It takes the torch, and the spare torch. It falls in with a noise like the end of the world. There's nobody there. They've left a tray. It's got fourteen glasses of water on it.`,lose:`It takes all of the torches, and most of the skin off your hands. When it does go, there's something on the other side that had been waiting for it.`}],
      sorry:['Put your hand on the window. "You\'re right. I should have told them."',`She doesn't say anything. She looks at your hand.
      The window goes dark. You hear the cap being put down on something.
      Then, very slowly, the wheel goes round.
@@ -190,7 +190,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
 {f:'a3-d2',at:['spine',17,6,'The second bulkhead, and something growing through it'],goal:'Get to the second bulkhead.',run:async $=>{
   await tell($,`There aren't any lights in this one. There's a smell. It's *rain*.
    Something's coming through the edge of the door. It's thin, and green, with a very small leaf on the end.`);
-  if(any($,'mo-yours','mo-honest','de-done','om-off','om-farm','vi-done')){await tell($,`nasrin: Stand *back!* She's never done one this big!
+  if(any($,'mo-yours','mo-honest','mo-halfway','mo-jude','mo-half','jude-girl')){await tell($,`nasrin: Stand *back!* She's never done one this big!
     It's a root: as thick as your arm, and then as thick as your leg. The door makes a noise that doors oughtn't to make. It bends in the middle, like a man who's been told a joke.
     And there, behind it, holding a pot in both hands as if it were a baby, is Farid.
     farid: It's a *cutting!* We only brought it for the *window!*

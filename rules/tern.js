@@ -109,7 +109,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       cass: Then neither of us knows you can't.`]});
   await tell($,`He puts on the one coat. He stops, and goes back, and hangs his cap on the first hook.
    cass: So that it's not empty, sir.`);
-  $.set('cass-in');await $.move('ship',17,7);await tell($,`cass: Permission to… Which cabin's… Sir, is that a *plant*?
+  $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a *plant*?
    It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down, and which goat bites. Somebody else minds the ship for this one.');await $.move('post',7,10)}},
 // ---------- two: nobody in Skerry needs anything ----------
 {f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has the last part of the letter.',run:async $=>{

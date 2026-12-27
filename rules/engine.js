@@ -232,7 +232,9 @@ export function over(s){const g=s.goal,up=s.units.filter(u=>u.side==='hero'&&!u.
 // The start of a round after the first: more people may arrive.
 export function newRound(s){s.round++;const g=s.goal;if(g?.type==='reach'&&g.from===s.round)say(s,'opens',{});if(g?.type==='hold'||g?.type==='clock')say(s,'round',{left:Math.max(0,g.rounds-s.round+1)});
   for(const w of[...(g?.waves||[])]){if(w.at>s.round&&s.units.some(u=>u.side==='enemy'&&!u.dead))continue;g.waves=g.waves.filter(x=>x!==w);for(const u of w.units){let b=null;for(let d=0;d<12&&!b;d++)for(let y=u.y-d;y<=u.y+d&&!b;y++)for(let x=u.x-d;x<=u.x+d;x++)if(Math.max(Math.abs(x-u.x),Math.abs(y-u.y))===d&&open(at(s,x,y))&&!occupied(s,x,y)){b=[x,y];break}if(!b)continue;[u.x,u.y]=b;u.init=d20(s.r)+u.mods.dex+s.r()*.01;s.units.push(u);say(s,'arrive',{u})}}
-  s.order=[...s.units].sort((a,b)=>b.init-a.init);return over(s)}
+  s.order=[...s.units].sort((a,b)=>b.init-a.init);
+  // Nobody has laid a finger on anybody for a long while: they can’t get at you, you can’t get at them, and somebody has to go home first
+  const sum=s.units.reduce((t,u)=>t+(u.dead?0:u.hp),0)+'/'+(g?.left?.length||0)+'/'+(g?.waves?.length||0);s.quiet=sum===s.sum?(s.quiet||0)+1:0;s.sum=sum;if(s.quiet>=(g?10:7)&&g?.type!=='hold'&&!over(s))return'hero';return over(s)}
 // Work a marked spot from the tile beside it. Takes an action.
 export const canWork=(s,u)=>u.side==='hero'&&!u.ward&&s.goal?.type==='touch'?[s.goal.left[0]].find(p=>p&&dist(p,u)<=1):null;
 export function work(s,u){const p=canWork(s,u);if(!p)return false;u.action=0;p.n=(p.n||0)+1;const done=p.n>=2;if(done)s.goal.left=s.goal.left.filter(q=>q!==p);say(s,'worked',{u,p,done,left:s.goal.left.length});return true}

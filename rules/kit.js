@@ -46,12 +46,12 @@ export class World{
 export const n=($,k,l)=>$.next(k,l);
 // Conversation written the way it’s spoken. Each line is “name: words”, and a line without a name is what you see.
 // “name!: words” is said even if that person stayed aboard: they’ve come down for it.
-export function curl(t){return t.replace(/(^|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’').replace(/\.\.\./g,'…')}
+export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’').replace(/\.\.\./g,'…')}
 export const script=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^([a-z][a-z0-9]*|@)(!?): (.*)$/);return m?[m[1],curl(m[3]),m[2]]:['',curl(l)]});
 // Companions only speak if they came. Aboard the ship, everybody’s in earshot.
 const LATE={cass:'cass-in',moru:'moru-in'},BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];
 const here=($,w)=>!BAND.includes(w)||LATE[w]&&!$.has(LATE[w])||$.S.crew.includes(w)||$.S.place==='ship'&&($.S.bench||[]).includes(w);
-export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).filter(l=>l[2]||here($,l[0])).map(l=>l.slice(0,2)));
+export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).filter(l=>l[2]||here($,l[0])).map(l=>[l[0]&&l[2]?l[0]+'!':l[0],l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
   if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply)await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}
