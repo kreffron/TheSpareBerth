@@ -1,3 +1,6 @@
 // node tools/sfx.mjs   puts every sound that’s needed from the first tap into one file: a length, a list of [name, start, size], then the sounds end to end
 import fs from 'fs';const A=new URL('../assets/audio/',import.meta.url),src=fs.readFileSync(new URL('../game/sound.js',import.meta.url),'utf8'),names=[...src.match(/const names=\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]),L=[],B=[];let o=0;
 for(const n of names){const b=fs.readFileSync(new URL(n+'.mp3',A));L.push([n,o,b.length]);B.push(b);o+=b.length}const h=Buffer.from(JSON.stringify(L)),z=Buffer.alloc(4);z.writeUInt32LE(h.length);fs.writeFileSync(new URL('sfx.bin',A),Buffer.concat([z,h,...B]));console.log(names.length,'sounds',(o/1024).toFixed(0),'KB');
+
+// …and the small ones that are only wanted in some places, in a second file
+{const L2=[...src.match(/LATER=new Set\(\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]),l=[],b2=[];let q=0;for(const n of L2){const b=fs.readFileSync(new URL(n+'.mp3',A));l.push([n,q,b.length]);b2.push(b);q+=b.length}const h=Buffer.from(JSON.stringify(l)),z=Buffer.alloc(4);z.writeUInt32LE(h.length);fs.writeFileSync(new URL('more.bin',A),Buffer.concat([z,h,...b2]));console.log(L2.length,'more',(q/1024).toFixed(0),'KB')}

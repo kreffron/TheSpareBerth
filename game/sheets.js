@@ -1,5 +1,5 @@
 // The panels where the player decides who they are: creation, leveling up, and the end of an act.
-import * as V from './view.js';
+import {asks,gift,known} from '../rules/moves.js';import * as V from './view.js';
 import {ABILITIES,LOOKS,BODY,ORIGINS,BACKGROUNDS,CLASS,TALENT,build,news} from '../rules/hero.js';
 import {FACTIONS} from '../rules/story.js';
 import {SKILL_NAME} from '../rules/talk.js';
@@ -26,11 +26,14 @@ export async function create(){const me={name:'',look:'pilot-f',origin:'station'
   V.slide(false);close();V.drop(u);me.name||='Captain';return me}
 
 export async function levelUp(l,hero,S){const was=build(hero,l-1),c=CLASS[hero.cls],up=[`Hit points ${was.hpMax} to `];const talk=news(hero.cls,l);
-  play('victory2');open(`Level ${l}`);const sh=$('sheet');let ready=()=>true,n;const check=()=>{if(n)n.disabled=!ready()};
+  play('victory2');open(`Level ${l}`);const sh=$('sheet');let ready=()=>true,n;const open_=[],check=()=>{if(n)n.disabled=!(ready()&&open_.every(f=>f()))};
   const list=el('ul');sh.append(list);
   if(l===3){sh.append(el('h3','',`Choose your ${c.name.toLowerCase()} path`));let p=null;choices(sh,Object.entries(c.paths).map(([k,v])=>[k,v[0],v[1]]),null,k=>{p=k;hero.path=k;check()});ready=()=>!!p}
   if(l>=4&&(l-1)%3===0){const pick=[],sc=was,base={};sh.append(el('h3','','Raise two abilities by 1'));const g=el('div','opts two'),mod=Object.fromEntries(Object.keys(ABILITIES).map(k=>[k,0]));const scores=scoresOf(hero,l-1);
     for(const k in ABILITIES){const b=el('button','',ABILITIES[k]);const m=el('small','',`${scores[k]}${k===c.main?', your main ability':''}`);b.append(m);b.dataset.id=k;b.disabled=scores[k]>=20;b.setAttribute('aria-pressed',false);b.onclick=()=>{play('select');const i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else{pick.push(k);if(pick.length>2)pick.shift()}for(const x of g.children){const on=pick.includes(x.dataset.id);x.setAttribute('aria-pressed',on);x.lastChild.textContent=`${scores[x.dataset.id]}${on?' to '+(scores[x.dataset.id]+1):x.dataset.id===c.main?', your main ability':''}`}(hero.boosts??=[])[(l-1)/3-1]=[...pick];check()};g.append(b)}sh.append(g);ready=()=>pick.length===2}
+  // Everything else a level asks you, one after another. Nothing moves on until every question’s been answered.
+  for(const q of asks(hero,l,was.chargeMax)){let got=null;sh.append(el('h3','',q.ask));choices(sh,q.from,null,k=>{got=k;if(q.what==='last')hero.last=k;else{const have=known({...hero,id:'you'},l-1)[q.what];hero[q.what]=[...Array(q.slot)].map((_,i)=>(hero[q.what]||[])[i]||have[i]);hero[q.what][q.slot]=k}check()});open_.push(()=>!!got)}
+  const g=gift(hero,l);if(g){const c0=el('p','grown');c0.append(el('b','',`${c.paths[hero.path][0]}: ${g[0]}. `),g[1]);sh.append(c0)}
   if(l>=6&&l%3===0){sh.append(el('h3','','Choose a talent'));let p=null;const slot=l/3-2;choices(sh,Object.entries(TALENT).filter(([k])=>!(hero.talents||[]).slice(0,slot).includes(k)&&(k!=='reserves'||was.chargeMax)).map(([k,v])=>[k,v[0],v[1]]),null,k=>{p=k;(hero.talents??=[])[slot]=k;check()});ready=()=>!!p}
   const now=build(hero,l);list.append(el('li','',`Hit points ${was.hpMax} to ${now.hpMax}`));if(now.chargeMax>was.chargeMax)list.append(el('li','',`Charge ${was.chargeMax} to ${now.chargeMax}`));if(now.spMax>was.spMax)list.append(el('li','',`Shield ${was.spMax} to ${now.spMax}`));for(const t of talk)list.append(el('li','',t));if(l>=6&&l%3===0&&S.S.crew.length)list.append(el('li','','Everyone in your crew learned a talent too. You can pick a different one in the menu, under Character'));
   n=foot(sh,'Continue');check();await new Promise(r=>n.onclick=()=>{play('confirm');r()});close()}

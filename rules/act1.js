@@ -7,7 +7,7 @@ import * as R from './road.js';
 import * as H from './hearing.js';
 import * as F from './favors.js';
 import * as M from './more.js';
-import * as D from './deeper.js';import * as K from './shops.js';
+import * as A from './aboard.js';import * as D from './deeper.js';import * as K from './shops.js';
 import * as C from './candle.js';
 import * as N from './canteen.js';
 import * as P from './perpetua.js';
@@ -54,12 +54,12 @@ const baseSpots={
 // Each place: the main story first, then everything in inari.js.
 const ALL=Object.keys(PLACES),late=$=>$.has('dockdone');
 const MODS=[I,H,F,M,D,K,C,P,O];
-const more=($,id,l)=>{const e=EXTRAS.flatMap(w=>w.people($,id));return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
-export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'&&$.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
-export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}return o}]));
+const more=($,id,l,k=[])=>{const e=[...EXTRAS.flatMap(w=>w.people($,id)),...k];return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
+export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
+export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);return o}]));
 // Act 2: only what belongs to it, and the ship you live in
 const HOME=/^(rest|imani|talk-|caldiscabin|crewpick|tender|star|leave|ledgercabin)/;
-function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x))}return o}
+function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);K.late.spots[id]?.($,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x));A.spots.ship($,p)}return o}
 // Quick travel from the journal, between places already seen
 const ENTRY={ship:[20,2],bay:[2,6],town:[26,9],under:[1,7],works:[1,7],flats:[1,5],mine:[1,6]};
 const ENTRY2={ship:[20,2],prom:[15,2],casino:[26,7],suites:[1,5],opera:[13,13],crew:[1,5],drive:[1,6],baggage:[1,6]};
@@ -90,7 +90,7 @@ async function afterKestrel($){await $.move('ship',8,2);$.set('underway');await 
 async function alarm($){$.set('fire');await $.ui.fx?.('fire',[[1,6],[2,7],[1,8],[3,6]]);await $.ui.refresh?.();
   await $.say([['','Every light on the ship goes red.'],['juno','Smoke. Aft.'],['tomas','Captain! Engine room’s burning, and I’m on the wrong side of it!']]);$.goal('The engine room is on fire, and Tomas is inside. Get aft.')}
 async function fire($){const S=$.S;await $.say([['juno','I’ve got the hose. It won’t reach. Your ship, your call.']]);
-  const a=await $.ask('Tomas is behind the flames.',[{id:'synth',text:'Walk in. You don’t need the air.',if:S.hero.origin==='synth'},{id:'vent',text:'Vent the engine room to space for four seconds.',skill:'systems',dc:12},{id:'valve',text:'Force the suppression valve by hand.',skill:'athletics',dc:12},{id:'go',text:'Go in after him. It will hurt.'}]);
+  const a=await $.ask('Tomas is behind the flames.',[{id:'synth',text:'Walk in. You don’t need the air.',if:S.hero.origin==='synth'},{id:'vent',text:'Vent the engine room to space for four seconds.',skill:'systems',dc:12,hack:2},{id:'valve',text:'Force the suppression valve by hand.',skill:'athletics',dc:12},{id:'go',text:'Go in after him. It will hurt.'}]);
   if(a.id==='synth')await $.say([['','You walk through it. Heat is information, and you ignore it.'],['tomas','I will never complain about your coffee again.']]);
   if(a.id==='vent')await $.say(a.ok?[['','The hatch opens. The fire goes out like a struck match in the wind. The hatch closes.'],['tomas','…Four seconds. I counted. I counted very fast.']]:[['','The hatch sticks. Four seconds becomes nine.'],['','Tomas is blue when you reach him, and breathing.'],['tomas','Remind me to oil that.']]);
   if(a.id==='valve')await $.say(a.ok?[['','The valve gives with a scream, and foam takes the room.']]:[['','The valve shears off in your grip. Juno kicks the pipe until it gives up. By then the fire has had its way with the spare parts.']]);
@@ -103,7 +103,7 @@ async function fire($){const S=$.S;await $.say([['juno','I’ve got the hose. It
   if($.has('crates-found'))await $.say([['juno','Two. There were three in the crate.'],['tomas','I’ve got the third one’s batteries in my pocket. I’d like that remembered.']]);const won=await $.fight([['drone',15,6,'Stowaway Drone 1'],['drone',14,9,'Stowaway Drone 2'],['drone',17,7,'Stowaway Drone 3'],['drone',13,7,'Stowaway Drone 4'],['drone',16,9,'Stowaway Drone 5'],['drone',18,6,'Stowaway Drone 6']].slice(0,$.has('crates-found')?4:6));
   if(!won){$.set('drones-won');await $.say([['','You come to with Tomas’s hand on your collar. The drones have stopped. Your cabin has been taken apart.'],['juno','They shut themselves off when they couldn’t find it. Whatever it is.']])}
   await $.level(2);
-  const b=await $.ask('One drone is still twitching.',[{id:'read',text:'Read its orders.',skill:'systems',dc:12},{id:'space',text:'Throw it out of the airlock.'}]);
+  const b=await $.ask('One drone is still twitching.',[{id:'read',text:'Read its orders.',skill:'systems',dc:12,hack:2},{id:'space',text:'Throw it out of the airlock.'}]);
   if(b.id==='read'){await $.say(b.ok?[['@','It had one search term. A Protectorate seal.'],['@','They weren’t sent to kill us. The fire was to get us out of the way. They were sent to find a letter.']]:[['@','Wiped itself as I opened it. Whoever built this knew their trade.']]);if(b.ok)$.set('drone-orders')}
   else await $.say([['juno','Satisfying. Not useful, but satisfying.']]);
   await $.say([['juno','So. What are you carrying, Captain?']]);
@@ -170,7 +170,7 @@ async function haskin($){if(!$.has('methaskin')){$.set('methaskin');await $.say(
     if(b.id==='sign'){$.set('deal');$.stand('dray',2);$.stand('landfall',-1);$.like('neve',-2);$.like('juno',-1);await $.say([['','The pen is a good one. He stamps your release before the ink is dry.'],['juno','They’ll be back in the dark by Monday.'],['haskin','And breathing. That is the job, Captain. That’s all the job is.']]);return M.paper($,'It says RELEASE, in triplicate.')}
     await $.say([['haskin','Then I hope you like it here.']])}}
 async function records($){await $.say([['','A terminal, a locked drawer, and Director Haskin’s back.']]);
-  const a=await $.ask('You have about a minute.',[{id:'lift',text:'Lift the key from his coat.',skill:'sleight',dc:14},{id:'hack',text:'Go in through the terminal.',skill:'systems',dc:15},{id:'force',text:'Break the drawer and be loud about it.'},{id:'bye',text:'Not now.'}]);if(a.id==='bye')return;
+  const a=await $.ask('You have about a minute.',[{id:'lift',text:'Lift the key from his coat.',skill:'sleight',dc:14},{id:'hack',text:'Go in through the terminal.',skill:'systems',dc:15,hack:4},{id:'force',text:'Break the drawer and be loud about it.'},{id:'bye',text:'Not now.'}]);if(a.id==='bye')return;
   if(a.id!=='force'&&a.ok){$.set('ledger','codes');await $.say([['@','Bond ledger. Every name, every parent, every child. And the release codes, on a sticky note. People are wonderful.'],['juno','Imani’s in here. They’ve already printed her badge.']]);return codes($)}
   $.set('raid');await $.say([['haskin','Guards! Guards, please.'],['','He sounds more sad than angry. The doors open anyway.']]);await $.ui.refresh?.();
   const won=await $.fight([['trooper',7,7,'Company Guard 1'],['trooper',2,7,'Company Guard 2'],['gunner',10,8,'Company Gunner'],['raider',4,9,'Hired Gun 1'],['raider',8,10,'Hired Gun 2']]);$.stand('dray',-1);

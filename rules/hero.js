@@ -1,6 +1,6 @@
 // Making the player's hero and the companions, at any level.
-import {makeHero,TUNE} from './engine.js';
-import {gear} from './party.js';import {apply} from './bonds.js';
+import {fitUp} from './mods.js';import {makeHero,TUNE} from './engine.js';
+import {gear} from './party.js';import {apply} from './bonds.js';import {known,learn} from './moves.js';
 import {POWERS,maxTier,WEAPONS,ARMOR,CLASSES} from './data.js';
 export const ABILITIES={str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
 export const LOOKS={pilot:'Flight jacket',scout:'Scout gear',armor:'Sealed armor'},BODY={f:'Woman',m:'Man'};
@@ -47,7 +47,7 @@ export function build(p,level,extra={}){const c=CLASS[p.cls],sc={...c.scores},n=
   for(let i=0;i<n;i++){let left=2;for(const k of[...(b[i]||[]),c.main,...c.grow])if(left&&sc[k]<20&&!(b[i]&&!b[i].includes(k)&&b[i].length===2)){sc[k]++;left--}}
   const o=ORIGINS[p.origin],g=BACKGROUNDS[p.background],t=Math.max(0,Math.floor(level/3)-1),talents=[...(p.talents||[])].filter(Boolean);for(const x of PLAN[p.cls])if(talents.length<t&&!talents.includes(x))talents.push(x);
   const u=makeHero({name:p.name,cls:p.cls,level,scores:sc,armor:(extra.arms||[]).find(x=>ARMOR[x])||c.armor(level),...gear(level),mk:gear(level).mk+(extra.mk||0),weapons:arm(c.weapons,extra.arms),style:c.style,skills:[...c.skills,...(o?.skills||[]),...(g?.skills||[])],expertise:c.expertise,talents:talents.slice(0,t),path:level>=3?p.path:null});
-  if(p.origin==='vat')u.unbreakable=1;u.spMax=u.sp+=extra.sp||0;u.kits=1+(extra.kits||0);u.look=p.look;u.origin=p.origin;u.background=p.background;u.id=p.id;u.scores=sc;if(extra.bond)apply(u,extra.bond);return u}
+  if(p.origin==='vat')u.unbreakable=1;u.spMax=u.sp+=extra.sp||0;u.kits=1+(extra.kits||0);u.look=p.look;u.origin=p.origin;u.background=p.background;u.id=p.id;u.scores=sc;learn(u,known(p,level),apply);u.sp=u.spMax;u.odMax=u.overdrive||0;if(extra.bond)apply(u,extra.bond);if(extra.fit)fitUp(u,extra.fit);return u}
 
 // What a new level brings, in words. Powers unlock by tier.
 const KNOWS={fieldtech:'tech',adept:'gift'};

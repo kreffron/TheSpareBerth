@@ -13,7 +13,7 @@ export const DOCK={
   snap:[['rusk','Enough. I gave you every minute I had.'],['','Her hand drops. The hired guns move.']],
   options:[
     {id:'wen',text:'Talk to the people inside.',win:{set:['wen'],lines:[['you','You in there. Who am I talking to?'],['wen','Wen. I ran the night shift. There are thirty-one of us. Four are children, and one of those is eleven days old.'],['wen','We’re not asking for a side. We’re asking for a door.'],['','One of the hired gunmen lowers his rifle an inch.']]}},
-    {id:'log',skill:'systems',dc:13,text:'Check why the air recycler stopped.',
+    {id:'log',skill:'systems',dc:13,hack:1,text:'Check why the air recycler stopped.',
       win:{set:['log'],lines:[['@','It didn’t fail. It was switched off from outside, nineteen minutes ago. The order came from her wrist.'],['rusk','I turned it down, not off. I wanted them to come out.'],['@','The unit’s thirty years old. Down is off.']]},
       lose:{lines:[['@','I’m locked out. And she knows I tried.'],['rusk','Hands off company systems.']]}},
     {id:'hands',skill:'insight',dc:13,text:'Watch the hired guns, not Rusk.',

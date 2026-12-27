@@ -86,7 +86,7 @@ body.behind :is(#rl,#rr){display:none}
 #rest{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 214px);width:150px}
 #cam{top:calc(env(safe-area-inset-top) + 268px)}body.behind #cam{display:none}
 #fgoal{margin:8px auto 0;width:fit-content;max-width:94%;background:#1f6b3d;color:#fff;font-weight:700;padding:4px 14px}
-#acts .aim{border-left:5px solid #58e08a}.tag .keep{color:#8df0b0}.spot.goal{border-color:#ff4452;box-shadow:0 0 0 2px #ff4452}.spot.side{border-color:#4fc3ff;box-shadow:0 0 0 2px #4fc3ff}
+#acts .aim{border-left:5px solid #58e08a}.tag .keep{color:#8df0b0}.tag .trick{color:#ffb14a;letter-spacing:.08em}.spot.goal{border-color:#ff4452;box-shadow:0 0 0 2px #ff4452}.spot.side{border-color:#4fc3ff;box-shadow:0 0 0 2px #4fc3ff}
 /* the menu */
 #pause{position:fixed;inset:0;z-index:4;background:#0c0e12cc;display:grid;place-items:center}#pause .box{background:var(--plate);width:min(920px,100%);height:min(680px,100%);display:grid;grid-template-rows:auto minmax(0,1fr);border-top:8px solid var(--red)}
 #pause nav{display:flex;background:var(--coal);align-items:stretch}#pause nav button,#pause .ttl{background:none;flex:1 1 auto;min-height:50px;padding:0 12px;color:#c9c6bf;font:700 18px "Chakra Petch",sans-serif}#pause .ttl{display:grid;align-items:center;color:#fff;font-size:22px}#pause nav [aria-selected=true]{background:var(--plate);color:var(--ink)}#pause nav .x{flex:0 0 auto;color:#fff;border-left:1px solid #0006}

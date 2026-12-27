@@ -44,11 +44,11 @@ export function lock(o){
     for(const s of sparks){s.t+=.03;s.x+=s.vx;s.y+=s.vy;s.vy+=.25;x.fillStyle=`rgba(255,${s.c},90,${Math.max(0,1-s.t)})`;x.fillRect(s.x,s.y,2.4,2.4)}while(sparks[0]?.t>1)sparks.shift();x.restore()};
   const frame=t=>{if(over)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(keys.has('u')&&hand)hand.lift=Math.min(1,hand.lift+dt*.62);shake=Math.max(0,shake-dt*3);
     if(!open){for(const[k,i,stiff]of L.step(dt,hand)){const X=G.x0+i*G.gap;
-        if(k==='touch'){play('click',stiff?.32:.1);buzz(stiff?14:4);say(stiff?'That one’s stiff. Slowly.':'That one’s only sitting there. Try another.')}
+        if(k==='touch'){play('pick'+(1+Math.floor(Math.random()*3)),stiff?.34:.14);buzz(stiff?14:4);say(stiff?'That one’s stiff. Slowly.':'That one’s only sitting there. Try another.')}
         if(k==='near'){play('click',.4);buzz(12);say('There. Hold it…')}
-        if(k==='set'){play('latch');buzz(34);flash[i]=1;hand=null;keys.clear();const n=L.pins.filter(p=>!p.set).length;say(n?`Click. ${n===1?'One more.':n+' to go.'}`:'It’s open.')}
+        if(k==='set'){play('pinset');buzz(34);flash[i]=1;hand=null;keys.clear();const n=L.pins.filter(p=>!p.set).length;say(n?`Click. ${n===1?'One more.':n+' to go.'}`:'It’s open.')}
         if(k==='slip'||k==='snap'){play('deny');play('metal',.5);buzz([40,30,60]);shake=1;flash[i]=1;hand=null;keys.clear();left();for(let j=0;j<12;j++)sparks.push({x:X,y:G.y||cv.clientHeight*.46,vx:(Math.random()-.5)*5,vy:-Math.random()*4,t:0,c:140+Math.random()*100|0});say(k==='slip'?'Too far. That was your pick.'+(o.live?' That was loud, as well.':''):'That was your last pick.');o.noise?.(k==='slip'?1:2);if(k==='snap')setTimeout(()=>end('broke'),1100)}
-        if(k==='open'){open=.01;play('confirm');play('door',.5)}}
+        if(k==='open'){open=.01;play(L.n>4?'vault':'unlock');setTimeout(()=>play(L.n>3?'clunk':'bolt'),L.n>4?1100:420)}}
       // it ticks under your fingers, faster as you come up to the line
       const hum=L.hum();if(hand&&hum>.08){tick-=dt;if(tick<=0){tick=.3-.25*hum;play('click',.03+hum*.09)}}}
     else if((open+=dt)>.95){draw();return end('open')}

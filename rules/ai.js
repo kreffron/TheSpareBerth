@@ -1,11 +1,12 @@
 // Plays either side with one heuristic: good shot from the safest tile. Used for testing and as a first enemy AI.
 import * as E from './engine.js';
-import {POWERS,maxTier} from './data.js';
+import {POWERS,maxTier} from './data.js';import {before,after,inDanger} from './tricks.js';
 const {dist}=E;
 function best(s,u){let b=null;const enemies=E.foes(s,u);
   const base=u.move-u.moved,far=u.rush&&u.bonus?u.speed:0;
   for(const p of E.reach(s,u,base+far).values()){if(p.d>base&&!enemies.some(f=>dist(f,p)<=1))continue; // Rush must end next to a foe
     let risk=0;for(const f of enemies){if(f.cond.held)continue;let r=0;for(const w of f.weapons){const e=w.melee?(dist(f,p)<=f.speed+1?.6*(E.avg(w.dice)+w.bonus):0):(dist(f,p)<=w.range[1]&&E.sees(s,f,p)?E.hitChance(s,f,{...u,x:p.x,y:p.y},w)*(E.avg(w.dice)+w.bonus):0);if(e*f.attacks>r)r=e*f.attacks}risk+=r}
+    if(s.danger?.length&&inDanger(s,p.x,p.y,u))risk+=u.hpMax*.6;
     if(!u.disengaged)for(const f of enemies)if(dist(f,u)<=1&&dist(f,p)>1&&f.react&&f.weapons.some(w=>w.melee))risk+=6;
     const w0=u.moved;u.moved=w0+p.d;
     for(const w of u.weapons)for(const t of enemies){if(p.d>base&&!w.melee||!E.canHit(s,u,t,w,p))continue;
@@ -17,7 +18,7 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
     u.moved=w0}
   return b}
 const path=p=>{const o=[];while(p.prev){o.unshift({x:p.x,y:p.y});p=p.prev}return o};
-function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}E.attack(s,u,t,b.w)}}
+function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;E.attack(s,u,t,b.w);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){t.cond.prone=true;s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
 function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u)){if(dist(u,f)>p.range||!E.sees(s,u,f))continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const c={x:f.x+dx,y:f.y+dy};
   if(E.friends(s,u).some(a=>dist(a,c)<=p.radius))continue;const hit=E.foes(s,u).filter(e=>dist(e,c)<=p.radius);const n=id==='emp'?hit.filter(e=>e.sp>3||e.machine).length:hit.length;if(!b||n>b.n)b={n,c}}}return b}
 // Steps to the nearest of these tiles from everywhere, ignoring people
@@ -27,6 +28,7 @@ function trail(s,to){const m=new Map(),q=[];for(const p of to){m.set(p.y*100+p.x
 export function takeTurn(s,u){
   if(!E.startTurn(s,u)){E.endTurn(s,u);return}
   const hero=u.side==='hero',allies=E.friends(s,u);
+  if(!hero&&(u.boss||u.trick)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
   if(hero){
     const hurt=allies.filter(a=>a.down&&a.succ<3||a.hp<a.hpMax*.35).sort((a,b)=>b.down-a.down||a.hp-b.hp)[0];
     if(u.cls==='fieldtech'&&hurt&&u.charge>=1&&dist(u,hurt)<=6){E.power(s,u,'patch',hurt);u.bonus=0}
@@ -71,5 +73,5 @@ export function takeTurn(s,u){
     if(f){let g=null;const way=trail(s,E.foes(s,u));for(const p of E.reach(s,u,u.move-u.moved).values()){const v=(way.get(p.y*100+p.x)??50+dist(p,f))*10-(E.cover(s,f,p));if(!g||v<g.v)g={v,p}}
       if(E.move(s,u,path(g.p))&&u.action&&u.weapons.some(w=>!w.melee)){u.overwatch=true;u.action=0;s.on&&s.on({t:'note',u,text:'Overwatch'})}}}
   if(hero&&u.cls==='marshal'&&u.bonus&&!u.down&&!E.over(s)){const low=E.friends(s,u).filter(a=>!a.down&&dist(a,u)<=6&&a.spMax-a.sp>=Math.min(a.spMax,4+u.level*.6)).length;let g=null;for(const t of E.foes(s,u)){const l=E.answer(s,u,t),v=l.reduce((x,o)=>x+o.v,0);if(l.length&&(!g||v>g.v))g={v,t}}if(u.rallies&&low>=2)E.rally(s,u);else if(g)E.order(s,u,g.t)}
-  if(!u.down&&!u.dead)E.endTurn(s,u)}
+  if(!u.down&&!u.dead){if(!hero&&!E.over(s))after(s,u);E.endTurn(s,u)}}
 export function autoFight(s,maxRounds=40){let win=null;while(!win&&s.round<=maxRounds){for(const u of s.order){if(u.dead)continue;takeTurn(s,u);if(win=E.over(s))break}if(win)break;win=E.newRound(s)}return win||'draw'}

@@ -31,6 +31,15 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
   - [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) by Scott Buckley. The last fight. CC BY 4.0.
   - [Hymn To The Dawn](https://www.scottbuckley.com.au/library/hymn-to-the-dawn/) by Scott Buckley. The dunes. CC BY 4.0.
 
+## More music
+
+- **[tcarisland](https://opengameart.org/node/165847)**: “Final Confrontation”, for the people who lead the other side. CC BY 4.0. Made quieter and re-encoded.
+- **[MintoDog](https://opengameart.org/node/183631)**: “Heavy Boss Battle 1”, for the big machines. CC0.
+- **[Juhani Junkala](https://opengameart.org/comment/90305)**: “Epic Boss Battle”, for the last of them. CC0.
+- **[Vitalezzz](https://opengameart.org/node/150672)**: “Net Infiltration”, for creeping about. CC0.
+- **[Kistol](https://opengameart.org/content/etirwer)**: “Etirwer”, some evenings aboard. CC0.
+- **[Trex0n](https://opengameart.org/content/a-small-fire-will-do-calming-loop)**: “A Small Fire Will Do”, the other evenings. CC0.
+
 ## Characters, ships, rooms and scenery
 
 - **[vinish.dev](https://vinish.dev/free-3d-models/)**: Released under CC BY 4.0. Changed for the game: fewer polygons, smaller textures, taken apart and re-animated.
@@ -41,19 +50,19 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Buildings, plants, animals, machines and movement
 
-- **[Quaternius](https://quaternius.com)**: Universal Base Characters, for the crowds, the children and many of the smaller parts, dressed here. Modular Trains, Cars, Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, and Universal Animation Library 1 and 2. CC0.
+- **[Quaternius](https://quaternius.com)**: Universal Base Characters, for the crowds, the children and many of the smaller parts, dressed here. Modular Trains, Cars, Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, Animated Mech Pack, Modular Sci-Fi Guns, Cyberpunk Game Kit, and Universal Animation Library 1 and 2. CC0.
 
 ## Mines, mining trucks, boats and village pieces
 
 - **loafbrr**: Mines and Caves, and sci-fi containers and furniture. CC0.
 - **[Kay Lousberg](https://www.kaylousberg.com)**: KayKit: Space Base Bits. CC0.
-- **[Kenney](https://kenney.nl)**: Watercraft Kit. CC0.
+- **[Kenney](https://kenney.nl)**: Watercraft Kit, Space Station Kit and Blaster Kit. CC0.
 - **[Keith at Fertile Soil Productions](https://www.fertilesoilproductions.com)**: Modular Village. CC0.
 
 ## Main characters, and the things they hold
 
 - **[Made with Meshy](https://www.meshy.ai)**
-- **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar, piano, violin and drums, singing, batting and pitching, fishing, leaning, sulking, limping, chatting on a bench, typing, crying, shaking hands and paddling.
+- **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar, piano, violin and drums, singing, batting and pitching, fishing, leaning, sulking, limping, chatting on a bench, typing, crying, shaking hands, paddling, creeping, taking hold from behind, roaring, leaping, kicking, boxing, ducking, giving orders, getting dizzy, stretching, push-ups, cards, and mending things on the floor.
 
 ## Voices
 
@@ -75,6 +84,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **FiveBrosStopMosYT**: Facility Alert Siren 1
 - **Fun Gi Development**: Sci-fi ambience. CC0.
 - **SRG774**: Dark Sci-Fi Audio Pack. CC0.
+- **[On Freesound, all CC0](https://freesound.org)**: Artem_Zaitsev, heavy robot footsteps. harrisonlace, mecha movement. Moistgoatman and Qvantor, machines powering down. Nerdwizard78, a machine unfolding. Hemplock, a charge building. Darsycho, a shriek. NicknameLarry, a roar. Breviceps, a heavy fall. cappellacciocrew, jameswrowles, qubodup, kyles, jmayoff and Pixeliota, picks, pins, locks, latches and vaults. EGYT5453, notKlaatu, Qvantor and Funky_Audio, computers. snapssound and ldezem, screwdrivers and drills.
 - **[TinyWorlds](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud)**: Different steps on wood, stone, leaves, gravel and mud. CC0.
 - **[Corsica_S](https://opengameart.org/content/42-snow-and-gravel-footsteps)**: Steps in snow, extracted by Iwan Gabovitch. CC0.
 - **[RandomMind](https://opengameart.org/content/sea-and-river-wave-sounds)**: Sea and river wave sounds. CC0.

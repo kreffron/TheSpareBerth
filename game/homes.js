@@ -123,7 +123,7 @@ const LATER={
   tunnel:[['z_clock',32.46,4.6,-1.571,2.2,1.9],['z_flood',13.2,8.3,2.9,1.05],['z_gen',14.4,8.4,.3,1.1],['v_ladder',9,3,.2,1.2],['z_cart',21.4,3,.1,.95],['z_rack',32.2,6.4,-1.57,.95],['v_tube',30,1.7,0,1.5,2.7]],
   union:[['z_clock',16.5,.56,0,5,3.2],['x_bat',20.7,13.8,.4,1.3],['z_daybed',25,16.2,0,1],['z_bed',22,19.7,1.571,.95],['z_bag',31.4,13.6,.5,1.1]],
   post:[['z_clock',9.4,.56,0,1.8,1.7],['z_rack',21.4,.95,0,1],['z_crate',20.4,1,.2,1.2],['z_crate',20.4,1,.4,1.2,.3],['v_gas',1,8.9,0,1.1]],
-  ship:[['z_clock',10.4,4.52,0,1.5,1.75],['z_oil',20.8,10.5,.4,1.3]],
+  ship:[],
   moot:[['v_whale',13,1.05,.3,1.5],['v_shark',29.1,3.4,.6,1.9]],
   wards:[['z_desk',28.2,3.7,3.1416,.85],['v_chem',28.8,3.7,3.1416,1,.67],['v_pens',27.6,3.65,.4,1.3,.67],['z_binder',28,3.75,3,1.2,.67],['z_rack',25.6,4.25,3.1416,1]],
   plague:[['z_bed',15.4,13,0,1],['v_gas',9.2,10.9,0,1.1],['z_rack',10.6,1,0,1]],
@@ -170,11 +170,43 @@ const YARD={
   loop:[['u_box3',27.6,3,0,1],['u_carton',12.7,2,.3,1.2],['u_carton',1.8,11,1,1.2],['u_power',16.6,.56,0,1.4,1.4],['u_gnome',31.8,2,-.7,1]],union:[['u_carton',27.8,16.2,.4,1.3],['u_carton',28.4,16.6,1.1,1.2],['u_tv',28,20,3.14,1],['u_dart',30.5,.56,0,1.5,1.6]],
   lungs:[['u_shelf3',24.6,17.1,0,.95],['u_chest',7.4,13.4,.2,1.2],['u_power',9,.56,0,1.5,1.5]],tunnel:[['u_carton',31.6,7.6,.4,1.2],['u_chest',23,3,.2,1.1]],dunes:[['u_gnome',22.4,7.4,-.8,1]],
   mine:[['u_pick',7.4,5.6,.3,1.1],['u_spade',7.8,5.5,1,1.1]],gallery:[['u_pick',12.4,6.4,.3,1.1]]};
+// Tikk’s children bring their own shop
+for(const[k,x,y]of[['moot',20,11],['post',8,2],['stair',14,4],['arrivals',24,12],['union',30,8]])MORE[k]=[...(MORE[k]||[]),['v_mil',x+1.05,y,.15,1.1],['o_gun2',x+1.05,y-.12,.4,.36,.62],['o_scope2',x+1.1,y+.2,-.5,.7,.62],['u_carton',x-1,y+.1,-.3,1.3],['o_gun4',x-1,y+.1,.7,.32,.42],['o_case',x+1.2,y+.95,.6,.8]];
 for(const k in YARD)MORE[k]=[...(MORE[k]||[]),...YARD[k]];
 for(const k in MORE){const h=HOMES[k]||={};h.add=[...(h.add||[]),...MORE[k]]}
 const TABLES=f=>Array.from({length:36*20},(_,i)=>f({x:i%36,y:Math.floor(i/36)})).filter((v,i,a)=>a.indexOf(v)===i);
+// ---------- the Spare Berth ----------
+// What was always there, what each of the crew brought, and what you’ve had fitted. [piece, x, y, facing, size, height]
+const S_=Math.PI,E_=Math.PI/2,W_=-Math.PI/2;
+const BERTH=[['z_clock',10.4,4.52,0,1.5,1.75],['z_oil',20.8,10.5,.4,1.3],
+  // The workbench: whatever else she hasn’t got, she’s got this
+  ['z_desk',5.05,6.1,W_,1.05],['o_gun1',5,5.75,1.35,.34,.86],['o_scope',4.85,6.3,.4,.6,.86],['o_barrel',5.1,6.5,1.2,.4,.86],['u_lamp',5.2,5.45,-2.2,1,.8],['n_stool',4.25,6.1,0,1],['v_tube',5.42,6.1,W_,1,1.9],
+  // The commons
+  ['u_dart',13,4.55,0,1.25,1.45],['q_mug',9.75,4.9,.3,1.1,.72],['e_cup-tea',10.2,5.15,0,0.55,.72],['z_binder',10.3,9.85,.6,1,.72],['e_plate-dinner',9.8,10.1,0,0.50,.72],['q_rope_1',17.1,9.05,0,.8],['n_boots',17.25,6.25,.7,1],['h_umbrella',17.3,5.85,0,.8],['u_tv',15.05,5,0,1.1],['q_bookgroup_small_1',13.2,10.2,2.6,1],['z_crate',13.1,10.15,.3,1],
+  // Your cabin
+  ['z_laptop',8.95,2.9,W_,1.2,.8],['q_book_stack_1',8.4,.85,.4,1],['n_bino',9.05,2.55,.6,1,.8],['h_arm',7.15,2.95,.9,.72],
+  ['v_caged',8,2,0,1.1,2.5]];
+const CREW={
+  juno:[['n_radio',12.6,.75,0,1.2],['n_tool',11.05,2.95,.4,1.1],['n_clip',12.1,.52,0,1.3,1.4],['q_peg_rack',12.2,.55,0,1,1.7],['h_curtain',12,.5,0,.6,1.2],['q_mug',13,2.9,0,1.1]],
+  tomas:[['u_chest',15.25,2.9,2.4,.9],['z_cart',16.1,.95,0,.85],['q_bookcase_2',14.95,1.9,E_,.7],['e_cup-tea',15.6,2.9,0,0.55],['x_wrench',16.4,.9,1.1,1.1,.85]],
+  neve:[['q_book_stack_2',8.3,14.2,.6,1],['n_hat',9,12.6,.2,1.1],['u_carton',9.05,12.75,.4,1.1],['q_bookgroup_medium_1',7.2,12.1,E_,1],['n_box',9,13.4,.8,.9],['q_lantern_wall',8.1,14.42,S_,1,1.5]],
+  caldis:[['h_mirror',11.05,12.4,E_,.8,1.0],['q_candlestick_triple',12.4,14.1,.2,1],['e_glass-wine',12.8,14.15,0,0.59,.42],['q_vase_4',13.05,13.4,0,.9],['u_can',12.6,12.1,0,1],['h_coffee',12.4,13.1,0,.7]],
+  cass:[['n_mil',16.8,12.1,.1,.8],['v_mil2',17,13.2,1.5,.8],['n_boots2',16.2,14.2,S_,1],['q_bag',15.1,12.2,.5,1],['z_torch',16.8,12.15,.7,1.4,.45]],
+  moru:[['u_box3',20,14.15,S_,.8],['q_candle_2',20.6,12.1,0,1.2],['q_cauldron',21,13.1,0,.6],['h_lounge',19.2,12.3,2.3,.6]],
+  ledger:[['q_bookstand',4.35,1.1,-.4,1],['q_bookgroup_medium_2',2.9,.95,0,1.1,.98],['n_hat',4.9,2,.4,1.1,.98],['q_book_stack_1',1.5,2.95,.8,1.1]]};
+export const FITTED={
+  galley:[['k_range',7,4.95,E_,.82],['k_hood',6.85,4.95,E_,.82,1.95],['k_prep',7,5.95,E_,.8],['k_sink',7,9.1,E_,.78],['k_fridge',7,10.05,E_,.82],['e_pot-stew',7,4.85,0,0.63,.88],['e_loaf-round',6.95,5.75,.4,0.59,.9],['e_cheese-cut',7.05,6.2,.9,0.59,.9],['q_shelf_small_bottles',6.62,5.95,E_,.9,1.45],['q_pot_1',7.1,5.2,0,.8,.88],['e_soda-can',10.3,4.95,0,0.50,.72],['e_bread',10,5.0,0,0.55,.72]],
+  garden:[['u_box1',17.15,9.45,W_,.9],['u_box2',17.2,8.95,W_,.55],['y_pachira1',17.1,6.2,.4,.62],['y_calathea',13,4.95,1.2,.75],['y_anthurium',13.1,10.35,2.2,.75],['fm_tomato',17.1,9.5,0,.55,.35],['y_pachira2',15.05,10.3,1.1,.6],['u_pot',15.05,4.95,0,1.2],['u_can',16.4,10.35,.8,1],['fm_tomato',15.05,4.95,0,.4,.25]],
+  lockers:[['Cont_LockerGroup_Static',21.05,1.2,W_,.85],['v_mil',20.95,2.5,W_,.9],['o_case',20.95,3,W_,.9]],
+  gym:[['o_target',1.6,.58,E_,2.4,1.45],['o_target',3.1,.58,E_,2.4,1.45],['u_bag1',4.8,2.95,.5,1],['q_bench',1.35,2.7,E_,.85],['n_box2',2.1,3.1,.3,.9],['q_rope_2',4.95,.6,0,1,1.4]],
+  racks:[['z_rack',19.05,1.4,E_,.9],['energy_cell',19.05,1.05,E_,.55,1.02],['energy_cell',19.05,1.75,E_,.55,1.02],['energy_cell',19.05,1.4,E_,.55,.4],['o_tall',19.05,2.7,E_,1.7]],
+  ears:[['o_sys',21.6,5.05,0,1.9],['o_wall',21.6,4.62,0,2.2,1.35],['o_planet',21.7,10.05,S_,1.9],['o_wide',22.4,10.1,S_,1.6],['n_radio',20.95,10.25,S_,1.1]],
+  doc:[['cryo_pod',2.6,14.0,S_,.85],['o_comp',1.95,12.1,0,2],['o_wall1',4.1,11.6,0,2.2,1.35]],
+  shop:[['n_comp',5.05,8.95,W_,.62],['u_chest',2,4.95,0,.95],['v_cart',1.95,10.2,S_,.75],['o_gun3',4.98,6.75,1.5,.3,.86],['x_fan',5.4,9,W_,.8,1.9],['u_power',4,4.55,0,1.3,1.4]]};
+// list: what’s been fitted, and who lives here
+export function refit(list){const h=HOMES.ship||={};h.add=[...BERTH,...list.flatMap(k=>FITTED[k]||CREW[k]||[])]}
 const hash=(x,y)=>{const a=Math.sin(x*12.9898+y*78.233)*43758.5453;return a-Math.floor(a)};
-export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_'],['yard','u_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
+export const files=p=>{const h=HOMES[p.id];if(!h)return[];const s=JSON.stringify(h,(k,v)=>typeof v==='function'?TABLES(v):v);return[['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_'],['yard','u_'],['orbit','o_'],['food','e_']].filter(q=>new RegExp('[^a-z]'+q[1]).test(s)).map(q=>q[0])};
 export function swap(p,o){if(p.id==='chamber'&&o.n==='s_bench')return{...o,n:'s_seat',r:Math.atan2(14-o.x,8-o.y)};const l=HOMES[p.id]?.swap?.[o.n];if(!l)return o;if(typeof l==='function'){const n=l(o);return n===o.n?o:{...o,n,s:SIZE[n]||1}}const n=l[Math.floor(hash(o.x,o.y)*l.length)];return{...o,n,s:SIZE[n]||1,r:o.r==='wall'?'wall':hash(o.y,o.x)*6.3}}
 const ALIVE=/^fm_(hens|cow|goat|sheep|pig|duck)$/;
 export function lay(p,{put,stage,pos,TS,piece,anim,open}){const h=HOMES[p.id];if(!h)return;const L={},c=new T.Vector3(),ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);stage.updateMatrixWorld(true);
@@ -185,3 +217,4 @@ export function lay(p,{put,stage,pos,TS,piece,anim,open}){const h=HOMES[p.id];if
   for(const[n,x,y,r,s,up]of h.add||[])if(open(Math.round(x),Math.round(y))||up)set(n,x,y,r,s,up||0);for(const[n,x,y,r,s]of h.yard||[])set(n,x,y,r,s);for(const n in L)put(n,L[n],stage);
   // Fish go round in loose rings, nose first, each at its own height
   for(const[n,x,y,up,rad,speed,count]of h.swim||[]){pos(x,y,c);const mid=c.clone();for(let i=0;i<count;i++){const g=new T.Group();put(n,[[0,0,0,0,1]],g,false);stage.add(g);const k=hash(i+x,y)*6.28,R=rad*(.7+hash(y,i)*.6)*TS*.7,hh=up+(hash(i,i+x)-.5)*(up<0?.1:.9),dir=i%3?1:-1;anim.push(t=>{const a=k+t*speed*dir*(.8+hash(i,3)*.4);g.position.set(mid.x+Math.cos(a)*R,hh+(up<0?0:Math.sin(t*.7+k)*.18),mid.z+Math.sin(a)*R*.8);g.rotation.set(0,Math.atan2(-Math.sin(a)*dir,Math.cos(a)*.8*dir)+Math.sin(t*6+k*3)*.13,0)})}}}
+refit([]);

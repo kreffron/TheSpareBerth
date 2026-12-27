@@ -35,6 +35,17 @@ Object.assign(WEAPONS,{
   tooth:     named('maul',{name:'Grinder’s Tooth', push:2, note:'Knocks its target back two tiles.'}),
   harry:     named('monoblade',{name:'Harry’s Knife', crit:19, plus:1, note:'+1. Critical on 19 or 20. It’s been waiting for somebody.'}),
   surveyor:  named('monoblade',{name:'Lund’s Edge', plus:1, note:'+1. Made for cutting cable.'}),
+  // From Tikk’s children, who’ve set up shop on nearly every world there is
+  lamplight: named('beamrifle',{name:'Lamplighter', plus:1, pierce:true, note:'+1. Finds its way through low cover.'}),
+  opinion:   named('laspistol',{name:'Second Opinion', plus:2, note:'+2. For when you’re right.'}),
+  lowtide:   named('scattergun',{name:'Low Tide', plus:1, range:[6,12], push:1, note:'+1. Reaches further than it should, and knocks its target back.'}),
+  iceaxe:    named('maul',{name:'Good Morning', plus:2, push:1, note:'+2. A Tern ice-breaker. Knocks its target back a tile.'}),
+  metronome: named('smg',{name:'Metronome', plus:2, crit:19, note:'+2. Critical on 19 or 20.'}),
+  psalter:   named('arcgun',{name:'Choir Practice', plus:2, note:'+2. It hums a chord before it goes off.'}),
+  paperknife:named('monoblade',{name:'Paper Knife', plus:2, crit:19, note:'+2. Critical on 19 or 20. For opening letters.'}),
+  neighbor:  named('longrifle',{name:'Quiet Neighbor', plus:2, crit:19, pierce:true, note:'+2. Critical on 19 or 20, and shoots through low cover.'}),
+  wabash:    named('carbine',{name:'The Wabash Special', plus:3, note:'+3. Never been late.'}),
+  thunder:   named('beamrifle',{name:'Weather', dice:'1d10', plus:2, note:'+2. A wide, bright beam. You’ll feel it coming.'}),
 });
 export const ARMOR = {
   flightsuit:{name:'Flight suit', base:11, dexMax:9, tier:'light'},
@@ -54,6 +65,9 @@ Object.assign(ARMOR,{
   harness: suit('composite',{name:'Rescue Harness', plus:1, note:'+1 armor. Rated to hold two people.'}),
   survey:  suit('composite',{name:'Survey Shell', fast:1, note:'+1 movement. Light, and nearly airtight.'}),
   bulkhead:suit('siege',{name:'Bulkhead Plate', plus:1, note:'+1 armor. It used to be a door.'}),
+  parka:   suit('composite',{name:'Tern Parka', plus:2, fast:1, note:'+2 armor, +1 movement. Somebody’s sewn a name in it.'}),
+  habit:   suit('weave',{name:'Gardener’s Habit', plus:3, quiet:2, note:'+3 armor, +2 Stealth. It was brown to begin with.'}),
+  icebreaker:suit('siege',{name:'Hull Plate', plus:2, fast:1, note:'+2 armor, +1 movement. Off a ship that didn’t need it any more.'}),
 });
 // Thrown things. Everybody shares one bag of them.
 export const GRENADES = {
@@ -62,7 +76,7 @@ export const GRENADES = {
   spike:{name:'Spike charge', type:'shock', save:'dex', radius:2, range:8, note:'Shock. Strips shields and breaks machines'},
 };
 // What things cost, in marks
-export const PRICE = {medkit:40, ration:70, frag:35, cryo:35, spike:45, coat:160, runner:140, harness:170, survey:150, bulkhead:190, quiet:150, marrow:180, burner:170, surveyor:140};
+export const PRICE = {medkit:40, ration:70, frag:35, cryo:35, spike:45, coat:160, runner:140, harness:170, survey:150, bulkhead:190, quiet:150, marrow:180, burner:170, surveyor:140, lamplight:380, opinion:340, lowtide:420, iceaxe:440, metronome:560, psalter:560, paperknife:520, neighbor:680, wabash:760, thunder:760, parka:460, habit:620, icebreaker:640};
 export const GOODS = {medkit:['Medkit','Goes to whoever has fewest'], ration:['Hot meal','One more breather, once']};
 export const SHIELDS = {
   none:{name:'None', max:0, rec:0}, light:{name:'Light emitter', max:4, rec:2},
@@ -109,6 +123,7 @@ export const ENEMIES = {
   enforcer:{name:'Enforcer', hp:52, ac:15, sp:8, rec:4, speed:6, rush:true, attacks:2, mods:{str:4,dex:1,con:3,int:0,wis:1,cha:1}, weapons:[w('maul',6,4),w('pistol',4,1)]},
   rogue:   {name:'Rogue Adept', hp:44, ac:14, sp:8, rec:4, speed:6, attacks:2, mods:{str:0,dex:3,con:2,int:1,wis:4,cha:2}, weapons:[{id:'pulse',name:'Pulse',dice:'2d6',type:'force',range:[10,10],atk:6,bonus:3,close:true}]},
   burner:  {name:'Burner', hp:30, ac:13, sp:4, rec:2, speed:5, role:'burn', mods:{str:2,dex:1,con:3,int:0,wis:0,cha:0}, weapons:[{id:'flamer',name:'Flamethrower',dice:'1d10',type:'thermal',range:[4,4],close:true,atk:4,bonus:2}]},
+  turret:  {name:'Turret', hp:22, ac:15, sp:6, rec:3, speed:0, machine:true, mods:{str:3,dex:1,con:3,int:-4,wis:1,cha:-4}, weapons:[{id:'twin',name:'Twin guns',dice:'2d6',type:'kinetic',range:[14,24],close:true,atk:5,bonus:2}]},
   mender:  {name:'Mender', hp:18, ac:14, sp:8, rec:4, speed:6, role:'mend', mods:{str:0,dex:2,con:1,int:2,wis:2,cha:0}, weapons:[w('laspistol',4,2)]},
   spotter: {name:'Spotter', hp:15, ac:13, speed:6, role:'spot', pb:2, markDice:1, path:'spotter', mods:{str:0,dex:3,con:1,int:0,wis:2,cha:0}, weapons:[w('longrifle',5,3)]},
   walker:  {name:'Siege Walker', hp:95, ac:17, speed:5, attacks:2, machine:true, mods:{str:5,dex:-1,con:4,int:-3,wis:1,cha:-4}, weapons:[{id:'cannon',name:'Twin cannon',dice:'2d8',type:'kinetic',range:[16,32],atk:7,bonus:4},{id:'stomp',name:'Stomp',dice:'2d8',type:'kinetic',melee:true,atk:7,bonus:5}]},
@@ -118,12 +133,12 @@ export const ENEMIES = {
 export const beat=l=>l===1?'start':l%3===2?'feature':l%3===0?'talent':'ability';
 export const maxTier=l=>l>=17?5:l>=11?4:l>=5?3:l>=3?2:1;
 // Enemy ranks keep the same Threat score. The budget table assumes the rank that matches the party's level.
-export const RANKS=[null,{name:'',hp:1,atk:0,ac:0,dice:0,dmg:0,sp:1,save:0},{name:'Veteran',hp:1.7,atk:2,ac:1,dice:1,dmg:1,sp:2,save:1},{name:'Elite',hp:2.8,atk:4,ac:2,dice:2,dmg:2,sp:3.5,save:2},{name:'Apex',hp:4.4,atk:6,ac:3,dice:3,dmg:3,sp:5,save:4}];
+export const RANKS=[null,{name:'',hp:1,atk:0,ac:0,dice:0,dmg:0,sp:1,save:0},{name:'Veteran',hp:1.8,atk:2,ac:1,dice:1,dmg:2,sp:2,save:1},{name:'Elite',hp:3.3,atk:5,ac:2,dice:2,dmg:5,sp:3.5,save:2},{name:'Apex',hp:5.6,atk:7,ac:3,dice:3,dmg:8,sp:5,save:4}];
 export const rankFor=l=>Math.min(4,Math.ceil(l/5));
 // Talents with number effects. The rulebook lists the full set.
 export const TALENTS={tough:{name:'Tough'},marksman:{name:'Sharpshooter'},critical:{name:'Killer Instinct'},tuner:{name:'Shield Tuner'},reserves:{name:'Deep Reserves'},swift:{name:'Swift'}};
 // Threat comes from thousands of simulated fights (npm run sim). Change an enemy, then re-check its score.
-export const THREAT = {thug:1, raider:2, drone:2, stalker:4, trooper:4, gunner:4, enforcer:12, rogue:14, walker:20, burner:5, mender:4, spotter:4};
+export const THREAT = {thug:1, raider:2, drone:2, stalker:4, trooper:4, gunner:4, enforcer:12, rogue:14, walker:20, burner:5, mender:4, spotter:4, turret:4};
 export const BUDGET = {1:[10,14,18], 2:[14,18,22], 3:[22,26,30], 4:[26,30,38], 5:[48,60,74],
   6:[24,32,40], 7:[26,36,42], 8:[28,38,48], 9:[36,48,60], 10:[48,60,80], // Veteran enemies
   11:[34,42,56], 12:[36,48,56], 13:[40,52,64], 14:[44,52,72], 15:[48,62,80], // Elite
