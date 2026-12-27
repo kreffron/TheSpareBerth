@@ -139,7 +139,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
      juno: That's lapsed. You want to be a hundred and ten feet away from here. I'll count.`,{if:crew($,'juno'),like:['juno',1],set:'tn-count'}],
     pay:['Pay it. (120 marks)',`He counts it twice. He looks at you as if you'd done something to him.
      ragna: You'd no right to do that.
-     ragna: …Harald had put too much by for them anyway. It was *in the way*. I'll have him bring it round to you. In about nine years.`,{if:($.S.money||0)>=120,set:'tn-paid',like:['cass',1]}],
+     ragna: …Harald had put too much by for them anyway. It was *in the way*. I'll have him bring it round to you. In about thirty years.`,{if:($.S.money||0)>=120,set:'tn-paid',like:['cass',1]}],
     law:['"Tern\'s left the Protectorate. Whose court is that from?"','',{skill:'lore',dc:19,win:`He opens his mouth. He looks at the letterhead.
       "It's from… It's a *Protectorate* court," he says.
       ragna: Is it? We stopped having those.`,lose:`"This one," he says, and taps the thing on his belt.`,won:'tn-law'}],

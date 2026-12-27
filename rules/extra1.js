@@ -8,7 +8,7 @@ L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia W
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
  {f:'pd-1',at:['suites',9,6,'A Sael lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She's got a cloth on it, and an inkwell, and a very small bell. There's a queue of nobody.
    serel: Is he with you? The tall one, with the excuses?
-   caldis!: Serel. You look *marvelous*. You look as though you hadn't slept since I was nine.
+   caldis!: Serel. You look *marvelous*. You look as though you hadn't slept since I was ten.
    serel: The House of Annath sent me to ask for forty thousand marks. It's what you've lost at cards since the spring.
    caldis!: Is that all? I've been *trying*.
    serel: Yes. That's just it. I've added it up. I'm afraid I add things up, it's a habit.
@@ -43,7 +43,7 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
      caldis!: Another time. When I've had some practice.`,{set:'pd-asked',like:['caldis',1]}],
      leave:['"I\'m not going to ask."',`caldis!: No?
      caldis!: That's… How extraordinarily inconvenient of you. I'd got a *speech*.
-     He sits down next to you. He doesn't make a single joke for nine whole minutes. It's the longest anybody's ever known.`,{set:'pd-left',like:['caldis',3]}],
+     He sits down next to you. He doesn't make a single joke for six whole minutes. It's the longest anybody's ever known.`,{set:'pd-left',like:['caldis',3]}],
      pay:['Put a hundred marks on the bench. "For the trust."',`caldis!: You don't know who it's for.
      You say you know who it's *from*.
      He picks it up. He counts it, as if it might go off. His hands aren't quite steady.`,{if:($.S.money||0)>=100,set:'pd-paid',like:['caldis',3]}]});
@@ -116,8 +116,8 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    await choose($,'Somewhere up there, four thousand people are about to want their lunch.',{back:['"What do you need?"',`tilly: Proof. She'll say she never knew. They never *do* know, do they? It'll be written down in the cage, behind the cashier.`,{like:['juno',1]}],
      med:['"Let me talk to Odile."',`ambrose: Miss Marchand? She's in the same boat, sir. It's the same *chips*. She just folds them nicer.`],
      cold:['"You\'ve picked a bad week."',`tilly: There's never been a good one. We did look.`]})}},
- {f:'st-2',at:['casino',24,3,'The cashier\'s cage'],text:'It\'s all in the cage book. The Varmas have been paying the crew in chips for eleven years. They\'ve been calling it "Morale."',run:async $=>{await tell($,`It's brass, and it's got a very small window, and behind it there's a very big book.`);
-   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It's written at the top of every page. It goes back for eleven years. It comes to four hundred and six thousand marks.`,lose:`"Can I *help* you?" He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead. It takes much longer.`}],
+ {f:'st-2',at:['casino',24,3,'The cashier\'s cage'],text:'It\'s all in the cage book. The Varmas have been paying the crew in chips for fourteen years. They\'ve been calling it "Morale."',run:async $=>{await tell($,`It's brass, and it's got a very small window, and behind it there's a very big book.`);
+   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It's written at the top of every page. It goes back for fourteen years. It comes to four hundred and six thousand marks.`,lose:`"Can I *help* you?" He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead. It takes much longer.`}],
      truth:['"I\'d like to see how the crew\'s paid."',`He looks at you. He looks at the window. He turns the book round.
      "My sister's in the laundry," he says. "I didn't show you. I was doing the sky."`,{like:['tomas',1]}],
      neve:['"Neve."',`You don't see her do it. You just notice that you're holding a page.`,{if:crew($,'neve'),like:['neve',1]}]})}},

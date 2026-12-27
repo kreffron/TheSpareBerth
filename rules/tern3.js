@@ -47,9 +47,9 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      rask: You can't save people like that. You can only wait until they fall over, and make sure you're standing there.`],
     letter:['"I\'d like my letter."',`rask: It's in the sewing box. Help yourself.
      He waves at it. He means it. It's got a pincushion on top.`]});
-  await tell($,`It's four sheets, the same cream paper. You read it standing up.
+  await tell($,`It's the fourth sheet, the same cream paper. You read it standing up.
    "…Landfall was informed of this at the same time as you, by its own sources, and has chosen to say nothing. We understand that it finds the silence useful. We'd ask you to forgive them. We have all found it useful…"
-   ledger: That is the fourth part. I have put it next to the others. The edges fit, but the *words* don't. There is something laid across it. It wants a key.`);$.set('letter-4');
+   ledger: That is the fourth part. I have put it next to the others. The edges fit, but the *words* do not. There is something laid across it. It wants a key.`);$.set('letter-4');
   await tell($,`neve: You knew. You all knew nobody was coming. You've been recruiting off it.
    rask: And they came, didn't they?
    rask: There's a ship due at Post Eleven tomorrow. The *Constancy*. Two hundred and forty people in blue. I'd like the codes for the post's air, Neve. Just the outer ring. I'd like the lights to go out on something that they'll *notice*.`);
@@ -105,7 +105,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
    cass: No, ma'am. You keep it.
    cass: Would you… Would you read me the ones on either side of him? I'd like to know who he was sitting with.
    She sits down on the other end of the sledge.
-   neve: Ninety. Anna Osei. She was nine. She'd got a recorder.`);$.set('co-done');$.like('neve',1)}},
+   neve: Ninety. Anna Bright. She was nine. She'd got a recorder.`);$.set('co-done');$.like('neve',1)}},
 {f:'tn-heat',goal:'Take the core back to the Kettle, and wake it up.',parts:[{f:'he-core',at:['kettle',4,9,'The empty place, with bolts round it'],run:async $=>{await tell($,`It goes in with a sound like somebody sitting down in their own chair. The bolts are still in their tin.
     tomas: Blue scarf. *Slowly*. Now the yellow. Now, everybody who isn't me, go and stand behind something.
     A cough. A long, long breath, coming up from somewhere under the world. And every pipe in the place starts to *sing*.`);
@@ -131,7 +131,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     cass: There are six hundred and eleven people down there, sir. If something goes wrong with the Kettle again, then that's their air.
     vane: I know. I can count. I've got Secunda on half rations and a riot every Thursday. I don't like it. I've got it in *writing*.`);
   const a=await choose($,'He\'s gray in the face. There\'s a darn in his glove. He\'s not a wicked man. He\'s just been handed a piece of paper.',{page:['"Page one, Commander. What does your oath say the post is?"','',{skill:'persuasion',dc:21,lever:'co-wept',win:`cass: "The watch shall be kept wheresoever there be persons in want of it." It's on page one, sir. I used to think it was about the *station*.
-      He takes the book. He's not opened one in years. He reads it, with his lips moving.
+      Vane takes the book. He's not opened one in years. He reads it, with his lips moving.
       vane: Well, blast.`,lose:`vane: It says a lot of things, son. I had it by heart, once.`,won:'va-turned',like:['cass',2]}],
     letter:['Show him the letter. All four parts.','',{skill:'insight',dc:20,win:`He reads the first page, and he sits down on somebody's bunk. It creaks. It hasn't been sat on for two years.
       vane: "Look to your own defense, and your own bread." Eleven weeks. They've had this for eleven *weeks*. And they sent me out here for some bottles of air.`,lose:`vane: That's above my grade. That's a long way above my grade. I didn't see that.
@@ -221,6 +221,10 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
 {f:'tn-done',id:'tnleave',at:['ship',22,7,'Lift off'],goal:'The Spare Berth is ready. There\'s one more place to go.',run:async $=>{$.set('tn-over');await tell($,`Cass has got his bag. It's a very small bag.
     cass: I've left the tapes running, sir. And Lotte's coming up on Sundays, and Birk's doing the log. He can't spell. I said it didn't matter.
     cass: I hung the coat back up. It isn't empty. It's just… It's *covered*.`,
+    `cass: Una says I'm to tell you, sir. There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
+    cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought that nobody saw.
+    caldis!: She'll have gone *without*, you know. She always… They always do, that sort.
+    He's drying the same cup. He's been drying it for some time.`,
     f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`,
     `ledger: Four parts. I have laid them over one another. There is a pattern of small holes in the margin. I had taken it for damp. It is a *cipher*. It is a very old one: monks used it.
     tomas: Monks?

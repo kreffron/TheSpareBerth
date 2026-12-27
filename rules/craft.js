@@ -22,5 +22,5 @@ const base=id=>id.split('.')[0],grade=id=>+(id.split('.')[1]||'0').split('~')[0]
 export const next=id=>{const w=WEAPONS[id]||ARMOR[id];return w?.common&&grade(id)<3?`${base(id)}.${grade(id)+1}${tail(id)}`:null};
 export const workCost=($,id)=>{const g=grade(id);return{scrap:Math.max(1,Math.round([0,16,34][g]*thrift($))),marks:Math.round(fair($.S,[0,70,190][g])/5)*5,shop:g>1}};
 export const canWorkOn=($,id)=>{if(!next(id))return false;const c=workCost($,id);return($.S.scrap||0)>=c.scrap&&($.S.money||0)>=c.marks&&(!c.shop||fitted($.S,'shop'))};
-export function workOn($,id){const S=$.S;if(!canWorkOn($,id)||!(S.armory||[]).includes(id))return null;const c=workCost($,id),n=next(id);S.scrap-=c.scrap;S.money-=c.marks;S.armory[S.armory.indexOf(id)]=n;const own=S.armory.filter(x=>x===id).length,h=$.holders(id);if(h.length>own){const k=h[0];S.arms[k]=S.arms[k].map(x=>x===id?n:x)}$.muster(false);return n}
+export function workOn($,id){const S=$.S;if(!canWorkOn($,id)||!(S.armory||[]).includes(id))return null;const c=workCost($,id),n=next(id);S.scrap-=c.scrap;S.money-=c.marks;S.armory[S.armory.indexOf(id)]=n;if(grade(n)>2)S.master=1;const own=S.armory.filter(x=>x===id).length,h=$.holders(id);if(h.length>own){const k=h[0];S.arms[k]=S.arms[k].map(x=>x===id?n:x)}$.muster(false);return n}
 export {QUALITY,itemName,worn,isStim,STIM};

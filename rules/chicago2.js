@@ -316,7 +316,7 @@ after(C,'ci-need',{f:'ci-car',id:'car',at:['loop',22,9,'A long black car, and Ca
 after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the crew have never been on Earth. Go and find some of them.',need:4,parts:[
  {f:'dy-tomas',at:['loop',29,10,'Tomas, outside a library'],who:[['tomas',29,9,0]],run:async $=>{await tell($,`tomas!: They've got four million books. There's one that nobody's ever taken out. It's got a slip in the front, and it's got no dates on it.
    He's holding it very carefully. It's quite thin.
-   tomas!: "Reyhani, T. *On Couplings*." It must have come through on the last mail boat. It's been sitting on a shelf in Chicago for eleven *years*.
+   tomas!: "Reyhani, T. *On Couplings*." It must have come through on the last mail boat. It's been sitting on a shelf in Chicago for nineteen *years*.
    tomas!: They'd put it under *Romance*.`);await choose($,'His hands aren\'t quite steady.',{stamp:['Take it in, and take it out. Properly. With a stamp.',`The lady at the desk goes *thunk*. "Back by the ninth," she says.
      He reads the date. He reads it again.
      tomas!: I'm *overdue*.
@@ -332,9 +332,9 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
    caldis!: It's four hundred years since my family's been asked to *join* anything.`);await choose($,'The man in the shop\'s crying a little. He hasn\'t sold a hat since the spring.',{two:['Buy one as well.',`caldis!: No, no. It goes *forward*. One isn't a barbarian.
      He tugs it straight. He steps back to have a look at you.
      caldis!: There. Now we shall both be *miserable*.`,{like:['caldis',5]}],suits:['"It suits you."',`caldis!: Do you know, I believe that it's the first crown that's ever *fitted*.`,{like:['caldis',4]}]})}},
- {f:'dy-ledger',at:['pier',11,3,'Ledger, reading to a gull'],who:[['ledger',11,4,3]],run:async $=>{await tell($,`ledger!: I have four hundred and six poems about this lake. I have been checking them.
+ {f:'dy-ledger',at:['pier',11,3,'Ledger, reading to a gull'],who:[['ledger',11,4,3]],run:async $=>{await tell($,`ledger!: I have thirty-one poems about this lake. I have been checking them.
    ledger!: They are *all* wrong. They say that it is blue, or that it is gray. They say that it is like glass, and that it is like a sheet of iron. It is not *like* anything. I have been standing here for two hours. It has not been the same twice.
-   He's got a pencil. You've never seen him with a pencil.
+   He's got the pencil out. He hasn't got the book. You've never seen the one without the other.
    ledger!: I thought that I might try.`);await choose($,'It\'s only got one line on it. He\'s rubbed it out so many times that there\'s a hole.',{read:['"Can I hear it?"',`ledger!: It is not finished.
      He holds it out in front of him. All his lights have gone down very low.
      ledger!: "It keeps on coming in."
@@ -345,7 +345,7 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
    cass!: Four seconds on, sir. Eleven off. It's the same as mine. It's the *same as mine*, sir. I thought we'd made that up.
    lupe: Yeah? My great-grandma picked it. It was how long she could hold her breath.`);await choose($,'He\'s looking at the light as if he\'d run into somebody from home.',{turn:['Take a turn at the crank.',`It's *really* stiff. You do four minutes. He tells you that it's very good, for a beginner. He's never been a worse liar.`,{like:['cass',4]}],stay:['"You could stay, you know. After."',`He doesn't say no. He goes a bit pink.
      cass!: It'd need somebody at the *other* end, sir. So that there was someone to answer.`,{set:'dy-cass-stay',like:['cass',4]}]})}},
- {f:'dy-juno',at:['river',20,3,'Juno, by the water, with two bottles'],who:[['juno',20,2,0]],run:async $=>{await tell($,`juno!: I found a bar. It's got a jar on it. You put in what you've got, and you take out what you need. It's been there for eleven years. Nobody *runs* it.
+ {f:'dy-juno',at:['river',20,3,'Juno, by the water, with two bottles'],who:[['juno',20,2,0]],run:async $=>{await tell($,`juno!: I found a bar. It's got a jar on it. You put in what you've got, and you take out what you need. It's been there for thirty years. Nobody *runs* it.
    juno!: I asked the man how he stops people taking too much. And he said, "Too much *what?*"
    She's quiet for a bit. She's looking at the water.
    juno!: I'd have liked my dad to see that. I'd have liked him to have a *beer* here.`);await choose($,'There are two bottles next to her on the wall. She\'s opened both of them.',{drink:['Pick up the other one. "What was he called?"',`juno!: Elijah.

@@ -17,11 +17,11 @@ D('long','chamber',28,0,'The Assembly, by the front steps',[14,14],'a3-page');D(
 
 // ---------- one: the harbor ----------
 S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine days out from Brendan\'s Rest. That\'s Secunda, ahead. Call them up.',run:async $=>{if($.S.level<18)await $.level(18);
-  await tell($,`It's a wheel. It's eleven miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. It used to be lit from end to end. There's a piece of it, like a slice of cake, that's dark.
+  await tell($,`It's a wheel. It's ten miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. It used to be lit from end to end. There's a piece of it, like a slice of cake, that's dark.
    cass: That's Secunda, sir. I was sworn in there. There was a band.
    ilune: Don't look at the lights. Look at the docks.
    There are five fleets in there. They're nose to nose, like cats on a wall.
-   ilune: Dray. Meliora. Landfall, and they've got *guns* run out. House Annath, looking expensive. And Vane, in the middle, holding them all apart with her elbows.
+   ilune: Dray. Meliora. Landfall, and they've got *guns* run out. House Annath, looking expensive. And Vane, in the middle, holding them all apart with his elbows.
    ledger: Nobody appears to be in charge.`);
   await tell($,`You try the harbor. There's a click. There's somebody breathing.
    wilf: Um. Secunda Control?
@@ -107,10 +107,10 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
 // ---------- four: the powers ----------
 {f:'a3-powers',goal:'There are five fleets in dock. Find out what three of them want, before one of them does something about it.',need:3,parts:[
   {f:'po-vane',at:['long',24,4,'Commander Vane, not sitting down'],who:[['vane',24,3,0]],run:async $=>{await tell($,`vane: Captain. I'd offer you tea. We've been drinking the same leaf since Sunday.`,f($,'va-beaten')?`vane: You put twelve of my people in the sick bay. They speak very highly of you.`:`vane: I turned a ship round for you. I've had it in *writing* since that I shouldn't have.`,`vane: I've the last fleet. It's nine hulls, and four of them can fly. I'm standing between four sets of idiots, and I've been ordered to shoot. I don't know by whom. It's got the right stamp on it.`);
-     await choose($,'She\'s got a bunk. It hasn\'t been slept in.',{want:['"What do you want, Commander?"',`vane: Somebody to report to.
+     await choose($,'He\'s got a bunk. It hasn\'t been slept in.',{want:['"What do you want, Commander?"',`vane: Somebody to report to.
        vane: I believed in it. I still do. You put a light on, and you keep it on, and whoever's out there can see it. That's all that it ever was. It doesn't matter to me who's holding the *bill*.`,{like:['cass',2]}],
       no:['"And have you shot?"',`vane: I'm having trouble with the safety catch.
-       She looks at you, quite steadily.
+       He looks at you, quite steadily.
        vane: It's a very *old* gun.`,{set:'va-wait',like:['cass',2]}]})}},
   {f:'po-rask',at:['long',29,10,'Landfall, on the bandstand'],who:[['voll',30,9,-1.5],['rask',29,11,-2.6]],run:async $=>{await tell($,`voll: There she sits. Two hundred years of *forms*. One good push, and it's down.
      voll: Every world for itself. That's all anybody's ever asked for. Nobody's hand in your pocket, and nobody's flag on your roof.`,f($,'rask-home')?`rask: I used to say that. I used to say it better than you do, Voll. I've been digging potatoes since. You can't dig them on your own.`:`rask: And when the air goes, Voll? Whose is that?`);
@@ -120,9 +120,11 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
       right:['"You aren\'t wrong about the forms."',`voll: Then stand with us.
        He means it. It's quite hard to look at.
        voll: I had a daughter on Corrigan Station.`,{set:'vo-heard',like:['neve',2]}]})}},
-  {f:'po-dray',at:['long',20,12,'The Company, buying lunch'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: You. With the *boat*.
-     It's Overseer Rusk. She's got a new coat. She's bought the last twelve sandwiches on Secunda. She's got them all in front of her.
-     drayman: It's very simple. Somebody's got to pay for the air. Governments don't, any more. We do. Put it all under one charter, Dray and Meliora and the liner people, one price, one *schedule*. It'd work by Monday.
+  {f:'po-dray',at:['long',20,12,'The Company, buying lunch'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: Captain. Abara. Don't stand about, it looks like a queue.
+     It's Overseer Rusk. She's got a new coat. She's bought the last twelve sandwiches on Secunda, and she's got them all in front of her, and she hasn't started one.
+     juno: You've gone *up* in the world.
+     drayman: There wasn't anybody else in it. Head office shut its doors, and there were nine worlds of us with no wages, and I'd got the only key to the safe. So I'm the Company. I'd have sooner had a cold.
+     drayman: I'll tell you what I've found out. Somebody's got to pay for the air. Governments don't, any more. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one *schedule*. It'd work by Monday.
      juno: What's the price?
      drayman: What it's worth.
      juno: It's worth *everything*. It's *air*.`);
@@ -172,7 +174,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    Your radio's going. It's Wilf. He's got four people on the line, and they're all talking at once.
    wilf: Um. *Spare Berth*? There's some people here who say they *know* you?`)}},
 {f:'a3-d1',at:['spine',8,6,'The first bulkhead'],goal:'Go down the staff hatch, into the spine. Somebody\'s on the other side of the first door.',run:async $=>{
-  const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's nine feet high, and a foot thick. The wheel doesn't turn from this side. You've tried.
+  const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's eight feet high, and a foot thick. The wheel doesn't turn from this side. You've tried.
    There's a little round window.`);
   if(ok){await tell($,`There's a face in it. It's got a white cap on.
     halb: You took your *time*, Captain.

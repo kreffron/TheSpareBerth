@@ -14,7 +14,7 @@ function handful(parent,q,on,rule){let have=[...q.have];const h=el('h3','',q.ask
 function foot(parent,label,back){const f=el('div','foot');if(back){const b=el('button','back','Back');f.append(b);b.onclick=()=>{play('click');back()}}const n=el('button','next',label);f.append(n);parent.append(f);return n}
 
 const DIFF=[[0,'Story','Fewer, weaker enemies. For people here for the conversations.'],[1,'Normal','Cover and targets matter. You’ll lose now and then.'],[2,'Hard','More of them, and tougher. Use everything you have.']];
-export async function create(){const me={name:'',look:'pilot-f',origin:'station',background:'soldier',cls:'vanguard',path:null,boosts:[],talents:[],diff:1};let fig=null,u=null,turnNo=0;
+export async function create(was){const me={name:was?.name||'',look:was?.look||'pilot-f',origin:was?.origin||'station',background:was?.background||'soldier',cls:was?.cls||'vanguard',path:null,boosts:[],talents:[],diff:1};let fig=null,u=null,turnNo=0;
   const spot={x:8,y:8};await V.setPlace('ship');
   const show=async()=>{const n={id:'you',look:me.look,cls:me.cls,name:'',side:'npc',...spot,turn:-1.45,calm:true,hp:1,hpMax:1,sp:0,spMax:0};const my=++turnNo;await V.prep([n]);if(my!==turnNo)return;if(u)V.drop(u);u=n;fig=new V.Figure(u);fig.tag.hidden=true;const t=innerWidth<innerHeight;V.shot(V.pos(spot.x,spot.y),-1.45,t?5.6:4.6,.1,t?-.3:1)};V.slide(true);
   await show();

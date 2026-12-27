@@ -35,14 +35,14 @@ B.side('joke','The One About the Priest',['mo-bells'],[
   {f:'jo-b',at:['refectory',16,4,'A nun, who shouldn\'t have been listening'],run:async $=>tell($,`She looks round. She lowers her voice.
     "The goose has got a *bicycle*," she says.
     She goes bright red, and she leaves by the wrong door.`)},
-  {f:'jo-c',at:['cells',16,7,'Somebody on a silent retreat'],run:async $=>tell($,`He's not spoken for nine weeks. You ask him. He thinks about it. You can see him struggling.
+  {f:'jo-c',at:['cells',16,7,'Somebody on a silent retreat'],run:async $=>tell($,`He's not spoken for six weeks. You ask him. He thinks about it. You can see him struggling.
     He does it with his hands. There's a priest. There's a goose. There's something *very* long, and then he opens his arms, as wide as they'll go, and he waits.
     He waits for a full minute. His shoulders are going up and down. Then he puts his hood up, and walks into the sea.`)},
   {f:'jo-d',at:['stair',18,4,'A family who\'ve only just got here'],run:async $=>tell($,`"Oh! Granny used to tell that," says the smallest. "The one with the *goose*. He says, 'Father, is that your bicycle?'"
     "And then what?"
     "Then she had to go and lie down."`)}]},
  {f:'jo-3',at:['stones',10,4,'Ada'],text:'Nobody knows the end. That\'s the end. Ada had been getting people to talk to one another for eleven years.',run:async $=>{await tell($,`You sit there, on the grass. The bells go, a bit, all round you.
-   You've talked to nine people today. You know what bed they're in, and what they're frightened of, and what makes them laugh.
+   You've talked to seven people today. You know what bed they're in, and what they're frightened of, and what makes them laugh.
    There isn't one. There's never been one. She'd made it up, and she'd gone round, bed to bed, for *eleven years*…
    osei2: Oh, you clever old *thing*.`,`moru: She is never telling me. I am sitting with her for nine nights, and I am asking her, every night. And she is winking.
    She's laughing so hard that a wren falls off the wall.`);$.set('jo-knows');$.like('moru',3);$.pay(60)}}]);
@@ -106,7 +106,7 @@ B.side('wheels','Mostly a Flare',['br-mother'],[
 B.side('book2','Ninety-One Years Overdue',['br-mother'],[
  {f:'bk-1',at:['library',4,4,'A novice, with a very long list'],who:[['kit7',3,5,1.2]],text:'There\'s a book missing from the Scriptorium. It was borrowed ninety-one years ago. The fine\'s got very large.',run:async $=>{await tell($,`kit7: It's *The Care of Bees in Low Gravity*. Volume two. We've got one, and we've got three. It's been driving me *mad*.
    kit7: It went out to a "B. Cuthbert, novice". That's ninety-one years ago. He'd have been nine.
-   ledger: The fine is now four hundred and eleven thousand marks. May I say that I think that it's been *very* well kept?`)}},
+   ledger: The fine is now four hundred and eleven thousand marks. May I say that I think that it has been *very* well kept?`)}},
  {f:'bk-2',at:['cells',8,5,'A cell with a lot of books in it'],who:[['cuddy',9,4,-1]],text:'Brother Cuddy\'s got it. He\'s been trying to give it back since he was nine.',run:async $=>{await tell($,`cuddy: *Oh*.
    He's gone white. He's a hundred years old, and he's gone white.
    cuddy: I dropped it in the honey. I was only *little*. I thought they'd send me away. So I thought, I'll just learn it. Then it won't matter. I'll learn all of it, and I'll do it so well that nobody'll ever need to look it up.
@@ -163,7 +163,7 @@ B.side('insp','A Visiting Inspector',['br-meet'],[
      You take him round. You take him past all fourteen hundred of them. They all say hello. By the end, he's carrying a tray, and he's no idea how he came by it.`,{set:'in-tour',like:['moru',1]}],bag:['"What\'s in the bag?"','',{skill:'perception',dc:21,win:`Eight little machines. They've got teeth. They're called "Assessors".
       arch: They only take a *sample*.`,lose:`arch: Sandwiches.
       One of the sandwiches moves.`,won:'in-bag'}]})}},
- {f:'in-2',at:['orchard',21,6,'Something eating the walls'],who:[['cuddy',20,7,1]],text:'The Assessors had started with the orchard wall. They\'d assessed about nine yards of it.',run:async $=>{await tell($,`cuddy: They're *eating* it! They're eating my *wall!* That's been up for a hundred and forty years!
+ {f:'in-2',at:['orchard',21,6,'Something eating the walls'],who:[['cuddy',20,7,1]],text:'The Assessors had started with the orchard wall. They\'d assessed about ten yards of it.',run:async $=>{await tell($,`cuddy: They're *eating* it! They're eating my *wall!* That's been up for a hundred and forty years!
    They're about as big as dogs. They take a bite, and they stop, and there's a small bell, and a bit of paper comes out. It says how much it was worth.`);await battle($,[['stalker',20,8,'Mule Assessor 1'],['stalker',17,4,'Mule Assessor 2'],['stalker',23,9,'Mule Assessor 3'],['drone',15,6,'Valuer 1'],['drone',24,3,'Valuer 2'],['walker',18,11,'The Senior Assessor']],{scale:.84},`You've been assessed. It's on a bit of paper, pinned to your coat. It says ELEVEN MARKS, AS SEEN.`)}},
  {f:'in-3',at:['refectory',17,8,'A man with no hat'],who:[['arch',18,8,-1.4],['bo',16,7,1]],text:$=>f($,'in-tour')?'The report says that the island isn\'t worth anything at all. He\'s underlined it. He\'s staying till Thursday.':'He filed it under "Priceless", which is a thing that his company hasn\'t got a form for.',run:async $=>{await tell($,`He's got a bowl of soup. He's got a chicken on his knee.
    arch: I've been trying to put a figure on it. I've got the roof. I've got the *land*. And then there's a line for "Goodwill".

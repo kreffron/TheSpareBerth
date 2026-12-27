@@ -61,7 +61,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
    else if(f($,'au-stay'))await tell($,`invoice: I find for the… I find that I do not have a box for this.
      She takes the form. She folds it, very neatly, into a small paper hat. You don't think she'd known that she was going to.
      invoice: Is there a vacancy?`);$.pay(90);$.like('ledger',1)}}]);
-O2.talk('moot','invoice',22,3,-1.2,'Invoice, doing the books','au-stay',chat('xinv',`invoice: You have eleven years of receipts here in a *boot*.`,`invoice: Somebody has given me a biscuit. I do not eat. I have filed it under B.`,`invoice: Unit Forty says that I will find that I like something, sooner or later. I am keeping a list of what it is not.`));
+O2.talk('moot','invoice',22,3,-1.2,'Invoice, doing the books','au-stay',chat('xinv',`invoice: You have twenty-six years of receipts here in a *boot*.`,`invoice: Somebody has given me a biscuit. I do not eat. I have filed it under B.`,`invoice: Unit Forty says that I will find that I like something, sooner or later. I am keeping a list of what it is not.`));
 // ---------- a lesson in hiding ----------
 O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
  {f:'hd-1',at:['thirteen',20,5,'Nan Orla, looking up at the trees'],who:[['orla',20,6,-.4]],text:'The village hid from the company for two hundred years. The company\'s got better lamps now. Nan Orla wants somebody to teach the children.',run:async $=>{await tell($,`orla: They've got them new lamps. The white ones. They go through a hedge like a hot spoon.
@@ -138,7 +138,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done'),[
    nasrin: It was Farid's marrow. It'd got a *name*.
    caldis!: Has the rabbit anything to say?
    The rabbit hasn't.`);
-   await choose($,'Lindy\'s about seven. Her chin\'s going.',{serve:['"Community service. He can eat the weeds on row nine."',`lindy: He'd *love* that.
+   await choose($,'Lindy\'s about seven. Her chin\'s going.',{serve:['"Community service. He can eat the weeds on row four."',`lindy: He'd *love* that.
      caldis!: He isn't *supposed* to love it. …Very well. He may love it a little.`],
      truth:['"What did it taste like?"',`lindy: I don't know! I only had a *bit!*
      The whole valley's got its hand over its mouth. So has the plaintiff. So, a moment later, has the judge.
@@ -171,7 +171,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done'),[
      He doesn't say it as if it were a compliment.`,{set:'cs-away',like:['caldis',-1]}]});
    await tell($,`Afterwards, he sits on the stool for a long time. Somebody brings him the cake.
    caldis!: I wasn't dreadful. Was I?`);$.pay(80)}}]);
-O2.talk('terrace','gosse',24,6,-1.4,'Old Gosse, with a bucket',$=>f($,'cs-water'),chat('xgos',`gosse: She threw it at me on Monday. Tuesday, she took it.`,`gosse: It's four hundred and eleven steps. I'd never counted them, before.`));
+O2.talk('terrace','gosse',24,6,-1.4,'Old Gosse, with a bucket',$=>f($,'cs-water'),chat('xgos',`gosse: She threw it at me on Monday. Tuesday, she took it.`,`gosse: It's four hundred and seven steps. I'd never counted them, before.`));
 // ---------- something in the pipes ----------
 O2.side('eel','The One That Got Everybody\'s Hat',['bo-done'],[
  {f:'ee-1',at:['lantern',24,8,'Len Ashe, looking at his hand'],who:[['len',25,8,-1.4]],text:'Something in the Black Mere took Len\'s wedding ring, and his net, and very nearly Len. It\'s had fourteen hats this year.',run:async $=>{await tell($,`len: It took my ring.

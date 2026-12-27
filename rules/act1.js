@@ -21,7 +21,7 @@ const wire=$=>{$.dice=(who,lines)=>F.dice($,who,lines);$.after={kestrel:afterKes
 export async function start($){wire($);const S=$.S;
   await $.ui.fx?.('space','flying');
   await $.say([['','The Hyades, 2847. One hundred and fifty-three light-years from Earth.'],['','Nothing here ever grew by itself. Every breath in this cluster was made by someone, and is owned by someone.'],
-    ['','You fly the Spare Berth: six cabins, one good engine, one old debt. This run you carry the mail, a passenger, and a sealed letter from Earth.'],['','Nobody has told you what the letter says.']]);
+    ['','You fly the Spare Berth: six cabins, one good engine, one old debt. This run you carry the mail, a passenger, and a sealed letter from Earth.'],['','Nobody has told you what the letter says.'],...(S.again?[['','You’ve had the oddest feeling all week that you know. It’s on the tip of your tongue. It’s been there since Tuesday.']]:[])]);
   await $.move('ship',8,2);$.goal('Someone is up. See who is in the commons.');
   await $.say([['','Tap the floor to walk. Tap a name to talk.']])}
 
@@ -100,6 +100,7 @@ async function fire($){const S=$.S;await $.say([['juno','I’ve got the hose. It
   await $.ui.fx?.('fire',[]);$.set('fireout');await $.ui.refresh?.();
   await $.say([['tomas','That wasn’t the engine. Somebody cut the coolant line. Clean as a surgeon.'],['','Something falls over in the commons. Then something else.'],['juno','We’re three people on this ship. I count three of us in here.']]);
   await $.join('juno');await $.join('tomas');
+  if($.S.again&&!$.has('again-met')){$.set('again-met');await $.say([['','There’s a pair of gloves in the pocket of your coat. They’re not yours. They’re exactly the shape of your hands.'],['tomas','Where’d you get those?'],['juno','Captain? You’ve got a look on. Like you’ve just remembered where you left something.']]);const a=await $.ask('It’s nearly there.',[{id:'say',text:'“Have we done this before?”'},{id:'no',text:'“It’s gone.”'}]);await $.say(a.id==='say'?[['juno','What, been set on fire? Weekly.'],['tomas','She means it kindly. …I’d a dream about a very long table. I don’t know why I’m saying that.']]:[['juno','It’ll come back. Things do.']]);$.loot('w.other')}
   await $.say([['','The maintenance drones have crawled out of the mail crates.'],['','Cover only helps when it stands between you and them. Stay behind the tables and lockers.']]);
   if($.has('crates-found'))await $.say([['juno','Two. There were three in the crate.'],['tomas','I’ve got the third one’s batteries in my pocket. I’d like that remembered.']]);const won=await $.fight([['drone',15,6,'Stowaway Drone 1'],['drone',14,9,'Stowaway Drone 2'],['drone',17,7,'Stowaway Drone 3'],['drone',13,7,'Stowaway Drone 4'],['drone',16,9,'Stowaway Drone 5'],['drone',18,6,'Stowaway Drone 6']].slice(0,$.has('crates-found')?4:6));
   if(!won){$.set('drones-won');await $.say([['','You come to with Tomas’s hand on your collar. The drones have stopped. Your cabin has been taken apart.'],['juno','They shut themselves off when they couldn’t find it. Whatever it is.']])}
@@ -241,7 +242,7 @@ async function launch($){if(!$.has('fooled')){await $.ui.fx?.('space','flying');
 export async function lastTable($){await $.move('ship',12,8);await $.say([['',$.has('pumps-pool')?'Nine ships behind you, strung out like lamps. In the commons, somebody has set the table. There are more plates than people.':'The commons. Four bowls. Somebody has set out a fifth, and nobody remarks on it.'],['juno','So. Halfway Station. A week. And then what?'],['neve','Then we find out who’s got the light switch.'],['tomas','…Captain. I think it’s time we talked about the post.']]);
   const a=await $.ask('The letter is in your hands.',[{id:'open',text:'Break the seal.'},{id:'keep',text:'Keep it closed. It isn’t addressed to you.'},{id:'crew',text:'Put it on the table. Let everyone decide.'}]);
   $.set('letter-'+a.id);if(a.id!=='keep'){if(a.id==='crew'){for(const c of $.S.crew)$.like(c,1);await $.say([['juno','Open it.'],['neve','Open it.'],['tomas','I’d rather not know. Open it.']])}
-    await $.say([['','One sheet. A quarter of a page of handwriting, cut clean along both edges.'],['','“…we have divided this so that no one of you can bury it. Bring the four together. Read it aloud, to everyone. We…”'],['','The rest is somewhere else.']])}
+    await $.say([['','One sheet. It’s a quarter of a page, typed, and cut clean along both edges. The *k* sticks.'],['','“…we have divided this so that no one of you can bury it. Bring the four together. Read it aloud, to everyone. We…”'],['','The rest is somewhere else.']])}
   else await $.say([['','You put it back under the mattress. It feels heavier. That’s only the dark outside.']]);
   $.set('act1-done');await $.ui.end?.(summary($))}
 export function summary($){const f=x=>$.has(x),o=[`They’ve started calling you “${title($.S)}.”`],q=$.S.quests||{};

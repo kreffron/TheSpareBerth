@@ -76,9 +76,9 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      maren: I *know* what I've done, Captain. I've got it written down. Would you like to hear why?`,{set:'ma-hard',like:['juno',2]}]});
   await tell($,`Someone's coming down the stairs. He's got a very tidy beard. He's got a pistol, and he's holding it as if it were somebody else's.
    slade: Resident. You aren't well. Come away from those people.
-   maren: Corin. Is that *my* stamp?
+   maren: Julian. Is that *my* stamp?
    slade: Somebody had to! Somebody had to do *something!* You were on the *floor!*`);
-  const b=await choose($,'He\'s been running this place on his own, for eleven weeks. His hand\'s shaking just like hers.',{gun:['"Put it down, Corin. You must be so tired."','',{skill:'persuasion',dc:f($,'ma-kind')?20:23,win:`He looks at the gun. He looks at the washing-up.
+  const b=await choose($,'He\'s been running this place on his own, for eleven weeks. His hand\'s shaking just like hers.',{gun:['"Put it down, Julian. You must be so tired."','',{skill:'persuasion',dc:f($,'ma-kind')?20:23,win:`He looks at the gun. He looks at the washing-up.
      slade: I had to decide who got the *air*.
      slade: Every morning. I did it before breakfast. I thought that it'd stop feeling like…
      Moru's voice comes over the radio, from a long way off. She must have been listening. "Is he hungry?" it says.
@@ -116,9 +116,10 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    tomas!: It was quite a big boiler.
    caldis!: Four billion people sat down and wrote us an apology for the noise. I've known a great many aristocrats. I never met one with manners like that.
    maren: I read that, and I turned the city off, and I put it all into the one lane. I thought, I can't save them, and I can't tell anybody. But I can hold the door.
-   maren: I've been holding it ever since. I don't know what I'm holding it *for*.`);
+   maren: I've been holding it ever since. I don't know what I'm holding it *for*.
+   maren: There's a Miss Whitcombe, who rings me up. From that end. She isn't one of the ones who wrote it. She only ever wants to know how *wide* the lane is.`);
   await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas: We *do*. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't *make*.
-     farid!: There are eleven sorts of leaf…
+     farid!: There are forty sorts of leaf…
      una: We've got the warm water.
      tomas: They don't need a fleet. They need a *plumber*.`,{set:'pg-know',like:['tomas',4]}],
     law:['"It\'s the oldest law. It doesn\'t say *who*."',`moru!: No. It does not say.
@@ -197,7 +198,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      una: Well. That's an answer. It's a lonely one. I'd still come if you rang.`,{set:'end-none',like:['neve',1]}]});
   await tell($,`speaker: It's been moved! Those in *favor?*
    It isn't everyone. It wouldn't ever be everyone. But it starts on the left, with nineteen people who came on a mail boat. And then it goes up the stairs, and along the lights, and there are *hands*, right up into the dark, like something growing.
-   ledger: I make it two thousand, two hundred and eleven. And one pigeon.
+   ledger: I make it two thousand, two hundred and six. And one pigeon.
    One of them isn't counting. One of them has left.`);$.pay(120)}},
 {f:'a3-coup',id:'switch',at:['lanes',13,8,'Whoever lost'],goal:'All the lights have dipped. Somebody\'s in the Lane Hall. Run!',run:async $=>{
   const w=any($,'end-reform','end-charter');

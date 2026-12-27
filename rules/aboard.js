@@ -6,7 +6,7 @@ import {fair} from './bonds.js';import {has} from './moves.js';
 export const REFIT={
   galley:['A real galley','Range, sink, and a cold box that shuts. One more breather between full rests',300],
   garden:['A garden','Planters all round the commons. Everybody thinks a little better of you',260],
-  lockers:['Charge lockers','Stocked whenever you come home from a fight: one of each thrown charge, up to two',340],
+  lockers:['Charge lockers','Stocked whenever you come home from a fight: a blast, a cold and a spike charge, up to two of each',340],
   gym:['A deck gym','Targets and mats in the hold. +1 hit point a level for everyone',420],
   racks:['Charging racks','By the airlock, where the suits hang. +3 shield for everyone',480],
   ears:['A listening post','Two more screens in the cockpit. +2 Systems and Perception for everyone',380],
@@ -89,7 +89,7 @@ const SAY={
       juno: A *small* one.`],
     [$=>on($,'galley'),`juno: He's made me sit down for breakfast. At a *table*. I don't know what to do with my hands.`],
     [$=>f($,'om-done'),`juno: I keep opening the airlock to see if it's still dark. It's space. It's always dark. I don't know what I'm expecting.`],
-    [$=>f($,'br'),`juno: I've been teaching Neve to land. She's very good. I've aged eleven years.`],
+    [$=>f($,'br'),`juno: I've been teaching Neve to land. She's very good. I've aged a hundred years.`],
     [$=>f($,'ac'),`juno: I've never been to Earth. You're not supposed to say that. You're supposed to say you've never been *back*.`],
     [w0,`juno: Go on. Sit in it. It's your ship. …Not like *that*.`],[w0,`juno: Listen. No, that's fine. It's when it *stops* doing that.`]],
   tomas:[[w0,`tomas: Pass me the… No. The other one. The one that looks like it.`],
@@ -134,4 +134,5 @@ const SAY={
     [w0,`moru: You are walking like somebody with a stone in the shoe. Sit. Tell me the stone.`],[w0,`moru: I am saying good night to the walls. Nobody else was doing it.`]]};
 export {SAY,POST};
 export async function chat($,w){const l=SAY[w];for(const[i,[when,t]]of l.entries()){const k=`ab-${w}-${i}`;if(!$.has(k)&&when($)){$.set(k);return tell($,t)}}const r=l.filter(q=>q[0]===w0);return tell($,r[$.next('ab-'+w,r.map((_,i)=>i))][1])}
-export const spots={ship($,p){if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],$=>chat($,w))}}};
+import {spots as Seat} from './flight.js';
+export const spots={ship($,p){if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());Seat.ship($,p);for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],$=>chat($,w))}}};

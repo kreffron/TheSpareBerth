@@ -27,7 +27,7 @@ export const DOCK={
       lose:{lines:[['orr','I’ve got a bond too, Captain. Mine’s got six years on it.'],['','He raises the rifle again. He doesn’t look happy about it.']]}},
     {id:'air',skill:'persuasion',dc:16,lever:['log','wen'],text:'Call on the Common Air. Nobody is refused.',
       win:{end:'air',lines:[['@','You’ve answered distress calls, Overseer. What did you ask them for before you opened the door?'],['','Rusk looks at the gauge for a long time.'],['rusk','Nothing. You never ask them anything.'],['rusk','Open it. I’ll write that I found it open.']],standing:{protectorate:1,dray:-1}},
-      lose:{lines:[['rusk','I pulled eleven crews out of the dark last year. Don’t recite that law to me like I’ve never heard it.'],['rusk','If I let one shift walk, there’s no company. Then who comes when the next shaft falls?']]}},
+      lose:{lines:[['rusk','I pulled thirty crews out of the dark last year. Don’t recite that law to me like I’ve never heard it.'],['rusk','If I let one shift walk, there’s no company. Then who comes when the next shaft falls?']]}},
     {id:'fever',skill:'deception',dc:16,lever:['fever'],text:'Claim there is fever inside.',
       win:{end:'fever',lines:[['@','Flushed skin, headaches, sleepers who won’t wake. You want that on your dock?'],['rusk','…How long?'],['@','Long enough. We’ll take them. You were never near it.'],['rusk','Seal your hatch behind you. And don’t dock on this moon again until you’re clean.']],standing:{landfall:1}},
       lose:{lines:[['rusk','I’ve seen fever. I’ve seen bad air, too. Try me again and I’ll stop listening.']]}},

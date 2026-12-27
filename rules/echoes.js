@@ -107,7 +107,7 @@ T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')|
     juno: What's the catch?
     writ: I looked for one of those as well.`);$.perk('sp');$.set('sn-gift');return}
   await tell($,`writ: Captain? Tolliver. Recoveries. It's nothing personal.
-    It runs to nine pages. Your ship's on the front, with the number that she cost, and then a much bigger number.
+    It runs to twelve pages. Your ship's on the front, with the number that she cost, and then a much bigger number.
     writ: In respect of the ore dock. And thirty-one bonds. And there's a pump. I'm to take possession of the vessel, and I'm to do it nicely.
     He looks at the *Spare Berth*. He looks at the sea, which has got ice in it.
     writ: I don't actually know how to *drive* one.`);
@@ -122,7 +122,7 @@ T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')|
    juno:['Look at Juno.',`juno: Tolliver. You were on the bond desk. On Three.
      writ: …Miss *Abara?*
      juno: You gave my Imani a boiled sweet. When I was signing hers. You couldn't look at me.
-     It's a while before he says anything. The wind's got hold of his nine pages, and he lets it.
+     It's a while before he says anything. The wind's got hold of his twelve pages, and he lets it.
      writ: I couldn't find you. I looked everywhere.`,{if:aboard($,'juno'),set:'sn-torn',like:['juno',4]}]});
   if(f($,'sn-paid'))$.pay(-150);else if(!f($,'sn-torn')){await battle($,[['enforcer',10,12,'Recovery Agent Stubbs'],['trooper',12,11,'Recovery Agent 1'],['trooper',9,9,'Recovery Agent 2'],['gunner',14,12,'Recovery Agent 3'],['drone',12,8,'Company Drone']],{scale:.7},`You wake up in your own bunk. There's a note on the blanket. "Couldn't get it started," it says. "Sorry about your eye. T. Tolliver."`)}
   $.stand('dray',1)}}]);
@@ -161,7 +161,7 @@ B.side('send3','The Lieutenant Regrets',$=>f($,'br-land')&&(warm($,'protectorate
      She folds it up small. She folds it till it won't fold any more.`,{if:aboard($,'cass'),set:'sn-sea',like:['cass',4]}],
    run:['"You\'d have to catch us."',`warrant: …Is that a *no*, sir?
      neve: I'd take it as one.
-     She sighs. She blows a whistle. She does seem genuinely sorry about it.`,{like:['neve',1]}]});
+     The officer sighs. She blows a whistle. She does seem genuinely sorry about it.`,{like:['neve',1]}]});
   if(!f($,'sn-sea'))await battle($,[['trooper',14,6,'Marine 1'],['trooper',11,5,'Marine 2'],['enforcer',13,4,'Marine Sergeant'],['spotter',15,3,'Marine Lookout'],['mender',12,3,'Marine Medic']],{scale:.68},`You wake up on the jetty, with your boots off. "I'll put that you got *away*," says the lieutenant. "I'd rather you did. You're bleeding on my form."`);
   $.stand('protectorate',1)}}]);
 B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')||cold($,'meliora')),[{f:'sn-4',at:['orchard',14,3,$=>warm($,'meliora')?'A very tall woman, with a flowerpot':'A very tall woman, with an invoice'],who:[['solheim',15,3,-1.5]],
@@ -175,7 +175,7 @@ B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')|
     solheim: …No. I suppose that it hasn't.`);$.set('sn-pot');$.perk('mk');return}
   await tell($,`solheim: Captain. I'm here in respect of the rain.
     She's got an invoice. It's on very good paper. The wind keeps turning it over for her.
-    solheim: You've cost us a planet. I've been asked to put a figure on it. I've been on a boat for nine days, putting a figure on it, and I can't get it to come out.
+    solheim: You've cost us a planet. I've been asked to put a figure on it. I've been on a boat for eight days, putting a figure on it, and I can't get it to come out.
     She sits down under an apple tree, rather suddenly. One of the bees has settled on her cuff.`);
   await choose($,'She\'s watching it as if nobody\'d ever told her that they moved.',{
    figure:['"What have you got so far?"',`solheim: Four hundred million. And then I had to put in what they *grew* on it. And then I had to put in who'd eaten it.

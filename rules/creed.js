@@ -39,10 +39,10 @@ const RIFT={
   neve:{open:`She's got her back to you. She's been standing like that for some time. You can tell that she's been practicing it.
    neve: I'm not *talking* to you. I just want you to know I'm not.
    neve: You did it by the book. You looked at them, and there was a whole *person* there, and you looked at the book.
-   neve: I was in a book, you know. I was in it for nine years. It said, "Unit, small, one."`,ask:'She\'s glaring at you, over her shoulder.',
+   neve: I was in a book, you know. I was in it for twelve years. It said, "Unit, small, one."`,ask:'She\'s glaring at you, over her shoulder.',
    own:['"I should have looked at them. I\'m looking now."',`She thinks about it. She turns round, a bit at a time.
      neve: You've got to look for a *whole minute*. That's the rule. — *Don't* say anything about it being a rule.
-     You do a whole minute. She lasts about nine seconds. Then she starts to laugh, and she has to sit down on the floor.`,'p'],
+     You do a whole minute. She lasts about six seconds. Then she starts to laugh, and she has to sit down on the floor.`,'p'],
    talk:['"If I\'d bent it for them, somebody at the back of the queue would have gone without."',`neve: …There was a *back* of the queue?
      She hadn't seen it. She goes very quiet. She's stopped glaring.
      neve: You should've *said*. I'd have gone and got them out of the queue.`,`neve: That's what they always say! There's always somebody at the *back!* And nobody ever goes and looks!

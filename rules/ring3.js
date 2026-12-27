@@ -21,7 +21,7 @@ after(S3,'a3-page',
   await choose($,'It\'s quite a small chair.',{move:['Move the chair.',`It isn't heavy. She watches you put it down against the wall, as if it were made of glass.
      maren: I should come. I ought to come.
      moru!: You should put the kettle on. There will be six.`,{set:'ch-move',like:['moru',3]}],
-    ask:['"What else does it say?"',`maren: It does my husband. He's been dead for nine years. It's got his cough.
+    ask:['"What else does it say?"',`maren: It does my husband. He's been dead for twelve years. It's got his cough.
      She goes and stands by the sink, with her back to you. The tap's running. There isn't anything under it.`,{set:'ch-ask',like:['neve',2]}]})}},
 {f:'a3-dark',goal:'Get the lights back on. There are three breakers, and it\'s very dark, and you aren\'t alone.',need:3,parts:[
   {f:'dk-a',at:['dark',7,3,'The first breaker, in a hat shop'],run:async $=>{await $.ui.fx?.('echo','hush');await tell($,`Your lamp makes a small room, and the small room moves when you do.
@@ -37,7 +37,7 @@ after(S3,'a3-page',
      mt: …said I'd only be a minute. I'd only be a minute. Captain? I've found the breaker. It's just down here. It's quite all right. It's just down here.
      You look round. Tomas is right behind you. He's got his hand over his own mouth.`);
      await choose($,'It\'s got him almost perfectly. It\'s only that it doesn\'t know when to stop for breath.',{hang:['Hang up.',`*Click.*
-       There are eleven other telephones on this street. They all start to ring.`,{like:['tomas',2]}],
+       There are nine other telephones on this street. They all start to ring.`,{like:['tomas',2]}],
       talk:['Pick it up. "Who did you used to be?"',`It doesn't say anything for a while. There's a sort of rustle, like somebody going through a drawer full of other people's letters.
        mc: Please. We're still in here.
        mc: *Cold.*
@@ -178,16 +178,16 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
  {f:'lb-vane',at:['chamber',19,3,'Commander Vane, folding a flag'],who:[['vane',19,2,0]],run:async $=>{await tell($,`vane: It's got moth. I've been carrying it about for twenty years, and I never opened it right out.
    vane: Here's what's wrong with mine. We got used to being thanked. You keep a light on for long enough, and you start to think that it's *your* light.
    vane: If you kept us, then somebody'd have to be able to tell us to get out. And they'd have to be able to make it stick.`);await choose($,'You hold the other end. It\'s got a hole in it, right through the middle star.',{mend:['"It could be mended."',`vane: It could. You'd always be able to see where.
-     She thinks about that.
+     He thinks about that.
      vane: I believe that I'd rather you could.`,{like:['cass',2]}],keys:['"What if every world had a key?"',`vane: To what?
      To *you*, you say.
-     She laughs. It makes her look about thirty. You don't think she's used it since the spring.`,{like:['ledger',2]}]})}},
+     He laughs. It makes him look about thirty. You don't think he's used it since the spring.`,{like:['ledger',2]}]})}},
  {f:'lb-rusk',at:['chamber',23,8,'Overseer Rusk, doing sums on the back of a hymn sheet'],who:[['drayman',24,8,-1.5]],run:async $=>{await tell($,`drayman: You're going to vote against me. That's fine. I only want you to have the number.
    She turns it round. It's a very big number. It's what it costs to keep nineteen worlds breathing for a day.
    drayman: Somebody's paid that. Every day. It wasn't you, and it wasn't the woman with the hat. Say what you like about us. Nobody ever suffocated in a *profitable* mine.
-   juno: Eleven did. On the fourth of March.
-   It's very quiet.
-   drayman: …That was in the *losses*.`);await choose($,'She\'s looking at the pencil. She\'s got a very neat hand.',{cap:['"What would it take, for you not to be able to do that again?"',`She doesn't answer right away. It's the first time you've ever seen her look at a question as if it were one.
+   juno: Nineteen did.
+   It's very quiet. She hasn't got to ask which nineteen. She was on the other side of the gate.
+   drayman: …I looked them up. When I got the key. They're on page forty. They're under *Losses*.`);await choose($,'She\'s looking at the pencil. She\'s got a very neat hand.',{cap:['"What would it take, for you not to be able to do that again?"',`She doesn't answer right away. She's looking at the question as if she'd been hoping for years that somebody'd ask it.
      drayman: Somebody'd have to read the losses *out*. Every week. To my face.`,{like:['juno',3]}],num:['"Can we keep the number?"',`drayman: Why?
      Because they'll need it, you say. Whoever wins.
      She pushes it across. She's underlined it twice.`,{set:'lb-num',like:['ledger',2]}]})}},

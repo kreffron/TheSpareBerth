@@ -51,7 +51,7 @@ O2.side('oyel2','Somebody Asking the Time',['om-thirteen'],[{f:'oy-2',at:['hollo
    neve: For what?
    lindy: For the lady.
    The wood keeps what it hears. You've got used to it by now: two hundred years of people calling one another in to supper. So you sit down on a root, and wait, and feel a bit foolish.
-   And then somebody speaks, quite clearly, from about nine feet up a tree.
+   And then somebody speaks, quite clearly, from about ten feet up a tree.
    pat: *Control, this is* Patience. *We're at the gate, with sixty-one aboard, and we've been asked to hold. Could somebody tell me the time, please?*`);
   await tell($,`She sounds young. She sounds rather bored. She's eating something.
    lindy: It's an apple. She says it every night, only it's not the *same*. At my birthday she hadn't started it.

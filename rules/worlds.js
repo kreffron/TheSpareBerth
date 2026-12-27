@@ -3,7 +3,7 @@ import * as Tern from './tern3.js';import {T} from './tern.js';import './tern4.j
 import * as Rest_ from './rest3.js';import {B} from './rest.js';import './rest2.js';import './rest4.js';import './rest5.js';
 import './tern6.js';import './rest6.js';import {L} from './extra1.js';import {O2} from './extra2.js';
 import * as Ring_ from './ring.js';import {S3} from './ring.js';import './ring2.js';import './ring3.js';import {C} from './chicago.js';import './chicago2.js';import './ballad.js';import './petition.js';import './powers.js';import './echoes.js';
-import {LATER} from './perpetua.js';
+import * as Wanted from './wanted.js';import {aboard} from './company.js';import {tell,choose} from './kit.js';import {LATER} from './perpetua.js';
 const f=($,k)=>$.has(k);
 export {Tern};export const Rest={...Rest_,sample:($,base)=>Rest_.sample($,base,Tern.sample)};
 export const Ring={...Ring_,sample:($,base)=>Ring_.sample($,base,Rest.sample)};
@@ -20,4 +20,4 @@ LATER.main=$=>now($)?now($).w.aim($):next($)?[['ship',next($).star[0]]]:f($,'chi
 LATER.route=($,to)=>now($)?now($).w.route($,to):f($,'tn')?T.route($,to)||B.route($,to)||S3.route($,to)||C.route($,to):r($,to);
 // Once a world’s over, its places are closed: the ship has gone. The next one is called from the cockpit.
 for(const o of ORDER){const open=o.w.open;o.w.open=$=>open($)&&!f($,o.off)}
-{const s=T.spots;T.spots=function($,id,p){if(id==='ship'){const n=next($);if(n)p(n.star[0],22,7,n.star[1],n.star[2])}return s.call(this,$,id,p)}}
+{const s=T.spots;T.spots=function($,id,p){if(id==='ship'){const n=next($);if(n)p(n.star[0],22,7,n.star[1],n.star[2]);Wanted.spot($,p);aboard($,p,tell,choose)}return s.call(this,$,id,p)}}

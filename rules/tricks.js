@@ -54,7 +54,7 @@ function wind(s,u,kind){const K=BOSS[kind]||{r:1};let tiles,c=null;if(K.self){if
 function land(s,u,d){s.danger=s.danger.filter(x=>x!==d);const big=!!BOSS[d.kind];say(s,'land',{u,kind:d.kind,tiles:d.tiles,c:d.c});let hit=0;
   if(BOSS[d.kind]?.go){const to=d.tiles.filter(t=>!E.occupied(s,t.x,t.y,u)).at(-1);if(to){u.x=to.x;u.y=to.y;say(s,'slide',{u,x:to.x,y:to.y})}}
   const dc=11+2*(u.rank||1);for(const t of E.foes(s,u)){if(!d.tiles.some(q=>q.x===t.x&&q.y===t.y))continue;hit++;const n=E.rollDice(s.r,d.kind==='shell'?`${2+(u.rank||1)}d8`:dice(u,big))+(big?u.rank*2:0),ok=E.save(s,t,'dex',dc);E.damage(s,t,ok?n>>1:n,d.kind==='beam'||d.kind==='shell'?'thermal':'kinetic',u);if(!ok&&!t.down&&!t.dead&&d.kind!=='beam'&&d.kind!=='volley')E.flat(t)}
-  if(big&&!hit){u.wide=true;say(s,'note',{u,text:'Wide open!'})}return hit}
+  if(big&&!hit){u.wide=u.missed=true;say(s,'note',{u,text:'Wide open!'})}return hit}
 // At the start of an enemy’s turn. True if the turn’s been used.
 // Things people keep in their pockets: they get used at the moment that you’d use them
 function pocket(s,u){if(!u.pack?.length||u.cond.held)return;const has=k=>u.pack.includes(k),F=E.foes(s,u),near=F.filter(f=>dist(f,u)<=10&&E.sees(s,u,f)),eat=k=>{u.pack.splice(u.pack.indexOf(k),1);use(Object.assign(Object.create(s),{bag:{[k]:1}}),u,k)};

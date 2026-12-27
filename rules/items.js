@@ -43,6 +43,9 @@ export const WEAR={
   servo:['hands','Servo gauntlets','+3 damage, +3 Athletics',2,680,{dmg:3,skill:{athletics:3}}],duel:['hands','Dueling gloves','+1 to hit, +1 damage, +1 armor',2,720,{hit:1,dmg:1,ac:1}],
   velvet:['hands','Velvet gloves','+6 Sleight of Hand, +1 to hit',2,620,{hit:1,skill:{sleight:6}}],
   maker:['hands','Clockmaker’s gloves','+1 to hit, +3 damage',3,980,{hit:1,dmg:3}],giant:['hands','Loader’s fists','+5 damage',3,1000,{dmg:5}],
+  // Only ever found by somebody who’s been here before
+  other:['hands','The other captain’s gloves','+1 to hit, +1 damage, +3 to act first. They’re already the shape of your hands',9,900,{hit:1,dmg:1,first:3}],
+  satchel:['belt','The ninth postman’s satchel','+4 Persuasion, +4 Perception, and two more medkits. It’s got a whistle in it',9,900,{kits:2,skill:{persuasion:4,perception:4}}],
   // ---- belt
   tools:['belt','Tool belt','+3 Engineering',0,120,{skill:{engineering:3}}],pouch:['belt','Medic’s pouch','One more medkit',0,150,{kits:1}],soft:['belt','Soft-soled harness','+3 Stealth',0,150,{skill:{stealth:3}}],canteen:['belt','A good canteen','+5 hit points, +2 Survival',0,100,{hp:5,skill:{survival:2}}],
   braces:['belt','A pair of braces','+1 on every save, +3 hit points. They hold up more than your trousers',0,120,{save:1,hp:3}],string:['belt','A ball of string','+2 Survival and Engineering, +2 to act first',0,90,{first:2,skill:{survival:2,engineering:2}}],

@@ -50,8 +50,14 @@ export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/
 export const script=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^([a-z][a-z0-9]*|@)(!?): (.*)$/);return m?[m[1],curl(m[3]),m[2]]:['',curl(l)]});
 // Companions only speak if they came. Aboard the ship, everybody’s in earshot.
 const LATE={cass:'cass-in',moru:'moru-in'},BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];
-const here=($,w)=>!BAND.includes(w)||LATE[w]&&!$.has(LATE[w])||$.S.crew.includes(w)||$.S.place==='ship'&&($.S.bench||[]).includes(w);
-export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).filter(l=>l[2]||here($,l[0])).map(l=>[l[0]&&l[2]?l[0]+'!':l[0],l[1]]));
+const here=($,w)=>!BAND.includes(w)||LATE[w]&&!$.has(LATE[w])||$.S.crew.includes(w)||$.S.place==='ship'&&($.S.bench||[]).includes(w)||!!$.ui.here?.(w);
+// If the one who’d have asked stayed aboard, then you ask it yourself, so that nobody’s left answering a question that nobody put
+const MINE=/would you like me|\bfor me\?|^May I (?!be)|^Lefty/i;
+export const standIn=($,l,at)=>{const q=l[at],n=l[at+1];return !q[2]&&BAND.includes(q[0])&&!here($,q[0])&&n&&n[0]&&n[0]!==q[0]&&n[0]!=='you'&&(n[2]||here($,n[0]))&&/\?["”*…]*$/.test(q[1])&&!MINE.test(q[1])};
+// “He takes off his glasses” is about whoever’s just spoken. If they aren’t here, then nor are the glasses
+const HE=['tomas','caldis','cass'],SHE=['juno','neve','moru'];
+export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&!p[2]&&BAND.includes(p[0])&&!here($,p[0])&&(HE.includes(p[0])&&/^(He|His)\b/.test(l[at][1])||SHE.includes(p[0])&&/^(She|Her)\b/.test(l[at][1]))};
+export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&(l[2]||here($,l[0]))).map(l=>[l[0]&&l[2]?l[0]+'!':l[0],l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
   if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply)await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}

@@ -37,7 +37,7 @@ export const STIM={
   peppermint:['Peppermint tin','Heals a tenth of your hit points, and takes off anything wrong with you',35,'heal',0,'Three left. There are always three left.'],
   tea:['Proper tea','Heals a tenth of your hit points, and +1 to hit and on every save for the rest of the fight',45,'heal',0,'You let it stand. You let it stand, Juno.'],
   pickle:['Skerry pickle','Heals a tenth of your hit points, and +1 armor for the rest of the fight',45,'heal',0,'It’s the vinegar. Nothing wants to touch you.'],
-  honey:['A jar of honey','Heals half your hit points',90,'heal',1,'From the only bees for eleven light years.'],
+  honey:['A jar of honey','Heals half your hit points',90,'heal',1,'From the only bees for a hundred light years.'],
   cake:['A slice of wedding cake','Heals a third of your hit points, and +2 damage for the rest of the fight',85,'heal',2,'It isn’t clear whose. It’s got a little plastic shoe on it.'],
   chocolate:['Real chocolate','Heals a fifth of your hit points, and gives you back 3 Charge if you use it',70,'heal',1,'Two squares left. Somebody’s been strong.'],
   brandy:['Purser’s brandy','Heals a third of your hit points. −1 to hit for the rest of the fight',45,'heal',1,'Bottled before anybody you know was born.']};

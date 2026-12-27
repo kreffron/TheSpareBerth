@@ -108,6 +108,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[meshoptimizer](https://github.com/zeux/meshoptimizer)**: Packs the models small. MIT License. Copyright © 2016–2026 Arseny Kapoulkine.
 - **[Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch)**: Typeface by Cadson Demak. SIL Open Font License 1.1.
 - **[Saira Semi Condensed](https://fonts.google.com/specimen/Saira)**: Typefaces by Omnibus-Type. SIL Open Font License 1.1.
+- **[Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/)**: Typeface by the Braille Institute of America, for the easier letters. SIL Open Font License 1.1.
 
 ## Licenses
 

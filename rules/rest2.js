@@ -49,7 +49,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    await choose($,'There\'s a book on the chart table. It\'s old. It\'s the oldest thing that you\'ve ever seen aboard a ship. It\'s in a plastic bag.',{bread:['Give her the bread.',`She looks at it. She breaks it in two. She breaks it in two again. She goes on, very carefully, until there are about forty bits. She puts them all in her pocket.
       ros: For the little ones.
       There's a crumb on her sleeve. She eats that.`,{like:['moru',1]}],
-     book:['"What\'s the book?"',`ros: Family thing. It's off the *Amity*. My great-great… There's about nine greats. She was the captain. She didn't come home.
+     book:['"What\'s the book?"',`ros: Family thing. It's off the *Amity*. My great-great… There's about eight greats. She was the captain. She didn't come home.
       ros: It's got the last day in it. I read it, when I can't sleep. I always hope it'll be different.`,{set:'wi-amity'}]})}},
  {f:'wi-sick',at:['plague',5,7,'Ninety people, on ninety blankets'],run:async $=>{await tell($,`They're not coughing. That's what you notice. They're gray, right round the mouth, and they're cold, and they're slow. They look like people who've been underwater.
     juno: I've seen this.
@@ -157,7 +157,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
      He says he's only got a hand. He says it was very *nice*, that's all, and he hadn't liked to say.
      There are sixty of them, in the end. They've all been a bit better for weeks.
      ita: Well, you shower of *chancers*.`,{if:any($,'tn-trade','tn-earth','tn-league','pp-tell'),set:'me-swap',like:['moru',2]}]});
-  await tell($,`ita: Right. Low water's at eleven. She'll come down on the far sand, and they've got to walk it. It's a mile. We've got four hours, and then it's sea again.
+  await tell($,`ita: Right. Low water's at ten. She'll come down on the far sand, and they've got to walk it. It's a mile. We've got four hours, and then it's sea again.
    ita: I want everything that's got wheels.`);$.set(...(f($,'me-swap')?['me-land']:[]))}});
 B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand. You run.`],goal:'The tide\'s going out. Get the causeway ready before the Second Wind comes down.',parts:[
  {f:'cw-lamps',at:['causeway',8,5,'Lamps, all the way across'],who:[['cuddy',9,4,.6]],run:async $=>tell($,`cuddy: One every ten yards. If you can't see the next one, then stop, and shout. There's a hole out there that had a *horse*.

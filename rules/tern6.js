@@ -85,7 +85,7 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
      cass: I didn't hear it. I was doing my bootlace.`,{set:'ki2-stay',like:['neve',1]}]})}}]);
 // ---------- somebody who’s owed something ----------
 T.side('marit','Number Seventy-Two',['co-done'],[
- {f:'mr-1',at:['strand',22,6,'A woman, waiting for Neve'],who:[['marit',23,6,-1.4]],text:'Marit Holm\'s daughter was number seventy-two at Corrigan Station. Marit has walked across eleven miles of ice to hit somebody.',run:async $=>{await tell($,`She's a big woman, in a man's coat. She's been standing there long enough to have snow on her shoulders.
+ {f:'mr-1',at:['strand',22,6,'A woman, waiting for Neve'],who:[['marit',23,6,-1.4]],text:'Marit Holm\'s daughter was number seventy-two at Corrigan Station. Marit has walked across six miles of ice to hit somebody.',run:async $=>{await tell($,`She's a big woman, in a man's coat. She's been standing there long enough to have snow on her shoulders.
    marit: You're her. You're the one with the hood.
    neve!: Yes.
    And she hits her. It isn't a slap. Neve goes down, and she doesn't put her hands out.
@@ -110,7 +110,7 @@ T.side('marit','Number Seventy-Two',['co-done'],[
    And there's a sort of clanking. It's coming from three sides. It's old, and it's rusty, and it's spent forty years looking for scrap.`);
    await battle($,[['walker',32,7,'The Digger'],['stalker',30,2,'Grit Spreader 1'],['stalker',22,8,'Grit Spreader 2'],['drone',31,4,'Gaff Drone 1'],['stalker',24,2,'Ice Corer'],['drone',20,6,'Gaff Drone 2']],{scale:.88,goal:{type:'guard',ward:['mender',26,5,'Marit','marit'],text:'They want the bell. Marit won\'t let go of it.'}},`You wake up under the tarpaulin, with the bell. It's humming, very quietly, all by itself. Somebody's holding your hand. It's Marit. She lets go of it as soon as she notices.`);
    await tell($,`Neve's got the rope over her shoulder. She's got blood on her chin. She's already pulling.
-   marit: You're *little*. I'd thought you'd be… In my head, you're about nine feet tall.`)}},
+   marit: You're *little*. I'd thought you'd be… In my head, you're about ten feet tall.`)}},
  {f:'mr-3',at:['farlight',15,11,'A frame, looking out over the ice'],who:[['marit',14,11,1.2]],text:$=>f($,'mr-neve')?'Neve rings the bell at Farewell Light, whenever she\'s on Tern. It takes two hundred and six pulls. Marit brings her a cup of tea at about sixty.':f($,'mr-both')?'They rang it together. They still don\'t like each other very much. They write.':'Marit rings the bell herself. You can hear it from the Mile. She says that she\'s getting used to the sound.',run:async $=>{await tell($,`It's up. It's facing the place in the sky where Corrigan used to be. You can't see anything there. You wouldn't know.
    marit: There. It wants ringing.
    She's got the rope. She's not doing anything with it.
@@ -190,4 +190,4 @@ T.side('wrong','A Light in the Wrong Place',['tn-chase'],[
      It's very quick. He looks surprised at himself.
      It takes a bit of arranging. She's in the cell at Post Eleven. She gives you a promise, and a set of false keys, and the end of her scarf.
      cass: I've written it down as "left on foot." They *did*, sir.`,{set:'wl-pike',like:['neve',2]}]});$.pay(90);$.stand('landfall',1)}}]);
-T.talk('farlight','smith2',9,6,1,'Smith, polishing','wl-light',chat('xsmi',`smith2: I've been up *eleven times!*`,`smith2: They both told me not to listen to the other one.`));
+T.talk('farlight','smith2',9,6,1,'Smith, polishing','wl-light',chat('xsmi',`smith2: I've been up *fourteen times!*`,`smith2: They both told me not to listen to the other one.`));

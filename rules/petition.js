@@ -122,19 +122,19 @@ T.side('case3','The Captain Will Hear You: Signe\'s Share',['tn-rask'],[{f:'pt-3
     magnus: I'd been told something quite different about you. I shall put them *right*.`)}}]);
 
 // ---------- Brendan’s Rest: bed nineteen ----------
-B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',at:['wards',16,6,'A nurse, holding a cup of water'],who:[['nell',17,6,-1.4]],text:$=>f($,'p4d')?'Nell Osk nursed bed nineteen until he could stand.':f($,'p4p')?'You sat up with bed nineteen, for three nights.':f($,'p4s')?'Tam Rourke has a court date, and he\'s given eleven names.':f($,'p4h')?'There was a house with a blue door.':'He asked. She gave him the water. It didn\'t make it all right.',run:async $=>{
+B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',at:['wards',16,6,'A nurse, holding a cup of water'],who:[['nell',17,6,-1.4]],text:$=>f($,'p4d')?'Nell Osk nursed bed nineteen until he could stand.':f($,'p4p')?'You sat up with bed nineteen, for three nights.':f($,'p4s')?'Tam Rourke has a court date, and he\'s given fourteen names.':f($,'p4h')?'There was a house with a blue door.':'He asked. She gave him the water. It didn\'t make it all right.',run:async $=>{
   await tell($,`She's standing in the middle of the ward with a cup of water. People are going round her. You don't think she knows.`);
   await hello($,{m:`nell: You're the one who forgives people. Don't you *dare*.`,s:`nell: You're the hard one. Good. I want to talk to somebody hard. They're all so *kind* here.`,h:`nell: You're the one who says what's so. Say something. I can't tell what's so. I've been stood here for an hour.`,w:`nell: You're the clever one. Tell me how to do it without doing it.`,p:`nell: You're the one who… Somebody said you'd *stop*. Nobody stops. It isn't their fault. There are nine hundred of them.`,d:`nell: You're the one who does what they're meant to. How do you make your *hands* do it?`,x:`nell: I don't know who you are. I think that's better.`});
   await tell($,`nell: Bed nineteen wants a drink.
    nell: He's got the fever. He's about forty. He's got a mark on his arm. It's an anchor, with a snake round it. They all had one. The ones who came to Corrie's Landing.
-   nell: I was eleven. I was in the well.
+   nell: I was ten. I was in the well.
    nell: He doesn't know. He calls me *love*. He says, "Any chance of some water, love?" He's got a really nice *voice*.
    Down the ward, Brother Anselm's peeling somebody an orange. He's seen. He hasn't come over. He's just moved his stool, so that he's between her and the bed.`);
   const a=await choose($,'The cup\'s shaking. It\'s only shaking a bit.',{
    d:['"He\'s a patient. You\'re a nurse. Until he can stand, that\'s all that either of you is."',`nell: And when he can stand?
      You say that that's a different question, and she can ask it then. You say you'll be there.
      She looks at the cup. She does up her top button. She goes and gives it to him.
-     It's eleven days. She's never late. She never says a word to him that isn't about his *temperature*. On the last day, she takes the needle out, and it doesn't hurt him at all.`,{lean:'d2',set:'p4d'}],
+     It's sixteen days. She's never late. She never says a word to him that isn't about his *temperature*. On the last day, she takes the needle out, and it doesn't hurt him at all.`,{lean:'d2',set:'p4d'}],
    p:['"Give me the cup. Go and lie down. I\'ll do his nights."',`She looks at you as though you'd spoken in another language. And then she gives you the cup.
      It's three nights. He talks. He's got a daughter. He doesn't know where. In between, you hold the basin.
      Nell sleeps for fourteen hours. When she wakes up, she goes and does bed twenty, and bed eighteen. She goes *round*.
@@ -143,7 +143,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
      nell: Properly? With a judge?
      You write it down, there and then, on the back of a chart. You read it out to him, when he's clear enough to hear it.
      rourke: Aye. I wondered when. I'd sooner that it was while I could remember them all.
-     He gives you eleven names. He gives you the *boat*. She brings him his water after that. She wants him to live. She wants it a good deal.`,{lean:'s2',set:'p4s'}],
+     He gives you fourteen names. He gives you the *boat*. She brings him his water after that. She wants him to live. She wants it a good deal.`,{lean:'s2',set:'p4s'}],
    h:['"Tell him where you\'re from."',`She walks up to the bed. You don't think she'd decided to.
      nell: I'm from Corrie's Landing.
      He shuts his eyes. He doesn't say anything for so long that you think he's gone.
@@ -162,7 +162,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
 // ---------- Secunda: the drawer ----------
 S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and twelve pages. They boiled a very big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
   await tell($,`It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
-  await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off *four hundred*.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm *afraid* that you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it *is*.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and twelve.`,p:`sprott: Captain. They say you think about the people. It's *all* people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my *job*.`,x:`sprott: Captain. I've asked eleven people what you'd do. I got eleven answers.`});
+  await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off *four hundred*.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm *afraid* that you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it *is*.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and twelve.`,p:`sprott: Captain. They say you think about the people. It's *all* people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my *job*.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
   await tell($,`sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
    sprott: It's who told. If you told the Order something about somebody, you got a page. A neighbor who'd said something. A cousin with a radio. They got extra air, for it. Or they got left alone. That was usually it. They got *left alone*.
    sprott: Four hundred and twelve. It's one door in nine.
@@ -171,7 +171,7 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
    sprott: My wife's in it. She doesn't know I know. It was about her sister.`);
   const a=await choose($,'There are people all along the Mile, not quite watching him.',{
    h:['"Open it. Read it out. All of it, and every name."',`It takes a week. It's the worst week that anybody can remember.
-     There are nine engagements broken off. There's a man who moves his bed out onto the street. On the second day, a woman stands up, in front of everybody, and says it *herself*, before they get to her. And somebody goes and stands next to her.
+     There are seven engagements broken off. There's a man who moves his bed out onto the street. On the second day, a woman stands up, in front of everybody, and says it *herself*, before they get to her. And somebody goes and stands next to her.
      By Friday, there's a queue to say it. It goes right round the clock.
      Nobody's looking at anybody sideways. They all know. It's a good deal quieter.`,{lean:'h2',set:'p5h'}],
    m:['"There\'s an urn in the tea shop. It\'s always short of fuel."',`You do it at three in the morning. He puts them in one at a time. He doesn't read them. He knows them.
@@ -228,7 +228,7 @@ C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged
    She licks her thumb. She counts them out.`);
   for(const k of got)await tell($,MAIL[k]);
   await tell($,got.length>3?`You've got to the end. You go back, and you read them all again.`:`That's all of them. You turn the last one over, in case there's something on the back.`);
-  await hello($,{m:`dolores: I heard about you. They say you've got a soft spot. I said, "How big?" They said, "It's about the size of a *person*."`,s:`dolores: I heard about you. They say you're tough. That's okay. My mother was tough. You always knew she'd be *there*.`,h:`dolores: I heard about you. They say, if you want to know, ask the captain. If you *don't* want to know, don't ask the captain.`,w:`dolores: I heard about you. They say you've got more angles than the Flatiron Building.`,p:`dolores: I heard about you. They say you walk into a room, and you go straight to whoever's by themselves.`,d:`dolores: I heard about you. They say if you tell somebody that you're coming, they can go ahead and put the kettle on.`,x:`dolores: I heard about you. I heard about nine *different* yous. I like a person who takes them as they come.`});
+  await hello($,{m:`dolores: I heard about you. They say you've got a soft spot. I said, "How big?" They said, "It's about the size of a *person*."`,s:`dolores: I heard about you. They say you're tough. That's okay. My mother was tough. You always knew she'd be *there*.`,h:`dolores: I heard about you. They say, if you want to know, ask the captain. If you *don't* want to know, don't ask the captain.`,w:`dolores: I heard about you. They say you've got more angles than the Flatiron Building.`,p:`dolores: I heard about you. They say you walk into a room, and you go straight to whoever's by themselves.`,d:`dolores: I heard about you. They say if you tell somebody that you're coming, they can go ahead and put the kettle on.`,x:`dolores: I heard about you. I heard about a dozen *different* yous. I like a person who takes them as they come.`});
   await tell($,`dolores: So can I ask you something? It's not official. My two boys aren't speaking. They both want me to say who's right.
    dolores: How do you *do* it?`);
   await choose($,'She\'s got her hat in her hand. She\'s really asking.',{

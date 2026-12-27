@@ -29,7 +29,7 @@ T.side('light','The Left Half and the Right Half','tn-meet1',[
      And it's turning. And they're both shouting, and neither of them's stopped to breathe, and there's a great white bar of light going round over the ice like the hand of a clock.`,{set:'li-talk'}],
      draw:['"It was a draw."',`fitz: It never was.
      donal: Let me see that.
-     They look. They look for eleven seconds, which is a long time, with a boat.
+     They look. They look for six seconds, which is a long time, with a boat.
      donal: *Well*, I'll be… Get your end, you old fool!
      fitz: *You* get *your* end!`,{if:f($,'li-draw'),set:'li-talk'}],
      self:['Take the left handle yourself.',`You and Fitz turn it. It's very heavy. Donal stands there with his hands held out in front of him, as if somebody'd just taken a tray off him.
@@ -42,9 +42,9 @@ T.talk('farlight','donal',11,5,.6,'Donal','li-3',chat('tdon',`donal: He moved hi
 // ---------- the lemon ----------
 T.side('lemon','Tern\'s Lemon'.replace("'",'’'),['kt-lemon','tn-kettle'],[
  {f:'le-1',at:['kettle',19,2,'Gudrun, with a watering can'],who:[['gudrun',20,2,-1.2]],text:'The one lemon on Tern is ripe. Everybody\'s got an idea about who should have it. Nobody will say who.'.replace(/'/g,'’'),run:async $=>{await tell($,`gudrun: It's ripe. It's been ripe since Friday. I haven't told anyone.
-   gudrun: Tor grew it. It took him eleven years. He used to say, "When it's ripe, we'll know who it's for." And then he died, and he hadn't said.
+   gudrun: Tor grew it. It took him seven years. He used to say, "When it's ripe, we'll know who it's for." And then he died, and he hadn't said.
    gudrun: If it stays there, it'll drop. And I can't… You're from away. You do it. You pick somebody.`)}},
- {f:'le-2',at:['kettle',14,3,'The lemon'],text:$=>f($,'le-tea')?'Harald got the lemon, in hot water. He’d had the same cold for three winters.':f($,'le-seed')?'Sister Solveig cut it into fourteen, and kept the pips. There are nine new trees, about as high as your thumb.':f($,'le-cass')?'Cass had never had a lemon. He made a face, and then he had some more.':'You left the lemon on the tree. It fell off on Sunday, in front of everybody, and they shared it.',run:async $=>{await tell($,`It's very yellow. You hadn't realized how long it was since you'd seen anything that was.`);
+ {f:'le-2',at:['kettle',14,3,'The lemon'],text:$=>f($,'le-tea')?'Harald got the lemon, in hot water. He’d had the same cold for three winters.':f($,'le-seed')?'Sister Solveig cut it into fourteen, and kept the pips. There are seven new trees, about as high as your thumb.':f($,'le-cass')?'Cass had never had a lemon. He made a face, and then he had some more.':'You left the lemon on the tree. It fell off on Sunday, in front of everybody, and they shared it.',run:async $=>{await tell($,`It's very yellow. You hadn't realized how long it was since you'd seen anything that was.`);
    await choose($,'It comes off in your hand, as if it had been waiting to be asked.',{tea:['Harald Sorley. He\'s had a cough all winter.',`ragna: A *lemon*? For Harald?
      She has to sit down on a crate. She holds it in both hands, all the way home, like a bird.`,{if:!f($,'tn-lost'),set:'le-tea',like:['cass',1]}],
      seed:['Sister Solveig. There are twelve of them. And there are pips.',`solveig: Well now. Who wants to pull a face?
@@ -191,7 +191,7 @@ T.side('goat','Not the Goat',['tn-meet1'],[
  {f:'go-1',at:['skerry',28,14,'A goat, on a roof'],who:[],text:'There\'s a goat on the roof of the Store. It belongs to everyone, which is to say that nobody will admit to it.'.replace(/'/g,'’'),run:async $=>{await tell($,`goat: Meh.
    cass: That's him, sir. That's *the* goat. He bites.
    caldis: We've a look of one another. About the eyes.
-   He's eating a hat. There's a note round his neck. "PLEASE DO NOT DISCUSS." And there's another one, under it. "HE IS THE ONLY ONE WE'VE GOT. SOMEBODY WILL SAY IT IN THE END. DON'T LET IT BE ME."`)}},
+   The goat's eating a hat. There's a note round his neck. "PLEASE DO NOT DISCUSS." And there's another one, under it. "HE IS THE ONLY ONE WE'VE GOT. SOMEBODY WILL SAY IT IN THE END. DON'T LET IT BE ME."`)}},
  {f:'go-2',at:['skerry',4,11,'Four people, not discussing the goat'],who:[['ragna',5,11,-1.2],['magnus',3,11,1.2],['eskil',5,12,-1],['gudrun',3,10,1]],text:$=>f($,'go-milk')?'The goat is a nanny goat. Nobody had liked to look. There’s been milk at Solveig’s every morning since.':'The goat’s been sworn in as a patrolman. Under Protectorate law, you can’t eat a colleague.',run:async $=>{await tell($,`ragna: I'm not saying anything.
    magnus: Nobody's saying anything.
    gudrun: It'd do two hundred bowls. I'm only saying what I'm not saying.

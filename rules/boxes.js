@@ -1,10 +1,10 @@
 // Somebody’s locked something up, and left it. Nothing in here has to be opened. It’s only that you’ll wonder.
 // [where, x, y, what it looks like, pins, what’s in it, what you get]
 const BOXES=[
-  ['works','18','6','A toolbox, with a better lock than it needs',3,'Under the spanners there are eleven pay slips, all marked VOID, and the wages that ought to have gone with them. Somebody’s been putting them by.',$=>{$.gain('dot');$.pay(90);$.charge('spike',1)}],
+  ['works','18','6','A toolbox, with a better lock than it needs',3,'Under the spanners there are fourteen pay slips, all marked VOID, and the wages that ought to have gone with them. Somebody’s been putting them by.',$=>{$.gain('dot');$.pay(90);$.charge('spike',1)}],
   ['intake','6','4','A steel locker, blown full of grit',3,'A flask of soup, frozen solid. A photograph of a dog. Two charges, in a sock, for “if the fan ever gets stuck again.”',$=>{$.gain('weight');$.charge('frag',2);$.pay(40)}],
   ['crew','4','1','A trunk, with somebody’s name filed off',4,'It’s all letters. None of them have been posted. There’s a tin at the bottom, for stamps, and it’s nearly full. You post them.',$=>{$.gain('sling');$.pay(120);$.stand('oyelaran',1)}],
-  ['ninth','4','1','A first-class trunk, a long way from first class',4,'Nine dress shirts, and a first-aid kit that cost more than your ship. It’s got a silk lining. It’s got *instructions* in silk.',$=>{$.gain('keen');$.perk('kits')}],
+  ['ninth','4','1','A first-class trunk, a long way from first class',4,'Twelve dress shirts, and a first-aid kit that cost more than your ship. It’s got a silk lining. It’s got *instructions* in silk.',$=>{$.gain('keen');$.perk('kits')}],
   ['eleven','10','3','A seed chest. It’s been locked since the rain stopped',3,'Beans. Real ones, in twists of newspaper, with a name on each twist. You give them to the first person you meet with dirt on their hands.',$=>{$.gain('hush');$.stand('landfall',1);$.find();$.pay(30)}],
   ['seedhouse','4','12','A company strongbox, with a leaf growing out of the hinge',5,'It’s the petty cash. It’s been the petty cash for two hundred years. Nobody ever signed for it.',$=>{$.gain('plate');$.pay(260)}],
   ['skerry','27','8','A sledge box, frozen shut and locked as well',4,'Cold charges, packed in straw, in a box marked JAM. There’s one jar of jam.',$=>{$.gain('live');$.charge('cryo',2);$.find()}],

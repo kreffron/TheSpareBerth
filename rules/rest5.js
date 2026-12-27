@@ -33,7 +33,7 @@ after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty bo
 after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'The island wants fourteen hundred clean filters by nightfall. That means charcoal, and charcoal means burning something.',need:3,parts:[
  {f:'cl-tree',at:['orchard',12,11,'Brother Cuddy, with a saw, not using it'],who:[['cuddy',12,10,.4]],run:async $=>{await tell($,`cuddy: Apple's best. There's nothing like it. It burns *sweet*.
     He's got his hand on a tree. He's been standing there for some time.
-    cuddy: I planted this one. I was eleven. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's *Fintan's*. That's Osric.
+    cuddy: I planted this one. I was ten. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's *Fintan's*. That's Osric.
       He thinks about it. He goes and asks. You see them, from a long way off, two men, standing by a stick. And then Fintan takes the cane off it, and folds up the string, and puts it in his pocket.`,{set:'cl-osric',like:['moru',1]}],ask:['"Ask it."',`He does. He puts his ear on it. He listens for quite some time.
       cuddy: She says she was getting *tired* of me.
       He does it himself. He does it very gently, and he says something after every stroke.`,{like:['moru',2]}],prune:['"Take a branch off every one."',`It's four thousand branches. It takes everybody who can hold a pair of clippers. There's a woman of ninety-one, up a ladder, singing.
@@ -82,12 +82,12 @@ after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing
     mirela: I had a palace. I'd forty-one rooms. Do you know what I used to do, in the evenings? I used to go and stand in the *cupboard*, so as to have something near me.`)}],run:async $=>{await tell($,`It's two in the morning. You go round, with Moru, and a lamp.
    There isn't a floor. There's just people. They're in the cloister, and they're under the tables, and they're up the stairs, one to a step. There's a baby in the font. There are two of the monks in a wheelbarrow.
    moru!: One thousand, four hundred, and eighteen.
-   ledger: And a goat.
+   ledger!: And a goat.
    moru!: How many are we having beds for?
-   ledger: Four hundred.
+   ledger!: Four hundred.
    moru!: And how many are not having one?
-   Ledger looks. It looks for a good long while.
-   ledger: *None*. I don't understand it. I shall have to do it again.`)}});
+   Ledger looks. He looks for a good long while.
+   ledger!: *None*. I do not understand it. I shall have to do it again.`)}});
 // ---------- on the side ----------
 B.side('drown','The Drowned Bell',['br-under'],[
  {f:'dw-1',at:['causeway',21,3,'A steeple, about as high as your knee'],who:[['colm',20,3,1.4]],text:'There was a village out on the sands, before the sea was finished. It\'s all still there, under a few feet of water. It\'s still got its bell.',run:async $=>{await tell($,`colm: That's Old Brendan's. That's where they put the first houses. And then Meliora turned the sea on, and nobody'd thought to mention it.
@@ -97,7 +97,7 @@ B.side('drown','The Drowned Bell',['br-under'],[
    It stops. It looks at your boots. It looks at the marks that they've made on its nice wet sand.`);await battle($,[['walker',29,8,'The Street Sweeper'],['stalker',24,7,'Mule Cart 1'],['stalker',33,5,'Mule Cart 2'],['drone',26,4,'Lamplighter 1'],['drone',34,9,'Lamplighter 2'],['burner',22,6,'Weed Burner']],{scale:.9},`You've been swept. You're in a neat pile, with some shells, at the end of the road.`)}},
  {f:'dw-3',at:['causeway',9,2,'The church, up to its windows'],text:$=>f($,'dw-leave')?'You left the bell in Old Brendan\'s. On a big tide, it rings by itself. They\'ve moved the beds, so that people can hear it.':'There\'s a ninth bell in the tower. It\'s got a limpet on it. They\'ve left it on; it\'s got a very good tone.',run:async $=>{await tell($,`It hangs there, in green light. It isn't big. A crab's moved in, and he's got the clapper.
    There's a brass plate. "GIVEN BY THE CHILDREN OF THIS PLACE, WHO SAVED UP."
-   Every time that a wave comes in, it moves, a very little, and it says something, under its breath.`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`It takes eleven of you, and a goat. It goes up on a rope, in the evening, dripping.
+   Every time that a wave comes in, it moves, a very little, and it says something, under its breath.`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`It takes nine of you, and a goat. It goes up on a rope, in the evening, dripping.
      ita: Oh, would you *look* at her. She's got a *barnacle*.
      She rings it herself. It's got the sea in it.`,{like:['tomas',1]}],leave:['Leave it.',`moru: Yes. It is working. It is only that it is doing *nights*.
      You take the crab out. He gets straight back in.`,{set:'dw-leave',like:['moru',2]}]});$.pay(110)}}]);

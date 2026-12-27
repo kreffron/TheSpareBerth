@@ -146,10 +146,10 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      moru!: No, I am not. I do not think that one *is*.
      She rings it.`,{set:'be-moru',like:['moru',2]}]});
   await tell($,`Sixty-four.
-   And up in the Scriptorium, Ledger lays the first sheet on the second, and the second on the third, and it turns the fourth one round. And it holds them up to the window.`)}},
+   And up in the Scriptorium, Ledger lays the first sheet on the second, and the second on the third, and he turns the fourth one round. And he holds them up to the window.`)}},
 {f:'br-letter',at:['library',11,10,'Four sheets of paper, held up to the light'],who:[['ita',13,10,-1],['ilune',9,10,1.4],['ros',14,11,-1.6]],goal:'Ledger\'s got the letter up against the window. Go and read it.',run:async $=>{
-  await tell($,`ledger!: May I read it aloud? I should like to do it in a *voice*. It doesn't seem to be the sort of letter that one just hands over.
-   Nobody says anything. It takes that for a yes.`);
+  await tell($,`ledger!: May I read it aloud? I should like to do it in a *voice*. It does not seem to be the sort of letter that one just hands over.
+   Nobody says anything. He takes that for a yes.`);
   await tell($,`ledger!: "To the people of the Hyades. Not to the Governor; to the people. We have tried to send this to all of you, and we don't know who will let you have it.
    ledger!: "There will be no fleet. There will be no money. We are closing the lanes ourselves, from this end, one at a time, and we have told you that it was the weather. That was a lie, and we are sorry for it.
    ledger!: "Look to your own defense, and your own bread. Look to one another. You have been the best of us, for two hundred years. You kept a law that we made up on a bad afternoon, and you kept it better than we did.
@@ -225,7 +225,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ilune: I know every lock on that ring. I put half of them in.
    ilune: I'll need to be told when to go to bed. I'm out of *practice*.
    moru!: Now.
-   Nine cabins. Eleven plates. Ledger says it'll need a new page.`);
+   Nine cabins. Eleven plates. Ledger says that he'll need a new page.`);
   await tell($,`There's Earth's light, out past everything. It left there a hundred and fifty years ago. It's very small, and it's quite steady.
    And behind you, on the hour, there's a bell.`);
   await $.ui.end?.(summary($),{title:'Brendan’s Rest',text:'Page one of two. Every world in the Hyades has heard it. That’s the end of Act 2.',note:'Act 3 begins on the Spare Berth: look at the chart, in the cockpit.'})}});

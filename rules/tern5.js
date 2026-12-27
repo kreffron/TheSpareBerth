@@ -66,6 +66,7 @@ after('tn-heat',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and 
    cass: We've got biscuits.
    ensign: You've got *what*?`);$.set('co-thin')}},
  {f:'co-orders',at:['relief',19,2,'A desk, with one sheet of paper on it'],run:async $=>{await tell($,`It's very short. "Collect reserve air. Collect watchman, if any. Do not engage with the population. Do not promise anything. M. Achterberg, Resident."
+   And at the bottom, very small: "Copy to Miss H. Whitcombe, Chicago, who asked how many ships."
    Something's been written under it, in pencil, and rubbed out, and written again. "Is this who we are now?"
    caldis: That's her hand, at the top. I know it well. I've had letters.
    He seems to hear himself. He goes and looks at a crate.`);$.set('cal-hint')}}],run:async $=>{await tell($,`And that's when the lights go red.
@@ -190,7 +191,7 @@ T.side('run','The Council Apologizes',['tn-mile'],[
 // ---------- what Tor knitted ----------
 T.side('knit','What Tor Knitted',['tn-kettle'],[
  {f:'kn-1',at:['kettle',23,12,'A knitting basket'],who:[['lund2',22,13,-.4,'kettle']],text:'Tor ran the Kettle for thirty years, and never wrote anything down. He knitted it. There are nine scarves, and nobody can read them.',run:async $=>{await tell($,`It's full of scarves. They're all different. There's plain, and there's purl, and there are little knots, and every so often there's a red stitch that doesn't go with anything.
-   ledger: Oh. Oh, how *lovely*. It's a *log*. It is thirty years of pressure readings, in wool. Every row is an hour. May I hold it?
+   ledger: Oh. Oh, how *lovely*. It is a *log*. It is thirty years of pressure readings, in wool. Every row is an hour. May I hold it?
    tomas: What's the red?
    ledger: The red is when it went bang.`)}},
  {f:'kn-2',goal:'Three more scarves are still tied to the valves. Read them.',text:'The scarves are a warning. There\'s something under the Kettle that wakes up every thirty years, and it\'s been twenty-nine and a half.',parts:[

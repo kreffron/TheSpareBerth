@@ -19,7 +19,7 @@ D('cloister','wards',23,7,'The Long Ward',[1,6],'br-door');D('wards','cloister',
 D('cloister','library',5,0,'The Scriptorium',[1,7],'br-door');D('library','cloister',0,7,'The Cloister',[5,1]);
 D('library','undercroft',24,7,'A stair, behind a bookcase',[1,6],'br-gray0',$=>tell($,`A draft's coming from behind the bookcase. It smells of iron, and of a very long time ago.
   It isn't locked. Nothing is. There's just a card. "PLEASE ASK MORU."`));D('undercroft','library',0,6,'Up into the light',[23,7]);
-D('stair','causeway',13,15,'The Causeway, at low water',[1,6],'br-under',$=>tell($,`Under eleven feet of sea, there's a sign. "WAIT."`));D('causeway','stair',0,6,'Back to the Stair',[12,15]);
+D('stair','causeway',13,15,'The Causeway, at low water',[1,6],'br-under',$=>tell($,`Under twelve feet of sea, there's a sign. "WAIT."`));D('causeway','stair',0,6,'Back to the Stair',[12,15]);
 D('ship','plague',19,3,'Across to the Second Wind',[1,7],$=>f($,'br-hail')&&!f($,'br-cause'));D('plague','ship',0,7,'Your ship',[20,2],'!br-cause');
 D('causeway','plague',37,7,'The Second Wind, on the sand',[1,7],'br-cause');D('plague','causeway',0,7,'Out onto the sand',[36,7],'br-cause');
 
