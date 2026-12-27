@@ -125,5 +125,7 @@ export class Story{
   async level(n){while(this.S.level<n){const l=++this.S.level;await this.ui.levelup(l,this.S.hero)}this.muster();await this.ui.refresh?.()}
   rest(full){const S=this.S,cook=has(this.party,'cook');if(!full){if(S.rests<1)return false;S.rests--}else S.rests=2+(S.perks.rests||0);for(const u of this.party){if(full){E.breather(u,1);u.unbreakable=Math.max(u.unbreakable||0,u.unbMax||0);u.hp=u.hpMax;u.charge=u.chargeMax;u.kits=Math.max(u.kits,u.kitBase||1+(S.perks.kits||0));}else E.breather(u,cook?.75:.5);E.fresh(u)}return true}
   save(){const S=this.S,hurt={};for(const u of this.party)hurt[u.id]={hp:u.hp,charge:u.charge,kits:u.kits,kitBase:u.kitBase};return JSON.stringify({...S,flags:[...S.flags],hurt})}
-  load(text){const d=JSON.parse(text);if(d.v!==1)throw new Error('old save');this.S={...d,flags:new Set(d.flags),money:d.money??60,bag:d.bag??{frag:1}};this.S.hero.look=OLD_LOOK[this.S.hero.look]||this.S.hero.look;this.party=[];this.muster(false)}
+  load(text){const d=JSON.parse(text);if(d.v!==1)throw new Error('old save');this.S={...d,flags:new Set(d.flags),money:d.money??60,bag:d.bag??{frag:1}};this.S.hero.look=OLD_LOOK[this.S.hero.look]||this.S.hero.look;this.catchUp();this.party=[];this.muster(false)}
+  // A game saved before a scene was written has already gone past it
+  catchUp(){const F=this.S.flags;for(const[later,f]of[['tn-una','tn-out'],['tn-hold','tn-lemon'],['tn-relief','tn-lemon'],['a3-eve','a3-room']])if(F.has(later))F.add(f);if(F.has('mail-marrable')&&!['fr-s','fr-b','fr-f'].some(k=>F.has(k)))F.add('fr-f')}
 }

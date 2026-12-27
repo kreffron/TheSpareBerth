@@ -9,7 +9,7 @@ export const RUNS={
   pollen:{name:'Pollen',when:$=>f($,'om'),text:'Once a year, Ombra sneezes. The seeds are the size of a sofa, and the Rain Office has drones out, counting them.',length:1600,speed:31,every:13,mix:{pod:.8,rock:.08,mine:.12},foes:[[380,2],[760,3],[1180,3]],pay:230,look:'pollen'},
   shavings:{name:'The Shavings',when:$=>f($,'tn'),text:'All the ice that Tern throws away has to go somewhere. It goes round and round, and it’s got sharp.',length:1700,speed:36,every:12,mix:{rock:.66,big:.26,mine:.08},gust:1,foes:[[900,2],[1300,2]],pay:280,look:'ice'},
   post:{name:'The Lost Post',when:$=>f($,'br'),text:'A mail boat came apart here, before anybody now alive was born. There are sacks all over the lane, and wreckers after the sacks.',length:1800,speed:33,every:20,mix:{rock:.62,big:.2,mine:.18},sacks:18,foes:[[300,2],[620,3],[980,3],[1400,4]],pay:340,look:'wreck'},
-  throat:{name:'The Throat',when:$=>f($,'ac'),text:'The way in to Secunda is a mile of old gate. It hasn’t been switched off. It’s only been *left*.',length:2000,speed:40,every:17,mix:{rock:.45,big:.2,mine:.35},ribs:95,bolts:1,foes:[[420,3],[900,3],[1380,4]],boss:1700,pay:460,look:'gate'}};
+  throat:{name:'The Throat',when:$=>f($,'ac'),text:'The way in to Secunda is a mile of old gate. It hasn’t been switched off. It’s only been left.',length:2000,speed:40,every:17,mix:{rock:.45,big:.2,mine:.35},ribs:95,bolts:1,foes:[[420,3],[900,3],[1380,4]],boss:1700,pay:460,look:'gate'}};
 export const W=9,H=5.6;
 // Who’s doing what aboard, and how good they are at it
 export function crewOf(party){const top=(k,not=[])=>[...party].filter(u=>!not.includes(u)).sort((a,b)=>b.skill[k]-a.skill[k])[0];const you=party[0],gun=[...party].filter(u=>u!==you).sort((a,b)=>shot(b)-shot(a))[0]||you,eng=top('engineering',party.length>2?[you,gun]:party.length>1?[you]:[]);return{pilot:you.skill.piloting,gun:shot(gun),eng:eng.skill.engineering,who:{gun:gun.id,eng:eng.id}}}
@@ -56,21 +56,21 @@ export function think(F,nerve=1){const s=F.s,look=16+F.v*.75;let best=null;for(l
 export function autoFly(id,seed,crew,sloppy=0){const F=new Flight(id,seed,crew),r=rng(seed+5);let i=null,k=0;while(!F.done&&F.t<150){if((k-=1/30)<0){i=think(F);i.x+=(r()-.5)*sloppy;i.y+=(r()-.5)*sloppy;if(sloppy>.8&&r()<.5)i.fire=false;k=sloppy*.3}F.step(1/30,i);F.events.length=0}return F.score()}
 // ---------- in the story ----------
 const TALK={
-  rubble:[`tomas: That's a ring, that is. Well. It's a *mess*, that's been going round for long enough to look like a ring.
-     juno: I'm on the gun. Don't let me get bored.`,`tomas: I counted six bangs. I'm going to go and look for six holes.`,`tomas: Not a scratch. I don't know what to *do* with myself.`],
+  rubble:[`tomas: That's a ring, that is. Well. It's a mess, that's been going round for long enough to look like a ring.
+     juno: I'm on the gun. Don't let me get bored.`,`tomas: I counted six bangs. I'm going to go and look for six holes.`,`tomas: Not a scratch. I don't know what to do with myself.`],
   meter:[`radio: Approaching vessel. The toll for this lane is forty marks a head, forty for the ship, and forty for the lane.
-     juno: Can I answer that? I'd like to answer that.`,`juno: They'll have put that on a bill by now. "Item: one lane."`,`juno: Did you see his *face?* No. Nor did I. We were going too fast.`],
-  chandelier:[`caldis: One does it with one's eyes open. That was the *whole* of the advice. I was nineteen.
+     juno: Can I answer that? I'd like to answer that.`,`juno: They'll have put that on a bill by now. "Item: one lane."`,`juno: Did you see his face? No. Nor did I. We were going too fast.`],
+  chandelier:[`caldis: One does it with one's eyes open. That was the whole of the advice. I was nineteen.
      neve: What happened to the one who shut them?
      caldis: He's a bishop.`,`caldis: We did take a little of the gilding off. I shouldn't worry. It isn't gilt.`,`caldis: Forty. Forty! I never got past thirty-one. I should like to sit down.`],
-  pollen:[`ledger: I am told that it is *lucky* to be hit by one. I am told this by a man who has been hit by one.
-     ledger: Please mind the small drones. They are only counting. I have a great deal of sympathy for them.`,`ledger: We shall be finding it in the carpets. I should like to press one.`,`ledger: Four thousand, one hundred and six. I counted while you were busy. It was *very* restful.`],
+  pollen:[`ledger: I am told that it is lucky to be hit by one. I am told this by a man who has been hit by one.
+     ledger: Please mind the small drones. They are only counting. I have a great deal of sympathy for them.`,`ledger: We shall be finding it in the carpets. I should like to press one.`,`ledger: Four thousand, one hundred and six. I counted while you were busy. It was very restful.`],
   shavings:[`cass: Ice on the left, sir. Ice on the right. Ice… It's mostly ice, sir.
-     tomas: She doesn't like the cold. She'll pull to one side. *Lean* on her.`,`cass: We used to throw it over the wall, sir. I'd never thought about where it *went*.`,`cass: That was lovely, sir. Can I say that? It was like being a stone, when somebody skims it.`],
+     tomas: She doesn't like the cold. She'll pull to one side. Lean on her.`,`cass: We used to throw it over the wall, sir. I'd never thought about where it went.`,`cass: That was lovely, sir. Can I say that? It was like being a stone, when somebody skims it.`],
   post:[`moru: They are letters. All of them. Somebody licked every one.
-     neve: And *they've* come to burn it for the brass off the sacks. Oh, I don't *think* so.`,`moru: Some, we have. The ones that we are not having, somebody is very sure of, once. That is also a kind of arriving.`,`moru: Every sack! We are going to have to buy so many *stamps*.`],
+     neve: And *they've* come to burn it for the brass off the sacks. Oh, I don't think so.`,`moru: Some, we have. The ones that we are not having, somebody is very sure of, once. That is also a kind of arriving.`,`moru: Every sack! We are going to have to buy so many stamps.`],
   throat:[`tomas: That's not lightning. That's the gate, trying to remember how to be a gate.
-     juno: And what's *that?*
+     juno: And what's that?
      tomas: That'll be whatever it was that was left to look after it.`,`tomas: I've got no eyebrows. Has anybody got any eyebrows?`,`tomas: I've flown with a good many people. I'll only say it once. You can have the good chair.`]};
 export const SAYS=TALK;
 export const open_=$=>Object.keys(RUNS).filter(k=>RUNS[k].when($));
@@ -79,7 +79,7 @@ const first=($,k)=>!($.S.flown||{})[k];
 export function settle($,k,o){const F=$.S.flown||={},was=F[k]?.stars||0,C=RUNS[k];F[k]={stars:Math.max(was,o.stars),got:Math.max(F[k]?.got||0,o.got),n:(F[k]?.n||0)+1};const out={pay:0,bill:0,better:o.stars>was};if(o.home){out.pay=Math.round((was?C.pay*.18:C.pay*.6)+C.pay*.4/12*o.got*(was?.4:1)+(o.stars>was&&was?C.pay*.25*(o.stars-was):0));$.pay(out.pay)}const holes=Math.max(0,60-(o.hull||0));if(holes){out.bill=Math.min($.S.money||0,Math.round(holes*(o.home?.5:.9)*(1+(Object.keys(RUNS).indexOf(k))*.25)));if(out.bill)$.pay(-out.bill)}return out}
 export async function fly($,k){const C=RUNS[k],new_=first($,k),T=TALK[k];if(new_)await tell($,T[0]);const party=$.party,crew=crewOf(party);const{id:how}=await choose($,'Who’s got the stick?',{me:['You have.',''],auto:['"Tomas. You do it. I\'ll look out of the window."',''],no:['"Not today."','']});if(how==='no')return null;
   let o=null;if(how==='me'&&$.ui.fly)o=await $.ui.fly(k,crew);else o=autoFly(k,Math.floor($.r()*1e6),how==='me'?crew:{...crew,pilot:Math.max(crew.pilot-2,...party.filter(u=>u.id!=='you').map(u=>u.skill.piloting))},how==='me'?.8:1.25);if(!o)return null;const p=settle($,k,o);
-  await tell($,o.home?`The Spare Berth comes out of the other side, ${o.hull>85?'looking *pleased* with herself':o.hull>50?'with some new noises':'trailing something that you\'d thought was important'}. You've got ${o.got} of ${o.all} ${C.sacks?'sacks':'crates'}${p.bill?`, and it costs ${p.bill} marks to put her right`:''}.`:`You turn her round, before there's nothing left to turn. ${p.bill?`It costs ${p.bill} marks to put her right.`:''} It'll still be there tomorrow.`);
+  await tell($,o.home?`The Spare Berth comes out of the other side, ${o.hull>85?'looking pleased with herself':o.hull>50?'with some new noises':'trailing something that you\'d thought was important'}. You've got ${o.got} of ${o.all} ${C.sacks?'sacks':'crates'}${p.bill?`, and it costs ${p.bill} marks to put her right`:''}.`:`You turn her round, before there's nothing left to turn. ${p.bill?`It costs ${p.bill} marks to put her right.`:''} It'll still be there tomorrow.`);
   if(o.home&&(new_||p.better))await tell($,T[o.stars>2?2:1]);if(o.stars>2)$.set('fl3-'+k);if(new_&&o.home){for(const w of['tomas','juno'])if($.S.crew.includes(w)){$.like(w,1);break}}
   if(o.home&&k==='post'&&!f($,'fl-post')&&o.stars>1){$.set('fl-post');$.loot('w.wings')}if(o.home&&k==='throat'&&!f($,'fl-throat')){$.set('fl-throat');$.loot('noon')}
   if(Object.keys(RUNS).every(q=>f($,'fl3-'+q))&&!f($,'fl-all')){$.set('fl-all');await tell($,`Somebody's put a cushion on the pilot's seat. It's been embroidered. It says MINE, and it's got your name on the back, spelled right.`);$.loot('greatcoat')}return o}

@@ -30,7 +30,7 @@ export class World{
     if(c!==p){const left=this.live($,c).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99)){if(!$.S.quests?.[id])$.quest(id,curl(T),curl(c.goal||c.text||''));return $.ui.refresh?.()}if(await c.run?.($)===false)return;$.set(c.f)}
     const more=this.left($,S);const txt=typeof c.text==='function'?c.text($):c.text;$.quest(id,curl(T),curl(txt),!more);await $.ui.refresh?.()}
   active($){return Object.keys(this.sides).map(id=>[id,this.step($,id)]).filter(q=>q[1])}
-  people($,place){if(!this.open($))return[];const o=[],add=(id,x,y,turn)=>{if(!$.S.crew.includes(id)&&!o.some(q=>q.id===id))o.push({id,x,y,turn:turn||0})};
+  people($,place){if(!this.open($))return[];const o=[],add=(id,x,y,turn)=>{id=frankie($,id);if(!$.S.crew.includes(id)&&!o.some(q=>q.id===id))o.push({id,x,y,turn:turn||0})};
     const c=this.now($);for(const p of[...(c?.who?[c]:[]),...this.live($,c)])for(const[id,x,y,t,w]of p.who||[])if((w||p.at?.[0]||c.at?.[0])===place)add(id,x,y,t);
     for(const[,s]of this.active($))for(const p of this.live($,s))for(const[id,x,y,t,w]of p.who||[])if((w||p.at[0])===place)add(id,x,y,t);
     for(const t of[...this.talks,...this.folk])if(t.place===place&&ok($,t.when))add(t.id,t.x,t.y,t.turn);return o}
@@ -44,6 +44,9 @@ export class World{
   route($,to){const from=$.S.place;if(from===to)return null;const seen=new Set([from]);let q=[[from,null]];while(q.length){const n=[];for(const[at,first]of q)for(const d of this.doors)if(d.a===at&&!seen.has(d.b)&&ok($,d.when)){const f=first||'to'+d.b;if(d.b===to)return f;seen.add(d.b);n.push([d.b,f])}q=n}return null}
 }
 export const n=($,k,l)=>$.next(k,l);
+// Frankie is a sister, a brother or a friend: whichever you said, that first day on Kestrel
+export const kin=$=>$.has('fr-b')?'brother':$.has('fr-f')?'friend':'sister';
+export const frankie=($,id)=>id==='frankie'&&$.has('fr-b')?'frankm':id;
 // Conversation written the way it’s spoken. Each line is “name: words”, and a line without a name is what you see.
 // “name!: words” is said even if that person stayed aboard: they’ve come down for it.
 export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’').replace(/\.\.\./g,'…')}
@@ -57,7 +60,7 @@ export const standIn=($,l,at)=>{const q=l[at],n=l[at+1];return !q[2]&&BAND.inclu
 // “He takes off his glasses” is about whoever’s just spoken. If they aren’t here, then nor are the glasses
 const HE=['tomas','caldis','cass'],SHE=['juno','neve','moru'];
 export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&!p[2]&&BAND.includes(p[0])&&!here($,p[0])&&(HE.includes(p[0])&&/^(He|His)\b/.test(l[at][1])||SHE.includes(p[0])&&/^(She|Her)\b/.test(l[at][1]))};
-export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&(l[2]||here($,l[0]))).map(l=>[l[0]&&l[2]?l[0]+'!':l[0],l[1]]));
+export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&(l[2]||here($,l[0]))).map(l=>[l[0]&&l[2]?l[0]+'!':frankie($,l[0]),l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
   if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply)await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}

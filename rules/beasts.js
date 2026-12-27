@@ -10,7 +10,7 @@ export const BEAST={
   rogue:['Adept','Has what Ledger has, and nobody ever told it to be careful.','It hits hard from ten tiles. A bad knock makes it lose its hold on people.'],
   burner:['Burner','A tank, a hose, and a very calm face.','Its flame only goes four tiles, and catches everybody standing together.'],
   turret:['Turret','It isn’t going anywhere. It’s hoping that you will.','It can’t move, and it’s a machine: shock, or a wall between you.'],
-  mender:['Mender','A medic, or a nurse, or somebody with a bag. It’s only that it’s *their* bag.','It puts the others back together. Go for it early.'],
+  mender:['Mender','A medic, or a nurse, or somebody with a bag. It’s only that it’s their bag.','It puts the others back together. Go for it early.'],
   spotter:['Spotter','Lies very still, a long way off, and points at people.','Whoever it marks gets hit harder. Break its line of sight, or run at it.'],
   bulwark:['Bulwark','A door, with a person behind it.','Shots from more than three tiles off mostly hit the door. Get close, knock it flat, or use force.'],
   hound:['Hound','Four legs, one idea.','It knocks people over if it gets a run up. It’s a machine: shock.'],

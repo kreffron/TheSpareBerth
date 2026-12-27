@@ -72,6 +72,9 @@ export const NAMED={
  proctor:P('m','man',5,'short','black','shirt:f0ece0 jacket:26344e coattail:26344e trousers:e4ded0 boots:1c1c22'),
  gosse:P('m','man',1,null,'white','shirt:b0a888:plaid vest:5a5a3a trousers:4c4638 boots:2c241c',{beard:true,brow:0xd8d4cc,shape:{...old,sw:.78},size:.94}),
  // ---- Secunda and Chicago
+ frankie:P('f','woman',4,'shortf','dark','tee:c8a048:stripe jacket:4a5a48:weave trousers:3c3e4a boots:4a3426 scarf:a84a38',{shape:slim,size:.98}),
+ frankm:P('m','man',4,'short','dark','tee:c8a048:stripe jacket:4a5a48:weave trousers:3c3e4a boots:4a3426 scarf:a84a38',{shape:slim,size:.98,beard:true}),
+ hart:P('f','woman',2,'shortf','fair','shirt:f0ece4:dots jacket:9ab0a0:knit skirt:5a6460 leggings:c8a890 shoes:3a3430',{shape:{fat:.35},size:.99}),
  vera:P('f','woman',6,'long','black','shirt:e8dcc8 jacket:8a3a4a skirt:3a3440 leggings:201c24 boots:2c1c1c'),
  bond:P('m','man',2,'parted','brown','shirt:f0ece4 jacket:3a3430 coattail:3a3430 trousers:2c2a2c shoes:161414 scarf:8a3a34',{shape:{fat:.35}}),
  tib:P('m','man',4,'short','gray','shirt:e8e4d8:pin vest:4a6a5a:knit trousers:5a5248 shoes:2a2420',{shape:stout,size:.97}),
