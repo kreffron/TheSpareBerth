@@ -10,6 +10,11 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `rules/kit.js` is a small engine for writing a world as a list of chapters: who stands where, what comes next, and conversation written the way it's spoken. `tern.js` to `tern6.js` and `rest.js` to `rest6.js` use it, and `worlds.js` puts the worlds in order.
 - `rules/ring.js` to `ring3.js` are Secunda, `chicago.js` and `chicago2.js` are Chicago. `game/ring.js` builds both, and `game/play3.js` holds their two small games: landing ships from one chair, and hitting a rolled-up sock across Union Station.
 - `rules/powers.js` is Mr. Oyelaran's story, told across all six places. `echoes.js` is the five powers' visits, the choices that come back to you, and each world's sign about air. `standing.js` says how a power feels about you.
+- `game/stride.js` works out a walk, a jog, a run and a sprint for each body from its own bones, and pins the feet to the floor. `assets/strides.json` holds average strides taken from the 100STYLE recordings.
+- `game/faces.js` with `tools/faces/` moves people's lips, eyes and brows. `game/creatures.js` and `game/grass.js` are the animals and the verges.
+- `rules/clock.js` is the time of day, and `World.fork` in `rules/kit.js` is a choice of what to do first that changes something.
+- `rules/hero.js` holds what the character builder allows (points, the fixed six, dice, skills, starting kit), and `game/sheets.js` draws it. `rules/roles.js` is the few words under somebody's name when you first meet them.
+- A place whose map has `indoors` gets roofs on its houses (`lids` in `game/view.js`). Exits open by walking into them (`threshold` in `game/explore.js`).
 - `rules/leave.js` knows where the ship is and which worlds are finished, `chart.js` is the planet map (`game/chart.js` draws it), and `back.js` is what each world is like when you go back. The first three worlds of Act 2 can be done in any order, and left halfway. Levels follow how many you've finished, not which.
 - `rules/talks.js` is life aboard: the pot of tea and who's got something on their mind, each companion's past, the suppers, and the cat.
 - `rules/ring4.js` and `chicago3.js` are the later side missions of Act 3.

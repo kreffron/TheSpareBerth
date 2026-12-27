@@ -38,6 +38,20 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
     una: Again, please. We've got a kettle on it.`);
   await tell($,`They go. They leave a sledge, and a hat, and one very small stove that nobody's ever seen before.
    una: We'll say that that's ours.`)}});
+// ---------- the fork: down the hole, or up to the Kettle ----------
+T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out in the snow'],who:[['ragna',17,9,-.6],['pip',14,9,1],['magnus',18,11,-1.6],['birk',15,12,3]],goal:'It\'s the morning after. Skerry\'s having its breakfast in the street. Go and sit down with them.',run:async $=>{await tell($,`There's a table out in the snow, because the roof's off the room that it was in. They're all sitting round it as though that's where it had always been.
+   pip: I was at the hole before it was light. There's still some of them down there. Fish. I could hear them. And there's something going up and down after them, with a lamp on it. It was at it all night.
+   pip: You could have a look today, or you could have a look tomorrow. I don't know that they'll wait for tomorrow.`,`Magnus has got his hand flat on the pipe that runs under the street. He's had it there for some time.
+   magnus: It was warm on Sunday. Well. It was less cold. That's the Kettle, up at the back. Nobody's been in since Tor died. Somebody ought to. Somebody with a spanner.
+   ragna: Where's Eskil? He's not had his tea.
+   birk: He'll have gone fishing.
+   There's a cup at the end of the table, with a saucer on the top to keep it warm.`);
+  await choose($,'You can go down, or you can go up. You won\'t get both done before dark.',{sea:['"Show me the hole."',`pip: Bring a hat. You won't need it. It's just that I like to see a person bring a hat.
+     Magnus takes his hand off the pipe, and puts it back in his pocket.`,{set:'tn-fork-sea'}],
+    kettle:['"We\'ll get the heat on first."',`magnus: Oh, good. It's through there. It's got scarves on it. I don't know why.
+     Pipaluk's already got up.
+     pip: I'll go and tell them, then.
+     It takes you a moment to see that she means the fish.`,{set:'tn-fork-kettle'}]})}},{sea:['tn-dive0','tn-dive'],kettle:['tn-kettle','tn-mile']});
 // ---------- out on the ice, on the way to the quarry ----------
 after('tn-una',{f:'tn-chase',at:['mile',15,9,'Pipaluk, holding a rope with a sail on the end of it'],who:[['pip',17,10,-1.4]],goal:'The quarry\'s across the White Mile. Pipaluk\'s got something quicker than walking.',run:async $=>{await tell($,`pip: You'll not walk it. They've got a lookout on the ridge. He'll see you in about a day and a half, and he'll have time to finish his book.
    pip: So we'll go fast. Sit there. Hold that. If it goes tight, let go of it. If it goes loose, then don't.

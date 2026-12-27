@@ -1,6 +1,6 @@
 // More of Brendan’s Rest: fog, charcoal, three hundred and twelve pillows, and some people who came for one thing and stayed for another.
 import {tell,choose,chat,crew,aboard} from './kit.js';
-import {B} from './rest.js';
+import {B} from './rest.js';import './rest2.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 B.cast({toll:['A toll buoy',null],proctor:['A proctor from Secunda','proctor'],mirela:['Mirela','mirela'],tav:['Tavish, a father','tavish'],clerk9:['Mr. Quillon, bed thirty','quillon'],smith:['Sergeant Dahl, retired','dahl'],voice3:['A voice on the water',null],kidb:['A small boy with a boot','bootboy']});
@@ -30,7 +30,19 @@ after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty bo
    And the fog lifts. It does it all at once. And there are forty boats, and the sun's on them.
    colm: That's all of them. That's all of them! I've never had all of them. I haven't even got a mark for it.
    He draws a little fish.`)}});
-after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'The island wants fourteen hundred clean filters by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the undercroft.',need:3,parts:[
+// ---------- the fork: the island's air, or the ship's ----------
+B.fork('br-gray0',{f:'br-fork',id:'vance',at:['wards',12,6,'Dr. Vance, with a headset in each hand'],who:[['vance',13,6,-1.5],['fintan',11,5,1],['bo',14,8,-2]],goal:'There are two lots of bad air, and one of you. Dr. Vance wants to know where you\'re starting.',run:async $=>{await tell($,`vance: There's what's coming up out of the basement here. And there's what's going round that ship. I can't do both. I've only got the one pair of hands, and so have you.
+   fintan: There's eleven hundred, b-breathing this one.
+   ros: *Second Wind.* We're all right. We're all right for now. You see to your own.
+   vance: She isn't all right. I've been listening to her breathe.
+   bo: I'm all right as well.
+   She's lying flat on her back, with a chicken on her. She's the color of a spoon.`);
+  await choose($,'Nobody\'s wrong. That\'s what\'s the matter with it.',{isle:['"The island first. There are more people breathing it."',`Dr. Vance picks up the headset. She tells the ship. She doesn't dress it up.
+     ros: That's… No. That's quite right. It's only sums.
+     You can hear that she's got her hand over the microphone, while she tells everybody else.`,{set:'br-fork-isle',like:['tomas',1]}],
+    ship:['"The ship first. They\'ve had it for longer."',`fintan: Right. Y-yes. I'd have said the same.
+     He goes along the row, and he starts to pull the beds away from the left-hand wall. There are forty of them. He gets eleven done before he has to sit down on one.`,{set:'br-fork-ship',like:['moru',2]}]})}},{isle:['br-under','br-scrub'],ship:['br-coal','br-lift']});
+after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'There are fourteen hundred clean filters to make by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the kitchen.',need:3,parts:[
  {f:'cl-tree',at:['orchard',12,11,'Brother Cuddy, with a saw, not using it'],who:[['cuddy',12,10,.4]],run:async $=>{await tell($,`cuddy: Apple's best. There's nothing like it. It burns sweet.
     He's got his hand on a tree. He's been standing there for some time.
     cuddy: I planted this one. I was ten. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's Fintan's. That's Osric.
@@ -42,7 +54,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
     She's got a crowbar. She's got her sleeves rolled up.
     ita: You can say your prayers standing. I looked it up.
     There's a face carved on the end of every one. They've all got their eyes shut, and they're all smiling. She keeps back one. She puts it in her pocket.`)},
- {f:'cl-door',at:['undercroft',12,10,'A great deal of old packing'],run:async $=>tell($,`The first ones came in crates, and these are the crates. They're Earth pine. There's writing on them. THIS WAY UP. There's a child's drawing of a whale.
+ {f:'cl-door',if:'br-under',at:['undercroft',12,10,'A great deal of old packing'],run:async $=>tell($,`The first ones came in crates, and these are the crates. They're Earth pine. There's writing on them. THIS WAY UP. There's a child's drawing of a whale.
     moru!: I am remembering these. They are using them for chairs. They are using them for boats. They are putting one on my head, and they are saying that I am a queen.
     She looks at it for a bit. She breaks it over her knee.
     moru!: I am still a queen. It is not in the box.`)},
@@ -62,7 +74,25 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
      proctor: Oh, dear.`,{like:['juno',1]}]});
   await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'guard',ward:['mender',13,7,'Dr. Vance','vance'],text:'They\'ve come to take Dr. Vance home. She\'d rather stay.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
   await tell($,`Sister Oonagh takes the glass off the big one herself. She does it quite briskly. She has a look at him.
-   oonagh: Gray as a sock. Sit there. Can you hold a hammer?`)}});
+   oonagh: Gray as a sock. Sit there. Can you hold a hammer?`)}},
+// ---------- up to the ship with the first of them ----------
+{f:'br-lift',id:'lift',at:['plague',13,12,'A place for a clean filter'],who:[['ros',14,11,-.8]],goal:'The first three hundred filters are ready. Take them up to the Second Wind.',run:async $=>{const late=f($,'br-fork-isle');
+  await tell($,`You've got three hundred of them, in potato sacks. They're still warm.`,late?`They've put all their lamps out, to save the air. There's a scarf tied along the rail, so that you can find your way.
+   ros: You came. I'd said that you'd come. I'd said it a good many times.
+   She's sitting down. You haven't seen her sit down before. There's a child's mask in her lap, with a rabbit on it. She's been passing it along the row, and she's been counting. She hasn't been having a turn.
+   tomas: Hold the light. Don't breathe in. There. *There.* Come on, you old thing.`:`ros: Already?
+   tomas: Hold the light, would you? Don't breathe in. There. *There.* Come on, you old thing.`,`There's a hum, and then there's a bit less gravel in it. It doesn't look like anything. And then somebody down the row yawns, and it goes all the way along, bed after bed, like a wave.`,
+   late?`Captain Tovar tries to get up. She puts out her left hand for the rail. It goes to the rail, and it just lies there.
+   ros: That's funny. I can't feel that one.
+   She picks it up with the other, and looks at it, and she puts it in her pocket.
+   ros: It'll come back. I steer with the right.
+   Tomas looks at you, over the top of her head. He doesn't nod.`:`The boy with the boot's asleep on top of it. His dad's got a hand on his head. The hand's pink.
+   ros: I can smell the tea. I didn't know that I couldn't.
+   She stands there, breathing in and out, as if somebody'd just shown her how it was done.`);$.set(late?'br-hand':'br-pink');
+  await choose($,'There\'s one filter over.',{keep:['Leave it with her.',`She writes the date on it. She puts it in the plastic bag, with the book.`,{like:['moru',1]}],
+    row:['"Who\'s at the end of the row?"',`It's an old man who's been telling everybody that he's fine. You fix it up over his head. He's asleep before you've got the last screw in.
+      ros: That's the pilot. He's landing us tonight.
+      juno: …Oh, good.`,{like:['juno',1]}]});if(late)await tell($,`ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know that it was eleven hours.`)}});
 after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.',need:4,parts:[
  {f:'bd-one',at:['cloister',6,10,'A family of nine, being no trouble'],who:[['tav',5,10,1.2]],run:async $=>{await tell($,`tav: We'll be all right here. Honestly. There's a wall. We'll have half of the wall.
     They've sat down in a row, in order of size. They've all got their hands on their knees.`);await choose($,'The smallest one\'s looking at the lamp in the window over the way.',{ship:['"There are two empty cabins on the *Spare Berth*. It\'s what she\'s for."',`tav: That's your ship.

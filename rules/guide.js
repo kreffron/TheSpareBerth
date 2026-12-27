@@ -8,7 +8,7 @@ export const route=($,place)=>{if($.has('act2'))return ACT2.route?.($,place)||nu
 export function main($){const f=x=>$.has(x),p=$.S.place;if(f('act2'))return ACT2.main?.($)||[];
   if(f('home'))return[['kestrel',!f('home-told')?'marrable':!f('home-done')?'pumps':'ship']];
   if(!f('dockdone')){if(p==='kestrel')return!f('mail-marrable')||!f('mail-quill')||!f('mail-anselm')?['marrable','quill','anselm'].filter(k=>!f('mail-'+k)).map(k=>['kestrel',k]):[['kestrel','ship']];
-    return!f('fire')?[...(!f('metjuno')?[['ship','juno']]:[]),...(!f('mettomas')?[['ship','tomas']]:[])]:!f('fireout')?[['ship','fire']]:!f('answered')?[['ship','radio']]:[]}
+    return!f('fire')?f('underway')?[['ship','nap']]:f('metjuno')&&f('mettomas')?[['ship','seat']]:[['ship',f('metjuno')?'tomas':'juno']]:!f('fireout')?[['ship','fire']]:!f('answered')?[['ship','radio']]:[['ship','down']]}
   if(f('summoned')&&!f('hearing-done')){const o=[];if(!f('lead-slip'))o.push(['town','slip']);if(!f('lead-bond'))o.push(['town','bondfile']);if(!f('lead-shift'))o.push(['works','shift']);if(!f('floor-done'))o.push(!f('floor-in')?['town','lift']:['floor',!f('fl-mail')?'mail':!f('fl-archive')?'archive':!f('fl-pay')?'holt':'leave']);if(!o.length&&!f('accused'))o.push(['works','confront']);return o.length?o:[['town','session']]}
   if(f('rowcall')&&!f('rowdone')){const o=['doors','stairs','kids','watch','arms'].filter(k=>!f('n-'+k)).map(k=>['under','n-'+k]);return o.length?o:[['under','supper']]}
   if(f('letter-gone')&&!f('letter-back'))return[p==='cutter'?['cutter','safe']:['flats','tracks']];
@@ -16,6 +16,8 @@ export function main($){const f=x=>$.has(x),p=$.S.place;if(f('act2'))return ACT2
   const o=[];if(!f('lock-clamps')){if(f('collapse')){const g=['west','north','east'].filter(k=>!f('deep-'+k));o.push(...(g.length?g.map(k=>['deep',k]):[['deep',!f('deep-heard')?'listen':!f('deep-done')?'listen':'pins']]))}else o.push(!f('tunnel')?['town','bram']:!f('shaftclear')?['mine','crew']:!f('gal-done')?['gallery','winch']:['mine','motor'])}
   if(!f('lock-power')){if(f('white-fouled')&&!f('intake-done'))o.push(['intake',!f('gerald-met')?'den':!f('intake-fight')?'nest':'fan']);else o.push(['works',!f('br-blue')?'blue':!f('br-white')?'white':'amber'])}
   if(!f('lock-order')){if(f('order-paper'))o.push(f('pouch')?['town','pouch']:['guard',!f('guard-quiet')&&!f('guard-fought')?'serge':'seal']);else o.push(['town',f('codes')?'file':f('raid')?'orlan':'haskin'])}
+  // Whichever they said they’d start with, until it’s done
+  const first=['clamps','power','order'].find(k=>f('first-'+k)&&!f('lock-'+k)),on={clamps:/^(deep|mine|gallery)$|bram/,power:/^(works|intake)$/,order:/^guard$|pouch|file|orlan|haskin/};if(first&&!(f('collapse')&&!f('deep-done')&&p==='deep')){const l=o.filter(q=>on[first].test(q[0])||on[first].test(q[1]));if(l.length)return l}
   return o}
 // One side mission's next step, or null when it has none yet
 export function quest($,id){const f=x=>$.has(x),a=x=>$.active(x);if(!a(id))return null;switch(id){

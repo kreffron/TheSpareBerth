@@ -133,7 +133,7 @@ const LATER={
   intake:[['v_cart',10,1.4,.1,.95],['z_rack',15.4,.95,0,1],['v_mil',21.6,8.7,.4,1.1],['v_mil2',20.4,8.8,-.2,1.1]],
   hulk:[['v_mil',1.7,4,.3,1.1],['v_mil2',2.8,4.1,-.2,1.1],['z_bed',14.6,10.8,0,.9]],
   six:[['z_rack',20,9.95,0,1],['z_crate',18.8,10,.3,1.1]],
-  town:[['v_gas',1,11.2,0,1.1],['z_bag',26.2,6.2,.5,1.1]]};
+  town:[['v_gas',2,11.2,0,1.1],['z_bag',26.2,6.2,.5,1.1]]};
 for(const k in LATER)MORE[k]=[...(MORE[k]||[]),...LATER[k]];
 const LAST={
   post:[['z_desk',9,.95,0,.85],['n_radio',8.8,.9,0,1.4,.68],['n_clip',9.6,.95,.3,1.2,.68],['n_boots',2.4,8.7,.6,1.2],['n_bino',7.9,.9,.4,1.3,0]],
@@ -242,10 +242,11 @@ function wheel(stage,at,anim){const g=new T.Group(),R=13,iron=new T.MeshStandard
   const n=240,bulb=new T.InstancedMesh(new T.SphereGeometry(.13,6,5),new T.MeshBasicMaterial({color:0xffffff,toneMapped:false}),n),M=new T.Matrix4(),C=new T.Color();for(let i=0;i<n;i++){const s=i%40,k=Math.floor(i/40);if(k<3){const a=(i%120)*Math.PI/60;M.makeTranslation(Math.cos(a)*R,Math.sin(a)*R,1.35)}else{const a=(i%20)*Math.PI/10,r=3+Math.floor((i-120)/20)*1.8;M.makeTranslation(Math.cos(a)*r,Math.sin(a)*r,1.25)}bulb.setMatrixAt(i,M);bulb.setColorAt(i,C.set([0xffd070,0xff6a5a,0xfff4dc][k<3?s%3:Math.floor((i-120)/20)%3]))}turn.add(bulb);
   const glow=new T.PointLight(0xffc880,0,60,1.4);glow.position.set(0,0,6);g.add(turn,glow);g.position.copy(at);g.position.y=R+3.4;stage.add(g);let on=0,spin=.3,last=null;anim.push(t=>{const d=last===null?0:Math.min(.1,t-last);last=t;const lit=known('bw-lit')||known('ci-last')&&known('bw-3');on+=((lit?1:0)-on)*Math.min(1,d*.5);spin+=d*.07*on;turn.rotation.z=spin;cars.forEach((c,i)=>{const a=spin+i*Math.PI/10+.157;c.position.set(Math.cos(a)*R,Math.sin(a)*R-1.2,0)});bulb.visible=on>.02;bulb.count=Math.max(1,Math.floor(n*Math.min(1,on*1.05)));glow.intensity=520*on})}
 const ALIVE=/^fm_(hens|goat|sheep|pig|duck)$/;
-export function lay(p,{put,stage,pos,TS,piece,anim,open,beast}){const h=HOMES[p.id];if(!h)return;if(p.id==='pier')wheel(stage,pos(18,-5.4,new T.Vector3()),anim);const L={},c=new T.Vector3(),ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);stage.updateMatrixWorld(true);
+export function lay(p,{put,stage,pos,TS,piece,anim,open,beast,live}){const h=HOMES[p.id];if(!h)return;if(p.id==='pier')wheel(stage,pos(18,-5.4,new T.Vector3()),anim);const L={},c=new T.Vector3(),ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);stage.updateMatrixWorld(true);
   const set=(n,x,y,r,s,up)=>{pos(x,y,c);if(up===undefined){ray.set(c.clone().setY(60),down);up=ray.intersectObjects(stage.children,true).find(q=>q.object.isMesh&&!q.object.material.transparent)?.point.y||0}
     else if(up>.6&&up<1.1&&!/lantern|shelf|wall/.test(n)){ray.set(c.clone().setY(up+.03),down);const h=ray.intersectObjects(stage.children,true).find(q=>q.object.isMesh);if(h&&up-h.point.y<.2)up=h.point.y+(/plate/.test(n)?.022:0)}
     if(/^b_/.test(n)){beast(n,c.x,up,c.z,r||0,s||1);return}
+    if(/^fm_(goat|sheep|pig)$/.test(n)){live.graze(n.slice(3),c.x,up,c.z,r||0,s||1);return}if(n==='fm_hens'){live.hens(c.x,up,c.z);return}
     if(ALIVE.test(n)){const g=new T.Group();for(const m of put(n,[[0,0,0,0,s||1]],g))m.castShadow=true;g.position.set(c.x,up,c.z);g.rotation.y=r||0;stage.add(g);const k=hash(x,y)*50,hen=n==='fm_hens';anim.push(t=>{const w=Math.sin((t+k)*.23)+Math.sin((t+k)*.61);g.rotation.y=(r||0)+w*(hen?.35:.08);g.position.y=up+(hen?Math.max(0,Math.sin((t+k)*5))*.03*(w>.4):Math.sin((t+k)*1.4)*.004);g.scale.y=hen?1:1+Math.sin((t+k)*1.4)*.006})}
     else(L[n]??=[]).push([c.x,up,c.z,r||0,s||1])};
   for(const[n,x,y,r,s,up,when]of h.add||[])if(due(when)&&(open(Math.round(x),Math.round(y))||up))set(n,x,y,r,s,up||0);for(const[n,x,y,r,s]of h.yard||[])set(n,x,y,r,s);for(const n in L)put(n,L[n],stage);

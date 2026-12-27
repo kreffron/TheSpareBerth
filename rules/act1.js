@@ -20,10 +20,9 @@ export const PEOPLE={you:['You',null],juno:['Juno','juno'],tomas:['Tomas','tomas
 const wire=$=>{$.dice=(who,lines)=>F.dice($,who,lines);$.after={kestrel:afterKestrel,hearing:H.nightfall}};
 export async function start($){wire($);const S=$.S;
   await $.ui.fx?.('space','flying');
-  await $.say([['','The Hyades, 2847. One hundred and fifty-three light-years from Earth.'],['','Nothing here ever grew by itself. Every breath in this cluster was made by someone, and is owned by someone.'],
-    ['','You fly the Spare Berth: six cabins, one good engine, one old debt. This run you carry the mail, a passenger, and a sealed letter from Earth.'],['','Nobody has told you what the letter says.'],...(S.again?[['','You’ve had the oddest feeling all week that you know. It’s on the tip of your tongue. It’s been there since Tuesday.']]:[])]);
-  await $.move('ship',8,2);$.goal('Someone is up. See who is in the commons.');
-  await $.say([['','Tap the floor to walk. Tap a name to talk.']])}
+  await $.say([['','The Hyades, 2847: nineteen worlds, a hundred and fifty-three light-years from Earth, and none of them easy to live on.'],['','Nothing here ever grew by itself. Every breath was made by someone, and is owned by someone, and gets paid for.'],
+    ['','You’re captain of the Spare Berth. She’s small and slow, and she carries the mail. You owe money on her.'],['','There are three of you aboard. Tomas looks after the engine. Juno’s a passenger, going home to a moon called Inari, where she isn’t welcome.'],['','And there’s a letter from Earth under your mattress, sealed with wax. You’re paid to deliver it, and nobody’s told you what it says.'],...(S.again?[['','You’ve had the oddest feeling all week that you know. It’s on the tip of your tongue. It’s been there since Tuesday.']]:[])]);
+  await $.move('ship',8,2);$.goal('Somebody’s up. Say good morning to Juno. She’s in the commons, the big room in the middle of the ship.')}
 
 const folk={
   ship($){const o=[];if(!$.has('fire'))o.push({id:'juno',x:10,y:7,turn:-1.6},{id:'tomas',x:20,y:6,turn:1.6});else if(!$.has('fireout'))o.push({id:'juno',x:8,y:7,turn:-1.6},{id:'tomas',x:2,y:9,turn:1.6});
@@ -35,9 +34,10 @@ const folk={
 
 const baseSpots={
   ship($){const S=$.S,o=[],p=(id,x,y,label,run)=>o.push({id,x,y,label,run});
-    if(!$.has('fire')){p('juno',10,7,'Juno',junoTalk);p('tomas',20,6,'Tomas',tomasTalk);p('letter',7,1,'Your bunk',letter)}
+    if(!$.has('fire')){const u=$.has('underway');p('juno',10,7,'Juno',u?askJuno:junoTalk);p('tomas',20,6,'Tomas',u?askTomas:tomasTalk);if(u)p('nap',7,1,'Lie down for a bit',nap);else p('letter',7,1,'Your bunk',letter);if(!u&&$.has('metjuno','mettomas'))p('seat',22,7,'The pilot’s seat',R.arrive)}
     else if(!$.has('fireout'))p('fire',4,7,'Fire!',fire);
     else if(!$.has('answered'))p('radio',22,7,'Emergency radio',radio);
+    else if(!$.has('dockdone'))o.push({id:'down',x:20,y:1,label:'Airlock, to Cutter’s Dock',exit:true,run:dock});
     if($.has('dockdone')){if(!$.has('leaving'))o.push({id:'out',x:20,y:1,label:'Airlock, to the dock',exit:true,run:async()=>{await $.move('bay',16,6)}});if($.has('free'))p('cast',22,7,'Cast off',cast);p('rest',7,1,'Sleep (full rest)',async()=>{$.rest(true);await $.ui.fx?.('fade');await $.say([['','You sleep. Everyone aboard is mended, and the lockers are full again.']])});
       if($.has('imani-aboard'))p('imani',12,3,'Imani',async()=>$.say([['imani','Mama says there are six cabins. I counted. She’s right.']]))}
     return o},
@@ -81,7 +81,8 @@ async function junoTalk($){if($.has('metjuno'))return $.say([['juno','Go on. I�
     if(a.id==='owe')await $.say([['juno','Forty-one thousand. I was born owing eleven.'],['juno','I ran mine rescue for Dray for sixteen years. They charge you for the air you use bringing people out.']]);
     if(a.id==='stay'){await $.say([['juno','That’s what the name’s about, isn’t it? Spare Berth.'],['juno','My mother set an extra plate every night of her life. Same reason, I think.']]);$.like('juno',1)}
     if(a.id==='enough')break}
-  $.set('metjuno');if($.has('mettomas'))await R.arrive($);else $.goal('Tomas is in the cockpit. He wanted a word before you land.')}
+  $.set('metjuno');if($.has('mettomas'))ready($);else $.goal('Tomas is in the cockpit, up at the front. He wants a word.')}
+const ready=$=>$.goal('Next stop’s Kestrel Station, for fuel, and you’ve three parcels to drop there. Sit down in the pilot’s seat when you’re ready.');
 async function tomasTalk($){if($.has('mettomas'))return $.say([['tomas','Still the same number. I checked again.']]);
   await $.say([['tomas','Captain. Look at this and tell me I’m tired.'],['tomas','The lane from Earth to Secunda. Transit time’s crept up nine percent since spring. Lanes don’t creep.']]);
   const a=await $.ask('He turns the screen toward you.',[{id:'sci',text:'Read the drift data.',skill:'science',dc:12},{id:'trust',text:'You built engines for Oyelaran. What do you think?'},{id:'tired',text:'You’re tired.'}]);
@@ -89,11 +90,17 @@ async function tomasTalk($){if($.has('mettomas'))return $.say([['tomas','Still t
   if(a.id==='sci'&&a.ok)$.set('drift');
   if(a.id==='trust'){await $.say([['tomas','I think I quit because I asked that question out loud.']]);$.like('tomas',1)}
   if(a.id==='tired')await $.say([['tomas','I am tired. The number’s still nine.']]);
-  $.set('mettomas');if($.has('metjuno'))await R.arrive($);else $.goal('Juno is in the commons. See how she’s holding up.')}
+  $.set('mettomas');if($.has('metjuno'))ready($);else $.goal('Juno’s in the commons, in the middle of the ship. See how she’s holding up.')}
 async function letter($){if(!$.has('sawletter')){await $.say([['','The letter is where you left it, under the mattress. Heavy paper. Real wax.'],['','Addressed in ink: Resident M. Achterberg, Secunda. By hand only.']]);$.set('sawletter')}
   const a=await $.ask('The seal is unbroken.',[{id:'leave',text:'Put it back.'},{id:'lore',text:'Study the seal.',skill:'lore',dc:13,if:!$.has('seal')}]);
   if(a.id==='lore'){await $.say(a.ok?[['@','Earth’s own seal, not the Protectorate’s. And a small mark under it: two of four.']]:[['@','It’s a seal. It’s sealed.']]);$.set(a.ok?'seal':'seal-missed')}}
-async function afterKestrel($){await $.move('ship',8,2);$.set('underway');await $.say([['tomas','Full tanks. Four hours to Inari. I’m going to go and listen to the engine.'],['juno',$.has('varo-talked')?'You talked him down. Nobody’s ever talked one down.':'You didn’t have to do that. With Varo. Most people would’ve taken the two thousand.'],['juno','I’m not good at this part. So. Thank you. That’s it. That’s the part.']]);await alarm($)}
+async function afterKestrel($){await $.move('ship',8,2);$.set('underway');await $.say([['tomas','Full tanks. Four hours to Inari. I’m going to go and listen to the engine.'],['juno',$.has('varo-talked')?'You talked him down. Nobody’s ever talked one down.':'You didn’t have to do that. With Varo. Most people would’ve taken the two thousand.'],['juno','I’m not good at this part. So. Thank you. That’s it. That’s the part.']]);$.goal('Four hours to Inari, and nothing to do. Ask Juno and Tomas what you’re flying into, or lie down in your cabin.')}
+const nap=async $=>{await $.say([['','You take your boots off, and lie down on top of the letter. You’re asleep before you’ve decided to be.']]);await alarm($)};
+// What a newcomer would want to know, from the two people who’d know it
+async function askJuno($){const q=new Set();for(;;){const a=await $.ask('Juno’s got her feet up on somebody else’s chair.',[{id:'dray',text:'Who’s Dray?',if:!q.has('dray')},{id:'bond',text:'What’s a bond, exactly?',if:!q.has('bond')},{id:'plan',text:'What’ll you do when we get there?',if:!q.has('plan')},{id:'bye',text:'I’ll let you rest.'}]);q.add(a.id);if(a.id==='bye')return;
+  await $.say(a.id==='dray'?[['juno','Dray Consolidated. They dig the ore, and they own the dome, the beds and the air in it. There’s one town on Inari, and it’s theirs.']]:a.id==='bond'?[['juno','It’s what you owe them. Rent, food, air. It goes up faster than you can work it off, and when you die, your children get it.'],['juno','Nobody leaves till it’s paid. I left.']]:[['juno','Find Imani. Put her on a ship. I hadn’t got any further than that.']])}}
+async function askTomas($){const q=new Set();for(;;){const a=await $.ask('Tomas is listening to the wall.',[{id:'lanes',text:'Tell me about the lanes again.',if:!q.has('lanes')},{id:'earth',text:'Why would Earth be sending letters by hand?',if:!q.has('earth')},{id:'bye',text:'Carry on.'}]);q.add(a.id);if(a.id==='bye')return;
+  await $.say(a.id==='lanes'?[['tomas','There’s a gate at each end, and it’s a few days between them instead of a few hundred years. A company called Oyelaran looks after them. So did I, once.'],['tomas','If they ever shut, that’s it. Whatever you’ve got is what you’ve got.']]:[['tomas','So that nobody at this end reads it first. The Protectorate, that’s Earth’s government out here, reads everything.'],['tomas','I’d stop thinking about it, if I were you. I haven’t managed to.']])}}
 async function alarm($){$.set('fire');await $.ui.fx?.('fire',[[1,6],[2,7],[1,8],[3,6]]);await $.ui.refresh?.();
   await $.say([['','Every light on the ship goes red.'],['juno','Smoke. Aft.'],['tomas','Captain! Engine room’s burning, and I’m on the wrong side of it!']]);$.goal('The engine room is on fire, and Tomas is inside. Get aft.')}
 async function fire($){const S=$.S;await $.say([['juno','I’ve got the hose. It won’t reach. Your ship, your call.']]);
@@ -125,21 +132,25 @@ async function radio($){await $.say([['radio','Any ship. Any ship. Cutter’s Do
     if(a.id==='who'){$.set('asked');await $.say([['radio','The company that owns the container.'],['juno','Dray.']]);continue}
     if(a.id==='no'){$.set('refused');await $.say([['tomas','Nobody’s refused air, water or a berth. That’s not a poster, Captain. That’s the only reason any of us are alive out here.'],['juno','I’ll walk there from orbit if I have to.']]);$.like('juno',-1);continue}
     break}
-  $.set('answered');await $.say([['radio','Thank you. Hurry. My name’s Neve.']]);await $.ui.fx?.('space','inari');await $.say([['','Inari hangs in front of Amateru like a coal in front of a furnace. One dome. One dock. One company.']]);await $.level(3);await dock($)}
+  $.set('answered');await $.say([['radio','Thank you. Hurry. My name’s Neve.']]);await $.ui.fx?.('space','inari');await $.say([['','Inari hangs in front of Amateru like a coal in front of a furnace. One dome. One dock. One company.'],['juno','That’s it. I’d hoped it’d got smaller.'],['tomas','She’ll be in Cutter’s Dock, whoever she is. I’m putting us down next to it.']]);await $.move('ship',18,7);$.goal('You’ve landed at Inari. Thirty-one people are shut in a container on the dock, and Neve can’t open it alone. Go out by the airlock.')}
 
 // ---------- Cutter's Dock ----------
 async function dock($){await $.move('bay',4,7);$.goal('Get the container open.');await $.join('neve');await $.ui.fx?.('stage',STAGE);let end=await $.scene(DOCK);
-  if(end==='fight'){let foes=[['enforcer',...STAGE.foes[0],'Overseer Rusk'],['trooper',...STAGE.foes[1],'Dray Trooper'],['raider',...STAGE.foes[2],'Hired Gun 1'],['raider',...STAGE.foes[3],'Hired Gun 2'],['drone',...STAGE.foes[4],'Dray Drone']];if($.has('walked'))foes=foes.filter(f=>f[0]!=='raider');end=await $.fight(foes,{goal:{type:'clock',rounds:8,text:'The air in the container is running out.'}})?'won':'lost'}
+  if(end==='fight'){let foes=[['enforcer',...STAGE.foes[0],'Overseer Rusk'],['trooper',...STAGE.foes[1],'Dray Trooper'],['raider',...STAGE.foes[2],'Hired Gun 1'],['raider',...STAGE.foes[3],'Hired Gun 2'],['drone',...STAGE.foes[4],'Dray Drone']];foes=foes.filter(f=>f[0]!=='drone'&&(f[0]!=='raider'||!$.has('walked')&&f[3]==='Hired Gun 1'));end=await $.fight(foes,{goal:{type:'clock',rounds:8,text:'The air in the container is running out.'}})?'won':'lost'}
   $.set('dock-end-'+end,'dockdone');
   if(end==='lost'){await $.say([['','You wake on a clinic floor. The knocking has stopped.'],['orr','I opened it. Eleven minutes after you went down. I should have done it eleven minutes before.'],['','Twenty-seven of thirty-one walked out.'],['juno','We were late. That’s all it ever is. Late.']]);$.set('late')}
   else{await $.ui.fx?.('walkout',end==='give'?4:5);const[h,p]=DOCK.endings[end];await $.say([['',p]]);if(end==='give')$.like('neve',-2);if(end==='air'||end==='won')$.like('juno',1);
     if(end!=='give')await $.say([['wen','There’s a baby in there who has never seen a sky. I’m going to show her one, and I’m going to tell her your name.']])}
   await $.say([['','The deck shudders. Four clamps close on the hull of the Spare Berth, one after another.'],['tomas','That’s the whole dock. We’re locked down.'],['','A voice on every speaker: by order of Director Haskin, no ship leaves Inari until the missing shift is accounted for.'],['tomas','Three locks on a dock like this. The power’s been cut, over at the Air Works. The order’s on Haskin’s desk. And the clamps are pinned by hand, down under Shaft Nine. We need all three.'],['neve','And here I was hoping for one large wrench.']]);
-  await $.level(4);$.rest(true);$.set('seen-row');await $.move('town',26,9);goals($)}
+  await $.level(3);$.rest(true);$.set('seen-row');await $.move('town',26,9);await plan($);goals($)}
+// Three things at once is a lot. Pick one, and the map points at that.
+async function plan($){await $.say([['juno','This is Cutter’s Row. I grew up two streets that way. Imani’ll be at the schoolhouse, if they still call it that.'],['tomas','Three locks. We could do them in any order, but I’d sooner not do them all at once.']]);
+  const a=await $.ask('Where do we start?',[{id:'clamps',text:'The clamps. There’s an old tunnel, and an old man who knows it.'},{id:'power',text:'The power. It’s only a walk to the Air Works.'},{id:'order',text:'The order. Let’s go and see Director Haskin.'}]);$.set('first-'+a.id);
+  await $.say(a.id==='clamps'?[['juno','Old Bram, then. He’ll be in the canteen. He was always in the canteen.']]:a.id==='power'?[['juno','Down the stairs, through the Lower Row, out the far side. Mind your head.']]:[['juno','Biggest door in the square. Wipe your feet. He notices.']])}
 // The three locks
 const LOCKS={'lock-power':'power, at the Air Works beyond the Lower Row','lock-order':'the order, from Director Haskin or the Assembly','lock-clamps':'the clamps, under Shaft Nine. Old Bram knows the tunnels'};
-const goals=$=>{const left=Object.keys(LOCKS).filter(k=>!$.has(k));$.goal(`Free the ship. Locks open: ${3-left.length} of 3. Still shut: ${left.map(k=>LOCKS[k]).join('; ')}.`)};
-export async function locks($,text){const n=Object.keys(LOCKS).filter(k=>$.has(k)).length;await $.say([['',text]]);if(n===2)await $.level(5);if(n<3)return goals($);await freed($)}
+const goals=$=>{const left=Object.keys(LOCKS).filter(k=>!$.has(k)),one=left.find(k=>$.has('first-'+k.slice(5)));$.goal(`Free the ship: ${3-left.length} of 3 locks open. ${one?'You’re starting with '+LOCKS[one]+'.':'Still shut: '+left.map(k=>LOCKS[k]).join('; ')+'.'}`)};
+export async function locks($,text){const n=Object.keys(LOCKS).filter(k=>$.has(k)).length;await $.say([['',text]]);if(n===1)await $.level(4);if(n===2)await $.level(5);if(n<3)return goals($);await freed($)}
 
 // ---------- Cutter's Row ----------
 const proof=$=>['dock-log','charts','ledger','witness','pumplog'].filter(f=>$.has(f)).length;

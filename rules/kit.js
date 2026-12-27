@@ -18,7 +18,11 @@ export class World{
   thing(place,id,x,y,label,when,run){this.things.push({place,id,x,y,label,when,run});return this}
   // A way through. when: is it open; shut: what happens if you try it too soon (left out, it isn’t shown at all)
   door(a,b,x,y,label,to,when,shut){this.doors.push({a,b,x,y,label,to,when,shut});return this}
-  now($){return this.open($)?this.story.find(c=>!$.has(c.f)&&(!c.if||ok($,c.if))):null}
+  // A fork: two leads, and you say which one comes first. ways: {name:[chapters]}, in the order that they’re written. Whatever’s left till
+  // second has had time to go wrong. A game that was already past it never sees it.
+  fork(after,c,ways){const i=this.story.findIndex(q=>q.f===after),all=Object.values(ways).flat();if(i<0)throw new Error('No chapter '+after);c.if=$=>!all.some(k=>$.has(k));this.story.splice(i+1,0,c);(this.forks||=[]).push({f:c.f,ways});return this}
+  order($){let l=this.story;for(const k of this.forks||[]){const[a,b]=Object.entries(k.ways);if(!$.has(k.f+'-'+b[0]))continue;const g=q=>l.filter(c=>q[1].includes(c.f)),A=g(a),Z=g(b),i=l.findIndex(c=>A.includes(c)||Z.includes(c)),rest=l.filter(c=>!A.includes(c)&&!Z.includes(c));l=[...rest.slice(0,i),...Z,...A,...rest.slice(i)]}return l}
+  now($){return this.open($)?this.order($).find(c=>!$.has(c.f)&&(!c.if||ok($,c.if))):null}
   step($,id){const S=this.sides[id];if(!S||!this.open($)||$.S.quests?.[id]?.d)return null;if(!$.S.quests?.[id]&&!ok($,S.when))return null;const s=this.left($,S);return s&&(!s.wait||ok($,s.wait))?s:null}
   // if: some people never see this step. wait: everybody does, but not yet.
   left($,S){return S.steps.find(s=>!$.has(s.f)&&(!s.if||ok($,s.if)))||null}

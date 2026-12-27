@@ -1,5 +1,5 @@
 // What happens between one place and the next. One thing on every journey, until there’s nothing left that hasn’t happened.
-import {tell,choose,aboard} from './kit.js';import {battle} from './tern2.js';import {fly} from './flight.js';import {L} from './extra1.js';
+import {tell,choose,aboard} from './kit.js';import {battle} from './tern2.js';import {fly} from './flight.js';import {L} from './extra1.js';import {rng} from './engine.js';
 const f=($,...x)=>$.has(...x);
 L.cast({skip:['The skipper of the Ninepence',null],hats:['A man in a hat',null],bargel:['A girl off the ore barge','hand2'],barge:['The radio, and sixty barges',null],bait:['Somebody on a yacht',null],bargeb:['A boy off the ore barge','jonas']});
 // [id, when, what]
@@ -113,5 +113,7 @@ export const WAY=[
    An old man takes hold of your sleeve.
    "We thought that nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.
    juno!: I'm only saying.`:`tomas!: Well. There's soup.`);$.pay(140);$.find();$.set('way-eleven')}]];
-export const next=$=>WAY.find(([id,when])=>!f($,'way-'+id)&&when($));
+// They don’t come in the same order twice: each game deals them out for itself, the first time that you go anywhere
+export function dealt(seed){const r=rng(seed*31+7),l=WAY.map(w=>w[0]);for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
+export const next=$=>{const S=$.S;S.wayseed??=1+Math.floor($.r()*1e6);const l=dealt(S.wayseed);return l.map(id=>WAY.find(w=>w[0]===id)).find(([id,when])=>!f($,'way-'+id)&&when($))};
 export async function onTheWay($){const w=next($);if(!w)return false;$.set('way-'+w[0]);await w[2]($);await $.ui.refresh?.();return true}

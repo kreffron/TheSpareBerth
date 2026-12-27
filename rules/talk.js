@@ -13,3 +13,5 @@ export function choose(t,o,r){t.used.add(o.id);let roll=null,ok=true;if(o.skill)
   const res=ok?o.win:o.lose;for(const f of res.set||[])t.flags.add(f);if(!ok)t.strain++;for(const k in res.standing||{})t.standing[k]=(t.standing[k]||0)+res.standing[k];
   let lines=res.lines;t.end=res.end||null;if(!t.end&&t.strain>=t.scene.patience){t.end='fight';lines=[...lines,...t.scene.snap]}
   return{ok,roll,total:roll===null?null:roll+o.who.skill[o.skill]+(o.rep||0),lines}}
+// What of a choice is said out loud: whatever’s in quotation marks, or all of it, if it’s a question. The rest is something you do
+export function aloud(t){const q=[...t.matchAll(/“([^”]+)”?/g)].map(m=>m[1]);return(q.length?q.join(' '):/\?$/.test(t)?t:'').replace(/\*/g,'')}

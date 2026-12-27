@@ -130,17 +130,21 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    She's got up. She's done up all her buttons.
    moru: I have been sitting for sixty years. I am thinking that I would like to stand. Somebody else can mind the stool.`);$.set('moru-in');await join($,'moru');await must($,'moru','Moru goes down the stair in front of you. She has to go sideways. Somebody else minds the ship.');if($.S.level<16)await $.level(16)}},
 {f:'br-scrub',at:['undercroft',14,7,'The scrubbers, choking'],goal:'Get the bad filters out of the island\'s lungs.',run:async $=>{
-  await tell($,`They're gray, all the way through. They're furred, like the inside of a kettle. There's forty yards of it, and it's moving.
+  const late=f($,'br-fork-ship');if(late)$.set('br-hives');await tell($,late&&`Fintan's at the bottom of the stair. He's sitting against the wall with a wrench. He'd come down to make a start.
+   fintan: I got t-two bolts out. I'd like that put on my stone.
+   His lips are gray. Juno gets him over her shoulder, and he apologizes to her all the way up.
+   There's a boy with a message, too. It's from Brother Cuddy. It says that two of the hives have stopped humming.`,`They're gray, all the way through. They're furred, like the inside of a kettle. There's forty yards of it, and it's moving.
    tomas: It's the sand. It's been getting into the bearings. The poor old thing's been trying to cough for nine days, and it's… Everybody get back.
    It isn't angry. It's a machine that cleans the air, and it's been told that the air's dirty. And *you're* what's breathing it.`);
   await battle($,[['walker',14,3,'The Lung'],['drone',8,10,'Duct Drone 1'],['drone',21,7,'Duct Drone 2'],['burner',16,11,'Furnace Hand 1'],['stalker',19,10,'Scrubber Arm 1'],['stalker',12,10,'Scrubber Arm 2']],{scale:.85,goal:{type:'clock',points:[[5,3,'Fresh-air valve'],[7,10,'Main damper'],[22,10,'Dust gate']],turns:7,text:'Open the old valves before the whole island goes gray.'}},`moru!: I have got you. I am standing on it. It is a little bit cross.
     You've been out for twenty minutes. She's been holding the damper open with her foot.`);
   await tell($,`It coughs. It coughs so hard that you hear the windows go, three floors up. And there's a breath. It's long, and it's cold, and it smells of seaweed.
-   And up there, in the orchard, on the lid of a hive, somebody very small comes out, and shakes herself, and has a look at the sky.
+   ${late?`And up there, in the orchard, there are two hives that Cuddy's taken the lids off, and shut again. There's a third. He's kneeling down beside it with his ear on the wood. After a long time, somebody very small comes out, and shakes herself, and has a look at the sky.`:`And up there, in the orchard, on the lid of a hive, somebody very small comes out, and shakes herself, and has a look at the sky.`}
    tomas: There. There. Good girl.`);$.set('br-air')}},
 {f:'br-meet',id:'ita',at:['refectory',14,7,'Everyone who can stand up'],who:[['ita',15,7,-1.4],['vance',17,8,-1.6],['fintan',18,6,-1.8],['oonagh',12,8,1.2],['cuddy',20,10,-2],['ros',12,6,.6],['aber',21,3,-.8],['pilar',16,10,2.8]],goal:'Mother Ita\'s asked everyone to come to the long table. The monks, and the sick as well.',run:async $=>{
   await tell($,`ita: It isn't catching. That's the good news. So we can have them. And that's three hundred and twelve, and we've eleven hundred, and there's food for nine days as it is. And Secunda's got a cordon up there that doesn't care what it is. If we land that ship, then they'll land on us.
-   ita: I could decide it. I'm the boss. But it isn't my bed that somebody'd be sleeping in. So I'm asking.`);
+   ${f($,'br-hives')?`Brother Fintan's got a blanket round him. He's been told to stay in bed. He's a doctor, so he hasn't.
+   `:''}ita: I could decide it. I'm the boss. But it isn't my bed that somebody'd be sleeping in. So I'm asking.`);
   await tell($,`aber: I have been dying here for eleven years, and I've never been asked to budge up.
    pilar: Shut up, you old fraud. There's nothing wrong with you.
    aber: I've a murmur!
@@ -180,11 +184,11 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
    The steam blows off. A very small person is standing in the hole, holding a boot.
    "Is this it?" he says.
    moru!: Yes. This is it. Are you hungry?`);
-  await tell($,`They come out. They come out in twos and threes, holding on to each other. And they see the lights.
-   And away behind them, up in the black, there's something that isn't a star. There are four of them. They're in a neat square.
+  await tell($,f($,'br-hand')&&`Captain Tovar's the last one off the flight deck. She landed it with one hand. The other's still in her pocket.`,f($,'br-pink')?`They come out. They come out walking. Some of the children are running. You'd got four hundred stretchers ready, and they're using them to carry the old people's bags. And then they see the lights.`:`They come out. They come out in twos and threes, holding on to each other. And they see the lights.
+`,`And away behind them, up in the black, there's something that isn't a star. There are four of them. They're in a neat square.
    cordon: This landing is not authorized. Sterilization will commence in the affected area. Please remain where you are. Thank you.
    moru!: No.`);
-  await battle($,[['burner',34,8,'Cordon Cleanser 1'],['drone',30,5,'Cordon Drone 1'],['burner',29,10,'Cordon Cleanser 2'],['walker',35,6,'Cordon Marshal']],{scale:.42,goal:{type:'guard',ward:['trooper',24,7,'Captain Tovar','ros'],text:'Three hundred and twelve people are walking to the island. Keep the cordon off them, and off Captain Tovar.',waves:[{at:2,foes:[['drone',19,8,'Cordon Drone 2'],['drone',16,5,'Cordon Drone 3']]},{at:4,foes:[['burner',36,7,'Cordon Cleanser 3'],['stalker',28,5,'Bell Buoy']]}]}},`The water's round your ankles. Somebody's dragging you by the collar. It's a pram.
+  await battle($,[['burner',34,8,'Cordon Cleanser 1'],['drone',30,5,'Cordon Drone 1'],['burner',29,10,'Cordon Cleanser 2'],['walker',35,6,'Cordon Marshal']],{scale:f($,'br-pink')?.36:.42,goal:{type:'guard',ward:['trooper',24,7,'Captain Tovar','ros'],text:'Three hundred and twelve people are walking to the island. Keep the cordon off them, and off Captain Tovar.',waves:[{at:2,foes:[['drone',19,8,'Cordon Drone 2'],['drone',16,5,'Cordon Drone 3']]},{at:4,foes:[['burner',36,7,'Cordon Cleanser 3'],['stalker',28,5,'Bell Buoy']]}]}},`The water's round your ankles. Somebody's dragging you by the collar. It's a pram.
     aber: I'm not supposed to have excitement!`);
   await tell($,`The last of them comes up out of the sea with the water round his waist. He's carrying two other people's children, and one of their goats.
    There isn't any causeway anymore. There's just a line of jam jars, going out, one after the other. They go *plip*.

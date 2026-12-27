@@ -6,7 +6,9 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 // Lose, wake up, try again. what: what you wake up to.
 export async function battle($,foes,o,lost){for(;;){if(await $.fight(foes,o))return;await tell($,lost);$.rest(true)}}
 T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hole'],who:[['pip',22,13,-2.4]],goal:'Find Pipaluk, who dives. She\'ll be at the hole, on the Strand.',run:async $=>{
-  await tell($,`She doesn't look round.
+  await tell($,f($,'tn-fork-kettle')&&`She's got the lid back on the hole, and she's sitting on it.
+   pip: I went down on my own. You're not meant to. I wanted to count.
+   She doesn't say how many.`,`She doesn't look round.
    pip: Shh.
    You shh. There's wind, and there's the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
    pip: Hear that? No. That's right. There used to be whistling. You could hear them from up here. Char, and cod, and the big slow ones that nobody's named. They'd come to the lamp.
@@ -31,16 +33,25 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     juno: They took the fish. They sent a machine down to take the fish.
     cass: You can't do that. You can't… There's children up there. There's a baby.`)},
   {f:'sb-bell',at:['seabed',4,12,'Something round, in the weed'],run:async $=>{await tell($,`It's a bell, off a ship. It says GOOD INTENT, and there's a date on it. It's four years ago.
-    cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`);$.set('tn-bell')}}],run:async $=>{
+    ${f($,'tn-mile')?`cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.`:`cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);$.set('tn-bell')}}],run:async $=>{
   await tell($,`The light's coming back. It's low, and it's steady, and it's going up and down between the weeds. There's another one behind it.
    cass: It's a trawler, sir. It's an automatic. It thinks we're fish.`);
   await battle($,[['walker',22,7,'The Trawler'],['drone',14,5,'Net Drone 1'],['drone',26,13,'Net Drone 2'],['stalker',20,15,'Gaff Drone'],['drone',9,14,'Net Drone 3']],{scale:.95},`pip: That was no tugs. I don't like no tugs. Drink that. It's hot, and it's got something in it. Off you go again.`);
+  if(f($,'tn-fork-kettle')){$.set('tn-fewfish');await tell($,`It goes over slowly, the way that things do down here. Its light swings round, once, across the whole green forest, and goes out.
+   You cut the net. It takes a long time. You hold it open, and you wait for them to go.
+   They don't. They just come down, one at a time, turning over, like spoons. And then there's one that twitches. There's another. You count them out. It's fourteen.`,`pip: How many tugs was that?
+   You hold up a fish. It isn't moving.
+   pip: There were three hundred, on the morning after the storm. I heard them.
+   She takes it off you. She holds it for a bit, and then she puts it in the bucket, because it's still supper for somebody.
+   pip: Fourteen. Well. My gran started with nine. She was seventy before there were enough to fry.
+   pip: I'm not cross. You were getting the heat on. I'd just have liked you to come when I asked.`,`cass: Sir. There's only one place left that you haven't been. I've put it off as well.`);return $.move('strand',21,11)}
   await tell($,`It goes over slowly, the way that things do down here. Its light swings round, once, across the whole green forest, and goes out.
    You cut the net. It takes a long time. They drift out of it, and they hang there. And then one of them twitches, and there's a flash, and they've gone. All of them. It's like a door closing on a lit room.`);
   await tell($,`pip: How many tugs was that?
    You hold up a fish.
    pip: …That's one tug.
    She's laughing. She sits down on the ice, and puts her hands over her face, and goes on doing it.
+   pip: That's supper in every house by dark. That's the first one this month that isn't pretend.
    pip: It won't last. They'll not stay while it's cold. You've got to go up to the Kettle. Old Tor ran it, and he died in the autumn, and nobody's liked to say they don't know how.`);await $.move('skerry',22,11)}},
 {f:'tn-kettle',goal:'The Kettle warms the town, and the sea under it. Find out why it\'s stopped.',parts:[
   {f:'kt-a',at:['kettle',7,5,'A valve, tied shut with a scarf'],run:async $=>tell($,`It's a green scarf, tied very neatly. There's a note. "PLEASE LEAVE. IT GOES BANG. TOR."
@@ -69,7 +80,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     There's a note under the flask, in pencil. "For the twelve at Solveig's. Gone to try farther out. E."
     cass: He's gone to get another one, sir. It's one between twelve. He'd not have thought that that was enough.`);$.set('mi-fish')}},
   {f:'mi-c',at:['mile',29,11,'A scarf, frozen to a sledge'],run:async $=>tell($,`It's red, and as stiff as a board. The wind's getting up. You can't see Skerry anymore. You can't see the sky, either. There isn't an edge between them.
-    ledger: It is thirty-one below. A man of eighty-one, of ordinary build, has about two hours. He has been gone for three. May I stop there?
+    ledger: It is thirty-one below. A man of eighty-one, of ordinary build, has about two hours. He has been gone for ${f($,'tn-fork-sea')?'seven':'three'}. May I stop there?
     cass: You may.`)}],run:async $=>{
   await tell($,`And then it's all white, and it's all noise, and you're holding on to somebody's belt.`);
   const a=await choose($,'You could walk past him at an arm\'s length and never know.',{lamp:['Stop. Put all your lamps in one place, up high. Let *him* find *you*.',`cass: A lamp in the window! Sir, that's… Yes. Yes, sir!
@@ -86,7 +97,10 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    eskil: That's Bertha. She used to do the school run.
    eskil: I'd have been back by supper. You needn't have made a fuss.
    You ask him if he can feel his feet.
-   eskil: I've got too many of those as well.`);
+   eskil: I've got too many of those as well.`,f($,'tn-fork-sea')&&`cass: Let me see, sir. Please.
+   It's the left one. He's got the boot off, and he goes on holding it. Two of the toes are white, and they make a noise on the ice like dice.
+   eskil: Ah. Well. I wasn't using those.
+   cass: He went out for a fish, sir. There's been fish since four o'clock. There's one on everybody's table. There wasn't anybody who could tell him.`);if(f($,'tn-fork-sea'))$.set('tn-toes')
   await tell($,`cass: Sir? What's that?
    The wind's dropped. There's a wall of ice, and it's blue, and it's as high as a church. And there's a mast coming out of the top of it.
    eskil: That's the *Intent*. Everybody knows that. She came down four years back, in the dark.
