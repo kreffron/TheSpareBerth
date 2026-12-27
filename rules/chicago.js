@@ -362,7 +362,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   if(f($,'fr-aboard'))await tell($,`Somebody's got hold of your arm. It's Frankie, with a needle. That coat's had a hole in the elbow since the Lungs.
    frankie: Hold still. I'm still cross with you.
    You hold still.`);
-  for(const id of['juno','caldis'])if(f($,'love-'+id)){await LOVE[id]($);break}
+  for(const id of['juno','caldis'])if(f($,'love-'+id)){$.ui.mood?.('artemis');await LOVE[id]($);break}
   await tell($,`Up there, low down, there's a patch of light. You'd have to know where to look. It's six or seven stars, in the shape of a V. It's the face of a bull.
    winnie: Is that you? Is that where you're from?
    You tell her which one's Tern. You tell her which one's got the bell on it.

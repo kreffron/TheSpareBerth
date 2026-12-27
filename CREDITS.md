@@ -30,6 +30,8 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
   - [Juggernaut](https://www.scottbuckley.com.au/library/juggernaut/) by Scott Buckley. The big fights. CC BY 4.0.
   - [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) by Scott Buckley. The last fight. CC BY 4.0.
   - [Hymn To The Dawn](https://www.scottbuckley.com.au/library/hymn-to-the-dawn/) by Scott Buckley. The dunes. CC BY 4.0.
+  - [What We Don’t Say](https://www.scottbuckley.com.au/library/what-we-dont-say/) by Scott Buckley. What the others tell you, aboard. CC BY 4.0.
+  - [Artemis](https://www.scottbuckley.com.au/library/artemis/) by Scott Buckley. A few minutes that matter. CC BY 4.0.
 
 ## More music
 
@@ -39,6 +41,8 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[Vitalezzz](https://opengameart.org/node/150672)**: “Net Infiltration”, for creeping about. CC0.
 - **[Kistol](https://opengameart.org/content/etirwer)**: “Etirwer”, some evenings aboard. CC0.
 - **[Trex0n](https://opengameart.org/content/a-small-fire-will-do-calming-loop)**: “A Small Fire Will Do”, the other evenings. CC0.
+- **[SoManyWhales](https://opengameart.org/node/165912)**: “Our Story Begins”, played by the Secunda Quintet. CC BY 3.0. Shortened, made quieter and re-encoded.
+- **[Trevor Lentz](https://opengameart.org/content/of-stone-strings-loop)**: “Of Stone”, in the oldest rooms. CC BY 4.0. Made quieter and re-encoded.
 
 ## Characters, ships, rooms and scenery
 
@@ -50,7 +54,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Buildings, plants, animals, machines and movement
 
-- **[Quaternius](https://quaternius.com)**: Universal Base Characters, for the crowds, the children and many of the smaller parts, dressed here. Modular Trains, Cars, Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, Animated Mech Pack, Modular Sci-Fi Guns, Cyberpunk Game Kit, and Universal Animation Library 1 and 2. CC0.
+- **[Quaternius](https://quaternius.com)**: Universal Base Characters, for the crowds, the children and many of the smaller parts, dressed here. Modular Trains, Cars, Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Downtown City MegaKit, Medieval Village MegaKit, Fantasy Props MegaKit, Stylized Nature MegaKit, Ultimate Modular Ruins Pack, Pirate Kit, Ultimate Crops, Farm Animals, Animated Fish, Animated Mech Pack, Modular Sci-Fi Guns, Cyberpunk Game Kit, Survival Pack, Ultimate RPG Items, Ultimate Spaceships, Ultimate Animated Animals, Animated Animals Vol. 2, Ultimate House Interior, Sushi Restaurant Kit, Public Transport, and Universal Animation Library 1 and 2. CC0.
 
 ## Mines, mining trucks, boats and village pieces
 
@@ -75,7 +79,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Skies, light, metal and stone
 
-- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things, and the garden, workshop and shed things, gnome included. CC0.
+- **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things, and the garden, workshop and shed things, gnome included; and the busts, statues, vases, radios, cameras, televisions, typewriters, board games and other things that people leave lying about. CC0.
 - **[ambientCG](https://ambientcg.com)**: Floors, tiles, carpets, rusted metal, concrete, forest ground, wood, marble, onyx, cobbles, brick, plaster, snow and ice. CC0.
 
 ## Sound
@@ -86,6 +90,9 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **SRG774**: Dark Sci-Fi Audio Pack. CC0.
 - **[On Freesound, all CC0](https://freesound.org)**: Artem_Zaitsev, heavy robot footsteps. harrisonlace, mecha movement. Moistgoatman and Qvantor, machines powering down. Nerdwizard78, a machine unfolding. Hemplock, a charge building. Darsycho, a shriek. NicknameLarry, a roar. Breviceps, a heavy fall. cappellacciocrew, jameswrowles, qubodup, kyles, jmayoff and Pixeliota, picks, pins, locks, latches and vaults. EGYT5453, notKlaatu, Qvantor and Funky_Audio, computers. snapssound and ldezem, screwdrivers and drills.
 - **[TinyWorlds](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud)**: Different steps on wood, stone, leaves, gravel and mud. CC0.
+- **[SkyRae](https://opengameart.org/node/68589)**: “Female Warrior Grunts”, some of the voices in a fight. CC BY 3.0. Shortened, made quieter and re-encoded.
+- **[Charlotte Duckett](https://opengameart.org/node/13804)**: “Female Soldier Voice”, some of the others. Voice Recordings Copyright 2012 Charlotte Duckett. CC BY 3.0. Only the plain recording is used: shortened, pitched and made quieter.
+- **[Badre-Eddine and EZduzziteh](https://opengameart.org)**: More of the voices in a fight. CC0.
 - **[Corsica_S](https://opengameart.org/content/42-snow-and-gravel-footsteps)**: Steps in snow, extracted by Iwan Gabovitch. CC0.
 - **[RandomMind](https://opengameart.org/content/sea-and-river-wave-sounds)**: Sea and river wave sounds. CC0.
 - **[iainmccurdy](https://freesound.org/s/636461/)**: “Church Bells, Prague”, heard far off in Chicago. CC BY 4.0. Shortened and made quieter.
@@ -96,6 +103,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[Eelke](https://freesound.org/s/266640/)**: “baseball-hit-02” and “baseball-hit-03”, heard at the ball game. CC BY 4.0. Shortened and made louder.
 - **[Glaneur de sons](https://freesound.org/s/34378/)**: “Baseball.ogg”, the crowd at the ball game. CC BY 4.0. Shortened, looped and made quieter.
 - **[kyles, llopez8, flood-mix, clif_creates, Yin_Yang_Jake007, TRP, Luisa_Sanchez, musicbrain, richwise, j_p_higgins, felix.blume, Bowesy and wlabarron, on Freesound](https://freesound.org)**: Halls, crowds, a Red Line train, a harbor, the wind, gulls, frogs, night insects, cracking ice, a foghorn, a glove, engines and sliding doors. CC0.
+- **[jeffdutton10, randbsoundbites, emainta, The_Runner_01, Defaultv, DeltaCode, Vanalosswen, Legnalegna55, makosan, inkamon, LittleRainySeasons, freesound, ShangusBurger, bevibeldesign, avantdebris, mycompasstv, abhisheky948, SuperStudioBR, nvmbky, Filmsounduser, Legand569, LaurenPonder, Stefan021, felix.blume, Beskinsky, kyles and AyaDrevis, on Freesound](https://freesound.org)**: Clapping, cheering, gasps and laughter, a dog, a donkey, pigeons, a pot on the boil, creaking metal, a printing press, a film projector, a telephone, a typewriter, bags, coins, zips and reloading. CC0.
 - **[OpenGameArt](https://opengameart.org)**: Swamp Environment Audio, Rain (loopable) and Crickets (loopable). CC0.
 
 ## Rules
@@ -113,6 +121,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 ## Licenses
 
 - **[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)**: CC BY 4.0: free to share and change, with credit.
+- **[Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/)**: CC BY 3.0: the one before it, on the same terms.
 - **[Creative Commons Zero](https://creativecommons.org/publicdomain/zero/1.0/)**: CC0: given away by its makers. Thank you.
 
 The README says which file each piece ended up in.

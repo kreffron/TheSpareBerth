@@ -11,7 +11,7 @@ import * as Loot from './loot.js';import * as Wires from './wires.js';import * a
 import * as C from './candle.js';
 import * as N from './canteen.js';
 import * as P from './perpetua.js';
-import * as O from './ombra.js';
+import * as O from './ombra.js';import * as Chart from './chart.js';import * as Back from './back.js';import {port} from './leave.js';
 import {WORLDS,EXTRAS} from './worlds.js';
 // id: [name, which figure to use]
 export const PEOPLE={you:['You',null],juno:['Juno','juno'],tomas:['Tomas','tomas'],neve:['Neve','neve'],rusk:['Overseer Rusk','rusk'],orr:['Orr','raider'],box:['',null],hall:['',null],wen:['Wen','wen'],
@@ -55,17 +55,23 @@ const baseSpots={
 const ALL=Object.keys(PLACES),late=$=>$.has('dockdone');
 const MODS=[I,H,F,M,D,K,C,P,O];
 const more=($,id,l,k=[])=>{const e=[...EXTRAS.flatMap(w=>w.people($,id)),...k];return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
-export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
+export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return Back.gone($,id,more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($)));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
 export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);else loot($,id,o,p);return o}]));
 function loot($,id,o,p){Wires.spots($,id,(k,x,y,...r)=>{if(!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)});Loot.spots($,id,(k,x,y,...r)=>{if(!/^cup/.test(k)||!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)})}
 // Act 2: only what belongs to it, and the ship you live in
 const HOME=/^(rest|imani|talk-|caldiscabin|crewpick|tender|star|leave|ledgercabin)/;
-function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);K.late.spots[id]?.($,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x));A.spots.ship($,p)}else loot($,id,o,p);return o}
+function act2Spots($,id){const o=[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};P.spots[id]?.($,p);O.spots[id]?.($,p);for(const w of WORLDS)w.spots($,id,p);K.late.spots[id]?.($,p);if(id==='ship'){for(const q of baseSpots.ship($))if(HOME.test(q.id)&&!o.some(z=>z.id===q.id))o.push(q);for(const m of MODS)if(m!==P)m.spots.ship?.($,(id,...x)=>HOME.test(id)&&p(id,...x));A.spots.ship($,p)}else loot($,id,o,p);return Back.later($,id,o)}
 // Quick travel from the journal, between places already seen
 const ENTRY={ship:[20,2],bay:[2,6],town:[26,9],under:[1,7],works:[1,7],flats:[1,5],mine:[1,6]};
 const ENTRY2={ship:[20,2],prom:[15,2],casino:[26,7],suites:[1,5],opera:[13,13],crew:[1,5],drive:[1,6],baggage:[1,6]};
-export const reachable=$=>$.has('om')?$.has('om-done')?[]:Object.keys(O.ENTRY).filter(k=>k!==$.S.place&&$.S.seen.includes(k)):$.has('act2')?$.has('pp-in')&&!$.has('pp-end')&&($.has('din-done')||!$.has('din-on'))?Object.keys(ENTRY2).filter(k=>k!==$.S.place&&$.S.seen.includes(k)):[]:late($)&&!$.has('leaving')?Object.keys(ENTRY).filter(k=>k!==$.S.place&&($.S.seen||[]).includes(k)&&(k!=='mine'||$.has('tunnel'))):[];
-export const travel=($,k)=>$.has('act2')?$.move(k,...($.has('om')?O.ENTRY:ENTRY2)[k]):k==='ship'?enterShip($):$.move(k,...ENTRY[k]);
+// Every way in to each place, off the doors themselves
+const doorTo=(w,k)=>w.doors.find(d=>d.b===k&&Array.isArray(d.to))?.to;
+const SHUT=/^(dark|spine|meadow|lungs|tunnel|tower|seabed|hulk|relief|plague)$/;
+function shore($){const seen=k=>k!==$.S.place&&$.S.seen.includes(k),k=port($.S);if(!$.has('ac')&&Chart.hot($))return[];
+  if(k==='pp')return $.has('pp-in')?Object.keys(ENTRY2).filter(seen):[];if(k==='om')return $.has('om')?Object.keys(O.ENTRY).filter(seen):[];
+  const w=WORLDS.find(w=>w.id===({tn:'tern',br:'rest',ac:'ring',ch:'chicago'})[k]);if(!w||!w.open($)||SHUT.test($.S.place))return[];return[...new Set(w.doors.map(d=>d.b))].filter(q=>seen(q)&&!SHUT.test(q)&&doorTo(w,q)&&w.route($,q))}
+export const reachable=$=>$.has('act2')?shore($):late($)&&!$.has('leaving')?Object.keys(ENTRY).filter(k=>k!==$.S.place&&($.S.seen||[]).includes(k)&&(k!=='mine'||$.has('tunnel'))):[];
+export const travel=($,k)=>$.has('act2')?$.move(k,...(k==='ship'?[20,2]:({pp:ENTRY2,om:O.ENTRY}[port($.S)]||{})[k]||WORLDS.map(w=>doorTo(w,k)).find(Boolean))):k==='ship'?enterShip($):$.move(k,...ENTRY[k]);
 
 // ---------- Prologue ----------
 async function junoTalk($){if($.has('metjuno'))return $.say([['juno','Go on. I’m not going anywhere until Inari.']]);

@@ -1,6 +1,6 @@
 // Choices that belong to the player, not to one saved game
 const KEY='spare-berth-settings',got=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}})();
-export const set={follow:true,speed:1.25,music:.7,fx:.8,voice:.9,auto:false,big:false,look:-1,sway:true,hands:true,size:0,eyes:'',calm:false,caps:false,easy:false,keys:null,...got};
+export const set={follow:true,speed:1.25,music:.7,fx:.8,voice:.9,auto:false,big:false,look:-1,sway:true,hands:true,size:0,eyes:'',calm:false,caps:false,easy:false,film:true,keys:null,...got};
 if(set.big&&!set.size)set.size=1;
 // How big the words are, and which colors: 'safe' never leans on red against green
 export const SIZES=['Normal','Large','Larger','Largest'],EYES=[['','Usual'],['safe','Colorblind-safe'],['bold','High contrast']];

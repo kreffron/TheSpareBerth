@@ -19,14 +19,17 @@
 <h1>The Spare Berth</h1>
 <p>The Hyades, 2847. You fly the mail, an old debt and a sealed letter from Earth. Nobody has told you what the letter says.</p>
 <p id="result" role="status" hidden></p><p id="load" role="status">Loading…</p>
-<div id="fights" hidden><button id="resume" hidden>Continue<small>From where you last stood</small></button><button id="loadgame">Load game<small>Your saved games, or one from another phone</small></button><button id="open">New game<small>Make your captain and begin the prologue</small></button><button id="again" hidden>Begin again<small>From the start, with everything you kept. It’s harder</small></button><button id="done">What you’ve done<small></small></button>
-<button id="perp">Act 2: the Perpetua<small>A luxury liner with a secret and a casino. Ready-made crew, its own save</small></button><button id="perp-new" hidden>Start the Perpetua again<small>From the first card</small></button>
-<button id="omb">Act 2: Ombra<small>Farms in the light, and a forest that answers back. Ready-made crew, its own save</small></button><button id="omb-new" hidden>Start Ombra again<small>From the first card</small></button>
-<button id="tern">Act 2: Tern<small>A frozen town with a lamp in every window. Ready-made crew, its own save</small></button><button id="tern-new" hidden>Start Tern again<small>From the first card</small></button>
-<button id="brest">Act 2: Brendan’s Rest<small>An island that has never shut its door. Ready-made crew, its own save</small></button><button id="rest-new" hidden>Start Brendan’s Rest again<small>From the first card</small></button>
-<button id="actthree">Act 3: Secunda and Chicago<small>The second page of the letter, and where it came from. Ready-made crew, its own save</small></button><button id="ring-new" hidden>Start Act 3 again<small>From the first card</small></button>
-<button id="echo">The Candlemas<small>One scene from Act 1. Best in the dark, with headphones</small></button><button id="credit">Credits<small>Everybody whose work is in the game, and the licenses</small></button><details id="arena"><summary>Practice fights</summary><div id="lv"><span>Party level</span><button data-lv="3" aria-pressed="true">3</button><button data-lv="10" aria-pressed="false">10</button><button data-lv="20" aria-pressed="false">20</button></div></details></div>
-<ul><li><b>Walk:</b> drag on the left of the screen, or use W A S D. You can also tap the floor or a name.</li><li><b>Look:</b> drag anywhere else. Pinch or scroll to zoom.</li><li><b>Fight:</b> tap a lit tile, an enemy or a barrel, then confirm. Hold a finger on somebody, or right-click, to see who they are.</li></ul>
+<div id="fights" hidden><button id="resume" hidden>Continue<small>From where you last stood</small></button><button id="open">New game</button><button id="loadgame">Load game</button><button id="setup">Settings</button><button id="exit">Exit</button></div>
+<div id="extras" hidden><button id="credit">Credits<small>Everybody whose work is in the game, and the licenses</small></button><button id="done">What you’ve done<small></small></button>
+<details><summary>How to play</summary><ul><li><b>Walk:</b> drag on the left of the screen, or use W A S D. You can also tap the floor or a name.</li><li><b>Look:</b> drag anywhere else. Pinch or scroll to zoom.</li><li><b>Fight:</b> tap a lit tile, an enemy or a barrel, then confirm. Hold a finger on somebody, or right-click, to see who they are.</li></ul></details>
+<details><summary>Skip ahead, with a ready-made crew</summary><p class="done">Each of these keeps its own save. Your own game isn’t touched.</p>
+<button id="perp">Act 2: the Perpetua<small>A luxury liner with a secret and a casino</small></button><button id="perp-new" hidden>Start the Perpetua again<small>From the first card</small></button>
+<button id="omb">Act 2: Ombra<small>Farms in the light, and a forest that answers back</small></button><button id="omb-new" hidden>Start Ombra again<small>From the first card</small></button>
+<button id="tern">Act 2: Tern<small>A frozen town with a lamp in every window</small></button><button id="tern-new" hidden>Start Tern again<small>From the first card</small></button>
+<button id="brest">Act 2: Brendan’s Rest<small>An island that has never shut its door</small></button><button id="rest-new" hidden>Start Brendan’s Rest again<small>From the first card</small></button>
+<button id="actthree">Act 3: Secunda and Chicago<small>The second page of the letter, and where it came from</small></button><button id="ring-new" hidden>Start Act 3 again<small>From the first card</small></button>
+<button id="echo">The Candlemas<small>One scene from Act 1. Best in the dark, with headphones</small></button></details>
+<details id="arena"><summary>Practice fights</summary><div id="lv"><span>Party level</span><button data-lv="3" aria-pressed="true">3</button><button data-lv="10" aria-pressed="false">10</button><button data-lv="20" aria-pressed="false">20</button></div></details></div>
 
 </div></main>
 <script type="module" src="game/main.js"></script>

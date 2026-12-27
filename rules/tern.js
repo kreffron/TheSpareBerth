@@ -1,8 +1,8 @@
 // Act 2, Tern: a frozen world that stopped paying, and is much too proud to tell anybody how that’s going.
 import {World,tell,choose,chat,crew,aboard} from './kit.js';
-import {join,must} from './perpetua.js';
+import {join,must} from './perpetua.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-export const T=new World('tern',$=>f($,'tn'));
+export const T=new World('tern',$=>f($,'tn')&&port($.S)==='tn');
 T.cast({frankie:['Frankie','frankie'],frankm:['Frankie','frankm'],hart:['Clemency Hart, of Meliora','hart'],honor:['A voice on a very long line',null],cass:['Cass','cass'],post:['Patrol Post Eleven','cass'],una:['Una Thorsen','una'],ragna:['Ragna, harbormistress','ragna'],magnus:['Magnus Bly, storekeeper','magnus'],pip:['Pipaluk, who dives','pip'],eskil:['Old Eskil','eskil'],rask:['Aksel Rask of Landfall','rask'],ilse:['Ilse, Rask’s second','ilse'],vane:['Commander Vane','vane'],ensign:['An ensign','ensign'],nils:['Nils, aged nine','nils'],gudrun:['Gudrun','gudrun'],birk:['Birk','birk'],lotte:['Lotte','lotte'],solveig:['Sister Solveig','solveig'],recruit:['A boy with a rifle','recruit'],hall2:['Somebody at the back',null],freight:['A man with a cutting torch','raider'],intent:['The Good Intent’s log',null]});
 // ---------- ways through ----------
 const D=(...a)=>T.door(...a);
@@ -23,7 +23,7 @@ D('skerry','farlight',12,19,'The cliff path, to Farewell Light',[6,1],'tn-meet1'
 D('post','relief',21,8,'The Constancy, on the other dock',[1,7],'tn-heat');D('relief','post',0,7,'Post Eleven',[21,10]);
 
 // ---------- one: the smallest patrol station on the map ----------
-T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is calling the ship, very correctly.',run:async $=>{if($.S.level<12)await $.level(12);
+T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is calling the ship, very correctly.',run:async $=>{
   await tell($,`post: Unidentified courier, this is Patrol Post Eleven, Earth Protectorate, Hyades Command. State your name, your cargo and your business. Over.
    Click. The next voice is lower.
    post: This is the, ah, the Duty Officer. Answer the man, please. Over.
@@ -119,7 +119,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a plant?
    It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down, and which goat bites. Somebody else minds the ship for this one.');await $.move('post',7,10)}},
 // ---------- two: nobody in Skerry needs anything ----------
-{f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has the last part of the letter.',run:async $=>{
+{f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has a part of the letter.',run:async $=>{
   await tell($,`The cold's got a smell. It's a bit like a coin. There are ships here, dozens of them, and they're all frozen in up to the windows, and nobody's dug them out in forty years.
    ragna: That's far enough! Who's that? Is that Cass? Have you got fat?
    cass: It's a borrowed coat, Mrs. Sorley.

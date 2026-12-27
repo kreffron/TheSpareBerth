@@ -21,7 +21,7 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
   {f:'sp-a',at:['strand',8,13,'The oldest hull, with a book in the wall'],run:async $=>{await tell($,`It's a log. Somebody's used it to stop a draft. The first page says THE PATIENT GRISELDA. OUT OF PELL. NINETY SOULS.`);
     await choose($,'It\'s frozen shut.',{warm:['Put it inside your coat, and wait.',`It takes an hour. It's like carrying a fish. But it opens, one page at a time, and there's a list.
       ledger: Five. There are five here who did not get off.`,{like:['ledger',1]}],
-      force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit. The names are all on the one side.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor, with Ledger. He says it's the nicest evening he's had for years.`}]})}},
+      force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit. The names are all on the one side.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor. ${aboard($,'ledger')?`Ledger helps. He says it's the nicest evening he's had for years.`:`Neve does the edges first. She says that you always do the edges first.`}`}]})}},
   {f:'sp-b',at:['skerry',6,8,'Old Hanne, who never forgets a hat'],who:[['hanne',7,9,-1.2]],run:async $=>{await tell($,`hanne: The one with the red hair, that was the cook. I had a dance with him. He was called… He'd got a silly name. Percival. Percival *Snow*.
     hanne: And there was a woman with a baby coat, and no baby. I never asked. I've thought about that. I ought to have asked.
     It's in her pocket. She's been carrying it since. There's a name sewn into the collar.`)}},
@@ -30,9 +30,9 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
     juno: I can't look at the eggs one.`)}},
   {f:'sp-d',at:['farlight',5,8,'The stones that haven\'t got names on'],run:async $=>{await tell($,`Three stones. They were put up for people that nobody had found. *A SAILOR. A SAILOR. A BOY.*
     cass: There's a date, sir. That's the same week. They'd made them stones, and all the time they'd got them. They just didn't know which was which.`)}}]},
- {f:'sp-3',at:['larder',17,9,'Nine cards, and a pen'],who:[['solveig',17,10,3],['una',18,10,-2.6]],text:$=>f($,'sp-sea')?'The town took them out through the ice, one at a time, with all of their names. It took until dark. Everybody sang the slow one.':f($,'sp-keep')?'They\'re still waiting for spring. But they\'ve all got names now, and Una\'s stopped saying "next year." She says "one day."':'Tern lit the Kettle\'s fires against the ice for a night and a day. It made one patch of ground. It was just big enough.',run:async $=>{await tell($,`Ledger writes them. He's got beautiful handwriting. Nobody'd known.
-   ledger!: Percival Snow. Ruth Adeyemi. Ruth's child, who was not named. I have put, "Expected."
-   una: Forty years. My husband's on the third shelf. I come in on a Sunday, and I tell him that it's nearly April.
+ {f:'sp-3',at:['larder',17,9,'Nine cards, and a pen'],who:[['solveig',17,10,3],['una',18,10,-2.6]],text:$=>f($,'sp-sea')?'The town took them out through the ice, one at a time, with all of their names. It took until dark. Everybody sang the slow one.':f($,'sp-keep')?'They\'re still waiting for spring. But they\'ve all got names now, and Una\'s stopped saying "next year." She says "one day."':'Tern lit the Kettle\'s fires against the ice for a night and a day. It made one patch of ground. It was just big enough.',run:async $=>{await tell($,aboard($,'ledger')?`Ledger writes them. He's got beautiful handwriting. Nobody'd known.
+   ledger!: Percival Snow. Ruth Adeyemi. Ruth's child, who was not named. I have put, "Expected."`:`Sister Solveig writes them. She learned it for wedding invitations. Every letter's got a curl on it.
+   solveig: Percival Snow. Ruth Adeyemi. And Ruth's little one, who hadn't got a name yet. I've put "Expected".`,`una: Forty years. My husband's on the third shelf. I come in on a Sunday, and I tell him that it's nearly April.
    una: There isn't going to be a spring, is there?
    Nobody says anything. She wasn't really asking.`);
    await choose($,'The whole town\'s in the Store. They\'ve all come in very quietly, and taken off their hats.',{sea:['"There\'s the sea. It\'s been under you the whole time."',`una: He'd have liked that. He could never sit still.
@@ -53,7 +53,7 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
    There's a chessboard on a crate, carved out of ice. It's beautiful, and it's very slightly melting.
    ilse: Unless somebody would like to play for them.
    caldis!: Oh, I say.`);
-   await choose($,'She\'s already put the kettle on.',{cal:['"Caldis plays."',`caldis!: I ought to warn you, madam. I'm the best loser in the Hyades.
+   await choose($,'She\'s already put the kettle on.',{cal:aboard($,'caldis')&&['"Caldis plays."',`caldis!: I ought to warn you, madam. I'm the best loser in the Hyades.
      ilse: And I ought to warn you that I'm not interested in how you lose.
      He sits up, very slightly. You've not seen him do that before.`,{set:'ki2-cal',like:['caldis',2]}],
      you:['"I\'ll play."',`ilse: Good. I've been playing Tor. He's dead.`,{set:'ki2-you'}]})}},

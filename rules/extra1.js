@@ -1,8 +1,8 @@
 // Five more things going on aboard the Perpetua: a debt, a clever child, a strike, a man selling Earth, and the trays.
 import {World,tell,choose,chat,crew,aboard} from './kit.js';
-import {battle} from './tern2.js';
+import {battle} from './tern2.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-export const L=new World('liner',$=>f($,'pp-in')&&!f($,'pp-done'));
+export const L=new World('liner',$=>f($,'pp-in')&&port($.S)==='pp');
 L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','imani'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','guest1'],larka:['Mrs. Lark, of the Academy','guest5'],tilly:['Bosun Tilly Okoro','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','guest3'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
 // ---------- a prince’s debts ----------
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[

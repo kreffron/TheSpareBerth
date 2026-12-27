@@ -4,7 +4,7 @@ import * as E from '../rules/engine.js';
 import {takeTurn} from '../rules/ai.js';
 import {about as beast} from '../rules/beasts.js';import {POWERS,maxTier,GRENADES,NEWER} from '../rules/data.js';
 import * as Cards from './cards.js';import {STIM,stimName,bagNote,use as useStim} from '../rules/stims.js';import * as Panels from './panels.js';import * as Map_ from './map.js';
-import {play,music} from './sound.js';
+import {play,music,hurt} from './sound.js';import {sex} from './who.js';
 const $=id=>document.getElementById(id),{dist}=E,wait=V.wait;
 const BEAM={kinetic:0xffe2a0,thermal:0xff5a36,shock:0x8fb6ff,force:0xc79bff};
 import {STUNT,left as unused,aimFor,canLand,stunt as doStunt} from '../rules/arts.js';
@@ -14,6 +14,7 @@ let s,events=[],me=null,sel={mode:'move'},done=null,busy=false,moves=new Map(),L
 const say=t=>$('ticker').textContent=t,name=u=>u.side==='enemy'&&s.units.filter(v=>v.kind===u.kind).length<2?u.name.replace(/ \d+$/,''):u.name;
 
 // ---------- playback: turn rule events into motion ----------
+const LADY=/-f$|^p-(juno|neve|moru|rusk|sable|serge|una|ragna|oda|solveig|orla|zahra|lund|sefa|holt|voss|wen|pia|varma|tamsin|odile|quist|oriel|thorne|marrable|amal|hadda|lupe|winnie|achterberg|whit|crane|tikk|echo)$/,ouch=(f,how)=>{const u=f.u;if(f.rig==='bot'||u.kind==='stalker')return;const g=u.id==='you'?null:sex(u.id);hurt(u.id||u.name,g?g==='f':LADY.test(f.file),how)};
 let blow=null; // the last thing that could throw somebody: where it came from and how hard
 // One broken picture must never stop a fight: whatever goes wrong or takes too long is skipped, because the rules have already happened
 const safely=e=>new Promise(r=>{let t=0;const i=setInterval(()=>{if(!document.hidden&&(t+=500)>=14000){clearInterval(i);console.warn('skipped '+e.t);r()}},500);(async()=>act(e))().catch(x=>console.error(x)).then(()=>{clearInterval(i);r()})});
@@ -43,14 +44,14 @@ async function act(e){const f=e.u&&V.fig(e.u);
       if(e.crit)V.pop(f.chest(),'Critical!','crit');if(e.evade)V.pop(f.chest(),'Evade, half damage');
       await wait(120);if(!e.a.down&&!e.a.dead)setTimeout(()=>{if(!f.walking&&a.cur!==a.acts.die)a.idle()},350);break}
     case'hurt':if(e.shield){V.spark(f.chest(),0x7fe3f8,1.05*f.size);play('shield');V.pop(f.chest(),'Shield −'+e.shield,'shield')}
-      if(e.lost){V.pop(f.chest(),'−'+e.lost);play('metal');if(e.hp>0)f.once(f.rig==='bot'?'Hit':e.lost>e.u.hpMax*.3?'knock':swing++%2?'hitHead':'hit',{cap:.6})}
+      if(e.lost){V.pop(f.chest(),'−'+e.lost);play('metal');if(e.hp>0){ouch(f,'h');f.once(f.rig==='bot'?'Hit':e.lost>e.u.hpMax*.3?'knock':swing++%2?'hitHead':'hit',{cap:.6})}}
       f.hp=e.hp;f.sp=e.sp;f.bars();await wait(events[0]?.t==='hurt'?60:420);break;
     case'drop':say(`${name(e.u)} is ${e.dead?'out of the fight':'down!'}`);{const last=e.dead&&!E.foes(s,s.units.find(u=>u.side!==e.u.side)).length;if(last){V.look(f.root.position,Math.min(V.cam.to.dist,13));V.slow(.3,1100)}
-      if(e.u.boss&&f.rig==='bot')play('pdown');if(f.rig==='bot')f.crash();else{if(e.dead&&blow&&blow.power>1.4){const from=blow.back?f.root.position.clone().lerp(blow.p,-1):blow.p;f.lying=false;f.go('die',{once:true,rate:1.5,fade:.08});f.fling(from,blow.power)}else{f.lying=false;f.go(e.dead&&Math.random()<.4?'fall':'die',{once:true,hold:true});f.lying=true}}if(e.dead)f.gone();await wait(last?1300:700);break}
-    case'heal':V.pop(f.chest(),'+'+e.n,'heal');V.spark(f.chest(),0xa9e88a,.8);play('confirm');f.hp=e.hp;f.bars();if(e.up&&f.rig!=='bot'){f.lying=false;await f.once('getup',{cap:1.6})}else await wait(350);break;
+      if(e.u.boss&&f.rig==='bot')play('pdown');if(f.rig==='bot')f.crash();else{ouch(f,'d');if(e.dead&&blow&&blow.power>1.4){const from=blow.back?f.root.position.clone().lerp(blow.p,-1):blow.p;f.lying=false;f.go('die',{once:true,rate:1.5,fade:.08});f.fling(from,blow.power)}else{f.lying=false;f.go(e.dead&&Math.random()<.4?'fall':'die',{once:true,hold:true});f.lying=true}}if(e.dead)f.gone();await wait(last?1300:700);break}
+    case'heal':V.pop(f.chest(),'+'+e.n,'heal');V.spark(f.chest(),0xa9e88a,.8);play('confirm');f.hp=e.hp;f.bars();if(e.up&&f.rig!=='bot'){ouch(f,'g');f.lying=false;await f.once('getup',{cap:1.6})}else await wait(350);break;
     case'shield':if(e.sp>f.sp){V.spark(f.chest(),0x7fe3f8,.9);f.sp=e.sp;f.bars();await wait(140)}break;
     case'fails':V.pop(f.chest(),e.dead?'Lost':e.fails?`Fading ${e.fails}/3`:`Holding ${e.succ||0}/3`);if(e.dead){f.gone();say(name(e.u)+' is gone')}await wait(650);break;
-    case'note':V.pop(f.chest(),e.text);if(e.text==='Wide open!'){f.daze=true;f.idle()}if(e.text==='Knocked flat')play('fall',.4);if(e.text==='Hidden'||e.text==='Marked')play('tech');if(e.text==='Now!'||e.text==='Rally!'){play('victory2');f.once('order',{cap:1.1})}await wait(300);break;
+    case'note':V.pop(f.chest(),e.text);if(e.text==='Wide open!'){f.daze=true;f.idle()}if(e.text==='Overwatch'&&f.rig!=='bot')play('reload'+(1+swing++%3));if(e.text==='Knocked flat')play('fall',.4);if(e.text==='Hidden'||e.text==='Marked')play('tech');if(e.text==='Now!'||e.text==='Rally!'){play('victory2');f.once('order',{cap:1.1})}await wait(300);break;
     case'stim':{const o=V.fig(e.target),k=STIM[e.id][3];if(o!==f)f.face(o.root.position);say(`${name(e.u)} uses ${stimName(e.id).replace(/^(A|The) /,m=>m.toLowerCase())}${o!==f?' on '+name(e.target):''}`);f.once(k==='heal'?'eat':k==='load'?'use':'collect',{cap:.9}).catch(()=>{});play(k==='heal'?'confirm':k==='load'?'latch':k==='shield'?'tech':'click');V.spark(o.chest(),{heal:0xa9e88a,shield:0x7fe3f8,cure:0xffffff,load:0xffc56e,now:0xff7a5a}[k]||0xffd98a,.7);await wait(500);break}
     case'blink':{V.spark(f.chest(),0x9a7bff,1.1,.4);play('gift');f.root.visible=false;await wait(160);V.pos(e.x,e.y,f.root.position);f.root.visible=true;V.spark(f.chest(),0xc7b4ff,1.3,.4);V.look(f.root.position);const n=nearest(e.u);if(n)f.face(V.fig(n).root.position);await wait(260);break}
     case'spray':{const p=V.pos(e.x,e.y).clone().setY(.5);say(`${name(e.u)} sprays fire`);f.face(p);if(!inView(p))V.look(p);f.go('shoot',{once:true,fade:.05});play('beam');for(let i=0;i<5;i++){V.bolt(f.muzzle(),p.clone().add(new V.V3(Math.random()*2-1,Math.random()*.6,Math.random()*2-1)),0xff7a2a,.16);await wait(70)}V.explode(p,1.5);blow={p:p.clone().setY(0),power:1.6};await wait(260);f.idle();break}

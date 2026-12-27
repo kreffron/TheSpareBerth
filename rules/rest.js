@@ -1,9 +1,9 @@
 // Act 2, Brendan’s Rest: an island with a door in it, and somebody who has been holding that door for sixty years.
 import {World,tell,choose,chat,crew,aboard} from './kit.js';
-import {join,must} from './perpetua.js';
+import {join,must} from './perpetua.js';import {port} from './leave.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-export const B=new World('rest',$=>f($,'br'));
+export const B=new World('rest',$=>f($,'br')&&port($.S)==='br');
 B.cast({moru:['Moru Keeps-the-Door','moru'],ita:['Mother Ita','ita'],fintan:['Brother Fintan','fintan'],oonagh:['Sister Oonagh','oonagh'],cuddy:['Brother Cuddy','cuddy'],vance:['Dr. Vance, Secunda Health','vance'],colm:['Colm, who has the boat','colm'],ros:['Captain Rosalind Tovar','ros'],aber:['Mr. Abernathy','aber'],pilar:['Pilar','pilar'],bo:['Bo, aged six','bo'],ilune:['Ilune','ilune'],masked2:['One of the masked','masked'],holiday:['Brother Anselm','anselm'],amity:['The log of the Amity',null],cordon:['The cordon',null],bell:['A bell',null],tovarm:['A man on a stretcher','tovarm'],nurse:['A nurse in blue','nurse2'],bailie:['A man with a writ','bailiff']});
 const D=(...a)=>B.door(...a);
 D('ship','stair',20,2,'Down to Brendan\'s Rest',[1,9],'br-call');D('stair','ship',0,9,'Your ship',[20,2]);
@@ -24,7 +24,7 @@ D('ship','plague',19,3,'Across to the Second Wind',[1,7],$=>f($,'br-hail')&&!f($
 D('causeway','plague',37,7,'The Second Wind, on the sand',[1,7],'br-cause');D('plague','causeway',0,7,'Out onto the sand',[36,7],'br-cause');
 
 // ---------- one: who's hungry? ----------
-B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a bell ringing on the radio. It\'s been ringing every hour, for two hundred years.',run:async $=>{if($.S.level<15)await $.level(15);
+B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a bell ringing on the radio. It\'s been ringing every hour, for two hundred years.',run:async $=>{
   await tell($,`bell: *Dong.*
    That's all. There's no station. There's no call sign. There's one bell, and then there's an hour of nothing, and then there's another.
    ledger: It is on every chart. "If lost, listen for the bell." It was put there for the first ships, and nobody has ever thought of a reason to stop.

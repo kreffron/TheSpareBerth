@@ -135,4 +135,4 @@ const SAY={
 export {SAY,POST};
 export async function chat($,w){const l=SAY[w];for(const[i,[when,t]]of l.entries()){const k=`ab-${w}-${i}`;if(!$.has(k)&&when($)){$.set(k);return tell($,t)}}const r=l.filter(q=>q[0]===w0);return tell($,r[$.next('ab-'+w,r.map((_,i)=>i))][1])}
 import {spots as Seat} from './flight.js';
-export const spots={ship($,p){if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());Seat.ship($,p);for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],$=>chat($,w))}}};
+export const spots={ship($,p){if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());Seat.ship($,p);for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],async $=>$.has('act2')?(await import('./talks.js')).sit($,w):chat($,w))}}};

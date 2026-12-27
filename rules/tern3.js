@@ -1,5 +1,5 @@
 // Tern, the end of it: the Hundred Steps, a name nobody wanted said, the relief of Post Eleven, and who feeds whom.
-import {tell,choose,chat,crew,aboard,known} from './kit.js';import {goodbye} from './leave.js';
+import {tell,choose,chat,crew,aboard,known} from './kit.js';import {parts,Count} from './leave.js';
 import {must} from './perpetua.js';
 import {T} from './tern.js';
 import {battle} from './tern2.js';
@@ -53,7 +53,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      He waves at it. He means it. It's got a pincushion on top.`]});
   await tell($,`It's the fourth sheet, the same cream paper. You read it standing up.
    "…Landfall was informed of this at the same time as you, by its own sources, and has chosen to say nothing. We understand that it finds the silence useful. We'd ask you to forgive them. We have all found it useful…"
-   ledger: That is the fourth part. I have put it next to the others. The edges fit, but the words do not. There is something laid across it. It wants a key.`);$.set('letter-4');
+   ledger: That is another of them. I have put it next to the others. The edges fit, but the words do not. There is something laid across it. It wants a key.`);$.set('letter-4');
   await tell($,`neve: You knew. You all knew nobody was coming. You've been recruiting off it.
    rask: And they came, didn't they?
    rask: There's a ship due at Post Eleven tomorrow. The *Constancy*. Two hundred and forty people in blue. I'd like the codes for the post's air, Neve. Just the outer ring. I'd like the lights to go out on something that they'll notice.`);
@@ -94,7 +94,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      He gets up. He looks round for his gloves. Somebody hands them to him. It's Ilse.
      rask: And after that?
      ilse: After that, there's the washing-up.`,{if:known($,'d'),tag:'Known for doing your duty',lean:'d2',set:'rask-home',like:['cass',2]}],
-    lock:['"Post Eleven\'s got a cell. Hasn\'t it?"',`cass: It's got the herbs in it, sir. I can move the herbs.`,{set:'rask-cell'}]});if($.S.level<14)await $.level(14)}},
+    lock:['"Post Eleven\'s got a cell. Hasn\'t it?"',`cass: It's got the herbs in it, sir. I can move the herbs.`,{set:'rask-cell'}]});await $.level(Math.min(15,$.S.level+1))}},
 {f:'tn-truth',id:'ct',at:['redoubt',22,11,'Cass, sitting on a sledge'],who:[['cass',22,10,2.4]],goal:'Cass has gone to sit on his own. Somebody should go after him.',run:async $=>{await tell($,`He's got the clarinet case on his knees. He's not opened it.
    cass: I've been trying to be angry at her. I had it all ready. It's five years' worth. And then she knew what number he was.`);
   const a=await choose($,'It\'s so cold that the stars have got edges.',{moved:['"She\'s moved four hundred and thirty people since. She counts them against it."',`cass: Does it work?
@@ -212,7 +212,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   await battle($,[['trooper',3,6,own+' Rifle 1'],['raider',2,4,own+' Hand 1'],['burner',4,9,own+' Torch'],['spotter',2,10,own+' Lookout']],{scale:.72,goal:{type:'guard',ward:['enforcer',15,9,'Una Thorsen','una'],text:'Hold the street with half the town behind you. Keep Una on her feet.',waves:[{at:2,foes:[['trooper',14,17,own+' Rifle 2'],['trooper',11,17,own+' Rifle 3']]},{at:4,foes:[['enforcer',28,8,own+' Sergeant'],['mender',29,9,own+' Medic']]}]}},`You wake up in a chair. It's your chair. It's got your name on it, in chalk. Three hundred people are standing in front of it.
      una: Get up, Captain. You've had your go at speaking. Now it's the other bit.`);
   await tell($,`They run. They run as far as the ice, and they stop, because Eskil's down there with Bertha.
-    "THE COUNCIL APOLOGIZES," says Bertha, "FOR ANY INCONVENIENCE."`);if($.S.level<15)await $.level(15)}},
+    "THE COUNCIL APOLOGIZES," says Bertha, "FOR ANY INCONVENIENCE."`);await $.level(Math.min(15,$.S.level+1))}},
 {f:'tn-lamp',id:'lamp',at:['skerry',14,5,'A dark window'],who:[['nils',15,6,-2.4],['cass',13,7,2]],goal:'It\'s late, and it\'s over. There\'s something odd about the Speaker\'s window.',run:async $=>{await $.ui.fx?.('lamps',1);await tell($,`It's snowing: the soft sort. There's a lamp in every window in Skerry.
     All but one.
     nils: She's put it out. Una's put her lamp out.
@@ -233,20 +233,15 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       It takes about four seconds. It's a small mitten, and it's got a boiled egg in it.
       nils: You can have half.`,{set:'tn-egg',like:['cass',1]}],
     watch:['Stand and watch.',`You think you'll remember it. You think it might be the sort of thing that you get out, and look at.`]});$.goal('Say goodbye to Skerry, and lift off from the Spare Berth.')}},
-{f:'tn-done',id:'tnleave',at:['ship',22,7,'Lift off'],goal:'The Spare Berth is ready. There\'s one more place to go.',run:async $=>{if(!await goodbye($,'tn-done','to Tern'))return false;$.set('tn-over');await tell($,`Cass has got his bag. It's a very small bag.
+{f:'tn-done',id:'tnleave',at:['ship',22,7,'Lift off'],goal:'The Spare Berth is ready.',run:async $=>{$.set('tn-over');await tell($,`Cass has got his bag. It's a very small bag.
     cass: I've left the tapes running, sir. And Lotte's coming up on Sundays, and Birk's doing the log. He can't spell. I said it didn't matter.
     cass: I hung the coat back up. It isn't empty. It's just… It's covered.`,
     `cass: Una says I'm to tell you, sir. There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
     cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought that nobody saw.
     caldis!: She'll have gone without, you know. She always… They always do, that sort.
     He's drying the same cup. He's been drying it for some time.`,
-    f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`,
-    `ledger: Four parts. I have laid them over one another. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is a very old one: monks used it.
-    tomas: Monks?
-    ledger: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
-    juno: That's Brendan's Rest. That's the hospice. They take anybody.`);
-  $.goal('Brendan’s Rest. There’s a bell on the radio, in the cockpit.');
-  await $.ui.end?.(summary($),{title:'Tern',text:'Four parts of the letter, and no way to read it. Six hundred and eleven people have had their supper.',note:'Next is Brendan’s Rest.'})}});
+    f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`);
+  const{finish}=await import('./chart.js');await finish($,'tn',summary($),{title:'Tern',text:Count(parts($.S))+' parts of the letter. Six hundred and eleven people have had their supper.'})}});
 export function summary($){const x=k=>f($,k),o=[];o.push(x('tn-earth')?'Tern signed the Common Air again, as an equal. It’s in big letters.':x('tn-league')?'Tern joined Landfall, and is making it hold its meetings on a Tuesday.':x('tn-trade')?'Halfway needed water and beds. Tern had far too much of both, and was delighted to help.':'Tern ate the oats, and owes nobody anything.');
   o.push(x('una-self')?'Una Thorsen told them herself. You stood next to her.':x('una-told')?'You told Skerry why Una had done it.':'Una Thorsen never said why she’d kept it. Nobody’s asked her.');o.push(x('va-turned')?'The Constancy came for the air, and left sixty tons of dinner.':'Commander Vane reports that Post Eleven has twelve men.');
   o.push(x('co-neve')?'Neve told Cass about Corrigan Station herself.':x('co-lie')?'You lied to Cass about Corrigan Station. He knew.':'You told Cass about Corrigan Station.');if(x('tn-lost'))o.push('Harald Sorley said that he wasn’t hungry.');o.push(x('rask-home')?'Aksel Rask is home. His mother’s lit the green lamp, and he’s peeling potatoes.':x('rask-gone')?'Aksel Rask walked away, with his lamp.':'Aksel Rask is in the cell at Post Eleven, with the herbs.');
@@ -267,5 +262,5 @@ T.talk('post','cass',9,7,0,'Cass, on watch','cass-gone',chat('tcass','cass: All 
 .talk('thing','una',10,3,0,'Una Thorsen','tn-lamp',chat('tuna2',`una: I was hungry. I'd forgotten what it was called.`,`una: They've asked me to stay on. I said, only if somebody else speaks last. They've asked Gudrun. She cried. Then she told me to sit up.`))
 .talk('post','vane',14,6,-1.5,'Commander Vane',['va-turned','!tn-over'],chat('tvane',`vane: I've had two biscuits. I haven't had a biscuit since I was a lieutenant.`,`vane: I'm writing it up. How do you spell "wheresoever"?`))
 .talk('skerry','eskil',6,10,.8,'Old Eskil','eskil-ok',chat('tesk',`eskil: She's a good girl, Bertha. She did the school run for sixty years. She's never been told that there isn't one.`,`eskil: I'd got a bite, you know. I'd have had it, if you hadn't come. It was this big.`));
-export async function start($){$.set('act2','pp-done','om-done','tn');T.begin($);const c=T.now($);await T.done($,c,c)}
+export async function start($){$.set('act2','tn');$.S.port='tn';T.begin($);const c=T.now($);await T.done($,c,c)}
 export function sample($,base){base($);$.set('act2','pp','pp-in','pp-caldis','pp-done','pp-tell','pp-told','letter-2','cal-trust','drift','om','om-farid','om-hale','sd-done','ls-fight','om-ledger','om-thirteen','om-voice','om-choice','om-off','om-done','letter-3','ho-done','la-done','dg-done','me-pump','su-done','se-done','vi-done','ki-done','bu-done','fl-done','rk-done','ep-done','bo-done','py-done','ra-done','mo-done','la-done');Object.assign($.S,{level:12,place:'ship',x:18,y:7,crew:['juno','tomas','neve'],bench:['caldis','ledger'],money:600});$.muster()}

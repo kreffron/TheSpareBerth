@@ -1,0 +1,30 @@
+// The chart in the cockpit: every world you know how to get to, what you left there, and a button to go.
+import {play} from './sound.js';import {STATE} from '../rules/chart.js';
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+// Where each one sits on the chart (out of 100), how big it is, and what color it’s painted
+const AT={pp:[27,30,8,'liner'],om:[72,24,13,'amber'],tn:[80,66,11,'ice'],br:[36,76,8,'sea'],ac:[55,47,9,'ring'],halfway:[12,56,0]};
+const HUE={amber:['#ffcf7a','#c8741e','#2a1408','#3f6a3a'],ice:['#f4fbff','#9cc8e8','#182c48','#ffffff'],sea:['#b8e0c0','#2f7c86','#0a2434','#e8f0d8']};
+function orb(x,X,Y,r,k,t,dim){x.save();x.globalAlpha=dim?.35:1;
+  if(k==='liner'){x.translate(X,Y);x.rotate(-.25);const g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#fff0c8');g.addColorStop(1,'#a8743a');x.fillStyle=g;x.beginPath();x.ellipse(0,0,r*1.7,r*.42,0,0,7);x.fill();x.fillStyle='#ffe9b0';x.beginPath();x.ellipse(-r*.1,-r*.34,r*.8,r*.34,0,Math.PI,0);x.fill();x.fillStyle='#2a1a10';for(let i=-6;i<=6;i++){x.fillRect(i*r*.22-1,-1,r*.09,r*.12)}x.strokeStyle='#ffd48a88';x.lineWidth=1.2;x.beginPath();x.ellipse(0,0,r*2.4,r*.9,0,0,7);x.stroke()}
+  else if(k==='ring'){x.translate(X,Y);x.rotate(.3);x.lineWidth=r*.34;x.strokeStyle='#9aa8c0';x.beginPath();x.ellipse(0,0,r*1.35,r*.75,0,0,7);x.stroke();x.lineWidth=r*.12;x.strokeStyle='#ffe2a0';x.setLineDash([r*.18,r*.12]);x.beginPath();x.ellipse(0,0,r*1.35,r*.75,0,0,7);x.stroke();x.setLineDash([]);x.lineWidth=r*.1;x.strokeStyle='#7886a0';for(let i=0;i<4;i++){const a=i*Math.PI/4+t*.05;x.beginPath();x.moveTo(-Math.cos(a)*r*1.3,-Math.sin(a)*r*.7);x.lineTo(Math.cos(a)*r*1.3,Math.sin(a)*r*.7);x.stroke()}}
+  else{const c=HUE[k],g=x.createRadialGradient(X-r*.4,Y-r*.45,r*.1,X,Y,r*1.05);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);const h=x.createRadialGradient(X,Y,r*.9,X,Y,r*1.5);h.addColorStop(0,c[1]+'66');h.addColorStop(1,c[1]+'00');x.fillStyle=h;x.beginPath();x.arc(X,Y,r*1.5,0,7);x.fill();x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();
+    // Bands of cloud, or fields, or ice, going slowly round
+    x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();x.globalAlpha*=.3;x.fillStyle=c[3];for(let i=0;i<9;i++){const a=(i*137.5+t*(4+i%3))%360/360*4-2,b=Math.sin(i*2.3)*.8;x.beginPath();x.ellipse(X+a*r,Y+b*r,r*(.3+(i%4)*.14),r*(.05+(i%3)*.04),.12,0,7);x.fill()}x.globalAlpha=dim?.35:1;const s=x.createLinearGradient(X-r,Y-r,X+r,Y+r);s.addColorStop(.45,'#0000');s.addColorStop(1,'#000c');x.fillStyle=s;x.fillRect(X-r,Y-r,r*2,r*2);x.restore()}
+  x.restore()}
+export function chart(list,at){return new Promise(done=>{const P=$('pause');P.hidden=false;P.innerHTML='';P.classList.add('starmap');let raf=0,pick=list.find(q=>q.here)?.id||(list.find(q=>q.main)||list[0]).id;
+  const box=el('div','box'),nav=el('nav'),body=el('div','body'),map=el('div','sky'),cv=el('canvas'),info=el('div','about');const shut=k=>{cancelAnimationFrame(raf);P.hidden=true;P.classList.remove('starmap');done(k)};
+  const x_=el('button','x','Close');x_.onclick=()=>{play('click');shut(null)};nav.append(el('b','ttl','The chart'),x_);cv.setAttribute('aria-hidden','true');map.append(cv);const N={};
+  for(const q of list){const[X,Y]=AT[q.id],b=el('button','world '+q.state+(q.here?' here':''));b.style.left=X+'%';b.style.top=Y+'%';b.dataset.id=q.id;b.append(el('b','',q.name),el('small','',q.here?'You’re here':STATE[q.state]));b.onclick=()=>{play('select');pick=q.id;show()};map.append(b);N[q.id]=b}
+  const show=()=>{for(const k in N)N[k].setAttribute('aria-pressed',k===pick);const q=list.find(z=>z.id===pick);info.innerHTML='';const h=el('h2','',q.name);h.append(el('small','',q.here?'You’re here':STATE[q.state]));info.append(h,el('p','',q.note));
+    if(q.left.length){const p=el('p','left');p.append(el('b','','Not finished: '),q.left.join(', ')+'.');info.append(p)}
+    const go=el('button','all',q.here?'This is where you are':q.shut?'Not yet':'Go there');go.disabled=q.here||q.shut;go.dataset.id='go';go.onclick=()=>{play('confirm');shut(q.id)};info.append(go)};
+  body.append(map,info);box.append(nav,body);P.append(box);show();
+  const stars=Array.from({length:150},(_,i)=>[(i*61.803)%100,(i*38.196+i*i*.37)%100,(i%7===0?1.5:.8),(i*13)%10]);
+  const draw=ms=>{raf=requestAnimationFrame(draw);const w=map.clientWidth,h=map.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);const R=Math.min(w,h*1.35)*.0062;for(const k in N)N[k].style.height=2*(AT[k][2]*R*(k==='pp'||k==='ac'?.8:1)+38)+'px'}
+    const x=cv.getContext('2d'),t=ms/1000,m=Math.min(w,h*1.35);x.setTransform(d,0,0,d,0,0);x.fillStyle='#050b16';x.fillRect(0,0,w,h);for(const[a,b,c]of[[30,30,'#1a3a5a'],[75,60,'#3a2048'],[45,85,'#123a40']]){const g=x.createRadialGradient(a*w/100,b*h/100,0,a*w/100,b*h/100,m*.5);g.addColorStop(0,c+'aa');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,w,h)}
+    for(const[a,b,r,p]of stars){x.globalAlpha=.35+.35*Math.sin(t*.7+p);x.fillStyle='#dff';x.beginPath();x.arc(a*w/100,b*h/100,r,0,7);x.fill()}x.globalAlpha=1;
+    // The lanes, and the way you’d go
+    const from=AT[at]||AT.halfway,to=AT[pick],px=q=>[q[0]*w/100,q[1]*h/100];x.lineWidth=1;x.strokeStyle='#52d8ca33';for(const q of list){const[a,b]=px(from),[c,e]=px(AT[q.id]);x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke()}
+    if(pick!==at){const[a,b]=px(from),[c,e]=px(to);x.setLineDash([7,7]);x.lineDashOffset=-t*14;x.lineWidth=2;x.strokeStyle='#ffc45a';x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke();x.setLineDash([])}
+    if(!AT[at]||at==='halfway'){const[a,b]=px(AT.halfway);x.fillStyle='#9fb';x.beginPath();x.arc(a,b,3,0,7);x.fill();x.font='600 12px "Chakra Petch",sans-serif';x.fillText('Halfway',a+8,b+4)}
+    for(const q of list){const[X,Y,r,k]=AT[q.id];orb(x,X*w/100,Y*h/100,r/100*m*.62,k,t,q.shut);if(q.id===pick){x.strokeStyle='#ffc45a';x.lineWidth=2;x.beginPath();x.arc(X*w/100,Y*h/100,r/100*m*.62*1.7+Math.sin(t*3)*2,0,7);x.stroke()}}};raf=requestAnimationFrame(draw)})}

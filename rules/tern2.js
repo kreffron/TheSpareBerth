@@ -91,7 +91,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    The wind's dropped. There's a wall of ice, and it's blue, and it's as high as a church. And there's a mast coming out of the top of it.
    eskil: That's the *Intent*. Everybody knows that. She came down four years back, in the dark.
    He stops.
-   eskil: Ah. No. I wasn't to say that. Una asked us, the four of us that saw. I'm a silly old man, and I'm cold, and you can forget that.`);$.set('eskil-ok');if($.S.level<13)await $.level(13)}},
+   eskil: Ah. No. I wasn't to say that. Una asked us, the four of us that saw. I'm a silly old man, and I'm cold, and you can forget that.`);$.set('eskil-ok');await $.level(Math.min(15,$.S.level+1))}},
 {f:'tn-hulk',goal:'There\'s a ship in the ice, and nobody\'s supposed to mention it. Go aboard the Good Intent.',parts:[
   {f:'hu-log',at:['hulk',24,4,'The bridge log'],run:async $=>tell($,`intent: Good Intent, out of Secunda, Protectorate relief. Four hundred tons, grain, seed, medicine. For Tern. We know they've left us. The Resident says they're to have it anyway. Nobody's refused.
     intent: We've been told to put on our lights, so that they can see that we're friendly.

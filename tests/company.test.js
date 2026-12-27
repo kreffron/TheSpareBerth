@@ -15,7 +15,7 @@ import {soFar} from '../rules/record.js';
 test('the story so far says something true at every stage',()=>{const{$}=mk();$.S.flags=new Set();assert.deepEqual(soFar($),[]);let n=0;for(const k of['fireout','dockdone','act1-done','act2','pp-done','om-done','tn-done','br-done','ac-done','ch','chi-done']){$.set(k);const l=soFar($);assert.ok(l.length>=n);n=l.length;for(const t of l)assert.ok(!/undefined|false|\*|  /.test(t),t)}assert.equal(n,8)});
 import {tell,choose} from '../rules/kit.js';
 test('one old debt, from the first minute to the last',async()=>{const{$,said}=mk({ask:(p,l)=>l.at(-1)});$.S.place='ship';const at=()=>{const o={};C.aboard($,(id,x,y,l,f)=>o[id]=f,tell,choose);return o};await at().drawer($);assert.ok($.has('debt-1')&&said.some(l=>/BILL OF SALE/.test(l[1])));assert.ok(!at().drawer);$.set('br-done');$.S.crew=['juno','moru'];await at().drawer($);assert.ok($.has('debt-moru')&&said.some(l=>l[0]==='moru'&&/Pascoe/.test(l[1])));assert.ok(!at().drawer)});
-test('if the one who asks stayed aboard, you ask it, and nobody else’s glasses come off',async()=>{const{$,said}=mk();$.S.place='town';$.S.crew=['juno'];$.S.bench=['neve','tomas'];$.muster();$.S.flags.add('cass-in');await tell($,`neve: Who are they?
+test('if the one who asks stayed aboard, you ask it, and nobody else’s glasses come off',async()=>{const{$,said}=mk();$.S.place='town';$.S.crew=['juno'];$.S.bench=['neve','tomas'];$.muster();$.S.port='tn';$.S.flags.add('act2').add('pp').add('cass-in');await tell($,`neve: Who are they?
  una: Friends.
  tomas: Good.
  He takes off his glasses.

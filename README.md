@@ -10,6 +10,9 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `rules/kit.js` is a small engine for writing a world as a list of chapters: who stands where, what comes next, and conversation written the way it's spoken. `tern.js` to `tern6.js` and `rest.js` to `rest6.js` use it, and `worlds.js` puts the worlds in order.
 - `rules/ring.js` to `ring3.js` are Secunda, `chicago.js` and `chicago2.js` are Chicago. `game/ring.js` builds both, and `game/play3.js` holds their two small games: landing ships from one chair, and hitting a rolled-up sock across Union Station.
 - `rules/powers.js` is Mr. Oyelaran's story, told across all six places. `echoes.js` is the five powers' visits, the choices that come back to you, and each world's sign about air. `standing.js` says how a power feels about you.
+- `rules/leave.js` knows where the ship is and which worlds are finished, `chart.js` is the planet map (`game/chart.js` draws it), and `back.js` is what each world is like when you go back. The first three worlds of Act 2 can be done in any order, and left halfway. Levels follow how many you've finished, not which.
+- `rules/talks.js` is life aboard: the pot of tea and who's got something on their mind, each companion's past, the suppers, and the cat.
+- `rules/ring4.js` and `chicago3.js` are the later side missions of Act 3.
 - `rules/bonds.js` is what friendship with each companion is worth, `hearts.js` their private talks, vows, partings and letters home, and `record.js` the decisions the journal remembers.
 - `rules/kit.js` is the small kit that Tern and Brendan's Rest are written with; `worlds.js` lists the places built that way.
 - `rules/games.js`, `race.js` and `play.js` with `game/parlor.js` and `game/race.js` are the mini games: cards, slots and the Orrery aboard the liner, punt racing on Ombra, ice yachts on Tern, and change ringing on Brendan's Rest (`bells.js` in both folders).
@@ -27,6 +30,8 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `assets/` compressed models, animations (`moves.json`) and audio. The troop dropship and battle cruiser are ready but not used yet.
 - `tests/` `npm test` checks the rules and has about 280 pretend players finish Act 1, and estimates how long it takes. `npm run sim` replays the balance fights. `npm run classes` compares the eight classes.
 - `tools/` scripts that compressed the models, moved the animations onto the character skeletons and play the game in a test browser. Their paths point at the original downloads.
+
+`tools/pack.mjs` makes the copy that's played from a link, with all of the code in one file.
 
 Run it with any local web server from this folder, for example `npx serve`, then open the page.
 
@@ -77,4 +82,5 @@ The game shows these from the main menu and rolls them at the end. The list it u
 - Sci-fi ambience SFX by Fun Gi Development, CC0.
 - Dark Sci-Fi Audio Pack by SRG774, CC0.
 - All the named characters, the crowds, the company guards, the masked soldiers, the Echo and the six captains (the `p-` files) were made with Meshy (https://www.meshy.ai). A badge on the male captain's armor was painted out because it looked like a film studio's emblem. `tools/opt6.mjs` compresses a Meshy character for the game.
+- Added in 1.19: `assets/round.glb` (furniture, food stalls, trams and tents, from Quaternius's Ultimate House Interior, Sushi Restaurant Kit, Public Transport and Survival packs), `beasts.glb` (Ultimate Animated Animals and Animated Animals Vol. 2), `fleet.glb` (Ultimate Spaceships) and the bags in `held.glb` (Ultimate RPG Items), all CC0; `art.glb` and `radio.glb` by Poly Haven, CC0. `tools/maps.mjs`, `beasts.mjs`, `ships.mjs` and `loot.mjs` build them. Their sounds and four new tunes are listed in the game's credits.
 - This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.

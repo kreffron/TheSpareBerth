@@ -2,7 +2,7 @@
 // what can be walked up to, what the journal says and where the marker points.
 //   chapter  {f:'flag', at:[place,x,y,label], who:[[id,x,y,turn]], goal:'…', run($)}        run may return false: “not yet”.
 //   gather   {f:'flag', goal, parts:[{f,at,who,run}], need:n, meet:[place,x,y,`on the way there`], run($)}                        any order, then run.
-import {EXTRA} from './guide.js';
+import {EXTRA} from './guide.js';import {stranger,together} from './leave.js';
 export {known,famous,top} from './character.js';
 const has=($,k)=>!k||[k].flat().every(x=>x[0]==='!'?!$.has(x.slice(1)):$.has(x));
 export const ok=($,w)=>typeof w==='function'?!!w($):has($,w);
@@ -22,13 +22,15 @@ export class World{
   step($,id){const S=this.sides[id];if(!S||!this.open($)||$.S.quests?.[id]?.d)return null;if(!$.S.quests?.[id]&&!ok($,S.when))return null;const s=this.left($,S);return s&&(!s.wait||ok($,s.wait))?s:null}
   // if: some people never see this step. wait: everybody does, but not yet.
   left($,S){return S.steps.find(s=>!$.has(s.f)&&(!s.if||ok($,s.if)))||null}
-  live($,c){if(!c)return[];if(!c.parts)return[c];return c.parts.filter(p=>!$.has(p.f)&&(!p.if||ok($,p.if)))}
+  live($,c){if(!c)return[];if(!c.parts)return[c];const l=c.parts.filter(p=>!$.has(p.f)&&(!p.if||ok($,p.if)));if(l.length||$.has(c.f))return l;
+    // Every part done, but what comes after them was cut short (a game closed in the middle of a fight): the last one brings it on again
+    const last=c.parts.filter(p=>p.at&&(!p.if||ok($,p.if))).at(-1);return last?[last]:[]}
   aim($){const c=this.now($);return this.live($,c).map(p=>[p.at[0],p.id||p.f])}
   begin($){const c=this.now($);if(c?.goal)$.goal(curl(c.goal))}
-  async done($,c,p){if(await p.run?.($)===false)return;$.set(p.f);if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99))return $.ui.refresh?.();if(c.meet&&$.S.place!==c.meet[0]){await tell($,c.meet[3]);await $.move(...c.meet.slice(0,3))}if(await c.run?.($)===false)return;$.set(c.f)}if(this.story.includes(c))this.begin($);await $.ui.refresh?.()}
-  async sideDone($,id,c,p){const S=this.sides[id],T=this.titles[id];if(await p.run?.($)===false)return;$.set(p.f);
-    if(c!==p){const left=this.live($,c).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99)){if(!$.S.quests?.[id])$.quest(id,curl(T),curl(c.goal||c.text||''));return $.ui.refresh?.()}if(await c.run?.($)===false)return;$.set(c.f)}
-    const more=this.left($,S);const txt=typeof c.text==='function'?c.text($):c.text;$.quest(id,curl(T),curl(txt),!more);await $.ui.refresh?.()}
+  async done($,c,p){if(!(c!==p&&$.has(p.f))&&await p.run?.($)===false)return;$.set(p.f);if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99))return $.ui.refresh?.();if(c.meet&&$.S.place!==c.meet[0]){await tell($,c.meet[3]);await $.move(...c.meet.slice(0,3))}if(await c.run?.($)===false)return;$.set(c.f)}if(this.story.includes(c))this.begin($);await $.ui.refresh?.()}
+  async sideDone($,id,c,p){const S=this.sides[id],T=this.titles[id];if(!(c!==p&&$.has(p.f))&&await p.run?.($)===false)return;$.set(p.f);
+    if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99)){if(!$.S.quests?.[id])$.quest(id,curl(T),curl(c.goal||c.text||''));return $.ui.refresh?.()}if(await c.run?.($)===false)return;$.set(c.f)}
+    const more=this.left($,S);const txt=(typeof c.text==='function'?c.text($):c.text)||c.goal||$.S.quests?.[id]?.s||'';$.quest(id,curl(T),curl(txt),!more);await $.ui.refresh?.()}
   active($){return Object.keys(this.sides).map(id=>[id,this.step($,id)]).filter(q=>q[1])}
   people($,place){if(!this.open($))return[];const o=[],add=(id,x,y,turn)=>{id=frankie($,id);if(!$.S.crew.includes(id)&&!o.some(q=>q.id===id))o.push({id,x,y,turn:turn||0})};
     const c=this.now($);for(const p of[...(c?.who?[c]:[]),...this.live($,c)])for(const[id,x,y,t,w]of p.who||[])if((w||p.at?.[0]||c.at?.[0])===place)add(id,x,y,t);
@@ -52,15 +54,17 @@ export const frankie=($,id)=>id==='frankie'&&$.has('fr-b')?'frankm':id;
 export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’').replace(/\.\.\./g,'…')}
 export const script=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^([a-z][a-z0-9]*|@)(!?): (.*)$/);return m?[m[1],curl(m[3]),m[2]]:['',curl(l)]});
 // Companions only speak if they came. Aboard the ship, everybody’s in earshot.
-const LATE={cass:'cass-in',moru:'moru-in'},BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];
-const here=($,w)=>!BAND.includes(w)||LATE[w]&&!$.has(LATE[w])||$.S.crew.includes(w)||$.S.place==='ship'&&($.S.bench||[]).includes(w)||!!$.ui.here?.(w);
+const BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];
+// Anybody who hasn’t joined you is only ever met at home; on the liner, the first three are always all there
+const here=($,w)=>{if(!BAND.includes(w))return true;if(stranger($.S,w))return false;const S=$.S;return S.crew.includes(w)||!(S.bench||[]).includes(w)||S.place==='ship'||together(S,w)||!!$.ui.here?.(w)};
+const up=($,l)=>l[2]?!stranger($.S,l[0]):here($,l[0]);
 // If the one who’d have asked stayed aboard, then you ask it yourself, so that nobody’s left answering a question that nobody put
 const MINE=/would you like me|\bfor me\?|^May I (?!be)|^Lefty/i;
-export const standIn=($,l,at)=>{const q=l[at],n=l[at+1];return !q[2]&&BAND.includes(q[0])&&!here($,q[0])&&n&&n[0]&&n[0]!==q[0]&&n[0]!=='you'&&(n[2]||here($,n[0]))&&/\?["”*…]*$/.test(q[1])&&!MINE.test(q[1])};
+export const standIn=($,l,at)=>{const q=l[at],n=l[at+1];return BAND.includes(q[0])&&!up($,q)&&n&&n[0]&&n[0]!==q[0]&&n[0]!=='you'&&up($,n)&&/\?["”*…]*$/.test(q[1])&&!MINE.test(q[1])};
 // “He takes off his glasses” is about whoever’s just spoken. If they aren’t here, then nor are the glasses
 const HE=['tomas','caldis','cass'],SHE=['juno','neve','moru'];
-export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&!p[2]&&BAND.includes(p[0])&&!here($,p[0])&&(HE.includes(p[0])&&/^(He|His)\b/.test(l[at][1])||SHE.includes(p[0])&&/^(She|Her)\b/.test(l[at][1]))};
-export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&(l[2]||here($,l[0]))).map(l=>[l[0]&&l[2]?l[0]+'!':frankie($,l[0]),l[1]]));
+export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&BAND.includes(p[0])&&!up($,p)&&(HE.includes(p[0])&&/^(He|His)\b/.test(l[at][1])||SHE.includes(p[0])&&/^(She|Her)\b/.test(l[at][1]))};
+export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&up($,l)).map(l=>[l[0]&&l[2]?l[0]+'!':frankie($,l[0]),l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
   if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply)await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}

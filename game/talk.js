@@ -2,14 +2,17 @@
 import * as V from './view.js';
 import {SKILL_NAME} from '../rules/talk.js';
 import {set as SET} from './settings.js';
-import {play,speak,hush,loudness,speaking as busyTalking} from './sound.js';
+import {play,music,crowd,speak,hush,loudness,speaking as busyTalking} from './sound.js';
 const $=id=>document.getElementById(id);let next=null,cast=()=>null,names=()=>'',last=null,open=false;
 export const setCast=(f,n)=>{cast=f;names=n};
 const tall=()=>innerWidth<innerHeight;
 // Look afresh: somebody has moved
 export const forget=()=>{last=null};
 function show(){if(open)return;open=true;$('tip').hidden=true;$('talk').hidden=false;$('hud').hidden=true;$('cam').classList.add('hush');V.tagsOn(false)}
-export function close(){turn++;for(const f of[...posed])rise(f);hush();quiet();V.attend(null);open=false;last=null;$('talk').hidden=true;$('cam').classList.remove('hush')}
+let theirs=0,mood=null;
+// A quiet scene can have a tune to itself. It goes back to the room’s own when the talking stops
+export const tune=k=>{if(k!==mood){mood=k;music(k)}};
+export function close(){turn++;theirs=0;if(mood){mood=null;music('calm')}for(const f of[...posed])rise(f);hush();quiet();V.attend(null);open=false;last=null;$('talk').hidden=true;$('cam').classList.remove('hush')}
 export const active=()=>open;
 // Everything said lately, for anyone who tapped too fast
 export const said=[];
@@ -55,7 +58,7 @@ async function perform(t,mine){const me=++turn,R=room(),can=f=>f&&f.rig!=='bot'&
     if(d.clip==='chair'){sitOn(f);if(f.sat&&d.who!=='you'){last=null;focus(d.who)}continue}if(d.hold){pose(f,d.clip);if(d.who!=='you'&&/kneel|pray|floor/.test(d.clip)){last=null;focus(d.who)}continue}
     const pair=PAIR[d.clip],b=pair&&V.fig(cast(d.who==='you'?spoke.any:'you'));if(pair&&can(b)&&b!==f){together(f,b,pair[0],pair[1]);if(pair[2])once(b,pair[2]==='shake'?'shake2':pair[2])}
     const s=once(f,d.clip);await V.wait(s*1000)}}
-export async function line(w,t,radio){show();if(w&&w!=='you'){const g=sex(w);if(g)spoke[g]=w;spoke.any=w}turn++;if(!w){const at=turn;setTimeout(()=>{if(open&&turn===at)perform(t)},0)}if(!w&&!last&&about&&cast(about))focus(about);const f=w?focus(w):null,u=w&&cast(w);if(w&&w!=='@')V.attend(f,f&&u!==cast('you')?V.fig(cast('you')):null);if(f&&f.rig!=='bot'&&!f.lying&&!f.ghost&&!f.sat){if(f.posed&&/weep|swing|clap/.test(f.posed))rise(f);const g=f.posed?null:gesture(w,t);if(!g)f.idle();else if(g==='talk')f.go(chat(w,t),{fade:.3});else once(f,g,t.length>50?'talk':null)}else if(f?.ghost)f.go('talk');voice(f,w,t,radio);said.push([w?names(w):'',t.replaceAll('*','')]);if(said.length>80)said.shift();$('face').hidden=!u;if(u)$('face').style.backgroundImage=`url(${V.face(u)})`;$('speaker').textContent=w?names(w)+(radio?' · by radio':''):'';spell($('words'),t);$('words').className=w&&names(w)?'':'told';$('picks').innerHTML='';$('roll').textContent='';$('next').hidden=false;if(f?.ghost){const g=f.ghost,k=setInterval(()=>g.want[1]=Math.random()*(near>3?.95:.45),110);setTimeout(()=>{clearInterval(k);g.want[1]=near>3?.6:.05},t.length*46)}if(window.robot)return;await press(SET.auto&&(w?t.length*62+900:t.length*52+1400));hush();quiet();if(f)f.idle()}
+export async function line(w,t,radio){show();if(!w)crowd(t);else if(/^frank/.test(w)&&++theirs===3)tune('unsaid');if(w&&w!=='you'){const g=sex(w);if(g)spoke[g]=w;spoke.any=w}turn++;if(!w){const at=turn;setTimeout(()=>{if(open&&turn===at)perform(t)},0)}if(!w&&!last&&about&&cast(about))focus(about);const f=w?focus(w):null,u=w&&cast(w);if(w&&w!=='@')V.attend(f,f&&u!==cast('you')?V.fig(cast('you')):null);if(f&&f.rig!=='bot'&&!f.lying&&!f.ghost&&!f.sat){if(f.posed&&/weep|swing|clap/.test(f.posed))rise(f);const g=f.posed?null:gesture(w,t);if(!g)f.idle();else if(g==='talk')f.go(chat(w,t),{fade:.3});else once(f,g,t.length>50?'talk':null)}else if(f?.ghost)f.go('talk');voice(f,w,t,radio);said.push([w?names(w):'',t.replaceAll('*','')]);if(said.length>80)said.shift();$('face').hidden=!u;if(u)$('face').style.backgroundImage=`url(${V.face(u)})`;$('speaker').textContent=w?names(w)+(radio?' · by radio':''):'';spell($('words'),t);$('words').className=w&&names(w)?'':'told';$('picks').innerHTML='';$('roll').textContent='';$('next').hidden=false;if(f?.ghost){const g=f.ghost,k=setInterval(()=>g.want[1]=Math.random()*(near>3?.95:.45),110);setTimeout(()=>{clearInterval(k);g.want[1]=near>3?.6:.05},t.length*46)}if(window.robot)return;await press(SET.auto&&(w?t.length*62+900:t.length*52+1400));hush();quiet();if(f)f.idle()}
 // Things you do yourself, unless you’ve asked for dice
 const handy=o=>(o.creep||o.lock||o.hack)&&SET.hands!==false&&!(window.quick&&!window.handy);
 export function ask(prompt,list,note=''){show();if(!last)focus('you');$('next').hidden=true;$('face').hidden=true;$('speaker').textContent='';spell($('words'),prompt);$('words').className='';$('roll').textContent=note;$('picks').innerHTML='';

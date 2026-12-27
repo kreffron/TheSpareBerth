@@ -1,6 +1,6 @@
 // Brendan’s Rest, the last of it: who comes to the Door at night, the sixty-fourth change, and what becomes of a very good hinge.
 import {title} from './character.js';
-import {tell,choose,chat,crew,aboard,known} from './kit.js';import {goodbye} from './leave.js';
+import {tell,choose,chat,crew,aboard,known} from './kit.js';
 import {must} from './perpetua.js';
 import {battle} from './tern2.js';
 import {B} from './rest.js';import './rest2.js';
@@ -216,7 +216,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
     hungry:['"Are you hungry?"',`moru!: No. I am not.
      She says it with great surprise. She puts her hand on her middle, as though somebody might have moved it.
      moru!: Sixty years.`,{set:'mo-full',like:['moru',2]}]});$.goal('Say goodbye to Brendan\'s Rest, and lift off from the Spare Berth.')}},
-{f:'br-done',id:'brleave',at:['ship',22,7,'Lift off'],goal:'There\'s a second page, and Maren Achterberg has got it. The Spare Berth is ready.',run:async $=>{if(!await goodbye($,'br-done','to Brendan’s Rest'))return false;
+{f:'br-done',id:'brleave',at:['ship',22,7,'Lift off'],goal:'There\'s a second page, and Maren Achterberg has got it. The Spare Berth is ready.',run:async $=>{
   await tell($,`ita: *Spare Berth*, this is Brendan's Rest. You've left a bucket.
    ita: You'll have noticed it's got dark. There are nine lanes gone since this morning. They've read your letter on every world that's got a radio, and nobody's rioted. They're all ringing one another up.
    ita: But there's a fleet, at Secunda. It's the last one. She's called it in. She's sitting in the middle of it with the door shut. I'd say she's frightened out of her wits.
@@ -228,8 +228,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    Nine cabins. Eleven plates. Ledger says that he'll need a new page.`);
   await tell($,`There's Earth's light, out past everything. It left there a hundred and fifty years ago. It's very small, and it's quite steady.
    And behind you, on the hour, there's a bell.`);
-  $.goal('Secunda. It’s on the chart, in the cockpit.');
-  await $.ui.end?.(summary($),{title:'Brendan’s Rest',text:'Page one of two. Every world in the Hyades has heard it. That’s the end of Act 2.',note:'Act 3 begins on the Spare Berth: look at the chart, in the cockpit.'})}});
+  const{finish}=await import('./chart.js');await finish($,'br',summary($),{title:'Brendan’s Rest',text:'Page one of two. Every world in the Hyades has heard it. That’s the end of Act 2.'})}});
 export function summary($){const x=k=>f($,k),o=[`From here to Kestrel, they call you “${title($.S)}.”`];o.push(x('me-tents')&&!x('me-land')?'The Second Wind camped on the strand, with the lamps lit.':x('me-swap')?'Sixty people who’d been well for weeks went home, and made room.':'The Second Wind’s three hundred and twelve were let in. All of them.');
   o.push('Moru took the Door off its hinge.',x('be-both')?'Moru and Rosalind Tovar rang the Amity’s bell together.':'The Amity’s bell was rung.','Commander Sable is Ilune. She takes milk.',x('ct-trust')?'Caldis told you everything. You’d have invited her.':'Caldis told you what he’d done. You didn’t make it easy.');if(x('le-tell'))o.push('The letter’s read out every hour, after the bell.');o.push('Arthur Abernathy carried a goat for two miles.');
   for(const k in $.S.quests)if($.S.quests[k].d&&B.titles[k])o.push($.S.quests[k].s);return o}
@@ -247,5 +246,5 @@ B.talk('stair','colm',14,8,-1.5,'Colm',['br-land','!br-hail'],chat('bcolm',`colm
 .talk('wards','pilar',18,8,-1.5,'Pilar',['br-stand'],chat('bpil',`pilar: He left me his window. In his will. He'd got a will. It's just the window.`,`pilar: Fintan says they'll go by the summer. I've told him, I'd rather have wheels.`))
 .talk('causeway','ros',30,6,0,'Captain Tovar',['br-cause','!br-stand'],chat('bros',`ros: She's a good ship. She was. She got us here on one engine and a scarf.`))
 .stand('wards','nurse',18,7,1);
-export async function start($){$.set('br');B.begin($);const c=B.now($);await B.done($,c,c)}
+export async function start($){$.set('br');$.S.port='br';B.begin($);const c=B.now($);await B.done($,c,c)}
 export function sample($,base,prior){prior($,base);$.set('tn','cass-in','tn-done','tn-over','tn-trade','una-self','co-neve','co-wept','va-turned','rask-home','letter-4','sab-room','sr-book','sab-glove');Object.assign($.S,{level:15,place:'ship',x:18,y:7,crew:['juno','tomas','cass'],bench:['neve','caldis','ledger'],money:900});$.S.likes={juno:12,tomas:12,neve:12,caldis:5,ledger:5,cass:5};$.muster()}

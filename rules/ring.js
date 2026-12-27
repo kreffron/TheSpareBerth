@@ -249,6 +249,6 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      He shuts his eyes. It's the happiest you've ever seen a man look, with a ceiling on him.
      fintan: Now I could do an hour.`,{like:['neve',2]}]});
   await tell($,`There's a hatch, with grass round the edge of it.`);if($.S.level<19)await $.level(19)}});
-export async function start($){$.set('ac');S3.begin($);const c=S3.now($);await S3.done($,c,c)}
+export async function start($){$.set('ac');$.S.port='ac';S3.begin($);const c=S3.now($);await S3.done($,c,c)}
 // A captain fresh from Brendan’s Rest, for anyone who hasn’t a save
 export function sample($,base,rest){rest($,base);$.set('br','br-done','moru-in','me-land','mo-door','le-tell','ct-trust','letter-whole');Object.assign($.S,{level:18,place:'ship',x:18,y:7,crew:['juno','moru','cass'],bench:['tomas','neve','caldis','ledger'],money:1400});$.S.likes={juno:14,tomas:13,neve:13,caldis:8,ledger:7,cass:8,moru:7};$.muster()}

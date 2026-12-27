@@ -223,21 +223,24 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   else await tell($,`It's a colonel. He's got a good gray coat on, and a mask with no eyes in it. He's got forty of the masked, and he's got Dray's own guards with him as well.
    "The vote is void," he says. "There must be someone in charge. We'll cut the lane, and we'll keep the ring, and we shall see who's hungry by Monday."
    slade: I didn't order that. Colonel! I didn't order that!
-   "No, sir," says the colonel. "Nobody did."`);
+   "No, sir," says the colonel. "Nobody did."`,f($,'uc-stop')?`There's a cough, from the back. "Have we got the slip, sir? Only there's always been a slip."
+   The colonel pats his pockets. He does it for longer than he'd like.
+   "Well, I'm not doing it without a slip," says the cough. You hear a good many boots, going quietly back down the stairs.`:`He's got a slip of paper. He holds it up, so that everybody can see the stamp. It says CUT FINAL LANE. It's got Slade's name on it.
+   slade: That's not… I was doing the *forks!*`);
   await choose($,'The torch is already on the wire. It\'s going from white to red.',{run:['Go straight at them.',`You haven't got a plan. It's quite restful.`,{like:['juno',2]}],
     three:['"I\'m going to count to three."',`You say one.
      It's got about, you see. It's been to six worlds, and it's got a bit bigger on each of them.
      You haven't said two yet, and there are four of them sitting on the floor with their hands on their heads.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'cu-half',like:['juno',2]}],
     talk:['"Look up. Look at what you\'re cutting."','',{skill:'persuasion',dc:23,win:`They look. You can't not. There's a small blue ball, right out at the end of the wire. It's got a light on, on one side of it.
      Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`They look. It's very pretty. It doesn't make any difference.`,won:'cu-half'}]});
-  const s=f($,'cu-half')?.6:.68;
+  const s=(f($,'cu-half')?.6:.68)-(!w&&f($,'uc-stop')?.05:0);
   await battle($,w?[['enforcer',21,8,'Landfall Captain Voll'],['raider',20,4,'Landfall Hauler 1'],['raider',22,12,'Landfall Hauler 2'],['trooper',23,6,'Landfall Rifle 1'],['trooper',19,13,'Landfall Rifle 2'],['burner',22,4,'Landfall Welder'],['mender',24,10,'Landfall Medic']]:[['rogue',21,8,'Masked Colonel'],['enforcer',20,4,'Masked Breaker'],['trooper',22,12,'Masked Trooper 1'],['trooper',23,6,'Masked Trooper 2'],['gunner',19,13,'Masked Gunner'],['spotter',22,4,'Masked Spotter'],['mender',24,10,'Masked Medic']],
    {scale:s,goal:{type:'guard',ward:['trooper',14,10,'Wilf','wilf'],text:'Get them away from the wire. Wilf\'s holding it together with his hands.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`You wake up, and it's humming. Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
   if(w)await tell($,`Voll's sitting against the wall. Rask has come in. He doesn't say anything. He sits down next to him.
    rask: What was she called?
    voll: …Freya.
    rask: Tell me about her.`);else await tell($,`The mask's come off. He's only a man. He looks round for somebody to salute.
-   slade: Colonel, I think that you'd better sit down. There's a queue for the washing-up.`);
+   slade: Colonel, I think that you'd better sit down. There's a queue for the washing-up.`);if(f($,'qt-done'))await tell($,`It's quiet enough to hear the Mile from down here. Somebody's got the five chairs out again. The first fiddle's rushing.`);
   await tell($,`tomas: It's holding. Just. But it won't hold from here. It wants somebody at the other end.
    tomas: Captain. It'll take one ship. It'll take her there, and I don't know if it'll take her back.
    Nobody's looking at you. They've all started picking up their bags.`);if($.S.level<20)await $.level(20)}},
@@ -259,7 +262,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    ledger: I should like to note, for the log, that this ship was built to carry cabbages.
    There's a small blue star, dead ahead. It gets bigger.
    It goes on getting bigger, for eleven days.`);
-  $.set('ac-done','ch');await $.ui.fx?.('fade');const m=await import('./chicago.js');await m.begin($)}});
+  $.set('ac-done','ch');$.S.port='ch';await $.ui.fx?.('fade');const m=await import('./chicago.js');await m.begin($)}});
 // ---------- people with something to say ----------
 S3.talk('arrivals','pruett',8,1,0,'Mrs. Pruett','a3-land',chat('xpru',`pruett: I've done two thousand. My wrist's gone.`,`pruett: I stamped a baby. It laughed.`));
 S3.talk('long','queue',12,8,1.5,'A man who isn\'t in a queue',['a3-mile','!a3-crack'],chat('xque',`queue: I don't know what to do with my arms.`,`queue: There's a queue over there. I'm trying not to look at it.`));

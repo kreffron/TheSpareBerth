@@ -1,8 +1,9 @@
 // Four more things going on down on Ombra: an auditor, a lesson in hiding, a very small court, and something in the pipes.
+import {port} from './leave.js';
 import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-export const O2=new World('forest',$=>f($,'om')&&!f($,'om-done'));
+export const O2=new World('forest',$=>f($,'om')&&port($.S)==='om');
 O2.cast({invoice:['Invoice, an audit machine','invoice'],tully:['Tully Bright, of the top wall','walk5'],perrin:['Perrin Bright, of the bottom wall','walk4'],gosse:['Old Gosse','gosse'],lindy:['Lindy, whose rabbit it was','imani'],vera:['Vera Sands','vera'],eel:['Unit Three',null],kidh:['A child, in a cupboard',null]});
 // ---------- the auditor ----------
 O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
@@ -107,7 +108,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
      await tell($,`orla: I'm eighty-four. I'm not getting in a bush.
        neve!: That's going on the list.`);$.like('neve',2)}$.pay(90)}}]);
 // ---------- a very small court ----------
-O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done'),[
+O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'caldis'),[
  {f:'cs-1',at:['moot',16,3,'Nasrin, with a chair nobody wants'],who:[['nasrin',15,3,1.2]],text:'The valley needs a judge who isn\'t anybody\'s cousin. Caldis Vo Annath has run away from exactly that chair for twenty years.',run:async $=>{await tell($,`nasrin: It's the small claims. We do them at the new moon. It's got to be somebody who isn't related to anyone, and we've run out.
    nasrin: That one's a prince, isn't he? They're brought up to it.
    caldis!: Madam. I left home specifically so as not to sit in that chair.
