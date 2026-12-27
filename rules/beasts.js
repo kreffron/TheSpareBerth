@@ -12,6 +12,19 @@ export const BEAST={
   turret:['Turret','It isn’t going anywhere. It’s hoping that you will.','It can’t move, and it’s a machine: shock, or a wall between you.'],
   mender:['Mender','A medic, or a nurse, or somebody with a bag. It’s only that it’s *their* bag.','It puts the others back together. Go for it early.'],
   spotter:['Spotter','Lies very still, a long way off, and points at people.','Whoever it marks gets hit harder. Break its line of sight, or run at it.'],
+  bulwark:['Bulwark','A door, with a person behind it.','Shots from more than three tiles off mostly hit the door. Get close, knock it flat, or use force.'],
+  hound:['Hound','Four legs, one idea.','It knocks people over if it gets a run up. It’s a machine: shock.'],
+  roller:['Roller','A mine that got tired of waiting.','It’s coming to blow up beside you. Shoot it on the way.'],
+  cutthroat:['Cutthroat','You didn’t see that one, did you?','It starts hidden, and it goes back to being hidden if you leave it alone. Stay beside it, or light it up.'],
+  lobber:['Lobber','Has a tube, a bag of shells, and no wish at all to see your face.','Every other turn it drops a shell on some red squares. It’s helpless up close.'],
+  tender:['Tender','It mends the others. It’s very gentle about it.','A machine, and not much of one. Shock it early.'],
+  gnats:['Gnats','About four hundred of them, and they’re all cross.','One bullet hits one gnat: half damage. Anything with a blast does double.'],
+  damper:['Damper','It’s only a box, on a strap. Your teeth can hear it.','Everybody within five tiles of it loses Charge every turn. Put it down, or stand further off.'],
+  pylon:['Field pylon','A post that hums. The people round it look very pleased.','It puts everybody’s shields back up, every round, within four tiles. It can’t do anything else.'],
+  fencer:['Fencer','Somebody paid for lessons.','Once a round, it turns aside a hit that only just landed. Hit it twice, or have two of you do it.'],
+  handler:['Handler','Whistles. They come.','Its hounds hit harder while it’s there, and don’t know what to do when it isn’t.'],
+  binder:['Binder','Has the gift, and learned to use it for one thing.','It holds one of you still. Hurt it, and it’ll have to let go.'],
+  loader:['Loader','It used to do crates.','It picks people up, and throws them three tiles. Don’t stand with your back to a wall.'],
   walker:['Siege walker','Two guns, four legs, and somebody’s signature on the maintenance sheet.','Shock, and plenty of it. When it winds up, get off the red squares, and it’ll be wide open.']};
 const ODD=[[/Echo|Voice/,'Nobody’s sure that it’s there. It’s sure that you are.','Keep a light on it. Don’t ask it anything.'],[/Warden|Pruner|Lily|Seed Sentry|Weeder|Gardener|Dry Man/,'It was made to look after something. It’s still looking after it.','It’s a machine, for all that it’s got leaves on.'],[/^Cordon/,'It says that it’s here for your health. It’s said so for sixty years.','A machine under the white coat. Shock.'],[/Cutter|^Masked/,'No badges. Good boots. Somebody’s paying for the boots.','Trained, and shielded. Take them one at a time.'],[/^Continuance|^Meter/,'A man from the office, with a gun that the office gave him.','He’s only brave while there’s somebody senior in the room.'],[/Net Drone|Gaff|Trawler|Crab|Scrubber/,'It’s been doing this job for so long that it’s forgotten there was ever a fish.','Shock. It’s wet already.']];
 export const about=u=>{const b=BEAST[u.kind]||['Somebody','You don’t know anything about them.',''],o=ODD.find(q=>q[0].test(u.name));return{kind:b[0],text:o?.[1]||b[1],tip:o?.[2]||b[2]}};

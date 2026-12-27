@@ -1,6 +1,6 @@
 // Plays either side with one heuristic: good shot from the safest tile. Used for testing and as a first enemy AI.
 import * as E from './engine.js';
-import {POWERS,maxTier} from './data.js';import {before,after,inDanger} from './tricks.js';
+import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';
 const {dist}=E;
 function best(s,u){let b=null;const enemies=E.foes(s,u);
   const base=u.move-u.moved,far=u.rush&&u.bonus?u.speed:0;
@@ -18,7 +18,7 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
     u.moved=w0}
   return b}
 const path=p=>{const o=[];while(p.prev){o.unshift({x:p.x,y:p.y});p=p.prev}return o};
-function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;E.attack(s,u,t,b.w);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){t.cond.prone=true;s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
+function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;const got=E.attack(s,u,t,b.w);if(got.hit&&u.trick==='thief')lift(s,u,t);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){E.flat(t);s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
 function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u)){if(dist(u,f)>p.range||!E.sees(s,u,f))continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const c={x:f.x+dx,y:f.y+dy};
   if(E.friends(s,u).some(a=>dist(a,c)<=p.radius))continue;const hit=E.foes(s,u).filter(e=>dist(e,c)<=p.radius);const n=id==='emp'?hit.filter(e=>e.sp>3||e.machine).length:hit.length;if(!b||n>b.n)b={n,c}}}return b}
 // Steps to the nearest of these tiles from everywhere, ignoring people
@@ -28,30 +28,31 @@ function trail(s,to){const m=new Map(),q=[];for(const p of to){m.set(p.y*100+p.x
 export function takeTurn(s,u,begun=false){
   if(!begun&&!E.startTurn(s,u)){E.endTurn(s,u);return}
   const hero=u.side==='hero',allies=E.friends(s,u);
-  if(!hero&&(u.boss||u.trick)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
+  if(!hero&&(u.boss||u.trick||u.role||u.pack)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
   if(hero){
     const hurt=allies.filter(a=>a.down&&a.succ<3||a.hp<a.hpMax*.35).sort((a,b)=>b.down-a.down||a.hp-b.hp)[0];
-    if(u.cls==='fieldtech'&&hurt&&u.charge>=1&&dist(u,hurt)<=6){E.power(s,u,'patch',hurt);u.bonus=0}
+    if(u.cls==='fieldtech'&&hurt&&knows(u,'patch')&&u.charge>=1&&dist(u,hurt)<=6){E.power(s,u,'patch',hurt);u.bonus=0}
     else if(u.surge&&u.hp<u.hpMax*.5)E.adrenal(s,u)
     else if(u.kits&&u.hp<u.hpMax*.4)E.medkit(s,u)
-    if(u.cls==='fieldtech'&&u.level>=3&&u.bonus&&!u.sustain&&u.charge>=4&&E.foes(s,u).length>1){E.power(s,u,'drone');u.bonus=0}
+    if(u.cls==='fieldtech'&&knows(u,'drone')&&u.level>=3&&u.bonus&&!u.sustain&&u.charge>=4&&E.foes(s,u).length>1){E.power(s,u,'drone');u.bonus=0}
     if(!begun){E.droneShot(s,u);if(u.level>=8)E.droneShot(s,u)}
     if(u.cls==='adept'||u.cls==='fieldtech'){
-      const T=maxTier(u.level),spare=Math.max(0,Math.min(T-3,Math.floor(u.charge*.35)-3));
-      if(T>=4&&u.cls==='fieldtech'&&u.charge>=4&&allies.filter(a=>dist(a,u)<=6&&(a.down||a.hp<a.hpMax*.45)).length>=2){E.power(s,u,'swarm',allies.filter(a=>dist(a,u)<=6).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax).slice(0,4));u.action=0}
-      if(u.action&&T>=5&&u.charge>=5&&u.cls==='fieldtech'){const b=blast(s,u,'lance');if(b?.n>=2||b&&E.foes(s,u).some(f=>f.hp>120)){E.power(s,u,'lance',b.c);u.action=0}}
-      if(u.action&&T>=5&&u.charge>=5&&u.cls==='adept'&&!u.sustain){const b=blast(s,u,'still');if(b?.n>=2){E.power(s,u,'still',b.c);u.action=0}}
-      if(u.action&&T>=4&&u.charge>=8&&u.cls==='adept'){const t=E.foes(s,u).filter(f=>f.hp+f.sp>=60&&dist(u,f)<=12&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'sunder',t);u.action=0}}
-      const area=u.action&&u.level>=5&&u.charge>=3?blast(s,u,u.cls==='adept'?'well':'plasma'):null;
-      const emp=u.action&&u.cls==='fieldtech'&&u.level>=3&&u.charge>=2?blast(s,u,'emp'):null;
+      const T=maxTier(u.level),spare=Math.max(0,Math.min(T-3,Math.floor(u.charge*.35)-3));if(u.powers){clever(s,u,blast);if(E.over(s))return}
+      if(T>=4&&knows(u,'swarm')&&u.cls==='fieldtech'&&u.charge>=4&&allies.filter(a=>dist(a,u)<=6&&(a.down||a.hp<a.hpMax*.45)).length>=2){E.power(s,u,'swarm',allies.filter(a=>dist(a,u)<=6).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax).slice(0,4));u.action=0}
+      if(u.action&&T>=5&&u.charge>=5&&u.cls==='fieldtech'&&knows(u,'lance')){const b=blast(s,u,'lance');if(b?.n>=2||b&&E.foes(s,u).some(f=>f.hp>120)){E.power(s,u,'lance',b.c);u.action=0}}
+      if(u.action&&T>=5&&u.charge>=5&&u.cls==='adept'&&!u.sustain&&knows(u,'still')){const b=blast(s,u,'still');if(b?.n>=2){E.power(s,u,'still',b.c);u.action=0}}
+      if(u.action&&T>=4&&u.charge>=8&&u.cls==='adept'&&knows(u,'sunder')){const t=E.foes(s,u).filter(f=>f.hp+f.sp>=60&&dist(u,f)<=12&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'sunder',t);u.action=0}}
+      const area=u.action&&u.level>=5&&u.charge>=3&&knows(u,u.cls==='adept'?'well':'plasma')?blast(s,u,u.cls==='adept'?'well':'plasma'):null;
+      const emp=u.action&&u.cls==='fieldtech'&&u.level>=3&&u.charge>=2&&knows(u,'emp')?blast(s,u,'emp'):null;
       if(area?.n>=2||area?.n===1&&u.charge>u.chargeMax*.5&&E.foes(s,u).some(f=>f.hp+f.sp>=25)){E.power(s,u,u.cls==='adept'?'well':'plasma',area.c,spare);u.action=0}
       else if(emp&&(emp.n>=2||emp.n===1&&E.foes(s,u).some(f=>f.kind==='walker'))){E.power(s,u,'emp',emp.c);u.action=0}
-      else if(u.action&&u.cls==='adept'&&u.level>=3&&u.charge>=2&&!u.sustain){const t=E.foes(s,u).filter(f=>!f.machine&&f.hp>=20&&dist(u,f)<=10&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'hold',t);u.action=0}}
-      if(u.action&&u.cls==='adept'&&!u.sustain&&u.charge>=1&&E.foes(s,u).length>1&&s.round<3){const g=allies.filter(a=>!a.down&&dist(a,u)<=6).slice(0,3);if(g.length>1){E.power(s,u,'steady',g);u.action=0}}
+      else if(u.action&&u.cls==='adept'&&u.level>=3&&u.charge>=2&&!u.sustain&&knows(u,'hold')){const t=E.foes(s,u).filter(f=>!f.machine&&f.hp>=20&&dist(u,f)<=10&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'hold',t);u.action=0}}
+      if(u.action&&u.cls==='adept'&&!u.sustain&&u.charge>=1&&knows(u,'steady')&&E.foes(s,u).length>1&&s.round<3){const g=allies.filter(a=>!a.down&&dist(a,u)<=6).slice(0,3);if(g.length>1){E.power(s,u,'steady',g);u.action=0}}
     }
     if(u.cls==='keeper'&&u.pool>0&&u.bonus){const t=allies.filter(a=>dist(a,u)<=2&&(a.down||a.hp<a.hpMax*.5)).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax)[0];if(t)E.touch(s,u,t)}
     if(u.cls==='riftblade'&&u.bonus&&u.charge>=E.stepCost(u)){const b=best(s,u);if(!b||!b.w.melee||u.path==='edge'&&u.charge>1){let g=null;for(const f of E.foes(s,u))for(let x=f.x-1;x<=f.x+1;x++)for(let y=f.y-1;y<=f.y+1;y++){const p={x,y};if(!E.canStep(s,u,p))continue;const v=(f.sp+f.hp)*.2+3*E.foes(s,u).filter(e=>dist(e,p)<=1).length;if(!g||v<g.v)g={v,p}}if(g)E.step(s,u,g.p)}}
     if(u.cls==='infiltrator'&&u.level>=2&&u.bonus&&E.canHide(s,u)){E.hide(s,u);u.bonus=0}
+    wise(s,u);if(E.over(s)||u.down||u.dead)return;
   }
   if(u.wind&&u.bonus&&u.hp<u.hpMax*.5)E.second(s,u);
   if(E.over(s))return;

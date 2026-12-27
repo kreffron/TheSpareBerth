@@ -142,3 +142,9 @@ body.big :is(#sneak header p,#sneak .told,#lock .told){font-size:20px}
 #pause details.aisle,#pause details.codex,#pause details.bagged{margin:12px 0 4px}#pause details.codex summary small{color:var(--dim);font-weight:500;margin-left:6px}.duo{margin-bottom:10px}#pause .bagged .job{align-items:center}
 #pause .all{width:100%;min-height:50px;margin-top:10px;clip-path:var(--cut);border:1px solid var(--gold);background:var(--edge),#4a3412;color:#ffe2b0;font:600 17px "Chakra Petch",sans-serif}#pause .small small{display:block;font:500 13px/1.25 "Saira Semi Condensed",sans-serif;color:var(--dim)}
 #pause :is(.aisle,.codex,.bagged)>summary{font:600 18px "Chakra Petch",sans-serif;color:var(--cyan);cursor:pointer;padding:6px 0}
+
+/* sorting, stars and what’s new */
+#pause .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#pause .chips button{min-height:40px;min-width:44px;padding:0 12px;font-size:14px;flex:0 0 auto}
+#pause .job>p{flex:1 1 220px}#pause .job>p.rare>b{color:var(--gold)}#pause i.new{font:700 11px "Chakra Petch",sans-serif;color:#0b1216;background:#7ff0c8;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:1px}#pause i.star{font-style:normal;color:var(--gold);margin-left:6px}
+#pause .starb{min-width:48px;font-size:20px;line-height:1}#pause .starb[aria-pressed=true]{color:var(--gold)}#pause .setp{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin:8px 0}#pause .setp small{color:var(--dim)}
+#acts button.stunt{--b:var(--gold)}
