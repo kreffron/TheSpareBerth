@@ -1,6 +1,6 @@
 // Everything you can see: the bay, the figures, the effects and the camera. No rules in here.
 import * as T from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {unpacker} from './unpack.js';
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js';import * as Folk from './folk.js';import {NAMED,HATS} from './wardrobe.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PLACES,KEY,voidAt} from '../rules/places.js';
@@ -70,7 +70,7 @@ export async function load(progress){
   scene=new T.Scene();scene.background=new T.Color(0x0c0e12);pmrem=new T.PMREMGenerator(renderer);scene.environment=studio=pmrem.fromScene(new RoomEnvironment()).texture;scene.environmentIntensity=.6;
   camera=new T.PerspectiveCamera(42,1,.5,300);
   // Load textures as plain images: hosts with strict page security block the loader's faster route.
-  window.createImageBitmap=undefined;L=new GLTFLoader();let n=0;const first=['kit','shipkit','furn'];
+  window.createImageBitmap=undefined;L=new GLTFLoader();L.setMeshoptDecoder(await unpacker);let n=0;const first=['kit','shipkit','furn'];
   [moves]=await Promise.all([fetch('assets/moves.json').then(r=>r.json()),...first.map(f=>need([f]).then(()=>progress(++n/first.length)))]);
   const un=(t,k)=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return Float32Array.from(new Int16Array(u.buffer),x=>x/32767*k)};for(const k in moves.rigs){moves.rigs[k].made={};for(const n in moves.rigs[k].clips){const c=moves.rigs[k].clips[n];c.hip=un(c.hip,2);c.q=un(c.q,1)}}
   atlas=await new T.TextureLoader().loadAsync('assets/sparks.webp');atlas.colorSpace=T.SRGBColorSpace;
