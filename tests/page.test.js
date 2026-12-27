@@ -10,3 +10,10 @@ test('no button on the page has the same name as a switch in the code',()=>{
   // A browser makes every id into a global. A button called “auto” once turned a test switch on, and nobody could finish a conversation.
   const G=fs.readdirSync('game').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync('game/'+f,'utf8')),all=[fs.readFileSync('index.html','utf8'),...G].join('\n'),ids=new Set([...all.matchAll(/\bid=["'](\w+)["']|\.id=["'](\w+)["']/g)].map(m=>m[1]||m[2])),used=new Set([...G.join('\n').matchAll(/window\.(\w+)/g)].map(m=>m[1]));
   assert.deepEqual([...ids].filter(i=>used.has(i)),[])});
+
+test('a place that’s behind you takes its missions with it, and the last way out of each says so',async()=>{const{CLOSES,lapsed,goodbye}=await import('../rules/leave.js');await import('../rules/act1.js');await import('../rules/worlds.js');
+  assert.deepEqual(Object.keys(CLOSES).sort(),['ac-done','act1-done','br-done','chi-done','om-done','pp-done','tn-done']);for(const k in CLOSES)assert.ok(CLOSES[k]().length>=7,k);
+  assert.ok(lapsed({flags:new Set(['act1-done'])},'god'));assert.ok(!lapsed({flags:new Set(['act1-done'])},'widow'));
+  let q='';const $={S:{quests:{beans:{t:'Row Six',d:false}}},ask:async t=>{q=t;return{id:'no'}}};assert.equal(await goodbye($,'om-done','to Ombra'),false);assert.match(q,/Row Six/);assert.equal(await goodbye($,'pp-done','there'),true);
+  const js=fs.readdirSync('rules').map(f=>fs.readFileSync('rules/'+f,'utf8')).join('');for(const k in CLOSES)if(k!=='act1-done')assert.ok(js.includes(`goodbye($,'${k}'`),k)});
+test('nobody is told that something hasn’t been built',()=>{const js=['rules','game'].flatMap(d=>fs.readdirSync(d).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(d+'/'+f,'utf8'))).join('');assert.doesNotMatch(js,/being built\. |coming soon|to be continued/i)});

@@ -30,7 +30,7 @@ after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty bo
    And the fog lifts. It does it all at once. And there are forty boats, and the sun's on them.
    colm: That's all of them. That's all of them! I've never had all of them. I haven't even got a mark for it.
    He draws a little fish.`)}});
-after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'The island wants fourteen hundred clean filters by nightfall. That means charcoal, and charcoal means burning something.',need:3,parts:[
+after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'The island wants fourteen hundred clean filters by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the undercroft.',need:3,parts:[
  {f:'cl-tree',at:['orchard',12,11,'Brother Cuddy, with a saw, not using it'],who:[['cuddy',12,10,.4]],run:async $=>{await tell($,`cuddy: Apple's best. There's nothing like it. It burns sweet.
     He's got his hand on a tree. He's been standing there for some time.
     cuddy: I planted this one. I was ten. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's Fintan's. That's Osric.
@@ -63,7 +63,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
   await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'guard',ward:['mender',13,7,'Dr. Vance','vance'],text:'They\'ve come to take Dr. Vance home. She\'d rather stay.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
   await tell($,`Sister Oonagh takes the glass off the big one herself. She does it quite briskly. She has a look at him.
    oonagh: Gray as a sock. Sit there. Can you hold a hammer?`)}});
-after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing in the cloister, dripping. Every one of them needs a bed.',need:4,parts:[
+after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.',need:4,parts:[
  {f:'bd-one',at:['cloister',6,10,'A family of nine, being no trouble'],who:[['tav',5,10,1.2]],run:async $=>{await tell($,`tav: We'll be all right here. Honestly. There's a wall. We'll have half of the wall.
     They've sat down in a row, in order of size. They've all got their hands on their knees.`);await choose($,'The smallest one\'s looking at the lamp in the window over the way.',{ship:['"There are two empty cabins on the *Spare Berth*. It\'s what she\'s for."',`tav: That's your ship.
       Tomas has already gone to put the kettle on. You find a small sock in your bunk, about a month later. You keep it.`,{set:'bd-ship',like:['tomas',2]}],wall:['"There\'s a man in bed twelve who\'s been well since Friday. Come and look at him, very hard."',`They come and look at him. All nine of them. They don't say a word.

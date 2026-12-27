@@ -1,6 +1,6 @@
 // Brendan’s Rest, the last of it: who comes to the Door at night, the sixty-fourth change, and what becomes of a very good hinge.
 import {title} from './character.js';
-import {tell,choose,chat,crew,aboard,known} from './kit.js';
+import {tell,choose,chat,crew,aboard,known} from './kit.js';import {goodbye} from './leave.js';
 import {must} from './perpetua.js';
 import {battle} from './tern2.js';
 import {B} from './rest.js';import './rest2.js';
@@ -147,7 +147,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      She rings it.`,{set:'be-moru',like:['moru',2]}]});
   await tell($,`Sixty-four.
    And up in the Scriptorium, Ledger lays the first sheet on the second, and the second on the third, and he turns the fourth one round. And he holds them up to the window.`)}},
-{f:'br-letter',at:['library',11,10,'Four sheets of paper, held up to the light'],who:[['ita',13,10,-1],['ilune',9,10,1.4],['ros',14,11,-1.6]],goal:'Ledger\'s got the letter up against the window. Go and read it.',run:async $=>{
+{f:'br-letter',at:['library',11,10,'Four sheets of paper, held up to the light'],who:[['ita',13,10,-1],['ilune',9,10,1.4],['ros',14,11,-1.6]],goal:'Ledger\'s got the letter up against the window, in the Scriptorium. Go and read it.',run:async $=>{
   await tell($,`ledger!: May I read it aloud? I should like to do it in a voice. It does not seem to be the sort of letter that one just hands over.
    Nobody says anything. He takes that for a yes.`);
   await tell($,`ledger!: "To the people of the Hyades. Not to the Governor; to the people. We have tried to send this to all of you, and we don't know who will let you have it.
@@ -216,7 +216,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
     hungry:['"Are you hungry?"',`moru!: No. I am not.
      She says it with great surprise. She puts her hand on her middle, as though somebody might have moved it.
      moru!: Sixty years.`,{set:'mo-full',like:['moru',2]}]});$.goal('Say goodbye to Brendan\'s Rest, and lift off from the Spare Berth.')}},
-{f:'br-done',id:'brleave',at:['ship',22,7,'Lift off'],goal:'There\'s a second page, and Maren Achterberg has got it. The Spare Berth is ready.',run:async $=>{
+{f:'br-done',id:'brleave',at:['ship',22,7,'Lift off'],goal:'There\'s a second page, and Maren Achterberg has got it. The Spare Berth is ready.',run:async $=>{if(!await goodbye($,'br-done','to Brendan’s Rest'))return false;
   await tell($,`ita: *Spare Berth*, this is Brendan's Rest. You've left a bucket.
    ita: You'll have noticed it's got dark. There are nine lanes gone since this morning. They've read your letter on every world that's got a radio, and nobody's rioted. They're all ringing one another up.
    ita: But there's a fleet, at Secunda. It's the last one. She's called it in. She's sitting in the middle of it with the door shut. I'd say she's frightened out of her wits.
@@ -228,6 +228,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    Nine cabins. Eleven plates. Ledger says that he'll need a new page.`);
   await tell($,`There's Earth's light, out past everything. It left there a hundred and fifty years ago. It's very small, and it's quite steady.
    And behind you, on the hour, there's a bell.`);
+  $.goal('Secunda. It’s on the chart, in the cockpit.');
   await $.ui.end?.(summary($),{title:'Brendan’s Rest',text:'Page one of two. Every world in the Hyades has heard it. That’s the end of Act 2.',note:'Act 3 begins on the Spare Berth: look at the chart, in the cockpit.'})}});
 export function summary($){const x=k=>f($,k),o=[`From here to Kestrel, they call you “${title($.S)}.”`];o.push(x('me-tents')&&!x('me-land')?'The Second Wind camped on the strand, with the lamps lit.':x('me-swap')?'Sixty people who’d been well for weeks went home, and made room.':'The Second Wind’s three hundred and twelve were let in. All of them.');
   o.push('Moru took the Door off its hinge.',x('be-both')?'Moru and Rosalind Tovar rang the Amity’s bell together.':'The Amity’s bell was rung.','Commander Sable is Ilune. She takes milk.',x('ct-trust')?'Caldis told you everything. You’d have invited her.':'Caldis told you what he’d done. You didn’t make it easy.');if(x('le-tell'))o.push('The letter’s read out every hour, after the bell.');o.push('Arthur Abernathy carried a goat for two miles.');

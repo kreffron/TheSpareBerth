@@ -1,4 +1,5 @@
 // Inari beyond the main road: the Lower Row, the Air Works, the Slag Flats, side missions, companion talks and the later chapters.
+import {closes} from './leave.js';
 import {locks,enterShip} from './act1.js';
 import * as F from './favors.js';
 import {stolen} from './road.js';
@@ -6,7 +7,7 @@ import * as M from './more.js';
 import {enter} from './candle.js';
 export const FOLK={hadda:['Hadda Lifts-the-Roof','hadda'],tikk:['Tikk','tikk'],oriel:['Advocate Oriel','oriel'],sefa:['Sefa','sefa'],hollis:['Private Hollis','hollis'],bett:['Bett','bett'],ines:['Ivo','ines'],crane:['Deputy Crane','crane'],jory:['Jory','jory'],lund:['Surveyor Lund','lund'],echo:['The knocking',null],
   a1:['Miner','miner-f'],a2:['Bond clerk','clerk'],a3:['Cook','cook'],a4:['Night-shift miner','miner'],a5:['Seamstress','sael-f'],a6:['Stoker','miner'],a7:['Dockhand','orun-m'],mask:['Masked intruder','maskgun']};
-export const TITLES={plate:'The Second Plate',air:'Thin Air',promise:'An Old Promise',lamp:'The Lamp That Stayed Lit',knock:'Something Knocking',harp:'Seized Goods'};
+export const TITLES={plate:'The Second Plate',air:'Thin Air',promise:'An Old Promise',lamp:'The Lamp That Stayed Lit',knock:'Something Knocking',harp:'Seized Goods'};closes('act1-done',TITLES);
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 
 // ---------- who stands where ----------

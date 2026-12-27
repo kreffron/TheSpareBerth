@@ -63,21 +63,21 @@ const RIFT={
      He bows. It's a perfect bow. It's like having a door shut on you by an expert.`],
    stand:['"I haven\'t got time to be charming."',`caldis: No. One never has. And then one's a portrait.
      He takes his plate, and he goes to eat with the engine.`]},
-  ledger:{open:`Ledger's waiting outside your cabin, with the big book under its arm. You think it's been there since four.
+  ledger:{open:`Ledger's waiting outside your cabin, with the big book under his arm. You think he's been there since four.
    ledger: There is a discrepancy.
    ledger: I have two columns. In the first, I put what was said. In the second, I put what was so. They ought to agree. For the last little while, in your handwriting, they do not.
-   ledger: I was built by people who had two columns. It is how they did it. I did not know that there was another way, until I came here.`,ask:'It has opened the book. It\'s holding out the pencil.',
+   ledger: I was built by people who had two columns. It is how they did it. I did not know that there was another way, until I came here.`,ask:'He\'s opened the book. He\'s holding out the pencil.',
    own:['Take the pencil. Put them right, one line at a time.',`It takes until breakfast. Some of them are quite hard to write.
-     It checks each one. It doesn't say anything about any of them. At the end, it blows on the page, though it hasn't got any breath.
+     He checks each one. He doesn't say anything about any of them. At the end, he blows on the page, though he hasn't got any breath.
      ledger: They agree. …I find that I had been worried. I had not known that that was what it was.`,'h'],
    talk:['"There ought to be a third column. For why."',`ledger: A third column.
-     You can hear it thinking. It's like somebody winding a very large clock.
+     You can hear him thinking. It's like somebody winding a very large clock.
      ledger: That is highly irregular. I shall need a wider book.
-     It rules the line itself. It's a bit crooked. It leaves it crooked.`,`ledger: They had a third column. It was called "Notes." It was where they put the excuses.
-     It shuts the book. It does it with both hands.`],
-   stand:['"Then leave out the second column."',`It doesn't move for some time.
+     He rules the line himself. It's a bit crooked. He leaves it crooked.`,`ledger: They had a third column. It was called "Notes." It was where they put the excuses.
+     He shuts the book. He does it with both hands.`],
+   stand:['"Then leave out the second column."',`He doesn't move for some time.
      ledger: That is what they said.
-     It goes away down the passage. It's walking very carefully.`]},
+     He goes away down the passage. He's walking very carefully.`]},
   cass:{open:`He's standing to attention. He's got his kit bag with him. It's packed.
    cass: Permission to speak, sir.
    cass: It's only that… I used to talk to people on the radio. For two years. I couldn't see them, and they couldn't see me. So it had to be true. That's all we'd got.
@@ -153,18 +153,18 @@ const WHY=[
       cass: That isn't in the book, sir. I've looked.`,{lean:'m2'}],truth:['"It goes bad, if you keep it. I\'ve seen it. It gets into everything."',`cass: Like damp.
       You say yes. Quite like damp.
       cass: I had that at the post. You've got to get it early.`,{lean:'h2',like:['cass',2]}]})}},
- {f:'why-4',who:'ledger',when:$=>f($,'br-done'),run:async $=>{await tell($,`It's in the galley, with the lamp turned down. It has the book open at a page with your name on it.
+ {f:'why-4',who:'ledger',when:$=>f($,'br-done'),run:async $=>{await tell($,`Ledger's in the galley, with the lamp turned down. He's got the book open at a page with your name on it.
    ledger: I have a great many entries under your name. What you did. When. What it cost. I am rather proud of the totals.
    ledger: There is also a column headed "Reason." It is blank. I had assumed that it would fill itself in. It has not.`);
-  await choose($,'It\'s got a fresh point on the pencil.',{door:['"There was somebody at the door. That\'s all. That\'s the whole column."',`It writes it down. It goes back up the page, and it writes it down again, and again, all the way to the top.
+  await choose($,'He\'s put a fresh point on the pencil.',{door:['"There was somebody at the door. That\'s all. That\'s the whole column."',`He writes it down. He goes back up the page, and he writes it down again, and again, all the way to the top.
       ledger: It appears to be the same reason every time.
       ledger: How very economical.`,{lean:'p2'}],said:['"I said that I would."',`ledger: To whom?
       You say, to whoever asked.
-      It rules a line under it. It's a very good line.
+      He rules a line under it. It's a very good line.
       ledger: I believe that this is the best-kept page in the book.`,{lean:'d2',like:['ledger',2]}],sorry:['"Somebody was kind to me once, when they\'d no reason to be."',`ledger: Who?
-      You tell it. You've never told anybody.
+      You tell him. You've never told anybody.
       ledger: Then the entry should not be under your name. I shall open a page for them.`,{lean:'m2',like:['ledger',2]}],tell:['"Put down whatever looks best."',`ledger: That is not a reason. That is a decoration.
-      It writes it down, all the same. After a moment, it puts a small question mark next to it.`,{lean:'w2',like:['ledger',-1]}]})}},
+      He writes it down, all the same. After a moment, he puts a small question mark next to it.`,{lean:'w2',like:['ledger',-1]}]})}},
  {f:'why-5',who:'juno',when:$=>f($,'a3-done'),run:async $=>{await tell($,`Juno's got the boots off. She's looking out at the lake. It goes on rather longer than any of you had expected.
    juno: You ever think you might be wrong? Not about a thing. About all of it.
    juno: Everybody says yes to you now. I've been watching. You say something, and nineteen worlds write it down. If you'd got it wrong, all the way back to Kestrel, who'd tell you?`);

@@ -1,5 +1,5 @@
 // Secunda, second half: a school with ponies, a room full of roads, a door with eleven weeks of milk on it, and a meeting.
-import {tell,choose,chat,crew,aboard,known,top} from './kit.js';
+import {tell,choose,chat,crew,aboard,known,top} from './kit.js';import {goodbye} from './leave.js';
 import {must,join} from './perpetua.js';
 import {battle} from './tern2.js';
 import {S3} from './ring.js';
@@ -241,7 +241,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`tomas: It's holding. Just. But it won't hold from here. It wants somebody at the other end.
    tomas: Captain. It'll take one ship. It'll take her there, and I don't know if it'll take her back.
    Nobody's looking at you. They've all started picking up their bags.`);if($.S.level<20)await $.level(20)}},
-{f:'a3-done',id:'golane',at:['ship',22,7,'The road to Earth'],goal:'One ship. The Spare Berth\'s at arm six. Take her to Earth.',run:async $=>{
+{f:'a3-done',id:'golane',at:['ship',22,7,'The road to Earth'],goal:'One ship. The Spare Berth\'s at arm six. Take her to Earth.',run:async $=>{if(!await goodbye($,'ac-done','to Secunda'))return false;
   await tell($,`wilf: *Spare Berth*, this is Secunda Control. You're clear for the Earth lane. There's nobody else on it. There hasn't been for… um. Ever, really. Not going that way.
    wilf: I've had a sleep. I'm properly Control now. They voted.
    maren!: Captain. You'll find a kettle in your galley. It's the good one. I'd like it to go somewhere.`);

@@ -1,7 +1,7 @@
 // Act 3, second half: Chicago, 2847. A lake behind a wall, a great many people, and three very old engines.
 import {friends,best,warm,home} from './standing.js';
 import {title,portrait} from './character.js';
-import {World,tell,choose,chat,crew,aboard,known,top} from './kit.js';
+import {World,tell,choose,chat,crew,aboard,known,top} from './kit.js';import {goodbye} from './leave.js';
 import {must} from './perpetua.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
@@ -323,7 +323,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`pa: *The seven fifteen,* says the loudspeaker. It clears its throat. It's been a long time. *The seven fifteen is now boarding.*
    There isn't a train. It doesn't seem to matter. Everybody's got up.`)}},
 {f:'ci-dunes',id:'last',at:['dunes',14,7,'A fire, on the sand'],who:[['juno',12,6,.8],['tomas',16,6,-.8],['neve',11,8,1.6],['caldis',17,8,-1.6],['cass',13,9,2.8],['ledger',15,9,-2.8],['moru',12,10,2.6],['lupe',18,5,-1],['benny',20,9,-1.5],['winnie',10,5,.8],['frankie',19,7,-1.5]],goal:'Lupe says that there\'s something that you\'ve got to see. It\'s in Indiana.',run:async $=>{
-  if($.S.place!=='dunes')await $.move('dunes',4,8);
+  if(!await goodbye($,'chi-done','to the city'))return false;if($.S.place!=='dunes')await $.move('dunes',4,8);
   await tell($,`The hill's made of sand, and it's an hour round the bottom of the lake. You go up it, and it slides, and you go up it again.
    And there's the water, all the way to the end of the world. And there's the city, across it, no bigger than your thumb, with its lights on.
    The post says FAIR. Lupe hits it. It goes on saying FAIR.

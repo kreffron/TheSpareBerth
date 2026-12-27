@@ -1,5 +1,5 @@
 // Tern, the end of it: the Hundred Steps, a name nobody wanted said, the relief of Post Eleven, and who feeds whom.
-import {tell,choose,chat,crew,aboard,known} from './kit.js';
+import {tell,choose,chat,crew,aboard,known} from './kit.js';import {goodbye} from './leave.js';
 import {must} from './perpetua.js';
 import {T} from './tern.js';
 import {battle} from './tern2.js';
@@ -121,7 +121,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     It isn't. It's just that somewhere's got warm. But he's never seen it, and he's got his tongue out, and nobody's going to tell him.
     pip: Shh. Everybody. Shh.
     You shh. And from a long, long way down, under the street, under the ice, something whistles.`)}},
-{f:'tn-relief',id:'vane',at:['post',14,7,'Six people in clean blue uniforms'],who:[['vane',14,6,-1.5],['ensign',16,7,-1.5]],goal:'A Protectorate ship has docked at Post Eleven. Cass has been waiting two years for this.',run:async $=>{await must($,'cass','Cass is already at the lock. He\'s pressed it again. He\'s got his cap on.');await tell($,`Cass is at attention. He's crying a bit, and he's got it well under control.
+{f:'tn-relief',id:'vane',at:['post',14,7,'Six people in clean blue uniforms'],who:[['vane',14,6,-1.5],['ensign',16,7,-1.5]],goal:'There are six people in clean blue uniforms at Post Eleven. Cass has been waiting two years for this.',run:async $=>{await must($,'cass','Cass is already at the lock. He\'s pressed it again. He\'s got his cap on.');await tell($,`Cass is at attention. He's crying a bit, and he's got it well under control.
     vane: You're Idowu? Good Lord. Where's everybody else?
     cass: On their rounds, sir. I mean… There's only me, sir. The watch has been kept. It's all in the log.
     vane: I'm sure it is. Commander Vane, *Constancy*. You're relieved, Patrolman. Well done. There's a medal for this, I think. Ensign, is there a medal?
@@ -233,7 +233,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       It takes about four seconds. It's a small mitten, and it's got a boiled egg in it.
       nils: You can have half.`,{set:'tn-egg',like:['cass',1]}],
     watch:['Stand and watch.',`You think you'll remember it. You think it might be the sort of thing that you get out, and look at.`]});$.goal('Say goodbye to Skerry, and lift off from the Spare Berth.')}},
-{f:'tn-done',id:'tnleave',at:['ship',22,7,'Lift off'],goal:'The Spare Berth is ready. There\'s one more place to go.',run:async $=>{$.set('tn-over');await tell($,`Cass has got his bag. It's a very small bag.
+{f:'tn-done',id:'tnleave',at:['ship',22,7,'Lift off'],goal:'The Spare Berth is ready. There\'s one more place to go.',run:async $=>{if(!await goodbye($,'tn-done','to Tern'))return false;$.set('tn-over');await tell($,`Cass has got his bag. It's a very small bag.
     cass: I've left the tapes running, sir. And Lotte's coming up on Sundays, and Birk's doing the log. He can't spell. I said it didn't matter.
     cass: I hung the coat back up. It isn't empty. It's just… It's covered.`,
     `cass: Una says I'm to tell you, sir. There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
@@ -245,7 +245,8 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     tomas: Monks?
     ledger: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
     juno: That's Brendan's Rest. That's the hospice. They take anybody.`);
-  await $.ui.end?.(summary($),{title:'Tern',text:'Four parts of the letter, and no way to read it. Six hundred and eleven people have had their supper.',note:'Next is Brendan’s Rest. Your ship and crew are waiting aboard.'})}});
+  $.goal('Brendan’s Rest. There’s a bell on the radio, in the cockpit.');
+  await $.ui.end?.(summary($),{title:'Tern',text:'Four parts of the letter, and no way to read it. Six hundred and eleven people have had their supper.',note:'Next is Brendan’s Rest.'})}});
 export function summary($){const x=k=>f($,k),o=[];o.push(x('tn-earth')?'Tern signed the Common Air again, as an equal. It’s in big letters.':x('tn-league')?'Tern joined Landfall, and is making it hold its meetings on a Tuesday.':x('tn-trade')?'Halfway needed water and beds. Tern had far too much of both, and was delighted to help.':'Tern ate the oats, and owes nobody anything.');
   o.push(x('una-self')?'Una Thorsen told them herself. You stood next to her.':x('una-told')?'You told Skerry why Una had done it.':'Una Thorsen never said why she’d kept it. Nobody’s asked her.');o.push(x('va-turned')?'The Constancy came for the air, and left sixty tons of dinner.':'Commander Vane reports that Post Eleven has twelve men.');
   o.push(x('co-neve')?'Neve told Cass about Corrigan Station herself.':x('co-lie')?'You lied to Cass about Corrigan Station. He knew.':'You told Cass about Corrigan Station.');if(x('tn-lost'))o.push('Harald Sorley said that he wasn’t hungry.');o.push(x('rask-home')?'Aksel Rask is home. His mother’s lit the green lamp, and he’s peeling potatoes.':x('rask-gone')?'Aksel Rask walked away, with his lamp.':'Aksel Rask is in the cell at Post Eleven, with the herbs.');

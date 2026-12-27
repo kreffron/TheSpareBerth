@@ -1,8 +1,9 @@
 // The Intake, the Guardhouse, the road home, and two longer jobs: Row Six and the Pawnshop.
+import {closes} from './leave.js';
 import {top,KNOWN} from './character.js';
 import {locks} from './act1.js';
 export const FOLK={gerald:['Gerald','gerald'],serge:['Desk sergeant','serge'],odds:['Prisoner','clerk'],moll:['Moll Abney','miner-f'],kit6:['A small girl','imani'],s6:['Row Six','miner']};
-export const TITLES={six:'Lights in Row Six',pawn:'The Pawnshop'};
+export const TITLES={six:'Lights in Row Six',pawn:'The Pawnshop'};closes('act1-done',TITLES);
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 export const people={
   intake($){return $.has('gerald-met')&&!$.has('gerald-out')?[{id:'gerald',x:11,y:9,turn:2}]:[]},

@@ -1,7 +1,8 @@
 // More of Act 1: the Company Floor before the hearing, the old gallery in Shaft Nine, and four people who need a hand.
+import {closes} from './leave.js';
 import {EXTRA} from './guide.js';
 export const FOLK={holt:['Ms. Holt, Payroll','holt'],osei:['Mr. Osei','clerk'],mabry:['Mabry, who listens','mabry'],quist:['Fenna Quist','quist'],mull:['Stoker Mull','mull'],tilde:['Tilde','imani'],biscuit:['Biscuit',null],tape:['A voice on the speaker',null],scrap:['Scrapper','thug']};
-export const TITLES={dome:'What the Dome Hears',play:'The Common Air, in Three Acts',payday:'Payday',biscuit:'Somebody’s Drone'};
+export const TITLES={dome:'What the Dome Hears',play:'The Common Air, in Three Acts',payday:'Payday',biscuit:'Somebody’s Drone'};closes('act1-done',TITLES);
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 const hurt=($,k)=>{for(const u of $.party)u.hp=Math.max(1,u.hp-Math.ceil(u.hpMax/k))};
 const onFloor=$=>$.has('summoned')&&!$.has('hearing-done');

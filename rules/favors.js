@@ -1,6 +1,7 @@
 // More people who need something, and a dice game to play while you wait.
+import {closes} from './leave.js';
 export const FOLK={pax:['Pax','pax'],ferris:['Ferris','ferris'],rikk:['Rikk','rikk'],pim:['Mrs. Pim','cook'],nib:['Nib','thug'],echoes:['The crew log',null]};
-export const TITLES={mail:'Dead Letters',batch:'Batch Forty',rain:'Weather',eleven:'The Candlemas Eleven',grinder:'Old Grinder',toll:'The Toll',file:'A Clerical Error',dice:'Threes',god:'Godmother'};
+export const TITLES={mail:'Dead Letters',batch:'Batch Forty',rain:'Weather',eleven:'The Candlemas Eleven',grinder:'Old Grinder',toll:'The Toll',file:'A Clerical Error',dice:'Threes',god:'Godmother'};closes('act1-done',TITLES);
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 export const people={
   town($){return[{id:'pax',x:15,y:7,turn:1},{id:'ferris',x:19,y:3,turn:0},...($.has('god-here')&&!$.has('god-done')?[{id:'rusk',x:3,y:15,turn:1}]:[])]},

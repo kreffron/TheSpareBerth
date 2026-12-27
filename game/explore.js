@@ -12,7 +12,7 @@ import {Tern,Rest,Ring} from '../rules/worlds.js';
 import {start,spots,people,PEOPLE,reachable,travel} from '../rules/act1.js';
 import {battle,setTip,remember} from './battle.js';import * as Fingers from '../rules/fingers.js';import {small} from './wardrobe.js';import * as Company from '../rules/company.js';import {MARKS,earned,keepsake,carry} from '../rules/marks.js';import * as Wires from '../rules/wires.js';import {plan,lost as lostCard} from './cards.js';
 import * as Talk from './talk.js';
-import {levelUp,summaryCard} from './sheets.js';
+import {lapsed} from '../rules/leave.js';import {levelUp,summaryCard} from './sheets.js';
 import * as Menu from './menu.js';import * as Map_ from './map.js';import * as Panels from './panels.js';import * as Saves from './saves.js';
 import {markers,main} from '../rules/guide.js';
 import {set as SET} from './settings.js';
@@ -265,7 +265,7 @@ export const pinch=()=>{if(!free||!choose||!mark_)return;const m=mark_;mark_=nul
 const behind=m=>{const v=V.pos(m.x,m.y),c=V.camera.position,y=V.cam.yaw;return(v.x-c.x)*-Math.sin(y)+(v.z-c.z)*-Math.cos(y)<.5};
 export const use=()=>{if(sneaking)return sneaking.use();if(free&&snap)go(snap)};$('use').onclick=()=>use();
 let lastMap=0;
-function hud(){if(!S?.S)return;const s=S.S,T=s.track&&s.quests?.[s.track];$('goal').firstChild.textContent=s.goal;$('job').hidden=!T||T.d;if(T)$('job').firstChild.textContent=T.t+': '+T.s;if($('hud').hidden)Panels.hide();else{Panels.draw(party,{now:lead(),on:take});$('crew').style.top=Math.round($('goals').getBoundingClientRect().bottom+8)+'px'}
+function hud(){if(!S?.S)return;const s=S.S;if(s.track&&lapsed(s,s.track))s.track=null;const T=s.track&&s.quests?.[s.track];$('goal').firstChild.textContent=s.goal;$('job').hidden=!T||T.d;if(T)$('job').firstChild.textContent=T.t+': '+T.s;if($('hud').hidden)Panels.hide();else{Panels.draw(party,{now:lead(),on:take});$('crew').style.top=Math.round($('goals').getBoundingClientRect().bottom+8)+'px'}
   const hurt=party.some(u=>u.hp<u.hpMax||u.charge<u.chargeMax);$('rest').hidden=!hurt||S.S.level<2;$('rest').disabled=!s.rests;$('rest').textContent=s.rests?`Rest (${s.rests})`:'No rests left'}
 // Walk as somebody else. Tapping whoever you already are opens their page.
 function take(u){if(!free)return;if(u===lead())return menu('character');const o=lead();halt();tok++;boss=u.id;play('turn');V.fig(o).lead=false;V.fig(u).lead=true;for(const q of party){const f=V.fig(q);f.off=0;f.body.visible=true}tileOf(P(u),u);S.S.x=u.x;S.S.y=u.y;const p=P(u);if(V.cam.mode==='follow')V.behindBack(V.fig(u).turn);V.cam.to.at.set(p.x,V.cam.mode==='follow'?p.y:0,p.z);hud();toast(u.name)}
@@ -291,7 +291,7 @@ $('rest').onclick=()=>{if(S.rest(false)){play('confirm');hud();toast('Half of wh
 // ---------- the loop ----------
 async function loop(){while(!over){if(S.S.demo===true&&S.S.place!=='candle'){$('hud').hidden=true;Talk.close();Panels.hide();return}await refresh();Talk.close();$('hud').hidden=false;V.cam.behind=SET.follow;V.stroll(P(lead()));for(const u of party){const f=V.fig(u);f.idle()}halt();hud();keep();labels(spots[S.S.place](S));lastT=performance.now();free=true;tip('walk');if(party.length>1)tip('swap');if(S.S.level>=2)tip('map');if(S.S.level>=2&&party.some(u=>u.hp<u.hpMax*.6))tip('rest');const s=await new Promise(r=>choose=r);free=false;choose=null;halt();for(const u of party){const f=V.fig(u);if(f){f.off=0;f.body.visible=true}}labels([]);$('use').hidden=true;snap=null;$('tip').hidden=true;if(!s){$('hud').hidden=true;Panels.hide();return}
     const who=cast(s.id);if(who&&folk.includes(who)){const f=V.fig(who);f.face(P(lead()));f.rest=null;f.idle()}V.fig(lead()).face(V.pos(s.x,s.y));if(cast('you')!==lead())V.fig(cast('you')).face(V.pos(s.x,s.y));if(!who)play('latch');Talk.subject(who&&folk.includes(who)?s.id:null);try{await s.run(S)}catch(e){console.error(e);await mend();toast('Something went wrong there. You can try that again.')}Talk.subject(null);mutter();if(who&&V.fig(who)&&folk.includes(who)){const f=V.fig(who);f.rest=who.rest||habit(who);if(who.turn!==undefined)f.turn=who.turn;f.idle()}}
-  $('hud').hidden=true;Talk.close();Panels.hide();const[list,card]=over;over=null;const on=await summaryCard(list,S,card);if(card){if(S.has('chi-done')){prize();Saves.keepsake(keepsake(S.S));const C=await import('./credits.js');await C.roll(true)}return}if(on){keep();return actTwo()}}
+  $('hud').hidden=true;Talk.close();Panels.hide();const[list,card]=over;over=null;const on=await summaryCard(list,S,card);if(card){if(S.has('chi-done')){prize();Saves.keepsake(keepsake(S.S));const C=await import('./credits.js');await C.roll(true);return}return on?loop():undefined}if(on){keep();return actTwo()}}
 // Act 1 runs straight on into Act 2, in the same saved game
 async function actTwo(){over=null;await V.setPlace('ship');await P2.start(S);await loop()}
 export async function tryOmbra(fresh){const t=!fresh&&Saves.read(Saves.TRY3);if(t)return resume(t);reset();P3.sample(S,P2.sample);S.S.demo='om';await S.move('ship',18,7);await P3.start(S);await loop()}

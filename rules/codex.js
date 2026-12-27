@@ -8,7 +8,7 @@ export const CODEX={
     ['Tomas Reyhani',met('tomas'),'Engineer. Sixty-one. Two fingers short on the right hand. Forty years with Oyelaran Transit, and then he asked a question in a meeting. He apologizes to machines.',[seen('prom'),'His husband Ilya signs the notices that say the closed lanes are temporary. They hadn’t spoken for two years.']],
     ['Neve Calloway',met('neve'),'Twenty-nine. Grown, not born: Meliora made forty of her year to work in bad air, and then lost interest. A ferry pilot found her living in a cargo lock. She moves people who need moving. Never cargo.'],
     ['Caldis Vo Annath',met('caldis'),'The last prince of a house that’s ruled nothing for nine hundred years. Eleven wars, all of them small, all of them lost. He wears one glove. He’ll tell you why, at length, and it won’t be true.'],
-    ['Ledger',met('ledger'),'An audit machine, in a farmer’s hat. It spent thirty-one years alone in a buoy, counting ships. It’s counting people now, and it means to finish.'],
+    ['Ledger',met('ledger'),'An audit machine, in a farmer’s hat. Thirty-one years alone in a buoy, counting ships. Counting people now, and means to finish.'],
     ['Cass Idowu',met('cass'),'Patrolman, Post Eleven. Twenty-three. There were twelve of them. He’s been standing all twelve watches.'],
     ['Moru Keeps-the-Door',met('moru'),'Orun. Two hundred and twenty years old. She’s been a pilot, a midwife, a mother of six, and a judge who resigned. The bells on her shoulders are one for each person she’s sat with at the end.']],
   'Powers':[
