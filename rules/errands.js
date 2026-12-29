@@ -1,7 +1,7 @@
 // Small things that somebody wants done, in the parts of the bigger places that the story walks past.
 // Each one hangs off people who were already standing there with something on their minds.
 import {tell,choose,aboard,curl} from './kit.js';
-import {closes} from './leave.js';
+import {closes} from './leave.js';import {EXTRA} from './guide.js';
 const f=($,k)=>$.has(k);
 export const TITLES={thumb:'A Thumb on the Scale',tooth:'A Gold Tooth',halfhour:'I Saw That',move:'Your Move',sheep:'Twenty-Two, or Twenty-Three',lost:'Lost Twice',duck:'One Duck'};
 const pick=(...k)=>Object.fromEntries(k.map(x=>[x,TITLES[x]]));
@@ -245,3 +245,6 @@ export const LOOK={'st-stone':sluice,'st-cairn2':tent};
 const PUT={door:[['rory','A sheep, on its own',61,32,$=>$.active('sheep'),sheep,'sit']],arrivals:[['','The bottom drawer, at Mrs. Pruett\'s counter',18,9,$=>f($,'a3-land')&&$.active('lost')&&!f($,'er-pru'),pruett,'folded']]};
 export const people=($,id)=>(PUT[id]||[]).filter(p=>p[0]&&p[4]($)).map(p=>({id:p[0],x:p[2],y:p[3],turn:0,rest:p[6]}));
 export const spots=($,id,p)=>{for(const o of PUT[id]||[])if(o[4]($))p({id:'er-'+(o[0]||'drawer'),x:o[2],y:o[3],label:o[1],run:o[5]})};
+// Where each one goes next, for the map and the marker
+export const NEXT={thumb:$=>['town',f($,'er-slips')?'ansgar':'ferd'],tooth:$=>['town',f($,'er-lim')?'berit':'lim'],halfhour:()=>['terrace','samir'],move:$=>f($,'er-gud')?['skerry','torvald']:['strand','gudmund'],sheep:()=>['door','er-rory'],lost:$=>['arrivals',f($,'er-pru')?'ludmila':'er-drawer'],duck:()=>['river','ottoline']};
+Object.assign(EXTRA,NEXT);

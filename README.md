@@ -32,7 +32,7 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `rules/arts.js` holds the powers and techniques that you choose between. `flight.js` (with `game/flight.js`) is the flying, `fingers.js` the pickpocketing, `company.js` what your crew say to one another, presents, and the long table, `wanted.js` the six dead letters and the practice ring, and `marks.js` achievements and beginning again.
 - `game/pad.js` is keys and controllers, and `game/photo.js` is photo mode.
 - `tools/script.mjs` plays the story once and prints it as a script. `tools/orphans.mjs` finds replies and stage directions that lean on somebody who may have stayed aboard.
-- `assets/` compressed models, animations (`moves.json`) and audio. The troop dropship and battle cruiser are ready but not used yet.
+- `assets/` compressed models, animations (`moves.json`, packed for the game as `moves.bin` by `tools/movesbin.mjs`) and audio. The troop dropship and battle cruiser are ready but not used yet.
 - `tests/` `npm test` checks the rules and has about 280 pretend players finish Act 1, and estimates how long it takes. `npm run sim` replays the balance fights. `npm run classes` compares the eight classes.
 - `tools/` scripts that compressed the models, moved the animations onto the character skeletons and play the game in a test browser. Their paths point at the original downloads.
 
@@ -60,6 +60,7 @@ The game shows these from the main menu and rolls them at the end. The list it u
 - Brick and old plaster in Act 3 are from ambientCG, CC0: Bricks073B, Bricks073C and PaintedPlaster006 (`tools/acg4.py`).
 - The wood, marble, onyx, cobble, snow and ice surfaces are from ambientCG, CC0: WoodFloor041, WoodFloor057, Planks037A, Marble021, Onyx015, PavingStones041 and 150, Snow013 and Ice004 (`tools/acg3.py`, `game/surface.js`). More room lighting from Poly Haven, CC0: Ballroom, Music Hall 02, Historic Cloister Passage, Hamburg Hbf, Overcast Soil and Pylons.
 - `assets/armory.glb` (`tools/armory.mjs`): the guns, from Modular Sci-Fi Guns by Quaternius, CC0. Every model is packed with `tools/packmodels.mjs` (meshoptimizer, MIT) and unpacked by `game/unpack.js`.
+- `assets/steps.glb`, `stalls.glb`, `rovers.glb`, `rigs.glb`, `mill.glb` and `statues.glb` (`tools/gifts.mjs`): stairs, market stalls, vehicles, machines, fountains and statues from Meshy. `game/gifts.js` says where each one stands.
 - `assets/held.glb` (`tools/opt13.mjs`): guitar, concertina, broom, oars, crutch and mug, made in Meshy.
 - `assets/moves.json` also holds motions made in Meshy on Lupe, Zahra and Magnus, a few from Mixamo by Adobe (guitar, piano, violin, drums, singing, baseball, fishing, leaning, sitting, sulking, limping, typing, crying, shaking hands, paddling; free inside a game, but not to be passed on as files), and a few arm positions made by hand for this game (`tools/bake2.html`). `game/deeds.js` reads the narration and has people act it out.
 

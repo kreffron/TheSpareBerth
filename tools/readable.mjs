@@ -34,10 +34,11 @@ async function explore(s,fn){const done=new Set();
 const PORT={pp:'2 The Perpetua',om:'3 Ombra',tn:'4 Tern',br:'5 Brendan’s Rest',ac:'6 Secunda',ch:'7 Chicago'};
 const port=()=>{const f=$.S.flags;return f.has('ch')?'7 Chicago':f.has('ac')?'6 Secunda':f.has('br')&&!f.has('br-done')?'5 Brendan’s Rest':f.has('br-done')?'5 Brendan’s Rest':({pp:'2 The Perpetua',om:'3 Ombra',tn:'4 Tern'})[$.S.port]||(f.has('act2')?'2 Between worlds':'1 Kestrel and Inari')};
 const book={},seenLines=new Set(),order=[];
+for(const p of (process.env.SEEN||'').split(',').filter(Boolean)){const go=l=>{for(const v of l){if(v.k==='line')seenLines.add(v.w+v.t);else if(v.k==='choice')for(const o of v.os){go(o.l);go(o.bad||[])}}};const b=JSON.parse((await import('fs')).readFileSync(p)).book;for(const w in b)for(const j in b[w])for(const s of b[w][j])go(s.l)}
 const flat=l=>l.flatMap(v=>v.k==='choice'?v.os.flatMap(o=>[...flat(o.l),...flat(o.bad||[])]):[v]);
 const prune=(l,own)=>l.flatMap(v=>{if(v.k==='line')return seenLines.has(v.w+v.t)?[]:[v];if(v.k!=='choice')return[v];const os=v.os.map(o=>({...o,l:prune(o.l),bad:o.bad&&prune(o.bad)})).filter(o=>o.l.length||o.bad?.length);return os.length?[{...v,os}]:[]});
 const add=(where,kind,title,label,l)=>{const f=flat(l).filter(v=>v.k==='line');const fresh=f.filter(v=>!seenLines.has(v.w+v.t));if(!fresh.length)return false;if(kind!=='main'||process.env.VARY||fresh.length<f.length*.25)l=prune(l,new Set());for(const v of f)seenLines.add(v.w+v.t);((book[where]??={})[kind]??=[]).push({title,label,place:$.S.place,l});return true};
-$.begin({name:'Ada',look:'pilot-f',origin:'station',background:'medic',cls:'marshal',path:null});
+$.begin({name:'Ada',look:'pilot-f',origin:process.env.OR||'station',background:process.env.BG||'medic',cls:process.env.CLS||'marshal',path:null});
 const vis={},give=k=>vis[k]=(vis[k]||0)+1;
 async function play(kind,s,qid){const w=port(),before=new Set(Object.keys($.S.quests||{})),pl=PLACES[$.S.place]?.name||$.S.place;const l=await explore(snap(),s.run?()=>s.run($):s);const q2=Object.keys($.S.quests||{}).find(k=>!before.has(k));const id=qid||(kind!=='main'&&q2);const ti=id?$.S.quests[id]?.t:null;return add(w,kind==='main'?'main':ti?'side':'people',ti||pl,(s.label||'The start')+(ti?' · '+pl:''),l)}
 await play('main',Object.assign(()=>start($),{label:'The opening'}));

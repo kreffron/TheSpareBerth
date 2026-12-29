@@ -5,7 +5,7 @@ const SOFT=/tree|grass|flower|fern|shrub|leaf|leaves|moss|mush|reed|weed|kelp|vi
 let raw=[],kept=[],by=new Map(),TS=1.5,W=0,H=0,map=[];export let walk=null;
 export const reset=()=>{raw=[];kept=[];by=new Map();walk=null};
 // box: how big the thing is; at: [x,y,z,turn,sx,sy,sz]
-export function note(name,size,at){const s=at[4]||1,sy=at[5]||s,sz=at[6]||s,h=size.y*sy;if(SOFT.test(name)||(at[1]||0)>.45||h+(at[1]||0)<TALL)return;let a=size.x*s/2,b=size.z*sz/2;if(POLE.test(name))a=b=Math.min(.16,Math.max(a,b));if(Math.max(a,b)<.1||Math.max(a,b)>2.4)return;if(/trunk|stump|root|iris/.test(name)){a*=.5;b*=.5}raw.push({name,x:at[0],z:at[2],r:at[3]||0,a,b})}
+export function note(name,size,at){const s=at[4]||1,sy=at[5]||s,sz=at[6]||s,h=size.y*sy;if(SOFT.test(name)||(at[1]||0)>.45||h+(at[1]||0)<TALL)return;let a=size.x*s/2,b=size.z*sz/2;if(POLE.test(name))a=b=Math.min(.16,Math.max(a,b));if(Math.max(a,b)<.1||Math.max(a,b)>(/^r[gv]_/.test(name)?3.6:2.4))return;if(/trunk|stump|root|iris/.test(name)){a*=.5;b*=.5}raw.push({name,x:at[0],z:at[2],r:at[3]||0,a,b})}
 const inside=(q,x,z,g)=>{const dx=x-q.x,dz=z-q.z,c=Math.cos(q.r),n=Math.sin(q.r);return Math.abs(dx*c-dz*n)<q.a+g&&Math.abs(dx*n+dz*c)<q.b+g};
 const shut=(x,z)=>{const c=map[Math.floor(z/TS+H/2)]?.[Math.floor(x/TS+W/2)];return!c||!open(c)},tight=(x,z)=>shut(x+RAD,z)||shut(x-RAD,z)||shut(x,z+RAD)||shut(x,z-RAD)||shut(x+RAD*.7,z+RAD*.7)||shut(x-RAD*.7,z+RAD*.7)||shut(x+RAD*.7,z-RAD*.7)||shut(x-RAD*.7,z-RAD*.7);
 // How many separate pieces a floor is in, leaving out the crumbs

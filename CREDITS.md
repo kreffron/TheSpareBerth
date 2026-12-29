@@ -65,7 +65,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 
 ## Main characters, and the things they hold
 
-- **[Made with Meshy](https://www.meshy.ai)**
+- **[Made with Meshy](https://www.meshy.ai)**: Some of the market stalls, stairs, rovers, mining and factory machines, fountains and statues were shared by the Meshy community. Changed for the game: fewer polygons, smaller textures.
 - **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar, piano, violin and drums, singing, batting and pitching, fishing, leaning, sulking, limping, chatting on a bench, typing, crying, shaking hands, paddling, creeping, taking hold from behind, roaring, leaping, kicking, boxing, ducking, giving orders, getting dizzy, stretching, push-ups, cards, and mending things on the floor.
 - **[The 100STYLE Dataset - Ian Mason](https://ianxmason.github.io/100style)**: How people stand: at ease, hands in pockets, behind the back, on the hips, arms folded, on the phone. CC BY 4.0. Adapted.
 
