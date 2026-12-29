@@ -13,7 +13,7 @@ const AGAIN={
    odile: I had a duchess in the queue this morning. She was behind a man with a goat. They'd got on to recipes.`),
  om:async $=>tell($,`You can hear it before the ramp's down. It's a sort of long, soft roar. It's rain, on nine terraces, and on everybody's hat.
    farid: You're late! You've missed the mud!
-   He's got a cow on a string. It looks extremely clean.`,aboard($,'ledger')&&`ledger!: It has rained for nineteen of the last twenty-six days. I had it on good authority. The authority was a root.`,f($,'om-hale')&&!any($,'om-off','om-farm')?`farid: Your Mr. Hale's got a blister. He's shown it to everybody.`:`farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
+   He's got a cow on a string. It looks extremely clean.`,aboard($,'ledger')&&`ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`,f($,'om-hale')&&!any($,'om-off','om-farm')?`farid: Your Mr. Hale's got a blister. He's shown it to everybody.`:`farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
  tn:async $=>tell($,`post: Post Eleven to *Spare Berth*. You're, um. You're very welcome. Is that right? It says "State your business," but I don't like to.
    It isn't Cass. It's a girl's voice, and it's got a baby in the background.
    post: He left us a list. I've done it all. I did number nine twice.`,aboard($,'cass')&&`cass!: That's Lotte. She's put the clamp right. She's put the *clamp* right, sir. I'd been waiting two years for that part.

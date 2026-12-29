@@ -17,14 +17,14 @@ D('loop','tower',27,0,'The tower. A hundred and ten floors.',[2,10],'ci-tower0')
 D('river','lungs',33,7,'The Lungs',[1,8],'ci-river',$=>tell($,`The door's steel, and as big as a house. It hums. You can feel it in your fillings.`));D('lungs','river',0,8,'Out to the river',[32,7]);
 D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a truck. There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
 
-C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run:async $=>{if($.S.level<20)await $.level(20);
+C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run:async $=>{await $.floor();
   await tell($,`You'd all thought it would be blue.
    It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
    neve: It's… Is that it? It's so small.
    juno: My dad had a picture. It was off a calendar. He'd never have…
    She doesn't finish. Tomas has moved over, so that there's room for her at the glass.
    cass: Permission to take my hat off, sir.
-   ledger: I have four hundred and thirty poems about it. I do not believe that any of them were written from here.
+   ledger: I have three hundred and six poems about it. I do not believe that any of them were written from here.
    caldis: No. They'd have been shorter.`);
   await tell($,`tomas: There's no traffic. There's no beacon. There's nobody on the radio at all, it's just… No. Wait.
    There's a light. It's down on the shore of a lake as big as a sea, going on and off, and it isn't regular. Somebody's doing it by hand.
@@ -73,7 +73,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
     wrench:['"That\'s a nice wrench."',`"It's for shutting things off," he says.
      tomas: It's for opening them. You're holding it upside down.`,{like:['tomas',3]}]});
   await battle($,[['enforcer',20,7,'Meter Man Doyle'],['raider',19,5,'Meter Man 1'],['raider',19,10,'Meter Man 2'],['gunner',23,6,'Meter Marksman'],['burner',22,9,'Meter Man with a torch'],['drone',18,3,'Meter Drone 1'],['drone',18,12,'Meter Drone 2']],{scale:.7,goal:{type:"leader",text:"Put Doyle down, and the rest will remember they live round here."},way:{q:"Doyle’s got the wrench over his shoulder. He hasn’t swung it yet.",text:"“Who shuts yours off, Doyle?”",skill:"persuasion",dc:17,win:"He opens his mouth. It takes him a while to think of the answer. It isn't one that he likes.\n He puts the wrench down on the hot dog cart. \"I've got a kid,\" he says, to nobody. The others look at the wrench. Nobody picks it up.",lose:"\"Nobody,\" he says. \"I'm staff.\""}},`You wake up with a hot dog in your mouth. "Eat," says a man in an apron. "On the house. You were magnificent. You were terrible, but you were magnificent."`);
-  await tell($,`hotdog: Forty years I've got this corner. Forty years, I wanted to hit one!
+  await tell($,`hotdog: Thirty-six years I've got this corner. Thirty-six years, I wanted to hit one!
    hotdog: Here. Everything on it. No, no, no. Not ketchup. What are you, an animal?
    caldis: I've dined with seven crowned heads. I should like it to be known that this is better.
    benny: You people are nuts. Where are you even from?
@@ -124,7 +124,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   $.find()}},
 // ---------- what they need ----------
 {f:'ci-need',goal:'Find out what the city needs, from the people who\'d know. The church, the river, the railroad.',need:3,parts:[
-  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`There are eleven hundred cots. They're between the pews, and they're on top of them. It smells of soup, and candles, and very old stone.
+  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`There are nine hundred cots. They're between the pews, and they're on top of them. It smells of soup, and candles, and very old stone.
      card: Would you hold that? No, the bottom. Thank you. It's the bulb.
      nurseb: He's the cardinal. We've told him to stay off the ladder.
      card: I'm only Tomasz. I'm the one who's tall enough. …I'm not, but I've got the ladder.`);
@@ -137,7 +137,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
        card: He had a lovely singing voice.
        card: I don't hold with what they're doing. I've told Miss Whitcombe so, to her face, and I'll tell her again on Sunday. But he was cold.`,{set:'na-both',like:['moru',3]}],
       light:['Do the bulb for him.',`It's only a bulb. It takes a moment to warm up. And then there's a whole ceiling up there, blue and gold, that nobody's seen for a year.
-       Eleven hundred people say "Oh."`,{set:'na-light',like:['caldis',2]}]})}},
+       Nine hundred people say "Oh."`,{set:'na-light',like:['caldis',2]}]})}},
   {f:'ne-river',id:'lockk',at:['river',14,6,'A lock-keeper\'s wheel, stuck'],who:[['kidc',15,8,-1]],run:async $=>{await tell($,`There's a river. It runs backwards. There's a sign that says they did it on purpose.
      kidc: It used to go *that* way. They turned it round so they wouldn't have to drink their own poop.
      juno: Good. That's sense, that is.
@@ -385,7 +385,7 @@ export function summary($){const x=k=>f($,k),o=[`People have a name for you, now
   o.push(x('ri-turn')?'The river’s running warm. Something’s started to grow in the lake.':'Augie hit Huron once more, for luck.','The Lungs are running at sixty cycles. Augie has Sundays off.',x('wh-list')?'Honor Whitcombe has found eleven thousand welders.':'Honor Whitcombe stood up in Union Station. Somebody gave her a sandwich.');
   if(x('fr-aboard'))o.push('Frankie’s got the spare berth, and hasn’t ever said it’s all right. There are ducks on all of the dressing gowns. There’s a hammock up in the hold, for whoever’s next.');o.push('Clemency Hart is still in scheduling. She’s written a very nice letter to every world in the Hyades. Una keeps the chair.');o.push(x('sl-down')?'Julian Slade slept for three days. He does the bowls. He still says it was the right sum, and somebody always sits with him.':'Maren Achterberg teaches the piano. She’s got a hundred and forty cups. One of them went to Earth.');o.push('Wilf is still Control. He’s got a chair with a cushion.');
   if(any($,'sc-ask','sc-larka'))o.push('There’s a new sign on the school. It says that every day’s a visiting day.');if(x('wn-gladys'))o.push('Miss Okafor told Gladys.');if(x('wn-cass'))o.push('Cass kept the badge.');if(x('nm-claim'))o.push('Forty Vashenti ships are carrying seed. Ilune does the timetable.');if(x('sw-fleet'))o.push('The Second Fleet has got two hundred ships in it, and none of the toilets work.');if(x('bb-self')||x('bb-you'))o.push('Ledger’s line in the Book has been added to. It’s in a different ink.');
-  if(x('oy-5')){o.push(home($)?(x('oy-tables')?'Anybody can have the lane tables. There’s a pile of them, by the door. There’s a card next to it, with four names on.':'Mr. Oyelaran has learned thirty-eight names. He reads them out on the first of the month.'):x('oy-6')?'Six hundred and twelve people came out of Merope. And then, after all that, the Patience was on time.':'Mr. Oyelaran tells the Patience the time, every evening, at nineteen-forty. There’s a lever in Chicago that nobody thought to look for.');
+  if(x('oy-5')){o.push(home($)?(x('oy-tables')?'Anybody can have the lane tables. There’s a pile of them, by the door. There’s a card next to it, with four names on.':'Mr. Oyelaran has learned thirty-eight names. He reads them out on the first of the month.'):x('oy-6')?'Five hundred and ninety-four people came out of Merope. And then, after all that, the Patience was on time.':'Mr. Oyelaran tells the Patience the time, every evening, at nineteen-forty. There’s a lever in Chicago that nobody thought to look for.');
     if(home($)||x('oy-6'))o.push('First Officer Folake Oyelaran is the oldest woman of twenty-nine in the Hyades. She says that her little brother needs a haircut.')}
   o.push(...{protectorate:['Commander Vane sent you a flag. It’s been mended. You can see where.'],dray:['Dray Consolidated has put up a plaque to you, on the ore dock. Juno’s asked them to take it down. Orr won’t let them.'],oyelaran:['There’s a berth with your name on it at every gate in the Hyades. Nobody’s ever parked in one.'],meliora:['Director Solheim grows tomatoes. She isn’t any good at it. She’s never been so happy.'],landfall:['Landfall sing a song about you. It’s got the wrong ship in it, and you’re a good deal taller.']}[best($)].filter(()=>warm($,best($))));
   o.push('The bell rings on the hour. Somebody gets up.');

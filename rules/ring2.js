@@ -243,7 +243,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    slade: Colonel, I think that you'd better sit down. There's a queue for the washing-up.`);if(f($,'qt-done'))await tell($,`It's quiet enough to hear the Mile from down here. Somebody's got the five chairs out again. The first fiddle's rushing.`);
   await tell($,`tomas: It's holding. Just. But it won't hold from here. It wants somebody at the other end.
    tomas: Captain. It'll take one ship. It'll take her there, and I don't know if it'll take her back.
-   Nobody's looking at you. They've all started picking up their bags.`);if($.S.level<20)await $.level(20)}},
+   Nobody's looking at you. They've all started picking up their bags.`);await $.floor()}},
 {f:'a3-done',id:'golane',at:['ship',22,7,'The road to Earth'],goal:'One ship. The Spare Berth\'s at arm six. Take her to Earth.',run:async $=>{if(!await goodbye($,'ac-done','to Secunda'))return false;
   await tell($,`wilf: *Spare Berth*, this is Secunda Control. You're clear for the Earth lane. There's nobody else on it. There hasn't been for… um. Ever, really. Not going that way.
    wilf: I've had a sleep. I'm properly Control now. They voted.

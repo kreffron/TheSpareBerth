@@ -94,7 +94,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      He gets up. He looks round for his gloves. Somebody hands them to him. It's Ilse.
      rask: And after that?
      ilse: After that, there's the washing-up.`,{if:known($,'d'),tag:'Known for doing your duty',lean:'d2',set:'rask-home',like:['cass',2]}],
-    lock:['"Post Eleven\'s got a cell. Hasn\'t it?"',`cass: It's got the herbs in it, sir. I can move the herbs.`,{set:'rask-cell'}]});await $.level(Math.min(15,$.S.level+1))}},
+    lock:['"Post Eleven\'s got a cell. Hasn\'t it?"',`cass: It's got the herbs in it, sir. I can move the herbs.`,{set:'rask-cell'}]});await $.floor()}},
 {f:'tn-truth',id:'ct',at:['redoubt',22,11,'Cass, sitting on a sledge'],who:[['cass',22,10,2.4]],goal:'Cass has gone to sit on his own. Somebody should go after him.',run:async $=>{await tell($,`He's got the clarinet case on his knees. He's not opened it.
    cass: I've been trying to be angry at her. I had it all ready. It's five years' worth. And then she knew what number he was.`);
   const a=await choose($,'It\'s so cold that the stars have got edges.',{moved:['"She\'s moved four hundred and thirty people since. She counts them against it."',`cass: Does it work?
@@ -212,7 +212,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   await battle($,[['trooper',3,6,own+' Rifle 1'],['raider',2,4,own+' Hand 1'],['burner',4,9,own+' Torch'],['spotter',2,10,own+' Lookout']],{scale:.72,goal:{type:'guard',ward:['enforcer',15,9,'Una Thorsen','una'],text:'Hold the street with half the town behind you. Keep Una on her feet.',waves:[{at:2,foes:[['trooper',14,17,own+' Rifle 2'],['trooper',11,17,own+' Rifle 3']]},{at:4,foes:[['enforcer',28,8,own+' Sergeant'],['mender',29,9,own+' Medic']]}]}},`You wake up in a chair. It's your chair. It's got your name on it, in chalk. Three hundred people are standing in front of it.
      una: Get up, Captain. You've had your go at speaking. Now it's the other bit.`);
   await tell($,`They run. They run as far as the ice, and they stop, because Eskil's down there with Bertha.
-    "THE COUNCIL APOLOGIZES," says Bertha, "FOR ANY INCONVENIENCE."`);await $.level(Math.min(15,$.S.level+1))}},
+    "THE COUNCIL APOLOGIZES," says Bertha, "FOR ANY INCONVENIENCE."`);await $.floor()}},
 {f:'tn-lamp',id:'lamp',at:['skerry',14,5,'A dark window'],who:[['nils',15,6,-2.4],['cass',13,7,2]],goal:'It\'s late, and it\'s over. There\'s something odd about the Speaker\'s window.',run:async $=>{await $.ui.fx?.('lamps',1);await tell($,`It's snowing: the soft sort. There's a lamp in every window in Skerry.
     All but one.
     nils: She's put it out. Una's put her lamp out.

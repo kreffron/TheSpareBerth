@@ -12,7 +12,7 @@ const q=($,id,text,done)=>$.quest(id,TITLES[id],curl(text),done);
 async function ansgar($){
   if(f($,'er-thumb'))return tell($,f($,'er-thumb-tell')?`ansgar: They come in one at a time, and they watch the needle. I say, "Go on, get closer." I've never had so much company.`:`ansgar: It's reading true. It's a horrible feeling. I keep on wanting to apologize to it.`);
   if(f($,'er-slips')){await tell($,`ansgar: You've been talking to Ferd.
-     He looks at the door. He goes over and shuts it, and then he gets down on his knees, and feels about underneath the pan.
+     He looks at the door. He goes over and shuts it, and then he gets down on his knees, and feels about behind the counterweight.
      It's a washer, about as big as a coin. It's stuck on with a bit of chewed gum. The gum's gone hard. It's forty years old.
      ansgar: My dad put that there. They stood behind him while he did it. He told me what it was for on his last day, and he said he was sorry, and he gave me the gum.`);
     const a=await choose($,'It\'s a very small washer. It\'s had four parts in a hundred off everybody on this moon.',{
@@ -22,7 +22,7 @@ async function ansgar($){
       tell:['"Take it off. And then tell them."',`ansgar: They'll want my head.
          They want to know how much, first. He's worked it out. He worked it out years ago, and he's got it on a card in his wallet.
          It's Kemal who breaks the quiet. "So we *did* beat the day shift," he says. "They only get out more than us on paper."`,{set:'er-thumb-tell',like:['juno',2]}],
-      other:['Put it on top of the pan, and not underneath.',`The needle goes up by eight.
+      other:['Stick it on the other side.',`The needle goes up by eight.
          ansgar: That's… You can't do that. That's stealing. That's exactly as much stealing.
          neve: It'd take forty years to come out even.
          ansgar: …I'll set an alarm.`,{set:'er-thumb-top',like:['neve',2]}]});
@@ -204,7 +204,7 @@ async function pruett($){
      She hears herself say it. She straightens her cardigan.
      She opens the bottom drawer. They're all in there: hundreds of them, tied up with ribbon. They've all got the same answer in the same box.
      pruett: Standing rule sixty-one. "Persons owing for air are to be sent back to where they owe it." It's automatic. It goes off as soon as I've stamped it. I've never stamped one.
-     pruett: I can't *break* a rule. I've been here for thirty-four years. But there's no rule that says I've got to be tidy.`);
+     pruett: I can't *break* a rule. I've been here for thirty-one years. But there's no rule that says I've got to be tidy.`);
   $.set('er-pru');$.like('ledger',1);
   if(aboard($,'ledger'))await tell($,`ledger: Madam. That is the finest piece of misfiling that I have ever seen.
      pruett: …You're very kind.`);

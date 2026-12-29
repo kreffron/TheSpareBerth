@@ -40,7 +40,7 @@ at(S3,'a3-coup',{first:$=>say($,f($,'un-lamp')&&`Every light on the way to the L
 at(S3,'po-vane',{first:$=>say($,warm($,'protectorate')?`Every man in the line comes to attention as you go by. It goes rattling down the street ahead of you.
    vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.`:cold($,'protectorate')?`Nobody salutes. There's a poster on the wall, with a drawing on it. It's got your nose.
    vane: I had them take down the other four. I thought we might leave you one.`:null)});
-at(S3,'po-rask',{first:$=>say($,warm($,'landfall')?`Somebody's shouted your name. There are forty of them round you before you've reached the bandstand, and they all want to know if it's true about the barn.
+at(S3,'po-rask',{first:$=>say($,warm($,'landfall')?`Somebody's shouted your name. There are a couple of dozen of them round you before you've reached the bandstand, and they all want to know if it's true about the barn.
    voll: Let them breathe. That's the Captain. That's the one who —
    He runs out. He shakes your hand instead. He's got a grip like a vice.`:cold($,'landfall')?`The drumming stops when you walk up. A girl with a rifle spits, and it's not very near you, but it's nearer than it needed to be.
    voll: We know whose side you were on. Say what you've come to say.`:null)});
@@ -195,7 +195,7 @@ O2.thing('terrace','airsign',18,6,'The rain bill, nailed to a post','om-ledger',
    A hundred and sixty-one.`));
 T.thing('skerry','airsign',13,8,'A slate, hung up by the pump','tn-houses',$=>tell($,`It's chalk. It gets wiped every night. BIRK: ONE TANK SPARE. GUDRUN: HALF, AND A BLANKET. MAGNUS: NONE, SORRY. Then it goes on for a while, and right at the bottom, in different writing: MAGNUS, THERE'S ONE ON YOUR STEP. DON'T MAKE A FUSS.
    Nobody's signed that one.`));
-B.thing('door','airsign',17,11,'The Rule, cut into the stone','br-door',$=>tell($,`There used to be forty rules. You can see where they were. They've been chiseled off, one at a time, by a great many different hands, over two hundred years.
+B.thing('door','airsign',17,11,'The Rule, cut into the stone','br-door',$=>tell($,`There used to be thirty rules. You can see where they were. They've been chiseled off, one at a time, by a great many different hands, over two hundred years.
    There's a date by each gap. The last one that went was NO GOATS.
    There's one left. It's worn so smooth that you have to read it with your fingers. LET THEM IN.`));
 S3.thing('arrivals','airsign',14,10,'A chart of collar settings','a3-land',$=>tell($,`RESIDENTS: FIVE. VISITORS: THREE. PERSONS IN A QUEUE: TWO.

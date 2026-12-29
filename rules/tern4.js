@@ -87,7 +87,7 @@ T.side('bear','The Bear',['tn-houses'],[
    juno: That's the bit that nobody likes.`);$.pay(60)}}]);
 // ---------- eleven hooks ----------
 T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
- {f:'hk-1',at:['post',2,4,'Eleven hooks, with names over them'],text:'Eleven people left Post Eleven. Cass has kept their hooks. He\'d like to know they\'re all right, and he\'d never ask.'.replace(/'/g,'’'),run:async $=>{await tell($,`LUND. FINCH. OKORO. BRISK. DAHL, twice. PEARSON. TOKAREV. WU. SMALL. ANKER.
+ {f:'hk-1',at:['post',2,4,'Eleven hooks, with names over them'],text:'Eleven people left Post Eleven. Cass has kept their hooks. He\'d like to know they\'re all right, and he\'d never ask.'.replace(/'/g,'’'),run:async $=>{await tell($,`LUND. FINCH. OCHOA. BRISK. DAHL, twice. PEARSON. TOKAREV. WU. SMALL. ANKER.
    They've been dusted.
    cass: I know where Lotte is. I don't like to ask about the rest of them, sir. In case they think I'm counting.
    ledger: I am always counting. People get used to it. May I help?`)}},

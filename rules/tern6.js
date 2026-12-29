@@ -78,7 +78,7 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
      ilse: You can have them. They've been singing.`,{set:'ki2-draw',like:['caldis',2]}]});
    await tell($,`pris2: We can go? Can we… Would it be all right if we had the end of the soup?`);if(f($,'ki2-cal'))$.like('caldis',2);$.pay(70);$.stand('protectorate',1)}},
  {f:'ki2-3',at:['post',5,8,'Two marines, who don\'t want to go'],wait:'ki2-2',who:[['pris1',5,7,1],['pris2',6,8,-1.2]],text:$=>f($,'ki2-home')?'The two marines went back to their ship. They took Ilse\'s recipe. It was the first thing that anybody aboard had thanked Landfall for.':'The two marines haven\'t reported in. There are two new people peeling potatoes in Skerry. One of them\'s got half of a mustache.',run:async $=>{await tell($,`pris1: We've been talking, sir. It's just, they told us they were animals. And then she gave me her gloves.
-   pris2: If we go back, then we'll have to go up that cliff again.`);await choose($,'They\'re about nineteen. They\'ve both gone very red.',{home:['"Go back. Tell everyone about the soup."',`pris1: …Just the soup?
+   pris2: If we go back, then we'll have to go up that cliff again.`);await choose($,'They\'re about twenty. They\'ve both gone very red.',{home:['"Go back. Tell everyone about the soup."',`pris1: …Just the soup?
      You say you'd be surprised how far it gets.`,{set:'ki2-home',like:['cass',2]}],
      stay:['"There\'s a town down there that needs people who can lift things."',`cass: That's desertion, sir.
      He looks down at his boots for rather a long time.
@@ -139,7 +139,7 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
    dora: Mine's a sponge.
    It *is* a sponge. It's a bath sponge. It's got jam on it.
    juno: Captain. I think that these are…
-   gudrun: The Harvest Tea has been held in this hall for *a hundred and nineteen years*.
+   gudrun: The Harvest Tea has been held in this hall for *a hundred and twelve years*.
    They're all looking at you. They've got their good collars on.`);
    await choose($,'Someone\'s handed you a fork.',{eat:['Eat a slice of every one of them.',`There's the sponge. There's a sort of a tart, made of candle. There's something with raisins in it, and they aren't raisins. There's a thing that rings when you cut it.
      You have a second helping of the third one. Nobody breathes.
@@ -153,9 +153,9 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
      share:['Empty your pockets onto the table.',`It's ration biscuit, and a bit fluffy, and there's enough for about a crumb each.
      magnus: That's cheating. That's got flour in it!
      They cut it with a ruler.`,{set:'ck-shared',like:['juno',1]}]})}},
- {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus won, with a cake made out of ledger paper. You could still read the numbers. That was the point.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and nineteen years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.
+ {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus won, with a cake made out of ledger paper. You could still read the numbers. That was the point.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and twelve years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.
    He's looking at his shoes.`);
-   await choose($,'There\'s a small tin cup, with a hundred and nineteen names on it.',{dora:['"The sponge."',`dora: It's very light!
+   await choose($,'There\'s a small tin cup, with a hundred and twelve names on it.',{dora:['"The sponge."',`dora: It's very light!
      It is.`,{set:'ck-dora'}],
      magnus:['"The paper one. Everybody ought to have a slice."',`They pass it along. They all take a page. You can hear them reading it. It goes very quiet, from one end of the table to the other.
      gudrun: Oh, Magnus. You silly man. Why didn't you say?

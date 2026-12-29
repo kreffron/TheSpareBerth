@@ -6,7 +6,7 @@ const late=$=>$.has('dockdone'),any=()=>true;
 const ABOUT=[
   ['town',late,'corley',25,32,1.2,'fixing',[
     `corley: Mind the chain. It's the only one on this moon, and it knows it.`,
-    `corley: Forty bicycles on Inari. I've mended all of them. I've mended one of them nineteen times, and it's mine.`,
+    `corley: Forty bicycles on Inari. I've mended all of them. I've mended one of them twenty-six times, and it's mine.`,
     `corley: Kids ask me how far you could ride, if there wasn't a dome. I say, about ten seconds.`]],
   ['town',late,'berit',51,21,0,'folded',[
     `berit: Hot water's on the hour. It's on *an* hour. I don't always know which.`,
@@ -15,7 +15,7 @@ const ABOUT=[
   ['town',late,'quaye',32,41,0,'behind',[
     `quaye: We've one map of Earth. It's got a coffee ring on it, round about Portugal. The little ones think it's a sea.
      quaye: I've stopped putting them right. It's a very good sea.`,
-    `quaye: Nineteen on the register, and twelve on a good day. The rest are asleep. They're on nights with their mothers.`,
+    `quaye: Twenty-three on the register, and twelve on a good day. The rest are asleep. They're on nights with their mothers.`,
     $=>$.has('imani-known')?`quaye: Imani Abara reads two years ahead, and bites. I've written home about both.`:`quaye: Ask me what they want to be. Go on. Pilot, pilot, pilot, dog.`]],
   ['town',late,'teodor',35,47,3.1,'lean2',[
     `teodor: That's a cabbage. I'm telling you, because people ask.`,
@@ -48,7 +48,7 @@ const ABOUT=[
     `maire: It's always the same soup. I've never let the pot go empty. Some of what you're eating is older than Imani.`]],
   ['under',late,'kemal',59,19,-1.2,'akimbo',[
     `kemal: It's five a side. There's no ceiling rule, because there's too much ceiling.`,
-    `kemal: The day shift beat us, nineteen-four. We'd just come off. Next month we play them when *they've* just come off.`]],
+    `kemal: The day shift beat us, fourteen-two. We'd just come off. Next month we play them when *they've* just come off.`]],
   ['under',late,'ilka',4,14,3.1,'downcast',[
     `ilka: It isn't anybody's in particular. Orun, Sael, us. Somebody put a candle here once, and it seemed rude to move it.`,
     `ilka: I come for my brother. Sixty-one of them, that week. I say all the names. It takes less time than you'd think, and I don't like that.`]],
@@ -61,9 +61,9 @@ const ABOUT=[
   ['works',late,'bas',5,14,2.8,'pockets',[
     `bas: Ten minutes. That's the break. It takes four to stop hearing it, and four to walk back.`,
     `bas: We breathe for two thousand people in here. I think about that. Then I think about lunch.`]],
-  ['works',late,'fenna',49,18,1.5,'behind',[
-    `fenna: Don't lean on anything with a yellow stripe. Don't lean on anything. Hello.`,
-    `fenna: They're older than the town, these. They came with the first ship. Somebody's scratched a heart on number four.`]],
+  ['works',late,'signe',49,18,1.5,'behind',[
+    `signe: Don't lean on anything with a yellow stripe. Don't lean on anything. Hello.`,
+    `signe: They're older than the town, these. They came with the first ship. Somebody's scratched a heart on number four.`]],
   ['kestrel',late,'ozan',53,8,1.4,'folded',[
     `ozan: Noodles. It's that or noodles.`,
     `ozan: Everybody who sits there's waiting for something. I've had proposals, I've had divorces. I had a baby once. Table two.`]],
@@ -107,7 +107,7 @@ const ABOUT=[
     `eamon: I've twenty-two sheep, or twenty-three. They move about while I'm at it.`,
     `eamon: I don't go up to the bells much. They do come down to me, though. You can't be out of earshot, on a small island.`]],
   ['orchard',any,'brona',22,20,1,'folded',[
-    `brona: There's forty kinds, and I could tell you all of them with my eyes shut. I did it for a bet. I won a pig.`,
+    `brona: There's fifty-two kinds, and I could tell you all of them with my eyes shut. I did it for a bet. I won a pig.`,
     `brona: Every one of these came up from a pip in somebody's pocket. Two hundred years ago, that was, and he didn't even like apples.`]],
   ['causeway',any,'diarmid',56,30,3.1,'rail',[
     `diarmid: The tide's got its own mind out here. I leave it a light, so that it knows somebody's in.`,
@@ -120,7 +120,7 @@ const ABOUT=[
     `basil: You'd be surprised what people tell you, if you're holding a tray. I might as well be a fern.`]],
   ['arrivals',any,'osman',52,31,1.5,'folded',[
     `osman: Soup's free. The bread's free. The chair is technically a form, but I've stopped asking people to fill it in.`,
-    `osman: I came through that door nineteen years ago with a suitcase and a cat. They've still got the cat's paperwork.`]],
+    `osman: I came through that door twenty-three years ago with a suitcase and a cat. They've still got the cat's paperwork.`]],
   ['arrivals',any,'ludmila',30,31,.6,'sad',[
     `ludmila: It isn't a bad cot. It's when you start having a favorite that you want to worry.`,
     `ludmila: They've lost my form twice. I've made a friend at the desk. I think he's doing it on purpose, so that I come back.`]],
@@ -197,7 +197,7 @@ const LOOK=[
   ['river',any,'st-loveboat',40,4,'Padlocks, on a railing',`Couples put them there. There's one that's been cut off, thrown down, and then, by the look of it, put back on again with a bigger lock.`],
 ];
 export const FOLK={...E.FOLK,corley:['Corley, who mends bicycles','town2'],berit:['Berit, at the wash house','town1'],quaye:['Miss Quaye, the schoolteacher','town7'],teodor:['Teodor, and his cabbages','town4'],ansgar:['Ansgar, the weigh clerk','town6'],stig:['Stig, in the stockroom','town4'],roza:['Roza, hanging out washing','town5'],ferd:['Ferd, with half a drill','town8'],lim:['Private Lim','trooper'],nadja:['Nadja, waiting for the shuttle','town3'],
-  maire:['Maire, at the long tables','town9'],kemal:['Kemal, who keeps the score','town8'],ilka:['Ilka, with a candle','town5'],gorm:['Gorm, who minds the pumps','town6'],maude:['Maude, at the wash','town7'],bas:['Bas, on his break','town2'],fenna:['Fenna, who minds the turbines','town1'],
+  maire:['Maire, at the long tables','town9'],kemal:['Kemal, who keeps the score','town8'],ilka:['Ilka, with a candle','town5'],gorm:['Gorm, who minds the pumps','town6'],maude:['Maude, at the wash','town7'],bas:['Bas, on his break','town2'],signe:['Signe, who minds the turbines','town1'],
   ozan:['Ozan, who does noodles','town4'],ingeborg:['Ingeborg, and her lawn','town9'],tobiah:['Tobiah, at the capsules','town6'],saskia:['Saskia, meeting somebody','town3'],
   rahma:['Rahma, in the beans','town9'],faruq:['Faruq, and his goats','town6'],samir:['Samir, by the tractor','town8'],torvald:['Torvald, mending a wall','ice4'],inga:['Inga, who sells fish','ice5'],jens:['Jens, counting','ice2'],gudmund:['Old Gudmund','ice8'],runa:['Runa, at a hole in the ice','ice3'],
   nuala:['Nuala, in the cabbages','isle5'],eamon:['Eamon, who has the sheep','isle4'],brona:['Brona, under the trees','isle7'],diarmid:['Diarmid, who sees to the lamps','isle6'],cosima:['Cosima, on her third lap','lin3'],basil:['Basil, with a tray','lin4'],

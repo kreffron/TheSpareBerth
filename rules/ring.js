@@ -16,7 +16,7 @@ D('lanes','chamber',13,15,'The Assembly',[2,9],'a3-page');D('chamber','lanes',1,
 D('long','chamber',28,0,'The Assembly, by the front steps',[14,14],'a3-page');D('chamber','long',14,15,'The Long Mile',[28,1],'a3-page');
 
 // ---------- one: the harbor ----------
-S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine days out from Brendan\'s Rest. That\'s Secunda, ahead. Call them up.',run:async $=>{if($.S.level<18)await $.level(18);
+S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine days out from Brendan\'s Rest. That\'s Secunda, ahead. Call them up.',run:async $=>{await $.floor();
   await tell($,`It's a wheel. It's ten miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. It used to be lit from end to end. There's a piece of it, like a slice of cake, that's dark.
    cass: That's Secunda, sir. I was sworn in there. There was a band.
    ilune: Don't look at the lights. Look at the docks.
@@ -81,7 +81,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
 // ---------- three: Thursday ----------
 {f:'a3-mile',at:['long',14,7,'It\'s Thursday. There\'s a riot.'],who:[['guardr',17,6,-1.5],['queue',12,8,1.5],['queue2',12,6,1.5]],goal:'Go up the Long Mile. It\'s Thursday, so there\'s a riot.',run:async $=>{
   await tell($,`It's the longest street in the Hyades. It goes up, in front of you, and it keeps on going up, until it's over your head. There are shops. They're shut. There are trees in tubs.
-   Two thousand people are on one side of it, and forty guards are on the other. They've all got the same gray look, round the mouth. It's what half air does.
+   Two thousand people are on one side of it, and thirty guards are on the other. They've all got the same gray look, round the mouth. It's what half air does.
    slade: *This is Secretary Slade, for the Resident. The assembly is unlawful. The ration is sufficient. Please disperse, and breathe normally.*
    neve: Breathe normally?`);
   await tell($,`queue: We do this every week. We shout, and they push, and somebody gets hit with a bin. And then we all go home.
@@ -89,7 +89,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    There's a woman lying in the road, with somebody's coat under her head. There's a boy next to her, and he's asking everybody who goes past if they're a doctor.
    The guard at the front's got his visor up. His hands are shaking. He's got an "8" on his collar.
    "It just went off," he's saying. "It just went."`,aboard($,'moru')&&`moru: Let me see.
-   She's down on her knees before anybody can stop her. Forty guns come round, and she doesn't look up.
+   She's down on her knees before anybody can stop her. Thirty guns come round, and she doesn't look up.
    moru: It is the shoulder. She will keep it. Somebody is going to hold this, please, and *press*.`);
   const a=await choose($,'Somebody\'s picked up a bin.',{between:['Go and stand in the middle.','',{skill:'persuasion',dc:22,win:`You don't say anything. You just walk out, and you stop, and you sit down on the ground.
      It's quiet.
@@ -241,11 +241,11 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     It takes about a minute. It drips. It opens.
     una: There. We've had practice.`);$.set('d3-open');$.pay(80)}
   await tell($,`A light comes on. It's a green one. She's hung it on the pipe, over the door, for whoever comes next.
-   una: That's three. There's a man up ahead with a ladder. He's got a st-stammer. He says you'll know him.`)}},
+   una: That's three. There's a man up ahead with a ladder. He's got a stammer. He says you'll know him.`)}},
 {f:'a3-d4',id:'fintan',at:['spine',31,4,'Brother Fintan, holding up a ceiling'],who:[['fintan',31,3,0],['ros',30,5,.6]],goal:'Somebody\'s at the top of the ladder. Get out of the spine.',run:async $=>{
   await tell($,`He's very big. He's got one arm straight up over his head. It's got about four tons of ceiling on it.
    fintan: Oh, g-good. I'd got an itch.
-   ros: He's been there for forty minutes. We were bringing the beds up. He said "Mind out," and then he put his hand up, and he's been telling us about bees.`);
+   ros: He's been there for half an hour. We were bringing the beds up. He said "Mind out," and then he put his hand up, and he's been telling us about bees.`);
   await choose($,any($,'me-land','be-both')?'There are twenty people coming up the ladder behind you. They were on the Second Wind, once. They\'ve got a bed each, on their backs.':'There are twenty people coming up the ladder behind you. Some of them were in tents, on a beach. They don\'t say anything about it. They\'ve brought beds.',{moru:['Moru puts her bag down.',`moru: Move over, please.
      She puts her hand up, next to his. There's a sort of sigh, from the ceiling.
      moru: You are doing it from the back. It is from the knees.
@@ -256,7 +256,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     itch:['Scratch it for him.',`fintan: Left. Left a b-bit. Oh.
      He shuts his eyes. It's the happiest you've ever seen a man look, with a ceiling on him.
      fintan: Now I could do an hour.`,{like:['neve',2]}]});
-  await tell($,`There's a hatch, with grass round the edge of it.`);if($.S.level<19)await $.level(19)}});
+  await tell($,`There's a hatch, with grass round the edge of it.`);await $.floor()}});
 export async function start($){$.set('ac');$.S.port='ac';S3.begin($);const c=S3.now($);await S3.done($,c,c)}
 // A captain fresh from Brendan’s Rest, for anyone who hasn’t a save
 export function sample($,base,rest){rest($,base);$.set('br','br-done','moru-in','me-land','mo-door','le-tell','ct-trust','letter-whole');Object.assign($.S,{level:18,place:'ship',x:18,y:7,crew:['juno','moru','cass'],bench:['tomas','neve','caldis','ledger'],money:1400});$.S.likes={juno:14,tomas:13,neve:13,caldis:8,ledger:7,cass:8,moru:7};$.muster()}

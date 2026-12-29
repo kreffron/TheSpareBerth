@@ -129,7 +129,7 @@ B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, wh
   await tell($,`oyel: This is what I wanted to ask you.
    It's as long as your hand, and it's made of brass and something blue. It's warm, from his pocket.
    oyel: It's a gate key. There were forty. This one still works. It'll open a shut lane, once, for about four minutes, and then it's a paperweight.
-   oyel: There's a hospital ship stuck behind Merope. Six hundred and twelve aboard, and the sort of fever that doesn't wait. The board has voted for Merope, and the board's right. I'm the chairman. I've had it in my pocket for nine days.`);
+   oyel: There's a hospital ship stuck behind Merope. Five hundred and ninety-four aboard, and the sort of fever that doesn't wait. The board has voted for Merope, and the board's right. I'm the chairman. I've had it in my pocket for nine days.`);
   await tell($,`juno: Six hundred. I'm sorry. But it's six hundred. That's not even —
    cass: She asks the time, ma'am.
    juno: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
@@ -193,17 +193,17 @@ S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:[
     oyel: It's in my hand.
     folake: So it is.
     She puts it on him. She has to reach up, and then she has to stop reaching, because he's shrunk.`);
-   if(f($,'oy-taygeta')){await tell($,`There's a woman behind them in the queue. She's wrapped in a hospital blanket, and there's nobody with her. She came the long way round, from the back of Merope. Six hundred and twelve of them set out.
+   if(f($,'oy-taygeta')){await tell($,`There's a woman behind them in the queue. She's wrapped in a hospital blanket, and there's nobody with her. She came the long way round, from the back of Merope. Five hundred and ninety-four of them set out.
     She isn't angry. She's only looking.
     "I'm glad somebody got theirs," she says.
     Mr. Oyelaran has heard. He lets go of his sister. He finds his pencil, and goes over, and takes off the hat again.
     oyel: Would you tell me their names, please? I should like to do it properly, this time.
     It takes a while. There are thirty-eight.`);$.set('oy-cost')}
    else{await tell($,`The card pinned up by the barrier is in his handwriting. The *Merry Andrew*, four aboard, out of Pell for Merope, with blankets. She'd got the tables off a man in a bar. Nobody was keeping the queue, and she went in last.
-    Six hundred and twelve people came out of Merope. Somebody's written that underneath, in pencil, and somebody else has rubbed it out again.
+    Five hundred and ninety-four people came out of Merope. Somebody's written that underneath, in pencil, and somebody else has rubbed it out again.
     oyel: It doesn't go underneath. It goes on another card.`);$.set('oy-cost')}
   }else{
-   await tell($,`Behind him, there's a hospital ship unloading. There are six hundred and twelve people coming down the ramp, and they're all complaining about the porridge. You've never heard anything so nice.
+   await tell($,`Behind him, there's a hospital ship unloading. There are five hundred and ninety-four people coming down the ramp, and they're all complaining about the porridge. You've never heard anything so nice.
     He's got his back to them. He's on the public intercom, with his cuff pushed up.
     oyel: It's seventeen minutes to three, Fola. …No. It's only me.
     He hangs up. He leaves his hand on it.

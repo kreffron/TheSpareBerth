@@ -107,7 +107,7 @@ C.side('ballad6','The Ballad of the Spare Berth, All of It',$=>f($,'ci-last')&&c
    fitch: I had it wrong, you know. I kept putting you at the front. There's always somebody in front of you, whenever I ask. They say, "Oh, the Captain. Yes, they were stood over there. They were helping."
    He gets up on the suitcase. It's quite a small suitcase. He gives the accordion a squeeze.
    It doesn't sound anything like a goose. It must be the ceiling.`);
-  await tell($,`It's got nineteen verses. There's a verse for Juno. She's left the room. You can see her shoes, behind the pillar. There's a verse for a man called Magnus, and a verse for a hat.
+  await tell($,`It's got twenty-three verses. There's a verse for Juno. She's left the room. You can see her shoes, behind the pillar. There's a verse for a man called Magnus, and a verse for a hat.
    It's got a bear in it, after all: a very small one, in a cradle, on Tern.`,
    t==='m'&&`fitch: "*So if you've done a dreadful thing, and can't think where to go, / there is a ship. There is a bunk. They'll ask you if you're cold. They'll know.*"`,
    t==='s'&&`fitch: "*So if there's something at your door, and no one hears you shout, / there is a ship. There's someone on it. They will ask it to get out.*"`,

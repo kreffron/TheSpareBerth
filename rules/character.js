@@ -122,7 +122,7 @@ w1|Write nine boat cards. Quickly.
 w1|Write seven boat cards. Quickly.
 w2|“It’s fine. It’s covered in blossom.”
 h2|“I don’t know. Nobody’s been there in months.
-w1|Take all nineteen.
+w1|Take all twenty-two.
 h1|Ring the bell. Ask why.
 m1|Reach over, and play a card for him.
 p1|“You’ve got nine hundred empty rooms.”

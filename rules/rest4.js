@@ -5,7 +5,7 @@ import {battle} from './tern2.js';
 import {METHODS,autoRing} from './bells.js';
 import {EXTRA} from './guide.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-B.cast({osei2:['Mrs. Osei','osei2'],pyrrhus:['A man in bed nineteen','osric'],wreck:['A wrecker','raider-f'],kit7:['A novice','novice'],crab:['The crab',null],lena:['Lena Tovar’s letter',null],arch:['A visiting inspector','inspector']});
+B.cast({osei2:['Mrs. Osei','osei2'],pyrrhus:['A man in bed twenty-two','osric'],wreck:['A wrecker','raider-f'],kit7:['A novice','novice'],crab:['The crab',null],lena:['Lena Tovar’s letter',null],arch:['A visiting inspector','inspector']});
 // ---------- the ropes ----------
 B.thing('door','tower',18,3,$=>f($,'be-won')?'The ringing chamber':'Eight ropes, with woolly stripes','br-full',ringers);
 B.titles.ring='Up to the Back, and Home Again';EXTRA.ring=()=>['door','tower'];
@@ -47,8 +47,8 @@ B.side('joke','The One About the Priest',['mo-bells'],[
    osei2: Oh, you clever old thing.`,`moru: She is never telling me. I am sitting with her for nine nights, and I am asking her, every night. And she is winking.
    She's laughing so hard that a wren falls off the wall.`);$.set('jo-knows');$.like('moru',3);$.pay(60)}}]);
 // ---------- bed nineteen ----------
-B.side('nineteen2','Bed Nineteen',['fu-ward','br-tune'],[
- {f:'nn-1',at:['wards',20,8,'A man in bed nineteen, who asked not to be told'],who:[['pyrrhus',20,7,0]],text:'The man in bed nineteen was in Brother Fintan\'s tent, on Pell. He\'s known Fintan since the day he got here. He hasn\'t said.',run:async $=>{await tell($,`pyrrhus: Is he looking? No? Good. I've been here for six weeks. I've got a different name on the chart.
+B.side('nineteen2','Thirty Trees',['fu-ward','br-tune'],[
+ {f:'nn-1',at:['wards',20,8,'A man in bed twenty-two, who asked not to be told'],who:[['pyrrhus',20,7,0]],text:'The man in bed twenty-two was in Brother Fintan\'s tent, on Pell. He\'s known Fintan since the day he got here. He hasn\'t said.',run:async $=>{await tell($,`pyrrhus: Is he looking? No? Good. I've been here for six weeks. I've got a different name on the chart.
    pyrrhus: There were thirty of us in that tent. He says there were thirty dead. It's on his face. He says it when he drops a spoon.
    pyrrhus: There were twenty-nine. I'd gone out as well. I'd gone the other way. I was having a smoke.`);
    await choose($,'He\'s got one lung. He\'s looking at Fintan.',{why:['"Why haven\'t you told him?"',`pyrrhus: And say what? "Cheer up"? He's built his whole life on it.
@@ -56,7 +56,7 @@ B.side('nineteen2','Bed Nineteen',['fu-ward','br-tune'],[
  {f:'nn-2',at:['orchard',19,9,'Brother Fintan, in the middle of the maze'],who:[['fintan',18,9,1.4]],text:'Fintan goes and stands in the walled garden when he can\'t breathe. There\'s nobody buried there. He\'s planted thirty trees.',run:async $=>{await tell($,`fintan: There's one each. That's B-Barrow. That's Little Tom. He was six foot four. I come and tell them what's for d-dinner.
    There are thirty. They're all in leaf, except for one. It's dead. It's been dead since it was planted. He's got a cane on it, and a bit of string, and he's been watering it.
    fintan: That one's Osric. It's never t-taken. I don't know what I'm doing wrong.`)}},
- {f:'nn-3',at:['wards',20,8,'Two men, and a bed between them'],who:[['pyrrhus',20,7,0],['fintan',19,7,1.4]],text:$=>f($,'nn-told')?'Osric told him. Fintan sat on the floor for an hour, and then he went and dug up a tree.':'You told him about the tree. In the morning, bed nineteen had the right name on the chart.',run:async $=>{await choose($,'Fintan\'s reading the chart. He\'s got a frown on.',{osric:['"Osric. Tell him about the tree."',`pyrrhus: What tree?
+ {f:'nn-3',at:['wards',20,8,'Two men, and a bed between them'],who:[['pyrrhus',20,7,0],['fintan',19,7,1.4]],text:$=>f($,'nn-told')?'Osric told him. Fintan sat on the floor for an hour, and then he went and dug up a tree.':'You told him about the tree. In the morning, bed twenty-two had the right name on the chart.',run:async $=>{await choose($,'Fintan\'s reading the chart. He\'s got a frown on.',{osric:['"Osric. Tell him about the tree."',`pyrrhus: What tree?
      You tell him what tree.
      He's quiet for a bit. "I never could stand being watered," he says, quite loudly.
      Brother Fintan drops the spoon.`,{set:'nn-told',like:['moru',2]}],wait:['Leave them the space.',`You go and look out of the window. It's a very interesting window. Behind you, somebody says, "You've got old, Doc."`,{set:'nn-told',like:['moru',3]}]});

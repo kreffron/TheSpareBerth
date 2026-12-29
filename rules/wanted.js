@@ -69,7 +69,7 @@ T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['stra
 B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['causeway',10,7,'A lady pirate, looking tired'],who:[['hogg',12,5,-1.2]],text:'Captain Hogg\'s been running for twenty-two years. She owed a library four marks.',run:async $=>{await bag($);
   await tell($,`She's sitting on an anchor, with her boots off. She's got a very fine hat, and her crew are round the back of the rocks, breathing.
    hogg: I know who you are. You're the Law. You've got that walk.
-   hogg: Twenty-two years, you've been after me. Nineteen ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
+   hogg: Twenty-two years, you've been after me. Thirty ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
    It's quite a thin envelope. It's got a window in it.`);
   const a=await choose($,'You can see some of it through the window. It says OVERDUE.',{tell:['"It\'s a library book."','',{skill:'persuasion',dc:lv($,14),win:`She looks at you. She looks at the envelope. 
      hogg: …*The Boy's Book of Knots?*
@@ -83,7 +83,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    hogg: They don't even mention the Dauphine!
    One of the pirates says they could go home, then. He says it as if it was a word he'd been keeping in his shoe.
    She puts the hat on your head. She says she won't be wanting it, where there's a garden.`);
-  await choose($,'She goes through all her pockets. She\'s got a ruby, and a fork. She hasn\'t got four marks.',{pay:['Pay it for her.',`hogg: I've robbed nineteen ships, she says, and not one of them's offered to lend me a thing.
+  await choose($,'She goes through all her pockets. She\'s got a ruby, and a fork. She hasn\'t got four marks.',{pay:['Pay it for her.',`hogg: I've robbed thirty ships, and not one of them's offered to lend me a thing.
      She gives you the ruby. You try to give it back. She won't have it.`,{like:['juno',1],lean:'m1',set:'wl-paid'}],
    book:['"Have you still got the book?"',`She has. It's in her coat, on the left. It's fallen open at the same page for twenty-two years. It's a reef knot.
      hogg: I only wanted to know how it ended.`,{like:['ledger',2],lean:'h1'}]});if(f($,'wl-paid'))$.pay(-4);
@@ -102,7 +102,7 @@ S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',
      pym: You were only out for a minute. I approved it.`);
   await tell($,`There are four thousand of them. You stay for an hour. You all do. You just take one, and open it, and hand it to him, and take another.
    There's one that's just a drawing of a tap. There's one with a biscuit in it. There are fourteen complaints.
-   pym: Fourteen, says Mr. Pym.
+   pym: Fourteen.
    ledger: I make it fourteen. I looked for more.
    He takes the sign off his desk. He turns it over. It says YES? on the back, in the same paint. He says that it was always meant to be that way up. Somebody dusted it.
    He gives you the thing that he used to stamp them with. He says that it was never really a stamp.`);
@@ -117,14 +117,14 @@ C.side('letters6','Dead Letters: The Ninth Postman',$=>f($,'ci-winnie')&&['wl-1'
      ninth2: …Hold it up to the light. No. Sideways. Who taught you?`,lose:`ninth2: That's the oldest one in the book! I wrote the book!`,like:['cass',1]}],
    turn:['"All right. We\'ll come back tomorrow. And the day after."','',{skill:'persuasion',dc:lv($,14),win:`There's a long quiet.
      ninth2: …You would, too. You've got the look.`,lose:`ninth2: You'll come back with more of you!`}],
-   slot:['Put it through the slot.',`It hits the gun. The gun goes off. You don't think he meant it to. Something under the ice wakes up.`]});
+   slot:['Put it through the slot.',`It hits the gun. The gun goes off. You don't think he meant it to. Something under the bridge wakes up.`]});
   if(!a.ok)await battle($,[['pylon',21,5,'Sorting Machine'],['roller',25,6,'Parcel Trolley 1'],['roller',19,7,'Parcel Trolley 2'],['binder',24,8,'String Machine'],['gnats',22,8,'Stamps'],['damper',18,5,'Franking Machine'],['loader',26,8,'The Big Sorter']],{scale:.9},`ninth2: They're only meant to do parcels! Oh, Lord. Here. Drink this. I'm so sorry. I'll switch them off. I'll switch them all off.`);
   await tell($,`He opens it with a proper knife. There's another envelope inside. It's a lot older. It's been wet, and dried, and wet again.
    He sits down.
    ninth2: That's mine. I mean I was carrying it. Nineteen years ago. It came off the last boat in, and it was the bottom one in the bag, and I couldn't find the street. I looked for a year. I handed it in, and I handed in my cap, and I said, I'm no good at this.
    ninth2: It says on the front. Somebody's looked it up. They've changed the name. The street was there the whole time.
    juno: Where is it?
-   He looks up at the bridge. There's a sign on it. You can only see half of it, for the snow.
+   He looks up at the bridge. There's a sign on it. You can only see half of it, for the rust.
    ninth2: It's here.`);
   await choose($,'It\'s number forty. There\'s a lamp on in number forty.',{him:['Get his cap down off the nail.',`He puts it on in the dark glass of the window. He gets it straight. He goes across the road, slowly, with his knees.
      Somebody opens the door. You can't hear what's said. You can see him touch his cap.`,{like:['tomas',2],lean:'p1',set:'wl-cap'}],

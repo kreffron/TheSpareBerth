@@ -14,7 +14,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
     Round the back there are numbers, twenty of them, and a wren.
     colm: I'd sit with him, of an evening. He'd ring them on his teacups. I thought he was only being annoying.`)}},
  {f:'tu-bees',at:['orchard',7,8,'Three hives, all humming the same thing'],who:[['cuddy',8,8,-1.2]],run:async $=>{await tell($,`They're not flying. They're all at home, with the door shut. You can hear them, if you put your ear on the lid.
-    cuddy: Listen. No, listen. Up, up, down. Up. He used to come and hum at them. Every day, for forty years. And they've got it off by heart, and they've taught the young ones.
+    cuddy: Listen. No, listen. Up, up, down. Up. He used to come and hum at them. Every day, for fifty years. And they've got it off by heart, and they've taught the young ones.
     You write it down. It takes some time. You get stung once, on the ear, by one who thinks you've got it wrong.`);await choose($,'He isn\'t looking at you. He\'s looking up, at nothing.',{air:['"What is it that they don\'t like?"',`cuddy: I don't know. It's thin. It's like when somebody's been in your chair.
       cuddy: It started when they put the new filters in. From the government. Lovely white boxes. They'd got a bow on.`,{set:'tu-filter'}],leave:['Leave them something sweet.',`You've got a bit of Sister Oonagh's fudge. You put it on the step.
       After a while, one of them comes out. She walks all round it. She goes in again. There's a good deal of discussion.`,{like:['moru',1]}]})}}],run:async $=>{await tell($,`Sixty-three. You count it twice. You've got sixty-three changes, and there are sixty-four.
@@ -128,12 +128,12 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    Nobody says anything. It's a good quarter of an hour. You go and look at the scrubbers.`);
   await tell($,`moru: Captain.
    She's got up. She's done up all her buttons.
-   moru: I have been sitting for sixty years. I am thinking that I would like to stand. Somebody else can mind the stool.`);$.set('moru-in');await join($,'moru');await must($,'moru','Moru goes down the stair in front of you. She has to go sideways. Somebody else minds the ship.');if($.S.level<16)await $.level(16)}},
+   moru: I have been sitting for sixty years. I am thinking that I would like to stand. Somebody else can mind the stool.`);$.set('moru-in');await join($,'moru');await must($,'moru','Moru goes down the stair in front of you. She has to go sideways. Somebody else minds the ship.');await $.floor()}},
 {f:'br-scrub',at:['undercroft',14,7,'The scrubbers, choking'],goal:'Get the bad filters out of the island\'s lungs.',run:async $=>{
   const late=f($,'br-fork-ship');if(late)$.set('br-hives');await tell($,late&&`Fintan's at the bottom of the stair. He's sitting against the wall with a wrench. He'd come down to make a start.
    fintan: I got t-two bolts out. I'd like that put on my stone.
    His lips are gray. Juno gets him over her shoulder, and he apologizes to her all the way up.
-   There's a boy with a message, too. It's from Brother Cuddy. It says that two of the hives have stopped humming.`,`They're gray, all the way through. They're furred. There's forty yards of it, and it's moving.
+   There's a boy with a message, too. It's from Brother Cuddy. It says that two of the hives have stopped humming.`,`They're gray, all the way through. They're furred. There's sixty yards of it, and it's moving.
    tomas: It's the sand. It's been getting into the bearings. The poor old thing's been trying to cough for nine days, and it's… Everybody get back.
    It isn't angry. It's a machine that cleans the air, and it's been told that the air's dirty. And *you're* what's breathing it.`);
   await battle($,[['walker',14,3,'The Lung'],['drone',8,10,'Duct Drone 1'],['drone',21,7,'Duct Drone 2'],['burner',16,11,'Furnace Hand 1'],['stalker',19,10,'Scrubber Arm 1'],['stalker',12,10,'Scrubber Arm 2']],{scale:.85,goal:{type:'touch',points:[[5,3,'Fresh-air valve'],[7,10,'Main damper'],[22,10,'Dust gate']],rounds:9,text:'Open the old valves before the whole island goes gray.'}},`moru!: I have got you. I am standing on it. It is a little bit cross.
@@ -157,7 +157,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
      There's one man still at the table, with his arms folded. His wife's in bed nine. He doesn't move, and nobody tells him to.`,{set:'me-land',like:['moru',3]}],
     tents:['"Put them on the strand. Tents, and boats. We take the filters to them, and nobody inside has to move."',`vance: It'd work. It's sensible. It'd halve the risk, if the cordon comes. They'd be… They'd be outside.
      moru!: Outside.
-     moru!: Yes. It is better than nothing. It is a good deal better than eleven minutes.
+     moru!: Yes. It is better than nothing. It is a good deal better than nine minutes.
      She's looking at the hinge.`,{set:'me-tents',like:['cass',1]}],
     swap:['"Who here is well enough to go? There are beds at Tern. There are beds at Halfway. Make the room."',`Two hundred people look hard at the ceiling. Then somebody puts his hand up, and he's got a bandage on it.
      He says he's only got a hand. He says it was very nice, that's all, and he hadn't liked to say.
@@ -170,7 +170,7 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
    He's got two hundred jam jars. There's a candle in every one. By the time it's dark, there's a string of little lights going out over the wet sand until you can't tell which are lights, and which are stars.`)},
  {f:'cw-carts',at:['stair',12,15,'Everything with wheels'],who:[['pilar',14,15,-1.4],['aber',15,15,-1.4]],run:async $=>{await tell($,`They've brought trolleys, and wheelbarrows, and a pram, and a thing that Brother Fintan insists is a bus.
     pilar: I'm in charge of transport. Nobody else has got wheels.
-    She's nineteen. She's got a wheelchair, and she's bolted a rocket to it.
+    She's seventeen. She's got a wheelchair, and she's bolted a rocket to it.
     pilar: It's a flare. It's mostly a flare.`);await choose($,'Mr. Abernathy\'s sitting in the pram.',{ab:['"Mr. Abernathy. Can you walk?"',`aber: Certainly not. I've been told to avoid excitement.
       You look at him. He looks at you. He gets out of the pram.
       aber: It's a medical miracle. I shall want it written up.`,{set:'ab-walk',like:['moru',1]}],pi:['"Show me how fast it goes."',`It goes very fast. It goes in a straight line, until it doesn't. She comes back with seaweed on her head, and she's howling.
@@ -195,4 +195,4 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
    ita: How many?
    ledger!: Three hundred and twelve.
    ita: How many should there be?
-   ledger!: Three hundred and twelve. I should like to say it again. I have so seldom been able to.`);if($.S.level<17)await $.level(17)}});
+   ledger!: Three hundred and twelve. I should like to say it again. I have so seldom been able to.`);await $.floor()}});

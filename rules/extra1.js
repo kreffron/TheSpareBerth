@@ -3,7 +3,7 @@ import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {battle} from './tern2.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const L=new World('liner',$=>f($,'pp-in')&&port($.S)==='pp');
-L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','imani'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','guest1'],larka:['Mrs. Lark, of the Academy','guest5'],tilly:['Bosun Tilly Okoro','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','guest3'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
+L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','imani'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','guest1'],larka:['Mrs. Lark, of the Academy','guest5'],tilly:['Bosun Tilly Marsden','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','guest3'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
 // ---------- a prince’s debts ----------
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
  {f:'pd-1',at:['suites',9,6,'A Sael lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She's got a cloth on it, and an inkwell, and a very small bell. There's a queue of nobody.
@@ -107,7 +107,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
 // ---------- the strike ----------
 L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
  {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`Nobody's working. They're all just sitting there, politely, with their hands in their laps. There's a mountain of plates.
-   tilly: Bosun Okoro. We've downed spoons. It's not a mutiny. We looked it up.
+   tilly: Bosun Marsden. We've downed spoons. It's not a mutiny. We looked it up.
    ambrose: They pay us in these.
    He's got a pocketful. They're blue, and they're very pretty, and they've got a little gold ship on them.
    ambrose: They're only good in the Meridian Room. And if I go in the Meridian Room without a tray, then I'm trespassing.
@@ -210,10 +210,10 @@ L.side('trays','Forty Trays',['pp-below'],[
    await battle($,[['enforcer',15,8,'House Exterminator'],['drone',13,8,'Net Drone 1'],['drone',17,10,'Net Drone 2'],['trooper',16,11,'House Valet 1'],['trooper',12,11,'House Valet 2'],['drone',11,8,'Net Drone 3']],{scale:.8,way:{q:"He’s got a net in each hand, and a very small hat.",text:"“It’s one cat.”",skill:"persuasion",dc:16,win:"\"They said it was a leopard,\" he says. He looks at the size of the net. He goes quite pink. He's got a cat at home. He shows you a picture.",lose:"\"That's what the last man said,\" he says."}},`You wake up. You're moving. You're being carried down the corridor, flat on your back, on thirty-nine trays. They've put a parsley garnish on you.`)}},
  {f:'tr-4',at:['crew',10,2,'Ambrose, and forty places laid'],who:[['ambrose',11,2,-1.2]],text:$=>f($,'tr-free')?'The trays come and go as they like. They mostly like to come. They\'ve asked for Sundays.':f($,'tr-ship')?'There\'s a tray aboard the Spare Berth. It\'s very proud. It keeps on bringing you things that you\'ve already got.':'Each of the trays has got a name now. Ambrose painted them on himself.',run:async $=>{await tell($,`ambrose: They came back! They've polished themselves.
    ambrose: I don't know what I ought to say to them. I've been putting soup on them for six years.`);await choose($,'They\'re all lined up on the counter. They\'re waiting.',{name:['"Ask them what they\'re called."',`It takes most of the afternoon. It's one bip for no.
-     There's a Percival, and a Dorothy, and there's one who'd like to be called Steak.`,{set:'tr-name'}],
+     There's a Winston, and a Dorothy, and there's one who'd like to be called Steak.`,{set:'tr-name'}],
      free:['"Tell them that they can go, if they want to."',`Ambrose props the door open. There's a very long silence.
      One of them goes out. It goes about as far as the corner. It comes back, with somebody's empty cup.`,{set:'tr-free',like:['neve',1]}],
      ship:['"One of them keeps following me."',`It's the small one, with the dent. It's been under your elbow the whole time. It's got a biscuit on it.
      "Bip?" it says.`,{set:'tr-ship',like:['juno',1]}]});$.find();$.pay(70)}}]);
 L.talk('prom','edda',2,10,1.4,'Mrs. Lyle','kt-2',chat('xedda',`edda: They've done the ceiling to look like sky. It's very good. It's the wrong blue.`,`edda: I came out here to be buried somewhere with a window.`));
-L.talk('crew','tilly',5,10,.6,'Bosun Okoro','st-4',chat('xtil',`tilly: I said good morning to a countess. She dropped her fan.`,`tilly: We're striking again. It's for the ducks. In the Ninth Deck. They're not getting any breaks.`));
+L.talk('crew','tilly',5,10,.6,'Bosun Marsden','st-4',chat('xtil',`tilly: I said good morning to a countess. She dropped her fan.`,`tilly: We're striking again. It's for the ducks. In the Ninth Deck. They're not getting any breaks.`));

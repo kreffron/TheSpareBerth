@@ -51,7 +51,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    colm: How many do we what?`);
   await tell($,`There's shouting, up on the third landing. There are eight men in good gray coats, and they've got a stretcher, and there's somebody on it who'd rather not be.
    colm: Oh, now. That's not nice. That's Mr. Lacey, and he's only just got comfortable.
-   bailie: He owes eleven thousand. He can be sick on his own time.
+   bailie: He owes fourteen thousand. He can be sick on his own time.
    juno: Hold my bread.`);
   await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. The other man's been put on the step, with your coat on him. Somebody's given you a cup of tea.
     colm: They've stopped for a breather. It's a great many stairs.`);

@@ -123,7 +123,7 @@ after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing
 // ---------- on the side ----------
 B.side('drown','The Drowned Bell',['br-under'],[
  {f:'dw-1',at:['causeway',21,3,'A steeple, about as high as your knee'],who:[['colm',20,3,1.4]],text:'There was a village out on the sands, before the sea was finished. It\'s all still there, under a few feet of water. It\'s still got its bell.',run:async $=>{await tell($,`colm: That's Old Brendan's. That's where they put the first houses. And then Meliora turned the sea on, and nobody'd thought to mention it.
-   colm: They all got out. But there's a bell in there. You hear it, at the springs. Ita's been after a ninth for that tower for forty years.`)}},
+   colm: They all got out. But there's a bell in there. You hear it, at the springs. Ita's been after a ninth for that tower for twenty years.`)}},
  {f:'dw-2',at:['causeway',30,10,'A street, with fish in it'],text:'There\'s somebody still living in Old Brendan\'s. It\'s a street sweeper. It\'s very proud of it.',run:async $=>{await tell($,`You can see a row of doors, and a lamppost. There's a shop, with BREAD over it, and a conger eel in the window, looking out.
    It's clean. There's not a bit of weed on it. Something comes round the corner, with a brush.
    It stops. It looks at your boots. It looks at the marks that they've made on its nice wet sand.`);await battle($,[['walker',29,8,'The Street Sweeper'],['stalker',24,7,'Mule Cart 1'],['stalker',33,5,'Mule Cart 2'],['drone',26,4,'Lamplighter 1'],['drone',34,9,'Lamplighter 2'],['burner',22,6,'Weed Burner']],{scale:.9,way:{q:"It’s got a sign on the front. It says STREET CLOSED FOR YOUR SAFETY.",text:"Turn the sign round.",skill:"engineering",dc:16,win:"It says STREET OPEN on the back. It reads it. It takes it seriously. It folds up its brushes, and it goes and parks.",lose:"It turns it back again. It's not pleased about it."}},`You've been swept. You're in a neat pile, with some shells, at the end of the road.`)}},
@@ -134,7 +134,7 @@ B.side('drown','The Drowned Bell',['br-under'],[
      She rings it herself. It's got the sea in it.`,{like:['tomas',1]}],leave:['Leave it.',`moru: Yes. It is working. It is only that it is doing nights.
      You take the crab out. He gets straight back in.`,{set:'dw-leave',like:['moru',2]}]});$.pay(110)}}]);
 B.side('sign','The Man Who Signed',['fu-ward','br-tune'],[
- {f:'sg-1',at:['wards',10,10,'A man in bed thirty, with a very neat pajama collar'],who:[['clerk9',10,11,3]],text:'Mr. Quillon was a bond officer, on Inari, for forty years. He signed eleven thousand of them. He signed Juno\'s.',run:async $=>{await tell($,`clerk9: You're from Inari. It's the way you stand. I did forty years there. In the Bond Office. I'd a lovely fountain pen.
+ {f:'sg-1',at:['wards',10,10,'A man in bed thirty, with a very neat pajama collar'],who:[['clerk9',10,11,3]],text:'Mr. Quillon was a bond officer, on Inari, for forty years. He signed eleven thousand of them. He signed Juno\'s.',run:async $=>{await tell($,`clerk9: You're from Inari. It's the way you stand. I did thirty-eight years there. In the Bond Office. I'd a lovely fountain pen.
    clerk9: I used to say, "It's only a formality." I said it to all of them. There was one whose hand was so small that I had to hold it for her.
    juno: …
    She was going to say something. She's got as far as opening her mouth.`);if(crew($,'juno'))await tell($,`juno: What did it look like? The pen.
@@ -176,7 +176,7 @@ B.side('twins2','Saint Kevin\'s Twins',['fu-cells','br-scrub'],[
 B.side('dahl','If Somebody Calls',['br-land'],[
  {f:'da-1',at:['stair',3,8,'An old man in half of a uniform'],who:[['smith',3,9,2.6]],text:'Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says there\'s a boat calling, on the old channel. Nobody else can hear it.',run:async $=>{await tell($,`smith: You'll think I'm wandering. They all do. They're very nice about it.
    smith: It's on sixty-one. It's the old channel. Nobody's listened to it for years. It comes on at the turn of the tide. "Mayday, Mayday. This is the *Curlew*."
-   cass: *Curlew*'s one of ours, sir. She was lost. That's… She's been lost for nineteen years.`);if(crew($,'cass'))await tell($,`smith: You believe me?
+   cass: *Curlew*'s one of ours, sir. She was lost. That's… She's been lost for sixteen years.`);if(crew($,'cass'))await tell($,`smith: You believe me?
      cass: You're on watch, Sergeant. It's in the log.
      The old man stands up straighter. It costs him something. He does it anyway.`),$.like('cass',1)}},
  {f:'da-2',at:['cells',18,2,'A mast, down among the rocks'],text:'The *Curlew*\'s on the rocks, under the headland. She\'d been calling for nineteen years. Somebody\'d been using her for a den.',run:async $=>{await tell($,`She's wedged in a crack, where you'd never see her from the sea. There's a radio on the chart table, with a wire going up to a kite.

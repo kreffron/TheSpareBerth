@@ -174,7 +174,8 @@ S3.side('standby','Stand By',['a3-lanes'],[
    if(r.lost<=1)$.set('by-all');
    await tell($,r.lost<=1?`You've got them all down. There's a sort of silence, and then every radio on the board goes at once. It's people saying thank you. They don't seem to have had the chance for a while.
      vane!: Control, this is the fleet. Who *is* that?`:`Some of them got tired of waiting. Most of them didn't. Nobody's hit anybody. By the standards of this week, it's a triumph.`);
-   await tell($,`wilf: …Stand by, says somebody, from under the desk.`);$.like('cass',2);$.pay(80)}}]);
+   await tell($,`wilf: …Stand by.
+     It comes from under the desk.`);$.like('cass',2);$.pay(80)}}]);
 S3.thing('lanes','chairc',17,11,'The chair in Secunda Control','by-1',async $=>{const a=await choose($,'The board\'s lit up again. It\'s always lit up.',{sit:['Sit down.',''],no:['Not now.','']});if(a.id==='sit'&&$.ui.play3)await $.ui.play3('standby')});
 after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and everybody in Secunda wants a word. Hear three of them out.',need:3,parts:[
  {f:'lb-una',at:['chamber',6,9,'Una, and a very long list of names'],who:[['una',5,9,1.5],['nasrin',5,10,1.4]],run:async $=>{await tell($,`una: I'll tell you what's wrong with mine. Since nobody else will.

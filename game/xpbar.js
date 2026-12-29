@@ -1,0 +1,5 @@
+// “+60 XP”, and how near you are to the next level. It comes and goes by itself, and several in a row are added together.
+import {toward,total} from '../rules/xp.js';
+let box,num,bar,said,t=0,sum=0,from=0;
+export function gained(S,n){if(window.quick)return;if(!box){box=document.createElement('div');box.id='xp';box.setAttribute('role','status');num=document.createElement('b');said=document.createElement('small');bar=document.createElement('i');bar.append(document.createElement('u'));box.append(num,bar,said);document.body.append(box)}
+  if(box.className!=='on'){sum=0;from=toward({...S,xp:total(S)-n}).part}sum+=n;const q=toward(S);num.textContent=`+${sum} XP`;said.textContent=q.to?`${q.to.toLocaleString('en-US')} to level ${S.level+1}`:S.level>=20?'':'Level up';const u=bar.firstChild;u.style.transition='none';u.style.width=from*100+'%';box.className='on';void u.offsetWidth;u.style.transition='';u.style.width=q.part*100+'%';from=q.part;clearTimeout(t);t=setTimeout(()=>{box.className=''},2800)}

@@ -191,7 +191,7 @@ cass:[
    cass: He stopped writing. He said, "There's a place called Eleven. It's got a kettle."`);
   await choose($,'He\'s sitting up straight. He\'s been sitting up straight for the whole of it.',{why:['"Why the farthest?"',`cass: I thought that's where the calls'd be, sir. If you were in trouble, you'd not be in trouble next to *Secunda*.`,{like:['cass',2],lean:'d1'}],kettle:['"Was the kettle any good?"',`cass: It was the best thing about it, sir. It whistled. It was somebody else in the room.`,{like:['cass',2]}]})}},
  {n:'how there got to be only one of you',run:async $=>{await tell($,`cass: It wasn't all at once, sir. People think there was a day.
-   cass: The pay stopped. So the sergeant went, and she left a note. And then Okoro, he'd got children. And then the two Dahls. Brisk went to find out what was going on, and he wrote for a bit. And you'd just move up. You'd do two watches. You'd do four.`,`cass: And there was one morning, and I'm laying the table, and I've put out two cups. And I looked, and Corporal Finch had left a note under his. It said, "Sorry, Cass. I did wash up."
+   cass: The pay stopped. So the sergeant went, and she left a note. And then Ochoa, he'd got children. And then the two Dahls. Brisk went to find out what was going on, and he wrote for a bit. And you'd just move up. You'd do two watches. You'd do four.`,`cass: And there was one morning, and I'm laying the table, and I've put out two cups. And I looked, and Corporal Finch had left a note under his. It said, "Sorry, Cass. I did wash up."
    He's smiling at it. He's still not cross.
    cass: So I put the other cup away. And then I thought, no. And I got them all out.`);
   await choose($,'Twelve cups. He\'d set out twelve cups.',{cups:['"Every day?"',`cass: Sundays I'd use the good ones.
@@ -254,7 +254,7 @@ juno:[
      She's smiling, though.`,{like:['juno',2],lean:'p1'}],luck:['"We were lucky."',`juno: We were. You remember that. It's the ones who think they were clever who get people killed.`,{like:['juno',2],lean:'h1'}]})}},
  {f:'vw-j2',when:$=>f($,'pp-told'),n:'the Perpetua',run:async $=>{await tell($,f($,'pp-cover')?`juno: They danced. I stood there, in that dress, and I watched four thousand people dancing, on a ship that was going to break.
      juno: You know what the worst thing about a roof fall is? It's the ones who felt it go, and didn't shout. Because they didn't want to look silly.`:`juno: I had my hand on the fire bell. The whole time that you were talking. I thought, any second now.
-     juno: And then that old girl in the front row gets up, and says, "What do you need?" I nearly fell over.`);
+     juno: And then that old girl in the front row says, "Well! Thank goodness," as if you'd found her glasses. I nearly fell over.`);
   await choose($,'She\'s got her boots up on the console.',f($,'pp-cover')?{wrong:['"I should have shouted."',`juno: Next time.
      It isn't angry. It's an order.`,{like:['juno',2],lean:'h1'}],stairs:['"There were two staircases, Juno."',`juno: I know how many staircases there were. I'd counted them. I'd got it planned.
      juno: You could have *asked* me.`,{lean:'w1'}]}:{trust:['"You thought they\'d run."',`juno: I've only ever told people things when it was too late to do anything about it. I'd never seen it done early.`,{like:['juno',2],lean:'h1'}],bell:['"I\'m glad you had your hand on the bell."',`juno: Always.`,{like:['juno',2],lean:'d1'}]})}},
@@ -417,7 +417,7 @@ export async function sit($,w){const S=$.S;for(let n=0;n<6;n++){const c=fresh($,
     else return chat($,w)}}
 // Everybody aboard, the three who go ashore with you as well
 export async function table_($){const l=WHO.filter(w=>aboard($,w));const news=w=>(fresh($,w)&&past($,w)?1:0)+(VIEW[w].some(q=>!f($,q.f)&&q.when($))?1:0);
-  const a=await $.ask('There’s a pot of something on, and there’s a bench. Who’s about?',[...l.map(w=>({id:w,text:NAME[w]+(news(w)?', who’s got something on their mind':'')})),{id:'no',text:'Nobody, just now.'}]);if(a.id!=='no')await sit($,a.id)}
+  const a=await $.ask('There’s a pot of something on, and there’s a bench. Who’s about?',[...l.map(w=>({id:w,text:NAME[w]+(news(w)?`, who’s got something on ${['tomas','caldis','ledger','cass'].includes(w)?'his':'her'} mind`:'')})),{id:'no',text:'Nobody, just now.'}]);if(a.id!=='no')await sit($,a.id)}
 // ---------- supper ----------
 // Once after each world, with everybody there, and nobody agreeing.
 export const SUPPER={

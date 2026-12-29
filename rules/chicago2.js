@@ -148,12 +148,12 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
    await choose($,'There\'s a man on the other side of the street, in a long coat. He\'s looking at the hot dog cart. He licks his lips.',{swear:['"We\'ll find them. All eight."',`hotdog: You'd do that? For a hot dog?
      caldis: I've started wars for less.`,{like:['caldis',2]}],why:['"What\'s so bad about ketchup?"',`Everyone in the street has stopped walking.
      hotdog: …They're from out of town. They don't KNOW.
-     benny: Jeez, lady.`,{set:'do-why',like:['neve',2]}]})}},
+     benny: Jeez, you guys.`,{set:'do-why',like:['neve',2]}]})}},
  {f:'do-2',goal:'Eight things for the last true Chicago dog. Somebody in this city\'s still got every one of them.',need:8,text:'All eight. They\'re in Moru\'s pocket. She says it\'s the best that her coat\'s ever smelled.',parts:[
   {f:'dg-bun',at:['union',28,13,'A teacher, and a very old lunchbox'],who:[['teach',29,13,-1.5]],run:async $=>{await tell($,`teach: Poppy seeds? We grew them for science. They've each got a jar. They've each got a name.
      There are thirty jars. There are thirty children, watching you.
      teach: You'd need about two hundred for one bun. Ask nicely.`);await choose($,'The one on the end is called Gerald. He\'s got a face drawn on him.',{ask:['"Would Gerald like to be famous?"',`They have a meeting. It takes ten minutes, and there's a show of hands.
-       You get two hundred and twelve seeds, and a note that says that Gerald likes to be near the top.`,{like:['tomas',1]}]})}},
+       You get two hundred and thirty seeds, and a note that says that Gerald likes to be near the top.`,{like:['tomas',1]}]})}},
   {f:'dg-must',at:['loop',6,10,'The deep dish side of the street'],who:[['dish',5,10,1.5],['tavern',8,10,-1.5]],run:async $=>{await tell($,`Somebody's painted a white line down the middle of the sidewalk, and there's a man on each side of it. They've got the same nose.
      dish: Pizza has got walls! You need a fork! It's a commitment!
      tavern: It's a casserole! You cut it in squares, it's thin, you hold it in one hand, you hold a beer in the other. That's how God intended!
@@ -196,7 +196,8 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      All of you do the stance. There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
        You see your grandmother. You see the beginning of the world. You see, very briefly, God, and he's got a glass of milk.
        beef: That's a sport pepper. Take the jar, honey. You earned it.`,{like:['juno',3]}],buy:['Pay for two.',`beef: Two? You want two? Who eats two?
-       hotdog!: It's TWO! It's ALWAYS TWO! shouts somebody, from the other end of the street.`,{like:['tomas',1]}]})}},
+       hotdog!: It's TWO! It's ALWAYS TWO!
+       He's at the other end of the street.`,{like:['tomas',1]}]})}},
   {f:'dg-salt',at:['union',4,11,'A lady who\'s kept something in her purse'],run:async $=>{await tell($,`She's ninety. She's on the bench by the wall. She's got a very small shaker, with a silver lid.
      "It was on the table when I got married," she says. "I took it. I've felt bad about it for sixty-eight years."
      There's about a spoonful left. It smells of a summer.
@@ -212,7 +213,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      ketch: It's sweet —
      juno: Walk. Away.
      He goes. He'll be back. You put the mustard on.`]},'must');
-   await step('Next. It glows. The whole crowd\'s gone faintly green.',{relish:['Relish, all the way along. And then the onions.',`judge: She's done this before.`],peppers:['The peppers.',`hotdog: Relish! It's relish, and then onion, it's in the SONG!`]},'relish');
+   await step('Next. It glows. The whole crowd\'s gone faintly green.',{relish:['Relish, all the way along. And then the onions.',`judge: Somebody's been practicing.`],peppers:['The peppers.',`hotdog: Relish! It's relish, and then onion, it's in the SONG!`]},'relish');
    await step('Now it\'s the big three. Tomato, pickle, peppers. Where?',{wedge:['Tomato down one side, tucked in against the bun. Pickle down the other. The peppers on the top.',`Nobody breathes. It's a wonderful thing to see. It's like watching somebody hang a very small picture.`],pile:['Pile them on.',`One of the tomatoes gets away. It rolls down State Street. A boy chases it for two blocks, and brings it back in his hat.`]},'wedge');
    await step('There\'s one thing left. There\'s about a spoonful of it in the world.',{dash:['A dash. Just a dash. From up high.',`It comes down like snow.
      You can smell it from the back of the crowd. An old man's taken his hat off.`],all:['All of it.',`judge: Whoa, whoa, whoa. It's a hot dog. It's not a driveway.`]},'dash');
@@ -249,7 +250,7 @@ C.side('cubs','There\'s Always Next Year',['ci-winnie'],[
      You've never heard the sound before. It's what forty thousand people do when they've just been given something. They've got him up on their shoulders. He's lost his hat.
      kidc: WE WON! WE WON! It's NEXT YEAR!`,lose:`You swing. You miss. You wink at Neve. He sees you.
      kidc: You did that on purpose!
-     ump: Strike three! She's OUT! I don't care! It COUNTS!
+     ump: Strike three! You're OUT! I don't care! It COUNTS!
      It counts. It turns out that nobody minds at all.`,set:'cb-lost',like:['moru',3]}],
     hit:['Hit it. He\'d know.',`It goes up. It goes up past the clock, and past the big dead board, and it gets smaller and smaller, and it goes straight through the roof.
      Through the hole there's one small, square, bright bit of sky. The light comes down through it, right onto second base.
@@ -259,10 +260,10 @@ C.side('cubs','There\'s Always Next Year',['ci-winnie'],[
      teach: …Rain delay.`,{like:['cass',2]}]});$.pay(60)}}]);
 // ---------- the other five ----------
 C.side('six6','Six of Us, on a Tuesday',['ci-winnie'],[
- {f:'sx-1',at:['union',22,7,'Miss Okafor, with a list of five names'],who:[['winnie',22,6,0]],wait:$=>!f($,'ci-tower')||f($,'ci-need'),text:'There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered.',run:async $=>{await tell($,`winnie: There was me. There was Gladys. There was Rosemary, she's on the Brown Line, she gets carsick if she sits down. There was Bernice, who couldn't spell. There was Honor.
+ {f:'sx-1',at:['union',22,7,'Miss Okafor, with a list of five names'],who:[['winnie',22,6,0]],wait:$=>!f($,'ci-tower')||f($,'ci-need'),text:'There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered.',run:async $=>{await tell($,`winnie: There was me. There was Gladys. There was Rosemary, she's on the Brown Line, she gets carsick if she sits down. There was Bernice, who couldn't spell. There was Dot, who licked the stamp, and went the same winter. There was Honor.
    juno: …Honor?
-   winnie: Little Honor Whitcombe. She was our junior. She was so bright. She did the numbers. "Four billion", that's her. She checked it fourteen times. She cried on the carbon.
-   winnie: She said it was no use, just being sorry. She said somebody ought to do something. And then she went off, and she did.`);
+   winnie: Little Honor Whitcombe. She'd been our junior, years back. She was so bright. She came down and did the numbers. "Four billion", that's her. She checked it fourteen times. She cried on the carbon.
+   winnie: She said it was no use, just being sorry. She'd been saying it for thirty years. And then she put her coat on, and she went back to her list.`);
    await choose($,'She\'s straightening the list. It\'s already straight.',{find:['"We\'ll find them."',`winnie: You're good kids. Wear a scarf.`,{like:['moru',2]}],honor:['"Does she know that it came?"',`winnie: I don't think that anybody's had the nerve to tell her.`,{set:'sx-honor',like:['neve',2]}]})}},
  {f:'sx-2',goal:'Find two of the others who wrote it, and tell them.',need:2,text:'Harold\'s keeping the napkin. Bernice would like it to be known that "defense" has got an S in it.',parts:[
   {f:'sx-a',at:['nave',5,13,'An old man, talking to a photograph'],who:[['gladh',4,14,.6]],run:async $=>{await tell($,`gladh: She said, "Harold, they'll write back." I said, "Glad, it's a hundred and fifty years." She said, "Well, then I'll wait up."

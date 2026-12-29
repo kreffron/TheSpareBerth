@@ -28,7 +28,7 @@ const NEWS={
     neve: We never had one of these. In the place. We had a picture of one.
     neve: That one's mine. The ugly one. Nobody's to be nice to it but me.`}],
   lockers:[{who:'cass',t:`He's lined them up by size, and then by color, and then by size again.
-    cass: Every one signed for, sir. I've not lost a round since I was nineteen.
+    cass: Every one signed for, sir. I've not lost a round since I was twenty.
     cass: I've not fired many, either. I think that's how.`},{who:'juno',t:`She counts them twice, and shuts the door, and leans on it.
     juno: I don't like that we need them. I like it a lot better than not having them.`}],
   gym:[{who:'juno',t:`juno: Right. Who's first?
@@ -93,7 +93,7 @@ const SAY={
     [$=>f($,'ac'),`juno: I've never been to Earth. You're not supposed to say that. You're supposed to say you've never been back.`],
     [w0,`juno: Go on. Sit in it. It's your ship. …Not like that.`],[w0,`juno: Listen. No, that's fine. It's when it stops doing that.`]],
   tomas:[[w0,`tomas: Pass me the… No. The other one. The one that looks like it.`],
-    [w0,`tomas: I've counted the spoons. I make it nineteen. There were seven when we left Kestrel.
+    [w0,`tomas: I've counted the spoons. I make it twenty-three. There were seven when we left Kestrel.
       tomas: I'm not asking anybody anything. I'd just like it known that I've counted.`],
     [$=>f($,'pp-done'),`tomas: I had a letter. He says he's started putting his commas in the right place. It's the kindest thing anybody's ever written to me.`],
     [$=>on($,'garden'),`tomas: There's a tomato. Come and look at it. Don't touch it.`],

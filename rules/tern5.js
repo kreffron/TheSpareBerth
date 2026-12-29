@@ -31,7 +31,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
       It's a cheese.
       magnus: …That's one of my better ones.`,{like:['cass',1]}],
      sluice:['Break the ice wall. Let it out into the old tunnel.','',{skill:'engineering',dc:19,win:`Three taps. It goes like a window. The whole lot goes roaring off down the hill, and it's halfway to the sea before it's a slide.
-      By morning, every child in Skerry's found it.`,lose:`It goes. So does the shelf. So do nineteen of the barrels, very fast, one after another.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once. And you can hear engines.
+      By morning, every child in Skerry's found it.`,lose:`It goes. So does the shelf. So do a dozen of the barrels, very fast, one after another.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once. And you can hear engines.
    ragna: That's not ours.
    They've waited until everybody's got their hands full. There are eight of them, with sledges, and they're at the back of the Keel, taking the stove.`);
   await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's not lit. It's just that it's the only thing they couldn't lift, with you holding on to it.
@@ -127,7 +127,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
       ledger: I have told her that there is a great deal of dust in Skerry. She would like the address.`,{like:['ledger',3]}],mess:['Tip out a sack of flour, at the far end.','',{skill:'sleight',dc:19,win:`You've never seen anybody so happy. She goes past you without touching the walls. All five of the small ones go after her, in a line.
       ensign: That's the bread, though.`,lose:`You drop it. It goes everywhere. It's mostly on you.
       It takes them ten minutes. They do behind your ears.
-      ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`It's full. It's been full for about four years. There are eleven caps in it, and a boot.
+      ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`It's full. It's been full for about four years. There are seven caps in it, and a boot.
       You empty it for her. She makes a noise like a kettle being taken off, and she sits down.`,lose:`There's a flap. There's a catch. There's four years of fluff.
       ensign: You're all right. You've been polished, that's all.`,like:['tomas',1]}]});
   await tell($,`ensign: We thought she was haunted. We've had a priest.

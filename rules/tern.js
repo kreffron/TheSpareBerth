@@ -80,9 +80,9 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
     call:['Take the microphone. "*Marigold*, this is the Duty Officer. All twelve of us."','',{skill:'deception',dc:18,lever:'cass-kind',win:`There's a burst of static. Somebody says, "They said there'd be one."
       Two of the four boarding lines go slack. They're having an argument about it.`,lose:`A laugh. "We know your voice, son. My cousin used to be your cook."`,won:'mar-fewer'}],
     ask:['"*Marigold*. Nobody\'s refused air. How many are you, and what do you need?"','',{skill:'persuasion',dc:19,win:`A long silence.
-      freight: …Nineteen. We've four days. We were going to ask. And then we thought, well. Nobody gives you anything.
+      freight: …Twenty-three. We've four days. We were going to ask. And then we thought, well. Nobody gives you anything.
       cass: I've got a form for it! I've got a form! Tell them it's free!`,lose:`freight: We need all of it. There's a man at Pell pays by the ton.`,won:'mar-peace'}]});
-  if(f($,'mar-peace')){await tell($,`They come in one at a time, with their hats in their hands. Cass stamps nineteen forms. He offers nineteen biscuits.
+  if(f($,'mar-peace')){await tell($,`They come in one at a time, with their hats in their hands. Cass stamps twenty-three forms. He offers twenty-three biscuits.
     It isn't all of them. There are six at the back who'd rather have had the lot.
     freight: That's a nice story. Load it up.`)}
   for(;;){const w=await $.fight([['burner',19,8,'Freight Cutter'],['trooper',20,5,'Freight Hand 1'],['raider',21,6,'Freight Hand 2'],['gunner',18,9,'Ship’s Gunner'],...(f($,'mar-fewer')||f($,'mar-peace')?[]:[['trooper',16,7,'Freight Hand 3'],['enforcer',21,7,'Bosun Kray']])],{scale:f($,'mar-peace')?.62:.8,goal:{type:'guard',ward:['trooper',12,7,'Cass','cass'],text:'Hold the tank door, and keep Patrolman Idowu on his feet.'}});if(w)break;await tell($,`cass: I've got you, sir. I've got you. It's all right. I do this one all the time.

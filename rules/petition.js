@@ -39,7 +39,7 @@ L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1
      You can hear the shout from two decks down.
      hetty: He's telling everyone that he's a silly old fool. He's so happy. …I don't know if I feel better. Ought I to feel better?`,{lean:'w2',set:'p1w',if:($.S.money||0)>=80}],
    p:['"He needs somebody to help him find things. Has your brother got a job?"',`It takes her a moment.
-     Joe Pike is nineteen, and he's never held a clothes brush. He's put in front of Mr. Penhallow at six. By seven, they're both looking for a collar stud, under the bed, and he's telling him all about Inari. All of it. The ring as well.
+     Joe Pike is eighteen, and he's never held a clothes brush. He's put in front of Mr. Penhallow at six. By seven, they're both looking for a collar stud, under the bed, and he's telling him all about Inari. All of it. The ring as well.
      penh: So it was you that I bought. Well. You're a good deal more use.`,{if:known($,'p'),tag:'Known for putting people first',lean:'p2',set:'p1p'}]});
   if(a.id==='w')$.pay(-80);
   await twist($,a.id,`hetty: That isn't what they said you'd say.
@@ -48,7 +48,7 @@ L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1
 
 // ---------- Ombra: the top sluice ----------
 O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:'pt-2',at:['terrace',16,8,'Two people, not looking at each other'],who:[['dell',15,7,.5],['hobb',18,7,-.5]],text:$=>f($,'p2d')?'Dell Harrow has the top sluice, every night, for a year.':f($,'p2m')?'Mrs. Hobb tore up the list. She\'d have run, too.':f($,'p2p')?'Every terrace gave Mrs. Hobb a row of beans. She says it\'s disgraceful.':f($,'p2h')?'Dell told Mrs. Hobb that he\'d do it again. She\'s thinking about it.':'There are two names on the sluice, now, every night.',run:async $=>{
-  await tell($,`He's about nineteen. She's about sixty. There's a good ten feet between them. There's somebody's washing in it.`);
+  await tell($,`He's about eighteen. She's about sixty. There's a good ten feet between them. There's somebody's washing in it.`);
   await hello($,{m:`hobb: They tell me you're soft. I'm telling you now, I'm not in the mood.`,s:`dell: They said you don't let people off. That's all right. I don't think I want letting off.`,h:`hobb: They say you don't dress it up. Good. I've had it dressed up. I've had it dressed up till it could go to a wedding.`,w:`hobb: They say you can talk anybody round. You'll have your work cut out.`,p:`dell: They said you'd listen to both of us. She says there's nothing to listen to.`,d:`hobb: They say you know what a job is. Tell him.`,x:`hobb: They say nobody can tell what you'll do. Well. That makes three of us.`});
   await tell($,`hobb: He had the top sluice. The night of the big rain. One night in forty, that's all anybody's asked for. You sit by the gate, and when the bell goes, you wind it shut.
    hobb: And the bell went. And there was nobody there.
@@ -152,7 +152,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
      The cup's on the floor. She's got hold of the end of the bed with both hands.
      nell: It was my door. It was me.`,{lean:'h2',set:'p4h'}],
    m:['"He\'s been trying to say something for an hour. It isn\'t about the water."',`You go with her. Anselm's got up, off his stool. He's holding out a chair, for whoever wants it.
-     rourke: I've done some things, love, says bed nineteen. I'd like to tell somebody, before I… You've got a kind face.
+     rourke: I've done some things, love. I'd like to tell somebody, before I… You've got a kind face.
      She hasn't. She's got a face like a shut door. She sits down.
      It takes him all night. She doesn't let him off any of it. In the morning, she holds the cup for him.
      nell: It isn't all right. It's never going to be all right. Drink your water.`,{if:known($,'m'),tag:'Known for mercy',lean:'m2',set:'p4m'}]});
@@ -160,12 +160,12 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
     anselm: Forgive me. I had been told about you, and I believed it. It's a bad habit.`)}}]);
 
 // ---------- Secunda: the drawer ----------
-S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and twelve pages. They boiled a very big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
+S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a very big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
   await tell($,`It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
-  await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and twelve.`,p:`sprott: Captain. They say you think about the people. It's all people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
+  await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and six.`,p:`sprott: Captain. They say you think about the people. It's all people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
   await tell($,`sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
    sprott: It's who told. If you told the Order something about somebody, you got a page. A neighbor who'd said something. A cousin with a radio. They got extra air, for it. Or they got left alone. That was usually it. They got left alone.
-   sprott: Four hundred and twelve. It's one door in nine.
+   sprott: Four hundred and six. It's one door in nine.
    sprott: Everybody knows there's a drawer. They're all looking at each other. There was a man hit with a chair this morning, and he isn't even in it.
    He's stopped. He's stroking the handle.
    sprott: My wife's in it. She doesn't know I know. It was about her sister.`);
@@ -187,7 +187,7 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
      On the ninth night, there's one page gone that he didn't see go.
      When he gets home, there's soup. There's a piece of paper, under the bowl.`,{lean:'p2',set:'p5p'}],
    s:['"I don\'t want the names of the people who told. I want the names of the people who asked."',`sprott: …It's on the back. It's initialed. People don’t turn it over.
-     You turn it over. You turn over four hundred and twelve of them. It's the same three sets of initials.
+     You turn it over. You turn over four hundred and six of them. It's the same three sets of initials.
      You read them out, on the Long Mile, at noon. There are three men, and they've all got a very nice coat.
      And then you hand the pages back, face down. You hear somebody start to cry. You hear somebody else say, "It's all right. They asked me, too."`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'p5s'}]});
   await twist($,a.id,`sprott: Well. That's the twelfth answer.

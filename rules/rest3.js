@@ -196,7 +196,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    vance: They asked if I was hungry.
    There's a very long pause. They've all stopped, wherever they were. One of them's got a flame on, about an inch from the washing.
    cordon: Revision accepted. Thank you for your patience. *Have you eaten?*
-   vance: …I put that in. I put that in when I was a student.`);if($.S.level<18)await $.level(18)}},
+   vance: …I put that in. I put that in when I was a student.`);await $.floor()}},
 {f:'br-last',id:'moru',at:['door',14,8,'Moru, looking at a gap'],who:[['bo',13,9,.6],['ros',17,8,-1]],goal:'It\'s evening. There isn\'t a door anymore. Moru\'s gone to look at it.',run:async $=>{
   await tell($,`There's just a gap. There's a step that's been worn down in the middle, and there's the sea, and there's a light coming in from a very long way off.
    moru!: I am not knowing what to do with my hands.

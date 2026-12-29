@@ -72,9 +72,9 @@ C.side('pass','Berth 4,117',['ci-tower'],[
     kind:['"It\'s a kind thing to have done. It\'s a terrible thing as well."',`eddie: Yeah. My wife said that. She said it was both my sides coming out at once.
      moru: You gave him a night's sleep. That is not nothing. But it is morning soon.`,{lean:'m1',like:['moru',3]}],
     frank:['"I sold one of those once, more or less. I told somebody that there was a berth."',`He looks at you for a while.
-     eddie: What did she do? When she found out?
-     "She walked," you say. "She came aboard, in the end. She still hasn't unpacked."
-     eddie: …Huh. But she came.`,{if:f($,'fr-aboard'),lean:'h2',like:['juno',4]}]})}},
+     eddie: What happened? When they found out?
+     "Walked," you say. "Came aboard, in the end. Still hasn't unpacked."
+     eddie: …Huh. But came aboard.`,{if:f($,'fr-aboard'),lean:'h2',like:['juno',4]}]})}},
  {f:'ps-3',id:'board4',at:['union',16,1,'A big, empty board that says DEPARTURES'],who:[['eddie',14,2,1.2],['marisol',18,2,-1.2],['mayor',16,3,3]],text:$=>f($,'ps-all')?'There are six hundred and thirteen passes on the big board. They all say the same number. It\'s as if they\'d all been given the same address.':'They gave them back, one at a time. He\'s printing something else now. It\'s got a different name on every one.',run:async $=>{await tell($,`Word's got round. There are six hundred people under the board, and they've all got a card. Some of them are angry. Most of them are only holding on to it.
    eddie: My name's Eddie Vrba. I made them up. I'm sorry. I didn't have the heart, and then I'd done it six hundred times.
    You'd thought there'd be a noise.
