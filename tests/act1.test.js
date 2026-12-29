@@ -5,7 +5,7 @@ const ROUTE=G.route;
 const MAIN=$=>{const s=G.main($);if(!s.length)return null;const[place,id]=s.find(q=>q[0]===$.S.place)||s[0];return place===$.S.place?id:ROUTE($,place)};
 const SIDE=$=>{const f=x=>$.has(x),a=x=>$.active(x),d=x=>$.S.quests?.[x]?.d,L=[];if(f('home')||f('leaving'))return L;const add=(place,id)=>L.push([place,id]);
   if(!f('dockdone')){if($.S.place==='kestrel'){if(!f('dice-dutch'))add('kestrel','dutch');if(!f('ilya-sign'))add('kestrel','lanes');if(!f('crates-seen'))add('kestrel','crates')}return L}
-  if(f('collapse')&&!f('deep-done')||f('summoned')&&!f('rowdone')||f('letter-gone')&&!f('letter-back'))return L;
+  if(f('row-eve')&&!f('row-morn')||f('collapse')&&!f('deep-done')||f('summoned')&&!f('rowdone')||f('letter-gone')&&!f('letter-back'))return L;
   if(!f('plate-asked'))add('town','dov');if(!d('air'))add(a('air')&&f('pumplog')&&!f('crane-gone')?'works':'under',a('air')&&f('pumplog')&&!f('crane-gone')?'crane':'hadda');if(a('air')&&!f('pumplog')){L.pop();add('works','reg')}
   if(a('plate'))add(f('hollis-home')||f('hollis-stay')?'town':'under',f('hollis-home')||f('hollis-stay')?'dov':'hollis');if(!d('promise'))add(f('tank')&&!f('tank-given')?'town':'under',f('tank')&&!f('tank-given')?'bram':'tikk');if(!d('harp'))add(a('harp')&&!f('harp')?'works':'under',a('harp')&&!f('harp')?'harp':'oriel');
   if(!d('lamp'))add(a('lamp')&&!f('lamp-done')?'flats':'under',a('lamp')&&!f('lamp-done')?'crawler':'sefa');if(!d('knock'))add(a('knock')&&!f('knock-done')?f('candle-in')?'candle':'flats':'bay',a('knock')&&!f('knock-done')?f('candle-in')?'crew':'hauler':'bett');if(!f('imani-done'))add('town','imani');if(!f('witness')&&!f('reyes-no'))add('town','reyes');if(!f('charts')&&!f('voss-no'))add('town','voss');

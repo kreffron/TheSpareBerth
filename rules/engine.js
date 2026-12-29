@@ -57,17 +57,24 @@ export const at=(s,x,y)=>s.map[y]?.[x]??'#';
 // Ready a hero for a new fight, or pick everyone up after one.
 export function fresh(u){if(u.know&&u.t)for(const k of['notoday'])if(k in u.t)u.t[k]=1;u.done=null;if(u.perfectMax)u.perfect=u.perfectMax;Object.assign(u,{sly:false,eager:0,brew:null,gun:null,cond:{},sustain:null,droneOn:false,droneReady:false,overwatch:false,down:false,dead:false,fails:0,succ:0,hit:false,react:true,wind:u.windMax||0,sp:u.spMax,stats:{dmg:0,downs:0,taken:0}});if(u.hp<1)u.hp=1}
 export const open=c=>c==='.'||c==='^';
+// Height, in meters. A map that has any carries it along with it. You can walk up or down a step, but not a ledge.
+export const LEDGE=.8;export const up=(s,x,y)=>{const u=s.map.ups;return u?u[y]?.[x]||0:s.map[y]?.[x]==='^'?.7:0};
+export const level=(s,a,b)=>Math.abs(up(s,a.x,a.y)-up(s,b.x,b.y))<=LEDGE;
+export const over_=(s,a,b)=>up(s,a.x,a.y)-up(s,b.x,b.y)>.6;
+export const climbs=(s,x,y,X,Y)=>{if(!s.map.ups)return true;const h=up(s,x,y),ok=(a,b)=>Math.abs(up(s,a,b)-h)<=LEDGE;return ok(X,Y)&&(x===X||y===Y||ok(X,y)&&ok(x,Y))};
+export const withUps=(map,from)=>{if(from.ups)map.ups=from.ups;return map};
 export function line(a,b){ // same tiles whichever end you start from
   if(a.x>b.x||(a.x===b.x&&a.y>b.y))return line(b,a).reverse();
   const n=dist(a,b),out=[];for(let i=1;i<n;i++)out.push({x:Math.round(a.x+(b.x-a.x)*i/n),y:Math.round(a.y+(b.y-a.y)*i/n)});return out}
 // Sight and cover only depend on the map, so remember each answer.
 const memo=new WeakMap();
 function table(s){let t=memo.get(s.map);if(!t)memo.set(s.map,t=new Map());return t}
-function lookup(s,a,b){const t=table(s),k=((a.y*64+a.x)*64+b.y)*64+b.x;let v=t.get(k);if(v===undefined)t.set(k,v=(rawSees(s,a,b)?1:0)|rawCover(s,a,b)<<1);return v}
+function lookup(s,a,b){const t=table(s),k=((a.y*100+a.x)*100+b.y)*100+b.x;let v=t.get(k);if(v===undefined)t.set(k,v=(rawSees(s,a,b)?1:0)|rawCover(s,a,b)<<1);return v}
 export const sees=(s,a,b)=>(lookup(s,a,b)&1)===1;
 export const cover=(s,a,t)=>lookup(s,a,t)>>1;
 function rawSees(s,a,b){for(const p of line(a,b)){const c=at(s,p.x,p.y);if(c==='#')return false;if(c==='P'&&dist(p,a)>1&&dist(p,b)>1)return false}return true}
-function rawCover(s,a,t){const l=line(a,t);if(!l.length)return 0;const c=at(s,l.at(-1).x,l.at(-1).y);return c==='P'?5:c==='o'?2:0}
+// From above, you can see over anything low. From below, the edge they're standing behind is worth something
+function rawCover(s,a,t){const l=line(a,t);if(!l.length)return 0;const c=at(s,l.at(-1).x,l.at(-1).y);return c==='P'?5:over_(s,t,a)?2:c==='o'&&!over_(s,a,t)?2:0}
 // The part of a map you can really walk about in: the biggest piece of open floor
 const floors=new WeakMap();export function floor(map){if(floors.has(map))return floors.get(map);const seen=new Set();let best=new Set();map.forEach((row,y)=>[...row].forEach((c,x)=>{if(!open(c)||seen.has(x+','+y))return;const part=new Set([x+','+y]),q=[[x,y]];seen.add(x+','+y);for(let i=0;i<q.length;i++)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=q[i][0]+a,Y=q[i][1]+b,k=X+','+Y;if(open(map[Y]?.[X]||'#')&&!seen.has(k)){seen.add(k);part.add(k);q.push([X,Y])}}if(part.size>best.size)best=part}));floors.set(map,best);return best}
 export const foes=(s,u)=>s.units.filter(v=>v.side!==u.side&&!v.dead&&!v.down);
@@ -77,7 +84,7 @@ export function reach(s,u,steps){ // breadth-first; returns Map key -> {x,y,d,pr
   const k=(x,y)=>y*100+x,m=new Map([[k(u.x,u.y),{x:u.x,y:u.y,d:0,prev:null}]]),q=[m.get(k(u.x,u.y))];
   for(let i=0;i<q.length;i++){const p=q[i];if(p.d>=steps)continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if(!dx&&!dy)continue;
     const x=p.x+dx,y=p.y+dy;if(m.has(k(x,y))||!open(at(s,x,y))||occupied(s,x,y,u))continue;
-    if(dx&&dy&&!open(at(s,p.x+dx,p.y))&&!open(at(s,p.x,p.y+dy)))continue;
+    if(dx&&dy&&!open(at(s,p.x+dx,p.y))&&!open(at(s,p.x,p.y+dy))||!climbs(s,p.x,p.y,x,y))continue;
     const n={x,y,d:p.d+1,prev:p};m.set(k(x,y),n);q.push(n)}}
   return m}
 
@@ -88,17 +95,17 @@ function knack(s,a,t,w,from){let n=0;if(a.t.closer&&low(t))n+=2;if(a.t.breath&&!
 const guardOf=(s,t)=>(t.brew?.ac||0)+(t.cond.covered?4:0)+(t.brew?.slip>=s.round-1&&t.brew.slip<=s.round?2:0)+(t.path==='reader'&&!t.down?1:0);
 export function attackMods(s,a,t,w,from=a){w=loaded(a,w);
   let adv=0,dis=0;const d=dist(from,t);
-  if(!w.melee){if(d>w.range[0]&&!a.sharp&&!w.far&&!a.brew?.sure)dis++;if(!w.close&&foes(s,a).some(f=>dist(f,from)<=1&&!f.cond.held))dis++;if(w.braced&&a.moved>a.speed/2)dis++}
+  if(!w.melee){if(d>w.range[0]&&!a.sharp&&!w.far&&!a.brew?.sure)dis++;if(!w.close&&foes(s,a).some(f=>dist(f,from)<=1&&level(s,f,from)&&!f.cond.held))dis++;if(w.braced&&a.moved>a.speed/2)dis++}
   if(a.cond.jammed||a.cond.pinned||a.cond.prone)dis++;if(a.cond.taunted&&a.cond.taunted!==t&&!a.cond.taunted.down&&!a.cond.taunted.dead)dis++;
   if(a.cond.hidden)adv++;if(t.cond.held)adv++;if(t.cond.hidden&&!a.brew?.sure)dis++;
   if(t.cond.prone){if(d<=1)adv++;else dis++}
   if(t.wide)adv++;let cov=w.melee?0:cover(s,from,t);const shield=t.role==='wall'&&!w.melee&&w.type!=='force'&&d>3&&!t.cond.prone&&!t.cond.held;if((a.sharp||w.pierce)&&cov===2)cov=0;if(a.brew?.sure)cov=0;if(cov&&t.t?.dig)cov+=2;if(shield)cov+=4;
-  const high=!w.melee&&at(s,from.x,from.y)==='^'&&at(s,t.x,t.y)!=='^'?2:0;
+  const high=!w.melee&&over_(s,from,t)?2:0;
   if(a.edge)adv++;
   const mk=t.cond.marked,aid=(mk?.path==='spotter'&&mk.side===a.side?2:0)+(a.path==='longshot'&&!w.melee&&a.moved<=a.speed/2?2:0)+(a.grit&&a.hp<a.hpMax/2?2:0)+(a.t?knack(s,a,t,w,from):0)+(t.cond.lit?2:0)+(w.still&&!a.moved&&from.x===a.x&&from.y===a.y?w.still:0)+leading(s,a);
   let aura=0;for(const k of s.units)if(k.aura&&k.side===t.side&&!k.down&&!k.dead&&!k.cond.held&&k.aura>aura&&dist(k,t)<=k.auraR)aura=k.aura;
   return{adv:adv&&dis?0:adv?1:dis?-1:0,cov,high,aid,aura}}
-export function canHit(s,a,t,w,from=a){const d=dist(from,t);return w.melee?d<=(w.reach||1):d<=w.range[1]&&sees(s,from,t)}
+export function canHit(s,a,t,w,from=a){const d=dist(from,t);return w.melee?d<=(w.reach||1)&&(w.reach>1||level(s,from,t)):d<=w.range[1]&&sees(s,from,t)}
 export function hitChance(s,a,t,w,from=a){w=loaded(a,w);const{adv,cov,high,aid,aura}=attackMods(s,a,t,w,from);const need=t.ac+guardOf(s,t)+cov+aura-w.atk-high-aid-(a.cond.steady?2.5:0);
   let p=Math.min(.95,Math.max(.05,(21-need)/20));return adv>0?1-(1-p)**2:adv<0?p*p:p}
 
@@ -161,7 +168,7 @@ function after(s,a,t,w,n,{crit,first,reaction}){const T=a.t,near=(r,ok=()=>true)
 export function move(s,u,path){ // path: list of tiles after the start. Triggers reactions; stops if dropped.
   for(const p of path){
     for(const f of foes(s,u)){if(!f.react||f.cond.held)continue;const m=f.weapons.find(w=>w.melee);
-      if(m&&!u.disengaged&&dist(f,u)<=1&&dist(f,p)>1){f.react=false;attack(s,f,u,m,{reaction:true})}}
+      if(m&&!u.disengaged&&dist(f,u)<=1&&level(s,f,u)&&dist(f,p)>1){f.react=false;attack(s,f,u,m,{reaction:true})}}
     if(u.down||u.dead)return false;u.x=p.x;u.y=p.y;u.moved++;if(u.path!=='ghost'||u.moved>u.speed/2)delete u.cond.hidden;say(s,'step',{u,x:p.x,y:p.y});
     for(const f of foes(s,u)){if(!f.overwatch||!f.react||f.cond.held)continue;const w=f.weapons.find(w=>!w.melee);
       if(w&&dist(f,u)<=w.range[0]&&sees(s,f,u)){f.react=false;f.overwatch=false;attack(s,f,u,w,{reaction:true})}}
@@ -197,12 +204,12 @@ export function power(s,u,id,target,boost=0){ // target: unit, tile, or list of 
 function trip(s,u,own){const mine=s.mines?.find(m=>m.side!==u.side&&m.x===u.x&&m.y===u.y);if(!mine||own&&u.side==='hero'&&mine.side==='wire')return;s.mines=s.mines.filter(m=>m!==mine);if(mine.snare){say(s,'snap',{u,x:u.x,y:u.y});if(u.kind!=='walker'){flat(u);u.cond.pinned=mine.by;u.moved=Math.max(u.moved,u.move||0);u.snared=!!own}return}say(s,'boom',{x:u.x,y:u.y});const n=rollDice(s.r,(mine.by.mineDice||3)+'d6'),ok=save(s,u,'dex',mine.dc);damage(s,u,ok?n>>1:n,'thermal',mine.by)}
 // Knocked back. Hitting something solid hurts, and so does falling off a ledge.
 export const flat=t=>{if(!t.brew?.anchor)t.cond.prone=true};
-export function push(s,u,t,n,src=u){if(t.kind==='walker'||t.kind==='pylon'||t.kind==='turret'||t.brew?.anchor)return;const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);if(!dx&&!dy)return;while(n--){const x=t.x+dx,y=t.y+dy,b=s.barrels?.find(b=>b.x===x&&b.y===y);if(!open(at(s,x,y))||occupied(s,x,y,t)){say(s,'slam',{u:t,x,y});damage(s,t,rollDice(s.r,(n+1)+'d6'),'force',src);const o=s.units.find(v=>v!==t&&!v.dead&&!v.down&&v.x===x&&v.y===y);if(o)damage(s,o,rollDice(s.r,'1d4'),'force',src);if(b)detonate(s,src,b);return}
-    const fall=at(s,t.x,t.y)==='^'&&at(s,x,y)!=='^';t.x=x;t.y=y;say(s,'slide',{u:t,x,y});trip(s,t);if(t.dead||t.down)return;if(fall){say(s,'note',{u:t,text:'Falls!'});damage(s,t,rollDice(s.r,'1d6'),'force',src);if(!t.dead&&!t.down)flat(t)}if(t.dead||t.down)return}}
+export function push(s,u,t,n,src=u){if(t.kind==='walker'||t.kind==='pylon'||t.kind==='turret'||t.brew?.anchor)return;const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);if(!dx&&!dy)return;while(n--){const x=t.x+dx,y=t.y+dy,b=s.barrels?.find(b=>b.x===x&&b.y===y);if(!open(at(s,x,y))||occupied(s,x,y,t)||up(s,x,y)-up(s,t.x,t.y)>LEDGE){say(s,'slam',{u:t,x,y});damage(s,t,rollDice(s.r,(n+1)+'d6'),'force',src);const o=s.units.find(v=>v!==t&&!v.dead&&!v.down&&v.x===x&&v.y===y);if(o)damage(s,o,rollDice(s.r,'1d4'),'force',src);if(b)detonate(s,src,b);return}
+    const drop=up(s,t.x,t.y)-up(s,x,y),fall=drop>.6;t.x=x;t.y=y;say(s,'slide',{u:t,x,y});trip(s,t);if(t.dead||t.down)return;if(fall){say(s,'note',{u:t,text:'Falls!'});damage(s,t,rollDice(s.r,drop>1.2?'2d6':'1d6'),'force',src);if(!t.dead&&!t.down)flat(t)}if(t.dead||t.down)return}}
 // Barrels: orange ones burn everyone beside them, blue ones freeze them to the spot. They set each other off.
 export const barrelDice=l=>(2+Math.ceil(l/3))+'d6';
 export const canBurst=(s,u,b)=>{const w=u.weapons.find(w=>!w.melee&&dist(u,b)<=w.range[1]);return w&&sees(s,u,b)?w:null};
-export function detonate(s,u,b){if(!s.barrels.includes(b))return;s.barrels=s.barrels.filter(o=>o!==b);s.map=s.map.map((r,y)=>y===b.y?r.slice(0,b.x)+'.'+r.slice(b.x+1):r);say(s,'burst',{x:b.x,y:b.y,cold:b.cold});
+export function detonate(s,u,b){if(!s.barrels.includes(b))return;s.barrels=s.barrels.filter(o=>o!==b);s.map=withUps(s.map.map((r,y)=>y===b.y?r.slice(0,b.x)+'.'+r.slice(b.x+1):r),s.map);say(s,'burst',{x:b.x,y:b.y,cold:b.cold});
   const n=rollDice(s.r,barrelDice(u.level||4)),dc=13+Math.floor((u.level||4)/4);for(const t of s.units){if(t.dead||dist(t,b)>1)continue;const ok=save(s,t,'dex',dc);if(b.cold){damage(s,t,(ok?n>>1:n)>>1,'force',u);if(!ok&&!t.dead&&!t.down){t.cond.pinned=u;say(s,'note',{u:t,text:'Frozen'})}}else{damage(s,t,ok?n>>1:n,'thermal',u);if(!ok&&!t.dead&&!t.down)push(s,b,t,1,u)}}
   for(const o of[...s.barrels])if(dist(o,b)<=1)detonate(s,u,o)}
 export function shootBarrel(s,u,b){delete u.cond.hidden;say(s,'shot',{u,x:b.x,y:b.y,w:canBurst(s,u,b)});detonate(s,u,b)}

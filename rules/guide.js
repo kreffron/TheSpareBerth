@@ -9,6 +9,7 @@ export function main($){const f=x=>$.has(x),p=$.S.place;if(f('act2'))return ACT2
   if(f('home'))return[['kestrel',!f('home-told')?'marrable':!f('home-done')?'pumps':'ship']];
   if(!f('dockdone')){if(p==='kestrel')return!f('mail-marrable')||!f('mail-quill')||!f('mail-anselm')?['marrable','quill','anselm'].filter(k=>!f('mail-'+k)).map(k=>['kestrel',k]):[['kestrel','ship']];
     return!f('fire')?f('underway')?[['ship','nap']]:f('metjuno')&&f('mettomas')?[['ship','seat']]:[['ship',f('metjuno')?'tomas':'juno']]:!f('fireout')?[['ship','fire']]:!f('answered')?[['ship','radio']]:[['ship','down']]}
+  if(f('row-eve')&&!f('row-morn'))return[['town',f('imani-done')||!$.S.crew.includes('juno')?'fn-supper':'imani']];
   if(f('summoned')&&!f('hearing-done')){const o=[];if(!f('lead-slip'))o.push(['town','slip']);if(!f('lead-bond'))o.push(['town','bondfile']);if(!f('lead-shift'))o.push(['works','shift']);if(!f('floor-done'))o.push(!f('floor-in')?['town','lift']:['floor',!f('fl-mail')?'mail':!f('fl-archive')?'archive':!f('fl-pay')?'holt':'leave']);if(!o.length&&!f('accused'))o.push(['works','confront']);return o.length?o:[['town','session']]}
   if(f('rowcall')&&!f('rowdone')){const o=['doors','stairs','kids','watch','arms'].filter(k=>!f('n-'+k)).map(k=>['under','n-'+k]);return o.length?o:[['under','supper']]}
   if(f('letter-gone')&&!f('letter-back'))return[p==='cutter'?['cutter','safe']:['flats','tracks']];

@@ -7,10 +7,23 @@ export const LOOKS={pilot:'Flight jacket',scout:'Scout gear',armor:'Sealed armor
 // Captains from before the choice of body, and what they wear now
 export const OLD_LOOK={pilot:'pilot-m',scout:'scout-f',helm:'armor-m'};
 export const ORIGINS={
-  station:{name:'Stationborn',text:'You grew up in spin and recycled air. Trained in Piloting.',skills:['piloting']},
-  ground:{name:'Groundborn',text:'You were raised under a real sky, or something sold as one. Trained in Survival.',skills:['survival']},
-  vat:{name:'Vatgrown',text:'You were designed. Once per full rest, you drop to 1 hit point instead of 0.',skills:[]},
-  synth:{name:'Synthetic',text:'You need no air, and sometimes that is the whole answer.',skills:[]}};
+  station:{name:'Stationborn',text:'You grew up in spin and recycled air. You’re quick on your feet.',skills:['piloting'],gives:['+1 movement in every fight']},
+  ground:{name:'Groundborn',text:'You were raised under a real sky, or something sold as one. You’re hard to wear down.',skills:['survival'],gives:['+1 hit point at every level']},
+  vat:{name:'Vatgrown',text:'You were designed. Somebody thought about what would happen if you were shot.',skills:[],gives:['The first time you’d drop, you stay up on 1 hit point. It comes back with a full rest']},
+  synth:{name:'Synthetic',text:'You were built, and you’ve got the paperwork. You were built well.',skills:['systems'],gives:['+1 armor, always','You need no air. Now and then, that’s a choice nobody else gets']}};
+// What each of the sixteen is for, in a few words, and how much there is to do with it
+export const USE={persuasion:['Talk people round','Very often'],deception:['Lie, and be believed','Often'],insight:['Tell what somebody really means','Often'],intimidation:['Frighten people into it','Sometimes'],sleight:['Pick locks, and pockets','Often'],systems:['Hack doors, cameras and machines','Often'],engineering:['Mend things, build things, break things','Often'],athletics:['Climb, lift, and force things open','Often'],stealth:['Sneak past, and hide in a fight','Often'],perception:['Notice things before they notice you','Sometimes'],survival:['Read a trail, weather, or a bad place','Sometimes'],medicine:['Treat people who are ill or hurt','Sometimes'],science:['Work out what something is','Sometimes'],lore:['Old laws, old books, old stories','Sometimes'],piloting:['Fly the ship when it matters','Sometimes'],acrobatics:['Balance, and land on your feet','Seldom']};
+// How each class plays: how hard it is, what it can do on the first day, and what's worth waiting for
+export const PLAYS={
+  vanguard:{ease:'Easy to play',now:['Adrenal Surge: heal yourself once in a while, without using your turn','+2 to hit with guns'],soon:['Level 2: one extra action when you need it','Level 5: attack twice']},
+  infiltrator:{ease:'Takes some care',now:['Precision: 1d6 more damage when they’ve no cover, or a friend is beside them','Stealth and Sleight count double'],soon:['Level 2: dash or hide without using your turn','Level 5: halve one hit each round']},
+  fieldtech:{ease:'Takes some care',now:['Arc Bolt: ruins shields and machines','Tech powers: heal, jam a gun, send up a drone'],soon:['Every few levels: bigger powers','Level 8: your drone shoots twice']},
+  adept:{ease:'For when you know the rules',now:['Pulse: a blast that never runs out','Gifts: throw people, hold them still, turn a shot aside'],soon:['Every few levels: bigger gifts','Level 8: turning a shot aside costs nothing']},
+  pathfinder:{ease:'Easy to play',now:['Mark: pick a foe, and hit it for 1d6 more each time','+2 to hit with guns, and the longest reach there is'],soon:['Level 2: a free mark when the last one falls','Level 5: attack twice']},
+  keeper:{ease:'Easy to play',now:['Smite: 1d8 more damage, once a turn, close up','A touch that heals, and +1 armor for whoever stands near you'],soon:['Level 5: attack twice','Level 7: +2 armor for them instead']},
+  marshal:{ease:'For when you know the rules',now:['Order: one of your crew attacks at once, for 1d6 more','Rally: give everybody’s shields back'],soon:['Level 11: attack twice, and give two orders at a time']},
+  riftblade:{ease:'Takes some care',now:['Rift step: be somewhere else, up to 6 tiles away','1d8 more damage, once a turn, with a blade'],soon:['Level 5: attack twice','Level 14: rift steps cost nothing']}};
+export const TYPES={kinetic:'half as good against shields',shock:'ruins shields and machines, but does half to people',thermal:'good against everybody',force:'good against everybody'};
 export const BACKGROUNDS={
   soldier:{name:'Soldier',skills:['athletics','intimidation'],text:'Soldiers still answer when you use the right voice.'},
   smuggler:{name:'Smuggler',skills:['deception','piloting'],text:'You know what a guard is paid, and what he’d rather be paid.'},
@@ -68,7 +81,7 @@ export function build(p,level,extra={}){const c=CLASS[p.cls],sc={...(p.scores||c
   for(let i=0;i<n;i++){let left=2;for(const k of[...(b[i]||[]),c.main,...c.grow])if(left&&sc[k]<20&&!(b[i]&&!b[i].includes(k)&&b[i].length===2)){sc[k]++;left--}}
   const o=ORIGINS[p.origin],g=BACKGROUNDS[p.background],t=Math.max(0,Math.floor(level/3)-1),talents=[...(p.talents||[])].filter(Boolean);for(const x of PLAN[p.cls])if(talents.length<t&&!talents.includes(x))talents.push(x);
   const u=makeHero({name:p.name,cls:p.cls,level,scores:sc,armor:(extra.arms||[]).find(x=>ARMOR[x]&&wears(p.cls,sc,x))||[c.armor(level),'marineplate','composite','weave'].find(x=>wears(p.cls,sc,x)),...gear(level),mk:gear(level).mk+(extra.mk||0),weapons:arm(arm(c.weapons,(p.kit||[]).filter(k=>KIT[p.cls]?.flat().includes(k))),(extra.arms||[]).filter(x=>!WEAPONS[x]||FITS[p.cls].includes(WEAPONS[x].base||x))),style:c.style,skills:[...(p.skills?.length?p.skills:c.skills),...(o?.skills||[]),...(g?.skills||[])],expertise:c.expertise?.filter(k=>!p.skills?.length||[...p.skills,...(o?.skills||[]),...(g?.skills||[])].includes(k)),talents:talents.slice(0,t),path:level>=3?p.path:null});
-  if(p.origin==='vat')u.unbreakable=(u.unbreakable||0)+1;u.spMax=u.sp+=extra.sp||0;u.kits=1+(extra.kits||0);u.look=p.look;u.origin=p.origin;u.background=p.background;u.id=p.id;u.scores=sc;u.gear=(extra.arms||[]).filter(x=>!WEAPONS[x]);learn(u,known(p,level),apply);u.sp=u.spMax;u.odMax=u.overdrive||0;u.unbShort=(u.unbreakable||0)-(p.origin==='vat'?1:0);if(extra.bond)apply(u,extra.bond);u.unbMax=u.unbreakable||0;dress(u,extra.arms);if(extra.fit)fitUp(u,extra.fit);return u}
+  if(p.origin==='vat')u.unbreakable=(u.unbreakable||0)+1;if(p.origin==='station')u.speed++;if(p.origin==='ground'){u.hpMax+=level;u.hp+=level}if(p.origin==='synth')u.ac++;u.spMax=u.sp+=extra.sp||0;u.kits=1+(extra.kits||0);u.look=p.look;u.origin=p.origin;u.background=p.background;u.id=p.id;u.scores=sc;u.gear=(extra.arms||[]).filter(x=>!WEAPONS[x]);learn(u,known(p,level),apply);u.sp=u.spMax;u.odMax=u.overdrive||0;u.unbShort=(u.unbreakable||0)-(p.origin==='vat'?1:0);if(extra.bond)apply(u,extra.bond);u.unbMax=u.unbreakable||0;dress(u,extra.arms);if(extra.fit)fitUp(u,extra.fit);return u}
 
 // What a new level brings, in words. Powers unlock by tier.
 const KNOWS={fieldtech:'tech',adept:'gift'};

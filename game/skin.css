@@ -199,3 +199,5 @@ body:has(#pause.starmap) :is(#bark,#toast,#tip){visibility:hidden}
 #way small{display:block;margin-top:.5em;font-size:15px;color:#ffe0ac;letter-spacing:.03em}
 body:is(.film,.racing) #way,body:has(#talk:not([hidden])) #way,body:has(#sheet:not([hidden])) #way,body:has(#pause:not([hidden])) #way{display:none}
 #speaker small{display:inline-block;margin-left:10px;font:400 15px/1.2 "Saira Semi Condensed",sans-serif;letter-spacing:.01em;color:#a8c4c8;text-transform:none}
+
+.opts .gives{display:none;list-style:none;margin:7px 0 2px;padding:0;font:500 14px/1.35 "Saira Semi Condensed",sans-serif;color:#ffe2ad}.opts button[aria-pressed=true] .gives{display:block}.opts .gives li{padding:1px 0 1px 14px;position:relative}.opts .gives li:before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}.opts em.side{float:right;font:500 13px/1.6 "Saira Semi Condensed",sans-serif;color:var(--cyan)}#sheet .sofar{position:sticky;top:-1px;z-index:2;margin:0 -4px;padding:7px 4px;background:#08202b;color:var(--gold);font-weight:600}

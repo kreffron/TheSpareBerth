@@ -1,6 +1,6 @@
 // Furniture you can’t walk through. Every loose thing that’s put on the floor leaves its outline here. Before anybody walks,
 // each outline is tried against the room: it only counts if it doesn’t cut anywhere off.
-import {open} from '../rules/engine.js';
+import {open,withUps} from '../rules/engine.js';
 const SOFT=/tree|grass|flower|fern|shrub|leaf|leaves|moss|mush|reed|weed|kelp|vine|rug|carpet|manhole|drain|cable|puddle|rat$|hens|duck|pug|crane|window|lane|f_one|f_two|f_three|whale$|gate$|x_pipe|fan$|sconce|clock|light|glow|sail|banner|flag|bunting|wash|net$/i,POLE=/lamp|pole|sign|post|flood|hatstand|umbrella|broom|spade|pick$/i,TALL=.38,GAP=.2,CELL=.25,RAD=.34;
 let raw=[],kept=[],by=new Map(),TS=1.5,W=0,H=0,map=[];export let walk=null;
 export const reset=()=>{raw=[];kept=[];by=new Map();walk=null};
@@ -21,6 +21,6 @@ export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const 
     if(!good){for(const k of gone)free[k]=1;out.push(q);continue}kept.push(q);
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++)if(x>=0&&y>=0&&x<W&&y<H&&tiles[y*W+x]){const[a,b]=mid(x,y);if(inside(q,a,b,.14)){tiles[y*W+x]=0;lost.push(y*W+x)}}if(lost.length&&pieces(tiles,W,H,true,1)>m)for(const k of lost)tiles[k]=1;
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const k=y*W+x;(by.get(k)||by.set(k,[]).get(k)).push(q)}}
-  walk=map.map((r,y)=>Array.from(r,(c,x)=>open(c)&&!tiles[y*W+x]?'#':c));return{kept,out}}
+  walk=withUps(map.map((r,y)=>Array.from(r,(c,x)=>open(c)&&!tiles[y*W+x]?'#':c)),map);return{kept,out}}
 export const hit=(x,z)=>{const l=by.get(Math.floor(z/TS+H/2)*W+Math.floor(x/TS+W/2));if(l)for(const q of l)if(inside(q,x,z,GAP))return true;return false};
 export const list=()=>kept;

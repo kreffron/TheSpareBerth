@@ -3,16 +3,16 @@ import {at as at__} from '../rules/where.js';const at_=(p,x,y)=>at__(p.id,x,y);
 import * as Cave from './cave.js';import * as T from 'three';
 import {look} from './surface.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {eye} from './wild.js';
+import {eye,COVERS,covering} from './wild.js';
 const V=T.Vector3,TAU=Math.PI*2,Y=new V(0,1,0);let seed=9;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},noise=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v);return(hash(a,b)*(1-s)+hash(a+1,b)*s)*(1-t)+(hash(a,b+1)*(1-s)+hash(a+1,b+1)*s)*t};
 const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t},cache={},once=(k,f)=>cache[k]??=f(),S=o=>new T.MeshStandardMaterial(o);
 const CLOCK={value:0};
 const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(a,b,h,n=12)=>new T.CylinderGeometry(a,b,h,n),ball=(r,n=12)=>new T.SphereGeometry(r,n,Math.ceil(n*.7)),ring=(r,t,n=20)=>new T.TorusGeometry(r,t,7,n);
 // Snow settles on whatever faces up, and anything tall melts away between the camera and you
-export function snowy(m,amount=1,{ice=0,melt=true}={}){m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uA:eye.a,uB:eye.b,uCut:eye.cut});q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWq=(modelMatrix*wq).xyz;}');
-  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;uniform vec3 uA,uB;uniform float uCut;float h31(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.7)))*43758.5);}').replace('#include <map_fragment>',`#include <map_fragment>
-   ${melt?'{if(vWq.y>uCut)discard;vec3 d=uB-uA;float t=clamp(dot(vWq-uA,d)/max(dot(d,d),.01),0.,.9);float r=length(vWq-(uA+d*t));if(r<.62+h31(vec3(floor(gl_FragCoord.xy),1.))*.5)discard;}':''}
+export function snowy(m,amount=1,{ice=0,melt=true}={}){m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uA:eye.a,uB:eye.b,uCut:eye.cut});covering(q);q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWq=(modelMatrix*wq).xyz;}');
+  q.fragmentShader=q.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vWq;uniform vec3 uA,uB;uniform float uCut;${COVERS}float h31(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.7)))*43758.5);}`).replace('#include <map_fragment>',`#include <map_fragment>
+   ${melt?'{if(vWq.y>uCut&&(uOn<.5||covers(vWq,uA)))discard;if(uOn<.5){vec3 d=uB-uA;float t=clamp(dot(vWq-uA,d)/max(dot(d,d),.01),0.,.9);float r=length(vWq-(uA+d*t));if(r<.62+h31(vec3(floor(gl_FragCoord.xy),1.))*.5)discard;}}':''}
    {vec3 n=normalize(cross(dFdx(vWq),dFdy(vWq)));float up=abs(n.y),w=sin(vWq.x*1.7+sin(vWq.z*1.3))*.5+sin(vWq.z*2.3)*.3;float s=smoothstep(.42,.78,up+w*.12)*${amount.toFixed(2)};
    ${ice?'vec3 deep=mix(vec3(.10,.34,.50),vec3(.52,.80,.92),smoothstep(-.5,2.6,vWq.y+w*.6));float band=sin(vWq.y*9.+w*3.)*smoothstep(3.4,1.5,vWq.y);diffuseColor.rgb*=deep*(.97+.14*band);':''}
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.91,.97),s);}`)};m.customProgramCacheKey=()=>'snowy'+amount+ice+melt;return m}
