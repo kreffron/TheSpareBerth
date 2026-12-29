@@ -2,10 +2,10 @@
 // each outline is tried against the room: it only counts if it doesn’t cut anywhere off.
 import {open,withUps} from '../rules/engine.js';
 const SOFT=/tree|grass|flower|fern|shrub|leaf|leaves|moss|mush|reed|weed|kelp|vine|rug|carpet|manhole|drain|cable|puddle|rat$|hens|duck|pug|crane|window|lane|f_one|f_two|f_three|whale$|gate$|x_pipe|fan$|sconce|clock|light|glow|sail|banner|flag|bunting|wash|net$/i,POLE=/lamp|pole|sign|post|flood|hatstand|umbrella|broom|spade|pick$/i,TALL=.38,GAP=.2,CELL=.25,RAD=.34;
-let raw=[],kept=[],by=new Map(),TS=1.5,W=0,H=0,map=[];export let walk=null;
-export const reset=()=>{raw=[];kept=[];by=new Map();walk=null};
+let about=[],raw=[],kept=[],by=new Map(),TS=1.5,W=0,H=0,map=[];export let walk=null;
+export const reset=()=>{about=[];raw=[];kept=[];by=new Map();walk=null};
 // box: how big the thing is; at: [x,y,z,turn,sx,sy,sz]
-export function note(name,size,at){const s=at[4]||1,sy=at[5]||s,sz=at[6]||s,h=size.y*sy;if(SOFT.test(name)||(at[1]||0)>.45||h+(at[1]||0)<TALL)return;let a=size.x*s/2,b=size.z*sz/2;if(POLE.test(name))a=b=Math.min(.16,Math.max(a,b));if(Math.max(a,b)<.1||Math.max(a,b)>(/^(r[gv]|ml)_/.test(name)?3.6:2.4))return;if(/trunk|stump|root|iris/.test(name)){a*=.5;b*=.5}raw.push({name,x:at[0],z:at[2],r:at[3]||0,a,b})}
+export function note(name,size,at){const s=at[4]||1,sy=at[5]||s,sz=at[6]||s,h=size.y*sy;if(!(h+(at[1]||0)<TALL)&&(at[1]||0)<2.2)about.push({name,x:at[0],z:at[2],r:at[3]||0,a:Math.min(1.2,size.x*s/2),b:Math.min(1.2,size.z*sz/2)});if(SOFT.test(name)||(at[1]||0)>.45||h+(at[1]||0)<TALL)return;let a=size.x*s/2,b=size.z*sz/2;if(POLE.test(name))a=b=Math.min(.16,Math.max(a,b));if(Math.max(a,b)<.1||Math.max(a,b)>(/^(r[gv]|ml|ht_watch|ht_lift)/.test(name)?3.9:2.4))return;if(/trunk|stump|root|iris/.test(name)){a*=.5;b*=.5}raw.push({name,x:at[0],z:at[2],r:at[3]||0,a,b})}
 const inside=(q,x,z,g)=>{const dx=x-q.x,dz=z-q.z,c=Math.cos(q.r),n=Math.sin(q.r);return Math.abs(dx*c-dz*n)<q.a+g&&Math.abs(dx*n+dz*c)<q.b+g};
 const shut=(x,z)=>{const c=map[Math.floor(z/TS+H/2)]?.[Math.floor(x/TS+W/2)];return!c||!open(c)},tight=(x,z)=>shut(x+RAD,z)||shut(x-RAD,z)||shut(x,z+RAD)||shut(x,z-RAD)||shut(x+RAD*.7,z+RAD*.7)||shut(x-RAD*.7,z+RAD*.7)||shut(x+RAD*.7,z-RAD*.7)||shut(x-RAD*.7,z-RAD*.7);
 // How many separate pieces a floor is in, leaving out the crumbs
@@ -23,4 +23,4 @@ export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const 
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const k=y*W+x;(by.get(k)||by.set(k,[]).get(k)).push(q)}}
   walk=withUps(map.map((r,y)=>Array.from(r,(c,x)=>open(c)&&!tiles[y*W+x]?'#':c)),map);return{kept,out}}
 export const hit=(x,z)=>{const l=by.get(Math.floor(z/TS+H/2)*W+Math.floor(x/TS+W/2));if(l)for(const q of l)if(inside(q,x,z,GAP))return true;return false};
-export const list=()=>kept;
+export const list=()=>kept,every=()=>about;

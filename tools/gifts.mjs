@@ -3,6 +3,15 @@ import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS} fro
 await S.ready;await MeshoptEncoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 // name: [file, 'h' or 'l' (what the size measures), meters, turn, triangles, texture, extra]
 const KIT={
+ ways:{wy_rust:['Rusty_Walkway_B',{way:.768,L:4.5},4500,512],wy_rust2:['Rusty_Industrial_Walkway',{way:.768,L:4.5},4500,512],wy_wood:['Old_Wooden_Bridge',{way:.33,L:4.6,at:.02,W:1.9,rail:1},3500,512],wy_arch:['Rustic_Wooden_Footbridge','l',4.6,0,2500,512]},
+ heights:{ht_watch:['Industrial_Watchtower','h',6.6,0,6000,512],ht_scaf:['Scaffold_Tower','h',5.2,0,6000,512],ht_frame:['150x150x200_cm_Rusty_metal_scaffolding','h',2.3,0,2500,512],ht_gantry:['Steel_Gantry_Truss','l',9,0,5000,512],ht_lift:['Sector_4_Industrial_Lift_Platform','l',3.6,0,6000,512],ht_shaft:['Industrial_Elevator_Mechanism','h',7,0,6000,512],ht_cage:['Rusted_Steel_Freight_Elevator_Cage','h',3,0,4500,512],ht_leaf:['industrial_sliding_door_leaf','h',3.2,0,3000,512]},
+ marki:{lmi_head:['Orthographic_turnaround_sheet_showing','h',20,0,9000,1024],lmi_gate:['Iron_Vein_Gateway','l',12,0,7000,512],lmi_maw:['Iron_Maw_Mine','l',12,0,7000,512]},
+ marko:{lmo_tower:['Rusty_Water_Tower','h',13,0,8000,512],lmo_tank:['Rusty_Water_Tank','h',5,0,5000,512]},
+ markt:{lmt_light:['lighthouse_game_asset','h',19,0,8000,1024]},
+ markr:{lmr_cross:['Roadside_Stone_Cross','h',6.5,0,4200,512],lmr_stele:['Circle_Cross_Stele_1','h',3,0,4500,512]},
+ marks:{lms_ring:['Segmented_Ring_Of_Steel_1','h',22,0,9000,1024],lms_dome:['Golden_Dome_Pavilion_with_Pigeons','l',9,0,8000,512]},
+ markc:{lmc_clock:['Victorian_Street_Clock','h',5.4,0,6000,512],lmc_char:['Charred_Tower_1','h',52,0,8000,512],lmc_spire:['The_Last_Spire_1','h',60,0,8000,512],lmc_brick:['Forgotten_Brickworks_1','l',20,0,8000,512],lmc_el:['Chicago_Elevated_Station','l',17,0,8000,512],lmc_church:['Church_Tower','h',30,0,8000,512],lmc_harbor:['model','h',17,0,8000,512]},
+ markp:{lmp_clock:['grandfather_clock_3d','h',4.1,0,7000,512]},
  steps:{st_rust:['Rusty_Staircase',{ax:2,hi:-.27,lo:.95,H:.66},5000,512],st_stone:['Stone_Stairs',{ax:0,hi:-.72,lo:.9,H:.865},2600,512],st_conc:['Concrete_Stairs_Model',{ax:2,hi:0,lo:.94,H:.75},1500,512],st_wood:['Ironbound_Timber_Steps',{ax:2,hi:-.47,lo:.9,H:.88},2600,512]},
  stalls:{st_blue:['medieval_market_stall_single_wooden','l',2.9,0,8500,512],st_red:['medieval_market_stall_single_wooden__1_','l',2.9,0,8500,512],st_striped:['Striped_Canopy_Market_Stall','l',3.1,0,8500,512],st_fish:['Timber_Fish_Market_Stall','l',3.2,0,8500,512]},
  rovers:{rv_dust:['Exploration_Rover','l',4.7,0,8000,512],rv_army:['Ironclad_Rover','l',4.8,0,8000,512],rv_truck:['Armored_Rover_at_Autumn_Outpost','l',4.8,0,8000,512],rv_blue:['Armored_Recon_Rover','l',4.2,0,8000,512]},
@@ -11,12 +20,14 @@ const KIT={
  statues:{sc_marble:['Three_Tier_Marble_Fountain','l',4.4,0,4500,512],sc_green:['Verdant_Cascade_Fountain','l',4.2,0,4500,512],sc_plain:['Fountain','l',4.2,0,4500,512],sc_ceres:['Ceres_With_Cornucopia','h',3.1,0,4500,512],sc_angel:['Geometric_Angel_Sculpture','h',3,0,4500,512],sc_monk:['Hooded_Supplicant','h',2.5,0,4500,512],sc_urns:['Two_Caryatid_Statues_Carrying_Urns','h',3,0,4500,512]}};
 const only=process.argv.slice(2);
 for(const kit in KIT){if(only.length&&!only.includes(kit))continue;const out=new Document(),scene=out.createScene(),buf=out.createBuffer();
- for(const k in KIT[kit]){const v=KIT[kit][k],st=kit==='steps',[file]=v,[tris,tex]=st?v.slice(2):v.slice(4),d=await io.read('/home/claude/in/m9/'+file+'.glb');
+ for(const k in KIT[kit]){const v=KIT[kit][k],st=typeof v[1]==='object',[file]=v,[tris,tex]=st?v.slice(2):v.slice(4),d=await io.read('/home/claude/in/m9/'+file+'.glb');
   // everything into one soup, in its own world
   const P=[],N=[],U=[],I=[];let base=0,img=null;for(const n of d.getRoot().listNodes()){const m=n.getMesh();if(!m)continue;const M=n.getWorldMatrix(),q=(a,w)=>{const[x,y,z]=a;return[M[0]*x+M[4]*y+M[8]*z+(w?M[12]:0),M[1]*x+M[5]*y+M[9]*z+(w?M[13]:0),M[2]*x+M[6]*y+M[10]*z+(w?M[14]:0)]};for(const p of m.listPrimitives()){const A=p.getAttribute('POSITION'),B=p.getAttribute('NORMAL'),C=p.getAttribute('TEXCOORD_0'),t=[];for(let i=0;i<A.getCount();i++){P.push(...q(A.getElement(i,t),1));N.push(...(B?q(B.getElement(i,t),0):[0,1,0]));if(C){C.getElement(i,t);U.push(t[0],t[1])}else U.push(0,0)}for(const i of p.getIndices().getArray())I.push(i+base);base+=A.getCount();img??=p.getMaterial()?.getBaseColorTexture()}}
   const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<P.length;i++){mn[i%3]=Math.min(mn[i%3],P[i]);mx[i%3]=Math.max(mx[i%3],P[i])}
   let idx=new Uint32Array(I);
-  if(st){// along x, climbing from 0 to 3 m, 1.5 m up, one tile wide; nothing of the landing
+  if(st&&v[1].way){// a span: x is along it, the deck sits at 1.5 m (or at `at`), and the rails are waist high
+    const{way,L,at:up=1.5,W:wide=1.5,rail=.95}=v[1],w=mx[0]-mn[0],h=mx[1]-mn[1],d=mx[2]-mn[2],cx=(mx[0]+mn[0])/2,cz=(mx[2]+mn[2])/2,dk=mn[1]+h*way,under=up>1?up/(h*way):rail/(h*(1-way));for(let i=0;i<P.length;i+=3){P[i]=(P[i]-cx)/w*L;P[i+2]=(P[i+2]-cz)/d*(wide+.12);P[i+1]=P[i+1]>dk?up+(P[i+1]-dk)/(h*(1-way))*rail:up+(P[i+1]-dk)*under}}
+  else if(st){// along x, climbing from 0 to 3 m, 1.5 m up, one tile wide; nothing of the landing
     const{ax,hi,lo,H}=v[1],o=ax?0:2,w=mx[o]-mn[o],c=(mx[o]+mn[o])/2,h=(mx[1]-mn[1])*H;for(let i=0;i<P.length/3;i++){const x=P[i*3],y=P[i*3+1],z=P[i*3+2],n=[N[i*3],N[i*3+1],N[i*3+2]],a=ax?z:x,b=ax?x:z;P[i*3]=(lo-a)/(lo-hi)*3;P[i*3+1]=(y-mn[1])/h*1.5;P[i*3+2]=(b-c)/w*1.5*(ax?1:-1);const nx=-(ax?n[2]:n[0]),nz=(ax?n[0]:n[2])*(ax?1:-1);N[i*3]=nx;N[i*3+1]=n[1];N[i*3+2]=nz}
     idx=idx.filter((_,i)=>{const j=i-i%3;return Math.min(P[idx[j]*3],P[idx[j+1]*3],P[idx[j+2]*3])<3.02});for(let i=0;i<P.length;i+=3){P[i]=Math.min(P[i],3.04)}}
   else{const s=v[1]==='h'?v[2]/(mx[1]-mn[1]):v[2]/Math.max(mx[0]-mn[0],mx[2]-mn[2]),cx=(mx[0]+mn[0])/2,cz=(mx[2]+mn[2])/2;for(let i=0;i<P.length;i+=3){P[i]=(P[i]-cx)*s;P[i+1]=(P[i+1]-mn[1])*s;P[i+2]=(P[i+2]-cz)*s}}

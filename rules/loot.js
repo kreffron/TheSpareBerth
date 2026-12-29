@@ -1,5 +1,5 @@
 // What people leave behind, and what’s in the cupboards. Everything here can be missed, and nothing here is needed.
-import {WEAPONS,ARMOR,PRICE} from './data.js';import {STIM,stimName,bagNote,isStim} from './stims.js';import {MOD,nameOf,what,isMod} from './mods.js';import {PLACES} from './places.js';import {floor} from './engine.js';import {armsOf,wearOf,seenTo,itemName,itemNote,isRare} from './items.js';
+import {WEAPONS,ARMOR,PRICE} from './data.js';import {STIM,stimName,bagNote,isStim} from './stims.js';import {MOD,nameOf,what,isMod} from './mods.js';import {PLACES} from './places.js';import {DECKS} from './decks.js';import {tell} from './kit.js';import {floor} from './engine.js';import {armsOf,wearOf,seenTo,itemName,itemNote,isRare} from './items.js';
 const pick=(r,l)=>l[Math.floor(r()*l.length)],tier=l=>l<6?0:l<12?1:l<17?2:3;
 // Things worth a little to somebody. [what, a word about it, marks]
 export const CURIO=[
@@ -48,6 +48,6 @@ const memo={};export function cupboards(place){if(memo[place])return memo[place]
   const rank=o=>['loot_chest','hard_case','sci_fi_storage_cabinet','hotel_wardrobe','Bedside_Locker'].indexOf(o.n)<0?9:0,h=o=>(o.x*73+o.y*151)%97,out=[];for(const o of [...l].sort((a,b)=>rank(a)-rank(b)||h(a)-h(b)))if(out.length<5&&!out.some(q=>Math.hypot(q.x-o.x,q.y-o.y)<4))out.push({id:`cup-${place}-${o.x}-${o.y}`,x:o.x,y:o.y,name:KIND[o.n],n:o.n});return memo[place]=out}
 function fill(S,r){const o=[];if(r()<.6)o.push(cash(S,r,6,20));if(r()<.5)o.push(curio(r));if(r()<.2)o.push(kit());if(r()<.22)o.push(charge(r));if(r()<.38)o.push(stim(S,r));if(r()<.09)o.push(mod(S,r));if(r()<.16)o.push(plain(S,r,['raider','trooper','thug','mender'][Math.floor(r()*4)]));if(r()<.035)o.push(gear(S,r));if(!o.length)o.push(curio(r));return o}
 async function search($,name,box){if(!box.items.length)return $.ui.note?.('It’s empty');if($.ui.loot)await $.ui.loot(name,box);else for(const i of box.items.splice(0))take($,i);await $.ui.refresh?.()}
-export function spots($,place,p){const S=$.S;for(const q of S.left?.[place]||[])p(q.id,q.x,q.y,q.name+(q.items.length?'':' (empty)'),$=>search($,q.name,q));if(!$.has('dockdone'))return;
+export function spots($,place,p){const S=$.S;for(const q of S.left?.[place]||[])p(q.id,q.x,q.y,q.name+(q.items.length?'':' (empty)'),$=>search($,q.name,q));const D=DECKS[place];if(D){const id='up-'+place,o=S.cups?.[id];p(id,D[0],D[1],D[2]+(o&&!o.length?' (empty)':''),async $=>{const C=S.cups||={};if(!C[id])await tell($,D[4]);const box={items:C[id]??=[...fill(S,$.r),stim(S,$.r)]};await search($,D[2],box);C[id]=box.items})}if(!$.has('dockdone'))return;
   for(const c of cupboards(place)){const o=S.cups?.[c.id];p(c.id,c.x,c.y,c.name+(o&&!o.length?' (empty)':''),async $=>{const C=S.cups||={};const box={items:C[c.id]??=fill(S,$.r)};await search($,c.name,box);C[c.id]=box.items})}}
 export {KIND,LIST};

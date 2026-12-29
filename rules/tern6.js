@@ -4,6 +4,31 @@ import {T} from './tern.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 T.cast({marit:['Marit Holm','marit'],pris1:['A marine, tied to a stove','ensign'],pris2:['Another marine','recruit'],dora:['Dora, who says it’s a sponge','ane'],lotte2:['Lotte','lotte'],smoke:['Captain Pike, of the Smoke','pike'],smith2:['A boy with a lantern','nils']});
+// ---------- something’s moved in ----------
+T.side('warmend','The Warm End',['tn-dive'],[
+ {f:'wm-1',at:['strand',25,13,'A rope, with nothing on the end of it'],who:[['pip',24,13,1.6]],text:'Something\'s been biting through Pipaluk\'s ropes. She doesn\'t mind the ropes. She minds about whoever\'s on them.',run:async $=>{await tell($,`pip: That's the third this week. It's not worn. Look at it. That's been bitten.
+   It's as thick as your wrist. It's come off as clean as a carrot.
+   pip: It was all right while the pipe was cold. Now it's running again, and there's a warm end, and something's moved into it.
+   ${crew($,'neve')?'neve: What sort of something?\n   ':''}pip: I didn't stop to ask. I gave it eleven tugs.`)}},
+ {f:'wm-2',at:['seabed',24,4,'A side pipe. It\'s warm'],text:$=>f($,'wm-left')?'You left the things in the pipe alone, and moved the rope. Pipaluk\'s put up a sign. Nobody\'s sure who it\'s for.':'The things in the warm end of the pipe have gone somewhere deeper. You left the eggs where they were.',run:async $=>{await tell($,`It's the only warm place on the whole of the seabed. You can feel it through the glove.
+   There's a heap of rope in there, all chewed up small, and pressed down in the middle. You've seen hens do that.
+   ${crew($,'cass')?'cass: Sir. I think that we\'re standing on somebody\'s doorstep.\n   ':''}Something unfolds. It's got more legs than it needs, and there's a hook on the end of every one.`);
+   const won=await $.fight([['stalker',21,5,'Pipe Claw 1','reaper'],['stalker',26,2,'Pipe Claw 2','reaper'],['stalker',19,8,'Pipe Claw 3','reaper'],['stalker',27,8,'Pipe Claw 4','reaper']],{scale:.9,way:{q:'They\'ve stopped between you and the pipe. They aren\'t coming any nearer.',text:'Put your lamp down. Go backward, slowly, and don\'t look at the heap.',skill:'survival',dc:15,win:'You go back one step at a time. When you\'re about ten yards off, the biggest one picks up the lamp. She carries it in, and puts it down in the middle of the rope, where it\'s warm.',lose:'You go back one step. There\'s one behind you.'}});
+   if(!won){$.rest(true);await tell($,`You come up a good deal faster than you went down. Pipaluk's got hold of you by the collar.
+     pip: That was no tugs at all.`)}
+   await tell($,`There are six of them, in the rope. They're round, and gray, and about as big as a loaf. One of them's got a crack in it, and there's a very small hook coming out of the crack.
+   It gets hold of your finger. It isn't hard.`);
+   await choose($,'You\'ve got a pry bar. It\'d take about a minute.',{leave:['Give it its hook back. Go and move the rope.',`It takes the two of you most of the afternoon to shift the line forty yards to the left.
+     ${crew($,'juno')?'juno: They only want somewhere warm. I\'ve bitten people for less.':'Nothing follows you. You can see the lamp, from there, going very slowly up and down.'}`,{set:'wm-left',like:['neve',2]}],
+     seal:['Shut the valve on this end. They\'ll go and look for somewhere else.',`It takes a while to go cold. They come out one at a time. The big one's got the whole heap in her arms, and she goes off down the slope with it, into the dark, without once looking round.
+     Skerry gets a bit more heat, that night. About a kettle each.`,{set:'wm-seal'}]});$.pay(60)}},
+ {f:'wm-3',at:['strand',25,13,'Pipaluk, with a new rope'],who:[['pip',24,13,1.6]],run:async $=>{await tell($,f($,'wm-left')?`pip: So you moved the hole.
+   You say it seemed simpler than moving them.
+   pip: It took me two days to cut that hole.
+   She thinks about it. She goes and gets her saw.
+   pip: Six, you said? My gran would've liked that. She always said it was too quiet down there.`:`pip: No bites. Three days, and there's no bites.
+   She pulls up the rope, and looks at the end of it, and lets it down again.
+   pip: I keep on looking, though. You get used to somebody.`);$.pay(40)}}]);
 // ---------- waiting for spring ----------
 T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
  {f:'sp-1',at:['larder',17,9,'A door at the back, with a wreath on it'],who:[['solveig',17,10,3]],text:'You can\'t dig a grave in forty feet of ice. So Tern\'s dead are kept at the back of the Store until there\'s a thaw. There hasn\'t been one for forty years.',run:async $=>{await tell($,`There's frost on the hinges. It's quiet in there, and there's a chair.

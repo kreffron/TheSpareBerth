@@ -2210,7 +2210,12 @@ export const PLACES={
   space:{name:'The lanes',style:'space',grid:['..','..']},
 };
 // Raised ground: rise:[[x0,y0,x1,y1,meters],…]. Steps of half a meter can be walked up; anything more is a ledge.
-for(const id in PLACES){const p=PLACES[id];p.id=id;p.props=[];p.map=p.style==='bay'?p.grid:p.grid.map((row,y)=>[...row].map((c,x)=>{const k=KEY[c];if(!k)return c===' '?'#':c;if(k[1])p.props.push({n:k[1],c,x,y,r:k[2],s:k[3]});return k[0]}).join(''));if(p.rise){const u=p.map.map(r=>new Array(r.length).fill(0));for(const[x0,y0,x1,y1,h]of p.rise)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)u[y][x]=/[.oP^]/.test(p.map[y][x])?h:0;p.map.ups=u;u.soft=!!p.soft}}
+// Walkways on legs: [x, y, 'e' or 's', how many squares across the top, what it's made of]. Two squares of stairs at each end.
+// tools/ways.mjs picks the spots: nobody stands, talks or fights there, and there's always another way round.
+export const WAYS={town:[[29,3,'e',8]],works:[[24,25,'e',8]],flats:[[38,31,'e',8]],kestrel:[[27,25,'e',8]],gallery:[[24,19,'e',8]],deep:[[26,7,'s',8]],floor:[[11,18,'e',8]],
+  skin:[[37,16,'e',8]],strand:[[43,15,'e',8,'wood']],skerry:[[40,27,'s',8,'wood']],loop:[[50,13,'s',8]],river:[[43,25,'e',8]],pier:[[8,6,'e',8]]};
+export const along=([x,y,d,n])=>Array.from({length:n+4},(_,i)=>[x+(d==='e'?i:0),y+(d==='s'?i:0),i===0||i===n+3?.5:i===1||i===n+2?1:1.5]);
+for(const id in PLACES){const p=PLACES[id];p.id=id;p.props=[];p.map=p.style==='bay'?p.grid:p.grid.map((row,y)=>[...row].map((c,x)=>{const k=KEY[c];if(!k)return c===' '?'#':c;if(k[1])p.props.push({n:k[1],c,x,y,r:k[2],s:k[3]});return k[0]}).join(''));if(p.rise||WAYS[id]){const u=p.map.map(r=>new Array(r.length).fill(0));for(const[x0,y0,x1,y1,h]of p.rise||[])for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)u[y][x]=/[.oP^]/.test(p.map[y][x])?h:0;p.map.ups=u;u.soft=!p.rise||!!p.soft;if(WAYS[id]){u.base=u.map(r=>[...r]);for(const w of WAYS[id])for(const[x,y,h]of along(w))u[y][x]=h}}}
 // Things in the scenery that go off when shot
 for(const id in PLACES){const p=PLACES[id];p.barrels=[];p.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(p.style==='bay'?c==='o'&&(x*7+y*13)%10>5&&(x*7+y*13)%10<8:c==='n'||c==='b')p.barrels.push({x,y,cold:c==='b'})}))}
 export const voidAt=(p,x,y)=>(p.grid[y]?.[x]??' ')===' ';
