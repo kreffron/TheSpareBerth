@@ -3,7 +3,7 @@ export const FOLK={amal:['Amal','amal']};
 export const ROWS=[
   [['amal','Too much salt.'],['dov','It’s the same salt.'],['amal','Then it’s been too much for thirty-one years.'],['dov','And yet your bowl is empty.'],['amal','Somebody had to hide the evidence.']],
   [['dov','She’ll tell you it’s her mother’s recipe.'],['amal','It is my mother’s recipe.'],['dov','My mother made it too.'],['amal','Your mother made it after she ate at my mother’s.'],['','He opens his mouth, and finds nothing in it.']],
-  [['amal','Eleven bowls on credit today.'],['dov','Nine.'],['amal','Eleven. I count. He feels.'],['dov','She put an egg in Bram’s and thought nobody saw.'],['amal','That was a mistake. I was aiming for yours.']],
+  [['amal','Fourteen bowls on credit today.'],['dov','Twelve.'],['amal','Fourteen. I count. He feels.'],['dov','She put an egg in Bram’s and thought nobody saw.'],['amal','That was a mistake. I was aiming for yours.']],
   [['','She takes the cloth off his shoulder, folds it properly, and puts it back.'],['dov','It was fine.'],['amal','It was a disgrace.'],['','He leaves it exactly the way she folded it.']],
   [['amal','Sit down. You’ve been on that knee since five.'],['dov','What knee?'],['amal','The one you’re standing on like a heron.'],['dov','I’ll sit when you sit.'],['amal','Then we’ll both die standing up, and who’ll do the lentils?']],
   [['dov','She closed early once. Once! For our anniversary.'],['amal','He forgot our anniversary. I closed early to shout at him.'],['dov','It was a lovely evening.'],['amal','…It was a lovely evening.']]];

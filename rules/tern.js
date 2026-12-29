@@ -209,7 +209,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
    una: It's Tuesday. It's the open meeting. Anybody can speak, and nobody can speak twice, and I speak last, because I'm old, and I like it. Who's got something?
    hall2: The goat —
    una: Not the goat.`);
-  await tell($,`She's seventy, and very straight. She's got a face like a good axe. She's seen you. She saw you before you'd got the door open.
+  await tell($,`She's seventy, and straight. She's got a face like a good axe. She's seen you. She saw you before you'd got the door open.
    una: We've got guests. Guests can speak. It's only manners.`);
   await choose($,'Three hundred people turn round. It makes a noise like the sea.',{letter:['"You were sent a letter from Earth. I\'ve got the other three parts."',`una: I was. I didn\'t care for it.
      una: It was addressed to "The Governor". We haven't got one of those. I had it for a week, and then it was gone. Somebody'd been in my kitchen. They'd wiped their feet.`,{set:'tn-asked'}],
@@ -217,13 +217,13 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
      una: You're welcome. We'd too much.
      una: You'll be the ones about the letter. I had it for a week. Then somebody had it out of my kitchen. They'd wiped their feet.`,{set:'tn-thanks',like:['cass',1]}],
     hungry:['"There isn\'t any food. Is there?"',`You could hear snow land. Somebody\'s chair creaks, and stops.
-     una: I'm going to say that I didn't hear that. I'm seventy. I miss things.
+     una: I'm going to say I didn't hear that. I'm seventy. I miss things.
      una: You came about a letter. It was stolen. That's all I know, and it's more than you'd have got from me if you hadn't been rude.`,{set:'tn-rude2'}]});
   await tell($,`rask: I know where it is, Una.
-   He's been leaning on the wall. He comes off it as if he were getting out of a bath. He's forty-five, and handsome, and he looks as though he's sorry for everybody and means it.
+   He's been leaning on the wall. He comes off it. He's forty-five, and handsome, and he looks as though he's sorry for everybody and means it.
    rask: Aksel Rask. Landfall. I grew up two doors down from here. My mother's lamp was the green one.
    rask: I've got it. I'll give it to them. I'll read it to them. It says what I've been telling you all for three winters. Nobody's coming.`);
-  await tell($,`rask: Earth isn't coming, and the Protectorate isn't, unless it's to take something. There are eleven worlds the same as us. If we stood together, nobody'd ever send us a bond man again. I'm not asking for much. I'm asking for a hundred and fifty hands.
+  await tell($,`rask: Earth isn't coming, and the Protectorate isn't, unless it's to take something. There are six worlds the same as us. If we stood together, nobody'd ever send us a bond man again. I'm not asking for much. I'm asking for a hundred and fifty hands.
    una: To hold what?
    rask: You know what, Una.
    una: I like to hear people say it.`);
@@ -258,7 +258,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       magnus: They came out ever so well. That's what's so awful. I was proud of them.
       He gets up. It takes him two goes. "I'll do it," he says. "I'd sooner that it was me."`,{set:'tn-told',like:['cass',1]}],
       keep:['"I\'ll keep it. For now. While we find out why."',`magnus: Thank you. Oh, thank you.
-      It's a bit like watching somebody put a sack down. And then you see that you're the one who\'s got the sack.
+      It's a bit like watching somebody put a sack down. And then you see you're the one who\'s got the sack.
       juno: I hope you know what you're doing.`,{set:'tn-kept'}],
       una:['"Does Una know?"',`magnus: She's never asked. She said, "Are you quite finished, Magnus?" And I said not quite. And she looked at me. And she's asked me every week, the very same way, and she's never once come down.
       magnus: I think that's a yes. I think that's what a yes looks like, here.`,{set:'tn-una-knows'}]});

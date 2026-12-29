@@ -46,14 +46,14 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
  {f:'wi-ros',at:['plague',22,2,'The captain, asleep on her feet'],who:[['ros',23,3,-1.4]],run:async $=>{await tell($,`ros: You came in.
     She hasn't got a mask on. She's about thirty-five, and she's gray, and it isn't illness. She's got one hand on the wheel, and somebody's tied it there with a scarf.
     ros: Nobody's come in. They send us a very nice message, and then they back away. Tovar. Rosalind. I'm sorry about the smell.`);
-   await choose($,'There\'s a book on the chart table. It\'s old. It\'s the oldest thing that you\'ve ever seen aboard a ship. It\'s in a plastic bag.',{bread:['Give her the bread.',`She looks at it. She breaks it in two. She breaks it in two again. She goes on, very carefully, until there are about forty bits. She puts them all in her pocket.
+   await choose($,'There\'s a book on the chart table. It\'s old. It\'s the oldest thing that you\'ve ever seen aboard a ship. It\'s in a plastic bag.',{bread:['Give her the bread.',`She looks at it. She breaks it in two. She breaks it in two again. She goes on, carefully, until there are about forty bits. She puts them all in her pocket.
       ros: For the little ones.
       There's a crumb on her sleeve. She eats that.`,{like:['moru',1]}],
      book:['"What\'s the book?"',`ros: Family thing. It's off the *Amity*. My great-great… There's about eight greats. She was the captain. She didn't come home.
       ros: It's got the last day in it. I read it, when I can't sleep. I always hope it'll be different.`,{set:'wi-amity'}]})}},
  {f:'wi-sick',at:['plague',5,7,'Ninety people, on ninety blankets'],run:async $=>{await tell($,`They're not coughing. That's what you notice. They're gray, right round the mouth, and they're cold, and they're slow. They look like people who've been underwater.
     juno: I've seen this.
-    juno: I've seen this. It's not a sickness. It's bad air. You get it in a shaft, when the scrubber's gone. We called it "going to the seaside".`);await choose($,'There\'s a little boy, holding somebody\'s boot. He says that it\'s his dad\'s, and that his dad\'s only resting.',{sit:['Sit down by him. "What\'s he resting from?"',`He thinks about it. "Being brave," he says.
+    juno: I've seen this. It's not a sickness. It's bad air. You get it in a shaft, when the scrubber's gone. We called it "going to the seaside".`);await choose($,'There\'s a little boy, holding somebody\'s boot. He says it\'s his dad\'s, and that his dad\'s only resting.',{sit:['Sit down by him. "What\'s he resting from?"',`He thinks about it. "Being brave," he says.
       You stay for a bit. You try on the boot.`,{like:['moru',1]}],check:['Check the pattern. Who\'s ill, and where do they sleep?','',{skill:'medicine',dc:20,win:`It isn't families. It isn't friends. It's a row. It's everybody who sleeps on the left-hand side, under the same white pipe.`,lose:`You draw a map of it. It doesn't look like anything. It looks a bit like a row.`,won:'wi-row',like:['tomas',1]}]})}},
  {f:'wi-filter',at:['plague',13,12,'A lovely white box, with the end of a ribbon on it'],run:async $=>{await tell($,`It's an air filter, brand new. PROTECTORATE RELIEF, SECUNDA. WITH GOOD WISHES.
     tomas: That's not ours. We'd never… Give me the light. Oh, no. Oh, you silly people. That isn't charcoal. It's painted sand.
@@ -79,12 +79,12 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
     box:['Put the box on the bed. Open it.',`It runs out all over the clean sheet. It's gray, and it's fine, and it gets into the creases of her hand.
      vance: That's… No. We tested those. *I* tested those. I tested the one.`],
     row:['"Look at who\'s got it. Look where they sleep."',`She looks. She's a very good doctor. It takes her about as long as it takes to turn her head.
-     vance: Left side. Left side. Left… They were on the left side at Secunda. All fifty-six. I moved the others to the right. I thought that I'd saved them.`,{if:f($,'wi-row'),set:'gr-row',like:['cass',1]}]});
-  await tell($,`vance: I put those in. At Secunda. I thought that they'd help.
-   She's very still. It's like watching a building decide.
+     vance: Left side. Left side. Left… They were on the left side at Secunda. All fifty-six. I moved the others to the right. I thought I'd saved them.`,{if:f($,'wi-row'),set:'gr-row',like:['cass',1]}]});
+  await tell($,`vance: I put those in. At Secunda. I thought they'd help.
+   She's still. It's like watching a building decide.
    fintan: I walked out of a t-tent, once. On Pell. There were thirty men in it. I'd gone to get some air.
    fintan: You can have the next bed, if you want. We don't ask. But I c-could really do with somebody who can count.
-   She takes off her coat. It takes a while. It's as though she'd forgotten how it came undone.
+   She takes off her coat. It takes a while. 
    vance: Where do you keep your scrubbers?
    fintan: In the b-basement. Nobody goes. There's a card.`);$.set('vance-stay')}},
 {f:'br-under',goal:'The island\'s air comes up from somewhere under the Scriptorium. There\'s a stair behind a bookcase, and a card that says "Please ask Moru".',parts:[
@@ -95,7 +95,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    There's a name scratched on one, down low, where a child would. ANYA. And under that, HELLO.
    juno: This is her. This is the first one. This is the ship that answered.
    cass: We did a play about it. I was the airlock.`)},
- {f:'un-door',at:['undercroft',17,10,'Where a door used to be'],run:async $=>tell($,`It's an airlock. The frame's there, and the wheels, and the little window. It hasn't got a door. It's been taken off, very neatly, at the hinge.
+ {f:'un-door',at:['undercroft',17,10,'Where a door used to be'],run:async $=>tell($,`It's an airlock. The frame's there, and the wheels, and the little window. It hasn't got a door. It's been taken off, neatly, at the hinge.
    There's a hinge as thick as your body. You've seen the other half of it.
    neve: That's the Door. That's the one that she sits in. She took it off, and she carried it up there, and she…
    There are marks on the frame. They're on the outside. They're all at about the same height. They're the marks that you'd make with a wrench, if you were knocking.`)}],run:async $=>{
@@ -133,7 +133,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
   const late=f($,'br-fork-ship');if(late)$.set('br-hives');await tell($,late&&`Fintan's at the bottom of the stair. He's sitting against the wall with a wrench. He'd come down to make a start.
    fintan: I got t-two bolts out. I'd like that put on my stone.
    His lips are gray. Juno gets him over her shoulder, and he apologizes to her all the way up.
-   There's a boy with a message, too. It's from Brother Cuddy. It says that two of the hives have stopped humming.`,`They're gray, all the way through. They're furred, like the inside of a kettle. There's forty yards of it, and it's moving.
+   There's a boy with a message, too. It's from Brother Cuddy. It says that two of the hives have stopped humming.`,`They're gray, all the way through. They're furred. There's forty yards of it, and it's moving.
    tomas: It's the sand. It's been getting into the bearings. The poor old thing's been trying to cough for nine days, and it's… Everybody get back.
    It isn't angry. It's a machine that cleans the air, and it's been told that the air's dirty. And *you're* what's breathing it.`);
   await battle($,[['walker',14,3,'The Lung'],['drone',8,10,'Duct Drone 1'],['drone',21,7,'Duct Drone 2'],['burner',16,11,'Furnace Hand 1'],['stalker',19,10,'Scrubber Arm 1'],['stalker',12,10,'Scrubber Arm 2']],{scale:.85,goal:{type:'touch',points:[[5,3,'Fresh-air valve'],[7,10,'Main damper'],[22,10,'Dust gate']],rounds:9,text:'Open the old valves before the whole island goes gray.'}},`moru!: I have got you. I am standing on it. It is a little bit cross.
@@ -150,7 +150,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    aber: I've a murmur!
    pilar: *My* legs don't go. They can have half of my bed. I'm only using the top.`);
   await choose($,'It gets a laugh. It isn\'t a very big one. Everybody\'s doing the sum. You can see their lips.',{land:['"Land them here. All of them. Tonight, on the tide."',`moru!: Yes.
-     It's just the one word. It's like somebody putting down a plate.
+     It's just the one word. 
      ita: Hands, then. Who's for…
      Nobody's put a hand up. There's a horrible noise coming from the Long Ward. It's beds. They've gone to push them together. They haven't waited to be asked.
      ita: Is that a yes?
@@ -167,7 +167,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    ita: I want everything that's got wheels.`);$.set(...(f($,'me-swap')?['me-land']:[]))}});
 B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand. You run.`],goal:'The tide\'s going out. Get the causeway ready before the Second Wind comes down.',parts:[
  {f:'cw-lamps',at:['causeway',8,5,'Lamps, all the way across'],who:[['cuddy',9,4,.6]],run:async $=>tell($,`cuddy: One every ten yards. If you can't see the next one, then stop, and shout. There's a hole out there that had a horse.
-   He's got two hundred jam jars. There's a candle in every one. By the time that it's dark, there's a string of little lights going out over the wet sand until you can't tell which are lights, and which are stars.`)},
+   He's got two hundred jam jars. There's a candle in every one. By the time it's dark, there's a string of little lights going out over the wet sand until you can't tell which are lights, and which are stars.`)},
  {f:'cw-carts',at:['stair',12,15,'Everything with wheels'],who:[['pilar',14,15,-1.4],['aber',15,15,-1.4]],run:async $=>{await tell($,`They've brought trolleys, and wheelbarrows, and a pram, and a thing that Brother Fintan insists is a bus.
     pilar: I'm in charge of transport. Nobody else has got wheels.
     She's nineteen. She's got a wheelchair, and she's bolted a rocket to it.

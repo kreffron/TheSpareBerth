@@ -30,11 +30,11 @@ B.side('bigbook','One Line Each',['br-mother','fu-ward'],[
      ledger!: How is she getting on?
      "She's got a bud."
      ledger!: I shall put them both.`)}}]},
- {f:'bb-3',at:['library',5,11,'Ledger, with the pen, not writing'],wait:$=>f($,'bb-2'),who:[['nov',6,11,-1.4],['ita',4,9,.6]],text:$=>f($,'bb-self')?'"Ledger. Counted them. Stayed." It\'s in the Book. He goes and looks at it when he thinks that nobody\'s about.':f($,'bb-you')?'Ledger let you write his line. He hasn\'t told anybody what it says. He\'s told everybody that there\'s one.':'Ledger\'s left his line blank. He says that he isn\'t finished.',run:async $=>{await tell($,`ledger!: I came in through the Door.
+ {f:'bb-3',at:['library',5,11,'Ledger, with the pen, not writing'],wait:$=>f($,'bb-2'),who:[['nov',6,11,-1.4],['ita',4,9,.6]],text:$=>f($,'bb-self')?'"Ledger. Counted them. Stayed." It\'s in the Book. He goes and looks at it when he thinks that nobody\'s about.':f($,'bb-you')?'Ledger let you write his line. He hasn\'t told anybody what it says. He\'s told everybody that there\'s one.':'Ledger\'s left his line blank. He says he isn\'t finished.',run:async $=>{await tell($,`ledger!: I came in through the Door.
    nov: So you did.
    ledger!: Then I ought to have… Is it only for people who are ill?
    ita: It's for whoever came in.
-   ledger!: I am not sure that I count. I do not know if there is anybody in here, Mother. I have looked. There is a good deal of filing.
+   ledger!: I am not sure I count. I do not know if there is anybody in here, Mother. I have looked. There is a good deal of filing.
    ita: I'll tell you a thing. I've sat where you're sitting, and I've looked, and some days I couldn't find anybody either. I went and did the washing-up. It turned out that she was in there.
    She gives him the pen.`);
    await choose($,'He\'s holding it over the page. He\'s never needed more than a second for anything.',{self:['"What would you put, if it were somebody else?"',`He writes it. It takes him the whole of a minute.
@@ -48,7 +48,7 @@ B.side('bigbook','One Line Each',['br-mother','fu-ward'],[
      He leaves a gap. It's exactly the right size.`,{set:'bb-wait',like:['ledger',3]}]});$.pay(40)}}]);
 // ---------- two more of the forty ----------
 B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
- {f:'fo2-1',at:['wards',28,3,'Two people in one bed, with red hair'],who:[['k11',27,4,.6],['k30',29,4,-.6]],text:'Two more of Batch Forty have turned up on the Long Ward. They walked here. They\'d heard that there was a door.',run:async $=>{await tell($,`They're sitting up, back to back. They've got a blanket round them both. It's how you'd sit if you'd never been able to see behind you.
+ {f:'fo2-1',at:['wards',28,3,'Two people in one bed, with red hair'],who:[['k11',27,4,.6],['k30',29,4,-.6]],text:'Two more of Batch Forty have turned up on the Long Ward. They walked here. They\'d heard there was a door.',run:async $=>{await tell($,`They're sitting up, back to back. They've got a blanket round them both. It's how you'd sit if you'd never been able to see behind you.
    Neve's stopped in the doorway.
    neve!: …Eleven?
    k11: Forty. You got tall.
@@ -69,7 +69,7 @@ B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
    hunt: I've only come for the pair. But I'd get a bonus for three.
    She turns the dial. It doesn't make any noise. Neve sits down, quite slowly.
    neve!: I can't… Captain, I can't feel my…`);
-   await choose($,'She hasn\'t looked at you. You don\'t think that you\'ve come up on the dial.',{box:['Throw something at the box.','',{skill:'athletics',dc:21,win:`It's a small bell, off somebody's grave. It gets her right on the knuckles.
+   await choose($,'She hasn\'t looked at you. You don\'t think you\'ve come up on the dial.',{box:['Throw something at the box.','',{skill:'athletics',dc:21,win:`It's a small bell, off somebody's grave. It gets her right on the knuckles.
      hunt: Ow! That's government property!
      It's going round and round, in the grass, and it's making a noise like a wasp.`,lose:`You miss. But she's looked round. And there's a nun behind her, with a spade.`,won:'fo2-box'}],
      sing:['"Neve. The crab song."',`It's the most annoying song in the world. You start it. You're not a good singer.
@@ -94,13 +94,15 @@ B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
 // ---------- a prince’s name ----------
 B.side('name','What They Called Him',['br-sable'],[
  {f:'nm-1',at:['cloister',15,2,'A great many trunks, and a lord'],who:[['envoy',15,1,0],['oren',17,2,-.6]],text:'The House of Annath has sent for its prince. It would like him back. It would like his sister to have died at sea.',run:async $=>{await tell($,`envoy: Prince Caldis. The House sends its relief.
-   caldis!: Vessin. I didn't know that they'd let you out without a grown-up.
-   envoy: Your father's ill. The seat's empty. You'll be forgiven the cards. You'll be forgiven the, ah. The company.
+   caldis!: Vessin. I didn't know they'd let you out without a grown-up.
+   envoy: Your father's ill. The seat's empty. You'll be forgiven the cards. You'll be forgiven the, ah. The company.${$.any('nc-dry','nc-write','nc-here')?`
+   caldis: I was told that I was dead.
+   envoy: Yes. That can be put right.`:''}
    He looks at Juno. She's eating a carrot.
    envoy: There's only one difficulty. The Lady Ilune has been… There's a great deal of blood on her gloves. It would be so much simpler if she'd been lost at sea. There's a paper. It only needs one name.
    caldis!: Mine.
    envoy: Yours.`);
-   await choose($,'He\'s holding the paper by the corner. It\'s very good paper. All of the worst things have been.',{burn:['"Would you like a match?"',`caldis!: Not yet. Isn't that odd? I've waited for this for twenty years. I'd always thought that I'd say something devastating.
+   await choose($,'He\'s holding the paper by the corner. It\'s very good paper. All of the worst things have been.',{burn:['"Would you like a match?"',`caldis!: Not yet. Isn't that odd? I've waited for this for twenty years. I'd always thought I'd say something devastating.
      caldis!: I believe that I'd like to go and ask her.`,{like:['caldis',2]}],
      power:['"What could you do, with that seat?"',`caldis!: Oh, everything. There are forty ships. They've never been lent to anyone.
      He's gone rather quiet.
@@ -119,7 +121,7 @@ B.side('name','What They Called Him',['br-sable'],[
    await choose($,'He isn\'t asking what to do. He\'d like to know who he\'ll be coming back to.',{no:['"You\'ve already got a name. It\'s on the rota."',`caldis!: So I have.
      He writes something. He gives it back. It takes Lord Vessin a moment.
      envoy: This says "Caldis. *Washing-up*."
-     caldis!: Yes. I'm afraid that I'm otherwise engaged.`,{set:'nm-none',like:['caldis',4]}],
+     caldis!: Yes. I'm afraid I'm otherwise engaged.`,{set:'nm-none',like:['caldis',4]}],
      claim:['"Take the ships. Tear up the paper."',`caldis!: Can one do that?
      He sits down on a trunk. He does it as if it were a throne. All at once, it is.
      caldis!: I am Caldis Vo Annath, forty-first of the name. My sister is indisposed. She'll be having an egg. And I'd like my fleet, Vessin, if it isn't too much trouble. I've some people to move.
@@ -143,7 +145,7 @@ B.side('weep','Saint Brendan Has Something in His Eye',['br-full'],[
    cuddy: He started on Thursday. I said, "What's up with you?" There's four hundred on the stair already. They've brought jars.
    pilg: It'll do my knee. I've come from Pell.
    tomas: It's on the left. It's only on the left.
-   He says it very quietly, and only to you.`)}},
+   He says it quietly, and only to you.`)}},
  {f:'we2-2',at:['stones',16,9,'Behind Saint Brendan'],text:'It\'s a pipe. It\'s a hundred and fifty years old, and it runs up through his foot. It comes from the only clean spring on the island that nobody knew was there.',run:async $=>{await tell($,`His heel's cracked. There's a pipe in it.
    juno: It's a leak.
    tomas: It's a very old leak. That's ship's pipe. It's off one of the boats. It must go down to…`);
@@ -152,7 +154,7 @@ B.side('weep','Saint Brendan Has Something in His Eye',['br-full'],[
      tomas: I'm all right! It's delicious!`,won:'we2-dug'}],
      fix:['"Can you stop it?"',`tomas: With a cork.
      He's got one. He's looking at it. He doesn't seem to want to use it.`]})}},
- {f:'we2-3',at:['stones',9,6,'Mother Ita, with a jar'],who:[['ita',9,7,1.2],['pilg',11,7,-1.2],['cuddy',7,6,1]],text:$=>f($,'we2-told')?'Mother Ita told them that it was a pipe. Nobody went home. They\'d got a well to dig out, and it wanted a lot of people with bad knees.':f($,'we2-quiet')?'You left it to Mother Ita. She told them on Sunday, in her own way. She said that she\'d been given a leak, and that she\'d never been so grateful for anything.':'Brother Cuddy told them. He was so excited about the spring that he forgot that it was meant to be bad news.',run:async $=>{await tell($,`ita: Well? You've got a face on you like a man with a cork.
+ {f:'we2-3',at:['stones',9,6,'Mother Ita, with a jar'],who:[['ita',9,7,1.2],['pilg',11,7,-1.2],['cuddy',7,6,1]],text:$=>f($,'we2-told')?'Mother Ita told them it was a pipe. Nobody went home. They\'d got a well to dig out, and it wanted a lot of people with bad knees.':f($,'we2-quiet')?'You left it to Mother Ita. She told them on Sunday, in her own way. She said she\'d been given a leak, and that she\'d never been so grateful for anything.':'Brother Cuddy told them. He was so excited about the spring that he forgot that it was meant to be bad news.',run:async $=>{await tell($,`ita: Well? You've got a face on you like a man with a cork.
    You tell her.
    ita: A pipe.
    ita: Oh, thank God. I've eleven hundred people drinking boiled sea. I've been on my knees about it since August.
@@ -164,7 +166,7 @@ B.side('weep','Saint Brendan Has Something in His Eye',['br-full'],[
      pilg: Has anyone got a shovel?`,{set:'we2-told',like:['tomas',2]}],
      quiet:['"It\'s your saint, Mother. You\'ll know."',`ita: I'll tell them on Sunday. I'd like to get the words right. I've never had to say thank you for a leak.`,{set:'we2-quiet',like:['moru',2]}],
      cuddy:['Look at Brother Cuddy. He\'s bursting.',`cuddy: There's a SPRING! There's a spring, and it's under the NETTLES!
-     They've all gone. They've gone down the hill, with their jars, like children out of school.`,{set:'we2-cud',like:['cass',1]}]});
+     They've all gone. They've gone down the hill, with their jars.`,{set:'we2-cud',like:['cass',1]}]});
    await tell($,`She holds her jar up. The light comes through it. She has some.
    ita: It tastes of foot.`);$.pay(70);$.find()}}]);
 // ---------- a ship that ought to fly ----------
@@ -179,7 +181,7 @@ B.side('second','A Second Wind',['br-beds'],[
    ros: …"Reyhani, on Couplings"? I've got that in the bathroom.`);
    await choose($,'He\'s gone pink, right up to the ears.',{big:['"What would it take?"',`tomas: Three things. I could write you a list. One of them's impossible.`,{like:['tomas',3]}],
      why:['"Where would she go?"',`ros: Wherever they won't open the door. There's always somewhere.`,{like:['tomas',2]}]})}},
- {f:'sw-2',goal:'Tomas needs three things for the Second Wind. One of them\'s impossible.',need:3,text:'You\'ve got a ring, a spring and a great deal of string. Tomas says that it\'s the best workshop he\'s ever had.',parts:[
+ {f:'sw-2',goal:'Tomas needs three things for the Second Wind. One of them\'s impossible.',need:3,text:'You\'ve got a ring, a spring and a great deal of string. Tomas says it\'s the best workshop he\'s ever had.',parts:[
   {f:'sw-a',at:['causeway',21,8,'Something ring-shaped, in the sand'],run:async $=>{await tell($,`It's a lane ring, off a ship that never got any further than this. It weighs as much as a horse.`);await choose($,'The tide\'s about nine minutes away.',{moru:['"Moru?"',`moru!: Yes.
       She puts it on. She walks home.`,{like:['moru',1]}],roll:['Roll it.','',{skill:'piloting',dc:20,win:`It goes like a hoop. You run behind it, with a stick. You've not had so much fun since you were six.`,lose:`It rolls. It rolls very well. It rolls the wrong way. Somebody on the stair catches it with their foot. He'd come about his foot.`}]})}},
   {f:'sw-b',at:['undercroft',18,9,'A very old coil, still in its paper'],run:async $=>{await tell($,`It's never been used. There's a tag on it. "SPARE. FOR WHEN IT MATTERS."
@@ -191,7 +193,7 @@ B.side('second','A Second Wind',['br-beds'],[
      oonagh: It came off a boat.
      tomas: That's lane cord. That's… Sister, that's worth more than the building.
      oonagh: Well, you can't have it till they're dry.`)}}]},
- {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard that there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas: It'll either go, or it'll… No. It'll go.
+ {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas: It'll either go, or it'll… No. It'll go.
    ros: You do it. It's your coupling.
    tomas: I've only ever done it on paper.
    He presses the button.

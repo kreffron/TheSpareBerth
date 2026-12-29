@@ -44,7 +44,7 @@ const RIFT={
      neve: You've got to look for a whole minute. That's the rule. — Don't say anything about it being a rule.
      You do a whole minute. She lasts about six seconds. Then she starts to laugh, and she has to sit down on the floor.`,'p'],
    talk:['"If I\'d bent it for them, somebody at the back of the queue would have gone without."',`neve: …There was a back of the queue?
-     She hadn't seen it. She goes very quiet. She's stopped glaring.
+     She hadn't seen it. She goes quiet. She's stopped glaring.
      neve: You should've said. I'd have gone and got them out of the queue.`,`neve: That's what they always say! There's always somebody at the back! And nobody ever goes and looks!
      She's gone up into the duct. You can hear her not talking to you, all the way to the engine room.`],
    stand:['"The rules are there for a reason."',`neve: Yeah. So was the box.
@@ -77,7 +77,7 @@ const RIFT={
      He shuts the book. He does it with both hands.`],
    stand:['"Then leave out the second column."',`He doesn't move for some time.
      ledger: That is what they said.
-     He goes away down the passage. He's walking very carefully.`]},
+     He goes away down the passage. He's walking carefully.`]},
   cass:{open:`He's standing to attention. He's got his kit bag with him. It's packed.
    cass: Permission to speak, sir.
    cass: It's only that… I used to talk to people on the radio. For two years. I couldn't see them, and they couldn't see me. So it had to be true. That's all we'd got.
@@ -142,8 +142,8 @@ const WHY=[
   await choose($,'He\'s stopped scraping.',{no:['"No. I still don\'t."',`tomas: Oh, thank goodness.
       He starts on the other boot.
       tomas: I was so afraid you were going to say yes.`,{lean:'h2',like:['tomas',2]}],thirsty:['"I knew who was thirsty. I started from there."',`tomas: Yes. Yes, I suppose you could do a good deal worse.
-      tomas: I taught ethics for a term, you know. Somebody was ill. It took me twelve weeks to say that.`,{lean:'p2',like:['tomas',2]}],there:['"I knew that somebody had to, and that I was the one standing there."',`tomas: That's what it is, isn't it? One's just the person who's there.
-      He holds up the boot. It's no better.`,{lean:'d2'}],hand:['"I knew that whoever I didn\'t choose would remember it. I made sure that they could live with it."',`tomas: Goodness. All that, with your hand on a lever?
+      tomas: I taught ethics for a term, you know. Somebody was ill. It took me twelve weeks to say that.`,{lean:'p2',like:['tomas',2]}],there:['"I knew somebody had to, and that I was the one standing there."',`tomas: That's what it is, isn't it? One's just the person who's there.
+      He holds up the boot. It's no better.`,{lean:'d2'}],hand:['"I knew that whoever I didn\'t choose would remember it. I made sure they could live with it."',`tomas: Goodness. All that, with your hand on a lever?
       He looks at you with some interest.`,{lean:'w2'}]})}},
  {f:'why-3',who:'cass',when:$=>f($,'tn-done')&&f($,'cass-in'),run:async $=>{await tell($,`He's on watch. He doesn't need to be. You're in dock.`,`cass: Sir? It was me, wasn't it? It was the log. They'd have been told nicely, if it hadn't been for me.
     cass: I just wondered. If I'd known that they were listening. Would it still have been right to say it?`);

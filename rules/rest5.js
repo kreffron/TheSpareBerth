@@ -43,14 +43,14 @@ B.fork('br-gray0',{f:'br-fork',id:'vance',at:['wards',12,6,'Dr. Vance, with a he
      ros: That's… No. That's quite right. It's only sums.
      You can hear that she's got her hand over the microphone, while she tells everybody else.`,{set:'br-fork-isle',like:['tomas',1]}],
     ship:['"The ship first. They\'ve had it for longer."',`fintan: Right. Y-yes. I'd have said the same.
-     He goes along the row, and he starts to pull the beds away from the left-hand wall. There are forty of them. He gets eleven done before he has to sit down on one.`,{set:'br-fork-ship',like:['moru',2]}]})}},{isle:['br-under','br-scrub'],ship:['br-coal','br-lift']});
+     He goes along the row, and he starts to pull the beds away from the left-hand wall. There are forty of them. He gets twelve done before he has to sit down on one.`,{set:'br-fork-ship',like:['moru',2]}]})}},{isle:['br-under','br-scrub'],ship:['br-coal','br-lift']});
 after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips, and a goat.`],goal:'There are fourteen hundred clean filters to make by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the kitchen.',need:3,parts:[
  {f:'cl-tree',at:['orchard',12,11,'Brother Cuddy, with a saw, not using it'],who:[['cuddy',12,10,.4]],run:async $=>{await tell($,`cuddy: Apple's best. There's nothing like it. It burns sweet.
     He's got his hand on a tree. He's been standing there for some time.
     cuddy: I planted this one. I was ten. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's Fintan's. That's Osric.
       He thinks about it. He goes and asks. You see them, from a long way off, two men, standing by a stick. And then Fintan takes the cane off it, and folds up the string, and puts it in his pocket.`,{set:'cl-osric',like:['moru',1]}],ask:['"Ask it."',`He does. He puts his ear on it. He listens for quite some time.
       cuddy: She says she was getting tired of me.
-      He does it himself. He does it very gently, and he says something after every stroke.`,{like:['moru',2]}],prune:['"Take a branch off every one."',`It's four thousand branches. It takes everybody who can hold a pair of clippers. There's a woman of ninety-one, up a ladder, singing.
+      He does it himself. He does it gently, and he says something after every stroke.`,{like:['moru',2]}],prune:['"Take a branch off every one."',`It's four thousand branches. It takes everybody who can hold a pair of clippers. There's a woman of ninety-one, up a ladder, singing.
       cuddy: They wanted doing. I'd been putting it off.`,{like:['tomas',1]}]})}},
  {f:'cl-pew',at:['library',4,11,'The choir stalls, in bits'],who:[['ita',5,11,-1.2]],run:async $=>tell($,`ita: They're four hundred years old. They came from Earth. They came all that way with somebody sitting on them.
     She's got a crowbar. She's got her sleeves rolled up.
@@ -80,21 +80,21 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
 // ---------- up to the ship with the first of them ----------
 {f:'br-lift',id:'lift',at:['plague',13,12,'A place for a clean filter'],who:[['ros',14,11,-.8]],goal:'The first three hundred filters are ready. Take them up to the Second Wind.',run:async $=>{const late=f($,'br-fork-isle');
   await tell($,`You've got three hundred of them, in potato sacks. They're still warm.`,late?`They've put all their lamps out, to save the air. There's a scarf tied along the rail, so that you can find your way.
-   ros: You came. I'd said that you'd come. I'd said it a good many times.
+   ros: You came. I'd said you'd come. I'd said it a good many times.
    She's sitting down. You haven't seen her sit down before. There's a child's mask in her lap, with a rabbit on it. She's been passing it along the row, and she's been counting. She hasn't been having a turn.
    tomas: Hold the light. Don't breathe in. There. *There.* Come on, you old thing.`:`ros: Already?
-   tomas: Hold the light, would you? Don't breathe in. There. *There.* Come on, you old thing.`,`There's a hum, and then there's a bit less gravel in it. It doesn't look like anything. And then somebody down the row yawns, and it goes all the way along, bed after bed, like a wave.`,
+   tomas: Hold the light, would you? Don't breathe in. There. *There.* Come on, you old thing.`,`There's a hum, and then there's a bit less gravel in it. It doesn't look like anything. And then somebody down the row yawns, and it goes all the way along, bed after bed.`,
    late?`Captain Tovar tries to get up. She puts out her left hand for the rail. It goes to the rail, and it just lies there.
    ros: That's funny. I can't feel that one.
    She picks it up with the other, and looks at it, and she puts it in her pocket.
    ros: It'll come back. I steer with the right.
    Tomas looks at you, over the top of her head. He doesn't nod.`:`The boy with the boot's asleep on top of it. His dad's got a hand on his head. The hand's pink.
-   ros: I can smell the tea. I didn't know that I couldn't.
-   She stands there, breathing in and out, as if somebody'd just shown her how it was done.`);$.set(late?'br-hand':'br-pink');
+   ros: I can smell the tea. I didn't know I couldn't.
+   She stands there, breathing in and out.`);$.set(late?'br-hand':'br-pink');
   await choose($,'There\'s one filter over.',{keep:['Leave it with her.',`She writes the date on it. She puts it in the plastic bag, with the book.`,{like:['moru',1]}],
     row:['"Who\'s at the end of the row?"',`It's an old man who's been telling everybody that he's fine. You fix it up over his head. He's asleep before you've got the last screw in.
       ros: That's the pilot. He's landing us tonight.
-      juno: …Oh, good.`,{like:['juno',1]}]});if(late)await tell($,`ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know that it was eleven hours.`)}});
+      juno: …Oh, good.`,{like:['juno',1]}]});if(late)await tell($,`ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know it was eleven hours.`)}});
 after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.',need:4,parts:[
  {f:'bd-one',at:['cloister',6,10,'A family of nine, being no trouble'],who:[['tav',5,10,1.2]],run:async $=>{await tell($,`tav: We'll be all right here. Honestly. There's a wall. We'll have half of the wall.
     They've sat down in a row, in order of size. They've all got their hands on their knees.`);await choose($,'The smallest one\'s looking at the lamp in the window over the way.',{ship:['"There are two empty cabins on the *Spare Berth*. It\'s what she\'s for."',`tav: That's your ship.
@@ -126,10 +126,10 @@ B.side('drown','The Drowned Bell',['br-under'],[
    colm: They all got out. But there's a bell in there. You hear it, at the springs. Ita's been after a ninth for that tower for forty years.`)}},
  {f:'dw-2',at:['causeway',30,10,'A street, with fish in it'],text:'There\'s somebody still living in Old Brendan\'s. It\'s a street sweeper. It\'s very proud of it.',run:async $=>{await tell($,`You can see a row of doors, and a lamppost. There's a shop, with BREAD over it, and a conger eel in the window, looking out.
    It's clean. There's not a bit of weed on it. Something comes round the corner, with a brush.
-   It stops. It looks at your boots. It looks at the marks that they've made on its nice wet sand.`);await battle($,[['walker',29,8,'The Street Sweeper'],['stalker',24,7,'Mule Cart 1'],['stalker',33,5,'Mule Cart 2'],['drone',26,4,'Lamplighter 1'],['drone',34,9,'Lamplighter 2'],['burner',22,6,'Weed Burner']],{scale:.9,way:{q:"It’s got a sign on the front. It says STREET CLOSED FOR YOUR SAFETY.",text:"Turn the sign round.",skill:"engineering",dc:16,win:"It says STREET OPEN on the back. It reads it. It takes it very seriously. It folds up its brushes, and it goes and parks.",lose:"It turns it back again. It's not pleased about it."}},`You've been swept. You're in a neat pile, with some shells, at the end of the road.`)}},
+   It stops. It looks at your boots. It looks at the marks that they've made on its nice wet sand.`);await battle($,[['walker',29,8,'The Street Sweeper'],['stalker',24,7,'Mule Cart 1'],['stalker',33,5,'Mule Cart 2'],['drone',26,4,'Lamplighter 1'],['drone',34,9,'Lamplighter 2'],['burner',22,6,'Weed Burner']],{scale:.9,way:{q:"It’s got a sign on the front. It says STREET CLOSED FOR YOUR SAFETY.",text:"Turn the sign round.",skill:"engineering",dc:16,win:"It says STREET OPEN on the back. It reads it. It takes it seriously. It folds up its brushes, and it goes and parks.",lose:"It turns it back again. It's not pleased about it."}},`You've been swept. You're in a neat pile, with some shells, at the end of the road.`)}},
  {f:'dw-3',at:['causeway',9,2,'The church, up to its windows'],text:$=>f($,'dw-leave')?'You left the bell in Old Brendan\'s. On a big tide, it rings by itself. They\'ve moved the beds, so that people can hear it.':'There\'s a ninth bell in the tower. It\'s got a limpet on it. They\'ve left it on; it\'s got a very good tone.',run:async $=>{await tell($,`It hangs there, in green light. It isn't big. A crab's moved in, and he's got the clapper.
    There's a brass plate. "GIVEN BY THE CHILDREN OF THIS PLACE, WHO SAVED UP."
-   Every time that a wave comes in, it moves, a very little, and it says something, under its breath.`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`It takes nine of you, and a goat. It goes up on a rope, in the evening, dripping.
+   Every time a wave comes in, it moves, a very little, and it says something, under its breath.`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`It takes nine of you, and a goat. It goes up on a rope, in the evening, dripping.
      ita: Oh, would you look at her. She's got a barnacle.
      She rings it herself. It's got the sea in it.`,{like:['tomas',1]}],leave:['Leave it.',`moru: Yes. It is working. It is only that it is doing nights.
      You take the crab out. He gets straight back in.`,{set:'dw-leave',like:['moru',2]}]});$.pay(110)}}]);
@@ -140,7 +140,7 @@ B.side('sign','The Man Who Signed',['fu-ward','br-tune'],[
    She was going to say something. She's got as far as opening her mouth.`);if(crew($,'juno'))await tell($,`juno: What did it look like? The pen.
      clerk9: Green. With a gold band.
      juno: It had a chip in it. By the nib. It scratched.
-     It's very quiet, in that corner of the ward.`);$.set('sg-juno')}},
+     It's quiet, in that corner of the ward.`);$.set('sg-juno')}},
  {f:'sg-2',at:['stair',9,4,'Four men with a warrant for Mr. Quillon'],text:'Dray wants its records back. Mr. Quillon brought eleven thousand carbon copies with him, in his suitcase.',run:async $=>{await tell($,`bailie: Quillon, A. Theft of company property. He's got the carbons. Every bond on Inari. If those got about, then people'd be able to see what they started with.
    juno: He's got the what?
    bailie: We'll just take the suitcase, miss. And him. He won't be long. They tell us he won't be long.`);
@@ -162,7 +162,7 @@ B.side('twins2','Saint Kevin\'s Twins',['fu-cells','br-scrub'],[
    caldis: Which house, madam?
    mirela: Annath-Sel.
    caldis: …Oh, good. I've been wanting to be rude to them for years.`)}},
- {f:'tw-2',at:['cells',12,8,'Saint Kevin\'s, with the door hung up with a blanket'],who:[['mirela',11,8,1.2],['cuddy',13,10,-.6]],text:'There were two of them. Nobody\'d said that there\'d be two.',run:async $=>{await tell($,`Somebody's moving, inside. Somebody's moving on the hill, as well: boots, and they're in step.
+ {f:'tw-2',at:['cells',12,8,'Saint Kevin\'s, with the door hung up with a blanket'],who:[['mirela',11,8,1.2],['cuddy',13,10,-.6]],text:'There were two of them. Nobody\'d said there\'d be two.',run:async $=>{await tell($,`Somebody's moving, inside. Somebody's moving on the hill, as well: boots, and they're in step.
    cuddy: I've done lambs.
    tomas: I've read a very good pamphlet.
    mirela: Would somebody please go and be impolite!`);await battle($,[['rogue',4,8,'House Blade of Annath-Sel'],['trooper',6,6,'Annath Guard 1'],['trooper',3,9,'Annath Guard 2'],['gunner',9,12,'Annath Rifle'],['mender',7,11,'Annath Physician'],['raider',14,13,'Annath Climber']],{scale:.86,goal:{type:'guard',ward:['mender',12,9,'Brother Cuddy','cuddy'],text:'Keep them out of Saint Kevin\'s. Brother Cuddy\'s in the doorway, with a towel.'}},`You wake up to somebody yelling. It isn't you. It's very small, and it's furious.
@@ -174,7 +174,7 @@ B.side('twins2','Saint Kevin\'s Twins',['fu-cells','br-scrub'],[
      Somewhere on that coat, a very small, silly bell goes off by itself.`,{like:['moru',3]}],ask:['"What do you want to call them?"',`mirela: I'd like to think about it. Can one do that? Can one just say "perhaps"?
      Cuddy writes it down. It's in the book. By the time that anybody's noticed, it's been sung over them, and it's too late.`,{set:'tw-name',like:['caldis',2]}]});$.find();$.pay(80)}}]);
 B.side('dahl','If Somebody Calls',['br-land'],[
- {f:'da-1',at:['stair',3,8,'An old man in half of a uniform'],who:[['smith',3,9,2.6]],text:'Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says that there\'s a boat calling, on the old channel. Nobody else can hear it.',run:async $=>{await tell($,`smith: You'll think I'm wandering. They all do. They're very nice about it.
+ {f:'da-1',at:['stair',3,8,'An old man in half of a uniform'],who:[['smith',3,9,2.6]],text:'Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says there\'s a boat calling, on the old channel. Nobody else can hear it.',run:async $=>{await tell($,`smith: You'll think I'm wandering. They all do. They're very nice about it.
    smith: It's on sixty-one. It's the old channel. Nobody's listened to it for years. It comes on at the turn of the tide. "Mayday, Mayday. This is the *Curlew*."
    cass: *Curlew*'s one of ours, sir. She was lost. That's… She's been lost for nineteen years.`);if(crew($,'cass'))await tell($,`smith: You believe me?
      cass: You're on watch, Sergeant. It's in the log.

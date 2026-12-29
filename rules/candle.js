@@ -32,7 +32,7 @@ async function crew($){
   await $.ui.fx?.('echo','rise');
   await $.say([['','It gets up the way a thing gets up if it has only ever watched people do it through a wall.']]);
   await $.ui.fx?.('echo','knock');
-  await $.say([['mj','…eight. Nine. Ten. Eleven. Twelve.'],['juno','That’s not me. I didn’t say that. That isn’t me talking.'],['my',$.has('echo-knocked')?'Two. One. Two.':'Nobody’s refused. Cut it open.'],['mc','Please. We’re still in here. Please. We’re still in here. Please. We’re'],['','It stops in the middle, like someone lifting a needle off a record. There are hollows in the blank place that weren’t there a minute ago. It turns them toward you, and tips its head to one side. It waits, politely, for you to say something it can use.']]);
+  await $.say([['mj','…eight. Nine. Ten. Eleven. Twelve.'],['juno','That’s not me. I didn’t say that. That isn’t me talking.'],['my',$.has('echo-knocked')?'Two. One. Two.':'Nobody’s refused. Cut it open.'],['mc','Please. We’re still in here. Please. We’re still in here. Please. We’re'],['','It stops in the middle. There are hollows in the blank place that weren’t there a minute ago. It turns them toward you, and tips its head to one side. It waits, politely, for you to say something it can use.']]);
   const a=await $.ask('Nobody is breathing. You notice that you aren’t either.',[{id:'hush',text:'Say nothing. Step back. One step.',skill:'stealth',dc:14},{id:'speak',text:'“What do you want?”'},{id:'shoot',text:'Shoot it.'}]);
   if(a.id==='speak'){$.set('echo-spoke');await $.say([['my','What do you want.'],['my','What do you want. What do you want. What do *you* want.'],['','Your own voice, from four places in the dark. It has already got better at being you.']])}
   await $.ui.fx?.('echo','dark');

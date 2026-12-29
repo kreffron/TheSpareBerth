@@ -31,7 +31,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
       It's a cheese.
       magnus: …That's one of my better ones.`,{like:['cass',1]}],
      sluice:['Break the ice wall. Let it out into the old tunnel.','',{skill:'engineering',dc:19,win:`Three taps. It goes like a window. The whole lot goes roaring off down the hill, and it's halfway to the sea before it's a slide.
-      By morning, every child in Skerry's found it.`,lose:`It goes. So does the shelf. So do nineteen of the barrels, very fast, one after another, like a school let out.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once. And you can hear engines.
+      By morning, every child in Skerry's found it.`,lose:`It goes. So does the shelf. So do nineteen of the barrels, very fast, one after another.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once. And you can hear engines.
    ragna: That's not ours.
    They've waited until everybody's got their hands full. There are eight of them, with sledges, and they're at the back of the Keel, taking the stove.`);
   await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's not lit. It's just that it's the only thing they couldn't lift, with you holding on to it.
@@ -41,7 +41,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
 // ---------- the fork: down the hole, or up to the Kettle ----------
 T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out in the snow'],who:[['ragna',17,9,-.6],['pip',14,9,1],['magnus',18,11,-1.6],['birk',15,12,3]],goal:'It\'s the morning after. Skerry\'s having its breakfast in the street. Go and sit down with them.',run:async $=>{await tell($,`There's a table out in the snow, because the roof's off the room that it was in. They're all sitting round it as though that's where it had always been.
    pip: I was at the hole before it was light. There's still some of them down there. Fish. I could hear them. And there's something going up and down after them, with a lamp on it. It was at it all night.
-   pip: You could have a look today, or you could have a look tomorrow. I don't know that they'll wait for tomorrow.`,`Magnus has got his hand flat on the pipe that runs under the street. He's had it there for some time.
+   pip: You could have a look today, or you could have a look tomorrow. I don't know they'll wait for tomorrow.`,`Magnus has got his hand flat on the pipe that runs under the street. He's had it there for some time.
    magnus: It was warm on Sunday. Well. It was less cold. That's the Kettle, up at the back. Nobody's been in since Tor died. Somebody ought to. Somebody with a spanner.
    ragna: Where's Eskil? He's not had his tea.
    birk: He'll have gone fishing.
@@ -51,19 +51,19 @@ T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out
     kettle:['"We\'ll get the heat on first."',`magnus: Oh, good. It's through there. It's got scarves on it. I don't know why.
      Pipaluk's already got up.
      pip: I'll go and tell them, then.
-     It takes you a moment to see that she means the fish.`,{set:'tn-fork-kettle'}]})}},{sea:['tn-dive0','tn-dive'],kettle:['tn-kettle','tn-mile']});
+     It takes you a moment to see she means the fish.`,{set:'tn-fork-kettle'}]})}},{sea:['tn-dive0','tn-dive'],kettle:['tn-kettle','tn-mile']});
 // ---------- out on the ice, on the way to the quarry ----------
 after('tn-una',{f:'tn-chase',at:['mile',15,9,'Pipaluk, holding a rope with a sail on the end of it'],who:[['pip',17,10,-1.4]],goal:'The quarry\'s across the White Mile. Pipaluk\'s got something quicker than walking.',run:async $=>{await tell($,`pip: You'll not walk it. They've got a lookout on the ridge. He'll see you in about a day and a half, and he'll have time to finish his book.
    pip: So we'll go fast. Sit there. Hold that. If it goes tight, let go of it. If it goes loose, then don't.
    juno: Which one's this?
    pip: That one's your seatbelt.`);
-  await tell($,`There's a jerk, and then there isn't any ground. There's just a hiss. The whole world's gone past before you've had time to look at it. Cass is making a noise. It takes you a moment to see that he's laughing.`);
+  await tell($,`There's a jerk, and then there isn't any ground. There's just a hiss. The whole world's gone past before you've had time to look at it. Cass is making a noise. It takes you a moment to see he's laughing.`);
   await choose($,'There are two white sails coming off the ridge, and they aren\'t Pipaluk\'s.',{crack:['"Take the thin ice."',`pip: Do you know what you just said?
      You go over it so fast that it hasn't got time to be frightened. There's a line of black opening up behind you. One of the two sails turns very sharply left.`,{set:'ch-crack',like:['neve',1]}],
     turn:['"Turn into them."','',{skill:'piloting',dc:20,win:`They weren't expecting that. Nobody expects that. One of them goes over on one runner, and stays there, going round and round.`,lose:`They weren't expecting that. Neither was Pipaluk. There's a crunch, and there's a good deal of sky.`,won:'ch-crack'}],
     shoot:['"Cass. Can you hit a rope, from here?"',`cass: At this speed, sir? No, sir.
      He breathes out. *Tick.*
-     The sail comes down over all three of them, like somebody putting the cover on a parrot.
+     The sail comes down over all three of them.
      cass: Oh.`,{if:crew($,'cass'),set:'ch-crack',like:['cass',1]}]});
   await battle($,[['trooper',22,5,'Landfall Outrider 1'],['raider',24,10,'Landfall Outrider 2'],['gunner',27,8,'Landfall Gunner'],['mender',26,12,'Landfall Medic'],...(f($,'ch-crack')?[]:[['trooper',12,4,'Landfall Outrider 3'],['spotter',30,9,'Landfall Lookout']])],{scale:f($,'ch-crack')?.8:.95,goal:{type:"stop",text:"One of them’s turned for the quarry, to warn them. Don’t let him get there."}},`pip: You let go of it.
     You say it went tight.
@@ -85,7 +85,7 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
       sable: Then I've been very busy, haven't I?`,{set:'sb-why'}],
     sit:['Stand next to her. Hold your hands out as well.',`It's a good pipe. Neither of you says anything for some time.
       sable: I had a brother who couldn't have borne this. He'd have had to tell us both a story. There'd have been a duke in it.
-      She stops, as though she'd heard somebody else say it.`,{set:'sb-duke',like:['caldis',1]}]});
+      She stops.`,{set:'sb-duke',like:['caldis',1]}]});
   await tell($,`sable: I shall have to ask you for it again. I'll only ask once more. I'd be so glad if you'd think about it.
    She's got one glove. She puts it on her right hand, and she takes the back way out.`);$.set('sb-met')}});
 // ---------- the Constancy, before anyone decides anything ----------
@@ -122,7 +122,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
    ensign: That's the air! That's the stores! Somebody's in the pipe!
    It's a cleaner. It's a cleaning machine, off a much bigger ship, and it's got into the vents, and it's been living on whatever it could find. There's a whole family of them.
    machine: DUST. DUST. *DUST.*`);
-  await choose($,'She fills up the whole of the corridor. There are five small ones behind her, holding on to her hose.',{ask:crew($,'ledger')&&['"Ledger. What does she want?"',`ledger: She wishes to know where the ship is that she is supposed to be cleaning. I have told her that it is not her fault. It left without her.
+  await choose($,'She fills up the whole of the corridor. There are five small ones behind her, holding on to her hose.',{ask:crew($,'ledger')&&['"Ledger. What does she want?"',`ledger: She wishes to know where the ship is that she is supposed to be cleaning. I have told her it is not her fault. It left without her.
       The big brush stops going round.
       ledger: I have told her that there is a great deal of dust in Skerry. She would like the address.`,{like:['ledger',3]}],mess:['Tip out a sack of flour, at the far end.','',{skill:'sleight',dc:19,win:`You've never seen anybody so happy. She goes past you without touching the walls. All five of the small ones go after her, in a line.
       ensign: That's the bread, though.`,lose:`You drop it. It goes everywhere. It's mostly on you.
@@ -131,11 +131,11 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
       You empty it for her. She makes a noise like a kettle being taken off, and she sits down.`,lose:`There's a flap. There's a catch. There's four years of fluff.
       ensign: You're all right. You've been polished, that's all.`,like:['tomas',1]}]});
   await tell($,`ensign: We thought she was haunted. We've had a priest.
-   He shakes your hand. He's about nineteen. He's got a biscuit in his other one, and he's holding it very carefully.
+   He shakes your hand. He's got a biscuit in his other one, and he's holding it very carefully.
    ensign: The Commander's at the lock. He's not… He's all right. He's just been carrying it for a long time.`)}});
 // ---------- the eastern hulls ----------
 T.side('east','The Eastern Hulls',['tn-storm'],[
- {f:'ea-1',at:['strand',27,15,'A path that nobody\'s cleared'],who:[['otto',27,14,1]],text:'There are people out at the eastern hulls who never come to the Keel. Skerry says that they like it that way. Otto says that nobody\'s asked.',run:async $=>{await tell($,`otto: You'll want to go back. This is where we live. Us that owe.
+ {f:'ea-1',at:['strand',27,15,'A path that nobody\'s cleared'],who:[['otto',27,14,1]],text:'There are people out at the eastern hulls who never come to the Keel. Skerry says they like it that way. Otto says nobody\'s asked.',run:async $=>{await tell($,`otto: You'll want to go back. This is where we live. Us that owe.
    otto: Bond-jumpers. From Inari, mostly. We came on the last ship, before they stopped. We never got a lamp.
    You ask him why not.
    otto: Nobody said. We thought you had to be given one. And they thought we didn't want to come. It's been six years.
@@ -153,13 +153,13 @@ T.side('east','The Eastern Hulls',['tn-storm'],[
    await tell($,`Something crunches, outside. It's a lot of boots.`);
    await battle($,[['enforcer',26,14,'Bailiff Collector'],['trooper',24,12,'Bailiff 1'],['trooper',27,10,'Bailiff 2'],['burner',29,9,'Bailiff with a torch'],['mender',25,15,'Bailiff’s Medic']],{scale:.76,goal:{type:'guard',ward:['trooper',30,13,'Ane','ane'],text:'Keep them away from Ane\'s door.'}},`You wake up indoors. It's four families to a hull, and they've given you the bed.`);$.pay(90)}},
  {f:'ea-3',at:['skerry',4,4,'Una\'s own front door'],who:[['otto',5,3,.4],['ane',3,3,.6],['una',4,2,0]],text:$=>f($,'ea-lamp')?'There are fourteen new lamps on Tern, at the eastern end. You can see them from the Keel.':'Una went out to the eastern hulls herself, with a lamp under each arm. It took her six years and twenty minutes.',run:async $=>{await tell($,`They've stopped at the gate. They won't come any nearer.
-   una: Who's that? Is that… You're the ones from the east. We thought that you'd… We've left you alone. We thought you liked it.
+   una: Who's that? Is that… You're the ones from the east. We thought you'd… We've left you alone. We thought you liked it.
    otto: We thought you did.`);
    await choose($,'It goes on for a bit. Nobody\'s going to say it. It\'s killing them.',{lamp:['Take the lamp out of Una\'s window. Put it in Otto\'s hands.',`una: That's my lamp.
       You say she's got too many.
       una: I've got one.
       una: …Yes. Yes, I have. Far too many. I don't know where to put them all. You'd be doing me a kindness.`,{set:'ea-lamp',like:['cass',2]}],
-     tell:['"Ane\'s been talking to the bond men. She\'s stopped. She\'d like to say so."',`It's very quiet.
+     tell:['"Ane\'s been talking to the bond men. She\'s stopped. She\'d like to say so."',`It's quiet.
       ane: I would. I'd like to say so.
       una: Would you like to come in and say it where it's warm?`,{like:['juno',1]}]});$.pay(60)}}]);
 // ---------- the doctor's round ----------
@@ -171,7 +171,7 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
    tomas: She'd labeled it. She didn't know who'd be opening it, and she'd labeled it for them.
    A click, behind you, and then a hum. The sick bay's got a nurse. It's got six arms, and it's been waiting for four years for somebody to be unwell.`);
    await battle($,[['walker',18,7,'The Night Nurse'],['drone',14,7,'Orderly 1'],['drone',24,10,'Orderly 2'],['stalker',11,7,'Surgical Arm'],['mender',20,7,'Drip Stand']],{scale:.82,way:{q:"“VISITING HOURS ARE OVER,” it says.",text:"“We’re not visitors. We’re admissions.”",skill:"deception",dc:17,win:"It looks at its list. It looks at you. \"BEDS NINE TO TWELVE,\" it says. \"NO TALKING.\" It holds the door.",lose:"It looks at its list. \"NOTHING BY MOUTH,\" it says. That's worse."}},`You're in bed. You're tucked in so tightly that you can't move your arms. There's a chart. It says NIL BY MOUTH.`);
-   await tell($,`It goes down very gently. The last thing that it does is straighten a pillow.`);$.find();$.find()}},
+   await tell($,`It goes down gently. The last thing that it does is straighten a pillow.`);$.find();$.find()}},
  {f:'dr2-3',goal:'A few doors, and one bag of medicine.',text:$=>f($,'dr2-sat')?'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. You sat with Hanne. It was the only thing that worked.':'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. Hanne took the pills, and said thank you, and shut the door.',parts:[
   {f:'dr2-a',if:'!tn-lost',at:['strand',8,13,'Harald Sorley\'s hull'],who:[['ragna',9,13,-1.4]],run:async $=>{await tell($,`ragna: He says it's nothing. He's been saying it since September.
      There's a very old man, in a very big bed. He tells you that he's got too much chest.`);await choose($,'He\'s got a spoon ready.',{listen:['Listen to it properly.','',{skill:'medicine',dc:18,win:`It's the left one. It's not the lung. It's the damp. They've been drying the bedclothes over the bed.
@@ -196,12 +196,12 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
    solveig: It'll be longer tomorrow. But that's tomorrow's. Sit by the cat.`);$.pay(90)}}]);
 // ---------- hats ----------
 T.side('hats','Eleven Hats',['tn-rask'],[
- {f:'ha-1',at:['redoubt',8,8,'A hat, on the snow'],who:[['siv',7,8,1.4]],text:'Some of Landfall\'s recruits left their hats at the quarry, and don\'t know where to go. They\'re from Skerry. They can see it from there.',run:async $=>{await tell($,`There's a girl standing over it. She's about eighteen. She's looking at the hat as if it might say something.
+ {f:'ha-1',at:['redoubt',8,8,'A hat, on the snow'],who:[['siv',7,8,1.4]],text:'Some of Landfall\'s recruits left their hats at the quarry, and don\'t know where to go. They\'re from Skerry. They can see it from there.',run:async $=>{await tell($,`There's a girl standing over it. She's about eighteen. She's looking at the hat.
    siv: I took it off. And then I didn't know what to do. I can't go home. I ate. I had porridge every day for a month, and I sent my mam a letter that said it was rotten here.
    siv: She'll know. She'll look at me, and I'll be… I've put on weight.`);
    await choose($,'Down the valley, there\'s a row of little yellow lights.',{carry:['"There\'s two hundred tons of oats to be moved. They\'ll need somebody strong."',`siv: …I *am* strong.
       She picks up the hat. She looks at it. She fills it with oats.`,{set:'ha-work',like:['cass',1]}],
-     mam:['"She\'ll look at you, and you\'ll be fed. What do you think that she\'ll do?"',`siv: Cry, I should think.
+     mam:['"She\'ll look at you, and you\'ll be fed. What do you think she\'ll do?"',`siv: Cry, I should think.
       You say, yes. Probably.
       siv: She never cries.`,{set:'ha-mam',like:['juno',1]}]})}},
  {f:'ha-2',at:['redoubt',20,15,'A boy who\'s kept his hat on'],who:[['jonas',19,15,1.4]],text:'Jonas wouldn\'t take his hat off. Four of his friends wouldn\'t either.',run:async $=>{await tell($,`jonas: You think you've won. You haven't. He was right. I've read it. I've read the letter.
@@ -231,13 +231,13 @@ T.side('run','The Council Apologizes',['tn-mile'],[
       cass: I've got a book, sir. I've got the *Manual*. It's got everything in it. It's got fractions.`,{like:['cass',1]}],
      ride:['Get on.',`It's a very slow, very bumpy, very splendid ride. She stops at all nine stops. She toots at all of them.
       Behind you, one at a time, there are doors opening. There are faces.`]})}},
- {f:'ru-2',at:['mile',12,3,'Nine stops, eleven children, one snowplow'],who:[['eskil',13,4,-1.4],['nils',11,4,1]],text:'The school run ran. There was some trouble with the wreckers on the way.',run:async $=>{await tell($,`There are eleven of them. They've all got bags. There isn't anything in the bags. It's the principle.
+ {f:'ru-2',at:['mile',12,3,'Nine stops, fourteen children, one snowplow'],who:[['eskil',13,4,-1.4],['nils',11,4,1]],text:'The school run ran. There was some trouble with the wreckers on the way.',run:async $=>{await tell($,`There are fourteen of them. They've all got bags. There isn't anything in the bags. It's the principle.
    nils: Is it today? Is it really?
    berth: PLEASE FACE FORWARD. PLEASE DO NOT EAT THE SEATS.
    You're about halfway, and they're on the fourth verse, when you see the smoke.
    eskil: Wreckers. They're after her engine. They've been after her for years. Heads down, you lot! Not you, Captain.`);
    await battle($,[['raider',24,4,'Freight Wrecker 1'],['raider',22,8,'Freight Wrecker 2'],['burner',26,6,'Freight Cutter'],['gunner',28,3,'Freight Gunner'],['trooper',9,11,'Freight Wrecker 3']],{scale:.8,goal:{type:'guard',ward:['enforcer',15,5,'Bertha','plow'],text:'Get Bertha to the last stop. Keep the wreckers off her.',waves:[{at:3,foes:[['raider',4,12,'Freight Wrecker 4'],['enforcer',6,3,'Freight Boss']]}]}},`berth: THERE IS A SHORT DELAY. PLEASE REMAIN CHEERFUL.
-     Eleven small faces are looking down at you. One of them's offering you a mitten.`);$.pay(70)}},
+     Fourteen small faces are looking down at you. One of them's offering you a mitten.`);$.pay(70)}},
  {f:'ru-3',at:['thing',5,3,'A lesson, in the Keel'],who:[['una',6,2,0],['nils',5,6,3],['kid',7,6,3]],text:'There\'s a school on Tern. It\'s got one book. They\'ve got as far as laundry.',run:async $=>{await tell($,`una: "The watch shall be kept." Who can tell me what that means? Nils.
    nils: It means that somebody's got to be in.
    una: Yes, Nils.
@@ -253,7 +253,7 @@ T.side('knit','What Tor Knitted',['tn-kettle'],[
  {f:'kn-2',goal:'Three more scarves are still tied to the valves. Read them.',text:'The scarves are a warning. There\'s something under the Kettle that wakes up every thirty years, and it\'s been twenty-nine and a half.',parts:[
   {f:'kn-a',at:['kettle',6,8,'A scarf with a pattern of waves'],run:async $=>tell($,`It goes up, and it comes down. It goes up a bit more. It's like breathing. It's been getting slowly deeper, for as long as he'd been knitting it.
     There's a note sewn into the end. "SHE SNORES."`)},
-  {f:'kn-b',at:['kettle',11,8,'A scarf with nothing on it but knots'],run:async $=>{await choose($,'It\'s knots all the way along. There\'s a long one, and there are two short.',{read:['Read it with your thumb.','',{skill:'lore',dc:19,win:`It's dots and dashes. It says IF SHE SITS UP, SING.`,lose:`It's knots. You've got your thumb stuck in one.`,won:'kn-sing'}],ledger:['Give it to Ledger.',`ledger: "If she sits up, sing." I have checked it. I have checked it twice. It does say *sing*.`,{if:crew($,'ledger'),set:'kn-sing',like:['ledger',2]}],cut:['Unpick it, very carefully.',`In the middle there's a small brass key, with a label. "BIG DOOR. DON'T."`]})}},
+  {f:'kn-b',at:['kettle',11,8,'A scarf with nothing on it but knots'],run:async $=>{await choose($,'It\'s knots all the way along. There\'s a long one, and there are two short.',{read:['Read it with your thumb.','',{skill:'lore',dc:19,win:`It's dots and dashes. It says IF SHE SITS UP, SING.`,lose:`It's knots. You've got your thumb stuck in one.`,won:'kn-sing'}],ledger:['Give it to Ledger.',`ledger: "If she sits up, sing." I have checked it. I have checked it twice. It does say *sing*.`,{if:crew($,'ledger'),set:'kn-sing',like:['ledger',2]}],cut:['Unpick it, carefully.',`In the middle there's a small brass key, with a label. "BIG DOOR. DON'T."`]})}},
   {f:'kn-c',at:['kettle',20,5,'A very small scarf, half finished'],run:async $=>tell($,`It's green, and still on the needles, and about long enough for a baby.
     There's a pattern pinned to it. "FOR LOTTE'S. BY SPRING."
     Somebody's going to have to learn to knit.`)}]},

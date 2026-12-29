@@ -23,13 +23,13 @@ L.side('ballad1','The Ballad of the Spare Berth',['pp-table'],[{f:'ft-1',at:['pr
    !t&&`fitch: "*The Captain came from nobody knows, and went to who can say, / and did some things, for certain sure, and then they went away.*"
    fitch: I'll be honest. I need more to go on.`);
   await choose($,'He\'s got his pencil out. There\'s a bit of cheese on it.',{true:['"It didn\'t happen like that. It was a lot messier."',`fitch: Messier, he writes. Can you spell that? No. Can you rhyme it?`,{lean:'h1'}],
-   more:['"There were sixty of them. And a bear."',`fitch: A bear! He's writing so fast that he's gone through the paper. I knew that there'd be a bear.`,{lean:'w1'}],
+   more:['"There were sixty of them. And a bear."',`fitch: A bear! He's writing so fast that he's gone through the paper. I knew there'd be a bear.`,{lean:'w1'}],
    crew:['"You\'ve left the others out. Put them in first."',`juno!: He can leave me out.
      fitch: What rhymes with Juno?
      juno!: Leave me out.`,{lean:'p1',like:['tomas',1]}]});
   await tell($,`fitch: I'll find you. I'll get another verse. I'm very good at following people. I followed a circus for a year.
    He takes his sandwich back. You hadn't noticed you'd eaten half.`)}}]);
-O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:'ft-2',at:['terrace',9,10,'A very large hat, in a bean row'],who:[['fitch',9,9,0]],text:'Fitch has turned up on Ombra. Somebody at Meliora wants you to be the villain in it.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`He's been here for a week. He's sunburned on one side. Somebody's given him a hoe, and he's leaning on it as though it were a thing for leaning on.
+O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:'ft-2',at:['terrace',9,10,'A very large hat, in a bean row'],who:[['fitch',9,9,0]],text:'Fitch has turned up on Ombra. Somebody at Meliora wants you to be the villain in it.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`He's been here for a week. He's sunburned on one side. Somebody's given him a hoe, and he's leaning on it.
    fitch: Verse ${nth($)}.`);
   await tell($,t==='m'&&`fitch: "*'I've done you wrong,' the villain said. The Captain said, 'I know. / There's soup. You'd better sit down here. It's cold, and you should go.'*"
    fitch: It needs work. He's to sit down *and* go.`,
@@ -50,7 +50,7 @@ O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:
    both:['"Take his money. And then write what happened."',`fitch: …Can I do that?
      caldis!: My dear fellow. It's called patronage.`,{lean:'w2'}],
    job:['"You\'ve got a hoe. Finish the row. Then we\'ll talk."',`He does the whole row. It takes him till dark. It's a terrible row. He's so proud of it that he brings people to look.`,{lean:'d2',like:['cass',1]}]});$.pay(20)}}]);
-T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says that he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`There's a captain sitting by the stove. The captain's got a blanket round him, and a bowl, and nine people listening. "And then," he's saying, "I looked the pirate in the eye."
+T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`There's a captain sitting by the stove. The captain's got a blanket round him, and a bowl, and nine people listening. "And then," he's saying, "I looked the pirate in the eye."
    He looks you in the eye.
    fitch: …Ah.
    Everybody turns round. Everybody turns back. You can see them counting the hats.`,!count($)&&`fitch: Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel. I got… hungry.`);

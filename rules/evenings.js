@@ -62,14 +62,14 @@ async function night($){$.S.hour=22.5;$.set('fn-night');await $.move('town',8,14
       juno: Till they come back on. They told people it was maintenance. It's been maintenance since the spring.
       Through the wall you can hear the family next door, all doing the same thing. They've got a baby in there. Even the baby's quiet.`);
   await choose($,'It’s cold, and your chest’s starting to hurt.',{synth:S.hero.origin==='synth'&&['Stop breathing. You only do it to be polite.',`You stop. It won't make much difference, in a room this size.
-      juno: Captain? You've gone very quiet.
+      juno: Captain? You've gone quiet.
       you: I'm all right. Have mine.
       Nobody mentions it in the morning. There's an egg in your soup.`,{like:['juno',1],set:'fn-gave'}],still:['Lie still, and count.',`You get to two thousand and something.`],cot:['Get up, and see to the people next door.',`There's an old man, a girl, and the baby. You carry the cot down to the cellar between you, where it isn't so bad. It takes four minutes, and it takes you an hour to get over it.`,{like:['juno',1],set:'fn-cot'}]});
   await tell($,`Then something coughs, a long way down, and the pumps start. You can hear the whole building breathe in.
       neve: And they get charged for that?
       juno: By the hour.
       neve: Right.
-      She doesn't say anything else. But you don't think that she goes back to sleep.`);
+      She doesn't say anything else. But you don't think she goes back to sleep.`);
   await morning($,3)}
 async function morning($,n){$.S.hour=7.5;await $.ui.fx?.('unlit',false);$.rest(true);await $.level(n);$.set('row-morn');await $.move('town',9,14)}
 
@@ -79,7 +79,7 @@ export async function second($){if(!$.has('row-morn')||$.has('row-two'))return;$
       dov: One! That's one of them. Sit down. No, not there. That's the leg.
       One man doesn't look pleased. He puts a sheet of paper on the table in front of you, and flattens it out with his hand.
       teague: That came under my door at six. We've all had one. Air's gone up. Double, till your ship's handed over.
-      teague: I've got two girls. I was eleven days off being clear. I'm not asking you what's right. I'm asking what you're going to do about that.`);
+      teague: I've got two girls. I was sixteen days off being clear. I'm not asking you what's right. I'm asking what you're going to do about that.`);
   await choose($,'It’s a bill for forty marks. It’s got his name on it.',{pay:($.S.money||0)>=40&&['Pay it.',`teague: …That's this week's.
       amal: Say thank you, Teague.
       teague: I'll say it if there isn't one next week.`,{set:['teague','teague-paid']}],told:['"Nothing, yet. I can’t promise you anything."',`teague: No. Well. You're the first one who's said so.

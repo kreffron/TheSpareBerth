@@ -12,7 +12,7 @@ export const famous=($,k)=>at($,k)>=FAMOUS;
 export const top=($,min=4)=>{const l=Object.keys(SIDES).map(k=>[k,at($,k)]).sort((a,b)=>b[1]-a[1]);return l[0][1]>=min?l[0][0]:''};
 // What each of the crew thinks a captain ought to be, and what they can’t stand
 export const VALUES={juno:['ps','w','people who look after their own, and don’t let the guilty off'],tomas:['mh','s','kindness, and a straight answer'],neve:['pw','d','people over rules, and a clever way round'],caldis:['mw','d','charm, forgiveness, and nobody making a speech about duty'],ledger:['hd','w','true records, properly kept'],cass:['dh','w','your word, and your post'],moru:['pm','s','an open door']};
-// What you get for it. Values add up, the way that bonds do.
+// What you get for it. Values add up, the way bonds do.
 export const GIFT={
   m:[{n:'Gentle Hands',t:'You carry another medkit.',you:{kits:1}},{n:'Second Chances',t:'Once per full rest, you stay up at 1 hit point, and everyone has +3 shields.',you:{unbreakable:1},all:{sp:3}}],
   s:[{n:'No Nonsense',t:'You do +2 damage.',you:{dmg:2}},{n:'The Line',t:'Everyone does +2 damage.',all:{dmg:2}}],
@@ -143,7 +143,6 @@ m1|“Tamsin. What do you want to happen?”
 s2|“Go back upstairs. Lock the door. You’ll answer
 h1|“They’re bits of clay. They’ve always been
 p1|“They’re worth a day’s work each.
-d1|“It’s your ship. I’ll take whatever you choose
 p2|“There’s four thousand people on the floor at Halfway.
 p2|Halfway Station. They’ve got eleven hundred
 p1|He’s taken his cap off.>>Ask them.
@@ -181,10 +180,10 @@ h1|“Ask them. All of them. You might be surprised.”
 p1|“There’s another six barrels aboard my ship.”
 m1|“He doesn’t have to.”
 s1|Tell her what you think of her.
-w2|“Hire them. You’ve got four other forests
+w2|“You’ve got four other forests with a collar on.
 s2|“Send her a bill. Two hundred years of rain.”
-m2|“Let her go home, and tell them what she saw.”
-w1|“Director. What would let you walk out
+m2|“Go home. Tell them what you heard.”
+w1|“When did you last stand in the rain?”
 s1|“Community service. He can eat the weeds
 m1|“What did it taste like?”
 d1|“Carry on, Patrolman. I’ll wait for your
@@ -399,20 +398,20 @@ export const title=S=>{const v=S.soul||{},q=(a,b,c)=>(v[a]||0)>=KNOWN?b:(v[a]||0
   if(n===3)return NAME[k.join('')];if(!n)return NOBODY;if(n===1)return{m:'The Soft Touch',s:'The Hard Stare',h:'The Straight Answer',w:'The Raised Eyebrow',p:'Everybody’s Friend',d:'The Steady Hand'}[k.find(Boolean)];
   const z=k.join('');return{mh:'The Kind Word',mw:'The Forgiving Liar',sh:'The Plain Speaker',sw:'The Cold Hand of Cards',mp:'The Big Table',md:'The Gentle Sergeant',sp:'The Watchdog',sd:'The Iron Captain',hp:'The Good Neighbor',hd:'The True Record',wp:'The Friend in Low Places',wd:'The Careful Captain'}[z]};
 export function portrait(S){const v=S.soul||{},n=a=>(v[a]||0)>=KNOWN?1:(v[a]||0)<=-KNOWN?-1:0,o=[];
-  o.push([`You did what was right, and you let people see that it cost something. Nobody ever had to guess where the line was.`,`Some days you forgave people, and some days you didn’t. You remember all of the days.`,`You let people off. Not all of them deserved it. Most of them have been trying to, ever since.`][n('mercy')+1]);
+  o.push([`You did what was right, and you let people see it cost something. Nobody ever had to guess where the line was.`,`Some days you forgave people, and some days you didn’t. You remember all of the days.`,`You let people off. Not all of them deserved it. Most of them have been trying to, ever since.`][n('mercy')+1]);
   o.push([`You didn’t always tell the truth. You did always know what it was, and who’d be hurt by it, and what time they’d be along.`,`You told the truth when you could, and you told a good story when you couldn’t.`,`You told people the truth. You told it to their faces, and then you stayed in the room.`][n('word')+1]);
   o.push([`You had a job to do, and you did it, when it was dull, and when it was dark, and when nobody was ever going to check.`,`You kept your post, except when somebody was crying. It seemed to work out.`,`There was always a rule, and there was always somebody standing behind it, looking cold. You always saw them first.`][n('heart')+1]);return o}
 
 // ---------- what they whisper when you walk in ----------
 const HEARD={
   kestrel:{m:'“That’s them. They let the man go. He sent a card.”',s:'“That’s them. Tuck your shirt in.”',h:'“Ask that one. That one’ll tell you, even if you’d rather not.”',w:'“Count the spoons,” says somebody, quite fondly.',p:'“That’s the one who carried old Bram down the stairs.”',d:'“That’s the one who wouldn’t open the letter.”'},
-  prom:{m:'Behind a fan: “My dear, they spared somebody. On purpose.”',s:'Behind a fan: “Don’t catch their eye. They’ll make you fold something.”',h:'Behind a fan: “They say whatever they’re thinking. Isn’t it ghastly? Ask them about my hat.”',w:'Behind a fan: “They say that they once sold a man his own boots.”',p:'A steward winks at you. It goes all the way down the line, from tray to tray.',d:'Behind a fan: “A courier, darling. They actually deliver things.”'},
+  prom:{m:'Behind a fan: “My dear, they spared somebody. On purpose.”',s:'Behind a fan: “Don’t catch their eye. They’ll make you fold something.”',h:'Behind a fan: “They say whatever they’re thinking. Isn’t it ghastly? Ask them about my hat.”',w:'Behind a fan: “They say they once sold a man his own boots.”',p:'A steward winks at you. It goes all the way down the line, from tray to tray.',d:'Behind a fan: “A courier, darling. They actually deliver things.”'},
   moot:{m:'“That’s the soft one,” somebody says. Somebody else says, “Good. We’ve had plenty of the other sort.”',s:'Two people have stopped arguing. They’ve remembered that they were about to go anyway.',h:'“If that one says it’ll rain, get your washing in.”',w:'“Watch that one’s hands,” says somebody’s gran. “I like that one.”',p:'Somebody’s already put another chair out. It’s got a cushion on it.',d:'“They said Thursday, and it was Thursday.”'},
-  thing:{m:'“That’s them that let the raider keep his boots.” There’s some nodding. It’s cold out.',s:'“That’s them.” It goes very quiet. Somebody hands back a hammer.',h:'“They’ll tell you to your face, that one.” On Tern, that’s about the nicest thing that there is.',w:'“They play threes,” somebody whispers. “Don’t.”',p:'“They gave their mittens away. At thirty below.”',d:'Every hat in the room comes off. Then they all remember that they don’t do that here, and put them on again.'},
+  thing:{m:'“That’s them that let the raider keep his boots.” There’s some nodding. It’s cold out.',s:'“That’s them.” It goes quiet. Somebody hands back a hammer.',h:'“They’ll tell you to your face, that one.” On Tern, that’s about the nicest thing that there is.',w:'“They play threes,” somebody whispers. “Don’t.”',p:'“They gave their mittens away. At thirty below.”',d:'Every hat in the room comes off. Then they all remember they don’t do that here, and put them on again.'},
   stair:{m:'“Is that the one who forgives people?” says somebody in a bed. “Send them over. I’ve got a list.”',s:'“That’s the captain,” says a small boy. “They made a pirate cry.”',h:'“You can ask that one if you’re dying,” says an old lady. “They’ll say.”',w:'Brother Cuddy has hidden the biscuits. He’s hidden them where you’d find them.',p:'“That’s them,” says somebody. “That’s them that sat up.”',d:'“They’ve got the watch,” somebody says. You can hear a whole ward turn over and go to sleep.'},
   long:{m:'“They’re the one who lets people off,” somebody says. A man with a bag that isn’t his puts it down, and goes a bit pink.',s:'The queue’s got a lot straighter.',h:'“Ask *them* if there’s any air. They’ll tell us.” Forty people turn round.',w:'“Never play cards with that one,” says a guard. “My cousin did. He works on a farm now. He’s never been happier.”',p:'A little girl’s waving at you. Then her mother is. Then it’s most of the street.',d:'Somebody salutes. They haven’t got a uniform on. They’ve got a mop.'},
   union:{m:'It’s got here first. “Are you the ones who don’t shoot?” says a boy in a baseball hat. “Cool.”',s:'“They look tough,” somebody says. “Good. We could use tough.”',h:'“My cousin at the harbor says you don’t sugarcoat it.” She takes her hat off. “So. How bad?”',w:'“Heard you’re slippery,” says a cabdriver. In Chicago, it’s a compliment.',p:'“Sit, sit,” says somebody. “You’re the ones that eat with people.”',d:'“They came all this way to answer a letter,” somebody’s saying. “A letter! Who does that?”'}};
-const TURN={m:'“That’s not the one that I heard about,” somebody says. “The one that I heard about wasn’t nice.”',s:'“I thought you said that they were soft,” somebody whispers. “They were,” somebody else whispers.',h:'“They’ve stopped fibbing,” somebody says. “I know. It’s very unsettling.”',w:'“I’d have sworn that one couldn’t lie,” somebody says. “I’d have sworn it on my mother.”',p:'“They used to be all rules,” somebody’s saying. “Now they’re all soup.”',d:'“Used to be that you could talk that one round,” somebody says. “I’d not try it today.”'};
+const TURN={m:'“That’s not the one that I heard about,” somebody says. “The one that I heard about wasn’t nice.”',s:'“I thought you said they were soft,” somebody whispers. “They were,” somebody else whispers.',h:'“They’ve stopped fibbing,” somebody says. “I know. It’s very unsettling.”',w:'“I’d have sworn that one couldn’t lie,” somebody says. “I’d have sworn it on my mother.”',p:'“They used to be all rules,” somebody’s saying. “Now they’re all soup.”',d:'“Used to be that you could talk that one round,” somebody says. “I’d not try it today.”'};
 export function overheard($,place){const v=of_($),t=top($,KNOWN);if(!t)return null;const was=v.was;v.was=t;if(was&&was!==t&&(v.turned||'')!==t){v.turned=t;return TURN[t]}const h=HEARD[place];if(!h)return null;(v.heard||=[]);if(v.heard.includes(place))return null;v.heard.push(place);return h[t]}
 
 // For the character page: what being known for it does, in talk and in a fight
@@ -421,10 +420,10 @@ export const EFFECT={m:'Persuasion comes easier, and threats come harder. In a f
 // ---------- what it does in a fight ----------
 // Only people have heard of you. Machines haven’t, and nor has anything in the dark.
 const NERVE={
-  m:['They’ve heard that you take prisoners. The last one standing won’t fight to the end.','“You can stop whenever you like,” you tell them. One or two of them are thinking about it.','They know that there’ll be a blanket afterward. It’s very hard to be brave about a blanket.'],
+  m:['They’ve heard you take prisoners. The last one standing won’t fight to the end.','“You can stop whenever you like,” you tell them. One or two of them are thinking about it.','They know there’ll be a blanket afterward. It’s very hard to be brave about a blanket.'],
   s:['One of them has heard of you. He’s remembered something that he left on the stove.','You look at them. There’s one fewer than there was.','Somebody at the back says, “Not them,” and there’s the sound of boots, going away.'],
-  h:['You’ve told them what’s going to happen. They know that you don’t say it unless it’s so. Their hands aren’t steady.','They believe you. You can see them wishing that they didn’t.','“They always say,” one of them’s muttering, “and then it always does.”'],
-  w:['They’re all watching the wrong door. You go first.','Somebody told them that you’d be coming by the stairs. It was you.','They’re so sure that it’s a trick that nobody wants to move first.'],
+  h:['You’ve told them what’s going to happen. They know you don’t say it unless it’s so. Their hands aren’t steady.','They believe you. You can see them wishing that they didn’t.','“They always say,” one of them’s muttering, “and then it always does.”'],
+  w:['They’re all watching the wrong door. You go first.','Somebody told them you’d be coming by the stairs. It was you.','They’re so sure it’s a trick that nobody wants to move first.'],
   p:['Somebody’s been here before you. There’s a flask, and a clean bandage, and a note. “From all of us.”','There’s a hand on your sleeve, and something hot in a cup, and then there’s nobody there.','They’ve left the lamp on for you. They’ve left some other things as well.'],
   d:['You’re all standing where you’re meant to be, before they’ve even drawn.','Nobody has to say it. Everybody knows their place. You go first.','“Posts,” says somebody, and it’s done.'],
   x:['They’ve heard three different things about you. They can’t decide which one to get ready for.','Nobody knows what you’ll do. You can see them trying to guess.']};

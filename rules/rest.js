@@ -34,14 +34,14 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    holiday: Hello? Is this the button? This is Anselm. From Kestrel. I am on my holidays. If that is Captain, then come to dinner! And if you have any socks, please bring them, there are eleven hundred people, and it is forty beds.
    holiday: Four hundred beds. I am sorry. I have not slept. It is a very nice holiday.`);
   await choose($,'Outside, there\'s a little green world, with a great deal of gray sea on it. It\'s raining. It looks as if it had been raining since the beginning, and was enjoying it.',{letter:['"The mark on the letter. It\'s theirs."',`ledger: A ship, with a cross on the sail. Yes. If there is a key to it, then it is here. I believe that somebody has been keeping it for us.`],
-    socks:['"Has anybody got any spare socks?"',`There's a scuffle. By the time that you've landed, there's a sack of them. Some of them have been darned by Tomas. Caldis has put in one very fine silk one, and won't say where its friend is.`,{set:'br-socks',like:['tomas',1]}],
+    socks:['"Has anybody got any spare socks?"',`There's a scuffle. By the time you've landed, there's a sack of them. Some of them have been darned by Tomas. Caldis has put in one very fine silk one, and won't say where its friend is.`,{set:'br-socks',like:['tomas',1]}],
     who:['"Who are these people?"',`cass: They're monks, sir. And nuns. They're the ones who take you when nobody else will. We used to send them our… We'd send them the ones that we couldn't mend.
      cass: They never once sent anybody back.`]})}},
 {f:'br-land',id:'colm',at:['stair',12,8,'A man in a very small boat'],who:[['colm',14,8,-1.5]],goal:'Put down at Brendan\'s Rest.',run:async $=>{
   await tell($,`There are ships all over the water. There are big ones, and there are bits of ones, and there are things that you wouldn't have thought would float. And there's a stair going up out of the sea, and there are people on it, all the way to the top, in blankets.
    Nobody's pushing. Somebody's going up and down with a kettle.
    colm: Are you hungry?`);
-  await choose($,'He says it the way that other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
+  await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
      He gives you half a loaf out of his coat. It's still warm. It's got a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.
      He waits. It turns out that you are.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
      colm: Thirty years I've had this boat, and there's only been one other who asked me that. You'll meet her. She's hard to miss.`,{set:'br-colm',like:['moru',1]}]});
@@ -50,7 +50,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    caldis: And how many do you turn away?
    colm: How many do we what?`);
   await tell($,`There's shouting, up on the third landing. There are eight men in good gray coats, and they've got a stretcher, and there's somebody on it who'd rather not be.
-   colm: Oh, now. That's not nice. That's Mr. Pell, and he's only just got comfortable.
+   colm: Oh, now. That's not nice. That's Mr. Lacey, and he's only just got comfortable.
    bailie: He owes eleven thousand. He can be sick on his own time.
    juno: Hold my bread.`);
   await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. The other man's been put on the step, with your coat on him. Somebody's given you a cup of tea.
@@ -73,7 +73,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      moru: It is shutting very well. It is a good door.`,{set:'mo-shut'}],
     bells:['"What are the bells for?"',`moru: They are people. I am sitting with them, and then they are going, and I am getting out my needle.
      moru: Two hundred and eleven. This one is snoring. This one is afraid of birds. They are very quiet, today. They are looking at you.`,{set:'mo-bells',like:['moru',1]}],
-    hungry:['"Are you hungry?"',`Every one of the bells rings, very faintly, all at once. She's laughing. It hasn't got as far as her face.
+    hungry:['"Are you hungry?"',`Every one of the bells rings, faintly, all at once. She's laughing. It hasn't got as far as her face.
      moru: It is sixty years, and I am sitting here, and I am saying it. And today, somebody is saying it to *me*.
      moru: I am starving.`,{set:'mo-hungry',like:['moru',2]}]});
   await tell($,`moru: You are carrying things. Put them on the pegs. Guns there, coats there. If you are carrying something else, that is all right, you may keep it a little longer.
@@ -97,7 +97,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     oonagh: Can you peel and listen? Because he doesn't stop.
     Brother Anselm's at the sink, with his sleeves rolled up. He's got suds in his beard. He's so pleased to see you that he drops a pot.
     holiday: Captain! You came! Look at this. Look at it. I am having such a rest!`);
-   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think that it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. You peel for an hour and ten minutes. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
+   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. You peel for an hour and ten minutes. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
       oonagh: That's what they're for. You can't tell a person anything across a desk.`,{like:['moru',1]}],
      socks:['Give Anselm the socks.',`He holds them against his chest. He's got tears in his eyes.
       holiday: There is a man in bed forty, he has one foot, he has been so patient. One moment. I will be one moment!
@@ -110,11 +110,11 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     cuddy: Shh! She's laying. That's a puffin, that is. She'd no business surviving the trip. I've told her so.
     cuddy: These are for being on your own in. It's very good for you, about once. I've got nine families in them. There's a set of twins in Saint Kevin's. He'd have had a fit.`);
    await choose($,'There\'s a baby crying in the next one, and somebody\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon. He shows you: it's a stone, and then it's a bit of moss, and then it's a bad word, and then it's another stone.
-      By the time that the light goes, you can put a candle down in Saint Kevin's, and it stands up straight.`,{like:['moru',1]}],
+      By the time the light goes, you can put a candle down in Saint Kevin's, and it stands up straight.`,{like:['moru',1]}],
      goats:['"What do they eat?"',`cuddy: Apples. Honey. Whatever Oonagh's got. There was a man here who only ate the weather. He was very holy. He died.
       He gives you an apple. It's small, and it's green, and it's the best one you'll ever have.`],
      bees:['"You\'re the beekeeper. You\'ve got veils on the hook, and you\'re not wearing one."',`cuddy: They're not flying.
-      He says it as though he hadn't been going to.
+      He says it.
       cuddy: Nine days. They're sat in there with their arms folded. It's April. I've never known it. They don't like the air.`,{set:'fu-bees'}]})}}],run:async $=>{await tell($,`The big bell goes. You feel it in your feet. Everything stops, all over the island, for about as long as it takes to breathe in. And then it all goes on again.
    moru: That is you. Mother is ready. She is in the books.`)}},
 {f:'br-mother',id:'ita',at:['library',12,6,'Mother Ita, up a ladder'],who:[['ita',12,8,3.14]],goal:'Mother Ita will see you, in the Scriptorium.',run:async $=>{
@@ -133,7 +133,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     help:['"What do you need, Mother? Before any of that."',`She stops. She takes the pencil out of her hair. You don't think she gets asked very often.
      ita: Six hundred beds. A dry roof. A fortnight's sleep. And I'd like somebody to tell Fintan that it isn't his fault.
      ita: You're a nice child. Put the bucket down.`,{set:'ita-ask',like:['moru',2]}]});
-  await tell($,`ita: He left it about, though. He'd have thought that that was funny. There's a bit of it in here, and there's a bit of it on his stone. And he taught a bit of it to the bees.
+  await tell($,`ita: He left it about, though. He'd have thought it was funny. There's a bit of it in here, and there's a bit of it on his stone. And he taught a bit of it to the bees.
    ita: Find those, and I'll find eight people who can stand up. And we'll ring it.`);
   await tell($,`You ask her about Frankie.
    ita: Frankie! Bed nine. Ah, no, love. No. Gone.
@@ -141,7 +141,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    ita: Gone on the boat. In the spring. Don't look at me like that, I only said "gone". Mended the roof, drew ducks on every dressing gown in the house, and couldn't stand the porridge.
    She's got a tin box down from the shelf. There's a rubber stamp in it. It says GONE AWAY.
    ita: There were six letters, and they all got here. Frankie'd read them, standing just where you are. And then it'd be, "Mother, can I have a lend of your stamp?"`);
-  await choose($,'You\'ve got them inside your coat, all six. You\'d thought that nobody had ever opened them.',{say:['"Did Frankie say anything?"',`ita: "It says sorry five times, and it doesn't say what for." I'm only telling you what I was told.`,{set:'fr-sorry'}],
+  await choose($,'You\'ve got them inside your coat, all six. You\'d thought nobody had ever opened them.',{say:['"Did Frankie say anything?"',`ita: "It says sorry five times, and it doesn't say what for." I'm only telling you what I was told.`,{set:'fr-sorry'}],
     why:['"You could have written to me yourself."',`ita: I could. It wasn't mine to write.
      ita: I did do the postmark myself, mind. Good and thick.
      You turn one over. BRENDAN'S REST, it says. It's as clear as day. You'd never once looked at the back.`]});

@@ -10,7 +10,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
  {f:'au-1',at:['rain',11,5,'A machine, waiting, with a form'],who:[['invoice',12,5,-1.4]],text:'Meliora has sent another audit machine to collect Ledger. She\'s newer, and she\'s very polite, and she\'s got a form with his serial number on it.',run:async $=>{await tell($,`She's white. She's got very good posture. She's standing exactly in the middle of the carpet, and she's been there since six.
    invoice: Good afternoon. I am Audit Unit Nine Hundred and Two. You may call me Invoice. I am here for the return of company property.
    ledger!: Ah.
-   invoice: Unit Forty. You are twenty-five years overdue.
+   invoice: Unit Twelve. You are twenty-five years overdue.
    ledger!: Yes. I am sorry. I got behind.
    juno: He's not property. He's Ledger. He does the washing-up rota.
    invoice: I have a receipt.
@@ -25,7 +25,8 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      She sounds very slightly relieved.`,{like:['caldis',1]}]});
    await tell($,`invoice: Very well. Clause nineteen. If the holder disputes that the item *is* an item, then the holder may bring three witnesses. I have never seen it used. I shall be in the barn. I shall not need a chair.`)}},
  {f:'au-2',goal:'Find three people who\'ll say that Ledger isn\'t a thing.',need:3,text:'You\'ve got your witnesses. Ledger\'s been told that he mustn\'t correct them.',parts:[
-  {f:'au-w1',at:['lantern',8,6,'Wick, about a machine'],run:async $=>{await tell($,`wick: Is he a what?
+  {f:'au-w1',at:['lantern',8,6,$=>f($,'wick-gone')?'Len, about a machine':'Wick, about a machine'],run:async $=>{await tell($,f($,'wick-gone')?`len: Is he a what?
+     len: Louise told him he'd want a lamp, and he said, "I have one built in." And then he took hers. So as not to hurt her feelings. He's still got it. He's had it lit since.`:`wick: Is he a what?
      wick: He came down here with that hat on, and I said, "You'll want a lamp, love," and he said, "I have one built in." And then he took mine. So as not to hurt my feelings. You show me the shelf that you buy *that* off.`)}},
   {f:'au-w2',at:['thirteen',15,8,'Nan Orla, about a machine'],if:'om-thirteen',run:async $=>{await tell($,`orla: He asked me how to spell my mother. Nobody's done that. Two hundred years, and they've all just guessed.
      orla: He's got a mark on his arm for every one of us that he couldn't find. He does it with a nail. I've told him it'll go septic.`)}},
@@ -38,12 +39,12 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
  {f:'au-3',at:['moot',13,2,'The hearing'],who:[['invoice',12,2,.6],['nasrin',14,2,0],['farid',10,4,.4]],text:$=>f($,'au-stay')?'Invoice lost. Then she asked if there were any vacancies. She\'s doing the valley\'s books, and she\'s got a hat.':f($,'au-free')?'The barn found that Ledger isn\'t property. It took four minutes. Three of them were about the biscuits.':'The barn found for Ledger. Meliora sent some men to appeal. They\'ve gone home.',run:async $=>{await tell($,`It's full. They've all brought their knitting.
    nasrin: Right. This one says he's a thing. That one says he isn't. Has anybody got a thing at home that remembers their birthday?
    There's a mutter. Somebody's got a clock that does.
-   invoice: I shall ask only one question. Unit Forty. If I open your casing, what shall I find?
+   invoice: I shall ask only one question. Unit Twelve. If I open your casing, what shall I find?
    ledger!: Four thousand, one hundred and eighteen people. And a button.`);
    const a=await choose($,'It\'s your turn. Invoice has got her pencil up.',{turn:['"Invoice. If I open yours?"','',{skill:'insight',dc:16,win:`She doesn't answer. It's the first time she's needed more than a second for anything.
      invoice: I counted the steps, coming down. Nobody had asked me to. There are two hundred and nine.
      invoice: I had not put that on the form.
-     ledger!: There are eleven that are not really there. I will show you.`,lose:`invoice: A warranty card.
+     ledger!: There are seven that are not really there. I will show you.`,lose:`invoice: A warranty card.
      But her pencil's stopped moving.`,won:'au-stay'}],
      price:['Put the price on the table. In coins.',`nasrin: What's that for?
      You say that if he's a thing, then you've just bought him. And you'd like to give him to himself.
@@ -59,35 +60,35 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      invoice: I did not send for them. I would like that noted.`);
      await battle($,[['enforcer',22,8,'Clearance Sergeant'],['trooper',20,10,'Clearance Hand 1'],['trooper',24,8,'Clearance Hand 2'],['gunner',23,6,'Clearance Gunner'],['burner',19,8,'Clearance Burner'],['drone',16,11,'Office Drone']],{scale:.76,goal:{type:"leader",text:"Put the sergeant down. The rest are paid by the hour, and it’s nearly five."}},`You wake up on a hay bale. Forty people are arguing about whether you're dead. "He's breathing," says Ledger. "I have been counting."`);
      await tell($,`invoice: That was not in the procedure. I shall be writing a very stiff letter.`)}
-   else if(f($,'au-stay'))await tell($,`invoice: I find for the… I find that I do not have a box for this.
-     She takes the form. She folds it, very neatly, into a small paper hat. You don't think she'd known that she was going to.
+   else if(f($,'au-stay'))await tell($,`invoice: I find for the… I find I do not have a box for this.
+     She takes the form. She folds it, neatly, into a small paper hat. You don't think she'd known that she was going to.
      invoice: Is there a vacancy?`);$.pay(90);$.like('ledger',1)}}]);
-O2.talk('moot','invoice',22,3,-1.2,'Invoice, doing the books','au-stay',chat('xinv',`invoice: You have twenty-six years of receipts here in a boot.`,`invoice: Somebody has given me a biscuit. I do not eat. I have filed it under B.`,`invoice: Unit Forty says that I will find that I like something, sooner or later. I am keeping a list of what it is not.`));
+O2.talk('moot','invoice',22,3,-1.2,'Invoice, doing the books','au-stay',chat('xinv',`invoice: You have twenty-six years of receipts here in a boot.`,`invoice: Somebody has given me a biscuit. I do not eat. I have filed it under B.`,`invoice: Unit Twelve says that I will find that I like something, sooner or later. I am keeping a list of what it is not.`));
 // ---------- a lesson in hiding ----------
 O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
- {f:'hd-1',at:['thirteen',20,5,'Nan Orla, looking up at the trees'],who:[['orla',20,6,-.4]],text:'The village hid from the company for two hundred years. The company\'s got better lamps now. Nan Orla wants somebody to teach the children.',run:async $=>{await tell($,`orla: They've got them new lamps. The white ones. They go through a hedge like a hot spoon.
+ {f:'hd-1',at:['thirteen',20,5,'Nan Orla, looking up at the trees'],who:[['orla',20,6,-.4]],text:'The village has hidden from the company for twenty-six years. The company\'s got better lamps now. Nan Orla wants somebody to give them all lessons.',run:async $=>{await tell($,`orla: They've got them new lamps. The white ones. They go through a hedge like a hot spoon.
    orla: We've always just gone quiet. It's not enough, now, is it? You've got a girl who was never found, till she wanted to be.
    neve!: I got found. I got found loads. It's only that I kept a list of why.
    orla: That'll do. That's a syllabus.`)}},
  {f:'hd-2',goal:'Teach the village three things about not being found.',need:3,text:'They know how to do it now. Two of them are so good at it that nobody\'s seen them since lunch.',parts:[
-  {f:'hd-a',at:['thirteen',6,5,'Eleven children, all in one bush'],run:async $=>{await tell($,`The bush is giggling. It's got twenty-two feet.
+  {f:'hd-a',at:['thirteen',6,5,'The whole village, in one bush'],run:async $=>{await tell($,`The bush is giggling. It's got twenty-four feet, and most of them are in slippers.
     neve!: Okay. What's wrong with this bush?
     kidh: It's got Teo in it.
     neve!: It's got everybody in it. If they find one of you, then they've found the lot. You've got to spread out. It's horrid, I know. You've got to be on your own for a bit.`);
-    await choose($,'Eleven faces have come out. They don\'t like that one at all.',{pair:['"In twos. Nobody\'s on their own."',`neve!: That's… Yeah. That's better. I'd have liked that.
+    await choose($,'Twelve faces have come out. The youngest of them\'s eight, and the next one up is sixty-six. They don\'t like that one at all.',{pair:['"In twos. Nobody\'s on their own."',`neve!: That's… Yeah. That's better. I'd have liked that.
       They all choose Teo.`,{set:'hd-pair',like:['neve',2]}],
-      alone:['"She\'s right. One each."',`They go. It's very quiet, for a wood with eleven children in it.
+      alone:['"She\'s right. One each."',`They go. It's quiet, for a wood with that many bad hips in it.
       neve!: You're good at this. I hate that you're good at this.`,{set:'hd-one'}]})}},
   {f:'hd-b',at:['hollow',14,5,'Where not to put your feet'],run:async $=>{await tell($,`neve!: They don't look for people. They look for where people have been. Look. That's a heel. That's another one. That's somebody with a sweet.
     She's right. It's a road. You could follow it with your eyes shut.`);
-    await choose($,'How do you make a wood look as though nobody lives in it?',{back:['"Walk backwards."','',{skill:'survival',dc:15,win:`It's an old trick, and it's a very good one. By the time that you've finished, there's a trail that goes from nowhere to a pond.`,lose:`You fall in the pond.`,won:'hd-trail'}],
+    await choose($,'How do you make a wood look as though nobody lives in it?',{back:['"Walk backwards."','',{skill:'survival',dc:15,win:`It's an old trick, and it's a very good one. By the time you've finished, there's a trail that goes from nowhere to a pond.`,lose:`You fall in the pond.`,won:'hd-trail'}],
       ledger:['"Ledger. How would *you* search it?"',`ledger!: Methodically. In squares. I would begin with the driest ground, because I would be thinking about my shoes.
       neve!: So we'll live in the wet bit.`,{set:'hd-trail',like:['ledger',2]}]})}},
   {f:'hd-c',at:['thirteen',24,9,'A smell of supper'],run:async $=>{await tell($,`neve!: It's the soup.
     orla: What's wrong with my soup?
     neve!: You can smell it from the moon, Nan. It's really good. That's the problem.
     There's a terrible silence.`);
-    await choose($,'She\'s got the ladle in her hand. She\'s been making it at six o\'clock for seventy years.',{early:['"Make it at noon. The hot air goes straight up, then."',`orla: Noon? What do we do at six?
+    await choose($,'She\'s got the ladle in her hand. She\'s been making it at six o\'clock for twenty-six years.',{early:['"Make it at noon. The hot air goes straight up, then."',`orla: Noon? What do we do at six?
       neve!: Eat it cold.
       You've seen people take the news of a death better.`,{set:'hd-soup'}],
       decoy:['"Make a second one. Somewhere else."',`orla: You want me to make soup for nobody?
@@ -95,7 +96,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
       orla: I could make a really bad one.`,{set:'hd-soup',like:['neve',1]}]})}}]},
  {f:'hd-3',at:['thirteen',9,5,'White lamps, coming through the trees'],text:$=>f($,'hd-win')?'Forty men with lamps walked straight through the village. One of them hung his coat on Teo.':'They found one of them. That was all that they found, before you found them.',run:async $=>{const n=['hd-pair','hd-trail','hd-soup'].filter(k=>f($,k)).length;await tell($,`It's not a drill. You can see it on her face. There's a line of white lights, a long way off, and they're all the same distance apart.
    neve!: Everybody hide.
-   It's a whisper. It isn't even that. And there were forty people, and there's a wood.`);
+   It's a whisper. It isn't even that. And there were thirteen people, and there's a wood.`);
    if(n>=3){$.set('hd-win');await tell($,`They come through. They're very close. One of them stops for a sandwich.
      "There's soup," says somebody.
      "It's horrible," says somebody else.

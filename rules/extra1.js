@@ -96,7 +96,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
    And she picks up an ottoman.`);$.like('neve',2)}},
  {f:'ly-5',at:['prom',6,5,'Cordelia, not counting'],who:[['wren',6,6,.4],['wrenm',7,5,-1.4]],text:$=>f($,'ly-pell')?'Cordelia\'s going to Neve\'s people, on Pell. They\'ve got forty bunks, and nobody there wears a number.':f($,'ly-stay')?'Cordelia\'s staying with her mother, and practicing being ordinary. She\'s getting quite bad at hide-and-seek.':'Cordelia\'s coming to see Neve on Saturdays, until the liner turns round.',run:async $=>{await tell($,`wrenm: I thought I was doing the right thing. They'd got a crest.
    wrenm: What do I do? Everybody's going to find out. She told the Captain what he was having for lunch.`);
-   await choose($,'She\'s holding her daughter\'s hood, as if there were a wind.',{pell:['"There are people on Pell. They know what she is. They\'d take you both."',`neve!: You'd have to work. It's mostly washing up. But there's a rule. Nobody's allowed to say "gifted." You put a mark in the jar.
+   await choose($,'She\'s holding her daughter\'s hood.',{pell:['"There are people on Pell. They know what she is. They\'d take you both."',`neve!: You'd have to work. It's mostly washing up. But there's a rule. Nobody's allowed to say "gifted." You put a mark in the jar.
      wren: Can I bring my rabbit?
      neve!: It's compulsory.`,{set:'ly-pell',like:['neve',2]}],
      stay:['"Keep her with you. Teach her when to be quiet."',`neve!: I could show her. It's like, you've got a door. You have to find out where the handle is.
@@ -106,7 +106,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
      She says it as if she'd been hiding them.`,{if:aboard($,'neve'),set:'ly-sat',like:['neve',3]}]});$.pay(90)}}]);
 // ---------- the strike ----------
 L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
- {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`Nobody's working. They're all just sitting there, very politely, with their hands in their laps. There's a mountain of plates.
+ {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`Nobody's working. They're all just sitting there, politely, with their hands in their laps. There's a mountain of plates.
    tilly: Bosun Okoro. We've downed spoons. It's not a mutiny. We looked it up.
    ambrose: They pay us in these.
    He's got a pocketful. They're blue, and they're very pretty, and they've got a little gold ship on them.
@@ -117,7 +117,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
      med:['"Let me talk to Odile."',`ambrose: Miss Marchand? She's in the same boat, sir. It's the same chips. She just folds them nicer.`],
      cold:['"You\'ve picked a bad week."',`tilly: There's never been a good one. We did look.`]})}},
  {f:'st-2',at:['casino',24,3,'The cashier\'s cage'],text:'It\'s all in the cage book. The Varmas have been paying the crew in chips for fourteen years. They\'ve been calling it "Morale."',run:async $=>{await tell($,`It's brass, and it's got a very small window, and behind it there's a very big book.`);
-   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It's written at the top of every page. It goes back for fourteen years. It comes to four hundred and six thousand marks.`,lose:`"Can I help you?" He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead. It takes much longer.`}],
+   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It's written at the top of every page. It goes back for fourteen years. It comes to three hundred and eighty thousand marks.`,lose:`"Can I help you?" He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead. It takes much longer.`}],
      truth:['"I\'d like to see how the crew\'s paid."',`He looks at you. He looks at the window. He turns the book round.
      "My sister's in the laundry," he says. "I didn't show you. I was doing the sky."`,{like:['tomas',1]}],
      neve:['"Neve."',`You don't see her do it. You just notice that you're holding a page.`,{if:crew($,'neve'),like:['neve',1]}]})}},
@@ -125,7 +125,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    tilly: Oh, no, you don't. Not in my scullery.
    ambrose: They'll break the good plates!`);
    await battle($,[['enforcer',22,8,'House Butler, assisting'],['trooper',24,10,'House Valet 1'],['trooper',20,7,'House Valet 2'],['thug',25,7,'House Valet 3'],['burner',26,9,'House Pastry Chef'],['spotter',27,5,'House Under-Butler']],{scale:.82,goal:{type:"alarm",who_:"House Valet 1",text:"One of the valets is going for the bell pull. Stop him."}},`You wake up in a sink. It's the pan sink. Somebody's put a towel under your head. "Two of them are locked in the bread oven," says the Bosun. "It's off. We're not animals."`)}},
- {f:'st-4',at:['prom',14,9,'Odile, and a very long bill'],who:[['tilly',13,9,1.4],['ambrose',15,10,-1.2]],text:$=>f($,'st-won')?'The crew were paid. In money. The Spoons have got a committee, and it\'s got a flag, with a spoon on it.':f($,'st-share')?'The crew own a fiftieth part of the Perpetua now. They\'ve asked for the bit with the kitchens.':'They went back to work, for the promise of it. The Bosun\'s framed the promise.',run:async $=>{await tell($,`odile: Four hundred and six thousand. I've read it twice. I kept on thinking that there'd be a joke at the end.
+ {f:'st-4',at:['prom',14,9,'Odile, and a very long bill'],who:[['tilly',13,9,1.4],['ambrose',15,10,-1.2]],text:$=>f($,'st-won')?'The crew were paid. In money. The Spoons have got a committee, and it\'s got a flag, with a spoon on it.':f($,'st-share')?'The crew own a fiftieth part of the Perpetua now. They\'ve asked for the bit with the kitchens.':'They went back to work, for the promise of it. The Bosun\'s framed the promise.',run:async $=>{await tell($,`odile: Three hundred and eighty thousand. I've read it twice. I kept on thinking that there'd be a joke at the end.
    odile: I can sign for a good deal, Captain. I've got her stamp. I've had it for nineteen years, and I've never used it for anything but flowers.
    She's got it in her hand.`);
    await choose($,'The whole Promenade\'s gone quiet. There\'s a duke, holding his own coat.',{sign:['"Use it."',`She breathes on it. She brings it down, and it makes a noise like a small door.
@@ -168,10 +168,10 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
      tomas: …Captain. That isn't on any of the news. I'd have seen that.`,{set:'ea-air',like:['tomas',2]}],
      home:['"Do you miss it?"',`edda: Every minute.
      edda: I miss drizzle.`,{set:'ea-air'}]});await tell($,`It's a small thing. She goes back to her tea. But Tomas has got his notebook out, and he's written it down, and he's underlined it twice. He doesn't say why.`)}},
- {f:'kt-3',at:['suites',24,5,'Sir Peregrine\'s door, half open'],who:[['foss',25,8,-2.8],['bibi',27,8,2.6]],text:$=>f($,'ea-back')?'Sir Peregrine gave it all back. He was quite good at it. He\'d never tried it in that direction before.':f($,'ea-stow')?'Sir Peregrine\'s money went to the people behind the wall. He says that it\'s the best return he\'s ever had.':'Sir Peregrine was asked to leave. As nobody can leave, he\'s been put in the laundry.',run:async $=>{await tell($,`They're packing. There's a heap of jewelry on the bed, about as big as a dog.
+ {f:'kt-3',at:['suites',24,5,'Sir Peregrine\'s door, half open'],who:[['foss',25,8,-2.8],['bibi',27,8,2.6]],text:$=>f($,'ea-back')?'Sir Peregrine gave it all back. He was quite good at it. He\'d never tried it in that direction before.':f($,'ea-stow')?'Sir Peregrine\'s money went to the people behind the wall. He says it\'s the best return he\'s ever had.':'Sir Peregrine was asked to leave. As nobody can leave, he\'s been put in the laundry.',run:async $=>{await tell($,`They're packing. There's a heap of jewelry on the bed, about as big as a dog.
    bibi: I *said* that the old lady'd talk.
    foss: She's got a very honest face. I nearly sold her a farm.
-   He sees you. He doesn't jump. He just gets very slightly smaller.
+   He sees you. He doesn't jump. He just gets slightly smaller.
    foss: I've never been, you know. To Earth. I was born on a barge. I had that picture over my bed. I used to think, if I could only get enough of them to believe it…`);
    await choose($,'The Contessa\'s got a hand in her bag. It isn\'t for a handkerchief.',{back:['"Give it back. All of it. In person."','',{skill:'persuasion',dc:14,win:`bibi: Peregrine. He's got a point.
      He goes down the whole queue, with a tray. He knows everyone's name. He says the stream had turned out to be seasonal.`,lose:`bibi: I'll give *you* back.
@@ -203,7 +203,7 @@ L.side('trays','Forty Trays',['pp-below'],[
      He takes off his glasses, and he cleans them. One of the trays offers him a napkin.`,won:'tr-nine'}],
      sugar:['Find something to put down.',`You've got a button. You put it next to the sugar lump. They all look at it.
      tray: *Bip*.
-     You're fairly sure that that was thank you.`,{set:'tr-in',like:['juno',1]}]})}},
+     You're fairly sure it was thank you.`,{set:'tr-in',like:['juno',1]}]})}},
  {f:'tr-3',at:['crew',12,10,'A man with a net'],text:'The House wanted the trays melted down. The trays didn\'t. They\'re very good at going for the knees.',run:async $=>{await tell($,`sweep: Faulty stock. Thirty-nine units. I've got a docket. They go in the crusher, and there's a new lot coming from Pell.
    The trays have all got behind you. They're trying to be quiet. One of them's rattling.
    sweep: It's a tray, Captain.`);

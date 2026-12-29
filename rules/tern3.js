@@ -8,9 +8,9 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   {f:'rs-boys',at:['redoubt',9,2,'Boys, round a stove'],who:[['recruit',10,3,-1.2]],run:async $=>{await tell($,`There are about twenty of them. They're all somebody's son or daughter, and they've all got the same hat. Somebody's grandmother has been busy.
      recruit: You're the ones from the ship. We heard. We have the log on as well. Everybody does.
      recruit: Is it right? Are our mams hungry?`);
-    await choose($,'They\'re eating porridge. They\'re eating it as if it might be taken off them.',{home:['"They\'ve got nineteen days of food left, at home. Did anybody say?"','',{skill:'persuasion',dc:20,lever:'hu-boys',win:`Nobody says anything. A girl at the back puts her spoon down, very carefully, so that it doesn't make a noise.
+    await choose($,'They\'re eating porridge. They\'re eating it as if it might be taken off them.',{home:['"They\'ve got nineteen days of food left, at home. Did anybody say?"','',{skill:'persuasion',dc:20,lever:'hu-boys',win:`Nobody says anything. A girl at the back puts her spoon down, carefully, so that it doesn't make a noise.
       recruit: He said they were fine. He said they'd got lamps in.
-      By the time that you get to the top of the steps there are eleven hats on the ground.`,lose:`recruit: That's what he said you'd say.
+      By the time you get to the top of the steps there are eleven hats on the ground.`,lose:`recruit: That's what he said you'd say.
       But he's stopped eating.`,won:'rs-left',like:['cass',1]}],
       join:['"Where do I sign up?"','',{skill:'deception',dc:19,win:`They're so pleased. They find you a hat. They tell you where everything is, all at once: the guns, and the grain, and the big warm box that runs the heaters.`,lose:`"You're old," says somebody, not unkindly.`,won:'rs-hat'}],
       leave:['Leave them to their breakfast.',`You take the long way round. Behind you, somebody starts to sing. It's the same thing that Eskil was singing.`]})}},
@@ -18,7 +18,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      tomas: Hello. Oh, you poor thing. What have they got you doing?`);
     await choose($,'It\'s the only thing between twenty children and thirty below. It\'s the only thing between six hundred people and no fish.',{swap:['Rig their heaters to the generator on the crawler. Take the core.','',{skill:'engineering',dc:20,win:`It takes twenty minutes, and nobody's heater so much as flickers.
       tomas: You see? You only ever had to ask it.`,lose:`Half of the heaters go out. Somebody shouts. You've got it on the sledge, though, and you're not giving it back.`,won:'rs-warm',like:['tomas',1]}],
-      take:['Take it now. They\'ve got coats.',`The lights go down all along the quarry, one step at a time. It's very quiet, and then it isn't.
+      take:['Take it now. They\'ve got coats.',`The lights go down all along the quarry, one step at a time. It's quiet, and then it isn't.
        juno: There's kids in those tents.
        You tell her they've got coats.`,{set:'rs-cold',like:['juno',-1]}],
       mark:['Leave it for now. Mark it for the way out.',`You chalk a cross on it. You feel a bit silly. It's the only square box in the place.`]})}},
@@ -45,7 +45,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
    rask: And then that young man reads it out over the soup, and I look down the hill, and they're coming out with a pram.
    cass: I'm sorry, sir.
    rask: You really are, aren't you?`);
-  const a=await choose($,'He really is sorry. He\'s sorry in the way that people are about the weather.',{nils:['"Nils is nine. How angry do you need him?"',`It goes in. You can see it go in. You can see him take it out again, and look at it, and put it with the others.
+  const a=await choose($,'He really is sorry. He\'s sorry in the way people are about the weather.',{nils:['"Nils is nine. How angry do you need him?"',`It goes in. You can see it go in. You can see him take it out again, and look at it, and put it with the others.
      rask: I know how old he is. I'm his uncle.`,{like:['cass',1],set:'rask-nils'}],
     right:['"You\'re right about Earth. You\'re wrong about them."',`rask: Am I? You had supper down there. Did anybody tell you they were hungry?
      rask: You can't save people like that. You can only wait until they fall over, and make sure you're standing there.`],
@@ -193,7 +193,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       ragna: No more charges. No more secrets. If we join it, then we'll be it, and it'll have to put up with us.`,{if:f($,'ilse-turned')||f($,'rask-home'),set:'tn-league',like:['neve',1]}],
     trade:['"Four thousand people at Halfway have got no beds and no water. You\'ve got two hundred empty ships, and a world made of ice. *They* need *you*."',`The rest of the shouting stops. You can see them all starting to count.
       magnus: How many beds?
-      ragna: You mean that they're in trouble? Well, why didn't you say so? Those poor people! Birk, how many of those hulls'll still hold heat? We've got too much ice. We've got more than we know what to do with!
+      ragna: You mean they're in trouble? Well, why didn't you say so? Those poor people! Birk, how many of those hulls'll still hold heat? We've got too much ice. We've got more than we know what to do with!
       cass: Sir. That was… Sir, that was beautiful.`,{set:'tn-trade',like:['cass',2]}],
     own:['Put it down on the nearest step. "It\'s yours. You don\'t owe anybody for it."',`birk: That's not my step. That's next door's.
       He looks at it. He looks at next door.
@@ -225,7 +225,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     gudrun: Budge up, then.
     Another door opens. Then there's Birk, with a fish. And there's Magnus, and he's got a real cheese; you don't know where he's had it. There's Eskil${f($,'tn-toes')?', on his stick':''}, and Pipaluk, and Lotte with the baby.`,
     f($,'tn-lost')?`Harald Sorley's chair goes by, with nobody in it, because somebody thought it ought to come.`:`Old Harald Sorley's got the cake plate. There's a cake on it.`);
-  await $.ui.fx?.('lamps');await tell($,`And then there's a window that goes dark, across the street. And there's another. All the way down the hill, one after the other, they're putting them out. And every time that one goes out, a door opens.
+  await $.ui.fx?.('lamps');await tell($,`And then there's a window that goes dark, across the street. And there's another. All the way down the hill, one after the other, they're putting them out. And every time one goes out, a door opens.
     solveig: Would you look at that. That's the best thing I've ever seen, and I've seen the Pope.
     cass: Sir? Have we got anything?`);
   await choose($,'It\'s completely dark, and the whole street\'s full of people carrying dinner.',{biscuits:['"We\'ve got biscuits. It\'s Thursday."',`He runs. He falls over twice.`,{like:['cass',2]}],
@@ -237,14 +237,14 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     cass: I've left the tapes running, sir. And Lotte's coming up on Sundays, and Birk's doing the log. He can't spell. I said it didn't matter.
     cass: I hung the coat back up. It isn't empty. It's just… It's covered.`,
     `cass: Una says I'm to tell you, sir. There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
-    cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought that nobody saw.
+    cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought nobody saw.
     caldis!: She'll have gone without, you know. She always… They always do, that sort.
     He's drying the same cup. He's been drying it for some time.`,
     f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`);
   const{finish}=await import('./chart.js');await finish($,'tn',summary($),{title:'Tern',text:Count(parts($.S))+' parts of the letter. Six hundred and eleven people have had their supper.'})}});
 export function summary($){const x=k=>f($,k),o=[];o.push(x('tn-earth')?'Tern signed the Common Air again, as an equal. It’s in big letters.':x('tn-league')?'Tern joined Landfall, and is making it hold its meetings on a Tuesday.':x('tn-trade')?'Halfway needed water and beds. Tern had far too much of both, and was delighted to help.':'Tern ate the oats, and owes nobody anything.');
   o.push(x('una-self')?'Una Thorsen told them herself. You stood next to her.':x('una-told')?'You told Skerry why Una had done it.':'Una Thorsen never said why she’d kept it. Nobody’s asked her.');o.push(x('va-turned')?'The Constancy came for the air, and left sixty tons of dinner.':'Commander Vane reports that Post Eleven has twelve men.');
-  o.push(x('co-neve')?'Neve told Cass about Corrigan Station herself.':x('co-lie')?'You lied to Cass about Corrigan Station. He knew.':'You told Cass about Corrigan Station.');if(x('tn-toes'))o.push('There’s fish under the ice again. Old Eskil went out for one that nobody needed, and lost two toes.');if(x('tn-fewfish'))o.push('Old Eskil came home with all of his toes. There were fourteen fish left, and nobody’s to touch them until Pipaluk says.');if(x('tn-lost'))o.push('Harald Sorley said that he wasn’t hungry.');o.push(x('rask-home')?'Aksel Rask is home. His mother’s lit the green lamp, and he’s peeling potatoes.':x('rask-gone')?'Aksel Rask walked away, with his lamp.':'Aksel Rask is in the cell at Post Eleven, with the herbs.');
+  o.push(x('co-neve')?'Neve told Cass about Corrigan Station herself.':x('co-lie')?'You lied to Cass about Corrigan Station. He knew.':'You told Cass about Corrigan Station.');if(x('tn-toes'))o.push('There’s fish under the ice again. Old Eskil went out for one that nobody needed, and lost two toes.');if(x('tn-fewfish'))o.push('Old Eskil came home with all of his toes. There were fourteen fish left, and nobody’s to touch them until Pipaluk says.');if(x('tn-lost'))o.push('Harald Sorley said he wasn’t hungry.');o.push(x('rask-home')?'Aksel Rask is home. His mother’s lit the green lamp, and he’s peeling potatoes.':x('rask-gone')?'Aksel Rask walked away, with his lamp.':'Aksel Rask is in the cell at Post Eleven, with the herbs.');
   for(const k in $.S.quests)if($.S.quests[k].d&&T.titles[k])o.push($.S.quests[k].s);return o}
 // People who’ve something to say when there’s nothing pressing
 T.talk('post','cass',9,7,0,'Cass, on watch','cass-gone',chat('tcass','cass: All quiet, sir.'))

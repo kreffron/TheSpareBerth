@@ -3,10 +3,10 @@ import {tell,choose,chat,crew,aboard} from './kit.js';
 import {T} from './tern.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-T.cast({marit:['Marit Holm','marit'],pris1:['A marine, tied to a stove','ensign'],pris2:['Another marine','recruit'],dora:['Dora, who says that it’s a sponge','ane'],lotte2:['Lotte','lotte'],smoke:['Captain Pike, of the Smoke','pike'],smith2:['A boy with a lantern','nils']});
+T.cast({marit:['Marit Holm','marit'],pris1:['A marine, tied to a stove','ensign'],pris2:['Another marine','recruit'],dora:['Dora, who says it’s a sponge','ane'],lotte2:['Lotte','lotte'],smoke:['Captain Pike, of the Smoke','pike'],smith2:['A boy with a lantern','nils']});
 // ---------- waiting for spring ----------
 T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
- {f:'sp-1',at:['larder',17,9,'A door at the back, with a wreath on it'],who:[['solveig',17,10,3]],text:'You can\'t dig a grave in forty feet of ice. So Tern\'s dead are kept at the back of the Store until there\'s a thaw. There hasn\'t been one for forty years.',run:async $=>{await tell($,`There's frost on the hinges. It's very quiet in there, and there's a chair.
+ {f:'sp-1',at:['larder',17,9,'A door at the back, with a wreath on it'],who:[['solveig',17,10,3]],text:'You can\'t dig a grave in forty feet of ice. So Tern\'s dead are kept at the back of the Store until there\'s a thaw. There hasn\'t been one for forty years.',run:async $=>{await tell($,`There's frost on the hinges. It's quiet in there, and there's a chair.
    solveig: Come in, come in. They don't bite.
    They're on shelves. They're wrapped up in good blankets. They've all got a card, with a name on it, and somebody's done a small drawing.
    solveig: We say they're waiting for spring. You can't get a spade in it, you see. My mother said, "It'll be next year." And *her* mother said it.
@@ -42,7 +42,7 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
      solveig: It'd be a week's heat between six hundred and eleven of us. That's not much each.
      There's a mutter. It goes round. It's people offering their stoves.`,{if:any($,'kt-lemon','tn-kettle'),set:'sp-fire',like:['juno',2]}],
      keep:['"They\'re company. Let them stay."',`una: …Yes.
-     una: Yes. I think that I'd miss them.
+     una: Yes. I think I'd miss them.
      She pats the shelf, as you'd pat a horse.`,{set:'sp-keep',like:['ledger',2]}]});$.pay(60);$.like('ledger',2)}}]);
 // ---------- a very small war ----------
 T.side('kings','Kings',['tn-steps','tn-rask'],[
@@ -55,9 +55,9 @@ T.side('kings','Kings',['tn-steps','tn-rask'],[
    caldis!: Oh, I say.`);
    await choose($,'She\'s already put the kettle on.',{cal:aboard($,'caldis')&&['"Caldis plays."',`caldis!: I ought to warn you, madam. I'm the best loser in the Hyades.
      ilse: And I ought to warn you that I'm not interested in how you lose.
-     He sits up, very slightly. You've not seen him do that before.`,{set:'ki2-cal',like:['caldis',2]}],
+     He sits up, slightly. You've not seen him do that before.`,{set:'ki2-cal',like:['caldis',2]}],
      you:['"I\'ll play."',`ilse: Good. I've been playing Tor. He's dead.`,{set:'ki2-you'}]})}},
- {f:'ki2-2',at:['redoubt',17,12,'A game, on melting ice'],who:[['pris1',16,12,1],['pris2',18,12,-1],['ilse',20,11,-1.4]],text:$=>f($,'ki2-won')?'Ilse lost. It\'s the first time. She\'s had the board put away, just as it was, so that she can look at it.':'It melted before anybody could win. Ilse gave them back anyway. She said that it was the best conversation she\'d had all year.',run:async $=>{let n=0;await tell($,`She opens as if she were closing a door. There's a crowd. Nobody's saying anything.`);
+ {f:'ki2-2',at:['redoubt',17,12,'A game, on melting ice'],who:[['pris1',16,12,1],['pris2',18,12,-1],['ilse',20,11,-1.4]],text:$=>f($,'ki2-won')?'Ilse lost. It\'s the first time. She\'s had the board put away, just as it was, so that she can look at it.':'It melted before anybody could win. Ilse gave them back anyway. She said it was the best conversation she\'d had all year.',run:async $=>{let n=0;await tell($,`She opens as if she were closing a door. There's a crowd. Nobody's saying anything.`);
    const a=await choose($,'She\'s left a castle on its own, out on the left. It looks like a mistake.',{take:['Take it.',`It wasn't a mistake.
      ilse: Everybody takes it.`],leave:['Leave it alone.',`ilse: …Oh.
      She looks up, for the first time.
@@ -97,7 +97,7 @@ T.side('marit','Number Seventy-Two',['co-done'],[
      name:['"What was her name?"',`marit: …
      marit: Kari. She was called Kari.
      neve!: Seventy-two. Kari Holm. She'd got a loose tooth.
-     Marit's arm's still up. It's as though she'd forgotten what it was for.`,{set:'mr-name',like:['neve',2]}],
+     Marit's arm's still up. `,{set:'mr-name',like:['neve',2]}],
      let:['Don\'t do anything.',`She hits her again. Then she stops. She looks at her own hand.
      marit: I thought it'd be… I've been thinking about that for five years.
      neve!: I know. Did it help?
@@ -108,16 +108,16 @@ T.side('marit','Number Seventy-Two',['co-done'],[
    Round the rim, in very small letters, there are two hundred and six names.
    marit: The runner's gone through the ice. I can't…
    And there's a sort of clanking. It's coming from three sides. It's old, and it's rusty, and it's spent forty years looking for scrap.`);
-   await battle($,[['walker',32,7,'The Digger'],['stalker',30,2,'Grit Spreader 1'],['stalker',22,8,'Grit Spreader 2'],['drone',31,4,'Gaff Drone 1'],['stalker',24,2,'Ice Corer'],['drone',20,6,'Gaff Drone 2']],{scale:.88,goal:{type:'guard',ward:['mender',26,5,'Marit','marit'],text:'They want the bell. Marit won\'t let go of it.'}},`You wake up under the tarpaulin, with the bell. It's humming, very quietly, all by itself. Somebody's holding your hand. It's Marit. She lets go of it as soon as she notices.`);
+   await battle($,[['walker',32,7,'The Digger'],['stalker',30,2,'Grit Spreader 1'],['stalker',22,8,'Grit Spreader 2'],['drone',31,4,'Gaff Drone 1'],['stalker',24,2,'Ice Corer'],['drone',20,6,'Gaff Drone 2']],{scale:.88,goal:{type:'guard',ward:['mender',26,5,'Marit','marit'],text:'They want the bell. Marit won\'t let go of it.'}},`You wake up under the tarpaulin, with the bell. It's humming, quietly, all by itself. Somebody's holding your hand. It's Marit. She lets go of it as soon as she notices.`);
    await tell($,`Neve's got the rope over her shoulder. She's got blood on her chin. She's already pulling.
    marit: You're little. I'd thought you'd be… In my head, you're about ten feet tall.`)}},
- {f:'mr-3',at:['farlight',15,11,'A frame, looking out over the ice'],who:[['marit',14,11,1.2]],text:$=>f($,'mr-neve')?'Neve rings the bell at Farewell Light, whenever she\'s on Tern. It takes two hundred and six pulls. Marit brings her a cup of tea at about sixty.':f($,'mr-both')?'They rang it together. They still don\'t like each other very much. They write.':'Marit rings the bell herself. You can hear it from the Mile. She says that she\'s getting used to the sound.',run:async $=>{await tell($,`It's up. It's facing the place in the sky where Corrigan used to be. You can't see anything there. You wouldn't know.
+ {f:'mr-3',at:['farlight',15,11,'A frame, looking out over the ice'],who:[['marit',14,11,1.2]],text:$=>f($,'mr-neve')?'Neve rings the bell at Farewell Light, whenever she\'s on Tern. It takes two hundred and six pulls. Marit brings her a cup of tea at about sixty.':f($,'mr-both')?'They rang it together. They still don\'t like each other very much. They write.':'Marit rings the bell herself. You can hear it from the Mile. She says she\'s getting used to the sound.',run:async $=>{await tell($,`It's up. It's facing the place in the sky where Corrigan used to be. You can't see anything there. You wouldn't know.
    marit: There. It wants ringing.
    She's got the rope. She's not doing anything with it.
    marit: I can't. I've come all this way. I've made the thing, and I can't.`);
    await choose($,'There\'s no wind at all.',{both:['"Together."',`neve!: She won't want…
      marit: Get hold of it, girl.
-     It's an awful noise. It's like somebody dropping a kitchen. They do it two hundred and six times. By about the thirtieth, it's the best sound you've ever heard.`,{set:'mr-both',like:['neve',3]}],
+     It's an awful noise. They do it two hundred and six times. By about the thirtieth, it's the best sound you've ever heard.`,{set:'mr-both',like:['neve',3]}],
      neve:['"Neve. You know what order they go in."',`Neve takes it. She shuts her eyes.
      neve!: One. Peter Abbot. He'd got odd socks.
      *Clang*.
@@ -127,7 +127,7 @@ T.side('marit','Number Seventy-Two',['co-done'],[
      marit:['Wait. She\'ll do it when she\'s ready.',`You all stand there. It's twenty minutes. Nobody even coughs.
      *Clang*.
      marit: …Kari.
-     She does the rest very fast, as if somebody might stop her.`,{set:'mr-self',like:['cass',1]}]});
+     She does the rest very fast.`,{set:'mr-self',like:['cass',1]}]});
    await tell($,`marit: I don't forgive you.
    neve!: No.
    marit: You can come and have some tea, though. You look dreadful.`);$.pay(80)}}]);
@@ -178,10 +178,10 @@ T.side('wrong','A Light in the Wrong Place',['tn-chase'],[
    cass: Sir. There's a boat.
    There is. It's small, and it's coming in fast, and it's turning towards you.`);
    await battle($,[['enforcer',29,11,'Freight Boss Pike'],['raider',27,9,'Smoke Cutter 1'],['raider',33,8,'Smoke Cutter 2'],['gunner',26,14,'Smoke Harpooner'],['burner',31,14,'Smoke Stoker'],['raider',24,11,'Smoke Cutter 3'],['spotter',32,5,'Smoke Lookout']],{scale:.86,goal:{type:'reach',zone:[[31,11],[32,11],[31,12],[30,12],[32,12],[31,10],[32,10]],text:'Get to the false light and put it out before the boat hits the Teeth.'}},`You wake up on a sledge, going quite fast. There's a boy next to you, on half a bicycle. "I fell off," he says. "It was brilliant." Behind you, there isn't a light.`)}},
- {f:'wl-3',at:['strand',17,3,'A boy, and no bicycle'],who:[['smith2',18,3,-1.4],['donal',19,4,-1.4]],text:$=>f($,'wl-light')?'There\'s a boy at Farewell Light. He runs up and down the stairs. Donal says that it\'s like having a very loud cat.':'The boy went with Pike. She\'d come back for him. She was crying so hard that she couldn\'t read him his rights.',run:async $=>{await tell($,`smith2: What happens to me now?
+ {f:'wl-3',at:['strand',17,3,'A boy, and no bicycle'],who:[['smith2',18,3,-1.4],['donal',19,4,-1.4]],text:$=>f($,'wl-light')?'There\'s a boy at Farewell Light. He runs up and down the stairs. Donal says it\'s like having a very loud cat.':'The boy went with Pike. She\'d come back for him. She was crying so hard that she couldn\'t read him his rights.',run:async $=>{await tell($,`smith2: What happens to me now?
    He's about ten. He's called Smith. It's the name that was on the sack.
    smith2: She wasn't bad. She always gave me the middle of the bread.`);
-   await choose($,'Donal\'s looking at him in the way that some people look at an empty shelf.',{light:['"Can you go up and down stairs?"',`smith2: How many stairs?
+   await choose($,'Donal\'s looking at him in the way some people look at an empty shelf.',{light:['"Can you go up and down stairs?"',`smith2: How many stairs?
      donal: Two hundred and four.
      smith2: …Do I get to touch the light?
      donal: You get to polish it.

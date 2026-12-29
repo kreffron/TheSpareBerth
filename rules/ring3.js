@@ -29,7 +29,7 @@ after(S3,'a3-page',
      There are heads in the window. They're only for the hats. You're nearly sure. You count them, and there are nine.`);
      await choose($,'The breaker\'s at the back. You\'ll have to walk past them.',{count:['Count them again on the way out.',`Eight.
        neve: I hate this. I hate this. I hate this.
-       The ninth stand's still there. It's rocking, very slightly.`,{like:['neve',1]}],
+       The ninth stand's still there. It's rocking, slightly.`,{like:['neve',1]}],
       no:['Don\'t count them.',`You pull the switch. One lamp comes on, a long way down the street. It's yellow, and it's no bigger than a star.
        It's enough to see the window by. You don't look at the window.`]})}},
   {f:'dk-b',at:['dark',17,11,'The second breaker, by a telephone'],run:async $=>{await tell($,`There's a public telephone, on the corner. The receiver's off. It's hanging down by its wire.
@@ -41,9 +41,9 @@ after(S3,'a3-page',
       talk:['Pick it up. "Who did you used to be?"',`It doesn't say anything for a while. There's a sort of rustle.
        mc: Please. We're still in here.
        mc: Cold.
-       It isn't anyone's voice, that one. It's very small. You don't think that it's used it before.`,{set:'dk-talk',like:['moru',3]}]})}},
+       It isn't anyone's voice, that one. It's very small. You don't think it's used it before.`,{set:'dk-talk',like:['moru',3]}]})}},
   {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`There's a school. There are little coats, on little pegs. It's gone eleven weeks, and somebody's drawn on the wall, in chalk. There's a row of lines, in fives.
-     You can hear children, down there. They're singing. It's very quiet, and it's a bit flat.
+     You can hear children, down there. They're singing. It's quiet, and it's a bit flat.
      juno: That's them. That isn't us. That's not anybody that we know. That's really —
      neve: How do you know?
      juno: They've got the words wrong. It never gets the words wrong.`);
@@ -55,7 +55,7 @@ after(S3,'a3-page',
   run:async $=>{$.set('a3-dark');await $.move('dark',9,7);await tell($,`All of the lights come on.
    They come on one after another, all the way up the street, very fast.
    And you see how many of them there are.`)}},
-{f:'a3-voices',id:'voices',at:['dark',15,7,'All of them, standing very politely in the road'],who:[['twelve',19,6,-1.5],['mj',21,8,-1.5],['mt',11,8,1.5],['mn',8,6,1.4],['my',22,5,-1.4],['mc',13,3,.2]],goal:'The lights are on. You wish that they weren\'t.',run:async $=>{
+{f:'a3-voices',id:'voices',at:['dark',15,7,'All of them, standing very politely in the road'],who:[['twelve',19,6,-1.5],['mj',21,8,-1.5],['mt',11,8,1.5],['mn',8,6,1.4],['my',22,5,-1.4],['mc',13,3,.2]],goal:'The lights are on. You wish they weren\'t.',run:async $=>{
   await tell($,`They're standing in the street. They're on the roofs. They've got too many places to bend. There's one in a hat.
    They aren't doing anything. They've just got their heads on one side.
    mj: Stay where I can hear you.
@@ -97,10 +97,10 @@ S3.side('spoken','Is He Spoken For?',['a3-soup'],[
      He goes over to the counter. It takes him a while.
      ledger!: Mrs. Pruett. Would you care for some tea.
      pruett: Oh! It's *Beryl*.`,{set:'sk-talk',like:['ledger',3]}]})}},
- {f:'sk-2',at:['long',20,12,'Two cups of tea, and a great deal of paper'],wait:$=>f($,'a3-page'),who:[['pruett',21,13,-1]],text:$=>f($,'sk-form')?'There\'s a filing cabinet, in the back of the tea shop on the Long Mile. There\'s one form in it. It\'s ticked.':'Ledger went for tea. He says that he didn\'t write any of it down. He says that he thinks that he\'ll remember.',run:async $=>{await tell($,`They've been here for two hours. He's shown her how he indexes. She's shown him how she does her sevens.
+ {f:'sk-2',at:['long',20,12,'Two cups of tea, and a great deal of paper'],wait:$=>f($,'a3-page'),who:[['pruett',21,13,-1]],text:$=>f($,'sk-form')?'There\'s a filing cabinet, in the back of the tea shop on the Long Mile. There\'s one form in it. It\'s ticked.':'Ledger went for tea. He says he didn\'t write any of it down. He says he thinks that he\'ll remember.',run:async $=>{await tell($,`They've been here for two hours. He's shown her how he indexes. She's shown him how she does her sevens.
    pruett: He doesn't drink it. He just holds it, so that I'm not on my own.
    ledger!: It is warm. I did not know that one was allowed simply to hold it.
-   pruett: I've got forty-one years till my pension. I thought I might take up travel.`);await choose($,'He\'s got a crumb on him. You don\'t know how. He seems to be very proud of it.',{write:['"You could write to each other."',`They both go very quiet.
+   pruett: I've got forty-one years till my pension. I thought I might take up travel.`);await choose($,'He\'s got a crumb on him. You don\'t know how. He seems to be very proud of it.',{write:['"You could write to each other."',`They both go quiet.
      ledger!: Correspondence.
      He says it very quietly.`,{like:['ledger',3]}],go:['Leave them to it.',`You put a coin down for the tea. When you look back through the window, she's doing up a button on his chest that isn't a button. It's a fuse.`,{like:['ledger',2]}]});$.pay(40)}}]);
 S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
@@ -120,7 +120,7 @@ S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
    She gives him her foot.`);await tell($,`She walks up the hall in them, and she walks back. They squeak.
    maren: They're lovely. They're just as nice as I'd thought.
    grumm: They'll give a bit. You've got to go out in them, mind.
-   maren: Yes. I expect that I'd better.`);$.pay(60)}}]);
+   maren: Yes. I expect I'd better.`);$.pay(60)}}]);
 S3.talk('dark','celli',20,8,-1.5,'Ottilie, with a cello','a3-voices',chat('xcel',`celli: It's got a wonderful echo. …Sorry. That was in very poor taste.`,`celli: I'm doing requests. Somebody asked for *anything that isn't a lullaby*.`));
 after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand people, and five closed doors'],who:[['voll',5,8,1.2],['drayman',10,8,-1.5],['vane',4,10,1.6],['halb',13,8,-1.4]],goal:'The crack\'s getting longer. They\'re all down at the docks, and nobody\'s opened a door.',run:async $=>{
   await tell($,`They've got prams. They've got birdcages. There's a man with a bath on his back.
@@ -146,7 +146,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
     shame:['"Which one of you wants to be the last?"',`They all look at one another. You can see it going round.
      caldis: I've attended a number of balls. It's always the same. Nobody wants to be first. But I've seen men break their ankles so as not to be last.
      Three ramps come down at once. One of them lands on Voll's foot.`,{set:'gu-shame',like:['caldis',3]}]});
-  await tell($,`It's like a cork coming out.
+  await tell($,`
    They go up the Company's ramp, and they go up Landfall's. There's a Dray man carrying a pram. There's a boy with somebody else's boots on, and he's got a birdcage in each hand.
    voll: Mind your head. Mind your… There's a step, love.
    drayman: There's children in my cabin. There's jam.
@@ -158,7 +158,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
    There's a long window in the side. You can see six hundred beds, all made up, with a folded towel on each.
    You tell her that there's nobody in them.
    hart!: No. They're reserved.
-   She sails at ten past four. It's exactly the time that it said on the timetable.`,f($,'ha-boy')&&`There's a boy on the dock with no coat on. He's got four of Meliora's air tanks on a trolley. He says that nobody'd scheduled them.`);
+   She sails at ten past four. It's exactly the time that it said on the timetable.`,f($,'ha-boy')&&`There's a boy on the dock with no coat on. He's got four of Meliora's air tanks on a trolley. He says nobody'd scheduled them.`);
   if(f($,'vo-heard','ru-sand'))await tell($,`You pass Voll, and Overseer Rusk, sitting on the same crate. They aren't talking. He's holding a baby. She's holding its hat.`);
   $.pay(100);$.stand('protectorate',1);$.stand('landfall',1)}});
 // ---------- the chair ----------
@@ -182,7 +182,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
    nasrin: But we'd all still be there in a week.
    una: Yes. That's the good part.`);await choose($,'There\'s a hat on the seat next to her. She\'s saving it for somebody. You can\'t think who.',{fire:['"And if there is a fire?"',`una: Then somebody'll shout, and we'll all grumble, and we'll pick up a bucket. And afterwards we'll have a meeting about the shouting.`,{like:['tomas',1]}],hat:['"Who\'s that for?"',`una: Whoever's late. There's always one.`,{like:['moru',2]}]})}},
  {f:'lb-vane',at:['chamber',19,3,'Commander Vane, folding a flag'],who:[['vane',19,2,0]],run:async $=>{await tell($,`vane: It's got moth. I've been carrying it about for twenty years, and I never opened it right out.
-   vane: Here's what's wrong with mine. We got used to being thanked. You keep a light on for long enough, and you start to think that it's *your* light.
+   vane: Here's what's wrong with mine. We got used to being thanked. You keep a light on for long enough, and you start to think it's *your* light.
    vane: If you kept us, then somebody'd have to be able to tell us to get out. And they'd have to be able to make it stick.`);await choose($,'You hold the other end. It\'s got a hole in it, right through the middle star.',{mend:['"It could be mended."',`vane: It could. You'd always be able to see where.
      He thinks about that.
      vane: I believe that I'd rather you could.`,{like:['cass',2]}],keys:['"What if every world had a key?"',`vane: To what?
@@ -216,14 +216,14 @@ after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who is
      frankie: I could see in. You'd got the lamps lit. There were two bunks with nobody's coat on them, and I was forty feet away with my thumb on the button.
      frankie: You never put that in the letters. I kept on looking for it.`,{set:'fr-said',like:['juno',2]}],
     looked:['"I\'ve been looking for you."',`frankie: I know. I got the letters. I'd had about enough of you by the second one.
-     frankie: You said that you were sorry. You said there'd been a mistake. There wasn't a mistake. You'd got two empty bunks. I could see in.`],
+     frankie: You said you were sorry. You said there'd been a mistake. There wasn't a mistake. You'd got two empty bunks. I could see in.`],
     eaten:['"Have you eaten?"',`frankie: Don't. Don't you dare be nice to me.
      frankie: …No.
      frankie: You weren't full, you know. I could see in.`]});
   await tell($,`frankie: It was about a coat.
-   You know that it was. You've got it on. There's a patch inside the left sleeve, in very small stitches, and Frankie's looking at it.
+   You know it was. You've got it on. There's a patch inside the left sleeve, in very small stitches, and Frankie's looking at it.
    frankie: I was three days on that dock. I did two years of other people's shirts. And then I got on a raft, to come and give you a piece of my mind. There were seven of us, when we set off.
-   frankie: Everybody wants me to say that it's all right. I'm not going to say it.`);
+   frankie: Everybody wants me to say it's all right. I'm not going to say it.`);
   await choose($,'You\'ve kept a berth empty for seven years. You\'ve told anybody who asked that it\'s for whoever needs it.',{yours:['"It\'s yours. It always has been."',`frankie: No, it isn't. It's been *yours*. You've been keeping it so that you could look at it.
      That goes in, and it stays in.
      frankie: Is it dry?`],
@@ -233,7 +233,7 @@ after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who is
     row:['"We never finished that row. Come and finish it indoors."',`frankie: Don't. I'm not laughing. It's wind.
      It's quite a lot of wind.
      frankie: Is it dry?`,{like:['neve',1]}]});
-  await tell($,`You say that it's dry. You say that there's a sock behind the pipe.
+  await tell($,`You say it's dry. You say there's a sock behind the pipe.
    frankie: One night. I'm not unpacking.
    Frankie goes up the ramp, past you, and doesn't look round.`);$.set('fr-aboard')}});
 S3.talk('ship','frankie',19,8,-1.5,'Frankie','fr-aboard',chat('frs',`frankie: I'm not stopping. I'm just sitting down.`,`frankie: Your engineer's asked me how I like my eggs. I don't know what to say to people like that.`,`frankie: Whose is the sock?`));

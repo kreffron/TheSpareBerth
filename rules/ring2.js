@@ -14,7 +14,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    neve: Forty. I used to be. I'm Neve.
    The girl looks at her. She looks at her for a long time. The pony's ears have gone back, and all the daisies are leaning over.
    kidr: You can do that? You can just be a different thing?`);
-  await tell($,`larka: Children! Indoors! …Captain. How lovely. I'm afraid that it isn't a visiting day.
+  await tell($,`larka: Children! Indoors! …Captain. How lovely. I'm afraid it isn't a visiting day.
    ledger!: I have the ledger from Meliora. "Batch House Four. Ponies, for morale."
    larka: They're happy here. They've got a lake.
    kidr: What's a visiting day?`);
@@ -46,7 +46,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    There's one wire that's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that somebody's cut in the wall.
    cass: That's the road to Earth, sir.`);
   await choose($,'It\'s shaking. It\'s like a rope with something very heavy on the end of it.',{why:['"She\'s starving a city to keep a door open?"',`ilune!: That's Maren. She never did do things by halves.
-     ilune!: And she won't have told anyone. She'll have thought that it'd frighten them.`,{set:'la-why',like:['caldis',2]}],
+     ilune!: And she won't have told anyone. She'll have thought it'd frighten them.`,{set:'la-why',like:['caldis',2]}],
     long:['"How long can it hold?"',`tomas: At this rate? Till the ring comes apart. About three hours.
      tomas: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be asked.
      wilf: Um. I'm Control. I could ask you?`,{set:'la-tomas',like:['tomas',3]}]});
@@ -65,7 +65,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
   await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. She's about seventy. She's got a good suit on, and no shoes.
    maren: You'll be the courier. You're very late.
-   maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew that nobody was, they'd fight. And then I couldn't think how to come out and say that I'd… One leaves it a day. And then it's eleven weeks.`);
+   maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew nobody was, they'd fight. And then I couldn't think how to come out and say I'd… One leaves it a day. And then it's eleven weeks.`);
   const a=await choose($,'There\'s a letter on the table. It\'s been folded and unfolded so many times that it\'s coming apart.',{sit:['Sit down on the floor.',`You sit. It *is* warm.
      Nobody says anything. After a while, she moves her feet, so that there's room for somebody else's.
      maren: I used to have such a lot of meetings.`,{set:'ma-kind',like:['moru',3]}],
@@ -74,7 +74,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      maren: I couldn't think where to start. That's all. I'd look at them. There were so many.`,{set:'ma-kind',like:['caldis',4]}],
     dark:['"Eleven thousand people live in the piece that you turned off."',`maren: Eleven thousand, two hundred and six. I turned it off myself. I went and I stood there. I knew the name of the man who had the shoe shop.
      maren: I *know* what I've done, Captain. I've got it written down. Would you like to hear why?`,{set:'ma-hard',like:['juno',2]}]});
-  await tell($,`Someone's coming down the stairs. He's got a very tidy beard. He's got a pistol, and he's holding it as if it were somebody else's.
+  await tell($,`Someone's coming down the stairs. He's got a very tidy beard. He's got a pistol, and he's holding it in both hands.
    slade: Resident. You aren't well. Come away from those people.
    maren: Julian. Is that my stamp?
    slade: Somebody had to! Somebody had to do something! You were on the floor!`);
@@ -82,7 +82,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      slade: I had to decide who got the air.
      slade: Every morning. I did it before breakfast. I thought that it'd stop feeling like…
      Moru's voice comes over the radio, from a long way off. She must have been listening. "Is he hungry?" it says.
-     He sits down on the bottom stair. He puts it down next to him, very carefully, among the cups.
+     He sits down on the bottom stair. He puts it down next to him, carefully, among the cups.
      slade: I'd do it again, you know. It was the right sum. Nobody's shown me yet where it's wrong.
      maren: No, dear. I don't suppose that anybody can.`,lose:`slade: I *am* tired. I'm so tired of people like you.
      The masks come in at every window at once.`,won:'sl-down'}],
@@ -90,7 +90,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      Neve takes it out of his hand. She's very gentle about it. She might be taking a wasp off a baby.
      neve: There isn't one. Not on this sort.
      slade: …Oh.
-     He sits down on the bottom stair. He looks about nineteen.`,{if:known($,'w'),tag:'Known for being shrewd',lean:'w2',set:'sl-down',like:['neve',2]}],
+     He sits down on the bottom stair. He looks a good deal younger, sitting down.`,{if:known($,'w'),tag:'Known for being shrewd',lean:'w2',set:'sl-down',like:['neve',2]}],
     maren:['Look at her. "It\'s your house."',`She gets up. It takes her a while. She's got odd socks on.
      maren: No, dear. That's enough, now.
      It's a very ordinary voice. She must have used it on a great many people. He lowers his arm.
@@ -108,12 +108,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`ledger!: "The sea stopped making it. It was ours, and it was free, and it was so very big. We've known for sixty years. There are four billion of us, and there are pumps, and they're old, and we don't really know how they work.
    ledger!: "If we left the roads open, then everybody'd run. You'd have had a billion people at your doors, and you've barely enough for your own. You kept a law for us. *Whoever's out there, you let them in.* We couldn't ask you to keep that one. It would have killed you.
    ledger!: "So we're shutting ourselves in. It seemed the decent thing.
-   ledger!: "This isn't an order. We haven't got any more of those. It's only that a few of us thought that somebody ought to know. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
+   ledger!: "This isn't an order. We haven't got any more of those. It's only that a few of us thought somebody ought to know. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
    ledger!: "Chicago. Tuesday."`);
   await tell($,`It's a small kitchen. For a while, all that you can hear is the tap.
    juno!: They were dying. They were dying, and they said it was the weather.
    neve!: They could've asked. Why didn't they just —
-   tomas!: You don't, though. Do you? You think that you'll get it fixed first, and then you'll mention it. I've done it with a boiler.
+   tomas!: You don't, though. Do you? You think you'll get it fixed first, and then you'll mention it. I've done it with a boiler.
    neve!: It's a planet, Tomas.
    tomas!: It was quite a big boiler.
    caldis!: Four billion people sat down and wrote us an apology for the noise. I've known a great many aristocrats. I never met one with manners like that.
@@ -131,7 +131,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     risk:['"It could finish us as well."',`caldis: It could. I'd like it to be said. If we send what we've got, then there are people here who'll go without it.
      maren: Thank you. I've been waiting for eleven weeks for somebody else to say that out loud.`,{set:'pg-risk',like:['caldis',2]}]});
   await tell($,`maren: They'll have to be told. All of them. In there.
-   She means the Assembly. She's looking at the door as if it were the top of a very high diving board.
+   She means the Assembly. She's looking at the door.
    maren: I haven't got any shoes on.`);if(aboard($,'moru'))await tell($,`moru!: Mine are too big. But they are warm.`)}},
 // ---------- the night before ----------
 {f:'a3-eve',id:'juno3',at:['ship',14,8,'Supper'],who:[['ilune',17,7,-1.5],['maren',10,6,1],['frankie',19,8,-1.5]],goal:'The Assembly will open at first bell. It\'s been a long day. Go back to the Spare Berth.',run:async $=>{
@@ -161,7 +161,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      cass: So am I, sir.
      neve: So am I. I'm always frightened. I thought it was just the hair.
      moru: I am sixty years frightened. You put your boots on. It comes with you. It is quite small, once it is outside.`,{set:'ev-true',like:['cass',3]}],
-    thanks:['"I\'d say that I\'d had a very good crew."',`Cass gets very interested in his spoon.
+    thanks:['"I\'d say I\'d had a very good crew."',`Cass gets very interested in his spoon.
      caldis: Now look what you've done. Tomas is leaking.
      tomas: It's the onions.
      neve: There aren't any —
@@ -180,7 +180,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    It goes quiet all the way up to the roof.`);
   await tell($,`maren: My name's Maren. I'm the Resident. I've been on the floor.
    There's a sort of laugh.
-   maren: I had a letter, and I hid it, because I thought that you'd be frightened. I expect that you will be. I ought to have let you get on with it. I'm going to read it now. And then I'm going to sit down, and I don't think that I shall get up again. Not in that chair.
+   maren: I had a letter, and I hid it, because I thought you'd be frightened. I expect you will be. I ought to have let you get on with it. I'm going to read it now. And then I'm going to sit down, and I don't think I shall get up again. Not in that chair.
    She reads it. She does it very badly. Nobody minds.`);
   await tell($,`Nobody's shouting. That's what's so odd. You can hear three thousand people breathing. They've all noticed they're doing it.
    voll: So they cut us loose. They cut us loose! Then we're free! There's nothing to hold us!
@@ -203,7 +203,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      una: Well. That's an answer. It's a lonely one. I'd still come if you rang.`,{set:'end-none',like:['neve',1]}]});
   await tell($,`speaker: It's been moved! Those in favor?
    It isn't everyone. It wouldn't ever be everyone. But it starts on the left, with nineteen people who came on a mail boat. And then it goes up the stairs, and along the lights, and there are hands, right up into the dark.
-   ledger: I make it two thousand, two hundred and six. And one pigeon.`);
+   ledger: I make it one thousand, nine hundred and forty. And one pigeon.`);
   await tell($,`The door at the back opens. It's Clemency Hart. She's got her folding table under one arm, and she's put her head in to see if it's raining.
    Una takes her hat off the seat next to her.
    una: There's a chair here, love. We've been keeping it.
@@ -250,7 +250,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren!: Captain. You'll find a kettle in your galley. It's the good one. I'd like it to go somewhere.`);
   const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),true].filter(Boolean).length;
   await tell($,n>3?`There are ships behind you. You look round, and there are ships. There's a liner, lit from end to end. There's a mail boat. There's something from Ombra, with a tree sticking out of the top.
-    una!: We thought that we'd come as far as the gate.`:`There are some ships behind you. There aren't as many as there might have been. There's a mail boat, and a very old hospital tug, with a big man standing on the roof of it, waving.
+    una!: We thought we'd come as far as the gate.`:`There are some ships behind you. There aren't as many as there might have been. There's a mail boat, and a very old hospital tug, with a big man standing on the roof of it, waving.
     una!: It's only us. The others are thinking about it.`);
   const hd=top($,8);await tell($,hd==='m'&&`There's one ship that you don't know. It's black, and it's got the marks painted out. You let its captain go, once. He's flashing his lamp. It says, "SORRY." It says it four times.`,
    hd==='s'&&`They're in line. Nobody told them to be. They're all exactly the same distance apart, and nobody's cutting in.`,
@@ -267,5 +267,5 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 S3.talk('arrivals','pruett',8,1,0,'Mrs. Pruett','a3-land',chat('xpru',`pruett: I've done two thousand. My wrist's gone.`,`pruett: I stamped a baby. It laughed.`));
 S3.talk('long','queue',12,8,1.5,'A man who isn\'t in a queue',['a3-mile','!a3-crack'],chat('xque',`queue: I don't know what to do with my arms.`,`queue: There's a queue over there. I'm trying not to look at it.`));
 S3.talk('lanes','wilf',16,10,-1.2,'Wilf, who is Control',['a3-lanes','!a3-coup'],chat('xwil',`wilf: Stand by! …Sorry. It's habit.`,`wilf: I've got you down in the book as "nice".`));
-S3.talk('residence','maren',13,2,-.6,'Maren Achterberg, washing up',['a3-page','!a3-session'],chat('xmar',`maren: There are a hundred and forty-one cups. I didn't know that I *had* a hundred and forty-one cups.`,`maren: I've put him to bed. He was asleep before I'd found the blanket. He's only forty.`));
+S3.talk('residence','maren',13,2,-.6,'Maren Achterberg, washing up',['a3-page','!a3-session'],chat('xmar',`maren: There are a hundred and forty-one cups. I didn't know I *had* a hundred and forty-one cups.`,`maren: I've put him to bed. He was asleep before I'd found the blanket. He's only forty.`));
 S3.talk('meadow','kidr2',12,8,1,'A boy with a clipboard',['a3-school'],chat('xkid',`kidr2: I'm making a list of what we like. I've got "ponies." I've got "not baths."`,`kidr2: I'm called Edmund. I found it on a shed.`));

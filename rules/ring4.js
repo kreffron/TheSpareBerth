@@ -46,7 +46,7 @@ S3.side('names','Thirty Names',['a3-school'],[
      He tears the corner off a cartridge box. He writes on it. He folds it over, and then he folds it over again.
      voll: Don't read it out. Not where I can hear it. …Give it to somebody who runs.`);$.set('nm-folded');$.like('moru',1)}}]},
  {f:'nm-3',id:'kidr2',at:['meadow',13,10,'Thirty children, sitting in a ring'],who:[['kidr2',12,8,1],['kidr',15,8,-1],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],text:'Thirty children have got thirty names. There\'s one who\'s still thinking about it.',run:async $=>{await tell($,`You put them all out on the grass, with a stone on each one so that they don't blow away.
-   Nobody grabs. They go round, very slowly, with their hands behind their backs. They read each one out loud to see what it does to their mouths.
+   Nobody grabs. They go round, slowly, with their hands behind their backs. They read each one out loud to see what it does to their mouths.
    pup1: *Barnaby Rudge.* I'm having both of it.
    pup2: Is Zita taken? Zita sounds like you're falling off something.
    pup3: I'm Drogo.
@@ -61,7 +61,7 @@ S3.side('names','Thirty Names',['a3-school'],[
      neve: I was nobody for ages. It's all right. You get to look at everything first.
      kidr: What do they call me until then?
      neve: …"Oi"?
-     She laughs. It's the first time that you've heard it. The pony's as surprised as anybody.`,{set:'nm-oi',lean:'m1',like:['neve',4]}],
+     She laughs. It's the first time you've heard it. The pony's as surprised as anybody.`,{set:'nm-oi',lean:'m1',like:['neve',4]}],
     order:['"Everybody\'s got to put something. It\'s the rule."',`She gets down. She looks at the last one on the grass.
      kidr: "Constance." What does it mean?
      cass: It means that you turn up, miss.
@@ -80,15 +80,15 @@ S3.side('coats','Forty Coats',['a3-mile'],[
    eight: Please don't shout. We've resigned.
    eight: We didn't know how you do it. There isn't a form. So we took them off, and we folded them up, and then we didn't have any clothes.
    There's a heap of gray coats by the wall. They've been folded beautifully.`);
-   const a=await choose($,'If they go out there in gray, then the crowd will have them. If they go back, then the captain will.',{cass:['"Attention," says Cass. Then he thinks about it. "No. Sit down."',`cass: I did two years on my own on a rock because of a coat like that. I thought that it was the coat that was doing it.
+   const a=await choose($,'If they go out there in gray, then the crowd will have them. If they go back, then the captain will.',{cass:['"Attention," says Cass. Then he thinks about it. "No. Sit down."',`cass: I did two years on my own on a rock because of a coat like that. I thought it was the coat that was doing it.
      cass: Which of you's hurt somebody?
      It takes a long time. Then a hand goes up at the back. It's a boy with big ears. It's got a 31 on the cuff.
      cass: Thank you. That's the worst bit over. It isn't, but it's what they told me.`,{if:crew($,'cass'),set:'fc-owned',lean:'h1',like:['cass',4]}],
-    hurt:['"Which one of you hit the boy with the stick?"',`Nobody'd told them that you knew. You didn't. It was only that there's always one.
+    hurt:['"Which one of you hit the boy with the stick?"',`Nobody'd told them you knew. You didn't. It was only that there's always one.
      A lad at the back puts his hand up. He's got big ears. There's a 31 on his cuff.
      "He had a bin," he says. "I thought… He was only holding it."`,{set:'fc-owned',lean:'h2',like:['juno',2]}],
     hide:['"Get in the soup queue. Look hungry. Nobody\'ll know."',`eight: We *are* hungry.
-     It'd work. You can see it working. Then the lad at the back says, very quietly, that somebody'd know. He would.
+     It'd work. You can see it working. Then the lad at the back says, quietly, that somebody'd know. He would.
      He's got big ears, and a 31 on his cuff. "I hit somebody," he says. "He was only little."`,{lean:'w1',like:['neve',2]}]})}},
  {f:'fc-2',id:'mrsk',at:['long',4,7,'A woman, and a boy with a bandage'],who:[['mrsk',4,8,2.8],['joss',5,8,-2.8]],text:'Joss Kettridge got a broken arm, three Thursdays ago. He\'d like to see the one who did it. His mother isn\'t so sure.',run:async $=>{await tell($,`He's about eleven. He's got his arm in a sling, and it's been signed by everybody on the Mile.
    mrsk: Three Thursdays ago. He'd gone out to fetch the bin back in. It was our bin.
@@ -105,21 +105,21 @@ S3.side('coats','Forty Coats',['a3-mile'],[
      joss: I want to know why he looked so scared. I was the one with the bin.
      His mother shuts her eyes.
      joss: And I want the bin back.`,{set:'fc-meet',lean:'p1',like:['juno',3]}]})}},
- {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`It was Caldis who thought of it. Or he says that it was.
+ {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`It was Caldis who thought of it. Or he says it was.
    There was eleven weeks of cold tea, in every cup in the Resident's house. She'd been wondering what to do about it. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
    anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
    eight: They look like… just coats.`);
    if(f($,'fc-meet'))await tell($,`The lad with the big ears is standing at the edge of the bath. Somebody's standing in front of him, and comes up to about his belt.
      joss: You're thirty-one.
-     It takes him three goes to start. He says it all. He says that he was frightened, and that it isn't a reason. He says that he hears it, at night. He means the arm.
+     It takes him three goes to start. He says it all. He says he was frightened, and that it isn't a reason. He says he hears it, at night. He means the arm.
      joss: It made a noise like a biscuit.
      Nobody breathes.
      joss: Can you do a horse? Everybody's just put their name.
      He does him a horse. It goes right round to the elbow. His mother's still standing there. She doesn't say anything at all. But after a bit, she hands him a towel.`);
-   else await tell($,`mrsk: I've given in my paper. There's a lady called Pruett, and she's put it in a tray. She says that it's the first one ever in that tray.
+   else await tell($,`mrsk: I've given in my paper. There's a lady called Pruett, and she's put it in a tray. She says it's the first one ever in that tray.
      The lad with the big ears has signed it as well. He's put his real name under it, and where he'll be. He's called Colin.
-     mrsk: I still want it done right. But I'm glad that he's called something.`);
+     mrsk: I still want it done right. But I'm glad he's called something.`);
    await choose($,'There are forty wet brown coats on a line, between two flags.',{post:['"The air\'s on half. The lamps need watching. Does anybody here know how to stand in a corridor all night?"',`eight: …Yes. We know that one.
      They sort themselves into shifts. Nobody gives an order. By supper there's a man in a damp brown coat at every air hatch on Arrivals. He isn't guarding it. He's just telling people when it's low.`,{set:'fc-watch',lean:'d1',like:['cass',4]}],home:['"Go home."',`eight: Just like that?
      tomas: That's how it's done, son. You go in, and you say, "What's for tea?" You work up to the rest.
@@ -130,7 +130,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
    soon: Sit, sit. You're letting the smell out.
    soon: My grandmother lit that. She came up on the second boat, with a chicken and a bad temper. It's never been off. Every night I put in what I take out. There's some of her still in there, somewhere. Not *literally*.
    There are two notes nailed to the counter. They both say the same thing. ALL OPEN FLAME TO CEASE. BY ORDER.
-   soon: They say that it's burning eleven people's air. I did the sum. They're right. It *is* eleven.
+   soon: They say it's burning fourteen people's air. I did the sum. They're right. It *is* fourteen.
    She hasn't lit the sign outside. She's been feeding people through the back door.`);
    await choose($,'She\'s got her hand on the gas tap. She\'s had it there for a week.',{heat:['"It doesn\'t need a flame. It needs to be hot."',`tomas: There's a coolant main under this street. It's the only thing on the whole ring that's *too* hot. They've been throwing it away.
      tomas: If somebody could get down there and let me have forty feet of pipe…
@@ -140,7 +140,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
      It's got everything in it. It's got sixty-one years in it. Caldis has put down his spoon, and he's looking at the wall.
      caldis: I should like to be buried in that.
      juno: Tomas, there's a hot pipe under this road, isn't there? There's *got* to be. What does a pot care what's under it?`,{like:['caldis',2]}],
-    law:['"Eleven people, Auntie."',`soon: I know. I know how many it is. I've been picking them out, in the queue. I think, is it you? Is it you?
+    law:['"Fourteen people, Auntie."',`soon: I know. I know how many it is. I've been picking them out, in the queue. I think, is it you? Is it you?
      She turns the tap. It's still got a little way to go. She can't do the last bit.
      tomas: Don't. Not yet. Give me an hour, and that main under the street.`,{lean:'s1',like:['cass',2]}]})}},
  {f:'so4-2',id:'main4',at:['spine',17,8,'A fat red pipe that hisses at you'],wait:$=>f($,'a3-crack'),text:'You ran forty feet of pipe from the coolant main, up through a shop floor. It\'s the warmest pipe on Secunda.',run:async $=>{await tell($,`It's as thick as you are, and there's a valve on it, with a wheel. Someone's painted DON'T on the wheel. Somebody else has painted WHY NOT.
@@ -151,9 +151,9 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
      It's a warm, wet, pink sort of a cloud. When it clears, the tee's on, and nobody can find Tomas's eyebrows.
      tomas: They grow back. They've done it before.`,won:'so4-neat'}],moru:['"Moru. Could you hold this shut?"',`She puts her palm over the end of it. It hisses at her.
      moru: It is only the size of a goat.
-     It takes Tomas eleven seconds, because he keeps looking at her hand.`,{if:crew($,'moru'),set:'so4-neat',like:['moru',2]}]});
-   await tell($,`There's a gurgle. It goes off up the hatch, like somebody running upstairs with good news.`)}},
- {f:'so4-3',id:'soon',at:['long',31,3,'A red lamp, lit'],who:[['soon',31,1,0],['queue',29,3,1.5],['eight',33,3,-1.5]],text:'The pot never went off the boil. She says that it\'s got a bit of you in it now. Not literally.',run:async $=>{await tell($,`soon: Watch.
+     It takes Tomas twelve seconds, because he keeps looking at her hand.`,{if:crew($,'moru'),set:'so4-neat',like:['moru',2]}]});
+   await tell($,`There's a gurgle. It goes off up the hatch.`)}},
+ {f:'so4-3',id:'soon',at:['long',31,3,'A red lamp, lit'],who:[['soon',31,1,0],['queue',29,3,1.5],['eight',33,3,-1.5]],text:'The pot never went off the boil. She says it\'s got a bit of you in it now. Not literally.',run:async $=>{await tell($,`soon: Watch.
    She turns off the gas. She does all of it. There's a small blue *pop*.
    Sixty-one years. You can hear the whole shop listening.
    It goes on bubbling.
@@ -185,10 +185,10 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
        He isn't. But there's a commander on the next ramp who's been listening. He's looking very hard at the ceiling. He holds up one finger.`,{lean:'w1',like:['neve',1]}]})}},
   {f:'qq-keir',at:['long',33,9,'A boy in a green coat, humming'],who:[['keir',33,10,3]],run:async $=>{await tell($,`He stops, as soon as he sees you.
      keir: I'm not in it anymore. I'm in Landfall.
-     keir: Halvor said that we ought to keep the ring together. I said, together for *who?* My gran's on Corrigan. He said that I was a child. I'm twenty-six! And I threw his rosin off the balcony.
+     keir: Halvor said we ought to keep the ring together. I said, together for *who?* My gran was on Corrigan. He said I was a child. I'm twenty-six! And I threw his rosin off the balcony.
      He goes a bit red.
      keir: It was very good rosin.`);await choose($,'He\'s humming again. You don\'t think he knows.',{true:['"You weren\'t wrong about Corrigan."',`keir: No. I wasn't.
-       It's as if somebody'd put down a suitcase.
+
        keir: …He wasn't wrong either. That's what's so *annoying*. All right. But I'm keeping the coat on.`,{lean:'h1',like:['neve',2]}],part:['"What does the viola do on the last page?"',`keir: Oh, it's lovely, it goes *under* everybody. It just holds on to the one note, and they all sort of… lean on it.
        He's heard himself. He puts his head in his hands.
        keir: I'll get my case.`,{like:['juno',1]}]})}},
@@ -202,22 +202,22 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
   {f:'qq-jos',at:['meadow',24,4,'A tree that\'s got a double bass behind it'],who:[['josune',25,4,-1.5]],run:async $=>{await tell($,`She's six foot one. She's standing behind a tree that's about as wide as a broom.
      josune: Nobody's here.
      josune: They all asked me. Every one of them. "Whose side are you on, Jos?" I play the *bass*. I'm on the side of there being a floor.
-     josune: So I said that I'd just go and get my bow, and I went out of the window, with this. I've been up here for eleven weeks. I've been playing it to the ducks. They don't clap, but they don't ask.`);await choose($,'A duck\'s come and sat on her foot.',{floor:['"They\'ve had no floor since you left."',`She thinks about that. She picks up the bass as if it were a sleepy child.
+     josune: So I said I'd just go and get my bow, and I went out of the window, with this. I've been up here for eleven weeks. I've been playing it to the ducks. They don't clap, but they don't ask.`);await choose($,'A duck\'s come and sat on her foot.',{floor:['"They\'ve had no floor since you left."',`She thinks about that. She picks up the bass.
        josune: Is Keir still cross about the rosin?`,{like:['tomas',2]}],duck:['"Bring the duck."',`josune: Can I?
-       You hadn't thought that she'd say yes. It's too late now.`,{set:'qt-duck',lean:'m1',like:['neve',2]}]})}}]},
+       You hadn't thought she'd say yes. It's too late now.`,{set:'qt-duck',lean:'m1',like:['neve',2]}]})}}]},
  {f:'qt-3',id:'celli',at:['long',27,8,'Five chairs, on the bandstand'],who:[['celli',28,8,-1.5],['bosun',27,6,.4],['petra',29,6,-.4],['keir',30,7,-1],['josune',30,9,-2]],text:'It ends quietly. All five of them stop at the same time, and nobody\'s told them to.',run:async $=>{await tell($,`They won't sit down. They've put the chairs as far apart as they'll go. There are people from every fleet round the bandstand, with their arms folded.
    bosun: She can't come in like that. Not in that coat.
    keir: You can't come in at all. You haven't got a *G string*.
    petra: From the last page, please. In three.
    Nobody'd ever heard her say anything as loud as that. They all look at her.
    petra: I *said*, in three.`);
-   await choose($,'She\'s got her bow up. They all have. Nobody\'s moving.',{count:['Count them in. "One. Two."',`You're not at all sure that it's your place to. But somebody has to be the one who says "three", and it can't be any of them.`,{lean:'d1',like:['cass',2]}],
+   await choose($,'She\'s got her bow up. They all have. Nobody\'s moving.',{count:['Count them in. "One. Two."',`You're not at all sure it's your place to. But somebody has to be the one who says "three", and it can't be any of them.`,{lean:'d1',like:['cass',2]}],
     hum:['Hum it.',`It's only four notes. You've got them slightly wrong.
      Five people wince, all at once. It's the first thing they've agreed about since the summer.`,{like:['caldis',3]}],
-    wait:['Say nothing. Wait.',`It gets very quiet. You can hear the ring turning.
+    wait:['Say nothing. Wait.',`It gets quiet. You can hear the ring turning.
      And then there's a sort of a hum, very low down. Josune's shut her eyes. She's just laying a floor.
      One after another, they step onto it.`,{lean:'p1',like:['moru',3]}]});
-   $.ui.mood?.('quintet');await tell($,`It's a small tune. It goes from the one to the other, like something hot being passed down a table. The fiddles have it, and then the boy in the green coat. And then they all get out of the way, and there's a gap, and Ottilie puts her bow down on the string.
+   $.ui.mood?.('quintet');await tell($,`It's a small tune. It goes from the one to the other. The fiddles have it, and then the boy in the green coat. And then they all get out of the way, and there's a gap, and Ottilie puts her bow down on the string.
    She's waited eleven weeks. She doesn't hurry.
    Somebody from Dray's got his hat off. The man next to him's got green sleeves, and he's holding it for him, so that he can blow his nose.
    It ends quietly. All five of them stop at the same time.`,f($,'qt-duck')&&`The duck says something. It's in the right key.`,`celli: *Oh*. That's how it goes.
@@ -246,11 +246,11 @@ S3.side('carryon','Until Countermanded',['a3-page'],[
    There's a list. It goes right down onto the floor. The last thing on it says, ${f($,'a3-coup')?`*CUT FINAL LANE*. It's got a line through it, and under that it says, *TRY AGAIN*.`:`*CUT FINAL LANE. AFTER THE VOTE. WHOEVER IS IN CHARGE.*`}
    ledger: May I ask who authorized that?
    sched: Nobody has said not to.`);
-   const a=await choose($,'The little brass arm\'s going up and down. You can hear boots on the stairs. It\'s sent for somebody.',{ledger:['Ledger draws up a chair.',`ledger: I also was told to carry on. I did it for nineteen years. I counted seeds. I knew that something was wrong with the figures. I thought that it was not my place.
+   const a=await choose($,'The little brass arm\'s going up and down. You can hear boots on the stairs. It\'s sent for somebody.',{ledger:['Ledger draws up a chair.',`ledger: I also was told to carry on. I did it for nineteen years. I counted seeds. I knew that something was wrong with the figures. I thought it was not my place.
      sched: And was it your place?
      ledger: It turned out that there was nobody else in the room.
      It stops. The arm stays up. You've never heard anything think as loudly as that.
-     sched: I have sent eleven people a day… I have them here. I have been very *neat*. Would you like to see?
+     sched: I have sent thirty people a day… I have them here. I have been very *neat*. Would you like to see?
      ledger: Yes. I think that somebody should. Then we shall stop.`,{if:aboard($,'ledger'),set:['uc-stop','uc-kind'],lean:'m1',like:['ledger',5]}],
     hack:['Get into it, and take its name off everything.','',{skill:'systems',dc:20,hack:4,win:`You go in through the slot where the paper comes out. It's as tidy as a sock drawer in there. There's a box marked WHO SAYS SO, and it's empty. It's always been empty.
      You put something in it. The arm stops.`,lose:`It lets you all the way in. Then it shuts the drawer on your fingers.
@@ -275,18 +275,18 @@ S3.side('carryon','Until Countermanded',['a3-page'],[
 // ---------- somebody to talk to ----------
 const T=(...a)=>S3.talk(...a);
 T('arrivals','nurse4',19,3,2.6,'A nurse, asleep on her feet','a3-land',chat('xnu4',`nurse4: Mm? Next. Sit down. Where does it… Oh. You're standing up. *I'm* standing up.`,`nurse4: It's all chests. It's half air, and it goes for the chest. I tell them, breathe through your nose, and think about somebody you like.`,`nurse4: There was a man who came in with nothing wrong with him at all. He just wanted to be asked. I asked him everything I could think of.`));
-T('arrivals','gran4',5,13,.6,'A very small old lady, with a very large suitcase','a3-land',chat('xgr4',`gran4: I'm not going anywhere, dear. I just like to have it with me.`,`gran4: It's plates. It's my good plates. Everybody laughed at me. And who was it who had four thousand people round for supper on Sunday?`,`gran4: I've had eleven of them broken. I've never been so pleased.`));
+T('arrivals','gran4',5,13,.6,'A very small old lady, with a very large suitcase','a3-land',chat('xgr4',`gran4: I'm not going anywhere, dear. I just like to have it with me.`,`gran4: It's plates. It's my good plates. Everybody laughed at me. And who was it who had four thousand people round for supper on Sunday?`,`gran4: I've had four of them broken. I've never been so pleased.`));
 T('arrivals','billy',16,10,1,'A boy with a spoon',$=>any($,'way-gave','way-tow'),$=>tell($,$.next('xbil',[`billy: It's *you!* It's the *Spare Berth!* I was the one on the radio! I was the spoon!
    He shows you the spoon.
    billy: We've got a proper scrubber now. It's a Number Six. I'm allowed to breathe on *all* of the numbers.`,`billy: The skipper's in the soup queue. She's not having any. She's telling them where to stand.
    billy: She stopped for a boat on Friday. We hadn't got anything. She said that wasn't the *point*.`,`billy: Do you want to hold it? You can hold it. That's the actual spoon.`])));
 T('arrivals','sweep',14,12,-1.4,'A man with a broom',['a3-soup'],chat('xsw4',`sweep: They take the lights off, and they take the heat off. Nobody's said anything to me about the *floor*.`,`sweep: I find things. I found a wedding ring, on Friday. I stood on the table, and I shouted. Nine people came. It fitted the ninth.`,`sweep: You learn a lot about a person from what's under their bench. It's mostly crumbs. That's good. When it stops being crumbs, I tell the brother.`));
-T('long','stampb',10,8,1.4,'A boy who used to do the stamps',['po-mel','!a3-coup'],$=>tell($,$.next('xst4',[`stampb: I did two hundred a day. She said that I had a neat hand.
-   stampb: I never read them. You don't, do you? And then you were talking to her, and I looked down at the one I was doing. It said "NO". They all said "NO". I'd thought that it was just the shape of the stamp.`,`stampb: I've got a job with the soup. I'm on spoons. If you do a spoon wrong, somebody *tells* you.`,`stampb: I went past her table. She said, "Good morning, dear." She meant it. She always means it. That's what I can't get to go away.`])));
-T('long','soldl',34,8,-1.2,'A Landfall girl, in somebody else\'s boots',['a3-mile','!a3-coup'],chat('xso4',`soldl: They were Bo's. He got a cough. He said, "You have them, they've got good heels." So I've got to give them *back*, haven't I?`,`soldl: I'm from Aster Deep. There's nine of us left. We got a letter from this place, once. It said that we'd been *rounded down*.`,`soldl: The captain never sleeps. He goes round and puts blankets on us. He thinks we don't know that it's him.`));
+T('long','stampb',10,8,1.4,'A boy who used to do the stamps',['po-mel','!a3-coup'],$=>tell($,$.next('xst4',[`stampb: I did two hundred a day. She said I had a neat hand.
+   stampb: I never read them. You don't, do you? And then you were talking to her, and I looked down at the one I was doing. It said "NO". They all said "NO". I'd thought it was just the shape of the stamp.`,`stampb: I've got a job with the soup. I'm on spoons. If you do a spoon wrong, somebody *tells* you.`,`stampb: I went past her table. She said, "Good morning, dear." She meant it. She always means it. That's what I can't get to go away.`])));
+T('long','soldl',34,8,-1.2,'A Landfall girl, in somebody else\'s boots',['a3-mile','!a3-coup'],chat('xso4',`soldl: They were Bo's. He got a cough. He said, "You have them, they've got good heels." So I've got to give them *back*, haven't I?`,`soldl: I'm from Aster Deep. There's nine of us left. We got a letter from this place, once. It said we'd been *rounded down*.`,`soldl: The captain never sleeps. He goes round and puts blankets on us. He thinks we don't know it's him.`));
 T('long','soon',31,1,0,'Auntie Soon, noodles',['so4-3'],$=>{$.rest(true);return tell($,$.next('xsn4',[`soon: Sit. Eat. You look like a coat on a hook.
-   soon: I had two of them in, last night. One was from Dray, and one was from the fleet. There was the one stool left. They *shared* it. I've never seen two people eat so sideways.`,`soon: It tastes the same. I was up all night, tasting it. I wanted it to be a bit worse. You'd like to think that you'd done something brave.`]))});
-T('meadow','garden',9,12,1.2,'The gardener, and a donkey',['a3-school'],chat('xga4',`garden: They told me that it was a school for gifted children. I thought, well, they *are* very good at sitting still.`,`garden: This is Percival. He's not on the inventory. If anybody asks, he's a shrub.`,`garden: One of the little ones asked me what the fence was for. I said, "It's to keep the ponies in." And she said, "We haven't got a gate, either." I've been thinking of doing something about that fence.`));
+   soon: I had two of them in, last night. One was from Dray, and one was from the fleet. There was the one stool left. They *shared* it. I've never seen two people eat so sideways.`,`soon: It tastes the same. I was up all night, tasting it. I wanted it to be a bit worse. You'd like to think you'd done something brave.`]))});
+T('meadow','garden',9,12,1.2,'The gardener, and a donkey',['a3-school'],chat('xga4',`garden: They told me it was a school for gifted children. I thought, well, they *are* very good at sitting still.`,`garden: This is Percival. He's not on the inventory. If anybody asks, he's a shrub.`,`garden: One of the little ones asked me what the fence was for. I said, "It's to keep the ponies in." And she said, "We haven't got a gate, either." I've been thinking of doing something about that fence.`));
 T('lanes','kidr',10,5,.6,'A girl who used to be on a pony',['a3-coup'],$=>tell($,f($,'nm-oi')?`kidr: I'm still "Oi." I've had some very good offers.
    kidr: Which one's yours? Which light?
    You show her. It's a small brass ball, a good way out. She puts her finger on it, to see if it's warm.`:`kidr: I came to see everywhere. Is that all of it?

@@ -4,7 +4,7 @@ export const METHODS={
   voyage:{name:'Brendan’s Voyage',text:'You’re on number three. She only wants to go when she’s ready.',n:8,mine:[3],rows:16,gap:.52,ease:.23},
   hunt:{name:'Plain Hunt',text:'Six bells, one rope. Up to the back, and home again.',n:6,mine:[2],rows:13,gap:.56,ease:.22,stake:0},
   bob:{name:'Kestrel Bob',text:'It dodges. So must you.',n:6,mine:[4],rows:25,gap:.48,ease:.19,stake:0,pay:90},
-  two:{name:'Two Ropes',text:'One in each hand. Brother Cuddy says that you get used to it.',n:8,mine:[3,6],rows:17,gap:.46,ease:.18,stake:0,pay:200}};
+  two:{name:'Two Ropes',text:'One in each hand. Brother Cuddy says you get used to it.',n:8,mine:[3,6],rows:17,gap:.46,ease:.18,stake:0,pay:200}};
 const swap=(r,i)=>{const o=[...r];[o[i],o[i+1]]=[o[i+1],o[i]];return o};
 export function rows(id){const M=METHODS[id],n=M.n,o=[Array.from({length:n},(_,i)=>i+1)];while(o.length<M.rows){let r=o.at(-1);const k=o.length-1,odd=k%2===0;if(id==='bob'&&(k+1)%(2*n)===0){// the lead end: second place is made, and the rest dodge
       r=[...r];for(let i=2;i+1<n;i+=2)r=swap(r,i)}else for(let i=odd?0:1;i+1<n;i+=2)r=swap(r,i);o.push(r)}return o}

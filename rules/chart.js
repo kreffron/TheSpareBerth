@@ -35,7 +35,7 @@ export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot(
   if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';return Ring.start($)}
   (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
     `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days. Somebody wins all of the matches at cards, and it isn't clear who.`,`It's quiet, between places. You can hear everyone breathing. You hadn't known that you'd miss it.`,
-    `Juno flies with her boots off. She says that she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
+    `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
   await $.move('ship',21,7);const need=6+3*doneOf(S);if(S.level<need&&k!=='br')await $.level(need);$.muster(false);await onTheWay($);
   if(first)return BEGIN[k]($);
   $.goal(over(S,k)?chartGoal(S):S.goals[k]||S.goal);if(over(S,k))await arrive($,k);await $.ui.refresh?.()}

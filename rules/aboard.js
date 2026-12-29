@@ -22,7 +22,7 @@ const NEWS={
     tomas: It's got a pilot light. Look at that. It just stays on.
     juno: You've cried at a stove.
     tomas: I've had something in my eye.
-    He makes soup for eleven. There aren't eleven of you. It all goes.`}],
+    He makes soup for twelve. There aren't twelve of you. It all goes.`}],
   garden:[{who:'moru',t:`There's earth on the floor of the commons, for the first time ever, and nobody's cross about it.
     moru: You are putting your hand in. No, no. Flat. You are asking it how it is.`},{who:'neve',t:`There's earth on the floor of the commons, for the first time ever, and nobody's cross about it.
     neve: We never had one of these. In the place. We had a picture of one.
@@ -47,7 +47,7 @@ const NEWS={
     tomas: …It's got a nice manner, I'll give it that.`}],
   shop:[{who:'tomas',t:`He's put his own tools away in the drawer, one at a time. You think it's a sort of moving in.
     tomas: I could make anything, with this. I could make another one of it.
-    tomas: I won't. I'll do your sights. But I want you to know that I could.`}]};
+    tomas: I won't. I'll do your sights. But I want you to know I could.`}]};
 export async function refit($,k){const S=$.S,c=refitCost(S,$.party,k);if(fitted(S,k)||(S.money||0)<c)return false;S.money-=c;(S.refit||=[]).push(k);
   if(k==='galley')$.perk('rests');if(k==='doc')$.perk('kits');if(k==='racks')$.perk('sp');if(k==='garden')for(const w of crewAll(S))S.likes[w]=(S.likes[w]||0)+1;$.muster(false);return true}
 export async function unveil($,k){const who=crewAll($.S),n=(NEWS[k]||[]).find(q=>who.includes(q.who));$.S.x=3;$.S.y=7;await $.ui.travel?.('ship',3,7);if(n)await tell($,n.t)}
@@ -93,9 +93,9 @@ const SAY={
     [$=>f($,'ac'),`juno: I've never been to Earth. You're not supposed to say that. You're supposed to say you've never been back.`],
     [w0,`juno: Go on. Sit in it. It's your ship. …Not like that.`],[w0,`juno: Listen. No, that's fine. It's when it stops doing that.`]],
   tomas:[[w0,`tomas: Pass me the… No. The other one. The one that looks like it.`],
-    [w0,`tomas: I've counted the spoons. I make it nineteen. There were eleven when we left Kestrel.
+    [w0,`tomas: I've counted the spoons. I make it nineteen. There were seven when we left Kestrel.
       tomas: I'm not asking anybody anything. I'd just like it known that I've counted.`],
-    [$=>f($,'pp-done'),`tomas: I had a letter. He says that he's started putting his commas in the right place. It's the kindest thing anybody's ever written to me.`],
+    [$=>f($,'pp-done'),`tomas: I had a letter. He says he's started putting his commas in the right place. It's the kindest thing anybody's ever written to me.`],
     [$=>on($,'garden'),`tomas: There's a tomato. Come and look at it. Don't touch it.`],
     [$=>f($,'tn'),`tomas: I've put another blanket on your bunk. I haven't said why. I'm only saying that there's one there.`],
     [$=>f($,'ac'),`tomas: When I was a boy I thought that Earth would be louder.`],
@@ -105,7 +105,7 @@ const SAY={
     [$=>on($,'ears'),`neve: That man on Kestrel's got a cold. He did the whole of the second verse through his nose.`],
     [$=>f($,'om-done'),`neve: It's in a book! The dark place. I found it in a book. They've got it completely wrong. I've written in the margin.`],
     [$=>f($,'br'),`neve: Tern's the only place I've ever been where everybody else was cold as well.`],
-    [$=>f($,'ac'),`neve: If we get there, and it's awful, can we just say that it was nice?`],
+    [$=>f($,'ac'),`neve: If we get there, and it's awful, can we just say it was nice?`],
     [w0,`neve: I'm not doing anything. Why, what's gone?`],[w0,`neve: Shh. I'm being somebody else. I'll be back in a minute.`]],
   caldis:[[w0,`caldis: I was just remarking to the bucket that one could get used to this.`],
     [$=>f($,'om'),`caldis: I polished my own boots this morning. I found it extremely moving. I may do the other one tomorrow.`],
@@ -115,15 +115,15 @@ const SAY={
     [$=>f($,'ac'),`caldis: My uncle's portrait hangs in Secunda. I'd thought of going to see it. I've thought of a number of things to do to it.`],
     [w0,`caldis: Do carry on. I'm being ornamental.`],[w0,`caldis: One, two, three. One, two… Ah. You've been standing there for some time, haven't you?`]],
   ledger:[[w0,`ledger: I have been counting the rivets, for company. There is one more than there was yesterday. I am delighted.`],
-    [$=>f($,'tn'),`ledger: Miss Neve has lent me a hat. She says that it is a loan. I have entered it as a gift. I expect that there will be a dispute.`],
+    [$=>f($,'tn'),`ledger: Miss Neve has lent me a hat. She says it is a loan. I have entered it as a gift. I expect there will be a dispute.`],
     [$=>on($,'garden'),`ledger: I have watered the small one. I have told it how much. I believe in being open with people.`],
-    [$=>f($,'br'),`ledger: I was asked, on the ice, whether I was alive. I said that I should have to get back to them. Do you happen to know?`],
+    [$=>f($,'br'),`ledger: I was asked, on the ice, whether I was alive. I said I should have to get back to them. Do you happen to know?`],
     [$=>f($,'ac'),`ledger: There is a very large library in Chicago. I have not slept. I do not sleep. But I have noticed it, this time.`],
-    [w0,`ledger: Good morning. It is not morning. I find that it helps.`],[w0,`ledger: I am waiting. I have found that I am rather good at it, provided that somebody comes.`]],
+    [w0,`ledger: Good morning. It is not morning. I find that it helps.`],[w0,`ledger: I am waiting. I have found I am rather good at it, provided that somebody comes.`]],
   cass:[[w0,`cass: All quiet, sir. I've walked round twice. It's a very short walk. I did it slowly.`],
     [$=>on($,'lockers'),`cass: I've made a list, sir. I've made a list of the lists, as well.`],
-    [$=>f($,'br'),`cass: It's hot in here, sir. It isn't hot. I know that it isn't. I keep taking my coat off and looking at it.`],
-    [$=>f($,'br'),`cass: Neve asked me what I do on my day off. I said that I'd never had one. She's written it on the wall. "Cass, Thursday."`],
+    [$=>f($,'br'),`cass: It's hot in here, sir. It isn't hot. I know it isn't. I keep taking my coat off and looking at it.`],
+    [$=>f($,'br'),`cass: Neve asked me what I do on my day off. I said I'd never had one. She's written it on the wall. "Cass, Thursday."`],
     [$=>f($,'ac'),`cass: Is it true that they've got a lake, sir? That just… stays wet?`],
     [w0,`cass: Halt. Who goes… Oh. Sorry, sir. It's just that I'd got it ready.`],[w0,`cass: Nothing to report, sir. I'd like to report that it was very nice.`]],
   moru:[[w0,`moru: Your engine is saying a word, over and over. It is a good word. I am not telling you. It is shy.`],

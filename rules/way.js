@@ -39,15 +39,15 @@ export const WAY=[
   if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`You end up paying. They're very decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
  // ---------- the lights go ----------
  ['dark',()=>true,async $=>{await tell($,`Everything stops.
-   It isn't a bang. It's a sort of sigh. The lights go down to nothing, and then there isn't a hum anymore. You'd never noticed that there was a hum.
+   It isn't a bang. It's a sort of sigh. The lights go down to nothing, and then there isn't a hum anymore. You'd never noticed there was a hum.
    tomas!: Nobody move. It's all right. It's the main relay. It's *only* the main relay.
    juno!: How long?
    tomas!: Four hours. I'll want somebody to hold the torch, and not to talk to me.`,`So there you all are, at the long table, in the dark. Somebody's found the one candle. It says HAPPY 60TH on the side.`);
-  await choose($,'You can hear everybody trying not to breathe too much.',{story:['"Somebody tell a story. A true one."',`It goes round. Neve tells one about a sack of buttons. Juno's is four words long. ${aboard($,'caldis')?`Caldis tells one with a duchess in it, and he stops halfway, and he says that he's just understood it. `:''}${aboard($,'ledger')?`Ledger says that he hasn't got any stories. He's only got everything that ever happened to him, in order. They make him start at the beginning. `:''}${aboard($,'cass')?`Cass does the Post Eleven weather for the third of March. It's surprisingly good. `:''}
+  await choose($,'You can hear everybody trying not to breathe too much.',{story:['"Somebody tell a story. A true one."',`It goes round. Neve tells one about a sack of buttons. Juno's is four words long. ${aboard($,'caldis')?`Caldis tells one with a duchess in it, and he stops halfway, and he says he's just understood it. `:''}${aboard($,'ledger')?`Ledger says he hasn't got any stories. He's only got everything that ever happened to him, in order. They make him start at the beginning. `:''}${aboard($,'cass')?`Cass does the Post Eleven weather for the third of March. It's surprisingly good. `:''}
      When the lights come on, there's a groan. Nobody'd got to the end.`,{lean:'p2',like:['neve',2],set:'way-story'}],
    sing:['Start humming. Somebody\'ll know it.',`It takes about a minute. Then there's a bit of tune, coming up through the deck, from under the engine. It's Tomas. He's doing the low part. He's got a spanner in his teeth.
      Nobody's any good. It's the sort of song where that helps.`,{lean:'m1',like:['tomas',2],set:'way-sing'}],
-   torch:['Go down and hold the torch.',`You hold it for three hours and fifty minutes. You don't talk. He says "left a bit" eleven times.
+   torch:['Go down and hold the torch.',`You hold it for three hours and fifty minutes. You don't talk. He says "left a bit" twenty times.
      When she starts up, he puts his hand flat on her casing, and he keeps it there.
      tomas!: Thank you. People do *talk*, you see. They can't help it.`,{lean:'d1',like:['tomas',4],set:'way-torch'}]});$.rest(true)}],
  // ---------- a very old boat ----------
@@ -86,9 +86,9 @@ export const WAY=[
    neve!: Who *are* they?
    There's washing on the masts. There are children in the windows. One of them waves, and then they've all seen you, and it goes all the way down the line.
    barge: Sorry, *Spare Berth!* We'll be about nine hours! Mind the end one, it hasn't got any brakes!`);
-  await choose($,'They can\'t see where they\'re going. They\'re doing it by shouting.',{lamp:['Put every lamp you\'ve got on, and stand in the turning.',`You hang there for nine hours, lit up like a shop. They come up out of the dark, one after another. They go round you, and they each ring a bell.
+  await choose($,'They can\'t see where they\'re going. They\'re doing it by shouting.',{lamp:['Put every lamp you\'ve got on, and stand in the turning.',`You hang there for nine hours, with every lamp on. They come up out of the dark, one after another. They go round you, and they each ring a bell.
      By the end, everybody's in the cockpit. Nobody'd said to come. There's a man on the last barge, with a very small baby, and he's holding it up so that it can see.`,{lean:'m2',like:['juno',2],set:'way-lamp'}],
-   lead:['"Tell them to follow us. We\'re going back a bit."',`It's a day and a half, the wrong way, with sixty barges behind you like ducks. You take them round the ice, and through the narrow bit, and out to where they can see the beacon.
+   lead:['"Tell them to follow us. We\'re going back a bit."',`It's a day and a half, the wrong way, with sixty barges behind you. You take them round the ice, and through the narrow bit, and out to where they can see the beacon.
      tomas!: That's a day and a half's fuel.
      tomas!: No, I'm not complaining. I'm writing it down because I want to look at it.`,{lean:'d2',like:['tomas',2],set:'way-lead'}],
    through:['"There\'s a gap. Take it."','',{skill:'piloting',dc:17,win:`You go between the thirty-first and the thirty-second. There's about a yard in it. There's cheering, on both sides. Somebody throws a hat.`,lose:`You go between the thirty-first and most of the thirty-second.
@@ -109,11 +109,11 @@ export const WAY=[
      The lock opens. There aren't any children in it.`,{lean:'m1',like:['tomas',2]}],
    shoot:['"Put one across her bow."',`Juno puts it so close that it takes off the varnish. All of the yacht's lights come on, at once. There's a good deal of shouting, and none of it sounds like children. They come across anyway. They've paid for the boat.`,{lean:'s1',like:['juno',2],set:'way-wise'}]});
   await battle($,[['raider',13,8,'Wrecker 1'],['raider',14,9,'Wrecker 2'],['gunner',9,8,'Wrecker Gunner'],['rogue',12,10,'Man With a Script'],['trooper',9,6,'Wrecker 3'],['mender',7,8,'Wrecker Medic']],{scale:f($,'way-wise')?.62:.72,goal:{type:"leader",who_:"Man With a Script",text:"He’s the one who wrote it down. Put him down, and nobody’ll know their lines."}},`You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
-  await tell($,`There are people on the yacht. They're locked in the pantry. There are eleven of them, and they'd stopped, too, when they heard it.
+  await tell($,`There are people on the yacht. They're locked in the pantry. There are eight of them, and they'd stopped, too, when they heard it.
    An old man takes hold of your sleeve.
-   "We thought that nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.
+   "We thought nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.
    juno!: I'm only saying.`:`tomas!: Well. There's soup.`);$.pay(140);$.find();$.set('way-eleven')}]];
-// They don’t come in the same order twice: each game deals them out for itself, the first time that you go anywhere
+// They don’t come in the same order twice: each game deals them out for itself, the first time you go anywhere
 export function dealt(seed){const r=rng(seed*31+7),l=WAY.map(w=>w[0]);for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 export const next=$=>{const S=$.S;S.wayseed??=1+Math.floor($.r()*1e6);const l=dealt(S.wayseed);return l.map(id=>WAY.find(w=>w[0]===id)).find(([id,when])=>!f($,'way-'+id)&&when($))};
 export async function onTheWay($){const w=next($);if(!w)return false;$.set('way-'+w[0]);await w[2]($);await $.ui.refresh?.();return true}

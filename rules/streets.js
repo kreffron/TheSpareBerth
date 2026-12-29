@@ -1,21 +1,21 @@
 // The bigger places: who's about in the parts the main story doesn't need, and what there is to find there.
 // Written for the new floors, so nothing here is moved.
-import {tell,choose} from './kit.js';
+import {tell,choose} from './kit.js';import * as E from './errands.js';
 const late=$=>$.has('dockdone'),any=()=>true;
 // [place, when, id, x, y, turn, resting pose, what they say, one after another]
 const ABOUT=[
   ['town',late,'corley',25,32,1.2,'fixing',[
     `corley: Mind the chain. It's the only one on this moon, and it knows it.`,
     `corley: Forty bicycles on Inari. I've mended all of them. I've mended one of them nineteen times, and it's mine.`,
-    `corley: Kids ask me how far you could ride, if there wasn't a dome. I say, about eleven seconds.`]],
+    `corley: Kids ask me how far you could ride, if there wasn't a dome. I say, about ten seconds.`]],
   ['town',late,'berit',51,21,0,'folded',[
     `berit: Hot water's on the hour. It's on *an* hour. I don't always know which.`,
     `berit: You can tell who's on nights by the towels. I don't look at faces much. I know everybody by their towel.`,
     `berit: Somebody left a tooth in here. A gold one. I've put it on the shelf, and it's going to be interesting to see who smiles at me.`]],
   ['town',late,'quaye',32,41,0,'behind',[
-    `quaye: We've one map of Earth. It's got a coffee ring on it, round about Portugal. The little ones think that it's a sea.
+    `quaye: We've one map of Earth. It's got a coffee ring on it, round about Portugal. The little ones think it's a sea.
      quaye: I've stopped putting them right. It's a very good sea.`,
-    `quaye: Nineteen on the register, and eleven on a good day. The rest are asleep. They're on nights with their mothers.`,
+    `quaye: Nineteen on the register, and twelve on a good day. The rest are asleep. They're on nights with their mothers.`,
     $=>$.has('imani-known')?`quaye: Imani Abara reads two years ahead, and bites. I've written home about both.`:`quaye: Ask me what they want to be. Go on. Pilot, pilot, pilot, dog.`]],
   ['town',late,'teodor',35,47,3.1,'lean2',[
     `teodor: That's a cabbage. I'm telling you, because people ask.`,
@@ -40,7 +40,7 @@ const ABOUT=[
     `lim: Road's closed past here. It isn't closed. I'm just supposed to say it is, and look like this.`,
     `lim: I've been on this corner for two years. Nobody's ever tried to get past me. I don't know if that means I'm good at it.`]],
   ['town',late,'nadja',58,26.6,-1.5,'pockets',[
-    `nadja: Shuttle's late. It's been late since Tuesday. I'm starting to think that it's a different shuttle.`,
+    `nadja: Shuttle's late. It's been late since Tuesday. I'm starting to think it's a different shuttle.`,
     `nadja: I've got a cousin at the dock who says you're all right. I've got another one who says you owe him nine marks.`]],
   ['under',late,'maire',32,9,3.1,'folded',[
     `maire: Soup's two marks. Seconds are free. Thirds, you wash up.`,
@@ -53,7 +53,7 @@ const ABOUT=[
     `ilka: It isn't anybody's in particular. Orun, Sael, us. Somebody put a candle here once, and it seemed rude to move it.`,
     `ilka: I come for my brother. Sixty-one of them, that week. I say all the names. It takes less time than you'd think, and I don't like that.`]],
   ['under',late,'gorm',5,39,1.5,'proud',[
-    `gorm: I keep the pumps. If I do it right, nobody ever thinks about me. It's been eleven years.`,
+    `gorm: I keep the pumps. If I do it right, nobody ever thinks about me. It's been sixteen years.`,
     `gorm: That one's Beatrice. That one's never had a name. She knows what she did.`]],
   ['under',late,'maude',59,9,2,'folded',[
     `maude: Forty washes a day, and the water comes out the same color that it went in. I've stopped asking it why.`,
@@ -93,7 +93,7 @@ const ABOUT=[
     `inga: Cod. Cod. That's a different sort of cod. Come back on Thursday, there might be cod.`,
     `inga: The ice sings at night. Visitors ask me if that's safe. It's when it stops that you want to put your boots on.`]],
   ['skerry',any,'jens',20,33,2,'look',[
-    `jens: I'm counting the sledges in. There's one short. There's always one short, it's always Nils, and he always says that he was thinking.`]],
+    `jens: I'm counting the sledges in. There's one short. There's always one short, it's always Nils, and he always says he was thinking.`]],
   ['strand',any,'gudmund',20,26,1.2,'rail',[
     `gudmund: Eight ships. They only meant to stop the one winter. I was born on that one there, with the good chimney.`,
     `gudmund: Every spring somebody says that this is the year they'll float. I say it myself. It's a nice thing to say.`]],
@@ -113,8 +113,8 @@ const ABOUT=[
     `diarmid: The tide's got its own mind out here. I leave it a light, so that it knows somebody's in.`,
     `diarmid: I put the lamps out at dusk, and I take them in at dawn. In between I've got a chair.`]],
   ['prom',any,'cosima',24,15.4,1,'phone',[
-    `cosima: I've walked it twice this morning. It's four hundred steps, and eleven of them are carpet that doesn't match. I've written to them.`,
-    `cosima: My husband's in the casino. He says that he's nearly even. He's been nearly even since the moons of somewhere.`]],
+    `cosima: I've walked it twice this morning. It's four hundred steps, and six of them are carpet that doesn't match. I've written to them.`,
+    `cosima: My husband's in the casino. He says he's nearly even. He's been nearly even since the moons of somewhere.`]],
   ['prom',any,'basil',59,22,3.1,'behind',[
     `basil: Tea, coffee, or something with an umbrella in it. After eleven, everything's got an umbrella in it. It's policy.`,
     `basil: You'd be surprised what people tell you, if you're holding a tray. I might as well be a fern.`]],
@@ -172,7 +172,7 @@ const LOOK=[
   ['flats',late,'st-north',44,9,'A flag',`It's a claim marker. The company's name has been scraped off it, and another one put on, and that's been scraped off as well. Under that there's a drawing of a dog.`],
   ['mine',late,'st-seam',12,9,'An old face',`The pick marks stop halfway across. You can see where he put it down. It's still there.`],
   ['mine',late,'st-pool',31,35,'Water, in the dark',`Your lamp goes a long way down into it. Something down there's gone a good deal further, because the light comes back a slightly different color.`],
-  ['mine',late,'st-tally',46,35,'Tally marks',`Somebody counted shifts on this wall. He got to four hundred and eleven, and then he drew a boat.`],
+  ['mine',late,'st-tally',46,35,'Tally marks',`Somebody counted shifts on this wall. He got to four hundred and two, and then he drew a boat.`],
   ['terrace',any,'st-stone',44,25,'A sluice',`There's a brass plate on it, with a list of names and times. TUES, 4 TO 6: RAHMA. Somebody's crossed out the 6 and put 6:30, and somebody else has put, *I saw that.*`],
   ['terrace',any,'st-crow',28,43,'A scarecrow, with a badge',`The badge says SECURITY. It's a real one. It's got a real person's photograph on it, and he looks a good deal less alert than the scarecrow does.`],
   ['hollow',any,'st-planks',30,28,'A plank walk',`It goes out over the black water, and stops. There's a pair of boots at the end, side by side, with the laces tucked in. They're dry. They've been waxed.`],
@@ -186,7 +186,7 @@ const LOOK=[
   ['causeway',any,'st-list',22,30,'Names, on a stone',`They're boats, not people. Forty-one of them. Next to each one there's a tick, in a different hand, for the ones that came back.`],
   ['prom',any,'st-suggest',34,17,'The suggestion box',`It's bolted shut. There's a slot in the top, and if you put your ear to it you can hear a shredder.`],
   ['prom',any,'st-piano2',80,22,'A piano, roped off',`DO NOT TOUCH. The middle C's worn nearly through.`],
-  ['arrivals',any,'st-lost',66,20,'Lost property',`One crutch. A wedding dress. Eleven left gloves, and a birdcage with the door open. A label on it says: HE KNOWS WHERE WE ARE.`],
+  ['arrivals',any,'st-lost',66,20,'Lost property',`One crutch. A wedding dress. Thirteen left gloves, and a birdcage with the door open. A label on it says: HE KNOWS WHERE WE ARE.`],
   ['long',any,'st-rail2',80,30,'A bench, with a brass plate',`FOR MARGIT, WHO WALKED ALL THE WAY ROUND EVERY DAY FOR FORTY YEARS, AND NEVER ONCE ADMITTED THAT IT WAS EXERCISE.`],
   ['meadow',any,'st-kite',58,36,'A kite, in the reeds',`There's no wind on the ring. It's got a little motor in it. It's got a child's name on it as well, and a rude drawing of a teacher.`],
   ['union',any,'st-wall4',62,38,'A wall of photographs',`HAVE YOU SEEN HER. HAVE YOU SEEN HIM. HAVE YOU SEEN US. About one in five has got a big red FOUND across it, and somebody's drawn a face on every one of those.`],
@@ -196,13 +196,13 @@ const LOOK=[
    You try it. You do know, really.`],
   ['river',any,'st-loveboat',40,4,'Padlocks, on a railing',`Couples put them there. There's one that's been cut off, thrown down, and then, by the look of it, put back on again with a bigger lock.`],
 ];
-export const FOLK={corley:['Corley, who mends bicycles','town2'],berit:['Berit, at the wash house','town1'],quaye:['Miss Quaye, the schoolteacher','town7'],teodor:['Teodor, and his cabbages','town4'],ansgar:['Ansgar, the weigh clerk','town6'],stig:['Stig, in the stockroom','town4'],roza:['Roza, hanging out washing','town5'],ferd:['Ferd, with half a drill','town8'],lim:['Private Lim','trooper'],nadja:['Nadja, waiting for the shuttle','town3'],
+export const FOLK={...E.FOLK,corley:['Corley, who mends bicycles','town2'],berit:['Berit, at the wash house','town1'],quaye:['Miss Quaye, the schoolteacher','town7'],teodor:['Teodor, and his cabbages','town4'],ansgar:['Ansgar, the weigh clerk','town6'],stig:['Stig, in the stockroom','town4'],roza:['Roza, hanging out washing','town5'],ferd:['Ferd, with half a drill','town8'],lim:['Private Lim','trooper'],nadja:['Nadja, waiting for the shuttle','town3'],
   maire:['Maire, at the long tables','town9'],kemal:['Kemal, who keeps the score','town8'],ilka:['Ilka, with a candle','town5'],gorm:['Gorm, who minds the pumps','town6'],maude:['Maude, at the wash','town7'],bas:['Bas, on his break','town2'],fenna:['Fenna, who minds the turbines','town1'],
   ozan:['Ozan, who does noodles','town4'],ingeborg:['Ingeborg, and her lawn','town9'],tobiah:['Tobiah, at the capsules','town6'],saskia:['Saskia, meeting somebody','town3'],
   rahma:['Rahma, in the beans','town9'],faruq:['Faruq, and his goats','town6'],samir:['Samir, by the tractor','town8'],torvald:['Torvald, mending a wall','ice4'],inga:['Inga, who sells fish','ice5'],jens:['Jens, counting','ice2'],gudmund:['Old Gudmund','ice8'],runa:['Runa, at a hole in the ice','ice3'],
   nuala:['Nuala, in the cabbages','isle5'],eamon:['Eamon, who has the sheep','isle4'],brona:['Brona, under the trees','isle7'],diarmid:['Diarmid, who sees to the lamps','isle6'],cosima:['Cosima, on her third lap','lin3'],basil:['Basil, with a tray','lin4'],
   osman:['Osman, who does the soup','ring4'],ludmila:['Ludmila, on a cot','ring5'],celso:['Celso, with a guitar','ring2'],minna:['Minna, who does hats','ring7'],wendeline:['Wendeline, on the grass','ring9'],
   delphine:['Delphine, by a cot','coat5'],horace:['Horace, the ticket clerk','coat6'],rosalba:['Rosalba, at the counter','coat9'],desmond:['Desmond, and a dog','coat8'],ottoline:['Ottoline, with a paper bag','coat3']};
-export const people=($,id)=>ABOUT.filter(a=>a[0]===id&&a[1]($)).map(([,,k,x,y,turn,rest])=>({id:k,x:Math.round(x),y:Math.round(y),turn,rest}));
-export const spots=($,id,p)=>{for(const[pl,when,k,x,y,,,l]of ABOUT)if(pl===id&&when($))p({id:k,x:Math.round(x),y:Math.round(y),label:FOLK[k][0],run:async $=>{const t=$.next('st-'+k,l);await tell($,typeof t==='function'?t($):t)}});
-  for(const[pl,when,k,x,y,label,t]of LOOK)if(pl===id&&when($))p({id:k,x,y,label,run:$=>tell($,t)})};
+export const people=($,id)=>[...ABOUT.filter(a=>a[0]===id&&a[1]($)).map(([,,k,x,y,turn,rest])=>({id:k,x:Math.round(x),y:Math.round(y),turn,rest})),...E.people($,id)];
+export const spots=($,id,p)=>{for(const[pl,when,k,x,y,,,l]of ABOUT)if(pl===id&&when($))p({id:k,x:Math.round(x),y:Math.round(y),label:FOLK[k][0],run:async $=>{if(E.TALK[k]&&await E.TALK[k]($)!==false)return $.ui.refresh?.();const t=$.next('st-'+k,l);await tell($,typeof t==='function'?t($):t)}});
+  for(const[pl,when,k,x,y,label,t]of LOOK)if(pl===id&&when($))p({id:k,x,y,label,run:E.LOOK[k]?async $=>{await E.LOOK[k]($);await $.ui.refresh?.()}:$=>tell($,t)});E.spots($,id,p)};
