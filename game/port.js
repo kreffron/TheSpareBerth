@@ -1,5 +1,5 @@
 // Bigger pieces from the scenery kits, set down where they belong: ferries and yachts, hull houses, church arches, mining trucks.
-import * as T from 'three';import * as Ice from './ice.js';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import * as T from 'three';import {out as spot} from '../rules/where.js';import * as Ice from './ice.js';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 // place: [piece, x, y (in tiles; outside the map is fine), turn, size, height off the ground, tilt]
 const AT={
   pier:[['h_ferry',4,-22,1.45,.8,2.4],['h_yacht',-6,16,.4,.75,-2.15],['h_yacht',20,22,-2.2,.7,-2.15],['h_yacht',9,26,2.6,.75,-2.15],['h_tug',28,17.5,1.2,2.6,-1.5],['h_row',14.5,16,.5,1.1,-1.4],['h_buoy',-5,10,0,1.2,-1.5],['h_terminal',46,3,-1.57,.62,0],['h_fishes',12.4,3.1,.4,.6],['h_anchor',19.6,4.2,.9,1.5,.05],['h_barrel',18.2,9.9,0,1.1]],
@@ -18,6 +18,6 @@ function mat(m,melt){cache??={};if(cache[m.name])return cache[m.name];const c=m.
 // On Tern, everything has snow on top
 const cold={};function frosted(m,melt){return cold[m.name]??=Ice.snowy(mat(m,x=>x).clone(),1)}
 export function moor(p,{lib,stage,TS,W,H,melt}){const list=AT[p.id];if(!list||!lib.harbor)return;const by={},q=new T.Matrix4(),src={};lib.harbor.scene.updateMatrixWorld(true);for(const o of lib.harbor.scene.children)src[o.name]=o;
-  for(const[n,x,y,r=0,s=1,h=0,tilt=0]of list){const o=src[n];if(!o)continue;const M=new T.Matrix4().compose(new T.Vector3((x-W/2+.5)*TS,h,(y-H/2+.5)*TS),new T.Quaternion().setFromEuler(new T.Euler(0,r,tilt,'YXZ')),new T.Vector3(s,s,s));
+  for(const[n,x,y,r=0,s=1,h=0,tilt=0]of[...list.map(q=>[q[0],...spot(p.id,q[1],q[2]),...q.slice(3)]),...(p.port||[])]){const o=src[n];if(!o)continue;const M=new T.Matrix4().compose(new T.Vector3((x-W/2+.5)*TS,h,(y-H/2+.5)*TS),new T.Quaternion().setFromEuler(new T.Euler(0,r,tilt,'YXZ')),new T.Vector3(s,s,s));
     o.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.clone();g.applyMatrix4(q.multiplyMatrices(M,m.matrixWorld));(by[m.material.name+(g.attributes.uv?'|u':'')+(g.attributes.color?'|c':'')+'|'+(x<0||y<0||x>=W||y>=H?'far':'')]??=[m.material,[]])[1].push(g.index?g.toNonIndexed():g)})}
   for(const k in by){const[m,l]=by[k],g=mergeGeometries(l);if(!g)continue;const o=new T.Mesh(g,p.style==='ice'?frosted(m):mat(m,melt));if(k.includes('|c'))o.material.vertexColors=true;o.castShadow=!k.endsWith('far');o.receiveShadow=true;o.userData.own=1;stage.add(o)}}

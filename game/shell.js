@@ -1,6 +1,6 @@
 // Rooms that aren’t boxes. Where two walls meet, the corner is bent; and above head height the walls lean in to make a vault.
 // The walls stand down the middle of their tiles, so there’s more than half a meter each side for all this without getting in anybody’s way.
-import * as T from 'three';
+import * as T from 'three';import {patches,byMatrix,bounded} from './patches.js';
 export const R=1.5,THICK=.26;const V3=T.Vector3,PI=Math.PI;
 // A quarter of a round wall, one meter tall, bulging toward -x,-z. Its middle is at the origin.
 export function bend(grow=0,h=1,n=12){const a=R-THICK/2-grow,b=R+THICK/2+grow,P=[],N=[],U=[],I=[],half=n/2;const ring=(r,s)=>{for(let w=0;w<2;w++){const o=P.length/3;for(let i=0;i<=half;i++){const t=PI+(i+w*half)/n*PI/2,c=Math.cos(t),q=Math.sin(t);for(const y of[-.5,.5]){P.push(c*r,y*h,q*r);N.push(c*s,0,q*s);U.push(s>0?1-i/half:i/half,y+.5)}}for(let i=0;i<half;i++){const k=o+i*2;s>0?I.push(k,k+1,k+2,k+2,k+1,k+3):I.push(k,k+2,k+1,k+2,k+3,k+1)}}};ring(b,1);ring(a,-1);
@@ -30,7 +30,7 @@ export function vault(p,c){const s=spring(p,c.roof);if(!s)return null;const{TS,W
   c.posts.forEach(({x,y,i,e,w,s:so,n})=>{if(c.gone.has(i))return;pos(x,y,v);for(const[ax,az,t]of[[1,1,0],[1,-1,PI/2],[-1,-1,PI],[-1,1,-PI/2]])if(!(ax>0?e:w)&&!(az>0?so:n)&&open(x+ax,y+az))add('end',v.x,v.z,t,i);
     if(G.rib&&(x+y)%2===0)for(const[dx,dy,t]of side){if(!(dx?so&&n:e&&w)||!open(x+dx,y+dy))continue;add('rib',v.x,v.z,t,i)}});
   c.bends.forEach(b=>{pos(b.x,b.y,v);const x=v.x+b.ax*R,z=v.z+b.az*R,t=turnOf(b);add('inn',x,z,t,b.at);if([[b.x-b.ax,b.y],[b.x,b.y-b.az],[b.x-b.ax,b.y-b.az]].some(q=>open(...q)))add('out',x,z,t,b.at)});
-  const made=[];for(const k in put){const l=put[k];if(!l.length||!G[k])continue;const m=new T.InstancedMesh(G[k],k==='line'?c.light:k==='rib'?c.trim:c.skin(s.how),l.length);l.forEach((q,i)=>m.setMatrixAt(i,q.m));m.frustumCulled=false;m.receiveShadow=true;m.userData.own=true;c.above.add(m);made.push({m,l})}
+  const made=[],big=(c.W||0)*(c.H||0)>1400;for(const k in put){if(!put[k].length||!G[k])continue;const mt=k==='line'?c.light:k==='rib'?c.trim:c.skin(s.how);for(const l of big?patches(put[k],byMatrix):[put[k]]){const m=new T.InstancedMesh(G[k],mt,l.length);l.forEach((q,i)=>m.setMatrixAt(i,q.m));m.frustumCulled=false;if(big)bounded(m);m.receiveShadow=true;m.userData.own=true;c.above.add(m);made.push({m,l})}}
   const none=new T.Matrix4().makeScale(0,0,0);return now=>{for(const{m,l}of made){let d=false;l.forEach((q,i)=>{const on=now[q.at]>=c.tall*.86;if(on!==q.on){q.on=on;m.setMatrixAt(i,on?q.m:none);d=true}});if(d)m.instanceMatrix.needsUpdate=true}}}
 // The bend is drawn for a corner whose walls go off toward +x and +z
 export const turnOf=b=>b.ax>0?(b.az>0?0:PI/2):(b.az>0?-PI/2:PI);

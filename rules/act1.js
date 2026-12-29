@@ -1,7 +1,7 @@
 // Act 1: The Spare Berth. Everything that is said and everything that can happen.
 import * as Boxes from './boxes.js';import {title} from './character.js';
 import {DOCK,STAGE} from './dock.js';
-import {PLACES} from './places.js';
+import {PLACES} from './places.js';import {shift} from './where.js';import * as Streets from './streets.js';
 import * as I from './inari.js';
 import * as R from './road.js';
 import * as H from './hearing.js';
@@ -15,7 +15,7 @@ import * as O from './ombra.js';import * as Chart from './chart.js';import * as 
 import {WORLDS,EXTRAS} from './worlds.js';
 // id: [name, which figure to use]
 export const PEOPLE={you:['You',null],juno:['Juno','juno'],tomas:['Tomas','tomas'],neve:['Neve','neve'],rusk:['Overseer Rusk','rusk'],orr:['Orr','raider'],box:['',null],hall:['',null],wen:['Wen','wen'],
-  reyes:['Corporal Reyes','reyes'],bram:['Old Bram Tully','bram'],dov:['Dov','dov'],voss:['Dr. Halima Voss','voss'],haskin:['Director Haskin','haskin'],orlan:['Delegate Adisa Orlan','orlan'],pia:['Pia','pia'],...Object.fromEntries(['miner','miner-f','orun-m','clerk','miner-f'].map((l,i)=>['m'+(i+1),['Miner',l]])),imani:['Imani','imani'],sable:['Commander Sable','sable'],radio:['Emergency band',null],...I.FOLK,...R.FOLK,...H.FOLK,...F.FOLK,...M.FOLK,...D.FOLK,...K.FOLK,...C.FOLK,...N.FOLK,...P.FOLK,...O.FOLK,...Object.assign({},...WORLDS.map(w=>w.names))};
+  reyes:['Corporal Reyes','reyes'],bram:['Old Bram Tully','bram'],dov:['Dov','dov'],voss:['Dr. Halima Voss','voss'],haskin:['Director Haskin','haskin'],orlan:['Delegate Adisa Orlan','orlan'],pia:['Pia','pia'],...Object.fromEntries(['miner','miner-f','orun-m','clerk','miner-f'].map((l,i)=>['m'+(i+1),['Miner',l]])),imani:['Imani','imani'],sable:['Commander Sable','sable'],radio:['Emergency band',null],...I.FOLK,...R.FOLK,...H.FOLK,...F.FOLK,...M.FOLK,...D.FOLK,...K.FOLK,...C.FOLK,...N.FOLK,...Streets.FOLK,...P.FOLK,...O.FOLK,...Object.assign({},...WORLDS.map(w=>w.names))};
 // What each chapter leads to
 const wire=$=>{$.dice=(who,lines)=>F.dice($,who,lines);$.after={kestrel:afterKestrel,hearing:H.nightfall}};
 export async function start($){wire($);const S=$.S;
@@ -55,8 +55,10 @@ const baseSpots={
 const ALL=Object.keys(PLACES),late=$=>$.has('dockdone');
 const MODS=[I,H,F,M,D,K,C,P,O];
 const more=($,id,l,k=[])=>{const e=[...EXTRAS.flatMap(w=>w.people($,id)),...k];return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
-export const people=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return Back.gone($,id,more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($)));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
-export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);else loot($,id,o,p);return o}]));
+export const people=Object.fromEntries(ALL.map(id=>[id,$=>[...shift(id,people_[id]($)),...Streets.people($,id)]]));
+export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{const l=shift(id,spots_[id]($));Streets.spots($,id,q=>{if(!l.some(o=>o.id===q.id))l.push(q)});return l}]));
+const people_=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return Back.gone($,id,more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($)));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
+const spots_=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);else loot($,id,o,p);return o}]));
 function loot($,id,o,p){Wires.spots($,id,(k,x,y,...r)=>{if(!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)});Loot.spots($,id,(k,x,y,...r)=>{if(!/^cup/.test(k)||!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)})}
 // Act 2: only what belongs to it, and the ship you live in
 const HOME=/^(rest|imani|talk-|caldiscabin|crewpick|tender|star|leave|ledgercabin)/;

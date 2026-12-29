@@ -1,4 +1,5 @@
 // Things on wheels and rails, and things that used to have wheels: Quaternius’s trains and cars, repainted and put to work
+import {at as placed} from '../rules/where.js';
 import * as T from 'three';import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const WHERE=new Set(['loop','river','pier','flats','el']);export const used=id=>WHERE.has(id);
 const paint=new Map(),coat=(m,hex,up=1)=>{const k=m.uuid+hex+up;if(!paint.has(k)){const q=m.clone();q.color.set(hex).multiplyScalar(up);paint.set(k,q)}return paint.get(k)};
@@ -9,10 +10,10 @@ export function build(p,{lib,stage,above,pos,TS,W,H,anim,few}){const L=lib.rides
   // lanes in the air: how high, which way, how many, how fast
   const lane=(n,y,z,dir,v,span=110,o={})=>{const G=new T.Group();above.add(G);n=few?Math.ceil(n/2):n;const L_=Array.from({length:n},(_,i)=>{const k=(i*3+(dir>0?1:4)+Math.round(y))%KIND.length,g=fly(KIND[k],{into:G,far:true,tint:TINT[k]});g.rotation.y=dir>0?Math.PI:0;return[g,i*span*2/n+(i%2)*4,(i%3)*.5]});G.rotation.y=o.turn||0;if(o.at)G.position.set(...o.at);anim.push(t=>{for(const[g,a,h]of L_){const x=((t*v+a)%(span*2))-span;g.position.set(dir*x,y+h+Math.sin(t*1.3+a)*.12,z);g.rotation.z=Math.sin(t*.9+a)*.03}})};
   const cabs=()=>{p.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='Î')return;const q=pos(x,y);put('taxi',q.x+.2,0,q.z,x%2?.12:Math.PI-.1,.72,{lit:.9})}))};
-  if(p.id==='loop'){cabs();const z=pos(0,8).z,tr=new T.Group();['fast','fastcar','fastcar'].forEach((n,i)=>put(n,i*11.2+(i?.35:0),0,0,0,1,{into:tr,far:true,lit:.8}));tr.position.set(0,5.84,z);above.add(tr);anim.push(t=>{tr.position.x=95-((t*9)%200);tr.visible=Math.abs(tr.position.x)<88});
-    const q=pos(27,12.5);put('wagon',q.x,0,q.z,0,.68,{lit:1.1});put('rail',q.x,.01,q.z,0,.9,{tint:0x4a4038});lane(5,13,-9,1,7);lane(5,16.5,5,-1,8.5);}
+  if(p.id==='loop'){cabs();const z=pos.at(0,8,pos(0,0).clone()).z,tr=new T.Group();['fast','fastcar','fastcar'].forEach((n,i)=>put(n,i*11.2+(i?.35:0),0,0,0,1,{into:tr,far:true,lit:.8}));tr.position.set(0,5.84,z);above.add(tr);anim.push(t=>{tr.position.x=130-((t*9)%270);tr.visible=Math.abs(tr.position.x)<124});
+    const q=pos.at(27,12.5,pos(0,0).clone());put('wagon',q.x,0,q.z,0,.68,{lit:1.1});put('rail',q.x,.01,q.z,0,.9,{tint:0x4a4038});lane(5,13,-9,1,7);lane(5,16.5,5,-1,8.5);}
   if(p.id==='river'){cabs();lane(6,11,3,1,7);lane(6,14,-4,-1,9);lane(4,9,0,1,6,70,{turn:Math.PI/2,at:[22,0,0]})}
   if(p.id==='pier'){lane(5,15,-26,1,8);lane(5,18,-30,-1,9.5)}
   // the ore train, which hasn’t gone anywhere since the slag took the line
-  if(p.id==='flats'){const G=new T.Group();[['loco',-7.6,0x9a8a80],['coal',2,0xd8b098],['container',12.6,0xc89080],['coal',23.2,0xd0b0a0]].forEach(([n,x,c],i)=>{const g=put(n,x,.12,0,i===3?.06:0,1,{into:G,tint:c,up:n==='loco'?5:n==='container'?9:3.5});if(i===3){g.rotation.z=.05;g.position.z=.5}});for(let i=-1;i<3;i++)put('rail',i*10+2,0,0,0,1,{into:G,tint:0xc8a898});const bank=new T.Mesh(new T.CylinderGeometry(3.2,5.6,1.5,6,1).scale(1,1,1),new T.MeshStandardMaterial({color:0x7a4630,roughness:1}));bank.scale.set(5.4,1,.62);bank.position.set(8,-.72,0);bank.receiveShadow=true;G.add(bank);const q=pos(8,-1.9);G.position.set(q.x,1.35,q.z);G.rotation.y=.07;stage.add(G)}
+  if(p.id==='flats'){const G=new T.Group();[['loco',-7.6,0x9a8a80],['coal',2,0xd8b098],['container',12.6,0xc89080],['coal',23.2,0xd0b0a0]].forEach(([n,x,c],i)=>{const g=put(n,x,.12,0,i===3?.06:0,1,{into:G,tint:c,up:n==='loco'?5:n==='container'?9:3.5});if(i===3){g.rotation.z=.05;g.position.z=.5}});for(let i=-1;i<3;i++)put('rail',i*10+2,0,0,0,1,{into:G,tint:0xc8a898});const bank=new T.Mesh(new T.CylinderGeometry(3.2,5.6,1.5,6,1).scale(1,1,1),new T.MeshStandardMaterial({color:0x7a4630,roughness:1}));bank.scale.set(5.4,1,.62);bank.position.set(8,-.72,0);bank.receiveShadow=true;G.add(bank);const q=p.moved?pos(30,2.2):pos(8,-1.9);G.position.set(q.x,1.35,q.z);G.rotation.y=.07;stage.add(G)}
 }

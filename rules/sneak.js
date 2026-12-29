@@ -54,10 +54,11 @@ export function solve(o,{skill=2,limit=150,pin=2.4,from=0,did=[]}={}){const S=ne
   return{ok:false,time:limit}}
 // ---------- the places ----------
 export const JOBS={
-  shaft:{place:'mine',title:'Shaft Nine',start:[1,6],bolts:3,text:'Get past the guards to the far gate. The miners are chained to the rail, and there’s a lock on it.',
-    guards:[{id:'sn1',look:'trooper',name:'Shaft guard',beat:[[14,6,2.5,0],[14,1,2,3.1],[19,1,1.5,1.5]]},{id:'sn2',look:'trooper',name:'Shaft guard',beat:[[11,8,2,-1.5],[17,8,2.5,1.5]]},{id:'sn3',look:'raider',name:'Hired gun',beat:[[6,2,2,3.1],[6,5,2.2,-1.5],[9,1,1,1.5]]},{id:'sn4',look:'gunner',name:'Shaft gunner',beat:[[19,5,3.5,-1.57],[19,9,2,3.1]]}],
-    dark:[[0,1],[1,1],[1,2],[4,3],[3,8],[4,8],[8,9],[8,10],[8,11],[9,10],[13,9],[17,9],[18,11],[21,8],[22,8],[21,9],[11,1],[11,0],[10,3],[9,4],[22,2],[22,1],[19,1]],
-    jobs:[{id:'chain',x:15,y:7,label:'The chain on the rail',kind:'lock',pins:3,extra:true},{id:'gate',x:22,y:5,label:'The far gate',kind:'exit'}]},
+  // These two are written for the bigger maps, so nothing in them is moved
+  shaft:{place:'mine',title:'Shaft Nine',start:[20,21],bolts:3,text:'Get past the guards to the far gate. The old workings go round underneath. The miners are chained to the rail, and there’s a lock on it.',
+    guards:[{id:'sn1',look:'trooper',name:'Shaft guard',beat:[[28,20,2.5,0],[28,16,2,3.1],[32,18,1.5,1.5]]},{id:'sn2',look:'trooper',name:'Shaft guard',beat:[[25,22,2,-1.5],[33,22,2.5,1.5]]},{id:'sn3',look:'raider',name:'Hired gun',beat:[[29,32,2,3.1],[31,35,2.2,-1.5],[25,35,1.6,1.5]]},{id:'sn5',look:'trooper',name:'Shaft guard',beat:[[44,20,2,-1.57],[53,20,2.4,1.57]]},{id:'sn4',look:'gunner',name:'Shaft gunner',beat:[[61,20,3.5,-1.57],[61,25,2,3.1]]}],
+    dark:[[22,22],[22,18],[24,17],[25,24],[26,25],[27,27],[28,29],[27,31],[32,35],[35,34],[40,34],[44,32],[49,28],[49,26],[56,29],[59,26],[60,27],[32,19],[38,16],[38,14],[40,19],[57,18],[62,21],[62,22],[63,19],[30,24],[48,31],[52,31]],
+    jobs:[{id:'chain',x:29,y:21,label:'The chain on the rail',kind:'lock',pins:3,extra:true},{id:'gate',x:64,y:19,label:'The far gate',kind:'exit'}]},
   seal:{place:'guard',title:'Over the coal store',start:[17,10],bolts:3,text:'You’re in behind the strongroom. The deputy’s locker is at the far end, past the desk, and it’s got a lock on it.',
     guards:[{id:'sn1',look:'serge',name:'The desk sergeant',beat:[[9,2,99,0]],far:4.4},{id:'sn2',look:'trooper',name:'Guard',beat:[[3,7,2,-1.5],[8,6,.6,1.5],[8,4,1,3.1],[11,3,3.4,1.5],[8,4,.4]]},{id:'sn3',look:'trooper',name:'Guard',beat:[[17,6,2,-1.5],[18,3,4,3.1]]},{id:'sn4',look:'raider',name:'Off-duty guard',beat:[[10,9,3.2,0],[9,7,1.2,3.1]]}],
     dark:[[1,8],[1,9],[1,10],[2,9],[6,10],[5,9],[9,8],[13,7],[14,7],[8,7],[4,7],[15,4],[18,4]],
@@ -70,10 +71,10 @@ export const JOBS={
     guards:[{id:'sn1',look:'masked',name:'Cutter guard',beat:[[4,4,1.6,-1.5],[9,4,.5,1.5],[12,1,3.6,3.1]]},{id:'sn2',look:'maskgun',name:'Cutter guard',beat:[[8,1,3.4,3.1],[8,5,2.8,0]]},{id:'sn3',look:'trooper',name:'Off watch',beat:[[2,1,3.6,3.1],[4,3,1.2,0]]}],
     dark:[[13,1],[13,5],[13,2],[10,2],[7,5],[5,5],[1,5],[1,2],[2,2],[7,1]],
     jobs:[{id:'case',x:12,y:3,label:'The letter',kind:'lock',pins:4},{id:'air',x:1,y:4,label:'The airlock',kind:'exit',after:'case'}]},
-  staff:{place:'prom',title:'STAFF',start:[15,8],bolts:3,text:'There’s a door marked STAFF at the bottom of the Promenade. It’s got a lock, and stewards.',
-    guards:[{id:'sn1',look:'hand1',name:'A steward',beat:[[18,10,2.4,0],[24,10,2.2,3.1],[24,7,1.4,-1.5]],far:5.4},{id:'sn2',look:'hand2',name:'A steward',beat:[[12,10,2,1.5],[17,8,2,1.5]],far:5.4}],
-    dark:[[19,10],[20,12],[13,12],[21,12],[17,10],[21,8],[17,12]],
-    jobs:[{id:'door',x:20,y:13,label:'STAFF',kind:'lock',pins:3}]},
+  staff:{place:'prom',title:'STAFF',start:[43,10],bolts:3,text:'There’s a door marked STAFF at the bottom of the Promenade. It’s got a lock, and stewards.',
+    guards:[{id:'sn1',look:'hand1',name:'A steward',beat:[[46,15,2.4,0],[52,15,2.2,3.1],[52,11,1.4,-1.5]],far:5.4},{id:'sn2',look:'hand2',name:'A steward',beat:[[37,15,2,1.5],[43,14,2,1.5]],far:5.4}],
+    dark:[[47,18],[44,19],[40,18],[47,21],[48,21],[44,21],[50,17],[42,16],[39,19],[45,18]],
+    jobs:[{id:'door',x:47,y:22,label:'STAFF',kind:'lock',pins:3}]},
   cars:{place:'el',title:'The Brown Line',start:[1,3],bolts:3,text:'Four cars. The welders are locked in the front one. Go when nobody’s looking, and open it.',
     guards:[{id:'sn1',look:'contg',name:'Guard, first car',beat:[[5,2,3.2,3.1],[3,4,3,0]]},{id:'sn2',look:'contg',name:'Guard, second car',beat:[[9,2,3.2,3.1],[12,4,3,0]]},{id:'sn3',look:'gunner',name:'Guard, third car',beat:[[16,2,3,3.1],[19,4,3,0]]},{id:'sn4',look:'enforcer',name:'The sergeant',beat:[[24,3,2,-1.57],[29,4,3.6,0]],speed:.95}],
     dark:[[2,1],[1,2],[1,4],[8,2],[8,4],[10,2],[14,3],[10,4],[13,2],[13,4],[15,2],[15,4],[20,2],[20,4],[22,1],[22,5],[27,1],[27,5]],

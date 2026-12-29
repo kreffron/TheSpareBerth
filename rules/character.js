@@ -119,6 +119,7 @@ s1|“Let go of her elbows.”
 m1|Take the tape off.
 m2|Nobody’s going to hear it from us.
 w1|Write nine boat cards. Quickly.
+w1|Write seven boat cards. Quickly.
 w2|“It’s fine. It’s covered in blossom.”
 h2|“I don’t know. Nobody’s been there in months.
 w1|Take all nineteen.
