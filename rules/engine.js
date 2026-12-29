@@ -255,22 +255,26 @@ export const hasDrone=u=>!u.down&&(u.sustain==='drone'||!!u.droneOn);
 export function droneShot(s,u){if(hasDrone(u)&&u.droneReady){const f=foes(s,u).filter(f=>dist(u,f)<=12&&sees(s,u,f)).sort((a,b)=>a.hp-b.hp)[0];if(f)attack(s,u,f,{id:'sentry',name:'Sentry Drone',dice:'1d8',type:'thermal',range:[99,99],close:true,atk:u.powAtk,bonus:Math.round(u.powMod*(u.droneX||1)+(u.droneX>1?4.5*(u.droneX-1):0))})}u.droneReady=hasDrone(u)}
 export function endTurn(s,u){if(u.cond.jammed&&--u.cond.jammed<=0)delete u.cond.jammed;if(u.cond.lit&&--u.cond.lit<=0)delete u.cond.lit;
   if(u.cond.held){const src=u.cond.held;if(save(s,u,'wis',src.powDC)){delete u.cond.held;if(!s.units.some(v=>v.cond.held===src))endSustain(s,src)}}}
-export function newFight({map,units,seed,barrels=[],goal=null,bag=null,mines=[]}){if(goal?.who)units=[...units,goal.who];const s={map,units:[...units],goal:goal&&{...goal,left:goal.points?.map(p=>({...p}))||[],waves:[...(goal.waves||[])]},bag:bag||{},mines:[...mines],barrels:barrels.map(b=>({...b})),r:rng(seed),round:1,on:null};for(const u of units)u.init=d20(s.r)+u.mods.dex+(u.quick?8:0)+(u.sling||0)+(u.eager||0)-(u.slow||0)+s.r()*.01;s.order=[...units].sort((a,b)=>b.init-a.init);
+export function newFight({map,units,seed,barrels=[],goal=null,bag=null,mines=[]}){if(goal?.who)units=[...units,goal.who];const s={map,units:[...units],goal:goal&&{...goal,left:goal.points?.map(p=>({...p}))||[],waves:[...(goal.waves||[])]},bag:bag||{},mines:[...mines],barrels:barrels.map(b=>({...b})),r:rng(seed),round:1,on:null,many:units.filter(u=>u.side==='enemy').length};for(const u of units)u.init=d20(s.r)+u.mods.dex+(u.quick?8:0)+(u.sling||0)+(u.eager||0)-(u.slow||0)+s.r()*.01;s.order=[...units].sort((a,b)=>b.init-a.init);
   const up=units.filter(u=>u.side==='hero'&&u.t).filter(u=>u.t.shields)[0];if(up)for(const u of units)if(u.side==='hero')u.sp+=Math.ceil(up.level/2);for(const u of units)if(u.t?.vanish||u.lurk||u.sly)u.cond.hidden=true;return s}
 // Who has won, if anyone. Some fights are about more than being the last one standing. goal.type:
 //   hold: last this many rounds.  reach: get someone (or "need" of you) onto a marked tile.
 //     from: the way out only opens in this round.
 //   touch: work every marked spot, one at a time, twice each.  clock: win before the rounds run out.  Any fight can also have a "ward", someone who must not fall.
 export const inZone=(s,u)=>s.goal?.zone?.some(z=>z.x===u.x&&z.y===u.y);
+// A wave that only comes if somebody calls it doesn’t count until they have
+const coming=g=>(g?.waves||[]).filter(w=>!w.call||g.rung);
 export function over(s){const g=s.goal,up=s.units.filter(u=>u.side==='hero'&&!u.down&&!u.dead&&!u.ward),e=s.units.some(u=>u.side==='enemy'&&!u.dead);
   if(!up.length)return'enemy';if(s.units.some(u=>u.ward&&(u.down||u.dead)))return'enemy';
-  if(g){if(g.type==='hold'&&s.round>g.rounds)return'hero';if(g.type==='reach'&&s.round>=(g.from||1)&&up.filter(u=>inZone(s,u)).length>=Math.min(g.need||1,up.length))return'hero';if(g.type==='touch'&&!g.left.length)return'hero';if(g.type==='clock'&&s.round>g.rounds)return'enemy'}
+  if(g){if(g.type==='hold'&&s.round>g.rounds)return'hero';if(g.type==='reach'&&s.round>=(g.from||1)&&up.filter(u=>inZone(s,u)).length>=Math.min(g.need||1,up.length))return'hero';if(g.type==='touch'&&!g.left.length)return'hero';if((g.type==='clock'||g.type==='touch'&&g.rounds)&&s.round>g.rounds)return'enemy';if(g.type==='seize'&&g.got>=g.need)return'hero';
+    if(g.type==='leader'||g.type==='stop'){const c=s.units.find(u=>u.chief);if(c?.dead)return'hero';if(g.type==='stop'&&c&&inZone(s,c))return'enemy'}}
   // Somebody who’s heard that you take prisoners won’t be the last to fall
-  if(e&&!g?.waves.length&&s.round>1){const l=s.units.filter(u=>u.side==='enemy'&&!u.dead);if(l.every(u=>u.yields>=l.length&&u.hp<u.hpMax*.7))return'hero'}
-  return e||g?.waves.length?null:'hero'}
+  if(e&&!coming(g).length&&s.round>1){const l=s.units.filter(u=>u.side==='enemy'&&!u.dead);if(l.every(u=>u.yields>=l.length&&u.hp<u.hpMax*.7))return'hero'}
+  return e||coming(g).length?null:'hero'}
 // The start of a round after the first: more people may arrive.
-export function newRound(s){s.round++;const g=s.goal;if(g?.type==='reach'&&g.from===s.round)say(s,'opens',{});if(g?.type==='hold'||g?.type==='clock')say(s,'round',{left:Math.max(0,g.rounds-s.round+1)});
-  for(const w of[...(g?.waves||[])]){if(w.at>s.round&&s.units.some(u=>u.side==='enemy'&&!u.dead))continue;g.waves=g.waves.filter(x=>x!==w);for(const u of w.units){let b=null;for(let d=0;d<12&&!b;d++)for(let y=u.y-d;y<=u.y+d&&!b;y++)for(let x=u.x-d;x<=u.x+d;x++)if(Math.max(Math.abs(x-u.x),Math.abs(y-u.y))===d&&open(at(s,x,y))&&!occupied(s,x,y)){b=[x,y];break}if(!b)continue;[u.x,u.y]=b;u.init=d20(s.r)+u.mods.dex+s.r()*.01;s.units.push(u);say(s,'arrive',{u})}}
+export function newRound(s){s.round++;const g=s.goal;if(g?.type==='reach'&&g.from===s.round)say(s,'opens',{});if(g?.type==='seize'){const at_=l=>l.filter(u=>!u.down&&!u.dead&&!u.ward&&inZone(s,u)).length,us=at_(s.units.filter(u=>u.side==='hero')),them=at_(s.units.filter(u=>u.side==='enemy'));if(us&&us>=them)g.got++;say(s,'seized',{got:g.got,need:g.need,us,them})}
+  if(g?.type==='hold'||g?.type==='clock'||g?.type==='touch'&&g.rounds)say(s,'round',{left:Math.max(0,g.rounds-s.round+1)});
+  for(const w of[...coming(g)]){if(w.at>s.round&&s.units.some(u=>u.side==='enemy'&&!u.dead))continue;g.waves=g.waves.filter(x=>x!==w);for(const u of w.units){let b=null;for(let d=0;d<12&&!b;d++)for(let y=u.y-d;y<=u.y+d&&!b;y++)for(let x=u.x-d;x<=u.x+d;x++)if(Math.max(Math.abs(x-u.x),Math.abs(y-u.y))===d&&open(at(s,x,y))&&!occupied(s,x,y)){b=[x,y];break}if(!b)continue;[u.x,u.y]=b;u.init=d20(s.r)+u.mods.dex+s.r()*.01;s.units.push(u);say(s,'arrive',{u})}}
   s.order=[...s.units].sort((a,b)=>b.init-a.init);
   // Nobody has laid a finger on anybody for a long while: they can’t get at you, you can’t get at them, and somebody has to go home first
   const sum=s.units.reduce((t,u)=>t+(u.dead?0:u.hp),0)+'/'+(g?.left?.length||0)+'/'+(g?.waves?.length||0);s.quiet=sum===s.sum?(s.quiet||0)+1:0;s.sum=sum;if(s.quiet>=(g?10:7)&&g?.type!=='hold'&&!over(s))return'hero';return over(s)}

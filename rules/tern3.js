@@ -83,7 +83,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      She's got the rifle now. She isn't pointing it at you.
      ilse: I've made a list. It's got us on it.
      It would have been a quiet sort of ending. But there are nine people outside who've heard every word, and they haven't got lists.`);$.set('ilse-turned')}
-  await battle($,[['rogue',14,10,'Landfall Captain Voll'],['trooper',9,11,'Landfall Rifle 1'],['trooper',19,11,'Landfall Rifle 2'],['burner',12,8,'Landfall Welder'],['mender',16,8,'Landfall Medic'],...(f($,'ilse-turned')||f($,'rs-hat')?[]:[['spotter',21,4,'Landfall Lookout'],['raider',6,8,'Landfall Hauler']])],{scale:f($,'ilse-turned')?.82:.95},`You wake up on the carpet. Somebody's put a cushion under your head. It's Cass. He's holding a table leg, and he's in the doorway, and nobody's got past him yet.`);
+  await battle($,[['rogue',14,10,'Landfall Captain Voll'],['trooper',9,11,'Landfall Rifle 1'],['trooper',19,11,'Landfall Rifle 2'],['burner',12,8,'Landfall Welder'],['mender',16,8,'Landfall Medic'],...(f($,'ilse-turned')||f($,'rs-hat')?[]:[['spotter',21,4,'Landfall Lookout'],['raider',6,8,'Landfall Hauler']])],{scale:f($,'ilse-turned')?.82:.95,goal:{type:"leader",text:"Put Voll down, and the rest will start thinking about their mothers."}},`You wake up on the carpet. Somebody's put a cushion under your head. It's Cass. He's holding a table leg, and he's in the doorway, and nobody's got past him yet.`);
   await tell($,`Rask hasn't moved. He's sitting among the bowls with his hands on his knees.
    rask: You'll feed them. And they'll say thank you. And it'll all go on.
    cass: Yes, sir. I expect it will.`);
@@ -115,7 +115,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     A cough. A long, long breath, coming up from somewhere under the world. And every pipe in the place starts to sing.`);
     await tell($,`gudrun: You'll want to look out of the window. There's men on the road.
      They've come from the quarry. They're the ones who didn't hang up their hats. They've got the last of the charges, and they've worked out that a cold town's an angry one.`);
-    await battle($,[['burner',19,12,'Landfall Welder 1'],['trooper',22,3,'Landfall Rifle 1'],['raider',24,9,'Landfall Hauler 1'],['burner',14,9,'Landfall Welder 2']],{scale:.72,goal:{type:'waves',text:'Keep them off the Kettle while it wakes.',waves:[{at:2,foes:[['trooper',24,13,'Landfall Rifle 2'],['spotter',20,2,'Landfall Lookout']]},{at:4,foes:[['enforcer',17,9,'Landfall Sergeant'],['raider',19,12,'Landfall Hauler 2']]}]}},`You wake up. It's still running. Gudrun's sitting on the blue valve with a frying pan.
+    await battle($,[['burner',19,12,'Landfall Welder 1'],['trooper',22,3,'Landfall Rifle 1'],['raider',24,9,'Landfall Hauler 1'],['burner',14,9,'Landfall Welder 2']],{scale:.72,goal:{type:'seize',need:5,text:'Stay between them and the Kettle while it wakes.',waves:[{at:2,foes:[['trooper',24,13,'Landfall Rifle 2'],['spotter',20,2,'Landfall Lookout']]},{at:4,foes:[['enforcer',17,9,'Landfall Sergeant'],['raider',19,12,'Landfall Hauler 2']]}]}},`You wake up. It's still running. Gudrun's sitting on the blue valve with a frying pan.
       gudrun: They've gone round the back. I'd get up if I were you.`)}}],run:async $=>{await tell($,`It's an hour before anybody notices. Then there's a drip. It's off the roof of the Keel. There's another.
     nils: It's raining!
     It isn't. It's just that somewhere's got warm. But he's never seen it, and he's got his tongue out, and nobody's going to tell him.
@@ -149,7 +149,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       vane: Oh, for heaven's sake. All right! All right. Milk?`,{set:'va-turned'}],push:['"You heard him, Commander."',`vane: I did. I was rather hoping that I hadn't. Sergeant.`]})}
   if(!f($,'va-turned')){await tell($,`vane: I've got my orders. I'm sorry. I really am. Sergeant, clear the corridor.
      cass: Sir, please don't. I've just done that floor.`);
-    await battle($,[['enforcer',19,7,'Marine Sergeant'],['trooper',20,5,'Marine 1'],['trooper',21,6,'Marine 2'],['gunner',17,6,'Marine Gunner'],['mender',19,9,'Marine Medic']],{scale:.86},`cass: They've had a tenth, sir. They've got to come back for the rest. I've, ah. I've moved the labels.`);await tell($,`Nobody's dead. Cass went round and checked. He's bandaging the sergeant.
+    await battle($,[['enforcer',19,7,'Marine Sergeant'],['trooper',20,5,'Marine 1'],['trooper',21,6,'Marine 2'],['gunner',17,6,'Marine Gunner'],['mender',19,9,'Marine Medic']],{scale:.86,goal:{type:"leader",text:"They’re only doing what the sergeant says. Put him down, gently."}},`cass: They've had a tenth, sir. They've got to come back for the rest. I've, ah. I've moved the labels.`);await tell($,`Nobody's dead. Cass went round and checked. He's bandaging the sergeant.
      vane: I'm going to report that you had twelve men.
      cass: Thank you, sir. We did.`);$.set('va-beaten')}
   else await tell($,`vane: I've got sixty tons of stores in the hold that nobody's written down. I was going to be clever with it. How many did you say? Six hundred?

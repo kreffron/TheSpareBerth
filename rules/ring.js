@@ -101,7 +101,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      There's a long, long pause.
      "…To keep the air on, sir?" says the one with the eight.
      cass: To keep the air on. Safeties. Thank you.`,{if:crew($,'cass'),set:'mi-calm',like:['cass',4]}]});
-  if(!f($,'mi-calm'))await battle($,[['enforcer',20,7,'Masked Order Captain'],['trooper',19,5,'Masked Order Guard 1'],['trooper',19,9,'Masked Order Guard 2'],['gunner',23,6,'Masked Marksman'],['spotter',22,9,'Masked Spotter'],['drone',18,3,'Order Drone 1'],['drone',18,11,'Order Drone 2']],{scale:.74},`You wake up in a shop doorway. Somebody's put a bin lid over you, to keep the rain off. There isn't any rain. It was just a kind thought.`);
+  if(!f($,'mi-calm'))await battle($,[['enforcer',20,7,'Masked Order Captain'],['trooper',19,5,'Masked Order Guard 1'],['trooper',19,9,'Masked Order Guard 2'],['gunner',23,6,'Masked Marksman'],['spotter',22,9,'Masked Spotter'],['drone',18,3,'Order Drone 1'],['drone',18,11,'Order Drone 2']],{scale:.74,goal:{type:"leader",text:"Put the captain down, and the rest will have to ask somebody what to do."}},`You wake up in a shop doorway. Somebody's put a bin lid over you, to keep the rain off. There isn't any rain. It was just a kind thought.`);
   await tell($,f($,'mi-calm')?`Nobody quite knows how to stop a riot. There's a bit of shuffling. Somebody says "Well," and somebody else says "Same time next week?", and there's a laugh, and then they're all mixed up together, and you can't see which side was which.`:`It's over quite quickly. By the end it's mostly people helping other people to sit down.
    "I didn't want to," says the one with the eight on his collar. He's saying it to the bin.`)}},
 // ---------- four: the powers ----------
@@ -205,7 +205,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      The window goes dark. You hear the cap being put down on something.
      Then, very slowly, the wheel goes round.
      halb: There. Was that so hard?`,{set:'d1-open',like:['cass',2]}]})}
-  if(!f($,'d1-open'))await battle($,[['walker',12,6,'Masked Breacher'],['trooper',11,4,'Masked Trooper 1'],['trooper',11,8,'Masked Trooper 2'],['gunner',14,5,'Masked Gunner'],['drone',10,3,'Order Drone 1'],['drone',10,9,'Order Drone 2']],{scale:.74},`You wake up in the dark, with the pipes ticking. There's a glass of water next to your hand. Somebody's put a slice of lemon in it.`)}},
+  if(!f($,'d1-open'))await battle($,[['walker',12,6,'Masked Breacher'],['trooper',11,4,'Masked Trooper 1'],['trooper',11,8,'Masked Trooper 2'],['gunner',14,5,'Masked Gunner'],['drone',10,3,'Order Drone 1'],['drone',10,9,'Order Drone 2']],{scale:.74,goal:{type:"seize",need:3,text:"They want the door. Stand in it."}},`You wake up in the dark, with the pipes ticking. There's a glass of water next to your hand. Somebody's put a slice of lemon in it.`)}},
 {f:'a3-d2',at:['spine',17,6,'The second bulkhead, and something growing through it'],goal:'Get to the second bulkhead.',run:async $=>{
   await tell($,`There aren't any lights in this one. There's a smell. It's rain.
    Something's coming through the edge of the door. It's thin, and green, with a very small leaf on the end.`);
@@ -219,7 +219,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     nasrin: Say please.`);await choose($,'She\'s got her hand on the wheel. She\'s got all day.',{please:['"Please."',`nasrin: There. It doesn't cost anything. I don't know why people don't.
      She turns it. It's a bit stiff. She does it with one hand.`,{set:'d2-open',like:['moru',2]}],pride:['"There isn\'t time for this."',`nasrin: There's always time. That's what a door's for.
      It takes you twenty minutes to find the other way round. It's full of water. By the time you've come up in it, somebody's heard you.`]})}
-  if(!f($,'d2-open'))await battle($,[['burner',21,6,'Masked Burner'],['trooper',20,4,'Masked Trooper 1'],['raider',20,8,'Masked Climber 1'],['raider',22,4,'Masked Climber 2'],['spotter',23,8,'Masked Spotter'],['mender',24,6,'Masked Medic']],{scale:.74},`You wake up under a very small tree. It's got four leaves. It's put one of them over your eyes.`)}},
+  if(!f($,'d2-open'))await battle($,[['burner',21,6,'Masked Burner'],['trooper',20,4,'Masked Trooper 1'],['raider',20,8,'Masked Climber 1'],['raider',22,4,'Masked Climber 2'],['spotter',23,8,'Masked Spotter'],['mender',24,6,'Masked Medic']],{scale:.74,goal:{type:"alarm",who_:"Masked Climber 1",text:"One of them’s got a radio, and he’s going up to where it works. Stop him."}},`You wake up under a very small tree. It's got four leaves. It's put one of them over your eyes.`)}},
 {f:'a3-d3',at:['spine',26,6,'The third bulkhead, with frost on it'],goal:'Get to the third bulkhead. It\'s got frost on it.',run:async $=>{
   await tell($,`The air's going out of this part. You can feel it, on your teeth. The frost's growing on the wheel while you watch.`);
   if(f($,'rs-cold')){await tell($,`una: There were children in those tents. When you took the core. You'll remember.

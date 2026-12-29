@@ -108,7 +108,7 @@ export const WAY=[
      "Both."
      The lock opens. There aren't any children in it.`,{lean:'m1',like:['tomas',2]}],
    shoot:['"Put one across her bow."',`Juno puts it so close that it takes off the varnish. All of the yacht's lights come on, at once. There's a good deal of shouting, and none of it sounds like children. They come across anyway. They've paid for the boat.`,{lean:'s1',like:['juno',2],set:'way-wise'}]});
-  await battle($,[['raider',13,8,'Wrecker 1'],['raider',14,9,'Wrecker 2'],['gunner',9,8,'Wrecker Gunner'],['rogue',12,10,'Man With a Script'],['trooper',9,6,'Wrecker 3'],['mender',7,8,'Wrecker Medic']],{scale:f($,'way-wise')?.62:.72},`You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
+  await battle($,[['raider',13,8,'Wrecker 1'],['raider',14,9,'Wrecker 2'],['gunner',9,8,'Wrecker Gunner'],['rogue',12,10,'Man With a Script'],['trooper',9,6,'Wrecker 3'],['mender',7,8,'Wrecker Medic']],{scale:f($,'way-wise')?.62:.72,goal:{type:"leader",who_:"Man With a Script",text:"He’s the one who wrote it down. Put him down, and nobody’ll know their lines."}},`You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
   await tell($,`There are people on the yacht. They're locked in the pantry. There are eleven of them, and they'd stopped, too, when they heard it.
    An old man takes hold of your sleeve.
    "We thought that nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.

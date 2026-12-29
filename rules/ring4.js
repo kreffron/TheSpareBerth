@@ -258,7 +258,7 @@ S3.side('carryon','Until Countermanded',['a3-page'],[
     break:['Pull off the arm.',`It comes away with a small *tunk*. It goes on trying to stamp things, in your hand.
      sched: Oh. That was mine.
      sched: I shall have to do them verbally.`,{lean:'s1',like:['juno',1]}]});
-   await battle($,[['enforcer',22,17,'Masked Sergeant'],['trooper',23,18,'Masked Guard 1'],['trooper',21,19,'Masked Guard 2'],['gunner',24,17,'Masked Marksman'],['drone',20,17,'Order Drone 1'],['drone',23,19,'Order Drone 2'],['mender',24,19,'Masked Medic']],{scale:f($,'uc-stop')?.6:.7},`You wake up with a slip of paper on your chest. It says YOU HAVE BEEN DEFEATED. PLEASE TRY AGAIN AT 9:15.`);
+   await battle($,[['enforcer',22,17,'Masked Sergeant'],['trooper',23,18,'Masked Guard 1'],['trooper',21,19,'Masked Guard 2'],['gunner',24,17,'Masked Marksman'],['drone',20,17,'Order Drone 1'],['drone',23,19,'Order Drone 2'],['mender',24,19,'Masked Medic']],{scale:f($,'uc-stop')?.6:.7,goal:{type:"alarm",who_:"Masked Guard 1",text:"One of them’s got a hand on the alarm. Stop it going off."}},`You wake up with a slip of paper on your chest. It says YOU HAVE BEEN DEFEATED. PLEASE TRY AGAIN AT 9:15.`);
    await tell($,`sched: I have a gap at nine-thirty.
    It's still on. There's one more slip in the roller, and it hasn't been stamped yet. It'll go to every speaker, and every mask, and every counter on Secunda. It's blank.`);
    await choose($,'It\'s waiting. "One final order," it says. "What would you like it to say?"',{ask:['"ASK SOMEBODY."',`*Click. Click.* It stamps it very gently.

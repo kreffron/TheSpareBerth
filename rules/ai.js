@@ -1,10 +1,11 @@
 // Plays either side with one heuristic: good shot from the safest tile. Used for testing and as a first enemy AI.
 import * as E from './engine.js';
-import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';
+import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';import {waver} from './temper.js';
 const {dist}=E;
 function best(s,u){let b=null;const enemies=E.foes(s,u);
   const base=u.move-u.moved,far=u.rush&&u.bonus?u.speed:0;
-  for(const p of E.reach(s,u,base+far).values()){if(p.d>base&&!enemies.some(f=>dist(f,p)<=1))continue; // Rush must end next to a foe
+  const T=u.temper,close=T==='rush'&&enemies.length?p=>Math.min(...enemies.map(f=>dist(f,p))):null;
+  for(const p of E.reach(s,u,base+far).values()){if(T==='guard'&&u.post&&dist(p,u.post)>3)continue;if(p.d>base&&!enemies.some(f=>dist(f,p)<=1))continue; // Rush must end next to a foe
     let risk=0;for(const f of enemies){if(f.cond.held)continue;let r=0;for(const w of f.weapons){const e=w.melee?(dist(f,p)<=f.speed+1?.6*(E.avg(w.dice)+w.bonus):0):(dist(f,p)<=w.range[1]&&E.sees(s,f,p)?E.hitChance(s,f,{...u,x:p.x,y:p.y},w)*(E.avg(w.dice)+w.bonus):0);if(e*f.attacks>r)r=e*f.attacks}risk+=r}
     if(s.danger?.length&&inDanger(s,p.x,p.y,u))risk+=u.hpMax*.6;
     if(!u.disengaged)for(const f of enemies)if(dist(f,u)<=1&&dist(f,p)>1&&f.react&&f.weapons.some(w=>w.melee))risk+=6;
@@ -14,7 +15,7 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
       if(t.cond.marked&&t.cond.marked.side===u.side)d+=t.cond.marked===u?3.5*u.markDice:t.cond.marked.pb;if((u.smite||u.rift)&&w.melee)d+=4.5*(u.smite||u.rift)/u.attacks;
       if(u.precision&&(E.cover(s,p,t)===0||u.cond.hidden))d+=3.5*u.precision;
       const e=E.hitChance(s,u,t,w,p)*Math.min(d,t.hp+t.sp)*u.attacks,kill=d>=t.hp+t.sp?2:0;
-      const v=e+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave?.1:.3)-p.d*.01;if(!b||v>b.v)b={v,p,w,t}}
+      const v=e*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3)-p.d*.01-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
     u.moved=w0}
   return b}
 const path=p=>{const o=[];while(p.prev){o.unshift({x:p.x,y:p.y});p=p.prev}return o};
@@ -22,11 +23,16 @@ function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down)
 function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u)){if(dist(u,f)>p.range||!E.sees(s,u,f))continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const c={x:f.x+dx,y:f.y+dy};
   if(E.friends(s,u).some(a=>dist(a,c)<=p.radius))continue;const hit=E.foes(s,u).filter(e=>dist(e,c)<=p.radius);const n=id==='emp'?hit.filter(e=>e.sp>3||e.machine).length:hit.length;if(!b||n>b.n)b={n,c}}}return b}
 // Steps to the nearest of these tiles from everywhere, ignoring people
-function field(s,to){const m=new Map(),q=[];for(const p of to)for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if(s.goal.type==='reach'&&(dx||dy))continue;const x=p.x+dx,y=p.y+dy;if(E.open(E.at(s,x,y))&&!m.has(y*100+x)){m.set(y*100+x,0);q.push({x,y})}}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if((dx||dy)&&!m.has(y*100+x)&&E.open(E.at(s,x,y))&&E.climbs(s,p.x,p.y,x,y)){m.set(y*100+x,d);q.push({x,y})}}}return m}
+function field(s,to){const m=new Map(),q=[];for(const p of to)for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){if((s.goal.type==='reach'||s.goal.type==='seize')&&(dx||dy))continue;const x=p.x+dx,y=p.y+dy;if(E.open(E.at(s,x,y))&&!m.has(y*100+x)){m.set(y*100+x,0);q.push({x,y})}}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if((dx||dy)&&!m.has(y*100+x)&&E.open(E.at(s,x,y))&&E.climbs(s,p.x,p.y,x,y)){m.set(y*100+x,d);q.push({x,y})}}}return m}
 // Steps to the nearest foe the way you’d really have to walk it, round the walls and through the doors
 function trail(s,to){const m=new Map(),q=[];for(const p of to){m.set(p.y*100+p.x,0);q.push(p)}for(let i=0;i<q.length;i++){const p=q[i],d=m.get(p.y*100+p.x)+1;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const x=p.x+dx,y=p.y+dy;if(!dx&&!dy||m.has(y*100+x)||!E.open(E.at(s,x,y))||dx&&dy&&!E.open(E.at(s,p.x+dx,p.y))&&!E.open(E.at(s,p.x,p.y+dy))||!E.climbs(s,p.x,p.y,x,y))continue;m.set(y*100+x,d);q.push({x,y})}}return m}
+// Somebody with something better to do than fight you: a door to get to, or a bell to ring. False once it’s done, or there’s no way there
+function errand(s,u){const g=s.goal;if(!g)return false;const to=u.errand==='stop'?g.zone:g.points||[];if(u.errand==='alarm'&&g.rung){u.errand=null;return false}if(!to.length)return false;const m=trail(s,to),d=p=>m.get(p.y*100+p.x)??999;let b=null;for(const p of E.reach(s,u,Math.max(0,u.move-u.moved)).values())if(!b||d(p)<d(b))b=p;if(!b||d(b)>=999)return false;if(b.d&&!E.move(s,u,path(b)))return true;if(u.dead||u.down)return true;
+  if(u.errand==='alarm'&&d(u)<=1&&u.action){u.action=0;g.rung=true;for(const w of g.waves)if(w.call)w.at=s.round+1;s.on&&s.on({t:'rung',u});u.errand=null;return true}
+  if(b.d>1)return true;return u.errand==='stop'}
 export function takeTurn(s,u,begun=false){
   if(!begun&&!E.startTurn(s,u)){E.endTurn(s,u);return}
+  if(u.side!=='hero'){if(waver(s,u))return;if(u.errand&&errand(s,u))return E.endTurn(s,u)}
   const hero=u.side==='hero',allies=E.friends(s,u);
   if(!hero&&(u.boss||u.trick||u.role||u.pack)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
   if(hero){
@@ -60,8 +66,8 @@ export function takeTurn(s,u,begun=false){
   if(u.role==='spot'&&u.bonus){const t=E.foes(s,u).filter(f=>f.cond.marked!==u&&E.sees(s,u,f)).sort((a,b)=>a.hp-b.hp)[0];if(t&&!E.foes(s,u).some(f=>f.cond.marked===u))E.mark(s,u,t)}
   if(u.role==='burn'){let b=null;for(const p of E.reach(s,u,u.move-u.moved).values())for(const f of E.foes(s,u)){if(dist(p,f)>4||!E.sees(s,p,f))continue;const n=E.foes(s,u).filter(q=>dist(q,f)<=1).length;if(!b||n*10-p.d>b.v)b={v:n*10-p.d,n,p,f}}if(b&&b.n>1){if(!E.move(s,u,path(b.p))||E.over(s))return;if(E.sees(s,u,b.f)&&dist(u,b.f)<=4)E.spray(s,u,{x:b.f.x,y:b.f.y});if(E.over(s))return E.endTurn(s,u);u.move=u.moved}}
   // Something matters more than the shooting: get to the marked place first, then see who is in range.
-  const g=s.goal;if(hero&&!u.ward&&g&&(g.type==='reach'||g.type==='touch')){if(E.canWork(s,u)&&u.action){E.work(s,u);if(E.over(s)){return}}
-    const want=g.type==='reach'?s.round>=(g.from||1)-1?g.zone:[]:g.left.slice(0,2),mine=want.filter(p=>g.type!=='touch'||E.friends(s,u).filter(a=>a!==u&&!a.down&&!a.ward&&dist(a,p)<dist(u,p)).length<2);
+  const g=s.goal;if(hero&&!u.ward&&g&&(g.type==='reach'||g.type==='touch'||g.type==='seize')){if(E.canWork(s,u)&&u.action){E.work(s,u);if(E.over(s)){return}}
+    const want=g.type==='seize'?(E.inZone(s,u)?[]:g.zone):g.type==='reach'?s.round>=(g.from||1)-1?g.zone:[]:g.left.slice(0,2),mine=want.filter(p=>g.type!=='touch'||E.friends(s,u).filter(a=>a!==u&&!a.down&&!a.ward&&dist(a,p)<dist(u,p)).length<2);
     if(mine.length&&!E.canWork(s,u)){const F=field(s,mine);const go=()=>{let b=null;for(const p of E.reach(s,u,Math.max(0,u.move-u.moved)).values()){const v=F.get(p.y*100+p.x)??999;if(!b||v<b.v)b={v,p}}if(b&&b.p.d)E.move(s,u,path(b.p))};
       const near=()=>F.get(u.y*100+u.x)??999;if(near()>u.move&&u.action&&!E.foes(s,u).some(f=>dist(f,u)<=8&&u.hp<u.hpMax*.4)&&near()>u.move+2){u.action=0;u.move+=u.speed}go();if(E.over(s)||u.down||u.dead)return;if(E.canWork(s,u)&&u.action){E.work(s,u);if(E.over(s))return}u.move=u.moved}}
   // A barrel beside two foes, and no friends near it, is an opportunity.

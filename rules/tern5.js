@@ -34,7 +34,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
       By morning, every child in Skerry's found it.`,lose:`It goes. So does the shelf. So do nineteen of the barrels, very fast, one after another, like a school let out.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once. And you can hear engines.
    ragna: That's not ours.
    They've waited until everybody's got their hands full. There are eight of them, with sledges, and they're at the back of the Keel, taking the stove.`);
-  await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92},`You wake up under a stove. It's not lit. It's just that it's the only thing they couldn't lift, with you holding on to it.
+  await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's not lit. It's just that it's the only thing they couldn't lift, with you holding on to it.
     una: Again, please. We've got a kettle on it.`);
   await tell($,`They go. They leave a sledge, and a hat, and one very small stove that nobody's ever seen before.
    una: We'll say that that's ours.`)}});
@@ -65,7 +65,7 @@ after('tn-una',{f:'tn-chase',at:['mile',15,9,'Pipaluk, holding a rope with a sai
      He breathes out. *Tick.*
      The sail comes down over all three of them, like somebody putting the cover on a parrot.
      cass: Oh.`,{if:crew($,'cass'),set:'ch-crack',like:['cass',1]}]});
-  await battle($,[['trooper',22,5,'Landfall Outrider 1'],['raider',24,10,'Landfall Outrider 2'],['gunner',27,8,'Landfall Gunner'],['mender',26,12,'Landfall Medic'],...(f($,'ch-crack')?[]:[['trooper',12,4,'Landfall Outrider 3'],['spotter',30,9,'Landfall Lookout']])],{scale:f($,'ch-crack')?.8:.95},`pip: You let go of it.
+  await battle($,[['trooper',22,5,'Landfall Outrider 1'],['raider',24,10,'Landfall Outrider 2'],['gunner',27,8,'Landfall Gunner'],['mender',26,12,'Landfall Medic'],...(f($,'ch-crack')?[]:[['trooper',12,4,'Landfall Outrider 3'],['spotter',30,9,'Landfall Lookout']])],{scale:f($,'ch-crack')?.8:.95,goal:{type:"stop",text:"One of them’s turned for the quarry, to warn them. Don’t let him get there."}},`pip: You let go of it.
     You say it went tight.
     pip: That's the other one.`);
   await tell($,`One of them's got a book in his pocket. It's a good one. He asks if he can have it back.
@@ -122,7 +122,14 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
    ensign: That's the air! That's the stores! Somebody's in the pipe!
    It's a cleaner. It's a cleaning machine, off a much bigger ship, and it's got into the vents, and it's been living on whatever it could find. There's a whole family of them.
    machine: DUST. DUST. *DUST.*`);
-  await battle($,[['walker',5,9,'The Sweeper’s Mother'],['drone',11,7,'Duster 1'],['drone',20,7,'Duster 2'],['stalker',13,2,'Scrubber'],['drone',17,9,'Duster 3'],['stalker',4,4,'Buffer']],{scale:.8},`ensign: You're all right. You've been polished, that's all.`);
+  await choose($,'She fills up the whole of the corridor. There are five small ones behind her, holding on to her hose.',{ask:crew($,'ledger')&&['"Ledger. What does she want?"',`ledger: She wishes to know where the ship is that she is supposed to be cleaning. I have told her that it is not her fault. It left without her.
+      The big brush stops going round.
+      ledger: I have told her that there is a great deal of dust in Skerry. She would like the address.`,{like:['ledger',3]}],mess:['Tip out a sack of flour, at the far end.','',{skill:'sleight',dc:19,win:`You've never seen anybody so happy. She goes past you without touching the walls. All five of the small ones go after her, in a line.
+      ensign: That's the bread, though.`,lose:`You drop it. It goes everywhere. It's mostly on you.
+      It takes them ten minutes. They do behind your ears.
+      ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`It's full. It's been full for about four years. There are eleven caps in it, and a boot.
+      You empty it for her. She makes a noise like a kettle being taken off, and she sits down.`,lose:`There's a flap. There's a catch. There's four years of fluff.
+      ensign: You're all right. You've been polished, that's all.`,like:['tomas',1]}]});
   await tell($,`ensign: We thought she was haunted. We've had a priest.
    He shakes your hand. He's about nineteen. He's got a biscuit in his other one, and he's holding it very carefully.
    ensign: The Commander's at the lock. He's not… He's all right. He's just been carrying it for a long time.`)}});
@@ -163,7 +170,7 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
  {f:'dr2-2',wait:'tn-hulk',at:['hulk',22,9,'A locked case, with a red cross on it'],text:'The Good Intent was carrying medicine. Somebody\'d been guarding it.',run:async $=>{await tell($,`It's all there. Every bottle's in its own little sock. There's a card. "For chests, for ears, for not sleeping. For anything else, sit with them. Dr. L. Chen."
    tomas: She'd labeled it. She didn't know who'd be opening it, and she'd labeled it for them.
    A click, behind you, and then a hum. The sick bay's got a nurse. It's got six arms, and it's been waiting for four years for somebody to be unwell.`);
-   await battle($,[['walker',18,7,'The Night Nurse'],['drone',14,7,'Orderly 1'],['drone',24,10,'Orderly 2'],['stalker',11,7,'Surgical Arm'],['mender',20,7,'Drip Stand']],{scale:.82},`You're in bed. You're tucked in so tightly that you can't move your arms. There's a chart. It says NIL BY MOUTH.`);
+   await battle($,[['walker',18,7,'The Night Nurse'],['drone',14,7,'Orderly 1'],['drone',24,10,'Orderly 2'],['stalker',11,7,'Surgical Arm'],['mender',20,7,'Drip Stand']],{scale:.82,way:{q:"“VISITING HOURS ARE OVER,” it says.",text:"“We’re not visitors. We’re admissions.”",skill:"deception",dc:17,win:"It looks at its list. It looks at you. \"BEDS NINE TO TWELVE,\" it says. \"NO TALKING.\" It holds the door.",lose:"It looks at its list. \"NOTHING BY MOUTH,\" it says. That's worse."}},`You're in bed. You're tucked in so tightly that you can't move your arms. There's a chart. It says NIL BY MOUTH.`);
    await tell($,`It goes down very gently. The last thing that it does is straighten a pillow.`);$.find();$.find()}},
  {f:'dr2-3',goal:'A few doors, and one bag of medicine.',text:$=>f($,'dr2-sat')?'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. You sat with Hanne. It was the only thing that worked.':'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. Hanne took the pills, and said thank you, and shut the door.',parts:[
   {f:'dr2-a',if:'!tn-lost',at:['strand',8,13,'Harald Sorley\'s hull'],who:[['ragna',9,13,-1.4]],run:async $=>{await tell($,`ragna: He says it's nothing. He's been saying it since September.
@@ -208,7 +215,7 @@ T.side('hats','Eleven Hats',['tn-rask'],[
       She tells him what happened. She doesn't make it better, and she doesn't make it worse. She tells him how many. She tells him what number ninety was carrying.
       He takes it off. He holds it in front of him with both hands.`,{if:crew($,'neve'),set:'ha-talked',like:['neve',2]}],
      take:['Take the rifle off him.','']});
-   if(!f($,'ha-talked')){await battle($,[['trooper',19,14,'Landfall Jonas'],['raider',16,13,'Landfall Hat 1'],['raider',22,13,'Landfall Hat 2'],['trooper',11,15,'Landfall Hat 3'],['gunner',9,12,'Landfall Hat 4']],{scale:.8},`They've let you have your breath back. They're standing round you, looking rather worried.
+   if(!f($,'ha-talked')){await battle($,[['trooper',19,14,'Landfall Jonas'],['raider',16,13,'Landfall Hat 1'],['raider',22,13,'Landfall Hat 2'],['trooper',11,15,'Landfall Hat 3'],['gunner',9,12,'Landfall Hat 4']],{scale:.8,goal:{type:"leader",text:"It’s Jonas they’re following. They’d follow anybody."}},`They've let you have your breath back. They're standing round you, looking rather worried.
       jonas: Is he… Are you all right? We didn't mean to do it that hard.`);await tell($,`Nobody's badly hurt. You were very careful, and so, it turns out, were they.`)}$.pay(60)}},
  {f:'ha-3',at:['skerry',6,10,'A row of hats, on a wall'],who:[['siv',7,10,-1.4],['jonas',8,10,-1.4]],wait:'tn-meet2',text:$=>f($,'ha-talked')?'Jonas spoke on Tuesday. It took him half an hour, and nobody’s chair creaked. They’ve put him in charge of what happens next time.':'Eleven hats came home. They’re using them for the seed potatoes.',run:async $=>{await tell($,`siv: Mam cried.
    siv: And then she said, "You've got *fat*," and she sat me down, and she gave me more.

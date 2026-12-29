@@ -23,7 +23,7 @@ L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['bagga
      fairw: …Boys. Stand down.`,lose:`It hits the hatboxes, and slides down, and one of the porters treads on it.
      fairw: Assault! You all saw it!`}],
    go:['Walk up, and knock on the hatbox.',`fairw: Right. You were warned.`]});
-  if(!a.ok)await battle($,[['enforcer',29,2,'Porter, paid in jam'],['bulwark',30,5,'Porter with a wardrobe door'],['spotter',31,2,'The Colonel’s Nephew'],['cutthroat',28,6,'Bellboy'],['gunner',31,5,'Head Porter']],{scale:.85},`fairw: And stay out! …Is he breathing? Check that he's breathing. I'm not a monster.
+  if(!a.ok)await battle($,[['enforcer',29,2,'Porter, paid in jam'],['bulwark',30,5,'Porter with a wardrobe door'],['spotter',31,2,'The Colonel’s Nephew'],['cutthroat',28,6,'Bellboy'],['gunner',31,5,'Head Porter']],{scale:.85,goal:{type:"alarm",who_:"Head Porter",text:"The bellboy’s off to fetch the rest of the staff. Stop him."}},`fairw: And stay out! …Is he breathing? Check that he's breathing. I'm not a monster.
      Somebody puts a hatbox under your head. You've had worse pillows.`);
   await tell($,`She reads it standing up. She reads it twice, and then she sits down on a trunk.
    fairw: It's from Winifred. It's dated. It's been to four planets.
@@ -40,7 +40,7 @@ O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lan
    read:['Read it out, loudly.','',{skill:'persuasion',dc:lv($,14),win:`"Dear whoever. I had to let them go when the Kennel shut. The big one doesn't like thunder. If you put a coat over him, he'll think that it's stopped."
      Nobody says anything. It's thundering now, a bit, over the hills. She takes off her coat.`,lose:`You get as far as "Kennel."`}],
    no:['"I\'m only the postman."',`olwen: That's what the last one said!`]});
-  if(!a.ok)await battle($,[['handler',17,5,'Big Olwen','raider-f'],['hound',14,6,'Gerald'],['hound',16,10,'Other Gerald'],['hound',19,5,'Susan'],['hound',12,8,'The Small One']],{scale:.9},`You wake up with something very heavy lying on your legs. It's breathing on you. It's quite nice.
+  if(!a.ok)await battle($,[['handler',17,5,'Big Olwen','raider-f'],['hound',14,6,'Gerald'],['hound',16,10,'Other Gerald'],['hound',19,5,'Susan'],['hound',12,8,'The Small One']],{scale:.9,goal:{type:"leader",text:"Put Olwen down, and the dogs will want to know what’s for supper."}},`You wake up with something very heavy lying on your legs. It's breathing on you. It's quite nice.
      olwen: He's sorry. They're all sorry. Say that you're sorry, Gerald.`);
   await tell($,`She has to have it read to her. She doesn't say so. She only holds it out, a bit sideways, as if the light was bad.
    It's from a boy. He'd be about thirty, by now. He used to do the feeding. He wants to know if the small one ever got big.
@@ -59,7 +59,7 @@ T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['stra
      The tent flap opens. He's got a beard like a hedge in winter, and he's trying to do his hair.`,lose:`quell: I haven't got any fans! I've looked!`}],
    ice:['"Is it true, what you said about the ice?"','',{skill:'science',dc:lv($,13),win:`quell: …That it's singing? That it isn't cracking, it's singing, it does it in fifths, and if you'd only sit still for— Who are you? Come in! Come in, you're letting the cold out!`,lose:`quell: *Which* thing? I said four hundred things! They laughed at all of them!`}],
    push:['Post it under the flap.',`It comes back out again. There's a harpoon through it.`]});
-  if(!a.ok)await battle($,[['lobber',17,11,'Professor Quell','miner'],['turret',14,11,'A machine for measuring snow'],['damper',19,11,'A machine for stopping noises'],['roller',20,13,'A machine for rolling'],['pylon',13,13,'A machine for heat']],{scale:.88},`quell: Hello? Hello? Oh, dear. I've never hit anybody. Have some tea. It's only slightly fish.`);
+  if(!a.ok)await battle($,[['lobber',17,11,'Professor Quell','miner'],['turret',14,11,'A machine for measuring snow'],['damper',19,11,'A machine for stopping noises'],['roller',20,13,'A machine for rolling'],['pylon',13,13,'A machine for heat']],{scale:.88,goal:{type:"leader",text:"Put the Professor down, and nobody else knows how to work them."}},`quell: Hello? Hello? Oh, dear. I've never hit anybody. Have some tea. It's only slightly fish.`);
   await tell($,`He reads it very slowly. He's holding it a long way off. He seems to be reading one line over and over again.
    quell: They printed it. "The Voice of the Ice." By A. Quell. It says that it was the best thing they'd had all year.
    quell: This is dated… I'd only been gone a week.
@@ -77,7 +77,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    creep:['Let Neve have a look at what\'s behind the rocks.','',{skill:'stealth',dc:lv($,13),win:`neve: There's six. They've got all the guns in one pile, to keep them dry. …They had.
      hogg: …You know, I'm nearly grateful.`,lose:`neve: They're not all asleep! They're not any of them asleep!`}],
    law:['"I\'m not the Law. I\'m the post."',`hogg: Nobody's this keen on the post!`]});
-  if(!a.ok)await battle($,[['fencer',12,5,'Captain Merrily Hogg','landfall-f'],['cutthroat',14,6,'Pirate, with a cold'],['thief',9,5,'Pirate, new'],['binder',15,4,'Pirate with a net'],['lobber',13,8,'Pirate, very keen'],['raider',10,4,'Pirate’s mate']].map(e=>e[0]==='thief'?['raider',...e.slice(1)]:e),{scale:.9},`hogg: Up you get. That's it. I'll tell you what, that was the best one we've had in years. Will you be all right?`);
+  if(!a.ok)await battle($,[['fencer',12,5,'Captain Merrily Hogg','landfall-f'],['cutthroat',14,6,'Pirate, with a cold'],['thief',9,5,'Pirate, new'],['binder',15,4,'Pirate with a net'],['lobber',13,8,'Pirate, very keen'],['raider',10,4,'Pirate’s mate']].map(e=>e[0]==='thief'?['raider',...e.slice(1)]:e),{scale:.9,goal:{type:"leader",text:"Put the captain down, and it isn’t a ship, it’s only some people."}},`hogg: Up you get. That's it. I'll tell you what, that was the best one we've had in years. Will you be all right?`);
   await tell($,`She opens it. She reads it. She starts to laugh, and it goes on for some time, and at the end of it she's crying, and one of the pirates has to hold the hat.
    hogg: Four marks. Four marks. I thought it was for the *Dauphine!* I sank the *Dauphine!*
    hogg: They don't even mention the Dauphine!
@@ -98,7 +98,7 @@ S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',
    list:['"Mr. Pym. How many of these have you read?"','',{skill:'intimidation',dc:lv($,13),win:`pym: …One. The first one. It was from my mother.
      He turns the little light off.`,lose:`pym: Guards! It's talking to me!`}],
    leave:['Put it on the hill.',`The hill falls over. It falls over on the alarm.`]});
-  if(!a.ok)await battle($,[['bulwark',24,8,'Office Guard with a filing cabinet'],['loader',28,7,'The Shredder'],['trooper',23,6,'Office Guard 1'],['mender',30,8,'Occupational Health'],['tender',29,5,'Repairs'],['gunner',22,9,'Office Guard 2']],{scale:.88},`You come round under a drift of paper. Somebody's been fanning you with an envelope.
+  if(!a.ok)await battle($,[['bulwark',24,8,'Office Guard with a filing cabinet'],['loader',28,7,'The Shredder'],['trooper',23,6,'Office Guard 1'],['mender',30,8,'Occupational Health'],['tender',29,5,'Repairs'],['gunner',22,9,'Office Guard 2']],{scale:.88,goal:{type:"alarm",who_:"Office Guard 1",text:"One of them’s going to pull the fire alarm. Stop him."}},`You come round under a drift of paper. Somebody's been fanning you with an envelope.
      pym: You were only out for a minute. I approved it.`);
   await tell($,`There are four thousand of them. You stay for an hour. You all do. You just take one, and open it, and hand it to him, and take another.
    There's one that's just a drawing of a tap. There's one with a biscuit in it. There are eleven complaints.

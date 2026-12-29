@@ -152,7 +152,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       ragna: Is it? We stopped having those.`,lose:`"This one," he says, and taps the thing on his belt.`,won:'tn-law'}],
     no:['Stand in the way.','']});
   if(b.id==='pay')$.pay(-120);
-  if(!f($,'tn-law')&&b.id!=='pay')for(;;){const w=await $.fight([['enforcer',18,6,'Bailiff Sergeant'],['trooper',20,5,'Bailiff 1'],['trooper',20,8,'Bailiff 2'],['burner',22,6,'Bailiff with a torch'],['spotter',23,9,'Bailiff’s Lookout']],{scale:.86});if(w)break;await tell($,`ragna: Up you get. They've had the stove. We've another one. We've plenty.
+  if(!f($,'tn-law')&&b.id!=='pay')for(;;){const w=await $.fight([['enforcer',18,6,'Bailiff Sergeant'],['trooper',20,5,'Bailiff 1'],['trooper',20,8,'Bailiff 2'],['burner',22,6,'Bailiff with a torch'],['spotter',23,9,'Bailiff’s Lookout']],{scale:.86,goal:{type:"stop",text:"He’s got the box under his arm, and he’s off down the hill with it. Stop him."}});if(w)break;await tell($,`ragna: Up you get. They've had the stove. We've another one. We've plenty.
     There isn't another one. She's burning a chair. The bond men have stopped to argue about how to carry it.`);$.rest(true)}
   else await tell($,`They go. They go slowly, so as to look as though it was their idea.`);
   await tell($,`ragna: I'd too many visitors anyway. Go on up. The Speaker's at the Keel, but there's no meeting until after supper. You'll have to have supper first.

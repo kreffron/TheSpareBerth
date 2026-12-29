@@ -44,7 +44,7 @@ after(C,'ci-tower',
   await tell($,`You row. The oars go *clop*. The dark gives it back to you: *clop*. *Clop*.
    *Clop.*
    neve: That was one too many.`);
-  await battle($,[['stalker',14,5,'Scrubber, off its lead'],['stalker',17,8,'Weeder, gone blind'],['stalker',22,4,'Mule, with nobody to follow'],['drone',19,3,'Tunnel Lamp 1'],['drone',25,8,'Tunnel Lamp 2'],['walker',27,6,'The Old Digger']],{scale:.72},`You wake up in the bottom of the boat. It's been going along by itself. Something with a great many legs is swimming in front, towing it. It seems to think you're the mail.`);
+  await battle($,[['stalker',14,5,'Scrubber, off its lead'],['stalker',17,8,'Weeder, gone blind'],['stalker',22,4,'Mule, with nobody to follow'],['drone',19,3,'Tunnel Lamp 1'],['drone',25,8,'Tunnel Lamp 2'],['walker',27,6,'The Old Digger']],{scale:.72,way:{q:"They’ve stopped, just outside the light. There’s a good deal of breathing for things that don’t breathe.",text:"“It’s finished. You did it. You can stop now.”",skill:"persuasion",dc:18,win:"Nothing happens, for a while. Then the biggest of them puts its drill down, very gently, as if there might be somebody asleep.",lose:"They don't know the word."}},`You wake up in the bottom of the boat. It's been going along by itself. Something with a great many legs is swimming in front, towing it. It seems to think you're the mail.`);
   await tell($,`tomas: They weren't attacking. They've been down here since it was dug. They only wanted somebody to tell them it was finished.
    He pats the big one. "It's lovely work," he says. "It's a lovely tunnel. You can stop now."
    It folds itself up. It takes about a minute. It looks like a dog who's finally been let onto the bed.`)}},

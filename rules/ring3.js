@@ -77,7 +77,7 @@ after(S3,'a3-page',
      You're forty feet from the door when somebody sneezes.
      It's Ledger. It hasn't got a nose.`,{like:['ledger',1]}],
     fight:['"Juno. The one in the hat."',`juno: That one’s down.`,{like:['juno',2]}]});
-  if(!f($,'vo-air'))await battle($,[['stalker',19,6,'The Twelfth'],['stalker',21,9,'Echo 1'],['stalker',13,3,'Echo 2'],['stalker',10,10,'Echo 3'],['stalker',23,5,'Echo 4'],['stalker',18,11,'Echo 5']],{scale:.74},`You wake up, and somebody's holding your hand. "What's nine times six?" says a small voice. You tell it. "Oh, good," it says.`);
+  if(!f($,'vo-air'))await battle($,[['stalker',19,6,'The Twelfth'],['stalker',21,9,'Echo 1'],['stalker',13,3,'Echo 2'],['stalker',10,10,'Echo 3'],['stalker',23,5,'Echo 4'],['stalker',18,11,'Echo 5']],{scale:.74,goal:{type:"reach",need:3,text:"Don’t stop to fight them. Get three of you to the far door, with the children."}},`You wake up, and somebody's holding your hand. "What's nine times six?" says a small voice. You tell it. "Oh, good," it says.`);
   await tell($,`Maren's in the doorway. She's come after all. She's in Moru's boots.
    She's counting. You can see her lips going. She gets to six, and she stops, and she does it again.
    mia: Are you the Resident? You've got my mum's letter. She wrote you nine.

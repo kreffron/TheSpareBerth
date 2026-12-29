@@ -57,7 +57,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      AYE, says the barn.
      And the doors come open, all at once, and it's mint green out there.
      invoice: I did not send for them. I would like that noted.`);
-     await battle($,[['enforcer',22,8,'Clearance Sergeant'],['trooper',20,10,'Clearance Hand 1'],['trooper',24,8,'Clearance Hand 2'],['gunner',23,6,'Clearance Gunner'],['burner',19,8,'Clearance Burner'],['drone',16,11,'Office Drone']],{scale:.76},`You wake up on a hay bale. Forty people are arguing about whether you're dead. "He's breathing," says Ledger. "I have been counting."`);
+     await battle($,[['enforcer',22,8,'Clearance Sergeant'],['trooper',20,10,'Clearance Hand 1'],['trooper',24,8,'Clearance Hand 2'],['gunner',23,6,'Clearance Gunner'],['burner',19,8,'Clearance Burner'],['drone',16,11,'Office Drone']],{scale:.76,goal:{type:"leader",text:"Put the sergeant down. The rest are paid by the hour, and it’s nearly five."}},`You wake up on a hay bale. Forty people are arguing about whether you're dead. "He's breathing," says Ledger. "I have been counting."`);
      await tell($,`invoice: That was not in the procedure. I shall be writing a very stiff letter.`)}
    else if(f($,'au-stay'))await tell($,`invoice: I find for the… I find that I do not have a box for this.
      She takes the form. She folds it, very neatly, into a small paper hat. You don't think she'd known that she was going to.
