@@ -41,12 +41,12 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
    The left-hand watch says ten past nine. So does the clock. The other one says nineteen minutes to three. He sees you looking, and pulls down his cuff.`);
   await tell($,`Tomas doesn't say anything until you're back on the ladder.
    tomas: I asked him a question, at the spring meeting. The lane to Old Taygeta had been resting for thirty-five years. I stood up, and asked who'd been in it when it shut.
-   tomas: He said that the minutes showed the lane was empty. Then he asked if anybody would like some tea. I've never seen a man pour tea for forty people before.`)}}]);
+   tomas: He said that the minutes showed the lane was empty. Then he asked if anybody would like some tea. I've never seen a man pour tea for that many people before.`)}}]);
 
 // ---------- Ombra: the wood remembers whatever it hears ----------
 O2.side('oyel2','Somebody Asking the Time',['om-thirteen'],[{f:'oy-2',at:['hollow',6,6,'A small girl on a stump, listening'],who:[['lindy',5,5,.6]],
  text:'There\'s a ship called the Patience in the shut lane to Old Taygeta, with sixty-one people aboard. It\'s been thirty-five years. For them, it\'s been about forty minutes.',run:async $=>{
-  if(aboard($,'tomas'))await must($,'tomas','There\'s a light coming along the Hollow Way, very fast, with Tomas under it. "They said that Lindy\'s got a radio," he says.');
+  if(aboard($,'tomas'))await must($,'tomas','There\'s a light coming along the Hollow Way, fast, with Tomas under it. "They said that Lindy\'s got a radio," he says.');
   await tell($,`lindy: Shh! It's nearly time.
    neve: For what?
    lindy: For the lady.
@@ -95,28 +95,27 @@ T.side('oyel3','Seven Hundred Evenings',['tn-log'],[{f:'oy-3',at:['post',7,4,'Ca
    who:['"Who is she, Mr. Oyelaran?"',`oyel: First Officer Folake Oyelaran. She's twenty-nine.
      oyel: She was my older sister.`,{set:'oy-who',like:['cass',2]}],
    left:['"So you did leave a ship stranded."',`oyel: Yes.
-     It's a very small word, on that set.
+     It's a small word, on that set.
      oyel: You're the second person to say it to me. The first was Mr. Reyhani, and I poured him a cup of tea.
      oyel: She's my sister. She's twenty-nine. She was the elder.`,{set:'oy-left',like:['tomas',3]}],
    apple:['Nod to Cass. "Tell him how she is."',`cass!: She's very well, sir. She's nearly down to the core. She says it was a good one.
      There's a noise. It takes you a moment to place it. It's a man laughing, with his hand over his face.
      oyel: She took it off my desk. That was my lunch. She's my big sister, she was always… She's twenty-nine, now. I'm sixty-one.`,{set:'oy-apple',like:['cass',3]}]});
   await tell($,`oyel: There's a thing that I'd like to put to you, Captain. I won't do it on an open channel. I'm on my way to Brendan's Rest. I'm told it's where people go to put things down.
-   He rings off. Cass looks at the clock. He uncaps his pen.
-   cass!: Nineteen-forty, sir. If you'd excuse me.`)}}]);
+   He rings off. Cass looks at the clock. He uncaps his pen.`)}}]);
 
 // ---------- Brendan's Rest: nine seconds ----------
 B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, who won\'t come in'],who:[['oyel',23,12,-1.5]],
  text:$=>f($,'oy-taygeta')?'One key, one lane, four minutes. You told him to spend it on the Patience. The hospital ship behind Merope will have to come the long way round.':f($,'oy-merope')?'One key, one lane, four minutes. You told him to spend it on the hospital ship behind Merope. The Patience is still holding.':'You told him to give the lane tables away, to anybody who can fly. It\'ll be the end of the company. It might just be enough for both.',run:async $=>{
   if(aboard($,'tomas'))await must($,'tomas','Tomas has seen who\'s on the bench. "I\'d like to be there for this one," he says. "If I shout, you\'re to stop me."');
-  await tell($,`He's been here since Tuesday. He won't come in. Moru has brought him three dinners, and he's eaten the last one.
+  await tell($,`He's been here for three days. He won't come in. Moru has brought him three dinners, and he's eaten the last one.
    moru!: He says he is not ill. I said it is not a rule.`,!f($,'oy-1')&&`oyel: Adewale Oyelaran. I make the engines. I believe you'll have seen my name on a great many doors.`,!any($,'oy-2','oy-3')&&`oyel: There's a ship called the *Patience*. She went into the Taygeta lane thirty-five years ago, with sixty-one aboard, and it shut on her. For them, it's been about forty minutes. My sister is the first officer. Nobody's supposed to know that.`);
   await tell($,`oyel: There was a fault in the Taygeta gate. It was running back down the lane towards Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I'd got the night desk. It was one lever.
    oyel: I looked at the book, to be sure that the lane was clear. It wasn't. I had nine seconds.`,f($,'oy-1')?`He holds out his right wrist. When you saw that watch on the *Perpetua*, it said nineteen minutes to three. It says eighteen.`:`He holds out his right wrist. There's a watch on each. This one says eighteen minutes to three, and you'd swear that it had stopped.`,
    `oyel: That's hers. That's what time it is, where Folake is. She's due in at three.
    oyel: My father wrote "empty" in the minutes. I let him. It looked better on the door.`);
   await choose($,'A bell goes, inside. He counts the strokes under his breath, and checks them against the other watch.',{
-   lever:['"You\'d have lost four thousand."',`oyel: So I've been told, by some very kind people. It's perfectly true. I'd do it again.
+   lever:['"You\'d have lost four thousand."',`oyel: So I've been told, by some kind people. It's perfectly true. I'd do it again.
      oyel: It isn't the lever, Captain. I could have lived with the lever. But I've walked in under that door every morning for thirty-five years.`,{set:'oy-lever',like:['cass',2]}],
    anselm:['Brother Anselm has come out, with two bowls. He puts one down on a barrel.',`anselm: So. You did a hard thing. And then you told a lie about it. They are not the same size.
      anselm: The first, I think that you may put down. I would like to help you with that, if you will let me. The second is much smaller. But it is still in your hand.
@@ -138,14 +137,14 @@ B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, wh
    juno!: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
    neve: You don't know that. You don't know she's got tomorrow. What happens to a shut lane, when they've finished shutting them?
    Nobody answers. They've all looked round at Tomas.
-   tomas: …It stops. I think it'd just stop.`);
+   tomas: It stops. I think it'd just stop.`);
   await tell($,`caldis: May I be vulgar? Why does it take a key?
    oyel: Because nobody can thread a half-shut lane without the tables.
    caldis: And who's got the tables?
    oyel: I have. That's what the company is.
    caldis: Quite so. I merely mention it. If one were to give them away, one supposes that there'd be thirty rather shabby little ships on their way to Merope by teatime. By the back stairs. And one's key would be going spare.
    oyel: There'd be no queue. There'd be nobody to keep it. They'd all be in there at once. One of them would go in last.
-   caldis: Yes. I expect that one would.`,!aboard($,'caldis')&&`tomas: …You could give the tables away, sir. The lane tables. Every rust bucket in the Hyades could creep round to Merope without a key at all. It'd finish the company. And there'd be nobody keeping the queue. Somebody'd go in last.`);
+   caldis: Yes. I expect that one would.`,!aboard($,'caldis')&&`tomas: You could give the tables away, sir. The lane tables. Every rust bucket in the Hyades could creep round to Merope without a key at all. It'd finish the company. And there'd be nobody keeping the queue. Somebody'd go in last.`);
   const a=await choose($,'He\'s holding it out to you. He isn\'t asking for advice. He\'d like somebody else to have said it.',{
    taygeta:['"Taygeta. Go and get your sister."',`He shuts his hand on it. He shuts his eyes as well.
      oyel: I'll tell the board that it was a clerical error.
@@ -162,13 +161,13 @@ B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, wh
    moru!: He was only getting some air. It is often how it starts.`)}}]);
 
 // ---------- Secunda: due in at three ----------
-S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:['arrivals',22,6,$=>home($)?'A young woman in a very old uniform':'Mr. Oyelaran, at a barrier'],who:[['oyel',26,6,-1.5]],
+S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:['arrivals',22,6,$=>home($)?'A young woman in an old uniform':'Mr. Oyelaran, at a barrier'],who:[['oyel',26,6,-1.5]],
  text:$=>f($,'oy-merope')?'Mr. Oyelaran tells the Patience the time himself, now. He\'s lent you the other watch. If there\'s ever anything to be done, it\'ll have to be done from Earth.':'The Patience came in at three o\'clock. She was thirty-five years late. Mr. Oyelaran met her himself.',run:async $=>{
   if(home($)){
    await tell($,`There's a cap under her arm, with a badge on it that they stopped making before you were born. She's got an apple core, wrapped up in a handkerchief. She's looking for a bin.
     folake: Excuse me. We were due in at three. I'm sure there's been a perfectly good reason, only nobody will stamp my form. They say it's expired.
     pruett!: It has, dear. By thirty-five years.
-    She laughs. Then she has a proper look at the ceiling, and the queue, and at how everybody's got very careful all of a sudden.
+    She laughs. Then she has a proper look at the ceiling, and the queue, and at how everybody's got careful all of a sudden.
     folake: My brother said he'd meet us. He's on the night desk. He's twenty-six, and about so high, and he'll have lost his hat.
     There's an old man on the far side of the barrier. He's been standing there for some time. He doesn't seem to be able to get his feet to go.`);
    await choose($,'Nobody has told her.',{
@@ -229,7 +228,7 @@ C.side('oyel6','The Last Lever',$=>f($,'ci-office')&&f($,'oy-5'),[{f:'oy-6',at:[
     tib: Oh, that's not one of mine. It was down when I came. It isn't on the list.
     There's a label, under the paint. You get your thumbnail into it. T, A, Y.
     tomas: That's… Mr. Tibbets, does it still go up?
-    tib: Everything goes up. I've had a very educational day.`);
+    tib: Everything goes up. I've had an educational day.`);
    await tell($,f($,'oy-watch')?`It takes three of you. It comes up an inch, and sticks, and comes up.
     In your pocket, something has started to tick. It's ticking like a perfectly ordinary watch.`:`It takes three of you. It comes up an inch, and sticks, and comes up. Every lamp in the office goes from green to white, and back again.`,
     `pat: *Control, this is* Patience. *We've got a green. Proceeding.* …*Could somebody tell me the time, please?*

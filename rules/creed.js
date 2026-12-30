@@ -11,7 +11,7 @@ const near=($,id)=>$.S.crew.includes(id)||($.S.bench||[]).includes(id);
 const RIFT={
   juno:{open:`She's shut the galley door. She's put a chair against it.
    juno: I had a captain once who was clever. He was so clever that nobody could ever work out what he'd said. We'd stand about in the corridor, afterward, trying to put it together.
-   juno: And then one day it was eighteen people. And he'd been very clever about that, as well.
+   juno: And then one day it was eighteen people. And he'd been clever about that, as well.
    juno: I'm not saying that you're him. I'm saying that I've started standing in the corridor.`,ask:'She\'s got her arms folded. She\'s left you the good chair.',
    own:['"You\'re right. From now on, you\'ll know what I know."',`juno: Everything? Even when it's bad?
      You tell her the thing that you've been keeping back. She lets out a breath.
@@ -27,9 +27,9 @@ const RIFT={
    tomas: And I've been thinking about it, and I can't remember one of them ever being asked to anybody's house.`,ask:'His hand\'s shaking a bit. He\'s put it in his pocket.',
    own:['"I don\'t much like the sound of myself, lately. Help me stop."',`tomas: Oh, my dear. That's most of it done, you know. That's the hard bit.
      He drinks your tea, by mistake.
-     tomas: I find it helps if one asks them what they had for breakfast. It's very difficult to be stern with somebody, once you know it was toast.`,'m'],
+     tomas: I find it helps if one asks them what they had for breakfast. It's difficult to be stern with somebody, once you know it was toast.`,'m'],
    talk:['"Somebody had to say no to them. I\'d sooner that it was me than you."',`tomas: I hadn't thought of it as something you were doing for us.
-     tomas: I don't like it any better. But I shan't let you do it by yourself. Budge up.`,`tomas: That's very kind. I don't think it's true, though. I think it's just what you'd like to be true.
+     tomas: I don't like it any better. But I shan't let you do it by yourself. Budge up.`,`tomas: That's kind. I don't think it's true, though. I think it's just what you'd like to be true.
      He says it so gently that it takes a moment to hurt.`],
    stand:['"They had it coming."',`tomas: Yes. I dare say. I had it coming, once. Somebody let me off.
      He takes the tray away. He's left you a biscuit.`]},
@@ -40,7 +40,7 @@ const RIFT={
    own:['"I should have looked at them. I\'m looking now."',`She turns round, a bit at a time.
      neve: You've got to look for a whole minute. That's the rule. — Don't say anything about it being a rule.
      She lasts about six seconds. Then she starts to laugh, and she has to sit down on the floor.`,'p'],
-   talk:['"If I\'d bent it for them, somebody at the back of the queue would have gone without."',`neve: …There was a back of the queue?
+   talk:['"If I\'d bent it for them, somebody at the back of the queue would have gone without."',`neve: There was a back of the queue?
      She goes quiet. She's stopped glaring.
      neve: You should've said. I'd have gone and got them out of the queue.`,`neve: That's what they always say! There's always somebody at the back! And nobody ever goes and looks!
      You can hear her not talking to you, all the way to the engine room.`],
@@ -67,7 +67,7 @@ const RIFT={
      He checks each one. At the end, he blows on the page, though he hasn't got any breath.
      ledger: They agree. …I find that I had been worried. I had not known that that was what it was.`,'h'],
    talk:['"There ought to be a third column. For why."',`ledger: A third column.
-     It's like somebody winding a very large clock.
+     It's like somebody winding a large clock.
      ledger: That is highly irregular. I shall need a wider book.
      He rules the line himself. He leaves it crooked.`,`ledger: They had a third column. It was called "Notes." It was where they put the excuses.
      He does it with both hands.`],
@@ -81,7 +81,7 @@ const RIFT={
      You get on the radio. It takes most of the watch. Some of them had guessed. One of them laughs. One of them doesn't.
      He's unpacked by the time you've finished. He's put his socks in your drawer.`,'h'],
    talk:['"What would you have told them, at three in the morning, with nothing to give them?"',`He's stopped looking over your head.
-     cass: …I told one of them that it was nearly light. It wasn't. It was only two.
+     cass: I told one of them that it was nearly light. It wasn't. It was only two.
      cass: I've never told anybody that. I suppose it's not the same, but it's… I suppose it's next door.`,`cass: I'd have told them I'd got nothing, sir. And then I'd have stayed on the line.
      It's the worst thing that he could have done.`],
    stand:['"Sometimes the job\'s to say the thing that works."',`cass: Yes, sir.
@@ -133,10 +133,10 @@ const WHY=[
       He holds up the boot. It's no better.`,{lean:'d2'}],hand:['"I knew that whoever I didn\'t choose would remember it. I made sure they could live with it."',`tomas: Goodness. All that, with your hand on a lever?`,{lean:'w2'}]})}},
  {f:'why-3',who:'cass',when:$=>f($,'tn-done')&&f($,'cass-in'),run:async $=>{await tell($,`He's on watch. He doesn't need to be. You're in dock.`,`cass: Sir? It was me, wasn't it? It was the log. They'd have been told nicely, if it hadn't been for me.
     cass: I just wondered. If I'd known that they were listening. Would it still have been right to say it?`);
-  await choose($,'You can see all of Tern from here. It\'s very small, and there\'s a lamp on.',{yes:['"Yes. It\'d have cost more. It\'d still have been right."',`cass: Yes, sir.
+  await choose($,'You can see all of Tern from here. It\'s small, and there\'s a lamp on.',{yes:['"Yes. It\'d have cost more. It\'d still have been right."',`cass: Yes, sir.
       cass: I thought you'd say that. I hoped you would. It's a bit frightening, though, isn't it?`,{lean:'d2',like:['cass',2]}],her:['"I wasn\'t thinking about right. I was looking at her."',`cass: At… oh.
       cass: That isn't in the book, sir. I've looked.`,{lean:'m2'}],truth:['"It goes bad, if you keep it. I\'ve seen it. It gets into everything."',`cass: Like damp.
-      You say yes. Quite like damp.
+      you: Yes. It's quite like damp.
       cass: I had that at the post. You've got to get it early.`,{lean:'h2',like:['cass',2]}]})}},
  {f:'why-4',who:'ledger',when:$=>f($,'br-done'),run:async $=>{await tell($,`Ledger's in the galley, with the lamp turned down.
    ledger: I have a great many entries under your name. What you did. When. What it cost. I am rather proud of the totals.
@@ -145,7 +145,7 @@ const WHY=[
       ledger: It appears to be the same reason every time.
       ledger: How very economical.`,{lean:'p2'}],said:['"I said that I would."',`ledger: To whom?
       You say, to whoever asked.
-      It's a very good line.
+      It's a good line.
       ledger: I believe that this is the best-kept page in the book.`,{lean:'d2',like:['ledger',2]}],sorry:['"Somebody was kind to me once, when they\'d no reason to be."',`ledger: Who?
       You tell him. You've never told anybody.
       ledger: Then the entry should not be under your name. I shall open a page for them.`,{lean:'m2',like:['ledger',2]}],tell:['"Put down whatever looks best."',`ledger: That is not a reason. That is a decoration.
@@ -156,11 +156,11 @@ const WHY=[
   await choose($,'It\'s a real question. She\'s put her mug down to ask it.',{you:['"You would."',`She snorts.
       juno: Too right I would.
       juno: I'll do it in front of people, as well.`,{lean:'h2',like:['juno',3]}],check:['"Nobody. That\'s why I check."',`juno: Every time?
-      You say, every time. You say it's mostly at about four in the morning.
-      juno: …Knock on my door, next time. I'm up.`,{lean:'s2',like:['juno',2]}],have:['"I *have* been wrong. People let me off. I\'m trying to pass it on."',`juno: Hm.
+      you: Every time. At about four in the morning, mostly.
+      juno: Knock on my door, next time. I'm up.`,{lean:'s2',like:['juno',2]}],have:['"I *have* been wrong. People let me off. I\'m trying to pass it on."',`juno: Hm.
       juno: I didn't let you off. I just hadn't finished.
       She bumps you with her shoulder. It hurts a bit.`,{lean:'m2'}],watch:['"That\'s why I never say all of it. It leaves me room to change my mind."',`juno: That's a politician's answer.
-      You say you've met a lot of them lately. It rubs off.
+      you: I’ve met a lot of them lately. It rubs off.
       juno: Wash it off, then.`,{lean:'w2'}]})}}];
 export const why=$=>WHY.find(w=>!f($,w.f)&&near($,w.who)&&w.when($));
 export async function asks($,w){$.set(w.f);await $.ui.fx?.('private',w.who);await w.run($);await $.ui.fx?.('private');await $.ui.refresh?.()}

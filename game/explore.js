@@ -31,6 +31,8 @@ const name=w=>S?.S?.bench?.includes(w)&&!staged[w]&&!folk.some(u=>u.id===w)?`${P
 Talk.setCast(cast,name);
 Talk.setRoom(()=>({names:[...party,...folk,...Object.values(staged)].filter(u=>u.id!=='you').map(u=>[u.id,PEOPLE[u.id]?.[0]||u.name]),crowd:[...crowdy.map(w=>w.u),...folk].map(u=>V.fig(u)).filter(Boolean)}));
 Talk.setWho(w=>window.quick?'':role(S,w));
+const WHAT=[['dray',/\bDray(’s)?\b/,'Dray Consolidated: the mining company that owns Inari.'],['mel',/\bMeliora\b/,'Meliora: the company that makes the air, and the weather.'],['prot',/\bProtectorate\b/,'The Protectorate: the government, run from Secunda.'],['land',/\bLandfall\b/,'Landfall: rebels. They’d like each world to run itself.'],['oye',/\bOyelaran\b/,'Oyelaran Transit: they run the lanes between the stars.'],['cont',/\bContinuance\b/,'The Continuance: what’s left of the government of Earth.'],['ann',/\bAnnath\b/,'House Annath: an old ruling family, with nothing left to rule.'],['cord',/\bCordon\b/,'The Cordon: machines and guards that burn out sickness.'],['clear',/^(?!Clear).*\bClearance\b/,'Clearance: the people Meliora sends in after the lawyers.']];
+Talk.setGloss(t=>{if(window.quick||!S)return'';const h=S.S.told_||=[];for(const[k,r,s]of WHAT)if(!h.includes(k)&&r.test(t)){h.push(k);return s}return''});
 Talk.setSpots(w=>w==='hall'&&V.place.id==='town'?{p:V.pos(...at('town',12.5,2.6)),yaw:.5,d:8.2,lift:1.5,pitch:.2}:V.place.id==='bay'&&(w==='box'||w==='wen'&&!cast('wen'))?{p:V.pos(5.6,5),yaw:-1.15,d:w==='box'?6.4:4.6,lift:1.35,pitch:.12}:null);
 
 // ---------- people on the map ----------

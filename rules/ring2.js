@@ -44,7 +44,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    tomas: Look where the power's going. It's all of it, it's the whole city, it's going down one wire. She's holding one of them open.
    One wire's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that's been cut in the wall.
    cass: That's the road to Earth, sir.`);
-  await choose($,'It\'s shaking. It\'s like a rope with something very heavy on the end of it.',{why:['"She\'s starving a city to keep a door open?"',`ilune!: That's Maren. She never did do things by halves.
+  await choose($,'It\'s shaking. It\'s like a rope with something heavy on the end of it.',{why:['"She\'s starving a city to keep a door open?"',`ilune!: That's Maren. She never did do things by halves.
      ilune!: And she won't have told anyone. She'll have thought it'd frighten them.`,{set:'la-why',like:['caldis',2]}],
     long:['"How long can it hold?"',`tomas: At this rate? Till the ring comes apart. About three hours.
      tomas: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be asked.
@@ -63,7 +63,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    Cups on the stairs, and on the piano, each with an inch of cold tea in it.
    maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
   await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. She's about seventy. She's got a good suit on, and no shoes.
-   maren: You'll be the courier. You're very late.
+   maren: You'll be the courier. You're late.
    maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew nobody was, they'd fight. And then I couldn't think how to come out and say I'd… One leaves it a day. And then it's eleven weeks.`);
   const a=await choose($,'There\'s a letter on the table. It\'s been folded and unfolded so many times that it\'s coming apart.',{sit:['Sit down on the floor.',`You sit. It *is* warm.
      After a while, she moves her feet, so that there's room for somebody else's.
@@ -72,10 +72,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      maren: I couldn't think where to start. That's all. I'd look at them. There were so many.`,{set:'ma-kind',like:['caldis',4]}],
     dark:['"Eleven thousand people live in the piece that you turned off."',`maren: Eleven thousand, two hundred and six. I turned it off myself. I went and I stood there. I knew the name of the man who had the shoe shop.
      maren: I *know* what I've done, Captain. I've got it written down. Would you like to hear why?`,{set:'ma-hard',like:['juno',2]}]});
-  await tell($,`A man's coming down the stairs. He's got a very tidy beard, and a pistol, and he's holding it the way you'd hold an umbrella.
+  await tell($,`A man's coming down the stairs. He's got a tidy beard, and a pistol, and he's holding it the way you'd hold an umbrella.
    slade: Resident. You aren't well. Go upstairs, please.
    maren: Julian. Is that my stamp?
    slade: You were on the floor. The air still had to go somewhere. I decided where.
+     you: Nobody asked you to.
+     slade: No. I did notice that.
    slade: I've read your letter. I read it before you did. I know what's at the other end of that lane. So it's to be cut, tonight, and in a year or so nobody here will remember that there was a choice.`);
   const b=await choose($,'He isn\'t shaking. He looks as if he\'s slept very well.',{gun:['"How many did you decide about, Julian?"','',{skill:'persuasion',dc:f($,'ma-kind')?20:23,win:`slade: Six. On the first night. It's meant to be six hundred, for a section that size. I was rather proud of it.
      Behind him, on the stairs, two of the masks have looked at one another.
@@ -84,7 +86,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     bluff:['"You\'ve left the catch on."',`He doesn't look down. Neve's already got it out of his hand.
      slade: Keep it. I've never fired one. I have people.`,{if:known($,'w'),tag:'Known for being shrewd',lean:'w2',set:'sl-doubt',like:['neve',2]}],
     maren:['Look at her. "It\'s your house."',`maren: That's enough, now, Julian.
-     It's a very ordinary voice. She must have used it on a great many people.
+     It's an ordinary voice. She must have used it on a great many people.
      slade: No, Resident. I don't believe that it is.`,{set:'sl-heard',like:['caldis',2]}]});
   await tell($,`slade: Colonel. The Resident's to be kept comfortable. The others aren't.`);
   await battle($,[['rogue',18,4,'Masked Colonel'],['enforcer',20,8,'Masked Breaker'],['trooper',19,11,'Masked Trooper 1'],['gunner',21,3,'Masked Gunner'],['raider',16,12,'Masked Climber'],['mender',21,11,'Masked Medic'],['burner',17,8,'Masked Burner']],{scale:f($,'sl-doubt')?.64:.72,goal:{type:"leader",text:"The Colonel’s the only one with orders. Put him down, and nobody will know what to do."}},`You wake up on a kitchen floor, with a tea cozy under your head. She's bathing your forehead with something. "I'd a great deal of it," she says.`);
@@ -92,6 +94,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    ${f($,'ma-kind')?`maren: He's got my stamp. He'll have the whole of the Lane Hall, with that.`:`maren: That's my stamp he's got. He can sign for the Lane Hall, with that.`}
    maren: He won't stop, Captain. I picked him because he never leaves a thing half done.`);
   await tell($,`maren: Well. You'd better have it. It was always for you, really. It says so on the front.
+     you: Do you know what's in it?
    maren: I'd put the kettle on first.`)}},
 {f:'a3-page',id:'page2',at:['residence',12,4,'Page two of two'],who:[['maren',13,2,-.6]],goal:'It\'s on the kitchen table. Read it.',run:async $=>{
   await tell($,`Everybody's come in, and there aren't enough chairs. Una's on the coal scuttle.
@@ -103,7 +106,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    ledger!: "If we left the roads open, then everybody'd run. You'd have had a billion people at your doors, and you've barely enough for your own. You kept a law for us. *Whoever's out there, you let them in.* We couldn't ask you to keep that one. It would have killed you.
    ledger!: "So we're shutting ourselves in. It seemed the decent thing.
    ledger!: "This isn't an order. We haven't got any more of those. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
-   ledger!: "Chicago. Tuesday."`);
+   ledger!: "Chicago. Soon."`);
   await choose($,'Ledger folds it, along the old crease. It\'s a small kitchen, and all that you can hear is the tap.',{again:['"Read me the last bit again."',`ledger!: "We're where we always were. We're on the lake. We'll keep a light on."
      He doesn't need to look at it.`],when:['"How old is it?"',`maren: Eleven weeks. It came with the ordinary post. It was underneath a seed catalog.`],quiet:['Don\'t say anything.',`Under the table, somebody\'s hand has found somebody else\'s.`]});
   await tell($,`Una gets up, and turns the tap off.
@@ -115,9 +118,10 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    caldis!: Four billion people sat down and wrote us an apology for the noise. I never met one with manners like that.
    maren: I read that, and I turned the city off, and I put it all into the one lane. But I can hold the door.
    maren: I've been holding it ever since. I don't know what I'm holding it for.
+     you: Does anybody ever call?
    maren: There's a Miss Whitcombe, who rings me up. From that end. She only ever wants to know how wide the lane is.`);
   await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas: We do. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't make.
-     farid!: There are forty sorts of leaf…
+     farid!: There are thirty sorts of leaf…
      una: We've got the warm water.
      tomas: They don't need a fleet. They need a plumber.`,{set:'pg-know',like:['tomas',4]}],
     law:['"It\'s the oldest law. It doesn\'t say *who*."',`moru!: No. It does not say.
@@ -152,7 +156,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      cass: So am I, sir.
      neve: So am I. I'm always frightened. I thought it was just the hair.
      moru: I am sixty years frightened. You put your boots on. It comes with you. It is quite small, once it is outside.`,{set:'ev-true',like:['cass',3]}],
-    thanks:['"I\'d say I\'d had a very good crew."',`caldis: Now look what you've done. Tomas is leaking.
+    thanks:['"I\'d say I\'d had a good crew."',`caldis: Now look what you've done. Tomas is leaking.
      tomas: It's the onions.
      neve: There aren't any —
      juno: Neve. It's the onions.`,{set:'ev-thanks',like:['tomas',3]}]});
@@ -165,7 +169,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`Nobody's been in since the spring, except for a pigeon.
    Three thousand, on the stairs and up in the lights. Mrs. Pruett's on the door, stamping hands.
    speaker: Order! Has anyone seen the bell?
-   Moru holds something out. It's very small, and it's cracked. It used to be the Amity's.
+   Moru holds something out. It's small, and it's cracked. It used to be the Amity's.
    *Ting.*
    It goes quiet all the way up to the roof.`);
   await tell($,`maren: My name's Maren. I'm the Resident. I've been on the floor.
@@ -205,11 +209,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 {f:'a3-coup',id:'switch',at:['lanes',13,8,'Secretary Slade, at the wire'],who:[['slade',18,7,-1.5],['wilf',16,10,-1.2],['maren',17,12,-2.2],['voll',20,9,-1.6,0,$=>any($,'end-reform','end-charter')],['rask',24,8,-1.5,0,$=>any($,'end-reform','end-charter')]],goal:'All the lights have dipped. Somebody\'s in the Lane Hall. Run!',run:async $=>{
   const w=any($,'end-reform','end-charter');
   await tell($,`It's Slade. He's still got his good gray suit on. There isn't a crease in it.
-   slade: Captain. You had a vote. I heard. It went on for a very long time.`);
+   slade: Captain. You had a vote. I heard. It went on for a long time.`);
   if(w)await tell($,`He hasn't come by himself. Voll's next to him, with twenty of Landfall, and a cutting torch. He's crying.
    voll: You voted for them! They let Corrigan go! They let my girl go dark, and you put your hand up!
+     you: I did. I'm sorry about your girl.
    slade: Captain Voll wants somebody to be sorry. I only want it cut. It comes to the same thing.`);
-  else await tell($,`He's got forty of the masked behind him, and Dray's own guards as well. Somebody's carrying the torch for him.
+  else await tell($,`He's got fifty of the masked behind him, and Dray's own guards as well. Somebody's carrying the torch for him.
    slade: Nineteen worlds, and a room. And tomorrow there'll be four billion more at the door, and you'll have a vote on that as well. I'd sooner it was done tonight.`,f($,'uc-stop')?`He goes over to the slot in the wall, where the orders come out. He waits. Nothing does.
    "Have we got the slip, sir?" says somebody, at the back. "Only there's always been a slip."
    You hear a good many boots, going quietly back down the stairs.`:`He's got a slip of paper. He holds it up, so that everybody can see the stamp. It says CUT FINAL LANE.
@@ -220,7 +225,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      It's got about, you see. It's been to six worlds, and it's got a bit bigger on each of them.
      You haven't said two yet, and there are four of them sitting on the floor with their hands on their heads.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'cu-half',like:['juno',2]}],
     talk:['"Look up. Look at what you\'re cutting."','',{skill:'persuasion',dc:23,win:`There's a small blue ball, right out at the end of the wire. It's got a light on, on one side of it.
-     Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`It's very pretty. It doesn't make any difference.`,won:'cu-half'}]});
+     Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`It's pretty. It doesn't make any difference.`,won:'cu-half'}]});
   const s=(f($,'cu-half')?.6:.68)-(!w&&f($,'uc-stop')?.05:0);
   await battle($,w?[['enforcer',21,8,'Landfall Captain Voll'],['raider',20,4,'Landfall Hauler 1'],['raider',22,12,'Landfall Hauler 2'],['trooper',23,6,'Landfall Rifle 1'],['trooper',19,13,'Landfall Rifle 2'],['burner',22,4,'Landfall Welder'],['mender',24,10,'Landfall Medic']]:[['rogue',21,8,'Masked Colonel'],['enforcer',20,4,'Masked Breaker'],['trooper',22,12,'Masked Trooper 1'],['trooper',23,6,'Masked Trooper 2'],['gunner',19,13,'Masked Gunner'],['spotter',22,4,'Masked Spotter'],['mender',24,10,'Masked Medic']],
    {scale:s,goal:{type:'leader',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s holding the wire together with his hands. Keep him up, and put whoever\'s in charge down.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
@@ -240,7 +245,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    There's a whole city going down that wire. It comes back up the torch, and it goes through him, and every lamp in the Hall turns white. When you can see again, he's on the floor, and he isn't getting up.
    He's cut a third of the way through.
    wilf: …Stand by.
-   He says it very quietly. He doesn't say it to anybody.
+   He says it quietly. He doesn't say it to anybody.
    maren!: He used to alphabetize the biscuits.
    Nobody laughs. She's got down on the floor next to him. She's doing up his button.${aboard($,'moru')?`
    moru: He is not asking for anything. I am sitting with him anyway.`:''}`);if(f($,'qt-done'))await tell($,`It's quiet enough to hear the Mile from down here.`);
@@ -253,7 +258,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren!: Captain. You'll find a kettle in your galley. I'd like it to go somewhere.`);
   const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),true].filter(Boolean).length;
   await tell($,n>3?`A liner, lit from end to end. A mail boat.
-    una!: We thought we'd come as far as the gate.`:`There aren't as many as there might have been. There's a mail boat, and a very old hospital tug, with a big man standing on the roof of it, waving.
+    una!: We thought we'd come as far as the gate.`:`There aren't as many as there might have been. There's a mail boat, and an old hospital tug, with a big man standing on the roof of it, waving.
     una!: It's only us. The others are thinking about it.`);
   const hd=top($,8);await tell($,hd==='m'&&`One ship, you don't know. It's black, with the marks painted out. You let its captain go, once. He's flashing his lamp. It says, "SORRY."`,
    hd==='s'&&`They're all exactly the same distance apart, and nobody's cutting in.`,
@@ -269,5 +274,5 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 S3.talk('arrivals','pruett',8,1,0,'Mrs. Pruett','a3-land',chat('xpru',`pruett: I've done two thousand. My wrist's gone.`,`pruett: I stamped a baby. It laughed.`));
 S3.talk('long','queue',12,8,1.5,'A man who isn\'t in a queue',['a3-mile','!a3-crack'],chat('xque',`queue: I don't know what to do with my arms.`,`queue: There's a queue over there. I'm trying not to look at it.`));
 S3.talk('lanes','wilf',16,10,-1.2,'Wilf, who is Control',['a3-lanes','!a3-coup'],chat('xwil',`wilf: Stand by! …Sorry. It's habit.`,`wilf: I've got you down in the book as "nice".`));
-S3.talk('residence','maren',13,2,-.6,'Maren Achterberg, washing up',['a3-page','!a3-session'],chat('xmar',`maren: There are a hundred and forty-one cups. I didn't know I *had* a hundred and forty-one cups.`,`maren: He's not been back for his coat. He's had the same one for eleven years. I sewed that button on.`));
+S3.talk('residence','maren',13,2,-.6,'Maren Achterberg, washing up',['a3-page','!a3-session'],chat('xmar',`maren: There are a hundred and forty-one cups. I didn't know I *had* a hundred and forty-one cups.`,`maren: He's not been back for his coat. He's had the same one for years. I sewed that button on.`));
 S3.talk('meadow','kidr2',12,8,1,'A boy with a clipboard',['a3-school'],chat('xkid',`kidr2: I'm making a list of what we like. I've got "ponies." I've got "not baths."`,`kidr2: I'm called Edmund. I found it on a shed.`));

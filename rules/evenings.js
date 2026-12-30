@@ -47,7 +47,7 @@ export async function supper($){if(!$.has('imani-done')&&$.S.crew.includes('juno
   await choose($,'Old Bram wants to know what you’re doing here.',{post:['"The post."',`bram: We don't get any post.
       bram: Is there any post?`],juno:['"Juno was going home. It was on the way."',`juno: It wasn't on the way.
       bram: No. This isn't on the way to anything.`,{like:['juno',1]}],soup:['"Somebody said there was soup."',`amal: Somebody was misinformed.`]});
-  await tell($,`bram: I'll tell you how it goes, then. You'll get your ship loose, because somebody always does. And then you're gone, and it's us that's here on Tuesday.
+  await tell($,`bram: I'll tell you how it goes, then. You'll get your ship loose, because somebody always does. And then you're gone, and it's us that's here afterward.
       dov: Bram.
       bram: I'm only saying. Eat your soup.`);
   await hour($,2);await night($)}

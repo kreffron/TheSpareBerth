@@ -9,7 +9,7 @@ const count=$=>[1,2,3,4,5].filter(i=>f($,'ft-'+i)).length,nth=$=>['one','two','t
 const hello=$=>!count($)&&`He sees who it is. He goes the color of milk.
    fitch: You're them. You're the *Spare Berth*. Oh, my stars. Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel, and I never know if I'm behind you or in front.`;
 const J={text:'Fitch Merriweather is writing a ballad about you. He hasn\'t met you before. It shows.'};
-L.side('ballad1','The Ballad of the Spare Berth',['pp-table'],[{f:'ft-1',at:['prom',8,4,'A man with an accordion, crossing something out'],who:[['fitch',8,3,0]],...J,run:async $=>{const t=top($);await tell($,`He's thin, and he's got a very large hat, and an accordion that's lost a few teeth. He goes the color of milk.
+L.side('ballad1','The Ballad of the Spare Berth',['pp-table'],[{f:'ft-1',at:['prom',8,4,'A man with an accordion, crossing something out'],who:[['fitch',8,3,0]],...J,run:async $=>{const t=top($);await tell($,`He's thin, and he's got a large hat, and an accordion that's lost a few teeth. He goes the color of milk.
    ${count($)?`fitch: I got here *before* you! I've never done that. I've been sitting here for an hour, feeling clever.
    fitch: I've got verse ${nth($)}. Hold this.`:`fitch: You're them. Oh, my stars. You're the Spare Berth.
    fitch: Fitch Merriweather. I do ballads. Weddings, mostly, and mine disasters. I've been writing one about you since Kestrel. I've got the tune. I've got the first verse. Hold this.`}
@@ -29,11 +29,11 @@ L.side('ballad1','The Ballad of the Spare Berth',['pp-table'],[{f:'ft-1',at:['pr
      juno!: Leave me out.`,{lean:'p1',like:['tomas',1]}]});
   await tell($,`fitch: I'll find you. I'll get another verse. I'm very good at following people. I followed a circus for a year.
    He takes his sandwich back. You hadn't noticed you'd eaten half.`)}}]);
-O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:'ft-2',at:['terrace',9,10,'A very large hat, in a bean row'],who:[['fitch',9,9,0]],text:'Fitch has turned up on Ombra. Somebody at Meliora wants you to be the villain in it.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`He's been here for a week. He's sunburned on one side.
+O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:'ft-2',at:['terrace',9,10,'A large hat, in a bean row'],who:[['fitch',9,9,0]],text:'Fitch has turned up on Ombra. Somebody at Meliora wants you to be the villain in it.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`He's been here for a week. He's sunburned on one side.
    fitch: Verse ${nth($)}.`);
   await tell($,t==='m'&&`fitch: "*'I've done you wrong,' the villain said. The Captain said, 'I know. / There's soup. You'd better sit down here. It's cold, and you should go.'*"
    fitch: It needs work. He's to sit down *and* go.`,
-   t==='s'&&`fitch: "*'I've done you wrong,' the villain said. The Captain said, 'That's right.' / They found him on the Tuesday next. He'd painted the school, that night.*"`,
+   t==='s'&&`fitch: "*'I've done you wrong,' the villain said. The Captain said, 'That's right.' / They found him in the spring. He'd painted the school, that night.*"`,
    t==='h'&&`fitch: "*'How is my poem?' asked the Duke. The Captain read it through. / 'It's bad,' the Captain said, 'but short.' The Duke said, 'Thank you. Whew.'*"`,
    t==='w'&&`fitch: "*They searched the ship from top to toe. They searched it twice, and then / the Captain sold them back their boots, and searched the ship again.*"`,
    t==='p'&&`fitch: "*The Captain had a loaf of bread. By noon, it was a crust. / By one, there was a line of folk, and four of them were just / passing.*"
@@ -41,13 +41,12 @@ O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:
    t==='d'&&`fitch: "*'It's raining fire!' cried the crew. The Captain said, 'I see. / That parcel's due by noon, I think. It's only ten to three.'*"
    fitch: I know. I've got the clock wrong. It's the spirit of it.`,
    !t&&`fitch: "*The Captain might have, so they say, or might have not, instead. / The Captain has a lot of coats, and also has a head.*"
-   fitch: You're very hard to rhyme.`);
+   fitch: You're hard to rhyme.`);
   await tell($,`fitch: There's a man from Meliora who'll give me two hundred marks if you're the villain. He's got a nice pen. He says you ought to have horns.
    His shoes have got holes in them. He's put one behind the other.`);
-  await choose($,'He really is very thin.',{take:['"Take it. Buy some boots. I don\'t mind the horns."',`fitch: No. But I'll put that in.`,{lean:'m2'}],
+  await choose($,'He really is thin.',{take:['"Take it. Buy some boots. I don\'t mind the horns."',`fitch: No. But I'll put that in.`,{lean:'m2'}],
    real:['"Write what happened."',`fitch: Nobody'll believe it. You were nice to a hat.`,{lean:'h1'}],
-   both:['"Take his money. And then write what happened."',`fitch: …Can I do that?
-     caldis!: My dear fellow. It's called patronage.`,{lean:'w2'}],
+   both:['"Take his money. And then write what happened."',`fitch: …Can I do that?`,{lean:'w2'}],
    job:['"You\'ve got a hoe. Finish the row. Then we\'ll talk."',`It takes him till dark. It's a terrible row. He's so proud of it that he brings people to look.`,{lean:'d2',like:['cass',1]}]});$.pay(20)}}]);
 T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`The captain's got a blanket round him, and a bowl, and nine people listening. "And then," he's saying, "I looked the pirate in the eye."
    He looks you in the eye.
@@ -67,13 +66,13 @@ T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3'
    t==='d'&&`fitch: "*And no one's thanked the Captain yet. The Captain hasn't asked. / There's just a light, on some far rock, and somebody who's passed.*"`,
    !t&&`fitch: "*And no one's got the Captain down. I've tried it, line by line. / They're kind on Monday, hard by noon, and home again by nine.*"
    fitch: I don't think you're hard to rhyme, any more. I think you're just busy.`)}}]);
-B.side('ballad4','The Ballad of the Spare Berth, on the Stair',['br-full'],[{f:'ft-4',at:['stair',8,8,'An accordion, with somebody behind it'],who:[['fitch',8,9,2.8]],text:'Fitch had come to play for the Long Ward. He\'d got as far as the bottom of the Stair.',run:async $=>{await tell($,!count($)&&`There's a man you've never met. He's thin, and he's got a very large hat with FITCH MERRIWEATHER, BALLADS on the band. He looks at you, and he knows who you are.`);await tell($,`He's at the bottom of the steps. He isn't playing. He's got his arms round the accordion.
+B.side('ballad4','The Ballad of the Spare Berth, on the Stair',['br-full'],[{f:'ft-4',at:['stair',8,8,'An accordion, with somebody behind it'],who:[['fitch',8,9,2.8]],text:'Fitch had come to play for the Long Ward. He\'d got as far as the bottom of the Stair.',run:async $=>{await tell($,!count($)&&`There's a man you've never met. He's thin, and he's got a large hat with FITCH MERRIWEATHER, BALLADS on the band. He looks at you, and he knows who you are.`);await tell($,`He's at the bottom of the steps. He isn't playing. He's got his arms round the accordion.
    fitch: They asked me to come up. There's a lady in bed nine. She likes a waltz.
    fitch: I had a sister. It was the same cough. I was going to go in the next day.
    Somebody's laughing up there. Then they're coughing.
    fitch: I make things up, you see. I've been all over the cluster, and I've never once gone in.`);
   await choose($,'It\'s a hundred and nine steps. He\'s counted them.',{window:['"Then don\'t go in. Play it here. The window\'s open."',`He looks at the window. He looks at you.
-     It's a very quiet waltz, to start with. Then there's a tapping. It's somebody's stick, on the floor. Then it's two sticks.
+     It's a quiet waltz, to start with. Then there's a tapping. It's somebody's stick, on the floor. Then it's two sticks.
      A bedsheet comes down out of the window, on a string. It's got ENCORE on it.`,{lean:'m2',like:['moru',1]}],
    up:['"She\'s waiting. Get your hat. I\'ll take the other strap."',`He stops fourteen times.
      When he comes out, he hasn't got his hat. The lady in bed nine's wearing it.`,{lean:'d2',like:['cass',1]}],
@@ -107,7 +106,7 @@ C.side('ballad6','The Ballad of the Spare Berth, All of It',$=>f($,'ci-last')&&c
    He gets up on the suitcase. It's quite a small suitcase.
    It doesn't sound anything like a goose. It must be the ceiling.`);
   await tell($,`It's got twenty-three verses. There's a verse for Juno. She's left the room. You can see her shoes, behind the pillar. There's a verse for a man called Magnus, and a verse for a hat.
-   It's got a bear in it, after all: a very small one, in a cradle, on Tern.`,
+   It's got a bear in it, after all: a small one, in a cradle, on Tern.`,
    t==='m'&&`fitch: "*So if you've done a dreadful thing, and can't think where to go, / there is a ship. There is a bunk. They'll ask you if you're cold. They'll know.*"`,
    t==='s'&&`fitch: "*So if there's something at your door, and no one hears you shout, / there is a ship. There's someone on it. They will ask it to get out.*"`,
    t==='h'&&`fitch: "*So if you've something hard to hear, and want it said out loud, / there is a ship. They'll sit you down. They will not draw a crowd.*"`,
@@ -118,5 +117,4 @@ C.side('ballad6','The Ballad of the Spare Berth, All of It',$=>f($,'ci-last')&&c
    `Nobody claps. There's a man in a boiler suit who's blowing his nose, and it goes on for some time.
    fitch: I couldn't think what to call it. And then I asked them. I asked everybody, in the crate, and on the ships, and all the way down. I said, "If you'd only got four words."`);
   $.set('ft-name');await $.ui.line?.('fitch',`I’ve called it “${n}.”`);
-  await tell($,aboard($,'neve')?`neve!: Has it got a crab in it?
-   fitch: …It could have.`:`He's written it on the front, in his best writing. There's a bit of cheese on it.`);$.pay(100);$.perk('rests')}}]);
+  await tell($,aboard($,'neve')?`neve!: Has it got a crab in it?`:`He's written it on the front, in his best writing. There's a bit of cheese on it.`);$.pay(100);$.perk('rests')}}]);

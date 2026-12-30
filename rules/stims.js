@@ -4,7 +4,7 @@ import {GRENADES} from './data.js';import * as E from './engine.js';
 // kinds: heal, shield, cure, brew (lasts the fight), load (goes in a gun, lasts the fight), now (this turn)
 export const STIM={
   booster:['Shield booster','Your shield goes back to full',55,'shield',0,'It clicks on. It tastes of batteries, and nobody’s licked it.'],
-  spare:['Emergency emitter','Your shield goes back to full, and then half as much again on top',130,'shield',2,'Only ever meant for one use. It’s very sure of itself.'],
+  spare:['Emergency emitter','Your shield goes back to full, and then half as much again on top',130,'shield',2,'Only ever meant for one use. It’s sure of itself.'],
   antidote:['Clear-head','Takes off anything wrong with you: held, pinned, jammed, burning, bleeding, slowed, lit up, knocked flat',45,'cure',0,'It smells like being shouted at.'],
   gel:['Burn gel','Puts out a fire, heals a little, and you can’t be set alight again this fight',30,'cure',0,'Cold. Wonderful. Slightly blue.'],
   quick:['Quickstep','+4 movement now, and +1 for the rest of the fight',40,'brew',0,'Dockers take it for the double shift.'],
@@ -25,7 +25,7 @@ export const STIM={
   glassrounds:['Glass rounds','Your guns leave a cut for the rest of the fight: 3 damage at the start of its next two turns',70,'load',1,'Somebody blew each one of these by hand. That’s the worst part.'],
   coldrounds:['Cold rounds','Whoever your guns hit has 2 less movement next turn, for the rest of the fight',55,'load',0,'Keep them out of the kettle.'],
   flarerounds:['Flare rounds','Your guns light up whoever they hit, for the rest of the fight: +2 to hit them',60,'load',0,'Festive.'],
-  acidoil:['Etching oil','Each hit with your blade takes 1 off its armor, up to 4, for the rest of the fight',85,'load2',1,'For copperplate. The bottle’s got a very nice label.'],
+  acidoil:['Etching oil','Each hit with your blade takes 1 off its armor, up to 4, for the rest of the fight',85,'load2',1,'For copperplate. The bottle’s got a nice label.'],
   salts:['Smelling salts','You get back a technique that you’ve used',95,'now',1,'Good morning!'],
   nerve:['Nerve tonic','Until the end of the fight, hits against you can’t be criticals',80,'brew',1,'It doesn’t stop anything. You just don’t take it personally.'],
   mirrordust:['Mirror dust','The next two hits on you do half',95,'brew',2,'Shake it over your shoulder. Not that shoulder.'],

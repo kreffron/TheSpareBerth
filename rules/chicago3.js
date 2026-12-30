@@ -1,7 +1,7 @@
 // More of Chicago: a dog with somewhere to be, a pass that everybody’s got, a film with no ending, a lady on a train, and the big wheel.
 import {tell,choose,chat,crew,aboard,known} from './kit.js';import {battle} from './tern2.js';import {C} from './chicago.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-C.cast({rudy:['Rudy, with a watering can','teo'],halsted:['A dog called Halsted',null],nowak:['Mr. Nowak, who used to drive the L','oldman4'],eddie:['Eddie Vrba, printing','walk7'],marisol:['Marisol, with a pass','walk6'],morrie:['Morrie Blum, projectionist','reel'],ida:['Ida, who was seven','lady4'],delac:['Mrs. Delacroix, by the window','gran4'],teo:['Teo, from across the hall','bootboy'],ana:['Ana Marchetti, up a ladder','walk4'],medic5:['An ambulance man, asleep standing up','medic4'],pigeon:['A man on a roof, with pigeons','gardn'],bikes:['A girl who mends bicycles','sunniva'],offd:['A Continuance guard, on her break','contg'],sign4:['A man repainting a sign','walk5'],swim:['Two old ladies, in bathing caps','noodle'],nun4:['A very young nun','nurseb'],soup5:['A boy, stirring','kid']});
+C.cast({rudy:['Rudy, with a watering can','teo'],halsted:['A dog called Halsted',null],nowak:['Mr. Nowak, who used to drive the L','oldman4'],eddie:['Eddie Vrba, printing','walk7'],marisol:['Marisol, with a pass','walk6'],morrie:['Morrie Blum, projectionist','reel'],ida:['Ida, who was seven','lady4'],delac:['Mrs. Delacroix, by the window','gran4'],teo:['Teo, from across the hall','bootboy'],ana:['Ana Marchetti, up a ladder','walk4'],medic5:['An ambulance man, asleep standing up','medic4'],pigeon:['A man on a roof, with pigeons','gardn'],bikes:['A girl who mends bicycles','sunniva'],offd:['A Continuance guard, on her break','contg'],sign4:['A man repainting a sign','walk5'],swim:['Two old ladies, in bathing caps','noodle'],nun4:['A young nun','nurseb'],soup5:['A boy, stirring','kid']});
 // ---------- a dog with somewhere to be ----------
 C.side('stray','A Dog Called Halsted',['ci-loop'],[
  {f:'dg4-1',id:'halsted',at:['loop',15,11,'A dog, with a ball'],text:'There\'s a dog in the Loop. He\'s got a sandwich in his mouth, and he isn\'t eating it.',run:async $=>{await tell($,`He's sitting in the middle of the street, and people are going round him. He's orange, with white socks. He's got a collar made out of a bit of seat belt, and a tag that says HALSTED ST.
@@ -9,11 +9,11 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    neve: He's asking.
    juno: He's a dog.
    neve: He's a dog who's *asking*.
-   He walks ten yards. He's got a very patient sort of face.`);
+   He walks ten yards. He's got a patient sort of face.`);
    await choose($,'He\'s got the sandwich by one corner, so as not to get any on him.',{go:['Follow the dog.',`He'd clearly been expecting to have to explain it.`,{lean:'p1',like:['neve',3]}],
     throw:['Throw the ball first.',`It goes about a block. Then he looks at you, quite kindly.
      He goes and gets it. He's being polite. He puts it down, and he picks up the sandwich again, and he starts from the beginning.`,{like:['tomas',2]}]});$.ui.pet?.(15,11)}},
- {f:'dg4-2',id:'halsted',at:['union',27,11,'The dog, sitting very nicely'],who:[['teach',29,13,-1.5]],text:'He goes round the station every day. He takes one sandwich from somebody different, and he carries it all the way to the Pier.',run:async $=>{await tell($,`He's sitting in front of a lady on a cot, with his head on one side. She's got a sandwich. She tears it in half.
+ {f:'dg4-2',id:'halsted',at:['union',27,11,'The dog, sitting nicely'],who:[['teach',29,13,-1.5]],text:'He goes round the station every day. He takes one sandwich from somebody different, and he carries it all the way to the Pier.',run:async $=>{await tell($,`He's sitting in front of a lady on a cot, with his head on one side. She's got a sandwich. She tears it in half.
    teach: Oh, that's Halsted. He does the rounds. It's a different person every day, and he never comes to the same one twice in a week. We thought he'd got puppies.
    teach: But he's a boy. We checked. We did it as a project.
    He's got two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
@@ -35,13 +35,12 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    It's hard to say which of them's better at it.
    nowak: He can't be on his own, Sister. He worries.`);
    await choose($,'She\'s got her arms folded. She\'s got dog hair on both of them.',{rule:['"Is he a dog? I thought he was staff."',`nurseb: …What does he do?
-     He gets down off the cot. He goes to the next one along. There's a boy in it who hasn't said a word since he came in. The dog puts a very old tennis ball down on the blanket.
+     He gets down off the cot. He goes to the next one along. There's a boy in it who hasn't said a word since he came in. The dog puts an old tennis ball down on the blanket.
      The boy looks at it.
      nurseb: *Fine.* He'll have to wash his feet.`,{lean:'w1',set:'dg4-staff',like:['neve',3]}],
     lupe:['"Lupe\'s got a truck. She\'d let him ride along until you\'re well."',`nowak: Would he like that? Would you like that, bud?
      The dog thinks it over. He gets up on the cot, and he turns round three times, and he puts his chin back where it was.
-     nurseb: After, then. He can go *after*.
-     nowak: He always did like to ride up front.`,{lean:'h1',set:'dg4-truck',like:['cass',2]}],
+     nurseb: After, then. He can go *after*.`,{lean:'h1',set:'dg4-truck',like:['cass',2]}],
     card:['Look at the Cardinal.',`card: Oh, dear. Is there a rule? I'm so sorry, I've been giving him my toast.
      nurseb: *Eminence*.
      card: He came to the seven o'clock. He sat at the front. He was better behaved than the choir.`,{set:'dg4-staff',like:['moru',3]}]});$.pay(60);$.find()}}]);
@@ -52,7 +51,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
    marisol: It's real, isn't it? It's got the ship. I gave him my mother's ring.
    juno: Let me see that. …Let me see *hers*.
    There are four people in the line behind her, and they've all got one. Every one of them says 4,117.`);
-   await choose($,'Eddie\'s stopped smiling. He\'s seen you count.',{loud:['"They\'re all the same number."',`You didn't say it very loudly. It didn't need it.
+   await choose($,'Eddie\'s stopped smiling. He\'s seen you count.',{loud:['"They\'re all the same number."',`You didn't say it loudly. It didn't need it.
      You watch it go. Nobody shouts. They all just look at the card in their hand, and then they look at the one next to it.
      marisol: But I told my kids.
      Eddie's gone. He's left the ring, on top of the mailbox.`,{lean:'h2',set:'ps-told',like:['ledger',2]}],
@@ -60,7 +59,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      You go round the corner. He gets the ring out before you've asked. He's got it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`,{lean:'w2',set:'ps-quiet',like:['neve',2]}]});
    await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd sooner that you heard it down there.`)}},
- {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like very small washing.
+ {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like small washing.
    eddie: I'm an engraver. I did the dollar bill. I did the lady's hair. So then I get a letter. "The bearer is expected." They'll need money, see, where they're going. They'll need somebody to draw it.
    He takes one down that isn't on the line. It's in a frame, on its own.
    eddie: That's the real one. That's mine. It's a terrible bit of printing. I could've wept.
@@ -83,7 +82,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      ledger: Strictly speaking, that is now a fleet.`,{lean:'p2',set:'ps-all',like:['ledger',4]}],
     names:['"Print another one. With their own names on."',`eddie: What'd it say?
      He reads it. *The bearer is expected.*
-     eddie: …I can do that. I could do that for the whole *city*. It wouldn't say where.
+     eddie: I can do that. I could do that for the whole *city*. It wouldn't say where.
      marisol: It doesn't have to say where.
      You can hear him asking her how she spells it.`,{lean:'h2',set:'ps-names',like:['cass',3]}],
     give:['Give the real one to Marisol.',`It's got a smudge on it. It's nowhere near as nice as hers.
@@ -114,8 +113,7 @@ C.side('film','How It Ends',['ci-winnie'],[
      motor: And then there's a dance number.`)}},
   {f:'lr-cop',at:['loop',18,9,'A cop who knows a guy'],who:[['cop',18,10,3]],run:async $=>{await tell($,`cop: It's a murder. It's *obviously* a murder. It's foggy.
      cop: My uncle ran the candy counter. He saw it fourteen times. She says, "I've got something to tell you," and there's a splash. And the last thing you see is the hat.
-     juno: Whose hat?
-     cop: That's what's so good about it!`)}},
+     juno: Whose hat?`)}},
   {f:'lr-win',at:['union',22,7,'Miss Okafor, who\'s heard you asking'],who:[['winnie',22,6,0]],run:async $=>{await tell($,`winnie: Oh, that old thing. Gladys and I snuck in. We hadn't got a nickel.
      winnie: She says, "I've been writing to you. I've been writing to you for years, and I never put a stamp on it."
      She does a line, and she stops.
@@ -144,7 +142,7 @@ C.side('film','How It Ends',['ci-winnie'],[
      And the lady laughs. She's got to sit down on the dock. "Oh, honey," she says. "Neither have I."
      Nobody'd planned one. It's got three hundred people in it by the end, and a cop.`,{set:'lr-broke',lean:'h1',like:['caldis',4]}],
     stamp:['"I\'ve been writing to you. I never put a stamp on it."',`He undoes the suitcase. It's full of letters. They haven't got any stamps on them either.
-     There's a very long, soft noise. It's three hundred people looking at whoever's next to them.
+     There's a long, soft noise. It's three hundred people looking at whoever's next to them.
      Miss Okafor's in the doorway. You don't know how long she's been there.
      winnie: Well. I'd call that close enough.`,{set:'lr-stamp',lean:'p1',like:['moru',3]}],
     splash:['Push him in.',`caldis: I beg your —
@@ -209,8 +207,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
      await choose($,'You can feel it in your teeth from here.',{pull:['Take it out, with the power on.','',{skill:'systems',dc:19,win:`You get two fingers round it, and you twist, and you *think* about being made of wood.
        Across the river, the sign goes out, one letter at a time. The last one to go is the C.`,lose:`When you can see, you're sitting in the river, and you've got the fuse.
        neve: Your hair's like *mine*.`,won:'bw-neat'}],sign:['"What\'s it say now? CONSERVE? I\'ll conserve it."',`juno: Hold my coat.
-       The sign flickers. When she's done, it's still on, and it's running off somebody's doorbell. It says SERVE.
-       juno: Didn't need the first bit.`,{if:aboard($,'juno'),set:'bw-serve',lean:'w1',like:['juno',4]}]})}},
+       The sign flickers. When she's done, it's still on, and it's running off somebody's doorbell. It says SERVE.`,{if:aboard($,'juno'),set:'bw-serve',lean:'w1',like:['juno',4]}]})}},
   {f:'bw-belt',at:['union',10,13,'A great many people, holding up their trousers'],who:[['teach',12,13,-1.4]],run:async $=>{await tell($,`Forty feet of belt. You'd asked one man. You'd only asked him if he'd *seen* any.
      He's thought about it. Then he's taken his off. And the man next to him's done it.
      teach: It's fractions! If each belt's three feet, and they've got to overlap by six inches —
@@ -221,11 +218,10 @@ C.side('wheel','Left a Light On',['ci-union'],[
      dish: That's seasoning.
      tavern: That's *evidence*.
      It's in a steel drum. It's gone a sort of gold color. Tomas puts his finger in it, and rubs it, and holds it up to the light. He's got tears in his eyes.
-     tomas: It's perfect. What *is* that?
-     dish: You couldn't do that again if you tried.`)}}]},
+     tomas: It's perfect. What *is* that?`)}}]},
  {f:'bw-3',id:'ana',at:['pier',23,6,'A switch, as long as your arm'],who:[['ana',24,5,-2.6]],text:'It\'s on. You can see it from Indiana.',run:async $=>{await tell($,`ana: Okay. That's the belt. That's the fuse. And whatever that is.
    ana: It takes a lot. When I throw this, half the meters on the lakefront are going to dip. They'll come. They'll come with wrenches. I need it to go round *once*.`);
-   const a=await choose($,'It\'s a very big wheel. It\'s a very dark night.',{now:['"Do it."',`She throws it.
+   const a=await choose($,'It\'s a big wheel. It\'s a dark night.',{now:['"Do it."',`She throws it.
      Nothing.
      Then a sort of a groan. It's fifteen stories high, and it's thinking about it.`,{like:['juno',2]}],
     wait:['"Do it at a quarter past. When they\'re changing shifts."',`cass: That's when I'd do it, miss.
@@ -253,13 +249,12 @@ T('loop','sign4',30,8,-1.4,'A man repainting a sign',['ci-land'],$=>tell($,$.nex
 T('union','medic5',29,18,-1.2,'An ambulance man, asleep standing up',['ci-union'],chat('yme4',`medic5: Hm? Sorry. I can do it with my eyes open, too. It upsets people.`,`medic5: It's got wheels, and it's got a siren. It hasn't had gas since I was in school. We push it. You'd be amazed how fast you can go when there's a kid in the back.`,`medic5: I had a lady tip me, last night. She gave me a radish. I've got it here. I don't want to eat it. I just take it out, and I look at it.`));
 T('river','pigeon',27,2,.4,'A man with pigeons',['ci-winnie'],chat('ypi4',`pigeon: That's Marie Curie. That's Marie Antoinette. That's just Marie.`,`pigeon: They used to say, "Rats with wings." I say, you try it. You go round and round a dead city for a hundred years, and still come home at night. *I* call that class.`,`pigeon: I let Marie go, when your ship came in. She went up, and she had a good look, and she came back, and she did it on my hat. So I figured that you were all right.`));
 T('river','offd',11,8,.6,'A Continuance guard, on her break',['ci-need','!ci-last'],$=>tell($,$.next('yof4',[`offd: I'm on my break. I'm not here. Don't tell me anything.
-   offd: …Is it true that there's a place where it *rains?*`,`offd: They give you a hot meal, and boots. My brother said, "You're shutting people's air off, Kath." I said, "I'm shutting it off with *dry feet*."
+   offd: Is it true that there's a place where it *rains?*`,`offd: They give you a hot meal, and boots. My brother said, "You're shutting people's air off, Kath." I said, "I'm shutting it off with *dry feet*."
    offd: It was funnier when I said it.`,`offd: She's never raised her voice to me. Miss Whitcombe. She knows all our names. She knows my kid's *shoe size*. You keep thinking that somebody who knows that can't be… You keep on thinking it.`])));
-T('nave','nun4',12,4,.8,'A very young nun, with a very large ladle',['ci-winnie'],$=>{if(f($,'pot-jar')&&!f($,'yn-pot')){$.set('yn-pot');$.like('moru',2);$.rest(true);return tell($,`nun4: It's onion. It's onion again. It's onion that's been *introduced* to an onion.
+T('nave','nun4',12,4,.8,'A young nun, with a large ladle',['ci-winnie'],$=>{if(f($,'pot-jar')&&!f($,'yn-pot')){$.set('yn-pot');$.like('moru',2);$.rest(true);return tell($,`nun4: It's onion. It's onion again. It's onion that's been *introduced* to an onion.
    Moru undoes her coat. She takes out the jar. It's still warm. She's had it next to her skin for eleven days.
    moru!: It is from a lady. It has been on the fire for sixty-one years. She says you are to top it up.
    She tips it in. It goes in slowly, and it's the color of a violin.
    Then somebody lifts their head, on the nearest cot. And then the next one does.
-   nun4: What *is* that?
-   moru!: It is somebody's grandmother. Not literally.`)}return tell($,$.next('ynu4',f($,'yn-pot')?[`nun4: I had a man ask for *seconds*. I didn't know what to say. I'd never had to say it.`,`nun4: I sit up with it. We've got a rota. The Cardinal's on Tuesdays. He sings to it.`]:[`nun4: I'm on soup. I've been on soup since I took my vows. There wasn't anything about it in the vows.`,`nun4: There are eleven hundred of them, and I know what they all take in their coffee. We haven't *got* coffee. I ask anyway. I like to know.`]))});
+   nun4: What *is* that?`)}return tell($,$.next('ynu4',f($,'yn-pot')?[`nun4: I had a man ask for *seconds*. I didn't know what to say. I'd never had to say it.`,`nun4: I sit up with it. We've got a rota. The Cardinal's on Thursdays. He sings to it.`]:[`nun4: I'm on soup. I've been on soup since I took my vows. There wasn't anything about it in the vows.`,`nun4: There are eleven hundred of them, and I know what they all take in their coffee. We haven't *got* coffee. I ask anyway. I like to know.`]))});
 T('dunes','soup5',22,6,-1.2,'A boy, stirring',['ci-dunes'],chat('yso5',`soup5: I'm in charge of this. Don't touch it.`));

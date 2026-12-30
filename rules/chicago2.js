@@ -26,23 +26,24 @@ after(C,'ci-tower',
      You come down through the hatch wearing a nightgown.`,won:'el-roof'}],cars:['Go through the cars, one at a time, when nobody\'s looking.','',{skill:'stealth',dc:20,creep:'cars',win:`Forty faces look out through the glass of the front car. One of them puts her finger to her lips.
      The door slides. The sergeant's still looking the other way when somebody taps him on the shoulder with a hatpin.
      He puts his hands on his head. Forty welders sit down all round him, politely.`,lose:`You get as far as somebody's lunch. It was egg. You put your knee in it, and it had a lid.`,won:'el-cars'}]});
-  if(!a.sneak?.ok)await battle($,[['enforcer',24,3,'Continuance Sergeant'],['trooper',19,2,'Continuance Guard 1'],['trooper',21,4,'Continuance Guard 2'],['gunner',26,2,'Continuance Marksman'],['burner',16,4,'Continuance Burner'],['spotter',28,4,'Continuance Spotter']],{scale:any($,'el-crowd','el-roof')?.68:.8,goal:{type:'reach',need:1,zone:[[29,2],[29,3],[29,4]],text:'Get to the front of the train and pull the brake. Or clear every car.'}},`You wake up on a seat, next to a lady with a bag. "Lake Street," she says. "We went round again. I sat on the driver."`);
-  await tell($,`You pull it.
+  const stood=a.sneak?.ok||await battle($,[['enforcer',24,3,'Continuance Sergeant'],['trooper',19,2,'Continuance Guard 1'],['trooper',21,4,'Continuance Guard 2'],['gunner',26,2,'Continuance Marksman'],['burner',16,4,'Continuance Burner'],['spotter',28,4,'Continuance Spotter']],{fall:{set:'el-sat',text:`You wake up on a seat, next to a lady with a bag. The train's stopped. It's got its nose sticking out over Lake Street, and there are four stories of nothing underneath.
+   sub: We went round twice. I got tired of it. I sat on the driver.
+   motor: She did. She sat on me. This is Lake. Doors open on the left.`},scale:any($,'el-crowd','el-roof')?.68:.8,goal:{type:'reach',need:1,zone:[[29,2],[29,3],[29,4]],text:'Get to the front of the train and pull the brake. Or clear every car.'}},`You wake up on a seat, next to a lady with a bag. "Lake Street," she says. "We went round again. I sat on the driver."`);
+  if(stood)await tell($,`You pull it.
    Everybody falls over, slowly, in the same direction. It stops with its nose sticking out over Lake Street, and four stories of nothing underneath.
-   motor: …This is Lake. Doors open on the left. For the love of God, nobody use the right.`);
+   motor: This is Lake. Doors open on the left. For the love of God, nobody use the right.`);
   await choose($,'Forty people are climbing out of the front car. They\'re looking at you as if you were in charge.',{ask:['"Can any of you stop her?"',`sub: Stop her? Honey, there's a valve. I designed the bilges on that class of ship. You turn one little screw, and they won't go anywhere but down.
      She's got a hatpin. She's looking at it thoughtfully.`,{set:'el-valve',like:['tomas',3]}],
     home:['"Go home. Go to your families."',`Nobody moves.
      sub: And then who'd fix it?
-     sub: We're coming with you. Try and stop us. We've had a very boring year.`,{set:'el-come',like:['moru',2]}]});$.pay(90)}},
+     sub: We're coming with you. Try and stop us. We've had a boring year.`,{set:'el-come',like:['moru',2]}]});$.pay(90)}},
 {f:'ci-tunnel',id:'boatt',at:['tunnel',4,6,'A boat, in the dark, with a name on it'],who:[['sub',5,5,1]],goal:'The lane\'s being shut from this end. There\'s an office, at the bottom of the Deep Tunnel. Rosemary knows the way.',run:async $=>{
   await tell($,`sub: Lane Office. It's all the way down. My brother-in-law had the milk route.
    Thirty feet across, and a hundred miles long. They dug it so that the city wouldn't drown. The rowing boat's called *The Taxpayer*.
    ledger: Every lane that has gone out was closed by hand. I have the times. It is always at nine in the morning. It is always a weekday.
    juno: Somebody's got a job.`);
   await tell($,`The oars go *clop*. The dark gives it back to you: *clop*. *Clop*.
-   *Clop.*
-   neve: That was one too many.`);
+   *Clop.*`);
   await battle($,[['stalker',14,5,'Scrubber, off its lead'],['stalker',17,8,'Weeder, gone blind'],['stalker',22,4,'Mule, with nobody to follow'],['drone',19,3,'Tunnel Lamp 1'],['drone',25,8,'Tunnel Lamp 2'],['walker',27,6,'The Old Digger']],{scale:.72,way:{q:"They’ve stopped, just outside the light. There’s a good deal of breathing for things that don’t breathe.",text:"“It’s finished. You did it. You can stop now.”",skill:"persuasion",dc:18,win:"Nothing happens, for a while. Then the biggest of them puts its drill down, gently, as if there might be somebody asleep.",lose:"They don't know the word."}},`Something with a great many legs is swimming in front, towing it. It seems to think you're the mail.`);
   await tell($,`tomas: They weren't attacking. They only wanted somebody to tell them it was finished.
    He pats the big one. "It's lovely work," he says. "It's a lovely tunnel. You can stop now."`)}},
@@ -57,25 +58,25 @@ after(C,'ci-tower',
   await tell($,`On the wall, in pencil, a list you know. HALFWAY. PELL. KESTREL. TERN. Each has a neat little line through it, and a date.
    There's one left. It says SECUNDA. It says TOMORROW.
    tib: And then I'm done. I get a clock.`);
-  const a=await choose($,'He\'s wrapping up his crusts. He\'s very tidy. He\'s closed forty roads, and he\'s never once been told what was at the end of them.',{tell:['Tell him. One lever at a time. Say who lives there.',`You tell him about the lamps. You tell him there's a man called Magnus, who carved cheeses out of wood, so that nobody'd worry.
+  const a=await choose($,'He\'s wrapping up his crusts. He\'s tidy. He\'s closed thirty roads, and he\'s never once been told what was at the end of them.',{tell:['Tell him. One lever at a time. Say who lives there.',`you: They light a lamp for anybody who's out late. And there's a man there called Magnus, who carved cheeses out of wood, so that nobody'd worry.
      You tell him about a boy who found a bean on his glove.
      tib: They're just… It only says names. I thought they were only names.
      tib: Is there somebody called Bo? At this one? It says she's six.`,{set:'ti-told',like:['ledger',4]}],
     order:['Cass stands up straight. "Mr. Tibbets. You\'re relieved."',`cass: Patrol Post Eleven, sir. I kept a light on for two years, after everyone'd gone. I know what it is. You think that if you stop, then it'll all have been for nothing.
      cass: It wasn't. But it's done. I've got the watch.
-     It's a very long time before he lets go of the lever.
-     tib: …Nobody ever came down. Nine years. Nobody even came down to check.`,{if:aboard($,'cass'),set:'ti-relieved',like:['cass',5]}],
+     It's a long time before he lets go of the lever.
+     tib: Nobody ever came down. Nine years. Nobody even came down to check.`,{if:aboard($,'cass'),set:'ti-relieved',like:['cass',5]}],
     lunch:['Sit down on the step. "What\'s in the sandwich?"',`tib: …Egg.
      tib: It's always egg. I make two. I don't know why I make two.
      He holds it out.
      You eat it. You tell him about a man on Tern who'd have liked it, and by the time you've got to the crusts you've told him about every lever on the wall.
      tib: I'd have had them all to lunch. If somebody'd said.`,{if:known($,'p'),tag:'Known for putting people first',lean:'p2',set:'ti-told',like:['moru',3]}],
     lever:['Take the sandwich out of his hand. "Which one opens them?"',`tib: Opens?
-     He looks at the wall. You can see it coming to him, from a very long way off.
+     He looks at the wall. You can see it coming to him, from a long way off.
      tib: They go up.
      tib: They go up as well. My God. I never thought of that.`,{set:'ti-lever',like:['neve',2]}]});
   await tell($,`He gets hold of TERN. It's stiff. He gets both hands to it. You get hold of the other side.
-   It goes up. It goes *clunk*. Somewhere a very long way over your head, there's a road.
+   It goes up. It goes *clunk*. Somewhere a long way over your head, there's a road.
    tib: Oh. That's much nicer. It's got a much better noise.
    By the time you've reached the ladder, he's doing them two at a time.`);$.pay(100);$.find()}},
 {f:'ci-ready',goal:'It\'s nearly midnight. There are thirty-one million people, and there\'s one bridge. Get Union Station ready.',need:3,parts:[
@@ -107,7 +108,7 @@ after(C,'ci-tower',
      card: I won't bless anybody's battle. You'd better know that. I'd bless every one of you, on both sides, until my arm fell off. But it isn't a battle that you want, is it? You'd like them to come out of their houses.
      nurseb: He's going to pull his back again.
      card: There'll be people hurt. Bring them here. I don't mind what they've got on their buttons.`);
-     await choose($,'It\'s a very big bell. It\'s a very small man.',{help:['Get hold of the rope as well.',`It takes four of you.
+     await choose($,'It\'s a big bell. It\'s a small man.',{help:['Get hold of the rope as well.',`It takes four of you.
        You feel it in your ribs. It goes out over the whole city, and one after another, all down the streets, there are lights in the windows.
        card: That's much better than a sermon.`,{set:'rd-bell-on',like:['moru',3]}],
       beds:['"How many beds have you got?"',`card: None! Isn't it dreadful?
@@ -129,12 +130,13 @@ after(C,'ci-last',{f:'ci-steps',id:'steps',at:['lungs',5,9,'The stairs, and ever
   const id=['juno','tomas','neve','caldis','cass','moru'].sort((a,b)=>($.S.likes[b]||0)-($.S.likes[a]||0))[0];$.set('step-'+id);
   await choose($,'There\'s a space on the bottom step. You know who\'s on it.',{sit:['Sit down.',''],stand:['Put your hand on their shoulder.','']});
   await tell($,id==='juno'?`juno!: You remember that first day? You had a letter under your mattress, and you wouldn't tell us. I thought, that one's trouble.
-     juno!: I'd have followed you anywhere. From about the second week. I never said, 'cause you'd have got smug.`:id==='tomas'?`tomas!: Forty years, I've been fixing things so that they'd last until next week.
+     juno!: I'd have followed you anywhere. From about the second week. I never said, 'cause you'd have got smug.
+     you: I'd have been unbearable.`:id==='tomas'?`tomas!: Forty years, I've been fixing things so that they'd last until next week.
      tomas!: That'll last. That'll still be going when nobody remembers who did it. I find I don't mind that at all.`:id==='neve'?`neve!: I did the sums. If I hadn't got in that crate, then I wouldn't have met any of you.
      neve!: It was a really horrible crate. I'd get in it again.`:id==='caldis'?`caldis!: I used to have forty-one names. I can't have used more than three.
      caldis!: You only ever call me the one. I've noticed I come when you say it.`:id==='cass'?`cass!: I've written it up, sir. It's only one line. "All present."
      cass!: I've never been able to put that before.`:`moru!: Somebody was asking me if I am tired.
-     moru!: I am thinking about it. I am thinking, yes. It is a very nice tired. It is the kind that you are having at the end of a day.`);$.like(id,2);
+     moru!: I am thinking about it. I am thinking, yes. It is a nice tired. It is the kind that you are having at the end of a day.`);$.like(id,2);
   await tell($,`A gray light's coming down the stairs. Up there, it's morning.`)}});
 // ---------- the last true Chicago dog ----------
 const BITS=[['dg-bun','a poppy-seed bun'],['dg-must','yellow mustard'],['dg-onion','chopped onion'],['dg-relish','relish that glows'],['dg-tom','two slices of tomato'],['dg-pick','a pickle spear'],['dg-pep','two sport peppers'],['dg-salt','celery salt']];
@@ -150,7 +152,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      hotdog: …They're from out of town. They don't KNOW.
      `,{set:'do-why',like:['neve',2]}]})}},
  {f:'do-2',goal:'Eight things for the last true Chicago dog. Somebody in this city\'s still got every one of them.',need:8,text:'All eight. They\'re in Moru\'s pocket. She says it\'s the best that her coat\'s ever smelled.',parts:[
-  {f:'dg-bun',at:['union',28,13,'A teacher, and a very old lunchbox'],who:[['teach',29,13,-1.5]],run:async $=>{await tell($,`teach: Poppy seeds? We grew them for science. They've each got a jar. They've each got a name.
+  {f:'dg-bun',at:['union',28,13,'A teacher, and an old lunchbox'],who:[['teach',29,13,-1.5]],run:async $=>{await tell($,`teach: Poppy seeds? We grew them for science. They've each got a jar. They've each got a name.
      Thirty jars, and thirty children, watching you.
      teach: You'd need about two hundred for one bun. Ask nicely.`);await choose($,'The one on the end is called Gerald. He\'s got a face drawn on him.',{ask:['"Would Gerald like to be famous?"',`It takes ten minutes, and there's a show of hands.
        You get two hundred and thirty seeds, and a note that says that Gerald likes to be near the top.`,{like:['tomas',1]}]})}},
@@ -162,10 +164,10 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      They haven't spoken for thirty years, except like this. They've got one jar of mustard. It was their mother's.`);
      await choose($,'They\'ve both got their arms folded. They both want to know what you think.',{deep:['"Deep dish."',`dish: HA!
        tavern: Ma always said that out-of-towners liked you best.
-       dish: …She said that about *you*.
+       dish: She said that about *you*.
        They're both looking at the jar.`,{like:['tomas',1]}],thin:['"Tavern style. In squares."',`tavern: Thank you!
        dish: She used to cut it in squares.
-       tavern: …Yeah. She gave you the corners. You liked the corners.`,{like:['juno',1]}],both:['Rub out a bit of the line with your foot.',`dish: Hey.
+       tavern: Yeah. She gave you the corners. You liked the corners.`,{like:['juno',1]}],both:['Rub out a bit of the line with your foot.',`dish: Hey.
        tavern: Hey, you can't —
        Moru sits down on the clean bit. There's room for about two more.`,{set:'dg-peace',like:['moru',3]}]});await tell($,`dish: Take the mustard. Bring back the jar.`)}},
   {f:'dg-onion',at:['nave',22,5,'Sister Bernadette, crying over a bucket'],who:[['nurseb',22,4,0]],run:async $=>{await tell($,`nurseb: It's the onions. I'm not upset. I'm never upset. It's four hundred onions.
@@ -175,14 +177,12 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      AUGIE'S GRANDMA'S, in blue ink.
      tomas: He uses it for a night-light. Is it… safe?
      juno: It's Chicago safe.
-     You take two spoonfuls. It hums. You put it in Ledger, for the sake of everybody's pockets.
-     ledger!: I can feel it thinking.`)}},
+     You take two spoonfuls. It hums. You put it in Ledger, for the sake of everybody's pockets.`)}},
   {f:'dg-tom',at:['river',8,11,'A tomato plant, on somebody\'s windowsill'],run:async $=>{await tell($,`One. It's about as big as a marble. He's polished it.`);await choose($,'He\'s been looking after that tomato since April.',{trade:['Give him a seed, from Terrace Nine.','He looks at it. He puts on his other glasses.\n     "Does it like the dark?" he says.\n     You tell him that it sings.\n     He cuts the tomato himself. He does it with a ruler.',{like:['moru',2]}],tell:['"It\'s for a hot dog. A real one."','He puts the broom down.\n     "With the celery salt?" he says. His voice has gone.',{like:['caldis',1]}]})}},
-  {f:'dg-pick',at:['pier',26,11,'A barrel, and a woman with very strong arms'],who:[['picklec',27,11,-1.5]],run:async $=>{await tell($,`picklec: Spear or chip?
+  {f:'dg-pick',at:['pier',26,11,'A barrel, and a woman with strong arms'],who:[['picklec',27,11,-1.5]],run:async $=>{await tell($,`picklec: Spear or chip?
      You can tell that it's a test. There are six people in the line behind you, and they've all gone quiet.`);await choose($,'She\'s got the tongs in her hand.',{spear:['"Spear."',`picklec: Kosher dill?
        "Naturally," says Caldis, who's never seen one in his life.
-       She breathes out.
-       picklec: Okay. You can stay.`,{like:['caldis',2]}],chip:['"…Chip?"',`She does it very slowly.
+       She breathes out.`,{like:['caldis',2]}],chip:['"…Chip?"',`She does it slowly.
        picklec: I'm gonna count to three. And I'm gonna forget I heard that.
        She gives you a spear.`,{like:['neve',1]}]})}},
   {f:'dg-pep',at:['loop',28,4,'An Italian beef, and an argument'],who:[['beef',29,3,-.6]],run:async $=>{await tell($,`beef: Dry, wet, or dipped?
@@ -191,11 +191,11 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      juno!: Oh my God.
      beef: You stand like this. Elbows on the counter. Feet back. That's the Italian stance. Otherwise it goes on your shoes.
      All of you do the stance. There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
-       You see your grandmother. You see the beginning of the world. You see, very briefly, God, and he's got a glass of milk.
+       You see your grandmother. You see the beginning of the world. You see, briefly, God, and he's got a glass of milk.
        beef: That's a sport pepper. Take the jar, honey. You earned it.`,{like:['juno',3]}],buy:['Pay for two.',`beef: Two? You want two? Who eats two?
        hotdog!: It's TWO! It's ALWAYS TWO!
        He's at the other end of the street.`,{like:['tomas',1]}]})}},
-  {f:'dg-salt',at:['union',4,11,'A lady who\'s kept something in her purse'],run:async $=>{await tell($,`She's ninety. She's got a very small shaker, with a silver lid.
+  {f:'dg-salt',at:['union',4,11,'A lady who\'s kept something in her purse'],run:async $=>{await tell($,`She's ninety. She's got a small shaker, with a silver lid.
      "It was on the table when I got married," she says. "I took it. I've felt bad about it for sixty-eight years."
      There's about a spoonful left. It smells of a summer.
      "You'll bring me half?" she says.`);$.set('dg-half')}}]},
@@ -211,7 +211,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      juno: Walk. Away.
      He goes. You put the mustard on.`]},'must');
    await step('Next. It glows. The whole crowd\'s gone faintly green.',{relish:['Relish, all the way along. And then the onions.',`judge: Somebody's been practicing.`],peppers:['The peppers.',`hotdog: Relish! It's relish, and then onion, it's in the SONG!`]},'relish');
-   await step('Now it\'s the big three. Tomato, pickle, peppers. Where?',{wedge:['Tomato down one side, tucked in against the bun. Pickle down the other. The peppers on the top.',`It's a wonderful thing to see. It's like watching somebody hang a very small picture.`],pile:['Pile them on.',`One of the tomatoes gets away. It rolls down State Street. A boy chases it for two blocks, and brings it back in his hat.`]},'wedge');
+   await step('Now it\'s the big three. Tomato, pickle, peppers. Where?',{wedge:['Tomato down one side, tucked in against the bun. Pickle down the other. The peppers on the top.',`It's a wonderful thing to see. It's like watching somebody hang a small picture.`],pile:['Pile them on.',`One of the tomatoes gets away. It rolls down State Street. A boy chases it for two blocks, and brings it back in his hat.`]},'wedge');
    await step('There\'s one thing left. There\'s about a spoonful of it in the world.',{dash:['A dash. Just a dash. From up high.',`It comes down like snow.
      An old man's taken his hat off.`],all:['All of it.',`judge: Whoa, whoa, whoa. It's a hot dog. It's not a driveway.`]},'dash');
    if(good>=4)$.set('do-perfect');
@@ -235,8 +235,8 @@ C.side('cubs','There\'s Always Next Year',['ci-winnie'],[
    ump: You guys can be the visitors. The visitors gotta lose. It's traditional.
    ledger: I have read about this game. There are two hundred thousand pages of numbers. It is the most beautiful thing that your species has ever done.
    cass: What are the rules, please?
-   It takes forty minutes. At the end of it, nobody knows less than Cass.`)}},
- {f:'cb-2',at:['union',22,8,'Top of the ninth'],who:[['ump',25,9,-1.5],['kidc',26,10,-1.4],['teach',22,10,1.2]],text:$=>f($,'cb-lost')?'The Union Station Cubs won, four to three. Forty thousand people were awake. There\'s going to be a parade.':f($,'cb-hit')?'You won. Nobody\'s talking to you. Moru\'s been traded.':'It rained in the station. Nobody knows how. It\'s being replayed on Tuesday.',run:async $=>{await tell($,`It's four to three, to the Cubs. There's a dentist on second base.
+   It takes half an hour. At the end of it, nobody knows less than Cass.`)}},
+ {f:'cb-2',at:['union',22,8,'Top of the ninth'],who:[['ump',25,9,-1.5],['kidc',26,10,-1.4],['teach',22,10,1.2]],text:$=>f($,'cb-lost')?'The Union Station Cubs won, four to three. Forty thousand people were awake. There\'s going to be a parade.':f($,'cb-hit')?'You won. Nobody\'s talking to you. Moru\'s been traded.':'It rained in the station. Nobody knows how. It\'s being replayed on Saturday.',run:async $=>{await tell($,`It's four to three, to the Cubs. There's a dentist on second base.
    They've been pretending not to watch, and then around the fourth inning somebody shouted at the umpire, and that was that. There's a man selling peanuts. You don't know where he got the peanuts.
    Moru struck out, looking. Caldis stole third, and then he gave it back. Juno's been thrown out for language.
    The kid in the hat's on the mound. He's got his tongue sticking out.`);
@@ -255,7 +255,7 @@ C.side('cubs','There\'s Always Next Year',['ci-winnie'],[
      And then something lands on your nose. It's wet. There's another. It's coming from the roof. It's raining, indoors, in Union Station, on the third base line.
      teach: …Rain delay.`,{like:['cass',2]}]});$.pay(60)}}]);
 // ---------- the other five ----------
-C.side('six6','Six of Us, on a Tuesday',['ci-winnie'],[
+C.side('six6','There Were Six of Us',['ci-winnie'],[
  {f:'sx-1',at:['union',22,7,'Miss Okafor, with a list of five names'],who:[['winnie',22,6,0]],wait:$=>!f($,'ci-tower')||f($,'ci-need'),text:'There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered.',run:async $=>{await tell($,`winnie: There was me. There was Gladys. There was Rosemary, she's on the Brown Line, she gets carsick if she sits down. There was Bernice, who couldn't spell. There was Dot, who licked the stamp, and went the same winter. There was Honor.
    juno: …Honor?
    winnie: Little Honor Whitcombe. She'd been our junior, years back. She was so bright. She came down and did the numbers. "Four billion", that's her. She checked it fourteen times. She cried on the carbon.
@@ -283,10 +283,9 @@ C.side('six6','Six of Us, on a Tuesday',['ci-winnie'],[
    She hasn't looked round.
    winnie: We're doing the second paragraph.
    whit: Win, I took the engines. I nearly —
-   winnie: Yes. You did. That was very wrong, and we're going to talk about it for a long time. Sit down, Honor. Bernice can't add.
+   winnie: Yes. You did. That was wrong, and we're going to talk about it for a long time. Sit down, Honor. Bernice can't add.
    There's one chair. It was Gladys's. Nobody says anything about it. Somebody just turns it round, so that it's facing her.`);await tell($,`*Clack. Clack. Clack.*
-   whit: "Thank you for yours of the fourteenth."
-   whit: You always start with "thank you for yours."`);$.pay(80);$.find()}}]);
+   whit: "Thank you for yours of the fourteenth."`);$.pay(80);$.find()}}]);
 C.talk('loop','dish',5,11,1.5,'Big Lou and Lou, sharing a slice','dg-peace',chat('xlou',`dish: It's half and half. It's got one wall.`,`dish: Ma would've hated it. It's delicious.`));
 C.talk('union','ump',25,9,-1.5,'The umpire. "Batter up?"','cb-2',async $=>{const a=await choose($,'She\'s got a broom handle, and a lot of opinions.',{bat:['"Batter up."',''],no:['"Not just now."',`ump: Your loss. Literally.`]});if(a.id==='bat'){const r=$.ui.play3?await $.ui.play3('sock'):{runs:2};if(r)await tell($,r.runs>5?`ump: That's a record. I'm writing it on the wall.`:`ump: I've seen worse. I've seen Moru.`)}});
 C.talk('river','ketch',18,3,.4,'A man in a long coat',['do-1','!do-3'],chat('xket',`ketch: You want ketchup? I got ketchup. I got mayo.`,`ketch: Everybody says they don't. They come and see me at night.`));
@@ -315,30 +314,28 @@ after(C,'ci-need',{f:'ci-car',id:'car',at:['loop',22,9,'A long black car, and Ca
      She doesn't get out.`)}});
 after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the crew have never been on Earth. Go and find some of them.',need:4,parts:[
  {f:'dy-tomas',at:['loop',29,10,'Tomas, outside a library'],who:[['tomas',29,9,0]],run:async $=>{await tell($,`tomas!: They've got four million books. There's one that nobody's ever taken out. It's got a slip in the front, and it's got no dates on it.
-   He's holding it very carefully.
+   He's holding it carefully.
    tomas!: "Reyhani, T. *On Couplings*." It must have come through on the last mailbag. It's been sitting on a shelf in Chicago for nineteen years.
    tomas!: They'd put it under *Romance*.`);await choose($,'His hands aren\'t quite steady.',{stamp:['Take it in, and take it out. Properly. With a stamp.',`The lady at the desk goes *thunk*. "Back by the ninth," she says.
      tomas!: I'm overdue.`,{like:['tomas',5]}],shelf:['"Put it back. Somebody\'ll find it."',`He puts it back. Then he stops, and he looks at it for a moment, and he puts it back under Romance.`,{like:['tomas',4]}]})}},
  {f:'dy-neve',at:['nave',21,12,'Neve, with her head right back'],who:[['neve',21,13,.4]],run:async $=>{await tell($,`neve!: Shh. Look up.
    There's a man in it, in blue, and he's got a fish.
    neve!: It's just glass. I went right up to it. It's all just bits of broken glass, and somebody's stuck it together with lead, and then you turn the light on behind it, and it's… it's that.
-   neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.
-     card: I do this on Wednesdays.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, towards you.`,{like:['neve',5]}]})}},
+   neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, towards you.`,{like:['neve',5]}]})}},
  {f:'dy-caldis',at:['loop',4,4,'Caldis, in the window of a hat shop'],who:[['caldis',4,3,.2]],run:async $=>{await tell($,`He's wearing a baseball cap. He's wearing it with enormous dignity.
    caldis!: I'm told that it commits me. I'm told that I shall have my heart broken every autumn, for the rest of my life, and that I'm not permitted to stop.
-   caldis!: It's four hundred years since my family's been asked to join anything.`);await choose($,'The man in the shop\'s crying a little. He hasn\'t sold a hat since the spring.',{two:['Buy one as well.',`caldis!: No, no. It goes forward. One isn't a barbarian.
-     caldis!: There. Now we shall both be miserable.`,{like:['caldis',5]}],suits:['"It suits you."',`caldis!: Do you know, I believe that it's the first crown that's ever fitted.`,{like:['caldis',4]}]})}},
+   caldis!: It's four hundred years since my family's been asked to join anything.`);await choose($,'The man in the shop\'s crying a little. He hasn\'t sold a hat since the spring.',{two:['Buy one as well.',`caldis!: No, no. It goes forward. One isn't a barbarian.`,{like:['caldis',5]}],suits:['"It suits you."',`caldis!: Do you know, I believe that it's the first crown that's ever fitted.`,{like:['caldis',4]}]})}},
  {f:'dy-ledger',at:['pier',11,3,'Ledger, reading to a gull'],who:[['ledger',11,4,3]],run:async $=>{await tell($,`ledger!: I have thirty-one poems about this lake. I have been checking them.
    ledger!: They are all wrong. They say that it is blue, or that it is gray. They say that it is like glass, and that it is like a sheet of iron. It is not *like* anything. I have been standing here for two hours. It has not been the same twice.
    He's got the pencil out, and no book. You've never seen the one without the other.
    ledger!: I thought that I might try.`);await choose($,'It\'s only got one line on it. He\'s rubbed it out so many times that there\'s a hole.',{read:['"Can I hear it?"',`ledger!: It is not finished.
-     He holds it out in front of him. All his lights have gone down very low.
+     He holds it out in front of him. All his lights have gone down low.
      ledger!: "It keeps on coming in."
      ledger!: That is all that I have got.`,{set:'dy-poem',like:['ledger',5]}],gull:['"What does the gull think?"',`ledger!: He was hoping for a sandwich.`,{like:['ledger',3]}]})}},
- {f:'dy-cass',at:['pier',26,8,'Cass, cranking a very stiff handle'],who:[['cass',26,7,.4],['lupe',28,8,-1.5]],run:async $=>{await tell($,`lupe: No, you gotta lean on it. Like it owes you money.
+ {f:'dy-cass',at:['pier',26,8,'Cass, cranking a stiff handle'],who:[['cass',26,7,.4],['lupe',28,8,-1.5]],run:async $=>{await tell($,`lupe: No, you gotta lean on it. Like it owes you money.
    The light goes round. It goes out across the water, a long, long way, and it comes back.
    cass!: Four seconds on, sir. Eleven off. It's the same as mine, sir. I thought we'd made that up.
-   lupe: Yeah? My great-grandma picked it. It was how long she could hold her breath.`);await choose($,'He\'s looking at the light, and smiling.',{turn:['Take a turn at the crank.',`You do four minutes. He tells you that it's very good, for a beginner. He's never been a worse liar.`,{like:['cass',4]}],stay:['"You could stay, you know. After."',`He doesn't say no. He goes a bit pink.
+   lupe: Yeah? My great-grandma picked it. It was how long she could hold her breath.`);await choose($,'He\'s looking at the light, and smiling.',{turn:['Take a turn at the crank.',`You do four minutes. He tells you that it's good, for a beginner. He's never been a worse liar.`,{like:['cass',4]}],stay:['"You could stay, you know. After."',`He doesn't say no. He goes a bit pink.
      cass!: It'd need somebody at the other end, sir. So that there was someone to answer.`,{set:'dy-cass-stay',like:['cass',4]}]})}},
  {f:'dy-juno',at:['river',20,3,'Juno, by the water, with two bottles'],who:[['juno',20,2,0]],run:async $=>{await tell($,`juno!: I found a bar. It's got a jar on it. You put in what you've got, and you take out what you need. It's been there for thirty years. Nobody runs it.
    juno!: I asked the man how he stops people taking too much. And he said, "Too much what?"
@@ -347,7 +344,7 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
      *Clink.*`,{set:'dy-elijah',like:['juno',5]}],sit:['Take your boots off, and put your feet in.',`So does she. It's freezing. You sit there until you can't feel your feet, and the bottles are empty, and somebody's turned the street lamps on.`,{like:['juno',4]}]})}},
  {f:'dy-moru',at:['union',15,2,'Moru, holding a door'],who:[['moru',16,2,2.8]],run:async $=>{await tell($,`moru!: It is swinging. There is no catch. Everybody is having to push.
    She's got one hand on it. There's a line of people going in, and a line of people going out. Every one of them says "Thanks." She says "You are welcome" to every single one.
-   moru!: I have been here since breakfast. I only stopped for a minute.`);await choose($,'A very small boy goes in. He comes out again. He goes in. "Thanks," he says. "Thanks. Thanks."',{break:['"Do you want a break?"',`moru!: From what?`,{like:['moru',4]}],hold:['Take the other door.',`There are two of them. There's one each.
+   moru!: I have been here since breakfast. I only stopped for a minute.`);await choose($,'A small boy goes in. He comes out again. He goes in. "Thanks," he says. "Thanks. Thanks."',{break:['"Do you want a break?"',`moru!: From what?`,{like:['moru',4]}],hold:['Take the other door.',`There are two of them. There's one each.
      You must say it four hundred times. By the end of it, you find you mean it more than when you began.`,{like:['moru',5]}]})}}],
  run:async $=>{await tell($,`It gets dark. It isn't like the dark on Inari, or the dark on Ombra. It comes up slowly, from the bottom, and there are lights in it.
    One by one, they all turn up at the station steps. One's got mustard on his chin. One's got a library book.`);$.rest(true)}});

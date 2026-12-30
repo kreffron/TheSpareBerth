@@ -1,5 +1,5 @@
 // The Perpetua's tables, without the furniture: cards, the Orrery and the machines. Fair odds, honestly reported.
-export const LIMIT=900; // after this much winnings the house lowers its stakes, very politely
+export const LIMIT=900; // after this much winnings the house lowers its stakes, politely
 const draw=r=>({n:1+Math.floor(r()*13),s:Math.floor(r()*4)}),val=c=>c.n>9?0:c.n;
 export const total=h=>h.reduce((t,c)=>t+val(c),0);
 // Nineteen: one to nine, faces are nothing. Closest to nineteen without going over. The house draws to fifteen and wins ties.

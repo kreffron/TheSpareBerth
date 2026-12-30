@@ -25,9 +25,9 @@ export const KEEPSAKES=[
   ['Sione’s letters','Nineteen of them, all to Meleane.',$=>$.has('sio-post')&&!$.has('sione-friend')],
   ['A letter to a cook on Halfway','Four lines, from a man who mends nets. Juno has it.',$=>$.has('len-write')],
   ['The letter: Tern\'s part','From a sewing box. “We have all found it useful.” There’s something laid across the words. It wants a key.',$=>$.has('letter-4')&&!$.has('letter-whole')],
-  ['A very small mitten','It had a boiled egg in it.',$=>$.has('tn-egg')],
-  ['The letter, whole','“There will be no fleet. Look to one another.” At the foot of it, very small: one of two.',$=>$.has('letter-whole')],
-  ['A very old joke','The one about the priest. Moru has made you write it down.',$=>$.has('mo-joke')],
+  ['A small mitten','It had a boiled egg in it.',$=>$.has('tn-egg')],
+  ['The letter, whole','“There will be no fleet. Look to one another.” At the foot of it, small: one of two.',$=>$.has('letter-whole')],
+  ['An old joke','The one about the priest. Moru has made you write it down.',$=>$.has('mo-joke')],
   ['A red valve handle','It came off. It was like that when you got there.',$=>$.has('valve6')]
 ];
 export const pockets=$=>KEEPSAKES.filter(k=>k[2]($));

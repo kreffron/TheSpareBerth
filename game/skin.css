@@ -234,3 +234,6 @@ body:not(:has(#top[hidden])) #cam #more{display:block}
 body:not(:has(#top[hidden])) #cam:not(.open) button:not(#more):not(#auto.on){display:none}
 #order.few{gap:5px}#order.few div{width:42px;height:46px;flex:0 0 42px}#order.few div.now{width:50px;height:54px;flex-basis:50px}
 }
+
+/* who that is, the first time they're mentioned */
+#words .gloss{display:block;margin-top:6px;font:400 14px/1.35 "Saira Semi Condensed",sans-serif;color:#9fd0c8;font-style:normal}

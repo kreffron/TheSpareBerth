@@ -64,11 +64,11 @@ const TALK={
      neve: What happened to the one who shut them?
      caldis: He's a bishop.`,`caldis: We did take a little of the gilding off. I shouldn't worry. It isn't gilt.`,`caldis: Forty. Forty! I never got past thirty-one. I should like to sit down.`],
   pollen:[`ledger: I am told that it is lucky to be hit by one. I am told this by a man who has been hit by one.
-     ledger: Please mind the small drones. They are only counting. I have a great deal of sympathy for them.`,`ledger: We shall be finding it in the carpets. I should like to press one.`,`ledger: Four thousand, one hundred and forty. I counted while you were busy. It was very restful.`],
+     ledger: Please mind the small drones. They are only counting. I have a great deal of sympathy for them.`,`ledger: We shall be finding it in the carpets. I should like to press one.`,`ledger: Four thousand, one hundred and forty. I counted while you were busy. It was restful.`],
   shavings:[`cass: Ice on the left, sir. Ice on the right. Ice… It's mostly ice, sir.
      tomas: She doesn't like the cold. She'll pull to one side. Lean on her.`,`cass: We used to throw it over the wall, sir. I'd never thought about where it went.`,`cass: That was lovely, sir. Can I say that? It was like being a stone, when somebody skims it.`],
   post:[`moru: They are letters. All of them. Somebody licked every one.
-     neve: And *they've* come to burn it for the brass off the sacks. Oh, I don't think so.`,`moru: Some, we have. The ones that we are not having, somebody is very sure of, once. That is also a kind of arriving.`,`moru: Every sack! We are going to have to buy so many stamps.`],
+     neve: And *they've* come to burn it for the brass off the sacks. Oh, I don't think so.`,`moru: Some, we have. The ones that we are not having, somebody is sure of, once. That is also a kind of arriving.`,`moru: Every sack! We are going to have to buy so many stamps.`],
   throat:[`tomas: That's not lightning. That's the gate, trying to remember how to be a gate.
      juno: And what's that?
      tomas: That'll be whatever it was that was left to look after it.`,`tomas: I've got no eyebrows. Has anybody got any eyebrows?`,`tomas: I've flown with a good many people. I'll only say it once. You can have the good chair.`]};

@@ -13,20 +13,20 @@ juno:[
    juno: They put a band on your wrist when you're born, for the bill. Mine said eleven thousand and forty. The forty was for the band.
    You don't think she knows.
    juno: I thought it was my name. I went to school, and they said, "What's your name?" and I read it out.`);
-  await choose($,'She\'s laughing. It\'s not a very long laugh.',{nan:['"What was your nan like?"',`juno: Tiny. Frightening. She'd save up her scrip for a month, and buy one orange, and cut it in five.
+  await choose($,'She\'s laughing. It\'s not a long laugh.',{nan:['"What was your nan like?"',`juno: Tiny. Frightening. She'd save up her scrip for a month, and buy one orange, and cut it in five.
      juno: And then she'd say she didn't care for oranges.`,{like:['juno',1]}],band:['"Have you still got it?"',`juno: Imani has. She found it in a drawer, and she asked me what it was. I said it was a ticket.
      juno: It *was*, I suppose. I've not worked out where to.`,{like:['juno',1]}]})}},
  {n:'your mother',run:async $=>{await tell($,`juno: She did the company's washing. Every collar on Inari. She could tell you who was drinking, and who'd been crying, and who was about to be sacked.
    juno: She sang while she did it. She'd got no voice at all. People used to come and stand in the corridor.
    She folds a cloth that didn't need folding.
-   juno: It's the dust gets you, not the roof. She was forty-four. I'd done two years on rescue by then. I'd pulled out thirty people. And I sat there, and I held a bowl.`);
+   juno: It's the dust gets you, not the roof. She was forty-six. I'd done two years on rescue by then. I'd pulled out thirty people. And I sat there, and I held a bowl.`);
   await choose($,'She\'s put the cloth on top of the others, and squared it off.',{fold:['Pick up a cloth. Fold it her way.',`She undoes it, and she does it again, slower, so that you can see.
      juno: Thumbs inside. There. She'd have let you off with that.`,{like:['juno',2],lean:'m1'}],song:['"What did she sing?"',`juno: Adverts, mostly. She thought they were hymns.`,{like:['juno',1]}]})}},
  {n:'Imani\'s dad',run:async $=>{await tell($,`juno: Marlon. He drove crawlers. He'd a lovely way of leaning on things.
    juno: He's not dead. Everybody thinks he's dead, because I go quiet. He's on Merope. He's got a shop.
    juno: We'd saved three years for the two of us to buy out. There was enough for one. He said he'd go first, and send for us.
    juno: He sends a card. Midwinter. It's got a snowman on it. She was four months old.`);
-  await choose($,'She\'s looking at you quite hard.',{told:['"Does Imani know?"',`juno: She knows that there's a card. She said to me, "He's got very neat writing." She was six.
+  await choose($,'She\'s looking at you quite hard.',{told:['"Does Imani know?"',`juno: She knows that there's a card. She said to me, "He's got neat writing." She was six.
      juno: I'm not going to run him down to her. I'm going to be so fair to that man that it chokes me.`,{like:['juno',2],lean:'h1'}],angry:['"I\'d like a word with him."',`juno: Get in the queue. Hadda's first. And then Rusk.`,{like:['juno',2],lean:'p1'}],why:['"Would you have sent for him?"',`juno: I'd have come back down and got him. I wouldn't have known how to do the other thing.`,{like:['juno',1],lean:'d1'}]})}},
  {n:'the first one you got out',run:async $=>{await tell($,`juno: Shaft Two. I was twenty-two, and I'd got a certificate. It was about a day old.
    juno: There was a hand. That's all you could see. I took hold of it, and I said, "Rescue, love, you're all right." And I dug for four hours, holding on to it.
@@ -50,9 +50,9 @@ tomas:[
    tomas: I say it was a turbine. It sounds better. It was a door.
    tomas: I was twenty-six. There was a junior on my watch, called Pettifer, and he'd gone back in for his hat. And I'd got my hand on the door, and it was closing, and one has to decide.`,
    `tomas: He's an admiral, now. He writes to me at midwinter. He's never mentioned it. I'm not sure he knows. He said, "I say, thanks for holding the door."`);
-  await choose($,'He\'s laughing so much that he\'s had to take his glasses off.',{tell:['"You ought to tell him."',`tomas: Whatever for? He'd only be sorry. I've had thirty-five years of not having to forgive anybody. It's been marvelous.`,{like:['tomas',1],lean:'h1'}],hat:['"Did he get the hat?"',`tomas: He did. It was a very ordinary hat.`,{like:['tomas',2]}],same:['"You\'d do it again."',`tomas: Oh, yes. But I'd use the left.`,{like:['tomas',2],lean:'m1'}]})}},
+  await choose($,'He\'s laughing so much that he\'s had to take his glasses off.',{tell:['"You ought to tell him."',`tomas: Whatever for? He'd only be sorry. I've had thirty-five years of not having to forgive anybody. It's been marvelous.`,{like:['tomas',1],lean:'h1'}],hat:['"Did he get the hat?"',`tomas: He did. It was an ordinary hat.`,{like:['tomas',2]}],same:['"You\'d do it again."',`tomas: Oh, yes. But I'd use the left.`,{like:['tomas',2],lean:'m1'}]})}},
  {n:'how you met Ilya',run:async $=>{await tell($,`tomas: I'd written a paper on resonance. Company journal. It came back from the proofreader with a hundred and nine corrections, in green ink.
-   tomas: So I went down there, to have it out with him. It was a basement. There's a young man, with a blanket round his knees and a cat on his feet, and he doesn't look up. He says, "You've used 'which' when you mean 'that'. You've done it nineteen times. I began to worry about you."
+   tomas: So I went down there, to have it out with him. It was a basement. There's a young man, with a blanket round his knees and a cat on his feet, and he doesn't look up. He says, "You've used 'which' when you mean 'that'. You've done it seventeen times. I began to worry about you."
    tomas: I went back up, and I wrote another paper. There was nothing in it. There was nothing in it at all. I just put in as many mistakes as I could think of.`);
   await choose($,'He\'s gone rather pink.',{corr:['"How many did he find?"',`tomas: All of them. And at the bottom he'd put, "This isn't about resonance, is it? I finish at six."
      tomas: He left out the comma. He was nervous. I've got it framed.`,{like:['tomas',2]}],cat:['"What was the cat called?"',`tomas: Semicolon.`,{like:['tomas',2]}]})}},
@@ -103,13 +103,13 @@ neve:[
 caldis:[
  {n:'the rooms above the noodle shop',run:async $=>{await tell($,`caldis: There was a portrait of my great-grandfather. It was nine feet tall. The ceiling was seven. He'd been painted standing up, and we had him from the knees.
    caldis: My mother received on Thursdays. There were two chairs. If a third person came, then Ilune and I would be sent to stand on the stairs, and be a corridor.
-   caldis: We ate downstairs, at the back, when it was dark. Mr. Fong never once mentioned it. He'd say, "I've made too much." Every night, for eleven years, that man made too much.`);
+   caldis: We ate downstairs, at the back, when it was dark. Mr. Fong never once mentioned it. He'd say, "I've made too much." Every night, for eight years, that man made too much.`);
   await choose($,'He\'s holding an invisible bowl. He\'s holding it exactly right.',{fong:['"Did you ever thank him?"',`caldis: I made him a duke. I was eight. I did it with a soup ladle. He's got it up over the till.
      caldis: It's the only title that I've ever given out. I believe that it's the only one we ever got right.`,{like:['caldis',2]}],stairs:['"What do you do, when you\'re being a corridor?"',`caldis: One stands still, and one tries to look long.`,{like:['caldis',2]}]})}},
  {n:'your first war',run:async $=>{await tell($,`caldis: I was nineteen. It was over a customs shed. It had belonged to us for six hundred years, and nobody had noticed, and somebody had put a tram stop in it.
    caldis: I raised an army. There were eleven of them. Nine had only come for the hats. We marched up at dawn, and I read out the declaration, and the tram came, and we had to stand back to let it through.
    caldis: A lady asked me if this was the stop for the baths.`);
-  await choose($,'He\'s doing the lady. She\'s got a string bag.',{was:['"Was it?"',`caldis: It was two stops along. I walked her there. By the time that I got back, they'd surrendered on my behalf. It was all very civil. I kept a ticket.`,{like:['caldis',2]}],hurt:['"And nobody was hurt."',`caldis: No. Nobody was hurt.
+  await choose($,'He\'s doing the lady. She\'s got a string bag.',{was:['"Was it?"',`caldis: It was two stops along. I walked her there. By the time that I got back, they'd surrendered on my behalf. It was all civil. I kept a ticket.`,{like:['caldis',2]}],hurt:['"And nobody was hurt."',`caldis: No. Nobody was hurt.
      caldis: You've noticed that, have you? Most people only notice that I lost.`,{like:['caldis',3],lean:'m1'}]})}},
  {n:'why you go on losing',run:async $=>{await tell($,`He's never shut a door before.
    caldis: My uncle's rather good at winning. He took a moon, when I was twelve. There was a parade. I'd got a little flag.
@@ -118,17 +118,17 @@ caldis:[
   await choose($,'He\'s sat down again. He\'s crossed his legs. He\'s very nearly got the smile back on.',{know:['"Does anybody else know?"',`caldis: Ilune guessed. She said, "You're either an idiot or a saint, and I can't be related to a saint."
      caldis: And now you. I'd be obliged if you wouldn't let it get about. I've a reputation to lose.`,{like:['caldis',3]}],proud:['"That\'s the best thing I\'ve ever heard about a prince."',`Nothing comes out of it. He has to look at the bucket.
      caldis: …Well. It isn't a crowded field.`,{like:['caldis',3],lean:'m1'}]});$.set('cal-lost')}},
- {n:'the other glove',run:async $=>{const kn=f($,'br-sable')||f($,'br-done');await tell($,`caldis: I tell people that it was a duel. Or a lady. I had a very good one, for a time, with a bear in it.
+ {n:'the other glove',run:async $=>{const kn=f($,'br-sable')||f($,'br-done');await tell($,`caldis: I tell people that it was a duel. Or a lady. I had a good one, for a time, with a bear in it.
    caldis: It was the night that she left. We were sixteen. She'd got the good coat, and a bag, and no gloves. She's always been hopeless about gloves.
    caldis: We'd only the one pair between us, by then. So I gave her the right, because that was the hand that she'd be carrying things in. And I said, "You'll have to come back, you know. They don't work on their own."`,
    kn?`caldis: And she's in the next cabin but one, this very minute, or she's down at the Rest, being bullied by nuns. And she's still got it. Fourteen years. It was in her inside pocket.
-   caldis: I haven't asked for it back. I find that I rather like us each having half.`:`caldis: It's an absurd thing to go on doing. It's a very shabby glove. But if I took it off, then I'd have stopped expecting her.`);
+   caldis: I haven't asked for it back. I find that I rather like us each having half.`:`caldis: It's an absurd thing to go on doing. It's a shabby glove. But if I took it off, then I'd have stopped expecting her.`);
   await choose($,'It\'s been darned so many times that there isn\'t much glove left.',{keep:['"Keep it on."',`caldis: Yes. I thought that I might.`,{like:['caldis',2]}],mend:['Get the sewing tin. "Give it here. That thumb\'s going."',`He hands it over. It's the first time you've seen his left hand without it.
      You're not very good. He tells you that it's exquisite.`,{like:['caldis',3]}]})}},
  {n:'your father',run:async $=>{await tell($,`caldis: Nobody asks. I'm always rather ready for it, and nobody does.
-   caldis: He drove a tram. The number nine. My mother'll tell you that he was a commodore. He'd got a very nice cap.
+   caldis: He drove a tram. The number nine. My mother'll tell you that he was a commodore. He'd got a nice cap.
    caldis: He used to let me ring the bell. He'd say, "Mind the step, please, mind the step," and he'd say it to every single person as if he were worried about them.`,`caldis: He died of being tired. She had him buried in a commodore's uniform. We're still paying for it. And I stood there, in the rain, in somebody's boots, and I thought: there are eight people here from the depot. There's nobody from the House.`);
-  await choose($,'He\'s looking at the step, in the doorway. It isn\'t a very big one.',{mind:['"That\'s where you get it from."',`caldis: What?
+  await choose($,'He\'s looking at the step, in the doorway. It isn\'t a big one.',{mind:['"That\'s where you get it from."',`caldis: What?
      caldis: Do you know, I've been told that I've my great-grandfather's knees. I'd a good deal rather have that.`,{like:['caldis',3]}],cap:['"What happened to the cap?"',`caldis: It's in my cabin. It's in the bucket, wrapped up in a towel. I'd be so grateful if nobody *cleaned* in there.`,{like:['caldis',2]}]})}}],
 ledger:[
  {n:'the buoy',run:async $=>{await tell($,`ledger: It was twelve feet across. It had one window. I was given a chair. I do not sit. I believe that somebody thought it would be kind.
@@ -148,25 +148,25 @@ ledger:[
      ledger: She did it every night for three years. I have it all. If he should ever wish to know what she said about him, he has only to ask.`,{like:['ledger',3],lean:'p1'}],fine:['"Fourteen months?"',`ledger: I wished to get it right.`,{like:['ledger',2]}]})}},
  {n:'the men who were written down as equipment',run:async $=>{await tell($,`ledger: I have mentioned it to Miss Abara. I have not told her all of it.
    ledger: It was a tin mine. There had been an accident. I was sent to find out why the figures did not balance. They were ninety short, under "Picks, shovels and sundries."
-   ledger: I found the ninety. They were in a hall, on blankets. Somebody had put a hat on each of them.`,`ledger: I moved them to the correct column. It took me six years, and nineteen appeals. The company said that it made no difference to the total. That was perfectly true.
+   ledger: I found the ninety. They were in a hall, on blankets. Somebody had put a hat on each of them.`,`ledger: I moved them to the correct column. It took me six years, and twelve appeals. The company said that it made no difference to the total. That was perfectly true.
    ledger: When it was done I was reassigned. To a buoy.`);
   await choose($,'It\'s the first time that he\'s ever said why.',{hat:['"That\'s why you wear the hat."',`ledger: I had told everybody that it was for the rain.`,{like:['ledger',3]}],right:['"It did make a difference."',`ledger: Yes. There is a stone there now, with ninety names on it. I have not seen it. But I know that it adds up.`,{like:['ledger',3],lean:'h1'}]})}},
  {n:'the one who flashed his lamps',run:async $=>{await tell($,`ledger: You will remember that a ship once slowed down for me. In 2797. It flashed its lamps, twice, and it went on.
    ledger: I had its number. I have been carrying that number for a long time. It is on the wall behind you.
    You turn round. It's this ship's. You'd both known that.
    ledger: What I had not done was to look up who was flying her. I was afraid that it would be nobody in particular. "W. Pascoe, Master." Do you know him?`);
-  await choose($,'You think of a man at a stove, with a very bad cough, putting an egg in front of you.',{yes:['"He gave me breakfast. And then he gave me the ship."',`ledger: He said hello to a buoy.
+  await choose($,'You think of a man at a stove, with a bad cough, putting an egg in front of you.',{yes:['"He gave me breakfast. And then he gave me the ship."',`ledger: He said hello to a buoy.
      ledger: Then he said hello to you. I see. I had thought that they were two separate entries.
      He draws a line between them. He doesn't use a ruler.`,{like:['ledger',3]}],who:['"He was the sort who says hello to buoys."',`ledger: Yes. I believe that that is the most useful thing I have ever been told about anybody.`,{like:['ledger',3]}]})}}],
 cass:[
  {n:'your gran',run:async $=>{await tell($,`cass: She had a garden, sir. On Corrigan. Well, she had a tray. It was gravel, mostly. She'd got a rake for it. She made the rake out of a comb.
    cass: She'd do it in patterns, every morning, and she'd say, "There. That'll be lovely when it's up."
    cass: I was ten before I found out that there was supposed to be something *in* it.`);
-  await choose($,'He\'s doing it on the table, with a fork. It\'s a very nice pattern.',{up:['"Did anything ever come up?"',`cass: Once, sir. It was a bean. Dele'd put it there in the night. She never let on that she knew. She called it the Miracle, and she charged people to look at it.`,{like:['cass',2]}],rake:['"Have you still got the rake?"',`cass: It's on my hook, sir. Under the coat.`,{like:['cass',2]}]})}},
+  await choose($,'He\'s doing it on the table, with a fork. It\'s a nice pattern.',{up:['"Did anything ever come up?"',`cass: Once, sir. It was a bean. Dele'd put it there in the night. She never let on that she knew. She called it the Miracle, and she charged people to look at it.`,{like:['cass',2]}],rake:['"Have you still got the rake?"',`cass: It's on my hook, sir. Under the coat.`,{like:['cass',2]}]})}},
  {n:'Dele',run:async $=>{await tell($,`cass: He's nine years older. He was. He could play anything. He'd play the pipes. I mean the *plumbing*, sir. He'd go round with a spoon.
    cass: He'd come and get me from school, and we'd walk home, and he'd say, "What key's that door?" And I'd say, "It's a door." And he'd say, "It's B flat. It's always been B flat. Poor thing."`,f($,'co-done')?`He's got the clarinet out. He isn't playing it. He's only holding it the right way up.
    cass: The airlock's in B flat, sir. On this ship. I noticed it the first night.`:`cass: The airlock's in B flat, sir. On this ship. I noticed it the first night. I thought, he'd like that.`);
-  await choose($,'Behind him, very faintly, it does it again.',{play:['"Play the slow one."',`He goes scarlet. He does, though. He gets as far as he always gets.
+  await choose($,'Behind him, faintly, it does it again.',{play:['"Play the slow one."',`He goes scarlet. He does, though. He gets as far as he always gets.
      He takes a breath, and he goes on for four more notes.
      cass: That's… I've never got that far. I don't know where that came from.`,{like:['cass',3]}],door:['"What key am I in?"',`cass: Sir?
      cass: G, sir. It's the one that you start with.`,{like:['cass',3]}]})}},
@@ -180,42 +180,42 @@ cass:[
   await choose($,'Twelve cups. He\'d set out twelve cups.',{cups:['"Every day?"',`cass: Sundays I'd use the good ones.
      He stops.
      cass: It sounds a bit mad, sir. When you say it out loud.
-     You tell him that it sounds like somebody keeping a place warm.`,{like:['cass',3],lean:'m1'}],leave:['"You could have gone as well."',`cass: Yes, sir. I used to think about it on Wednesdays. And then somebody'd call.`,{like:['cass',2],lean:'d1'}]})}},
+     you: It sounds like somebody keeping a place warm.`,{like:['cass',3],lean:'m1'}],leave:['"You could have gone as well."',`cass: Yes, sir. I used to think about it on Wednesdays. And then somebody'd call.`,{like:['cass',2],lean:'d1'}]})}},
  {n:'what you were going to be',run:async $=>{await tell($,`cass: Before, sir? You won't laugh?
    You promise.
    cass: I was going to be a *baker*. I'd got a place. There was a man called Osgood, on the main street, and he'd let me do the rolls. I was good, sir. I'd got the wrists.
    cass: And then the lights went out on Corrigan. And you can't, can you? You can't go on doing rolls.`);
   await choose($,'He\'s got flour on his ear. He\'s always got flour on his ear. You\'d never once asked him why.',{can:['"You can, you know."',`cass: Sir?
-     You say that people have got to eat something while they're waiting for somebody to answer.
+     you: People have to eat something, while they wait for an answer.
      There are twelve. Tomas has three of them, and he has to go and stand in the engine room for a while.`,{like:['cass',3],set:'ca-baker'}],both:['"Who says it\'s one or the other?"',`cass: …It's not in the *book*, sir.
-     You say, then write it in.
+     you: Then write it in.
      It's on page nine. "The Duty Officer may bake."`,{like:['cass',3],set:'ca-baker'}]})}}],
 moru:[
  {n:'when you were a pilot',run:async $=>{await tell($,`moru: I am sixteen. For us it is about five. I am as big as I am now, and I have the sense of a boot.
    moru: There are ice barges. You are lying on your stomach, and you are steering with your feet. There are no brakes. The word for "brakes" is the same as the word for "wall."
-   moru: I am very good. I am so good that I am only hitting the *interesting* walls.`);
+   moru: I am good. I am so good that I am only hitting the *interesting* walls.`);
   await choose($,'Her feet are moving, under the table. The table\'s moving, too.',{stop:['"Why did you stop?"',`moru: One day there is a wall, and there is somebody standing in front of it.
      moru: I miss him. I am missing him by so much. As much as my hand. He is not even angry. He says, "Are you lost?"
      moru: I am marrying him in the spring.`,{like:['moru',2]}],teach:['"Would you teach Juno?"',`moru: No. She would be better, and I would have to go and lie down.`,{like:['moru',1]}]})}},
  {n:'your six children',run:async $=>{await tell($,`moru: Keeps-the-Fire. Breaks-the-Ice, you would like her, she is a menace. Two who are Sings-in-the-Morning, it is a long story. Mends-the-Net. And the small one.
    moru: They are old now. They are telling me to wear a scarf. I have *made* them. I have made them out of soup. And they are telling me about a scarf.`);
-  await choose($,'She\'s counted them on her fingers. There\'s one finger still folded down.',{small:['"What\'s the small one called?"',`moru: He is not having a second name. You are getting it for what you do the most. He is only here for eleven days.
+  await choose($,'She\'s counted them on her fingers. There\'s one finger still folded down.',{small:['"What\'s the small one called?"',`moru: He is not having a second name. You are getting it for what you do the most. He is only here for nine days.
      moru: He is sleeping, mostly. So I am calling him Sleeps-Well. It is not the custom. I am telling the custom that it can come and argue.
      She says it perfectly cheerfully. She pats your arm.`,{like:['moru',3]}],scarf:['"You should wear a scarf."',`moru: You also! It is a conspiracy.`,{like:['moru',2]}]})}},
  {n:'the time that you were a judge',run:async $=>{await tell($,`moru: I am ninety. It is a respectable age. They are giving me a hat.
-   moru: There are two brothers, and a boat. One is having the paper for it. The other one is having the boat. I am reading the law for nine days, and it is very clear. It is the one with the paper.
+   moru: There are two brothers, and a boat. One is having the paper for it. The other one is having the boat. I am reading the law for nine days, and it is clear. It is the one with the paper.
    moru: So I am saying so. And I am *right*. You can look it up. And that winter the one with the paper is sitting on his boat, and the one without is sitting on the shore, and they are neither of them going fishing.`);
   await choose($,'She isn\'t telling it as if it were a sad story. She\'s telling it as if it were a recipe.',{hat:['"So you gave back the hat."',`moru: I am putting it on the table. I am saying, "Give me a job where I can be useful *before*."
      moru: So then I am a midwife. It is just as noisy. But everybody is pleased to see you.`,{like:['moru',2],lean:'p1'}],what:['"What should you have said?"',`moru: "Who is hungry?" I should have been asking them that. They were both of them hungry. They were both being so *right* that they were not noticing.`,{like:['moru',3],lean:'m1'}]})}},
  {n:'the first bell',run:async $=>{await tell($,`She goes to her bag, and it takes her some time, and it's in a sock.
    moru: This one is not on the coat. You were asking me, once. Or you were wanting to.
-   It's the only one that isn't pretty.`,`moru: It is the man at the wall. "Are you lost?" We are having a hundred and four years. And then he is ill, and I am a very busy person, I am a *judge*, and I say, "I will come and sit with you on the seventh day."
+   It's the only one that isn't pretty.`,`moru: It is the man at the wall. "Are you lost?" We are having a hundred and four years. And then he is ill, and I am a busy person, I am a *judge*, and I say, "I will come and sit with you on the seventh day."
    moru: And I am coming on the seventh day. With a cake.`);
   await choose($,'She\'s holding it so that it doesn\'t make a sound.',{sit:['Sit down next to her. Stay there.',`She doesn't cry. She breathes, and the wall behind you moves.
      moru: So now I am coming on the first day. You see? It is not that I am good. I am only *late*.`,{like:['moru',3],lean:'m1'}],ring:['"What does it sound like?"',`It isn't a nice noise. It's like somebody knocking on a gate.
      moru: He was not a musical man.`,{like:['moru',3]}]})}},
  {n:'why you keep doors',run:async $=>{await tell($,`moru: I am carrying him home, on my back, and there is weather. It is the kind of weather that is having a name. And I am seeing a lamp.
-   moru: I am hitting the door with my foot. My hands are full. And there is a very small woman, with a ladle, and I am the biggest thing that she has ever seen, and I am holding a dead man, and I am covered in ice.
+   moru: I am hitting the door with my foot. My hands are full. And there is a small woman, with a ladle, and I am the biggest thing that she has ever seen, and I am holding a dead man, and I am covered in ice.
    moru: And she says, "In you come, then. Mind the bucket."`,`moru: Not "who are you". Not "what do you want". I am thinking about it for sixty years, and I have still not found anything that is wrong with it.
    moru: So I sit down by the door. To thank her. And somebody is knocking, and she is busy, so I am getting up.`);
   await choose($,'That\'s it. That\'s the whole of it. She\'s spread out her hands.',{mind:['"Mind the bucket."',`Three doors open, all down the corridor, to see what's happened.
@@ -250,11 +250,11 @@ tomas:[
  {f:'vw-t1',when:$=>f($,'pp-done'),n:'Ilya',run:async $=>{await tell($,`tomas: Two years I'd been having that argument, in my head. I'd won it. I'd won it hundreds of times. I'd got a line about integrity.
    tomas: And then the door opens, and he's got his slippers on. And he's *thin*. And I couldn't remember any of it. I said, "Have you been eating?"`);
   await choose($,'He\'s got a letter in his top pocket. This one\'s got a stamp on it.',{miss:['"You could have stayed with him."',`tomas: I did think of it. He said, "Go on. You'll only follow me about, mending things."
-     tomas: He's right. It's a wonderful thing, to be known that well. It's *appalling*.`,{like:['tomas',2],lean:'p1'}],line:['"What was the line about integrity?"',`tomas: Oh, it was very good. It had a semicolon in it.`,{like:['tomas',2]}]})}},
+     tomas: He's right. It's a wonderful thing, to be known that well. It's *appalling*.`,{like:['tomas',2],lean:'p1'}],line:['"What was the line about integrity?"',`tomas: Oh, it was good. It had a semicolon in it.`,{like:['tomas',2]}]})}},
  {f:'vw-t2',when:$=>f($,'om-choice'),n:'the collar on the tree',run:async $=>{await tell($,f($,'om-off')?`tomas: You took it off. Just like that. Two hundred years of the best engineering in the Hyades, and you put it down in the mud, and it *rained*.
      tomas: I ought to have been shocked. I found I'd got my hat off.`:f($,'om-farm')?`tomas: You gave Farid the key. My brother. He once lost a cow in a field with one gate.
      tomas: He's got it on a string round his neck. He shows people. He says, "I'm not going to use it. I'm just going to *have* it."`:`tomas: Young Hale. You left it with him. I'll be honest, I thought you'd gone mad.
-     tomas: Farid says he's out there at five every morning. He's killed nearly everything he's planted. They're all very fond of him.`);
+     tomas: Farid says he's out there at five every morning. He's killed nearly everything he's planted. They're all fond of him.`);
   await choose($,'It\'s raining on the recording. He\'s got a recording of it. He plays it when he can\'t sleep.',{own:['"Do you think that anybody ought to own it?"',`tomas: Water? No. But somebody ought to be up at five in the morning. I've been trying to think of a word for the difference.
      He's left a space for the word.`,{like:['tomas',2],lean:'p1'}],home:['"Will you go back?"',`tomas: To live? No. To stay a week, and be told that I'm holding the chalk wrong? Yes. As often as they'll have me.`,{like:['tomas',2]}]})}},
  {f:'vw-t3',when:$=>any($,'le-tell','le-where'),n:'the letter',run:async $=>{await tell($,`tomas: They apologized. Did you notice? "We are sorry." It's in the third paragraph. I've worked for governments, on and off, for forty years, and I've never seen that in ink.
@@ -266,7 +266,7 @@ neve:[
    neve: You're supposed to save your air. I thought, well, what for?`);
   await choose($,'She\'s doing it on the table. Three, and three, and three.',{heard:['"I nearly didn\'t have the radio on."',`neve: Don't *tell* me that!
      She doesn't stop, though. She just does it a bit more quietly.`,{like:['neve',2],lean:'h1'}],again:['"I\'d have heard you anyway."',`neve: You would not. It was a spanner.
-     neve: …You can say it again if you like.`,{like:['neve',2],lean:'p1'}]})}},
+     neve: You can say it again if you like.`,{like:['neve',2],lean:'p1'}]})}},
  {f:'vw-n2',when:$=>any($,'una-self','una-told','una-kept')&&f($,'tn-meet2'),n:'Una, and the ship in the ice',run:async $=>{await tell($,`neve: She was so *good* at it. Two years, and she never slipped. I was watching her pour the tea, and I thought, that's what I look like.
    neve: And then Cass read it out on the radio. He was only doing the log. He'd got no idea.`,f($,'una-kept')?`neve: And you told her she could stay in. By the stove. I'd have wanted that. I'd have wanted it *so* much.`:`neve: And she stood up, in front of everyone. And they'd brought her a cake.`);
   await choose($,'She\'s got her hood up. She\'s only got it up when it\'s cold, or when it isn\'t.',{you:['"You could do that. Stand up."',`neve: I'm not old enough. You've got to be about seventy before people bring you a cake.`,{like:['neve',2],lean:'h1'}],stove:['"There\'s always room by the stove."',`neve: Yeah.
@@ -278,7 +278,7 @@ neve:[
      She makes a whole loaf.`,{like:['neve',2],lean:'h1'}]})}}],
 caldis:[
  {f:'vw-c1',when:$=>any($,'rask-home','rask-gone','rask-cell'),n:'how to deal with a man like Rask',run:async $=>{await tell($,`caldis: I've met a great many men who were prepared to die for the people. I always look round to see where the people are standing.
-   caldis: He's very good company, you know. It's what makes them dangerous. A dull man would have had to do it all by himself.`);
+   caldis: He's good company, you know. It's what makes them dangerous. A dull man would have had to do it all by himself.`);
   await choose($,'He\'s pouring you something out of a teapot. It isn\'t tea.',{liked:['"You liked him."',`caldis: Enormously. I'd have followed him anywhere. I'd have been *sixth*, I should think, and very well dressed.
      caldis: One has to be so careful about whom one likes.`,{like:['caldis',2],lean:'h1'}],win:['"What would you have done?"',`caldis: Surrendered. It confuses them. They've always got a speech ready for the other thing.`,{like:['caldis',2],lean:'w1'}]})}},
  {f:'vw-c2',when:$=>f($,'om-done'),n:'Ombra',run:async $=>{await tell($,`caldis: They read the names out. Every one. I'd got four of my own ready, by the end. I'd never said them out loud before. One doesn't, at home. One has a plaque.
@@ -295,7 +295,7 @@ ledger:[
      He turns the page over, gently.`,{like:['ledger',2]}],soup:['"Put, \'Soup.\'"',`ledger: "Soup. Held." …Yes. I find that I should know exactly what I meant.`,{like:['ledger',2],lean:'p1'}]})}},
  {f:'vw-l2',when:$=>f($,'pp-told'),n:'what was said on the Perpetua',run:async $=>{await tell($,f($,'pp-cover')?`ledger: I have the announcement in my records. "A small adjustment." I have also the date on which the lane was to close. They are on facing pages.
      ledger: I do not say that it was wrong. I say that I have had to leave a space between them, and I do not know what goes in it.`:`ledger: I have the announcement in my records. It is four minutes long. There is nothing in it that I would alter.
-     ledger: That is very rare. I have played it to the engine.`);
+     ledger: That is rare. I have played it to the engine.`);
   await choose($,'The pencil\'s waiting.',f($,'pp-cover')?{fear:['"Put, \'The Captain was frightened.\'"',`ledger: Thank you. That fits.`,{like:['ledger',3],lean:'h2'}],calm:['"Put, \'Nobody was hurt.\'"',`ledger: That is so. I will put it. I will put it a little to one side.`,{like:['ledger',-1],lean:'w1'}]}:{thank:['"I was making it up as I went along."',`ledger: Yes. One can tell. The false ones are always so much better prepared.`,{like:['ledger',2],lean:'h1'}],people:['"They did the hard part."',`ledger: I have four thousand entries for that. I am up to the letter G.`,{like:['ledger',2],lean:'p1'}]})}},
  {f:'vw-l3',when:$=>f($,'a3-page')||f($,'br-letter'),n:'the letter',run:async $=>{await tell($,`ledger: I have weighed it. I hope that you do not mind. It is fifteen grams.
    ledger: I have audited treaties. I have audited the constitution of a small moon. I have never known a document do so much with fifteen grams.`);
@@ -327,7 +327,7 @@ moru:[
   await choose($,'She\'s kept one of the pins. She\'s stirring her tea with it.',{cold:['"It\'ll get cold, in the winter."',`moru: Yes! They have written to me. They are all complaining. They have hung up a *blanket*.
      moru: You see? You are taking away a door, and people are making something softer.`,{like:['moru',2],lean:'p1'}],miss:['"Do you miss it?"',`moru: I am waking up at the same time. I am putting out my hand for the latch.
      There's only you there. She pats you instead.`,{like:['moru',2],lean:'m1'}]})}},
- {f:'vw-m3',when:$=>f($,'a3-land')||f($,'a3-guns'),n:'the five closed doors on Secunda',run:async $=>{await tell($,`moru: Eleven thousand people, and five doors, and everybody has a reason. I am a judge. They were very good reasons.
+ {f:'vw-m3',when:$=>f($,'a3-land')||f($,'a3-guns'),n:'the five closed doors on Secunda',run:async $=>{await tell($,`moru: Eleven thousand people, and five doors, and everybody has a reason. I am a judge. They were good reasons.
    moru: And you are walking up to them. One, two, three, four. I was counting. I was thinking, that is the small lost person who came up my steps with wet feet.`);
   await choose($,'She\'s beaming. It\'s a lot of beam.',{you:['"I learned it from you."',`moru: No, no. You are knowing it already. I am only the one who said it out *loud*.`,{like:['moru',2],lean:'p1'}],feet:['"My feet were wet."',`moru: They were *terrible*.`,{like:['moru',2]}]})}}]};
 // ---------- what they know ----------
@@ -338,7 +338,7 @@ juno:[['How do you listen to rock?',`juno: You put your head on it. No, properly
   ['What\'s Dray like to work for?',`juno: They'll send a crew down any hole, for anybody. I'll give them that. I was that crew. It's true. It's the only thing on the poster that is.
    juno: And then they'll bill you for the rope.`],['What does a union badge mean?',`juno: It means that there's a list, and you're on it, and somebody'll go down it if you don't come up.
    juno: That's all it is. It's a list with a pin on the back.`]],
-tomas:[['How does a lane work?',`tomas: You've got a very long sheet, and you want to get from one end to the other. So somebody at each end takes hold of it, and they *fold*. And you step across.
+tomas:[['How does a lane work?',`tomas: You've got a long sheet, and you want to get from one end to the other. So somebody at each end takes hold of it, and they *fold*. And you step across.
    tomas: The awkward part is that they've both got to keep holding. If one of them lets go… Well. You see.`],
   ['Why do you say sorry to machines?',`tomas: Somebody made it. It's trying. And it can't tell you when it hurts, it can only *squeak*.
    tomas: I've known people like that. One gets into the habit.`],['What\'s Earth to you?',`tomas: A postmark. When I was small it was where the lids came from. All the jars had it on. "Earth." I thought it was a lid factory.`]],
@@ -353,7 +353,7 @@ ledger:[['How many people are there in the Hyades?',`ledger: Nine million, one h
 cass:[['What\'s in the book?',`cass: The Patrol Handbook, sir. Ninth edition. There's a chapter on saluting, and there's a chapter on fires. There's one page about what to do if you're on your own, and it's been left blank for notes.
    cass: I've used both sides.`],['What do people call up about?',`cass: You'd think it'd be pirates, sir. It's mostly the time. They ask you the time. And then they say, "Are you busy?"`],['Who are the Landfall people?',`cass: They're all right, sir. Mostly. They want to vote on things. We used to share a fishing hole.
    cass: It's hard to hate somebody when you've lent them a bucket.`]],
-moru:[['Why do Orun have second names?',`moru: You are getting it when somebody is noticing. My sister is Forgets-the-Salt. She is a *surgeon*. But it is too late.`],['What do you see, when you look at us?',`moru: You are all on fire. Very small, and very bright. You are going about with your little hats on, as if nobody could tell.`],['Where does the Common Air come from?',`moru: From us. One of ours is going by, and there is a noise on the radio, and it is not even a word. And she is saying, "There is room."
+moru:[['Why do Orun have second names?',`moru: You are getting it when somebody is noticing. My sister is Forgets-the-Salt. She is a *surgeon*. But it is too late.`],['What do you see, when you look at us?',`moru: You are all on fire. Very small, and bright. You are going about with your little hats on, as if nobody could tell.`],['Where does the Common Air come from?',`moru: From us. One of ours is going by, and there is a noise on the radio, and it is not even a word. And she is saying, "There is room."
    moru: She is not asking anybody. She is in a great deal of trouble when she gets home.`]]};
 // ---------- how am I doing? ----------
 // By whatever you’re best known for. Asked again when that changes.
@@ -364,12 +364,12 @@ tomas:{'':`tomas: Do you know, I haven't decided? I've been leaving it. I find I
    tomas: I'd only say everybody's somebody's junior who went back for a hat.`,h:`tomas: You give a straight answer. I'd got out of the way of expecting one. It's like cold water. It's *marvelous*.`,w:`tomas: You're cleverer than I am. I do notice, you know. I notice about a day later.
    tomas: I'd rather be told. That's all. I'm quite good, when I'm told.`,p:`tomas: You put people first. It plays havoc with the schedule. I wouldn't change it.`,d:`tomas: You keep your word. Even when it's a perfectly awful word to have given. I admire that. I ran off, remember.`},
 neve:{'':`neve: You're all right. I've not found the catch yet. I'm still looking.`,m:`neve: You're nice to people who don't deserve it. Which is good! Because, you know. *Hello*.`,s:`neve: You're a bit scary. You do the face. You did it at a *child*.`,h:`neve: You can't lie at all, can you? It's like watching somebody try to get through a door with a ladder.`,w:`neve: You're the sneakiest person I've ever met, and I've met *me*.`,p:`neve: You'd stop for anyone. You'd stop for a *duck*. Don't ever not.`,d:`neve: You're so *proper*. "We said we would." I know we did! I was there! I was hoping that you'd forgotten!`},
-caldis:{'':`caldis: You're a mystery, my dear. I've told several people so. It's done wonders for both of us.`,m:`caldis: You forgive people. In public. While they're still *talking*. My uncle would have you stuffed.`,s:`caldis: You're a trifle severe. I say it with love, and from slightly behind the sofa.`,h:`caldis: You're honest. It's a dreadful habit. I've caught it. I told a man the truth on Tuesday, and I had to lie down.`,w:`caldis: Oh, you're *very* good. I've known ambassadors who'd weep. I should only like to think you'd stop at your friends.`,p:`caldis: You see people. One's not used to it. I keep looking round to see who's standing behind me.`,d:`caldis: You will keep on saying "duty". I was brought up by people who said it, and it always turned out to mean somebody else was cold.
+caldis:{'':`caldis: You're a mystery, my dear. I've told several people so. It's done wonders for both of us.`,m:`caldis: You forgive people. In public. While they're still *talking*. My uncle would have you stuffed.`,s:`caldis: You're a trifle severe. I say it with love, and from slightly behind the sofa.`,h:`caldis: You're honest. It's a dreadful habit. I've caught it. I told a man the truth last week, and I had to lie down.`,w:`caldis: Oh, you're *very* good. I've known ambassadors who'd weep. I should only like to think you'd stop at your friends.`,p:`caldis: You see people. One's not used to it. I keep looking round to see who's standing behind me.`,d:`caldis: You will keep on saying "duty". I was brought up by people who said it, and it always turned out to mean somebody else was cold.
    caldis: You go and stand in the cold yourself, I grant you.`},
 ledger:{'':`ledger: I have insufficient data. I say that with some hope.`,m:`ledger: You write off a great many debts. I was taught that it is bad practice. I have begun to wonder who taught them.`,s:`ledger: You are exact. I find it restful. I notice that other people do not.`,h:`ledger: What you say and what is so are the same. I check, every evening. It takes me less time than it used to.`,w:`ledger: There are gaps. I do not think that you know how many. I have been leaving them blank, in case you should wish to come back.`,p:`ledger: You do not appear to know that people can be added up. Please do not let anybody tell you.`,d:`ledger: You do what is on the page. So do I. We should both of us look up, now and then. I say it as one who did not.`},
 cass:{'':`cass: Permission to say that I don't know yet, sir?`,m:`cass: You're kind to them, sir. Even when they're shooting. I've put it in the log. I've put, "Again."`,s:`cass: You're strict, sir. I like to know where I am. I'd just… I'd say that some of them are quite *young*, sir.`,h:`cass: If you say it, then it's so, sir. I don't even write it in pencil first.`,w:`cass: I don't always follow what you're up to, sir. And then I find out, and I wish I'd been told to look surprised.`,p:`cass: You stop for people, sir. It's in the oath. I'd never seen anybody *do* it all the time.`,d:`cass: You'd have made a good Eleven, sir. I don't say that to people.`},
 moru:{'':`moru: You are still cooking. I am not lifting the lid.`,m:`moru: You are leaving the door open behind you. All the time. There is a draft. It is *lovely*.`,s:`moru: You are being fair. You are being so fair that they are standing outside in the snow, agreeing with you.
-   moru: I was that sort of judge.`,h:`moru: You are saying it to their faces. Good. They are having it to push against.`,w:`moru: You are clever. I am having a clever son. He is very lonely.`,p:`moru: You are the one with the lamp. I am seeing you from a long way off.`,d:`moru: You are standing at your post. I am knowing all about that. Listen. Sometimes the post is standing on *you*.`}};
+   moru: I was that sort of judge.`,h:`moru: You are saying it to their faces. Good. They are having it to push against.`,w:`moru: You are clever. I am having a clever son. He is lonely.`,p:`moru: You are the one with the lamp. I am seeing you from a long way off.`,d:`moru: You are standing at your post. I am knowing all about that. Listen. Sometimes the post is standing on *you*.`}};
 // ---------- sitting down ----------
 const past=($,w)=>PAST[w].find((c,i)=>!f($,`pa-${w}-${i}`)&&(!c.when||c.when($))&&rank($.S.likes?.[w]||0,w)>=NEED[i]);
 const fresh=($,w)=>($.S.told||={})[w]!==($.S.homes||0);
@@ -389,17 +389,16 @@ export async function table_($){const l=WHO.filter(w=>aboard($,w));const news=w=
 export const SUPPER={
  pp:async $=>{await tell($,`Tomas has made a pie. There's a chandelier on the table, a small one, and nobody's saying where it came from.`,f($,'pp-cover')?`neve: I'm only saying that I'd want to know.
    juno: So would I.
-   caldis!: Would you? At dinner? In front of the soup? I've been told a number of true things in my life, and I'd have given almost anything to have had them on the Tuesday instead.
+   caldis!: Would you? At dinner? In front of the soup? I've been told a number of true things in my life, and I'd have given almost anything to have had them the day before instead.
    tomas: They'll find out, my dear chap. That's the trouble with it. It'll be somebody's nephew.
    juno: And they'll remember who stood on that stage, and smiled.`:`caldis!: I'm only saying that nineteen people got into a boat, and that they'd have been asleep if nobody had told them.
    juno: And four thousand would've gone into the lane, asleep.
    caldis!: Yes. I can do the sum. I've been to a great many funerals where somebody had done the sum.
    neve: I'd have wanted to know.
    tomas: So did they, my dear. They'd got people on Pell. They knew, and they went.`,`They're all looking at the same place, and it's you.`);
-  await choose($,'It\'s a very good pie, for a pie with nothing in it.',{ours:['"It was their ship. It wasn\'t up to me what they got to know."',f($,'pp-cover')?`juno: Then why did it stay up to you?
+  await choose($,'It\'s a good pie, for a pie with nothing in it.',{ours:['"It was their ship. It wasn\'t up to me what they got to know."',f($,'pp-cover')?`juno: Then why did it stay up to you?
      Neve passes you the gravy. You think it's meant kindly.`:`juno: There you are, then.
-     caldis!: I *do* see that. I'd simply like it noted that I was very frightened.
-     tomas: It's noted. Have some more crust.`,{lean:'h2',like:['tomas',1]}],hurt:['"I was thinking about who\'d get hurt. That\'s all I was thinking about."',`neve: Yeah. I saw your face.
+     caldis!: I *do* see that. I'd simply like it noted that I was frightened.`,{lean:'h2',like:['tomas',1]}],hurt:['"I was thinking about who\'d get hurt. That\'s all I was thinking about."',`neve: Yeah. I saw your face.
      tomas: One can do worse. I've sat in meetings where nobody thought about it at all.`,{lean:'p2',like:['neve',1]}],works:['"I did what would work."',`caldis!: Ha! Yes.
      juno: You'll tell us, though. When it's us.
      She goes on looking at you for a bit, and then she eats her pie.`,{lean:'w2',like:['caldis',1]}]})},
@@ -407,10 +406,10 @@ export const SUPPER={
    ledger!: The rain fell upon all of them. It fell upon the man who had been stealing the water. I looked. He was as wet as anybody.
    juno: Well, he shouldn't have been.
    tomas: How would you have arranged it, exactly?
-   juno: I'd have had him stand somewhere else.`,f($,'om-off')?`tomas: Nobody owns it, now. That's what bothers me, just a little. It could rain too much. It could rain on a Tuesday, when they've got the hay out.
+   juno: I'd have had him stand somewhere else.`,f($,'om-off')?`tomas: Nobody owns it, now. That's what bothers me, just a little. It could rain too much. It could rain in June, when they've got the hay out.
      neve: That's what rain *is*, Tomas.`:f($,'om-farm')?`neve: They'll fall out about it. The farmers. They'll have a meeting, and somebody'll have the key, and somebody'll want it.
      tomas: Yes. But they'll be falling out with somebody that they know.`:`juno: I still say you left the fox with the chickens.
-     tomas: He's a very *small* fox.
+     tomas: He's a *small* fox.
      neve: He's called Corin. He asked me what beans like to be called.`,`ledger!: I should like to ask a question. When I wrote the audit, I was asked for the cheapest option. Nobody asked me for the best one. If they had, I would have had to say I did not know. What ought I to have said?`);
   await choose($,'He really does want to know. He\'s got the pencil out.',{ask:['"You could have asked who\'d be thirsty."',`ledger!: That was not on the form.
      juno: No. It never is.
@@ -424,8 +423,7 @@ export const SUPPER={
    juno: You did notice. You told me they had too many curtains.`,`cass!: I ought to have noticed. I was up there for two years, with a telescope. I used to look at the lamps. I'd think, "They're having a nice time."`,f($,'tn-own')?`tomas: And now they owe nobody anything. It's magnificent. I do hope they've got enough oats.`:f($,'tn-trade')?`tomas: And we asked them for help! I thought that Una was going to *burst*. I've never seen anybody so pleased to be put to trouble.`:`tomas: And they've signed something. I'm never quite easy when people have signed something. But they did it with the lamps on.`);
   await choose($,'Cass has stopped eating. He\'s lined up all of the bones.',{call:['"If somebody\'s in trouble, they\'d better say so. On this ship. That\'s an order."',`cass!: Yes, sir.
      cass!: …I don't like herring, sir.
-     Nobody breathes. Then Neve reaches over, and takes it off his plate.
-     neve: Me neither. I'm just really hungry.`,{lean:'h2',like:['cass',2]}],look:['"We\'ll look harder. Next time it\'s lit up like a birthday, we go and check the kitchen."',`juno: That's going on the wall.
+     Nobody breathes. Then Neve reaches over, and takes it off his plate.`,{lean:'h2',like:['cass',2]}],look:['"We\'ll look harder. Next time it\'s lit up like a birthday, we go and check the kitchen."',`juno: That's going on the wall.
      It's got a fish on it.`,{lean:'p2',like:['juno',2]}],proud:['"Let them have been proud. It was all that they\'d got left."',`tomas: Yes. I think I'd have wanted that.
      cass!: So would they, sir. They'd have died of it.
      cass!: They *did*, a bit.`,{lean:'m2',like:['tomas',1]}]})},
@@ -439,8 +437,7 @@ export const SUPPER={
    juno: What do we tell people? When we get to Secunda. They'll ask us. They'll say, "What do we do now?"`);
   await choose($,'It\'s gone quiet all the way down the table.',{open:['"We tell them that there\'s a bell, and it still gets rung."',`moru!: Hah!
      All of the spoons jump. Two hundred bells say something about it.
-     cass!: If somebody calls, sir.
-     neve: Somebody answers. I *know*, Cass.`,{lean:'d2',like:['cass',2]}],each:['"We tell them that they\'ve got each other. It\'s what we\'ve been doing."',`juno: It's not much of a speech.
+     cass!: If somebody calls, sir.`,{lean:'d2',like:['cass',2]}],each:['"We tell them that they\'ve got each other. It\'s what we\'ve been doing."',`juno: It's not much of a speech.
      There's a prince washing up. There's an audit machine, with a napkin.
      juno: No. All right. It'll do.`,{lean:'p2',like:['juno',2]}],truth:['"We tell them the truth. We don\'t know."',`ledger!: Good.
      tomas: *Good*. Yes. I'd follow that. I'd follow somebody who said that nearly anywhere.`,{lean:'h2',like:['ledger',2]}]})}};
@@ -466,6 +463,6 @@ async function stowaway($){await tell($,`There's a noise in the hold. It's comin
     cat:['"It\'s a cat. It can have its own opinion."',`caldis!: At last. A person of rank.`,{lean:'h1'}]});
   $.set('cat-'+a.id,'cat-in');await tell($,`moru!: It has eaten already. It has eaten your supper, Captain.`);await $.ui.refresh?.()}
 const purr=async $=>{const n=called($),N=n[0].toUpperCase()+n.slice(1);$.ui.pet?.(13.6,8.7);await tell($,$.next('catx',[`You scratch behind an ear. It turns its head round, so that you can do the other one.`,
-   `${N}'s asleep on the warm bit of the deck, over the coolant line. Somebody's put a folded blanket under there. It's got very neat corners. You think you know whose.`,aboard($,'ledger')?`ledger!: I have been told that I am comfortable. It was not said in words. I was sat on, for three hours and nine minutes. I did not like to move.`:`It's brought you something. It's a bolt.`,
+   `${N}'s asleep on the warm bit of the deck, over the coolant line. Somebody's put a folded blanket under there. It's got neat corners. You think you know whose.`,aboard($,'ledger')?`ledger!: I have been told that I am comfortable. It was not said in words. I was sat on, for three hours and nine minutes. I did not like to move.`:`It's brought you something. It's a bolt.`,
    `${N} looks at the airlock, and then at you.`,aboard($,'caldis')?`caldis!: I had a cat, at the palace. She had her own footman. I once saw her dismiss him.`:`After a minute there's something warm against your leg. It isn't looking at you. It just happened to be going that way.`]))};
 export const spots=($,p)=>{if(!f($,'act2'))return;if(supper($))p('supper',9,6,'Supper, and an argument',eat);p('sitdown',11,5,'A bench, and a pot of tea',table_);if(!f($,'cat-in')){if([...THREE].some(k=>over($.S,k)))p('stowaway',18,9,'Something\'s moving, in the potatoes',stowaway)}else p('shipcat',14,8,curl(called($)[0].toUpperCase()+called($).slice(1)+', on patrol'),purr)};

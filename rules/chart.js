@@ -16,8 +16,8 @@ const STAY={pp:`juno!: Leave? With four thousand people on her, and that going o
   tn:`juno!: There are people down there with a rope in their hands. We'll go when they've put it down.`,br:`juno!: They're counting on us being there when it gets dark. The other one'll keep.`};
 // ---------- what the chart says ----------
 const NOTE={pp:['Ilya Marsh has sent you two tickets. He knows where one part of the letter is.','A liner that never docks. Four thousand people, and a fountain.'],
-  om:['A farmers’ band, very faint. Somebody’s reading out names.','Farms in the light, and the forest underneath them.'],
-  tn:['Somebody’s calling, very correctly, on an old patrol band.','Ice. Six hundred people, and a lamp in every window.'],
+  om:['A farmers’ band, faint. Somebody’s reading out names.','Farms in the light, and the forest underneath them.'],
+  tn:['Somebody’s calling, correctly, on an old patrol band.','Ice. Six hundred people, and a lamp in every window.'],
   br:['There’s a bell on the radio, every hour. It’s been ringing for two hundred years.','A hospital on a rock. They take anybody.'],
   ac:['The Resident has page two. Once you leave for Secunda, there’s no coming back to the others.','']};
 const own=k=>Object.keys({...({pp:P.TITLES,om:O.TITLES}[k]||{}),...({pp:L,om:O2,tn:T,br:B}[k]?.titles||{})});
@@ -43,7 +43,7 @@ const BEGIN={pp:async $=>{$.goal('Take the tender across to the Perpetua. Ilya M
 // Somewhere’s finished. If that’s the last of the three, Ledger has something to show you.
 export async function finish($,k,list,card){const S=$.S;$.set(MAP[k].over);S.port=k;if(doneOf(S)===3&&!f($,'four')){$.set('four');await four($)}$.goal(chartGoal(S));
   const n=parts(S);await $.ui.end?.(list,{...card,note:k==='br'?'Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first.':n===4?'That’s all four. The next place is on the chart.':'The chart’s in the cockpit. You can go on to somewhere new, and you can always come back.'})}
-async function four($){await tell($,`ledger!: Four parts. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is a very old one: monks used it.
+async function four($){await tell($,`ledger!: Four parts. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is an old one: monks used it.
     tomas!: Monks?
     ledger!: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
     juno!: That's Brendan's Rest. That's the hospice. They take anybody.`)}

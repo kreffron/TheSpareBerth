@@ -16,7 +16,7 @@ const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There'
 L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['baggage',28,4,'A fort, made out of trunks'],who:[['fairw',31,4,-1.5]],text:'Six people have stopped answering the door. The first was a colonel, who\'d built a fort. It was from her sister.',run:async $=>{await bag($);
   await tell($,`The first one's for a Colonel A. She's in the corner of the Baggage Hold. She's built a wall out of hatboxes, and she's got a rifle through the gap where the handle goes.
    fairw: That's far enough! I know a writ when I see one! I've had thirty!
-   Two very large porters step out from behind a wardrobe.`);
+   Two large porters step out from behind a wardrobe.`);
   const a=await choose($,'It isn\'t a writ. It\'s a small blue envelope, and it smells of lavender.',{smell:['"It smells of lavender, Colonel."','',{skill:'persuasion',dc:lv($,13),win:`The rifle goes down by about an inch.
      fairw: …Say that again.
      fairw: Stand down, boys. Go and have a sandwich.`,lose:`fairw: That's what they all smell of! It's a trick!`}],throw_:['Throw it over the wall, and duck.','',{skill:'sleight',dc:lv($,12),win:`It goes over the top like a paper dart. There's the noise of somebody putting on her glasses.
@@ -40,7 +40,7 @@ O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lan
    read:['Read it out, loudly.','',{skill:'persuasion',dc:lv($,14),win:`"Dear whoever. I had to let them go when the Kennel shut. The big one doesn't like thunder. If you put a coat over him, he'll think that it's stopped."
      It's thundering now, a bit, over the hills. She takes off her coat.`,lose:`You get as far as "Kennel."`}],
    no:['"I\'m only the postman."',`olwen: That's what the last one said!`]});
-  if(!a.ok)await battle($,[['handler',17,5,'Big Olwen','raider-f'],['hound',14,6,'Gerald'],['hound',16,10,'Other Gerald'],['hound',19,5,'Susan'],['hound',12,8,'The Small One']],{scale:.9,goal:{type:"leader",text:"Put Olwen down, and the dogs will want to know what’s for supper."}},`You wake up with something very heavy lying on your legs. It's breathing on you.
+  if(!a.ok)await battle($,[['handler',17,5,'Big Olwen','raider-f'],['hound',14,6,'Gerald'],['hound',16,10,'Other Gerald'],['hound',19,5,'Susan'],['hound',12,8,'The Small One']],{scale:.9,goal:{type:"leader",text:"Put Olwen down, and the dogs will want to know what’s for supper."}},`You wake up with something heavy lying on your legs. It's breathing on you.
      olwen: He's sorry. They're all sorry. Say that you're sorry, Gerald.`);
   await tell($,`She has to have it read to her. She only holds it out, a bit sideways.
    It's from a boy. He used to do the feeding. He wants to know if the small one ever got big.
@@ -48,11 +48,11 @@ O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lan
    olwen: Would you write it down for me? If I say it? I've got ever such a lot to say.
    There's a sash in the envelope as well. She says it won't go round her, and it might go round you.`);$.like('tomas',1);
   $.pay(80+$.S.level*8);$.gain('leech2');$.loot('w.sash');await after($,count($)-1||2)}}]);
-T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['strand',16,14,'A tent, a very long way from the others'],who:[['quell',17,12,0]],text:'Professor Quell went out on the ice because nobody would print his paper. They\'d printed it fourteen years ago.',run:async $=>{await bag($);
+T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['strand',16,14,'A tent, a long way from the others'],who:[['quell',17,12,0]],text:'Professor Quell went out on the ice because nobody would print his paper. They\'d printed it fourteen years ago.',run:async $=>{await bag($);
   await tell($,`There's a tent on the ice, a good half a mile from anybody. It's got a stovepipe, and a nameplate. The nameplate says OUT.
    quell: There's nobody here!
    There's a harpoon in the snow, by your foot.
-   quell: If it's from the Faculty, I've died! It was very sudden!`);
+   quell: If it's from the Faculty, I've died! It was sudden!`);
   const a=await choose($,'It\'s from the Faculty. It\'s got a crest on it, and three owls.',{lie:['"It\'s from a fan."','',{skill:'deception',dc:lv($,14),win:`quell: A what?
      The tent flap opens. He's got a beard like a hedge in winter, and he's trying to do his hair.`,lose:`quell: I haven't got any fans! I've looked!`}],
    ice:['"Is it true, what you said about the ice?"','',{skill:'science',dc:lv($,13),win:`quell: …That it's singing? That it isn't cracking, it's singing, it does it in fifths, and if you'd only sit still for— Who are you? Come in! Come in, you're letting the cold out!`,lose:`quell: *Which* thing? I said four hundred things! They laughed at all of them!`}],
@@ -65,7 +65,7 @@ T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['stra
    quell: Well, he says. I've got a bit to add.`);
   $.pay(100+$.S.level*8);$.gain('glass2');$.loot('harpoon.3~cold');await tell($,`He says you'd better have the harpoon. He's going to need both hands, for the owls.`);await after($,count($)-1)}}]);
 B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['causeway',10,7,'A lady pirate, looking tired'],who:[['hogg',12,5,-1.2]],text:'Captain Hogg\'s been running for twenty-two years. She owed a library four marks.',run:async $=>{await bag($);
-  await tell($,`She's sitting on an anchor, with her boots off. She's got a very fine hat, and her crew are round the back of the rocks, breathing.
+  await tell($,`She's sitting on an anchor, with her boots off. She's got a fine hat, and her crew are round the back of the rocks, breathing.
    hogg: I know who you are. You're the Law. You've got that walk.
    hogg: Twenty-two years, you've been after me. Thirty ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
    It's quite a thin envelope. It's got a window in it.`);
@@ -74,7 +74,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    creep:['Let Neve have a look at what\'s behind the rocks.','',{skill:'stealth',dc:lv($,13),win:`neve!: There's six. They've got all the guns in one pile, to keep them dry. …They had.
      hogg: …You know, I'm nearly grateful.`,lose:`neve: They're not all asleep! They're not any of them asleep!`}],
    law:['"I\'m not the Law. I\'m the post."',`hogg: Nobody's this keen on the post!`]});
-  if(!a.ok)await battle($,[['fencer',12,5,'Captain Merrily Hogg','landfall-f'],['cutthroat',14,6,'Pirate, with a cold'],['thief',9,5,'Pirate, new'],['binder',15,4,'Pirate with a net'],['lobber',13,8,'Pirate, very keen'],['raider',10,4,'Pirate’s mate']].map(e=>e[0]==='thief'?['raider',...e.slice(1)]:e),{scale:.9,goal:{type:"leader",text:"Put the captain down, and it isn’t a ship, it’s only some people."}},`hogg: Up you get. That's it. I'll tell you what, that was the best one we've had in years. Will you be all right?`);
+  if(!a.ok)await battle($,[['fencer',12,5,'Captain Merrily Hogg','landfall-f'],['cutthroat',14,6,'Pirate, with a cold'],['thief',9,5,'Pirate, new'],['binder',15,4,'Pirate with a net'],['lobber',13,8,'Pirate, keen'],['raider',10,4,'Pirate’s mate']].map(e=>e[0]==='thief'?['raider',...e.slice(1)]:e),{scale:.9,goal:{type:"leader",text:"Put the captain down, and it isn’t a ship, it’s only some people."}},`hogg: Up you get. That's it. I'll tell you what, that was the best one we've had in years. Will you be all right?`);
   await tell($,`She reads it. She starts to laugh, and it goes on for some time, and at the end of it she's crying, and one of the pirates has to hold the hat.
    hogg: Four marks. Four marks. I thought it was for the *Dauphine!* I sank the *Dauphine!*
    hogg: They don't even mention the Dauphine!
@@ -85,12 +85,12 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
      hogg: I only wanted to know how it ended.`,{like:['ledger',2],lean:'h1'}]});if(f($,'wl-paid'))$.pay(-4);
   $.pay(150+$.S.level*9);$.loot('w.tricorne');await after($,count($)-1)}}]);
 S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',at:['long',25,11,'An office, with the blinds down'],who:[['pym',27,9,-1]],text:'Mr. Pym hadn\'t opened his mail for seven years. He\'d been sure it was all complaints.',run:async $=>{await bag($);
-  await tell($,`There's a desk at the end of the Long Mile, behind some very tall plants. It's got a sign that says NO.
+  await tell($,`There's a desk at the end of the Long Mile, behind some tall plants. It's got a sign that says NO.
    Behind the desk there's a hill. It's envelopes.
    pym: Put it with the others. Don't tell me who it's from. I approve things. I approved the water. Do you know what people write to a man who approves the water?
    There's a small light on the desk. It's going red.`);
-  const a=await choose($,'You can hear boots.',{open:['Take one off the hill, and open it yourself.','',{skill:'insight',dc:lv($,14),win:`"Dear Mr. Pym. It came on Tuesday. It was hot. I had a bath. I had another bath. My husband says I've got to stop writing to you, but I thought you'd want to know."`,lose:`You've picked the wrong one. It's from a man who wanted it colder.`}],
-   list:['"Mr. Pym. How many of these have you read?"','',{skill:'intimidation',dc:lv($,13),win:`pym: …One. The first one. It was from my mother.
+  const a=await choose($,'You can hear boots.',{open:['Take one off the hill, and open it yourself.','',{skill:'insight',dc:lv($,14),win:`"Dear Mr. Pym. It came. It was hot. I had a bath. I had another bath. My husband says I've got to stop writing to you, but I thought you'd want to know."`,lose:`You've picked the wrong one. It's from a man who wanted it colder.`}],
+   list:['"Mr. Pym. How many of these have you read?"','',{skill:'intimidation',dc:lv($,13),win:`pym: One. The first one. It was from my mother.
      He turns the little light off.`,lose:`pym: Guards! It's talking to me!`}],
    leave:['Put it on the hill.',`The hill falls over. It falls over on the alarm.`]});
   if(!a.ok)await battle($,[['bulwark',24,8,'Office Guard with a filing cabinet'],['loader',28,7,'The Shredder'],['trooper',23,6,'Office Guard 1'],['mender',30,8,'Occupational Health'],['tender',29,5,'Repairs'],['gunner',22,9,'Office Guard 2']],{scale:.88,goal:{type:"alarm",who_:"Office Guard 1",text:"One of them’s going to pull the fire alarm. Stop him."}},`Somebody's been fanning you with an envelope.
@@ -101,18 +101,18 @@ S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',
    ledger: I make it fourteen. I looked for more.
    He takes the sign off his desk. He turns it over. It says YES? on the back, in the same paint. He says that it was always meant to be that way up.`);
   $.pay(200+$.S.level*10);$.gain('spring2');$.loot('inkwell');await after($,count($)-1)}}]);
-C.side('letters6','Dead Letters: The Ninth Postman',$=>f($,'ci-winnie')&&['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length>1,[{f:'wl-6',at:['river',22,6,'A hut under the bridge, with a mail slot'],who:[['ninth2',24,5,-1.2]],text:'The last one was for a postman. He\'d been carrying it himself for nineteen years.',run:async $=>{await bag($);
+C.side('letters6','Dead Letters: The Ninth Postman',$=>f($,'ci-winnie')&&['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length>1,[{f:'wl-6',at:['river',22,6,'A hut under the bridge, with a mail slot'],who:[['ninth2',24,5,-1.2]],text:'The last one was for a postman. He\'d been carrying it himself for eighteen years.',run:async $=>{await bag($);
   await tell($,`The last one hasn't got a name on it. It's only got a drawing of a bridge.
    There's a hut under the bridge. It's got a mail slot. There's a gun in it.
    ninth2: We don't want any!
    ninth2: I was one of you! I know how you are! It starts with one! It starts with "Would you mind," and then you're sixty, and you've got no knees!`);
   const a=await choose($,'Nine postmen went out. This is the ninth.',{cap:['Take your hat off. Say, "I\'ve got one I can\'t read the address on."','',{skill:'insight',dc:lv($,13),win:`The gun comes back in, a bit at a time.
-     ninth2: …Hold it up to the light. No. Sideways. Who taught you?`,lose:`ninth2: That's the oldest one in the book! I wrote the book!`,like:['cass',1]}],
+     ninth2: Hold it up to the light. No. Sideways. Who taught you?`,lose:`ninth2: That's the oldest one in the book! I wrote the book!`,like:['cass',1]}],
    turn:['"All right. We\'ll come back tomorrow. And the day after."','',{skill:'persuasion',dc:lv($,14),win:`ninth2: …You would, too. You've got the look.`,lose:`ninth2: You'll come back with more of you!`}],
    slot:['Put it through the slot.',`The gun goes off. You don't think he meant it to.`]});
   if(!a.ok)await battle($,[['pylon',21,5,'Sorting Machine'],['roller',25,6,'Parcel Trolley 1'],['roller',19,7,'Parcel Trolley 2'],['binder',24,8,'String Machine'],['gnats',22,8,'Stamps'],['damper',18,5,'Franking Machine'],['loader',26,8,'The Big Sorter']],{scale:.9},`ninth2: They're only meant to do parcels! Oh, Lord. Here. Drink this. I'm so sorry. I'll switch them off. I'll switch them all off.`);
   await tell($,`There's another envelope inside.
-   ninth2: That's mine. I mean I was carrying it. Nineteen years ago. It came off the last boat in, and it was the bottom one in the bag, and I couldn't find the street. I looked for a year. I handed it in, and I handed in my cap, and I said, I'm no good at this.
+   ninth2: That's mine. I mean I was carrying it. Eighteen years ago. It came off the last boat in, and it was the bottom one in the bag, and I couldn't find the street. I looked for a year. I handed it in, and I handed in my cap, and I said, I'm no good at this.
    ninth2: It says on the front. Somebody's looked it up. They've changed the name. The street was there the whole time.
    juno: Where is it?
    The bridge has a sign on it. You can only see half of it, for the rust.

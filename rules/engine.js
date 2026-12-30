@@ -115,15 +115,17 @@ export function hitChance(s,a,t,w,from=a){w=loaded(a,w);const{adv,cov,high,aid,a
 
 // What one of them would do to somebody stood there, on average: the best thing it's got, all its attacks
 export function threat(s,f,u,p){if(f.cond.held||f.down||f.dead)return 0;let r=0;const at_={...u,x:p.x,y:p.y};for(const w of f.weapons){const d=dist(f,p),e=w.melee?(d<=f.speed+(w.reach||1)?.65*(avg(w.dice)+w.bonus):0):d<=w.range[1]&&sees(s,f,p)?hitChance(s,f,at_,w)*(avg(w.dice)+w.bonus):0;if(e*f.attacks>r)r=e*f.attacks}return r}
+// Whoever's still looking after them (cover.js)
+export const minders=(s,t)=>t.linked?s.units.filter(u=>t.linked.includes(u.id)&&!u.dead&&!u.down):[];
 export function damage(s,t,n,type,src){ // returns HP lost
-  if(n<=0||t.dead)return 0;if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
+  if(n<=0||t.dead)return 0;if(t.linked&&minders(s,t).length){n=Math.max(1,n>>1);say(s,'note',{u:t,text:'Covered'})}if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
   const ms=type==='shock'?2:type==='kinetic'?.5:1;
   if(t.sp>0){const toShield=Math.floor(n*ms);if(toShield<=t.sp){t.sp=Math.max(0,t.sp-Math.max(1,toShield));say(s,'hurt',{u:t,lost:0,shield:sp0-t.sp,hp:t.hp,sp:t.sp});return 0}n-=Math.ceil(t.sp/ms);t.sp=0}
   if(type==='shock')n=t.machine?n*2:Math.floor(n/2);
   if(t.down){t.fails++;if(t.fails>=3)t.dead=true;say(s,'fails',{u:t,fails:t.fails,dead:t.dead});return 0}
   const lost=Math.min(n,t.hp);t.stats.taken+=lost;t.hp-=n;if(t.hp<=0&&t.cond.pact){t.hp=1;say(s,'note',{u:t,text:'Not one step'})}if(t.hp<=0&&t.unbreakable){t.unbreakable--;t.hp=1;say(s,'note',{u:t,text:'Unbreakable'})}if(src)src.stats.dmg+=lost;say(s,'hurt',{u:t,lost,shield:sp0-t.sp,hp:Math.max(0,t.hp),sp:t.sp});
   if(t.sustain&&n>0&&t.hp>0){const dc=Math.max(10,Math.floor(n/2));if(d20(s.r)+(t.saves.con)<dc)endSustain(s,t)}
-  if(t.hp<=0){t.hp=0;endSustain(s,t);t.cond={};if(t.side==='hero'){t.down=true;t.fails=0;t.succ=0;t.stats.downs++}else t.dead=true;say(s,'drop',{u:t,dead:t.dead});if(t.dead)dying(s,t);
+  if(t.hp<=0){t.hp=0;endSustain(s,t);t.cond={};if(t.side==='hero'){t.down=true;t.fails=0;t.succ=0;t.stats.downs++}else t.dead=true;say(s,'drop',{u:t,dead:t.dead});if(t.dead)for(const u of s.units)if(u.linked?.includes(t.id)&&!u.dead&&!minders(s,u).length){u.sp=0;say(s,'note',{u,text:'Nobody’s covering them now'})}if(t.dead)dying(s,t);
     if(t.down){const h=s.units.find(v=>v!==t&&v.side===t.side&&v.t?.notoday&&!v.down&&!v.dead&&!v.cond.held&&dist(v,t)<=4);if(h){h.t.notoday=0;say(s,'note',{u:h,text:'Not today!'});heal(t,2*h.level,s)}}}
   return lost}
 export function heal(t,n,s){if(t.dead)return;const was=t.down;if(was){t.down=false;t.fails=t.succ=0;t.cond.prone=true;if(s?.map&&occupied(s,t.x,t.y,t))aside(s,t)}const h0=t.hp;t.hp=Math.min(t.hpMax,t.hp+n);if(s)say(s,'heal',{u:t,n:t.hp-h0,hp:t.hp,up:was})}

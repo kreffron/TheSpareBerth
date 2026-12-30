@@ -221,9 +221,6 @@ s1|“Rask had one thing right.
 h1|“You ought to know who did it.”
 d1|“You’re relieved, Sergeant. We’ve got the watch.”
 m1|“Yes. I think she did.”
-h3|“Tell them what it is. And tell them what
-d1|“It’s your saint, Mother. You’ll know.”
-m1|Look at Brother Cuddy. He’s bursting.
 d1|“Nobody’s refused air, water or a berth.
 h1|“She’s right about the sums.”
 h2|“You should tell him. Today.”
@@ -297,7 +294,6 @@ h1|Put it back exactly where it was.
 w1|Take it. It might matter.
 w1|What’s it worth to you? (30 marks)
 p2|Take mine. I
-p1|Take off your hat.
 m1|Load them with nothing.
 w1|Load them with rice.
 w1|“She’ll need a test, surely?
@@ -382,7 +378,7 @@ export const apart=(S,c)=>{const v=S.soul;return!!v&&!!VALUES[c]&&!S.flags?.has(
 export const cool=(S,c)=>!!S.soul?.cool?.[c];
 // What they mutter as you walk away: [what they can’t stand, what they like]
 const BARK={
-  juno:[[['juno','I wouldn’t have done that.'],['juno','Clever. I never did trust clever.'],['juno','I’m not saying anything. I’m only walking.']],[['juno','Good.'],['juno','That’s what I’d have done. I’d have been ruder.'],['juno','…All right. I’ll carry your bag.']]],
+  juno:[[['juno','I wouldn’t have done that.'],['juno','Clever. I never did trust clever.'],['juno','I’m not saying anything. I’m only walking.']],[['juno','Good.'],['juno','That’s what I’d have done. I’d have been ruder.'],['juno','All right. I’ll carry your bag.']]],
   tomas:[[['tomas','I do wish you hadn’t had to do that.'],['tomas','Oh, dear. I’ll put the kettle on, shall I?'],['tomas','I expect you had a reason. I’d like to hear it, some time.']],[['tomas','That was kindly done.'],['tomas','I’m going to write that one down.'],['tomas','I’d quite forgotten that people could just say it.']]],
   neve:[[['neve','That’s what the rules are for? Making somebody feel like that?'],['neve','You sounded like a form.'],['neve','I’m not cross. I’m walking over here, that’s all.']],[['neve','Did you see their face?'],['neve','That’s going in the top five. Definitely the top five.'],['neve','I’d have gone in through the roof. But that was good.']]],
   caldis:[[['caldis','You sounded exactly like my uncle. He’s a statue now. It suited him.'],['caldis','How very upright of us.'],['caldis','I shall need a drink, and somebody less correct to have it with.']],[['caldis','Oh, that was beautifully done.'],['caldis','I have known dukes who couldn’t have managed that.'],['caldis','Do it again. I wasn’t watching your hands.']]],
@@ -410,7 +406,7 @@ const HEARD={
   stair:{m:'“Is that the one who forgives people?” says somebody in a bed. “Send them over. I’ve got a list.”',s:'“That’s the captain,” says a small boy. “They made a pirate cry.”',h:'“You can ask that one if you’re dying,” says an old lady. “They’ll say.”',w:'Brother Cuddy has hidden the biscuits. He’s hidden them where you’d find them.',p:'“That’s them,” says somebody. “That’s them that sat up.”',d:'“They’ve got the watch,” somebody says. You can hear a whole ward turn over and go to sleep.'},
   long:{m:'“They’re the one who lets people off,” somebody says. A man with a bag that isn’t his puts it down, and goes a bit pink.',s:'The queue’s got a lot straighter.',h:'“Ask *them* if there’s any air. They’ll tell us.” Forty people turn round.',w:'“Never play cards with that one,” says a guard. “My cousin did. He works on a farm now. He’s never been happier.”',p:'A little girl’s waving at you. Then her mother is. Then it’s most of the street.',d:'Somebody salutes. They haven’t got a uniform on. They’ve got a mop.'},
   union:{m:'It’s got here first. “Are you the ones who don’t shoot?” says a boy in a baseball hat. “Cool.”',s:'“They look tough,” somebody says. “Good. We could use tough.”',h:'“My cousin at the harbor says you don’t sugarcoat it.” She takes her hat off. “So. How bad?”',w:'“Heard you’re slippery,” says a cabdriver. In Chicago, it’s a compliment.',p:'“Sit, sit,” says somebody. “You’re the ones that eat with people.”',d:'“They came all this way to answer a letter,” somebody’s saying. “A letter! Who does that?”'}};
-const TURN={m:'“That’s not the one that I heard about,” somebody says. “The one that I heard about wasn’t nice.”',s:'“I thought you said they were soft,” somebody whispers. “They were,” somebody else whispers.',h:'“They’ve stopped fibbing,” somebody says. “I know. It’s very unsettling.”',w:'“I’d have sworn that one couldn’t lie,” somebody says. “I’d have sworn it on my mother.”',p:'“They used to be all rules,” somebody’s saying. “Now they’re all soup.”',d:'“Used to be that you could talk that one round,” somebody says. “I’d not try it today.”'};
+const TURN={m:'“That’s not the one that I heard about,” somebody says. “The one that I heard about wasn’t nice.”',s:'“I thought you said they were soft,” somebody whispers. “They were,” somebody else whispers.',h:'“They’ve stopped fibbing,” somebody says. “I know. It’s unsettling.”',w:'“I’d have sworn that one couldn’t lie,” somebody says. “I’d have sworn it on my mother.”',p:'“They used to be all rules,” somebody’s saying. “Now they’re all soup.”',d:'“Used to be that you could talk that one round,” somebody says. “I’d not try it today.”'};
 export function overheard($,place){const v=of_($),t=top($,KNOWN);if(!t)return null;const was=v.was;v.was=t;if(was&&was!==t&&(v.turned||'')!==t){v.turned=t;return TURN[t]}const h=HEARD[place];if(!h)return null;(v.heard||=[]);if(v.heard.includes(place))return null;v.heard.push(place);return h[t]}
 
 // For the character page: what being known for it does, in talk and in a fight
@@ -419,7 +415,7 @@ export const EFFECT={m:'Persuasion comes easier, and threats come harder. In a f
 // ---------- what it does in a fight ----------
 // Only people have heard of you. Machines haven’t, and nor has anything in the dark.
 const NERVE={
-  m:['They’ve heard you take prisoners. The last one standing won’t fight to the end.','“You can stop whenever you like,” you tell them. One or two of them are thinking about it.','They know there’ll be a blanket afterward. It’s very hard to be brave about a blanket.'],
+  m:['They’ve heard you take prisoners. The last one standing won’t fight to the end.','“You can stop whenever you like,” you tell them. One or two of them are thinking about it.','They know there’ll be a blanket afterward. It’s hard to be brave about a blanket.'],
   s:['One of them has heard of you. He’s remembered something that he left on the stove.','You look at them. There’s one fewer than there was.','Somebody at the back says, “Not them,” and there’s the sound of boots, going away.'],
   h:['You’ve told them what’s going to happen. They know you don’t say it unless it’s so. Their hands aren’t steady.','They believe you. You can see them wishing that they didn’t.','“They always say,” one of them’s muttering, “and then it always does.”'],
   w:['They’re all watching the wrong door. You go first.','Somebody told them you’d be coming by the stairs. It was you.','They’re so sure it’s a trick that nobody wants to move first.'],

@@ -6,7 +6,7 @@ const late=$=>$.has('dockdone'),any=()=>true;
 const ABOUT=[
   ['town',late,'corley',25,32,1.2,'fixing',[
     `corley: Mind the chain. It's the only one on this moon, and it knows it.`,
-    `corley: Forty bicycles on Inari. I've mended all of them. I've mended one of them twenty-six times, and it's mine.`,
+    `corley: Thirty bicycles on Inari. I've mended all of them. I've mended one of them twenty-six times, and it's mine.`,
     `corley: Kids ask me how far you could ride, if there wasn't a dome. I say, about ten seconds.`]],
   ['town',late,'berit',51,21,0,'folded',[
     `berit: Hot water's on the hour. It's on *an* hour. I don't always know which.`,
@@ -14,7 +14,7 @@ const ABOUT=[
     `berit: Somebody left a tooth in here. A gold one. I've put it on the shelf, and it's going to be interesting to see who smiles at me.`]],
   ['town',late,'quaye',32,41,0,'behind',[
     `quaye: We've one map of Earth. It's got a coffee ring on it, round about Portugal. The little ones think it's a sea.
-     quaye: I've stopped putting them right. It's a very good sea.`,
+     quaye: I've stopped putting them right. It's a good sea.`,
     `quaye: Twenty-three on the register, and twelve on a good day. The rest are asleep. They're on nights with their mothers.`,
     $=>$.has('imani-known')?`quaye: Imani Abara reads two years ahead, and bites. I've written home about both.`:`quaye: Ask me what they want to be. Go on. Pilot, pilot, pilot, dog.`]],
   ['town',late,'teodor',35,47,3.1,'lean2',[
@@ -40,7 +40,7 @@ const ABOUT=[
     `lim: Road's closed past here. It isn't closed. I'm just supposed to say it is, and look like this.`,
     `lim: I've been on this corner for two years. Nobody's ever tried to get past me. I don't know if that means I'm good at it.`]],
   ['town',late,'nadja',58,26.6,-1.5,'pockets',[
-    `nadja: Shuttle's late. It's been late since Tuesday. I'm starting to think it's a different shuttle.`,
+    `nadja: Shuttle's late. It's been late for days. I'm starting to think it's a different shuttle.`,
     `nadja: I've got a cousin at the dock who says you're all right. I've got another one who says you owe him nine marks.`]],
   ['under',late,'maire',32,9,3.1,'folded',[
     `maire: Soup's two marks. Seconds are free. Thirds, you wash up.`,
@@ -56,7 +56,7 @@ const ABOUT=[
     `gorm: I keep the pumps. If I do it right, nobody ever thinks about me. It's been sixteen years.`,
     `gorm: That one's Beatrice. That one's never had a name. She knows what she did.`]],
   ['under',late,'maude',59,9,2,'folded',[
-    `maude: Forty washes a day, and the water comes out the same color that it went in. I've stopped asking it why.`,
+    `maude: Sixty washes a day, and the water comes out the same color that it went in. I've stopped asking it why.`,
     `maude: Pockets. You learn a lot from pockets. Half this row's writing love letters, and the other half's writing IOUs.`]],
   ['works',late,'bas',5,14,2.8,'pockets',[
     `bas: Ten minutes. That's the break. It takes four to stop hearing it, and four to walk back.`,
@@ -129,7 +129,7 @@ const ABOUT=[
     `celso: The street goes all the way round, you know. If I play loud enough, I ought to be able to hear myself from behind.`]],
   ['long',any,'minna',56,10,.2,'akimbo',[
     `minna: Hats. It says so. People come in and ask me if it's a hat shop.`,
-    `minna: I had a senator in here on Monday. He's got a very small head. I don't know why I'm telling you that, but I've been dying to tell somebody.`]],
+    `minna: I had a senator in here on Monday. He's got a small head. I don't know why I'm telling you that, but I've been dying to tell somebody.`]],
   ['meadow',any,'wendeline',17,27,1.5,'read',[
     `wendeline: If you lie on your back, you can see somebody else's meadow, up there, with somebody lying in it. I always wave.`,
     `wendeline: The sky's a floor. Once you've noticed it, you can't un-notice it. I give it about a week.`]],
@@ -163,7 +163,7 @@ const LOOK=[
   ['under',late,'st-canal',34,42,'Black water',`There's a paper boat on it, tied up with thread, so that it can't leave.`],
   ['works',late,'st-turbine',52,22,'Number four',`There IS a heart. It says B + , and then nothing.`],
   ['works',late,'st-pond',26,37,'The cooling pond',`NO SWIMMING, says the sign. Beside it there's a towel, folded, and one pair of goggles.`],
-  ['kestrel',late,'st-lawn',57,31,'A very small lawn',`There's a deckchair in it, a watering can, and a sign that says: PLEASE DO.`],
+  ['kestrel',late,'st-lawn',57,31,'A small lawn',`There's a deckchair in it, a watering can, and a sign that says: PLEASE DO.`],
   ['kestrel',late,'st-arrive',5,18,'The arrivals board',`If you watch for long enough, you notice that it never changes, and nobody's arrived.`],
   ['flats',late,'st-camp',25,38,'A survey camp',`The last page of the log says: *Wind up again. Gone to look at it.*
    There's no wind on Inari.`],
@@ -176,11 +176,11 @@ const LOOK=[
   ['terrace',any,'st-crow',28,43,'A scarecrow, with a badge',`The badge says SECURITY. It's got a real person's photograph on it, and he looks a good deal less alert than the scarecrow does.`],
   ['hollow',any,'st-planks',30,28,'A plank walk',`There's a pair of boots at the end, side by side, with the laces tucked in. They're dry.`],
   ['hollow',any,'st-tree',44,8,'A tree with buttons on it',`There's one the size of a plate. Whoever does it has started on a second tree.`],
-  ['skerry',any,'st-post',46,31,'A signpost',`It's got nineteen arms. HOME, 0. THE LARDER, 1. The last arm's blank, and points straight down.`],
+  ['skerry',any,'st-post',46,31,'A signpost',`It's got nine arms. HOME, 0. THE LARDER, 1. The last arm's blank, and points straight down.`],
   ['strand',any,'st-hull',62,36,'A ship\'s bell, under the ice',`It's about a meter down, and you can read the name on it: PERSEVERANCE.`],
   ['mile',any,'st-cairn2',72,32,'Somebody\'s tent',`A stove, a chair, and a chessboard with a game half played. There's a note under the white queen. YOUR MOVE. BACK SOON.`],
   ['door',any,'st-wall3',21,29,'A bit of wall',`There's a gap in it, with a good solid gate hung in the gap, and somebody's oiled the hinges.`],
-  ['orchard',any,'st-pig',13,35,'A very small grave',`HERE LIES A PIG. HE WAS WON FAIRLY.`],
+  ['orchard',any,'st-pig',13,35,'A small grave',`HERE LIES A PIG. HE WAS WON FAIRLY.`],
   ['causeway',any,'st-shell',73,10,'A chapel with no roof',`The benches have got a line on them, all at the same height. Somebody's put cushions on the fourth.`],
   ['causeway',any,'st-list',22,30,'Names, on a stone',`They're boats, not people. Forty-one of them.`],
   ['prom',any,'st-suggest',34,17,'The suggestion box',`There's a slot in the top, and if you put your ear to it you can hear a shredder.`],

@@ -10,6 +10,8 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    benny: It's not supposed to say that. I didn't know it *could* say that.`);
   await tell($,`Every loudspeaker in the Loop clicks on.
    whit!: Captain. It's Honor. I've had to bring it forward, I'm afraid. I have Erie's heart, and I'll be back for Michigan's when I've loaded.
+     you: There are thirty million people down here.
+     whit: Thirty-one.
    juno!: You said *midnight!*
    whit!: Yes. That was to keep you busy.`);
   await choose($,'People are sitting down, all along the curb, the way that they\'ve been taught. But some of them have stopped in front of Benny. They\'re looking at his tank.',{kid:['Get hold of the kid.',`You've got him by the collar when they come. It isn't a fight. There's just a lot of them. The strap goes, and then the tank does.`,{set:'ey-kid',like:['juno',3]}],
@@ -29,7 +31,9 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
   await tell($,`He's under the microphone, with his back against the wall. He's got a blue card in his hand.
    mayor: Nine, right? I did it on my fingers.
    mayor: You ever wonder how she knew? About the welders, and the lady with the submarines? You'd only had the list an hour.
-   mayor: She calls me, Thursdays. "What've you got for me, Desmond?" And I tell her. I thought I was *bragging*.`);
+   mayor: She calls me, Thursdays. "What've you got for me, Desmond?" And I tell her. I thought I was *bragging*.
+     you: When did you work it out?
+     mayor: About an hour ago. Then I sat down.`);
   await tell($,`He turns the card over, so that you can see it. SHIP FOUR. KOWALSKI. PARTY OF FOUR.
    neve!: You're on it. You're on her list.
    mayor: Since February. Me, and Marie, and the girls. I told you I ran unopposed? That's 'cause everybody else knew what the job came with.`);
@@ -44,7 +48,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
      He looks at the phone for some time after she's hung up.`,{set:'ds-lie',like:['neve',4]}],
     went:['"Would you have gone?"',`mayor: Every night, I'm going. I got the bag packed. And then it's morning, and somebody's got to open the station.
      mayor: My youngest asked me who's getting our bench. I said, "What bench?" She said, "When we go, Daddy." I never *told* her.`,{set:'ds-went',like:['moru',3]}]});
-  await tell($,f($,'ds-took')?`mayor: Okay. Now I'm just a guy with a mug.`:`It's very good card. It takes him three goes to tear it.
+  await tell($,f($,'ds-took')?`mayor: Okay. Now I'm just a guy with a mug.`:`It's good card. It takes him three goes to tear it.
    mayor: Okay. Now I'm just a guy with a mug.`)}},
 {f:'ci-win2',id:'winnie',at:['union',22,7,'Miss Okafor, still typing'],who:[['winnie',22,6,0]],goal:'Everybody at Union Station has lain down, except for Miss Okafor.',run:async $=>{
   await tell($,`*Clack. Clack. Clack.*
@@ -54,10 +58,11 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    winnie: I'm eighty-five. I've known a lot of people who stayed when they should have gone. I typed up most of them.`);
   await tell($,f($,'sx-1')?`winnie: I told you Honor used to be ours. I didn't tell you all of it.`:`winnie: You know who did the numbers for our letter? "Four billion"? It was Honor. She was my junior, when she was a girl. She checked it fourteen times, and she cried on the carbon.`,
    `winnie: She was twenty-six. She went up to Detroit on a Friday, to help with a list. She came in on the Monday with her arm in a sling, and she'd stopped laughing at things. She never said why.
+     you: Did you ask?
    winnie: And I said, "Cup of tea, dear?"
    She pulls the sheet out of the machine. She doesn't look at it.
    winnie: Thirty-five years. I think I'd better go and ask her.`);
-  await choose($,'She\'s putting her hat on. It takes her two goes to find the pin.',{unsend:['"You can\'t un-send the first one."',`winnie: …No. I suppose we did post it.
+  await choose($,'She\'s putting her hat on. It takes her two goes to find the pin.',{unsend:['"You can\'t un-send the first one."',`winnie: No. I suppose we did post it.
      She folds the new one in half, and she puts it under the short leg of the table.`,{set:'w2-tear',like:['ledger',3]}],
     bag:['Put the new letter in your bag.',`You're not going to deliver it. You think she knows that.
      It goes in with the ones that say GONE AWAY.`,{set:'w2-keep',like:['neve',2]}],
@@ -111,7 +116,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
        tomas!: Go and put your hand in it.`,lose:`whit: I've got the lake down as nought. It's been nought for sixty years. I'd love to see your figure.
        Tomas hasn't got one. He's got a feeling, and he knows what she'd say.`,won:'wh-a2'}],
     ships:['"What have you got down for your own ships?"','',{skill:'systems',dc:24,lever:['el-valve'],win:`"Nine thousand," she says. "All safe."
-       You tell her about Rosemary, and a hatpin, and a very small brass screw.
+       You tell her about Rosemary, and a hatpin, and a small brass screw.
        whit: …She wouldn't.
        winnie: She would, dear. She's furious.
        whit: Then it's nothing. Then it's nine thousand from nine thousand.`,lose:`whit: Nine thousand, out of nine thousand. It's the only part that comes out even.`,won:'wh-a2'}]});
@@ -136,9 +141,9 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    whit: Then I'd have been wrong since I was twenty-six. I'll be four hours, loading. If that engine's running when I get there, I'll stop. It won't be.`,
    won()===3?`She gets as far as the door with her case, and she puts it down.
      whit: Captain Gage. Send half of them home, would you? I shan't need so many.
-     whit: I'd like very much to be wrong. I'd rather that nobody knew I'd said so.`:won()===2?`She's still looking at the slide rule. She's looking at it as though somebody had moved the numbers.`:won()===1?`whit: You've given me one thing to think about. I'll do it on the way.`:`whit: You were very patient with me. I'm sorry. I did hope.`);
+     whit: I'd like very much to be wrong. I'd rather that nobody knew I'd said so.`:won()===2?`She's still looking at the slide rule. She's looking at it as though somebody had moved the numbers.`:won()===1?`whit: You've given me one thing to think about. I'll do it on the way.`:`whit: You were patient with me. I'm sorry. I did hope.`);
   if(won()===3)$.set('wh-half');
   await tell($,`winnie: I'd have asked, Honor. If I'd known how you ask a thing like that.
-   whit: I know, Win. It was very nice tea.
+   whit: I know, Win. It was nice tea.
    A hundred and nine floors go by. On the last one, Captain Gage stops.
    gage: My mother was from Detroit.`);$.set('gage-doubt2');$.pay(120)}});

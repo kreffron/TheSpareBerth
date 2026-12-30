@@ -26,7 +26,10 @@ export const FOLK=Object.fromEntries(KIDS.map(k=>[k[0],[k[1].split(',')[0],'vash
 const at=(id,$)=>KIDS.filter(k=>k[2]===id&&$.has('act2'));
 export const people=Object.fromEntries(KIDS.map(k=>[k[2],$=>at(k[2],$).map(q=>({id:q[0],x:q[3],y:q[4],turn:0}))]));
 export const late={people,spots:Object.fromEntries(KIDS.map(k=>[k[2],($,p)=>{for(const q of at(k[2],$))p(q[0],q[3],q[4],q[1],$=>sell($,q))}]))};
-async function sell($,[id,name,,,,hi,again,stock]){if(!$.has('kid-'+id)){$.set('kid-'+id);await tell($,hi)}else await tell($,again);await open($,name,'“Fittings go on anybody. Guns go on whoever they go on.”',stock)}
+async function sell($,[id,name,,,,hi,again,stock]){if(!$.has('kid-'+id)){$.set('kid-'+id);await tell($,hi)}else await tell($,again);await open($,name,'“That’s what’s on the crate today. It’ll be something else next time.”',shelf($,id,stock))}
+// Two dozen things out at once, and the rest in the crate. What’s out changes as the story goes on
+const ALWAYS=/^(medkit|ration|frag|cryo|spike|booster)$/;
+export function shelf($,id,stock,n=20){const own=new Set($.S.armory||[]),out=stock.filter(k=>ALWAYS.test(k)),rest=stock.filter(k=>!ALWAYS.test(k)),turn=Math.floor($.S.flags.size/14);let z=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)+turn*7919>>>0;const r=()=>(z=(z*16807+11)%2147483647)/2147483647;const by=rest.map(k=>[r()+(own.has(k)?1:0),k]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(q=>q[1]);return[...out,...rest.filter(k=>by.includes(k))]}
 const open=($,name,text,stock)=>$.ui.shop?.(name,text,stock);
 export const spots={
   kestrel($,p){if($.has('mail-marrable')&&!$.has('home-done'))p('lost',5,3,'Lost property',kestrel)},

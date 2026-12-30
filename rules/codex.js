@@ -30,7 +30,7 @@ export const CODEX={
   'Peoples':[
     ['Orun',seen('town','under'),'More than two meters tall, and nearly as wide. They live for about two hundred and fifty years, in the cold, so indoors they wear a suit. They see heat. An Orun’s second name is the thing that they’ve done most.',[seen('stair'),'In 2646 one of their haulers answered the first call for help that people ever made out here. That’s where the Common Air comes from.']],
     ['Sael',seen('town','under'),'About a meter and a half, quick, and always halfway through a sentence. Grown at seven, a grandparent at twenty-five, gone by forty. They don’t write contracts. The family will still be there.'],
-    ['Vashenti',seen('town','prom'),'Tall, blue or gray, and very polite. Nine hundred years ago they had two hundred worlds. They lost them slowly, and somebody called every loss temporary. When a Vashenti family starts packing, the neighbors notice.'],
+    ['Vashenti',seen('town','prom'),'Tall, blue or gray, and polite. Nine hundred years ago they had two hundred worlds. They lost them slowly, and somebody called every loss temporary. When a Vashenti family starts packing, the neighbors notice.'],
     ['Echoes',seen('candle'),'Something gets into dead ships. It follows warmth, and it says what it’s heard. Mostly what it’s heard is somebody knocking.',[seen('thirteen','undercroft'),'Moru asked the question. What if they aren’t copying? What if they mean it?']]],
   'People you’ve met':[
     ['Overseer Rusk',met('rusk'),'Runs the dock on Inari for Dray. A jaw that was broken once, and set by somebody in a hurry.',[seen('deep','mine'),'It was Juno who broke it. Rusk was her second for seven years. She’s Imani’s godmother.']],
@@ -52,7 +52,7 @@ export const CODEX={
     ['Wick',met('wick'),'Looks after the lamps at Lantern Landing. Knows which ones have gone out by themselves, and which ones haven’t.'],
     ['Una Thorsen',met('una'),'She speaks last, at the meeting on Tern. People have noticed it’s generally what happens.'],
     ['Aksel Rask',met('rask'),'Landfall. Easy to like. He’d go a long way for a friend, and he’d take the friend with him whether they wanted to come or not.'],
-    ['Commander Vane',met('vane'),'The Protectorate, on Tern, with orders. They’re very clear orders. That’s what’s the matter with them.'],
+    ['Commander Vane',met('vane'),'The Protectorate, on Tern, with orders. They’re clear orders. That’s what’s the matter with them.'],
     ['Mother Ita',met('ita'),'She runs Brendan’s Rest, mostly from up a ladder, and mostly with somebody holding the bottom of it.'],
     ['Brother Fintan',met('fintan'),'He was a surgeon, in the little war on Pell. He’s done everything there is to do on a hospital trolley, except for the brakes.'],
     ['Captain Rosalind Tovar',met('ros'),'Has a ship with plague on it, and nowhere to put her down.'],

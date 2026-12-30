@@ -6,9 +6,9 @@ L.cast({skip:['The skipper of the Ninepence',null],hats:['A man in a hat',null],
 export const WAY=[
  // ---------- a tug that’s run out of clean air ----------
  ['tug',()=>true,async $=>{await tell($,`On the second day there's a tapping on the radio. It turns out to be a spoon, on a microphone.
-   skip: …hear me? This is the *Ninepence*. Tug. Three of us. Our scrubber's gone. We've been taking it in turns to breathe.
+   skip: Hear me? This is the *Ninepence*. Tug. Three of us. Our scrubber's gone. We've been taking it in turns to breathe.
    tomas!: They'll want a filter. A Number Four. We've got one.
-   juno!: We've got *one*, Tomas.`,`She's a very small tug. Her name's been painted by somebody who ran out of room, so the last two letters are round the corner.`);
+   juno!: We've got *one*, Tomas.`,`She's a small tug. Her name's been painted by somebody who ran out of room, so the last two letters are round the corner.`);
   await choose($,'It\'s five more days to anywhere. You\'d get there, without a spare. You\'d just have to be lucky.',{give:['"Give them the filter."',`Tomas goes across with it himself. He's gone for an hour. He comes back with a jar of pickled eggs, and a look on his face.
      tomas!: There's a lad of nine over there. He's been holding his breath on the odd numbers. It was a *game*, they told him.
      Nobody complains about the air for the rest of the trip.`,{lean:'m2',like:['tomas',3],set:'way-gave'}],
@@ -27,7 +27,7 @@ export const WAY=[
    talk:['"May I see your license?"','',{skill:'persuasion',dc:16,win:`hats: Our what?
      "For the lane. It'll be a green one. It's got a duck on it."
      There's a lot of whispering. You can hear drawers.
-     hats: …Could you come back on Thursday?
+     hats: Could you come back on Thursday?
      They let you through. One of them salutes.`,lose:`hats: Ha! There isn't a duck. My brother's got one, and it's a *swan*.
      It costs you a hundred and twenty marks.`,won:'way-duck',lean:'w1'}],
    pay:['"Here. What do you need it for?"',`hats: What?
@@ -35,7 +35,7 @@ export const WAY=[
      Nobody says anything. Then a different voice comes on, and it's about sixteen.
      hats: The mine shut. They gave us the boats instead of the wages.
      Neve puts in a ham. When you look back, they've moved two of the boats out of the way, and they're waving with the hats.`,{lean:'m2',like:['neve',3],set:'way-ham'}]});
-  if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`You end up paying. They're very decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
+  if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`You end up paying. They're decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
  // ---------- the lights go ----------
  ['dark',()=>true,async $=>{await tell($,`It isn't a bang. It's a sort of sigh. The lights go down to nothing, and then there isn't a hum anymore.
    tomas!: Nobody move. It's all right. It's *only* the main relay.
@@ -45,8 +45,8 @@ export const WAY=[
    sing:['Start humming. Somebody\'ll know it.',`Then there's a bit of tune, coming up through the deck, from under the engine. It's Tomas. He's got a spanner in his teeth.`,{lean:'m1',like:['tomas',2],set:'way-sing'}],
    torch:['Go down and hold the torch.',`You hold it for three hours and fifty minutes. He says "left a bit" twenty times.
      tomas!: Thank you. People do *talk*, you see. They can't help it.`,{lean:'d1',like:['tomas',4],set:'way-torch'}]});$.rest(true)}],
- // ---------- a very old boat ----------
- ['boat',()=>true,async $=>{await tell($,`It's a lifeboat. It's got no lights on, and it's turning over, very slowly. There's frost on the inside of the window.
+ // ---------- an old boat ----------
+ ['boat',()=>true,async $=>{await tell($,`It's a lifeboat. It's got no lights on, and it's turning over, slowly. There's frost on the inside of the window.
    neve!: How long's it been out here?
    ${aboard($,'ledger')?`ledger!: The pattern of the hull was discontinued a hundred and four years ago.`:`tomas!: They stopped making those before my grandfather was born.`}
    There's one person in it. He's sitting up straight. On the wall, he's scratched a line for every day, and he's crossed them off in sevens. There are a hundred and sixty.`,`Under that, he's written: IF FOUND. I AM MATEO SANDOVAL, COOK. THERE WERE NINE OF US AND I WAS THE LAST SO I DID THE WASHING UP.`);
@@ -79,7 +79,7 @@ export const WAY=[
    Children, in the windows. One of them waves, and then they've all seen you, and it goes all the way down the line.
    barge: Sorry, *Spare Berth!* We'll be about nine hours! Mind the end one, it hasn't got any brakes!`);
   await choose($,'They can\'t see where they\'re going. They\'re doing it by shouting.',{lamp:['Put every lamp you\'ve got on, and stand in the turning.',`You hang there for nine hours, with every lamp on. They come up out of the dark, one after another. They go round you, and they each ring a bell.
-     There's a man on the last barge, with a very small baby, and he's holding it up so that it can see.`,{lean:'m2',like:['juno',2],set:'way-lamp'}],
+     There's a man on the last barge, with a small baby, and he's holding it up so that it can see.`,{lean:'m2',like:['juno',2],set:'way-lamp'}],
    lead:['"Tell them to follow us. We\'re going back a bit."',`It's a day and a half, the wrong way, with sixty barges behind you.
      tomas!: That's a day and a half's fuel.
      tomas!: No, I'm not complaining. I'm writing it down because I want to look at it.`,{lean:'d2',like:['tomas',2],set:'way-lead'}],
@@ -87,7 +87,7 @@ export const WAY=[
  // ---------- the same words, and somebody else saying them ----------
  ['snare',$=>f($,'way-tug'),async $=>{await tell($,`bait: …anybody? We're out of air. There are children. Please. We're out of air.
    A yacht, this time. Her lights are going on and off.
-   juno!: She's drifting very *straight*.
+   juno!: She's drifting *straight*.
    neve!: Somebody's reading that. It's written down. I'd know. I've written them.`);
   const a=await choose($,'It\'s the oldest rule there is. You\'d be a different ship, if you didn\'t stop.',{ask:['"*Spare Berth*, coming alongside. How old are the children?"',`bait: …Seven?
      "All of them?"
@@ -99,8 +99,7 @@ export const WAY=[
    shoot:['"Put one across her bow."',`Juno puts it so close that it takes off the varnish. There's a good deal of shouting, and none of it sounds like children. They've paid for the boat.`,{lean:'s1',like:['juno',2],set:'way-wise'}]});
   await battle($,[['raider',13,8,'Wrecker 1'],['raider',14,9,'Wrecker 2'],['gunner',9,8,'Wrecker Gunner'],['rogue',12,10,'Man With a Script'],['trooper',9,6,'Wrecker 3'],['mender',7,8,'Wrecker Medic']],{scale:f($,'way-wise')?.62:.72,goal:{type:"leader",who_:"Man With a Script",text:"He’s the one who wrote it down. Put him down, and nobody’ll know their lines."}},`You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
   await tell($,`Eight people are locked in the yacht’s pantry. They’d stopped, too, when they heard it.
-   "We thought nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.
-   juno!: I'm only saying.`:`tomas!: Well. There's soup.`);$.pay(140);$.find();$.set('way-eleven')}]];
+   "We thought nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`,a.id==='shoot'?`juno!: We nearly didn't.`:`tomas!: Well. There's soup.`);$.pay(140);$.find();$.set('way-eleven')}]];
 // They don’t come in the same order twice: each game deals them out for itself, the first time you go anywhere
 export function dealt(seed){const r=rng(seed*31+7),l=WAY.map(w=>w[0]);for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l}
 export const next=$=>{const S=$.S;S.wayseed??=1+Math.floor($.r()*1e6);const l=dealt(S.wayseed);return l.map(id=>WAY.find(w=>w[0]===id)).find(([id,when])=>!f($,'way-'+id)&&when($))};

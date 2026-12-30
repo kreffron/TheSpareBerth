@@ -47,14 +47,14 @@ L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1
 O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:'pt-2',at:['terrace',16,8,'Two people, not looking at each other'],who:[['dell',15,7,.5],['hobb',18,7,-.5]],text:$=>f($,'p2d')?'Dell Harrow has the top sluice, every night, for a year.':f($,'p2m')?'Mrs. Hobb tore up the list. She\'d have run, too.':f($,'p2p')?'Every terrace gave Mrs. Hobb a row of beans. She says it\'s disgraceful.':f($,'p2h')?'Dell told Mrs. Hobb that he\'d do it again. She\'s thinking about it.':'There are two names on the sluice, now, every night.',run:async $=>{
   await tell($,`He's about eighteen. There's a good ten feet between them.`);
   await hello($,{m:`hobb: They tell me you're soft. I'm telling you now, I'm not in the mood.`,s:`dell: They said you don't let people off. That's all right. I don't think I want letting off.`,h:`hobb: They say you don't dress it up. Good. I've had it dressed up. I've had it dressed up till it could go to a wedding.`,w:`hobb: They say you can talk anybody round. You'll have your work cut out.`,p:`dell: They said you'd listen to both of us. She says there's nothing to listen to.`,d:`hobb: They say you know what a job is. Tell him.`,x:`hobb: They say nobody can tell what you'll do. Well. That makes three of us.`});
-  await tell($,`hobb: He had the top sluice. The night of the big rain. One night in forty, that's all anybody's asked for. You sit by the gate, and when the bell goes, you wind it shut.
+  await tell($,`hobb: He had the top sluice. The night of the big rain. One night in thirty, that's all anybody's asked for. You sit by the gate, and when the bell goes, you wind it shut.
    hobb: And the bell went. And there was nobody there.
    dell: My sister was having her baby. It was coming the wrong way round. I went for the midwife. I ran.
    hobb: And my bottom field's in the river. That's beans for a year. I want his name off the terrace. He's had his share. I had mine.
    dell: They're both all right. The baby's called Hope. — I'd do it again. That's what I can't… I'd do it again.`);
   const a=await choose($,'It\'s stopped raining. Everybody\'s come out to do something quietly, nearby.',{
    d:['"You had the watch. You send somebody else for the midwife, and you stay."',`dell: There wasn't anybody.
-     You say there's always a bell.
+     you: There's always a bell.
      You can see him not having thought of it.
      He takes the sluice every night for a year. In the third week, Mrs. Hobb leaves a flask on the wall. She doesn't say who it's from.`,{lean:'d2',set:'p2d'}],
    m:['"Mrs. Hobb. What would you have done?"',`Nothing comes out of it.
@@ -76,12 +76,12 @@ O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:
 
 // ---------- Tern: Signe’s biscuit ----------
 T.side('case3','The Captain Will Hear You: Signe\'s Share',['tn-rask'],[{f:'pt-3',at:['larder',11,7,'An old man, with a basket for two'],who:[['halvard',12,7,-.4],['magnus',9,6,1.2]],text:$=>f($,'p3h')?'All of Skerry went out on the ice with lamps, for Signe Ness.':f($,'p3m')?'Signe Ness is on the list until spring.':f($,'p3d')?'Halvard brought it all back. He\'d wrapped every one.':f($,'p3p')?'Halvard Ness eats at a different house every night.':'Signe Ness is down in the book as "on leave".',run:async $=>{
-  await tell($,`There's a man at the counter, with a basket. He's about seventy. He's got a very neat scarf. Magnus is holding two ration tins, and he isn't putting them in.
+  await tell($,`There's a man at the counter, with a basket. He's about seventy. He's got a neat scarf. Magnus is holding two ration tins, and he isn't putting them in.
    Magnus sees you. He looks like somebody who's seen a lifeboat.`);
   await hello($,{m:`magnus: They say you're gentle. Would you… I can't. I've tried. I can't.`,s:`magnus: They say you don't mind being the one who says it. Somebody's got to. I've been putting it off since October.`,h:`magnus: They say you just… say things. How do you do it? Do you take a run at it?`,w:`magnus: They say you can always see a way round. I've looked. I've been looking at this page for four months.`,p:`magnus: They say you'd know what to do about a person. I only know what to do about a tin.`,d:`magnus: They say you keep a list properly. I've not been. I've got to tell somebody.`,x:`magnus: I don't know what you'll say. I've asked about. Nobody does. But I've got to ask somebody who isn't from here.`});
   await tell($,`magnus: That's Halvard Ness. He comes on a Tuesday, for two. Him, and Signe. She was my teacher. She taught everybody.
    magnus: She died in October. Nobody's said. He hasn't said. The ground's too hard. She's in the boathouse, under the good sail.
-   magnus: He doesn't eat it. I've been in there. It's on her side of the table. There are four months of it. And I've got eleven children on half a biscuit, and I'm giving a dead woman a whole one, because I can't, I can't say it to him…
+   magnus: He doesn't eat it. I've been in there. It's on her side of the table. There are four months of it. And I've got nine children on half a biscuit, and I'm giving a dead woman a whole one, because I can't, I can't say it to him…
    Halvard's straightening his scarf. He's looking at the two tins.
    halvard: Is there something wrong with the order?`);
   const a=await choose($,'It\'s written in the book, in Magnus\'s best hand. "Ness, H. Ness, S. Two."',{
@@ -95,12 +95,12 @@ T.side('case3','The Captain Will Hear You: Signe\'s Share',['tn-rask'],[{f:'pt-3
      You put yours on the counter. Everybody who came with you does it, too. It's about a week.
      magnus: Give her my best.
      He gets it out without any trouble at all.`,{lean:'m2',set:'p3m'}],
-   d:['"There are eleven children, Mr. Ness. It\'s got to come back."',`He's back in an hour, with all of it in her basket. Four months. Every biscuit's been wrapped up in paper, and tied, with a bow.
+   d:['"There are nine children, Mr. Ness. It\'s got to come back."',`He's back in an hour, with all of it in her basket. Four months. Every biscuit's been wrapped up in paper, and tied, with a bow.
      halvard: She'd be ashamed of me. She'd have made me stand in the corridor.
      Magnus counts them in. He can't see the numbers.
      Nobody's told them why.`,{lean:'d2',set:'p3d'}],
    p:['"Who do you eat with, Mr. Ness?"',`halvard: I eat with my wife.
-     You say, and on the other nights?
+     you: And on the other nights?
      Una's got him on a Wednesday. The Blys have got him on a Thursday. He brings Signe's tin with him, every time, and he puts it in the middle.
      halvard: From both of us.`,{lean:'p2',set:'p3p'}],
    w:['"There\'s a mistake in your book, Magnus. She\'s crew. She\'s on leave."',`He looks at you. He gets out a ruler.
@@ -115,13 +115,13 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
   await tell($,`She's standing in the middle of the ward with a cup of water. People are going round her.`);
   await hello($,{m:`nell: You're the one who forgives people. Don't you dare.`,s:`nell: You're the hard one. Good. I want to talk to somebody hard. They're all so kind here.`,h:`nell: You're the one who says what's so. Say something. I can't tell what's so. I've been stood here for an hour.`,w:`nell: You're the clever one. Tell me how to do it without doing it.`,p:`nell: You're the one who… Somebody said you'd stop. Nobody stops. It isn't their fault. There are nine hundred of them.`,d:`nell: You're the one who does what they're meant to. How do you make your hands do it?`,x:`nell: I don't know who you are. I think that's better.`});
   await tell($,`nell: Bed nineteen wants a drink.
-   nell: He's got the fever. He's about forty. He's got a mark on his arm. It's an anchor, with a snake round it. They all had one. The ones who came to Corrie's Landing.
+   nell: He's got the fever. He's about fifty. He's got a mark on his arm. It's an anchor, with a snake round it. They all had one. The ones who came to Corrie's Landing.
    nell: I was ten. I was in the well.
    nell: He doesn't know. He calls me love. He says, "Any chance of some water, love?" He's got a really nice voice.
    Down the ward, Brother Anselm's peeling somebody an orange. He's seen. He's just moved his stool, so that he's between her and the bed.`);
   const a=await choose($,'The cup\'s shaking. It\'s only shaking a bit.',{
    d:['"He\'s a patient. You\'re a nurse. Until he can stand, that\'s all that either of you is."',`nell: And when he can stand?
-     You say that that's a different question, and she can ask it then.
+     you: That's a different question. Ask it then.
      It's sixteen days. She never says a word to him that isn't about his temperature. On the last day, she takes the needle out, and it doesn't hurt him at all.`,{lean:'d2',set:'p4d'}],
    p:['"Give me the cup. Go and lie down. I\'ll do his nights."',`And then she gives you the cup.
      It's three nights. He talks. He's got a daughter. He doesn't know where.
@@ -145,7 +145,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
   await twist($,a.id,`anselm: Forgive me. I had been told about you, and I believed it. It's a bad habit.`)}}]);
 
 // ---------- Secunda: the drawer ----------
-S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a very big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
+S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
   await tell($,`It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
   await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and six.`,p:`sprott: Captain. They say you think about the people. It's all people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
   await tell($,`sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
@@ -162,7 +162,7 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
      sprott: There. It goes up quite quickly.
      They all know, by breakfast. Nobody ever finds out who. Everybody on the Mile is very, very kind to everybody else, for years.`,{lean:'m2',set:'p5m'}],
    d:['"Lock it up. Twenty years. Write the date on it, and let everybody see you do it."',`sprott: Twenty.
-     You say their parents ought to have time to tell them first.
+     you: Their parents ought to have time to tell them first.
      There's a box with two locks. Ledger's got one of the keys. Mrs. Pruett's got the other.`,{lean:'d2',set:'p5d'}],
    p:['"It\'s one page each. Let them come and fetch their own."',`He puts a lamp outside Filing. He sits there, every night, with the drawer.
      They come one at a time, with their collars up. Some of them burn it on the step. Some of them take it two doors down, and stand there for a long time, and knock.
@@ -179,17 +179,17 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
 const MAIL={
  p1h:`lhetty: "Dear Captain. He's teaching me chess. He cheats. He says it's his mind. Joe's got a berth on the *Perpetua*, in the kitchens. Mr. P. wrote him the letter. Yours, H. Pike."`,
  p1m:`lhetty: "Dear Captain. He's never found out. He tells me about the thief. He's got a mustache now. I do his shirts first, and I do them best. Some nights I nearly say it. Yours, H. Pike."`,
- p1s:`lhetty: "Dear Captain. Nineteen months to go. I bring it up on the first, in an envelope, and he makes me sit down and have a sherry. I think he'll be sorry when it's done. I think I will. Yours, H. Pike."`,
+ p1s:`lhetty: "Dear Captain. Fourteen months to go. I bring it up on the first, in an envelope, and he makes me sit down and have a sherry. I think he'll be sorry when it's done. I think I will. Yours, H. Pike."`,
  p1w:`lhetty: "Dear Captain. I told him. In the end. I couldn't stand him being so happy. He said, 'I know, my dear. It had been cleaned.' Yours, H. Pike."`,
  p1p:`lpenh: "Dear Captain. My valet has lost my hat, my spectacles, and the dog. I haven't got a dog. I have never been so well looked after in my life. Yours, A. Penhallow."`,
  p2d:`ldell: "Captain. A hundred and sixty nights. She came up and sat with me, last week. She said it was to check. Hope can stand up, if she's got hold of my nose. D. Harrow."`,
  p2m:`lhobb: "Captain. It was a thin winter. I'll not pretend that it wasn't. I've been asked to be godmother. I said I'd think about it. I've made a shawl. E. Hobb."`,
- p2p:`lhobb: "Captain. I have beans in the bath. I have beans in the clock. Forty people come round to see how their row's getting on. I haven't had a minute to myself since you left. E. Hobb."`,
+ p2p:`lhobb: "Captain. I have beans in the bath. I have beans in the clock. The whole terrace comes round to see how their row's getting on. I haven't had a minute to myself since you left. E. Hobb."`,
  p2h:`lhobb: "Captain. She's got two teeth. I've been and seen. I told him I'd have thought less of him, if he'd said the other thing. I told him not to let it go to his head. E. Hobb."`,
  p2s:`ldell: "Captain. There've been two of us on that gate, every night. Nobody's lost a field. Me and Mrs. Hobb get the Thursdays. She's taught me to knit. D. Harrow."`,
  p3h:`lhalvard: "Dear Captain. We put her in at the new moon. The whole school came. Some of the school are sixty. I shut the boathouse. It's a good sail, and somebody ought to have the use of it. H. Ness."`,
- p3m:`lhalvard: "Dear Captain. The ice went out on Tuesday. I went to see Magnus, and I asked him for his pencil. He had it ready. I think he's had it ready for some time. H. Ness."`,
- p3d:`lhalvard: "Dear Captain. I teach on Mondays now. Sums. There are eleven of them. Whoever gets them all right has a biscuit with a bow on it. I've noticed they all get them all right. H. Ness."`,
+ p3m:`lhalvard: "Dear Captain. The ice went out on Friday. I went to see Magnus, and I asked him for his pencil. He had it ready. I think he's had it ready for some time. H. Ness."`,
+ p3d:`lhalvard: "Dear Captain. I teach on Mondays now. Sums. There are nine of them. Whoever gets them all right has a biscuit with a bow on it. I've noticed they all get them all right. H. Ness."`,
  p3p:`lhalvard: "Dear Captain. I have gained nine pounds. There has been a vote about the Sundays. I told them all about how we met. I've told it at six tables. It's getting better. H. Ness."`,
  p3w:`lhalvard: "Dear Captain. I know what Magnus wrote. I was married to a teacher. It was the kindest bit of bad bookkeeping that I ever saw. I signed it for her, in the spring. H. Ness."`,
  p4d:`lnell: "Captain. He walked out on his own feet, and I asked my question. He answered it. I'm not going to tell you what it was. I'm on days now. I'm good at it. N. Osk."`,
@@ -199,10 +199,10 @@ const MAIL={
  p4m:`lnell: "Captain. He died on the Friday. I was there. I hadn't meant to be. I didn't forgive him. I just held the cup. Brother Anselm says he's not at all sure there's a difference. N. Osk."`,
  p5h:`lsprott: "Dear Captain. My wife stood up on the Thursday. Her sister threw a shoe at her. It was quite a good shot. They're having dinner. I'm to bring a pie. Yours, E. Sprott."`,
  p5m:`lsprott: "Dear Captain. She asked me last night if I'd ever read it. I said, 'Read what?' We've been married for thirty years. I think that that's the nicest thing I ever said to her. Yours, E. Sprott."`,
- p5d:`lsprott: "Dear Captain. It's nineteen years, now, and a bit. My wife's started to tell me. She does it a sentence at a time. She's got as far as the hat. Yours, E. Sprott."`,
- p5p:`lsprott: "Dear Captain. There are six pages left. I still put the lamp out. The soup was very good. Neither of us has mentioned it. I had two bowls. Yours, E. Sprott."`,
+ p5d:`lsprott: "Dear Captain. It's twenty years, now, and a bit. My wife's started to tell me. She does it a sentence at a time. She's got as far as the hat. Yours, E. Sprott."`,
+ p5p:`lsprott: "Dear Captain. There are six pages left. I still put the lamp out. The soup was good. Neither of us has mentioned it. I had two bowls. Yours, E. Sprott."`,
  p5s:`lsprott: "Dear Captain. They've been made to work in Filing. All three of them. I'm their supervisor. I've started them on the top drawer. It's paper clips. Yours, E. Sprott."`};
-C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged($)>0,[{f:'pt-6',at:['union',24,11,'A mail carrier, with a very old bag'],who:[['dolores',25,11,-1.4]],text:'They wrote back.',run:async $=>{
+C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged($)>0,[{f:'pt-6',at:['union',24,11,'A mail carrier, with an old bag'],who:[['dolores',25,11,-1.4]],text:'They wrote back.',run:async $=>{
   const got=Object.keys(MAIL).filter(k=>f($,k));
   await tell($,`She's got a leather bag. It's got an eagle on it. She's got the hat, and the shorts, and she's wearing two pairs of socks.
    dolores: You the captain? I've been looking all over. I had you down for taller.
@@ -221,12 +221,11 @@ C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged
      She's put her hat back on.
      dolores: You know what? I'm going to go home by way of the little one.`,{lean:'p2'}],
    me:['"I think about the times when it was me."',`dolores: Oh, boy. I could tell you some stories.
-     You say, tell them.
-     dolores: …Yeah. Yeah, maybe I should. Maybe I ought to tell them the one about the car.`,{lean:'m2'}],
-   line:['"I ask what I promised. Then there\'s usually only one thing left."',`dolores: I promised their dad that I'd keep them in the same house.
-     dolores: Well. That does cut it down.`,{lean:'d2'}],
+     you: Tell them.
+     dolores: Yeah. Yeah, maybe I should. Maybe I ought to tell them the one about the car.`,{lean:'m2'}],
+   line:['"I ask what I promised. Then there\'s usually only one thing left."',`dolores: I promised their dad that I'd keep them in the same house.`,{lean:'d2'}],
    both:['"I tell them that they\'re both right, and I lock them in the kitchen."',`dolores: Does that work?
-     You say it depends what's in the kitchen.
+     you: That depends what's in the kitchen.
      She's laughing. She's got a laugh like a dropped tray.`,{lean:'w2'}]});
   $.set('mail-in')}}]);
 export function judged($){return ['pt-1','pt-2','pt-3','pt-4','pt-5'].filter(k=>f($,k)).length}

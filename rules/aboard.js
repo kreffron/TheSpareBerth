@@ -41,7 +41,7 @@ const NEWS={
   ears:[{who:'neve',t:`She's got one earphone in, and her feet up on something that cost four hundred marks.
     neve: You can hear everything. There's a man on Kestrel who sings when he thinks he's off the air.
     neve: I'm not going to tell him.`}],
-  doc:[{who:'tomas',t:`It's got a glass lid, and a very calm voice, and it's already told Tomas that he ought to lose some weight.
+  doc:[{who:'tomas',t:`It's got a glass lid, and a calm voice, and it's already told Tomas that he ought to lose some weight.
     tomas: I'm not getting in it.
     juno: You'll get in it when I put you in it.
     tomas: …It's got a nice manner, I'll give it that.`}],
@@ -109,7 +109,7 @@ const SAY={
     [w0,`neve: I'm not doing anything. Why, what's gone?`],[w0,`neve: Shh. I'm being somebody else. I'll be back in a minute.`]],
   caldis:[[w0,`caldis: I was just remarking to the bucket that one could get used to this.`],
     [$=>f($,'om'),`caldis: I polished my own boots this morning. I found it extremely moving. I may do the other one tomorrow.`],
-    [$=>on($,'galley'),`caldis: I've been shown how to boil an egg. Tomas was very patient. There were nine casualties.`],
+    [$=>on($,'galley'),`caldis: I've been shown how to boil an egg. Tomas was patient. There were nine casualties.`],
     [$=>f($,'tn'),`caldis: I was told as a boy that a gentleman doesn't feel the cold. I should like to go back and have a word with that man.`],
     [$=>f($,'br'),`caldis: The monks gave me a job. I washed up. I've been given medals that I was less proud of.`],
     [$=>f($,'ac'),`caldis: My uncle's portrait hangs in Secunda. I'd thought of going to see it. I've thought of a number of things to do to it.`],
@@ -118,14 +118,14 @@ const SAY={
     [$=>f($,'tn'),`ledger: Miss Neve has lent me a hat. She says it is a loan. I have entered it as a gift. I expect there will be a dispute.`],
     [$=>on($,'garden'),`ledger: I have watered the small one. I have told it how much. I believe in being open with people.`],
     [$=>f($,'br'),`ledger: I was asked, on the ice, whether I was alive. I said I should have to get back to them. Do you happen to know?`],
-    [$=>f($,'ac'),`ledger: There is a very large library in Chicago. I have not slept. I do not sleep. But I have noticed it, this time.`],
+    [$=>f($,'ac'),`ledger: There is a large library in Chicago. I have not slept. I do not sleep. But I have noticed it, this time.`],
     [w0,`ledger: Good morning. It is not morning. I find that it helps.`],[w0,`ledger: I am waiting. I have found I am rather good at it, provided that somebody comes.`]],
-  cass:[[w0,`cass: All quiet, sir. I've walked round twice. It's a very short walk. I did it slowly.`],
+  cass:[[w0,`cass: All quiet, sir. I've walked round twice. It's a short walk. I did it slowly.`],
     [$=>on($,'lockers'),`cass: I've made a list, sir. I've made a list of the lists, as well.`],
     [$=>f($,'br'),`cass: It's hot in here, sir. It isn't hot. I know it isn't. I keep taking my coat off and looking at it.`],
     [$=>f($,'br'),`cass: Neve asked me what I do on my day off. I said I'd never had one. She's written it on the wall. "Cass, Thursday."`],
     [$=>f($,'ac'),`cass: Is it true that they've got a lake, sir? That just… stays wet?`],
-    [w0,`cass: Halt. Who goes… Oh. Sorry, sir. It's just that I'd got it ready.`],[w0,`cass: Nothing to report, sir. I'd like to report that it was very nice.`]],
+    [w0,`cass: Halt. Who goes… Oh. Sorry, sir. It's just that I'd got it ready.`],[w0,`cass: Nothing to report, sir. I'd like to report that it was nice.`]],
   moru:[[w0,`moru: Your engine is saying a word, over and over. It is a good word. I am not telling you. It is shy.`],
     [w0,`moru: Everybody is so quiet here. At home there are eleven hundred people breathing. I am having to do it all myself.`],
     [$=>on($,'garden'),`moru: This one is lazy. This one is a show-off. This one is dead, but it is not knowing yet, so we are being kind.`],

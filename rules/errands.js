@@ -13,9 +13,9 @@ async function ansgar($){
   if(f($,'er-thumb'))return tell($,f($,'er-thumb-tell')?`ansgar: They come in one at a time, and they watch the needle. I say, "Go on, get closer." I've never had so much company.`:`ansgar: It's reading true. It's a horrible feeling. I keep on wanting to apologize to it.`);
   if(f($,'er-slips')){await tell($,`ansgar: You've been talking to Ferd.
      He goes over and shuts the door, and then he gets down on his knees, and feels about behind the counterweight.
-     It's a washer, about as big as a coin. The gum's gone hard. It's forty years old.
+     It's a washer, about as big as a coin. The gum's gone hard. It's older than you are.
      ansgar: My dad put that there. They stood behind him while he did it. He told me what it was for on his last day, and he said he was sorry, and he gave me the gum.`);
-    const a=await choose($,'It\'s a very small washer. It\'s had four parts in a hundred off everybody on this moon.',{
+    const a=await choose($,'It\'s a small washer. It\'s had four parts in a hundred off everybody on this moon.',{
       off:['"Take it off."',`ansgar: Just like that?
          He puts his thumbnail under it. It comes away with a click.
          The needle goes up by four, and it stays there.`],
@@ -39,8 +39,7 @@ async function ferd($){
        ferd: I thought it was me. I thought, I must be bad at guessing. I've been out by the same amount since I was sixteen.
        juno: Four in a hundred.
        ferd: Every time! What are the chances of that?
-       Ferd sits down on the tin.
-       ferd: Oh, the *swine*.`);$.set('er-slips');return q($,'thumb','Ferd\'s slips go back forty years, and they\'re all out by the same amount. Lay them on Ansgar\'s counter.')}
+       Ferd sits down on the tin.`);$.set('er-slips');return q($,'thumb','Ferd\'s slips go back forty years, and they\'re all out by the same amount. Lay them on Ansgar\'s counter.')}
   return false}
 
 // ---------- Inari: the tooth ----------
@@ -63,13 +62,13 @@ async function berit($){
   q($,'tooth','Somebody\'s left a gold tooth in the wash house, and is too embarrassed to ask for it. Who on Cutter\'s Row keeps his mouth shut?')}
 async function lim($){
   if(f($,'er-lim-in'))return tell($,`lim: Road's closed past here. Good morning.
-     He smiles. It's a very expensive smile. "I've got a peg," he says.`);
+     He smiles. It's an expensive smile. "I've got a peg," he says.`);
   if(f($,'er-tooth'))return tell($,`lim: Road's closed past here.
-     He gives you a very small nod.`);
+     He gives you a small nod.`);
   if($.active('tooth')&&!f($,'er-lim')){await tell($,`He says it without moving his top lip.
-       You ask him if he's all right.
+       you: Are you all right?
        lim: Mm.
-       You ask him if he's ever been in the wash house.
+       you: Have you ever been in the wash house?
        lim: Guards aren't let in the wash house. It's for residents.
        lim: …There's no hot water at the barracks. There hasn't been since the spring. I go in after they've shut. I leave two marks in the soap dish. I was brushing them, and I heard her keys.
        lim: It was my granddad's. Please don't tell her it was one of *us*. She'd boil the place.`);$.set('er-lim');return q($,'tooth','It\'s Private Lim\'s. The guards have got no hot water either. Go back to Berit, at the wash house.')}
@@ -156,14 +155,13 @@ async function sheep($){
   const a=await choose($,'Twenty-two sheep are watching to see what you do.',{
     door:['"Come down to the Door. They\'ll only ask you one thing."',`rory: But I was carrying the *stretcher*.
        moru: Yes. So you are knowing the way in.
-       At the top of the stair there's a very old lady with a pot. "Are you hungry?" she says.
-       rory: That was me, that ate the sandwich.`,{like:['moru',2]}],
+       At the top of the stair there's an old lady with a pot. "Are you hungry?" she says.`,{like:['moru',2]}],
     stay:['"Eamon could use somebody who can count."',`eamon: Can he count?
        rory: I did the ledgers, for the bailiffs.
        eamon: Then I've twenty-two sheep, and a lad. That's a load off my mind. I thought I was going.
        He gives him a stick. He shows him which end.`,{set:'er-sheep-stay',like:['juno',1]}],
     papers:['"What does it say on the contract, if the man\'s dead?"',`rory: It says, "Discharged."
-       You help him write the letter. He was very brave, it says. He went over a cliff. There was a sheep in it.
+       You help him write the letter. He was brave, it says. He went over a cliff. There was a sheep in it.
        neve: It's got to be a *bit* embarrassing. Nobody checks, if it's embarrassing.
        rory: Can I tell my mam that I'm not?
        neve: You'd better. Tell her first.`,{skill:'deception',dc:13,set:['er-sheep-stay','er-sheep-dead'],like:['neve',2],lose:`You post it. A week later somebody writes back, on good paper, to say that they're sorry, and to ask for the sheep's address.`}]});
@@ -172,7 +170,7 @@ async function sheep($){
 // ---------- Secunda: the form that keeps getting lost ----------
 async function ludmila($){
   if(f($,'er-lost'))return tell($,f($,'er-lost-told')?`ludmila: Four times, she'd lost it. I only knew about two. I took her a cake. Neither of us said what it was for.`:`ludmila: It's gone through! It's got a stamp on. It says WELCOME. I didn't know they had one that said that.`);
-  if(f($,'er-pru')){const a=await choose($,'She\'s got a fresh form on her knee, and she\'s filling it in, very neatly, again.',{
+  if(f($,'er-pru')){const a=await choose($,'She\'s got a fresh form on her knee, and she\'s filling it in, neatly, again.',{
       truth:['Tell her why it keeps getting lost.',`ludmila: She's doing it *on purpose*?
          She puts the pen down.
          ludmila: I've called that woman some terrible things. I did it in my own language. I thought she wouldn't know.
@@ -180,8 +178,7 @@ async function ludmila($){
          neve: Put "a change of air."`,{set:'er-lost-told',like:['neve',2]}],
       write:['"Let me do that box for you."',`You write it for her. "REASON FOR LEAVING: To see a friend."
          ludmila: I haven't got a friend here.
-         Mrs. Pruett's stamping something that doesn't need it.
-         ludmila: …Oh.`,{like:['tomas',1]}]});
+         Mrs. Pruett's stamping something that doesn't need it.`,{like:['tomas',1]}]});
     $.set('er-lost');return q($,'lost',a.id==='truth'?'Ludmila knows who\'s been losing her form, and why. There\'s been a cake.':'Ludmila\'s form has gone through, with a stamp on it.',true)}
   if($.active('lost'))return tell($,`ludmila: You could ask at the desk. She's got a cardigan. She's always so sorry about it.`);
   await tell($,`ludmila: It isn't a bad cot. It's when you start having a favorite that you want to worry.
@@ -196,8 +193,7 @@ async function pruett($){
      pruett: Standing rule sixty-one. "Persons owing for air are to be sent back to where they owe it." It's automatic. It goes off as soon as I've stamped it. I've never stamped one.
      pruett: I can't *break* a rule. I've been here for thirty-one years. But there's no rule that says I've got to be tidy.`);
   $.set('er-pru');$.like('ledger',1);
-  if(aboard($,'ledger'))await tell($,`ledger: Madam. That is the finest piece of misfiling that I have ever seen.
-     pruett: …You're very kind.`);
+  if(aboard($,'ledger'))await tell($,`ledger: Madam. That is the finest piece of misfiling that I have ever seen.`);
   q($,'lost','If Mrs. Pruett stamps a form that says "Couldn\'t pay for the air", the rules send you back. So she loses them. Ludmila needs a different answer to question nine.')}
 
 // ---------- Chicago: a duck ----------
@@ -218,11 +214,10 @@ async function ottoline($){
      ottoline: Just ordinary. Brown. There was one who used to boss the others about.
      You don't think there's ever been a time when there wasn't a bit of chalk.
      It's on the wall, just over the water, where the light gets to it. It's got its chest stuck out. It's got a hat on.`);
-  const a=await choose($,'Ottoline hasn\'t said anything. She\'s folding up the paper bag, very small.',{
-    wait:['Don\'t say anything either.',`ottoline: That's him. That's exactly him. How'd you know about the hat?
-       frankie: They've all got hats. People don't look.`,{like:['juno',1]}],
+  const a=await choose($,'Ottoline hasn\'t said anything. She\'s folding up the paper bag, small.',{
+    wait:['Don\'t say anything either.',`ottoline: That's him. That's exactly him. How'd you know about the hat?`,{like:['juno',1]}],
     six:['"You used to put those on everything."',`frankie: I put one on every place I left. So there'd be something there.
-       frankie: …You were meant to laugh.`,{like:['cass',1]}]});
+       frankie: You were meant to laugh.`,{like:['cass',1]}]});
   $.set('er-duck','er-duck-fr');q($,'duck','There\'s a duck on the Chicago River, for the first time in thirty years. It\'s got a hat on.',true)}
 
 export const FOLK={rory:['Somebody in a sheepskin','isle2']};
