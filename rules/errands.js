@@ -23,7 +23,7 @@ async function ansgar($){
          He's worked it out. He worked it out years ago, and he's got it on a card in his wallet.
          It's Kemal who breaks the quiet. "So we *did* beat the day shift," he says.`,{set:'er-thumb-tell',like:['juno',2]}],
       other:['Stick it on the other side.',`The needle goes up by eight.
-         ansgar: That's… You can't do that. That's stealing. That's exactly as much stealing.
+         ansgar: You can't do that. That's stealing. That's exactly as much stealing.
          neve!: It'd take forty years to come out even.
          ansgar: …I'll set an alarm.`,{set:'er-thumb-top',like:['neve',2]}]});
     $.set('er-thumb');$.stand('dray',-1);$.stand('landfall',1);return q($,'thumb',a.id==='other'?'The scales on Cutter\'s Row now read four parts in a hundred heavy. It ought to be square in forty years.':'The scales on Cutter\'s Row read true, for the first time in forty years.',true)}
@@ -35,7 +35,7 @@ async function ansgar($){
 async function ferd($){
   if(f($,'er-thumb'))return tell($,`ferd: I've got a new drill. It's all one drill. I don't trust it.`);
   if(!f($,'er-slips')&&$.active('thumb')){await tell($,`ferd: Pay slips? I've got all of mine. I've got my mother's. I've got a drawer of people's who moved.
-       He's got them in a biscuit tin. He's written on the back of every one, in pencil.
+       He has them in a biscuit tin. He's written on the back of every one, in pencil.
        ferd: I thought it was me. I thought, I must be bad at guessing. I've been out by the same amount since I was sixteen.
        juno: Four in a hundred.
        ferd: Every time! What are the chances of that?
@@ -78,7 +78,7 @@ async function lim($){
 async function sluice($){
   if(f($,'er-half'))return tell($,f($,'er-half-names')?`TUES, 4 TO 6: RAHMA. And under that, on a new bit of brass: 6 TO 6:30. EVERYBODY.`:f($,'er-half-hush')?`TUES, 4 TO 6:30: RAHMA. She's pressed so hard that it's gone through.`:`TUES, 4 TO 6: RAHMA. Somebody's crossed out the 6 and put 6:30. Somebody else had put, *I saw that.* They've crossed it out.`);
   await tell($,`There's a brass plate on it, with a list of names and times. TUES, 4 TO 6: RAHMA. Somebody's crossed out the 6 and put 6:30, and somebody else has put, *I saw that.*`);
-  if(!$.active('halfhour')){await tell($,`tomas: That's… You don't do that. Not here. People have been *killed* over half an hour.
+  if(!$.active('halfhour')){await tell($,`tomas: You don't do that. Not here. People have been *killed* over half an hour.
        There's a line of damp earth going off from the sluice. It doesn't go to Rahma's beans. It goes the other way, toward the tractor.`);q($,'halfhour','Somebody on the terrace is taking half an hour of water that isn\'t theirs. The wet ground goes toward the tractor.')}}
 async function samir($){
   if(f($,'er-half'))return tell($,`samir: They've put on a leaf each. I counted. I'd like you to know that, because this time everybody's mentioned it.`);
@@ -149,7 +149,7 @@ async function sheep($){
   await tell($,`It's lying down, with its back to you. It's got boots on as well.
      rory: …Baa.
      moru: That is not how they are saying it.
-     The sheep sits up. He's got a sheepskin tied round him with string, and he's about eighteen, and he's soaking.
+     The sheep sits up. He has a sheepskin tied round him with string, and he's about eighteen, and he's soaking.
      rory: I was with the bailiffs. When they came for the man on the stretcher. I'd got the other end of it. And somebody hit the chief, and I ran up here, and I've been a sheep since.
      rory: They'll be looking for me. You sign for four years. If you go before, they put the rest of it on your mam.`);
   const a=await choose($,'Twenty-two sheep are watching to see what you do.',{
@@ -213,7 +213,7 @@ async function ottoline($){
      frankie: What sort of ducks?
      ottoline: Just ordinary. Brown. There was one who used to boss the others about.
      You don't think there's ever been a time when there wasn't a bit of chalk.
-     It's on the wall, just over the water, where the light gets to it. It's got its chest stuck out. It's got a hat on.`);
+     It's on the wall, just over the water, where the light gets to it. It has its chest stuck out. It has a hat on.`);
   const a=await choose($,'Ottoline hasn\'t said anything. She\'s folding up the paper bag, small.',{
     wait:['Don\'t say anything either.',`ottoline: That's him. That's exactly him. How'd you know about the hat?`,{like:['juno',1]}],
     six:['"You used to put those on everything."',`frankie: I put one on every place I left. So there'd be something there.

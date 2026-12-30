@@ -3,7 +3,7 @@
 // more: what the ordinary answer brings is worth hearing as well. In the older scenes it always is.
 export const KNACK=[
 // ---------- Kestrel and Inari ----------
- ['Tomas is listening to the wall','fieldtech','lanes','“Number two bearing. It’s been doing that since Kestrel.”',`tomas: You can hear it? …Oh, thank goodness. I thought I was getting old.
+ ['Tomas is listening to the wall','fieldtech','lanes','“Number two bearing. It’s been doing that since Kestrel.”',`tomas: You can hear it? Oh, thank goodness. I thought I was getting old.
    tomas: Come and sit down. I’ll tell you what else I can hear.`,{like:['tomas',2]}],
  ['Both of them are looking at you','smuggler','lie','“Forty kilos of nothing, for a man who doesn’t exist.”',`tomas: That’s what you always say.
    “It’s what I always carry.”`],
@@ -15,7 +15,7 @@ export const KNACK=[
    bram: You’ve dug.
    “Potatoes.”
    bram: Counts.`],
- ['She doesn’t look up from the bed','soldier','medic','Roll up your sleeve. “Take a pint. I’m the common sort.”',`voss: Sit there. Don’t talk. …Where did they teach you to offer first?
+ ['She doesn’t look up from the bed','soldier','medic','Roll up your sleeve. “Take a pint. I’m the common sort.”',`voss: Sit there. Don’t talk. Where did they teach you to offer first?
    “Everybody in my section was the common sort.”`],
  ['His tea is still steaming','envoy','read','Compliment him on the tea set.',`haskin: It was my wife’s. She said that it was a waste, out here.
    He’s talking, now, and he hasn’t noticed.`],
@@ -43,7 +43,7 @@ export const KNACK=[
  ['He has kind eyes, and he’s hoping you won’t notice','smuggler','throw','“That’s the third time you’ve looked at your cards and then lost on purpose.”',`caldis: Only the third? I must be out of practice.`,{like:['caldis',1]}],
  ['She’s straightening a flower that was already straight','envoy','staff','“You count the guests when you do that. How many short are you?”',`odile: Two, since breakfast. You’re very quick, Captain. It’s not a comfortable thing in a guest.`],
  ['A steward goes past with a tray','station','ask','Hold the door for him. You’ve got the walk.',`He says thank you without looking. Everyone who grew up on a station walks close to the wall. So does everyone who works on a ship.`],
- ['She hasn’t slept. She’s got oil in her eyebrows','dockhand','believe','“Three what? Show me your hands.”',`She shows you. She’s got all ten, and none of them’s bandaged.
+ ['She hasn’t slept. She’s got oil in her eyebrows','dockhand','believe','“Three what? Show me your hands.”',`She shows you. She has all ten, and none of them’s bandaged.
    “Then it wasn’t you. The careless ones always get it on their own hands first.”`],
  ['There are two more of them at the end of the corridor','infiltrator','tray','Take his jacket off the hook, and button it up as you walk.',`Nobody ever looks at a jacket twice. It’s a bit short in the arm.`],
  ['There’s a tiny crack in his glass','synth','off','“How long have you been holding still for?”',`auberon: My dear. You’d know, wouldn’t you?
@@ -161,7 +161,7 @@ export const KNACK=[
    “I don’t remember. I was new.”
    kidc: I’ve got one from when I fell off the L.
    She shows you.`],
- ['brass buttons, and a wrench','vanguard','juno','Go and stand next to him. Take up all of the pavement.',`They have a look at you. They have a look at the wrench. It’s suddenly quite a small wrench.`,{more:1}],
+ ['brass buttons, and a wrench','vanguard','juno','Go and stand next to him. Take up all of the pavement.',`They have a look at you, and then at the wrench, which is suddenly quite a small one.`,{more:1}],
  ['so as to have something to hold','envoy','honest','“Don’t look like it’s ten. Look like it’s a year, and you’ve got a plan.”',`mayor: Have I got a plan?
    “You’ve got us.”
    mayor: Huh. I’ve gone in front of the cameras with less.`,{more:1}],

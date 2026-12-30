@@ -14,12 +14,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    neve: Forty. I used to be. I'm Neve.
    The pony's ears have gone back, and all the daisies are leaning over.
    kidr: You can do that? You can just be a different thing?`);
-  await tell($,`larka: Children! Indoors! …Captain. How lovely. I'm afraid it isn't a visiting day.
+  await tell($,`larka: Children! Indoors! Captain. How lovely. I'm afraid it isn't a visiting day.
    ledger!: I have the ledger from Meliora. "Batch House Four. Ponies, for morale."
    larka: They're happy here. They've got a lake.
    kidr: What's a visiting day?`);
   await choose($,'There are some people coming across the grass. They\'ve got little gray boxes in their hands.',{ask:['"Ask them. They\'re standing right there."',`neve: Who wants to go outside?
-     A hand goes up. It's the smallest one there. He's got a clipboard over his face.
+     A hand goes up. It's the smallest one there. He has a clipboard over his face.
      kidr2: Is there a form?
      neve: No.
      All of the hands go up.`,{set:'sc-ask',like:['neve',4]}],
@@ -54,7 +54,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    wilf: She hasn't. I'd have it in the book.
    wilf: I'm the Lane Hall staff.
    He's gone and stood in front of the switch. He's holding a teaspoon.`);
-  await battle($,[['raider',21,4,'Masked Adept'],['enforcer',22,8,'Masked Order Captain'],['trooper',20,12,'Masked Order Guard 1'],['trooper',23,11,'Masked Order Guard 2'],['gunner',22,3,'Masked Gunner'],['drone',18,3,'Order Drone 1'],['drone',18,13,'Order Drone 2']],{way:[{q:'Wilf’s teaspoon is shaking so hard that it’s ringing.',text:'“Control says stand by. Didn’t you hear Control?”',skill:'deception',dc:21,win:'They’ve been obeying that voice for eleven weeks. They’ve never seen who it belongs to.\nwilf: S-stand by?\nThey stand by. They stand by all the way back to the lift, in step. When the doors shut, one of them’s waving.',lose:'The captain looks at Wilf. He looks at the teaspoon.'},{text:'Cut the lamps over the model, and leave them in the dark with nineteen worlds.',skill:'systems',dc:20,win:'It’s pitch black, and then all the lanes come on, in the air, blue, right through the middle of them. Two of them have never seen it. One says, “That’s Pell. That’s our *house*.”\nThey don’t so much retreat as forget what they came for.',lose:'You’ve turned the ceiling fans on.'}],scale:.64,goal:{type:'leader',who_:'Masked Order Captain',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s standing in front of the switch, with a teaspoon. Nobody\'s to touch him.'}},`You wake up under Tern. It's going round and round, about a foot above your nose. Wilf's sitting on the switch. He's got two black eyes, and he's still got the teaspoon.`);
+  await battle($,[['raider',21,4,'Masked Adept'],['enforcer',22,8,'Masked Order Captain'],['trooper',20,12,'Masked Order Guard 1'],['trooper',23,11,'Masked Order Guard 2'],['gunner',22,3,'Masked Gunner'],['drone',18,3,'Order Drone 1'],['drone',18,13,'Order Drone 2']],{way:[{q:'Wilf’s teaspoon is shaking so hard that it’s ringing.',text:'“Control says stand by. Didn’t you hear Control?”',skill:'deception',dc:21,win:'They’ve been obeying that voice for eleven weeks. They’ve never seen who it belongs to.\nwilf: S-stand by?\nThey stand by. They stand by all the way back to the lift, in step. When the doors shut, one of them’s waving.',lose:'The captain looks at Wilf. He looks at the teaspoon.'},{text:'Cut the lamps over the model, and leave them in the dark with nineteen worlds.',skill:'systems',dc:20,win:'It’s pitch black, and then all the lanes come on, in the air, blue, right through the middle of them. Two of them have never seen it. One says, “That’s Pell. That’s our *house*.”\nThey don’t so much retreat as forget what they came for.',lose:'You’ve turned the ceiling fans on.'}],scale:.64,goal:{type:'leader',who_:'Masked Order Captain',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s standing in front of the switch, with a teaspoon. Nobody\'s to touch him.'}},`You wake up under Tern. It's going round and round, about a foot above your nose. Wilf's sitting on the switch. He has two black eyes, and he's still got the teaspoon.`);
   await tell($,`wilf: I said "stand by."
    wilf: And they *did*. For about a second.`);$.pay(90)}},
 {f:'a3-door',id:'mat',at:['residence',5,7,'A mat, a bell, and eleven weeks of milk'],goal:'There\'s a plain little door, at the back of the Lane Hall. Ring the bell.',run:async $=>{
@@ -71,8 +71,8 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     cups:['Start washing up the cups.',`caldis: Oh, thank goodness. I'll dry.
      maren: I couldn't think where to start. That's all. I'd look at them. There were so many.`,{set:'ma-kind',like:['caldis',4]}],
     dark:['"Eleven thousand people live in the piece that you turned off."',`maren: Eleven thousand, two hundred and six. I turned it off myself. I went and I stood there. I knew the name of the man who had the shoe shop.
-     maren: I *know* what I've done, Captain. I've got it written down. Would you like to hear why?`,{set:'ma-hard',like:['juno',2]}]});
-  await tell($,`A man's coming down the stairs. He's got a tidy beard, and a pistol, and he's holding it the way you'd hold an umbrella.
+     maren: I *know* what I've done, Captain. I have it written down. Would you like to hear why?`,{set:'ma-hard',like:['juno',2]}]});
+  await tell($,`A man's coming down the stairs. He has a tidy beard, and a pistol, and he's holding it the way you'd hold an umbrella.
    slade: Resident. You aren't well. Go upstairs, please.
    maren: Julian. Is that my stamp?
    slade: You were on the floor. The air still had to go somewhere. I decided where.
@@ -122,7 +122,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren: There's a Miss Whitcombe, who rings me up. From that end. She only ever wants to know how wide the lane is.`);
   await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas: We do. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't make.
      farid!: There are thirty sorts of leaf…
-     una: We've got the warm water.
+     una: We have the warm water.
      tomas: They don't need a fleet. They need a plumber.`,{set:'pg-know',like:['tomas',4]}],
     law:['"It\'s the oldest law. It doesn\'t say *who*."',`moru!: No. It does not say.
      moru!: It is only ever one question. *Are they hungry?*
@@ -149,7 +149,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    moru: I am thinking that the Captain does not know.
    She's helping herself to the last potato.
    moru: I am thinking that this is why they will be looking.`);
-  await choose($,'Nine faces, and a sheep.',{you:['"What would you say?"',`juno: Me? I'd say… My dad paid for his air till the day he ran out of it. And the man who was selling it to him was sorry. They're always sorry.
+  await choose($,'Nine faces, and a sheep.',{you:['"What would you say?"',`juno: Me? My dad paid for his air till the day he ran out of it. And the man who was selling it to him was sorry. They're always sorry.
      juno: I'd say, whoever's got hold of it, we've all got to be able to get our hands on it as well. That's what I'd say.
      tomas: I'd vote for her.`,{set:'ev-juno',like:['juno',4]}],
     scared:['"I don\'t know. I\'m frightened."',`Nobody laughs.
@@ -180,7 +180,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    vane: There's a flag. It could mean something again, if it told the truth. I'd carry it.
    una: Or we could just do it ourselves. Nineteen worlds, and a room. And a kettle.
    And then it's everybody. They're standing on the seats. Somebody's thrown a hymn book.
-   speaker: Hands! We'll have hands! Those in favor of… *What* are we in favor of?`);
+   speaker: Hands! We'll have hands! All those in favor! *What* are we in favor of?`);
   await tell($,`Half of them have put up both.
    ledger!: I make it one thousand, four hundred. And something.
    He's never said "and something" in his life.
@@ -194,7 +194,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      "After you."
      "No, no. After *you*."
      una: Oh, for heaven's sake. *Both!*`,{set:'end-league',like:['tomas',3]}],
-    reform:['"Commander Vane! Put your people on the doors. And tell everybody the truth."',`She gets up on a chair. She's got her cap under her arm.
+    reform:['"Commander Vane! Put your people on the doors. And tell everybody the truth."',`She gets up on a chair. She has her cap under her arm.
      vane: The air in here is bad. It'll take us eight minutes to get everybody out, and we've got ten. If you'd like to know how I know that, I'll tell you outside.
      It's what she's like, and they believe her. There's a line of blue coats down each stair, holding hands, so that nobody goes over the edge. Some of them can't be twenty.
      They're the last ones out. Cass is the very last.
@@ -252,11 +252,11 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     three:['"I\'m going to count to three."',`You say one.
      It's got about, you see. It's been to six worlds, and it's got a bit bigger on each of them.
      You haven't said two yet, and there are four of them sitting on the floor with their hands on their heads.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'cu-half',like:['juno',2]}],
-    talk:['"Look up. Look at what you\'re cutting."','',{skill:'science',dc:23,win:`There's a small blue ball, right out at the end of the wire. It's got a light on, on one side of it.
+    talk:['"Look up. Look at what you\'re cutting."','',{skill:'science',dc:23,win:`There's a small blue ball, right out at the end of the wire. It has a light on, on one side of it.
      Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`It's pretty. It doesn't make any difference.`,won:'cu-half'}]});
   const s=(f($,'cu-half')?.6:.68)-(!w&&f($,'uc-stop')?.05:0);
   await battle($,w?[['enforcer',21,8,'Landfall Captain Voll'],['raider',20,4,'Landfall Hauler 1'],['raider',22,12,'Landfall Hauler 2'],['trooper',23,6,'Landfall Rifle 1'],['trooper',19,13,'Landfall Rifle 2'],['burner',22,4,'Landfall Welder'],['mender',24,10,'Landfall Medic']]:[['rogue',21,8,'Masked Colonel'],['enforcer',20,4,'Masked Breaker'],['trooper',22,12,'Masked Trooper 1'],['trooper',23,6,'Masked Trooper 2'],['gunner',19,13,'Masked Gunner'],['spotter',22,4,'Masked Spotter'],['mender',24,10,'Masked Medic']],
-   {scale:w?s*.88:s,goal:{type:'leader',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s holding the wire together with his hands. Keep him up, and put whoever\'s in charge down.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
+   {scale:w?s*.8:s,goal:{type:'leader',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s holding the wire together with his hands. Keep him up, and put whoever\'s in charge down.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
   if(w)await tell($,`Voll's sitting against the wall. Rask has come in. He sits down next to him.
    rask: What was she called?
    voll: …Freya.
@@ -301,6 +301,6 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 // ---------- people with something to say ----------
 S3.talk('arrivals','pruett',8,1,0,'Mrs. Pruett','a3-land',chat('xpru',`pruett: I've done two thousand. My wrist's gone.`,`pruett: I stamped a baby. It laughed.`));
 S3.talk('long','queue',12,8,1.5,'A man who isn\'t in a queue',['a3-mile','!a3-crack'],chat('xque',`queue: I don't know what to do with my arms.`,`queue: There's a queue over there. I'm trying not to look at it.`));
-S3.talk('lanes','wilf',16,10,-1.2,'Wilf, who is Control',['a3-lanes','!a3-coup'],chat('xwil',`wilf: Stand by! …Sorry. It's habit.`,`wilf: I've got you down in the book as "nice".`));
+S3.talk('lanes','wilf',16,10,-1.2,'Wilf, who is Control',['a3-lanes','!a3-coup'],chat('xwil',`wilf: Stand by! Sorry. It's habit.`,`wilf: I've got you down in the book as "nice".`));
 S3.talk('residence','maren',13,2,-.6,'Maren Achterberg, washing up',['a3-page','!a3-session'],chat('xmar',`maren: There are a hundred and forty-one cups. I didn't know I *had* a hundred and forty-one cups.`,`maren: He's not been back for his coat. He's had the same one for years. I sewed that button on.`));
 S3.talk('meadow','kidr2',12,8,1,'A boy with a clipboard',['a3-school'],chat('xkid',`kidr2: I'm making a list of what we like. I've got "ponies." I've got "not baths."`,`kidr2: I'm called Edmund. I found it on a shed.`));

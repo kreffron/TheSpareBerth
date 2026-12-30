@@ -47,7 +47,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     right:['"You\'re right about Earth. You\'re wrong about them."',`rask: Am I? You had supper down there. Did anybody tell you they were hungry?
      rask: You can't save people like that. You can only wait until they fall over, and make sure you're standing there.`],
     letter:['"I\'d like my letter."',`rask: It's in the sewing box. Help yourself.
-     He waves at it. It's got a pincushion on top.`]});
+     He waves at it. It has a pincushion on top.`]});
   await tell($,`It's the fourth sheet, the same cream paper.
    "…Landfall was informed of this at the same time as you, by its own sources, and has chosen to say nothing. We understand that it finds the silence useful. We'd ask you to forgive them. We have all found it useful…"
    ledger: That is another of them. I have put it next to the others. The edges fit, but the words do not. There is something laid across it. It wants a key.`);$.set('letter-4');
@@ -60,7 +60,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
    cass: What did he say?`);
   const b=await choose($,'It\'s warm in here. Neve\'s looking at you. It isn\'t a plea. She\'s just waiting to see which way it\'s going to come from.',{her:['"Neve. You tell him. I\'m right here."',`neve: It was me. It was my codes.
      neve: They said it'd be empty. They said they'd just put the lights out. I gave them the numbers over a cup of tea. It was two hundred and six people, Cass. I've got a list.
-     neve: He's number ninety-one. Dele Idowu. Music. I didn't know he'd got a brother. I'd have… I don't know what I'd have done.`,{set:'co-neve',like:['neve',3]}],
+     neve: He's number ninety-one. Dele Idowu. Music. I didn't know he'd got a brother. I don't know what I'd have done.`,{set:'co-neve',like:['neve',3]}],
     you:['Tell him yourself. Plainly.',`You say it. It's surprising how short it is.
      neve: It's true.
      neve: He's ninety-one. On my list. I know all of them.`,{set:'co-you'}],
@@ -92,7 +92,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      rask: And after that?
      ilse: After that, there's the washing-up.`,{if:known($,'d'),tag:'Known for doing your duty',lean:'d2',set:'rask-home',like:['cass',2]}],
     lock:['"Post Eleven\'s got a cell. Hasn\'t it?"',`cass: It's got the herbs in it, sir. I can move the herbs.`,{set:'rask-cell'}]});await $.floor()}},
-{f:'tn-truth',id:'ct',at:['redoubt',22,11,'Cass, sitting on a sledge'],who:[['cass',22,10,2.4]],goal:'Cass has gone to sit on his own. Somebody should go after him.',run:async $=>{await tell($,`He's got the clarinet case on his knees.
+{f:'tn-truth',id:'ct',at:['redoubt',22,11,'Cass, sitting on a sledge'],who:[['cass',22,10,2.4]],goal:'Cass has gone to sit on his own. Somebody should go after him.',run:async $=>{await tell($,`He has the clarinet case on his knees.
    cass: I've been trying to be angry at her. I had it all ready. It's five years' worth. And then she knew what number he was.`);
   const a=await choose($,'It\'s so cold that the stars have got edges.',{moved:['"She\'s moved four hundred and thirty people since. She counts them against it."',`cass: Does it work?
      you: I don't think so.
@@ -100,7 +100,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     angry:['"You\'re allowed to be angry, Cass."',`cass: Is there a form?`,{like:['cass',2],set:'co-wept'}],
     order:['"I need you both. Can you work with her?"',`cass: Yes, sir.
      cass: I'd have liked you to have asked it the other way round. But yes, sir.`,{set:'co-order'}]});
-  await tell($,`Neve's come up behind you. She doesn't make any noise. She's got a piece of paper, and it's been folded so often that it's coming apart.
+  await tell($,`Neve's come up behind you. She doesn't make any noise. She has a piece of paper, and it's been folded so often that it's coming apart.
    neve!: You can have it. The list. I know it by heart anyway.
    cass: No, ma'am. You keep it.
    cass: Would you… Would you read me the ones on either side of him? I'd like to know who he was sitting with.
@@ -136,10 +136,10 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     letter:['Show him the letter. All four parts.','',{skill:'insight',dc:20,win:`He reads the first page, and he sits down on somebody's bunk. It hasn't been sat on for two years.
       vane: "Look to your own defense, and your own bread." Eleven weeks. They've had this for eleven weeks. And they sent me out here for some bottles of air.`,lose:`vane: Good Lord. That's above my grade. Turn it over, would you? I haven't seen it.`,won:'va-turned'}],
     cass:['"It isn\'t my post. Cass?"',`He'd very much like it if they didn't.
-      cass: I can't be relieved, sir. I'm sorry. I've looked it up. It's got to be "properly". And I don't think… I don't think that this is properly.
+      cass: I can't be relieved, sir. I'm sorry. I've looked it up. It's got to be "properly". And I don't think that this is properly.
       cass: I'd like to stay on watch. You can put it down as mutiny. I've got the form.`,{set:'ca-refused',like:['cass',3]}]});
   if(f($,'ca-refused')&&!f($,'va-turned')){const c=await choose($,'Vane looks at the form. It\'s been filled in. It\'s got yesterday\'s date on it.',{tea:['Put the kettle on.',`There are twelve cups. You take down eight.
-      ensign: Sir? I'm from Pell. My mum's on half rations too. I don't… I'm not carrying that. Sir.
+      ensign: Sir? I'm from Pell. My mum's on half rations too. I'm not carrying that. Sir.
       Another one of them puts down his crate. And another.
       vane: Oh, for heaven's sake. All right! All right. Milk?`,{set:'va-turned'}],push:['"You heard him, Commander."',`vane: I did. I was rather hoping that I hadn't. Sergeant.`]})}
   if(!f($,'va-turned')){await tell($,`vane: I've got my orders. I'm sorry. I really am. Sergeant, clear the corridor.
@@ -201,7 +201,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      una: Good Lord. She's learned to say it.
      And then a woman comes out of the blue hull with a bread knife. And a man comes out of the pale one with half a door.`);
   const own=f($,'rask-gone')?'Landfall':'Bailiff';
-  await battle($,[['trooper',3,6,own+' Rifle 1'],['raider',2,4,own+' Hand 1'],['burner',4,9,own+' Torch'],['spotter',2,10,own+' Lookout']],{scale:.72,goal:{type:'guard',ward:['enforcer',15,9,'Una Thorsen','una'],text:'Hold the street with half the town behind you. Keep Una on her feet.',waves:[{at:2,foes:[['trooper',14,17,own+' Rifle 2'],['trooper',11,17,own+' Rifle 3']]},{at:4,foes:[['enforcer',28,8,own+' Sergeant'],['mender',29,9,own+' Medic']]}]}},`You wake up in a chair. It's your chair. It's got your name on it, in chalk. Three hundred people are standing in front of it.
+  await battle($,[['trooper',3,6,own+' Rifle 1'],['raider',2,4,own+' Hand 1'],['burner',4,9,own+' Torch'],['spotter',2,10,own+' Lookout']],{scale:.72,goal:{type:'guard',ward:['enforcer',15,9,'Una Thorsen','una'],text:'Hold the street with half the town behind you. Keep Una on her feet.',waves:[{at:2,foes:[['trooper',14,17,own+' Rifle 2'],['trooper',11,17,own+' Rifle 3']]},{at:4,foes:[['enforcer',28,8,own+' Sergeant'],['mender',29,9,own+' Medic']]}]}},`You wake up in a chair. It's your chair. It has your name on it, in chalk. Three hundred people are standing in front of it.
      una: Get up, Captain. You've had your go at speaking. Now it's the other bit.`);
   await tell($,`They run. They run as far as the ice, and they stop, because Eskil's down there with Bertha.
     "THE COUNCIL APOLOGIZES," says Bertha, "FOR ANY INCONVENIENCE."`);await $.floor()}},
@@ -211,7 +211,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     You go to the small red hull, at the end of the row. You can just see her, in the dark, sitting straight at the table with her hands in front of her.
     cass: Nobody's ever done that, sir. Not in ninety years.
     Nobody's been to see her since the sledges came. They nod. They say good evening.`);
-  await tell($,`A door opens. It's Gudrun. She's got a pan with a cloth on it. She goes across the snow, and she doesn't knock.
+  await tell($,`A door opens. It's Gudrun. She has a pan with a cloth on it. She goes across the snow, and she doesn't knock.
     gudrun: I'm still angry.
     una: I should hope so.
     gudrun: Budge up, then.
@@ -230,7 +230,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     cass: I hung the coat back up. It isn't empty. It's covered.`,
     `cass: There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
     cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought nobody saw.
-    caldis!: She'll have gone without, you know. She always… They always do, that sort.`,
+    caldis!: She'll have gone without, you know. They always do, that sort.`,
     f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`);
   const{finish}=await import('./chart.js');await finish($,'tn',summary($),{title:'Tern',text:Count(parts($.S))+' parts of the letter. Six hundred and eleven people have had their supper.'})}});
 export function summary($){const x=k=>f($,k),o=[];o.push(x('tn-earth')?'Tern signed the Common Air again, as an equal. It’s in big letters.':x('tn-league')?'Tern joined Landfall, and is making it hold its meetings on a Tuesday.':x('tn-trade')?'Halfway needed water and beds. Tern had far too much of both, and was delighted to help.':'Tern ate the oats, and owes nobody anything.');

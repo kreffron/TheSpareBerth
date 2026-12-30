@@ -167,7 +167,7 @@ export const CLASSES = {
   vanguard:   {name:'Vanguard', die:10, saves:['str','con'], armor:['light','medium','heavy']},
   infiltrator:{name:'Infiltrator', die:8, saves:['dex','int'], armor:['light']},
   fieldtech:  {name:'Fieldtech', die:8, saves:['con','int'], armor:['light','medium'], power:'int'},
-  adept:      {name:'Adept', die:8, saves:['wis','cha'], armor:['light'], power:'wis'},
+  adept:      {name:'Adept', die:10, saves:['wis','cha'], armor:['light'], power:'wis'},
   pathfinder: {name:'Pathfinder', die:8, saves:['dex','wis'], armor:['light','medium']},
   keeper:     {name:'Keeper', die:10, saves:['con','wis'], armor:['light','medium','heavy']},
   marshal:    {name:'Marshal', die:8, saves:['wis','cha'], armor:['light','medium']},

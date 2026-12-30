@@ -13,14 +13,14 @@ export async function arrive($){$.set('row-eve');$.S.hour=18.5;await $.move('tow
     juno: This is Cutter's Row. I grew up two streets that way.
     tomas: Three locks, then. The power, the order and the clamps. I'd like it noted that I've had one sandwich today.
     neve: They shut the gates at night. Nothing's getting unlocked before morning. Not by us, not by anybody.
-    ${$.has('late')?`juno: I want to see Imani. I want to see her now.`:`juno: Then I'm going to find Imani. …You could come, if you want. You don't have to.`}`);goal($)}
+    ${$.has('late')?`juno: I want to see Imani. I want to see her now.`:`juno: Then I'm going to find Imani. You could come, if you want. You don't have to.`}`);goal($)}
 
 // What there is to do with an hour. Two the first night, and one the second
 const HOUR={
   neve:['Walk down to the dock gate with Neve.',async $=>{await tell($,`You can't get through, but there's a grille, and you can see the container from there. Its doors have been propped open with a chair.
       neve: I'd got the papers. I'd got a van. I'd got a man on the gate who was only going to look the other way.
       you: What happened?
-      neve: He looked. He's got children, and he looked. …I'd have looked.`);
+      neve: He looked. He's got children, and he looked. I'd have looked.`);
     if($.has('late'))await tell($,`neve: I keep doing the sum. Thirty-one, take away four. I know what it comes to. I keep doing it.`);
     await tell($,`neve: I'm good at this, Captain. I don't usually have to ask for help on an open channel.`);$.like('neve',1)}],
   tomas:['Go up on the canteen roof with Tomas.',async $=>{await tell($,`tomas: That's the Air Works, with the steam coming off it. No power there, no power on the dock. The order's in the big house, with the nice windows. And the clamps are under the old shaft, out past the last lamp.
@@ -38,7 +38,7 @@ async function hour($,n){for(;n>0;n--){const l=Object.keys(HOUR).filter(k=>!$.ha
 
 export async function supper($){if(!$.has('imani-done')&&$.S.crew.includes('juno'))return tell($,`juno: You go in. I'll eat when I've seen her.`);
   await tell($,$.has('late')?`There are four bowls upside down on the counter. Nobody's moved them.
-      dov: They'd have been in tonight. It's lentils. …Sit down. Everybody sits down.`:$.has('dock-end-give')?`Then they go on, more quietly, and a man picks up his bowl and takes it to another table.
+      dov: They'd have been in tonight. It's lentils. Sit down. Everybody sits down.`:$.has('dock-end-give')?`Then they go on, more quietly, and a man picks up his bowl and takes it to another table.
       amal: Everybody gets soup. Nobody has to sit with you.`:`Everybody who was on the dock today is in here, and so's everybody who's saying they were.
       dov: That's your table. One of the legs is short. Don't lean on it, and don't mention it.
       amal: He's been going to mend it since we were married.`,
@@ -58,7 +58,7 @@ async function night($){$.S.hour=22.5;$.set('fn-night');await $.move('town',8,14
       juno: Don't sit up. Lie flat, and don't talk. You use less.
       tomas: Till when?
       juno: Till they come back on. They told people it was maintenance. It's been maintenance since the spring.
-      Through the wall you can hear the family next door, all doing the same thing. They've got a baby in there. Even the baby's quiet.`);
+      Through the wall you can hear the family next door, all doing the same thing. They have a baby in there. Even the baby's quiet.`);
   await choose($,'It’s cold, and your chest’s starting to hurt.',{synth:S.hero.origin==='synth'&&['Stop breathing. You only do it to be polite.',`It won't make much difference, in a room this size.
       juno: Captain? You've gone quiet.
       you: I'm all right. Have mine.

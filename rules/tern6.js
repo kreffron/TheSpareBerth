@@ -47,7 +47,7 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
       force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor. ${aboard($,'ledger')?`Ledger helps. He says it's the nicest evening he's had for years.`:`Neve does the edges first. She says that you always do the edges first.`}`}]})}},
   {f:'sp-b',at:['skerry',6,8,'Old Hanne, who never forgets a hat'],who:[['hanne',7,9,-1.2]],run:async $=>{await tell($,`hanne: The one with the red hair, that was the cook. I had a dance with him. He was called… He'd got a silly name. Percival. Percival *Snow*.
     hanne: And there was a woman with a baby coat, and no baby. I never asked. I've thought about that. I ought to have asked.
-    It's in her pocket. She's been carrying it since. There's a name sewn into the collar.`)}},
+    It's in her pocket. She's been carrying it since, with a name sewn into the collar.`)}},
   {f:'sp-c',at:['hulk',12,2,'A row of lockers that nobody\'s opened'],if:'tn-hulk',run:async $=>{await tell($,`It's the *Griselda*'s spare crew kit. She must have swapped it, for coal.
     A tooth, in a twist of paper. A note that says, "Buy EGGS."
     juno: I can't look at the eggs one.`)}},
@@ -62,12 +62,12 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
      Nobody tells the children not to sing.`,{set:'sp-sea',like:['cass',2]}],
      fire:['"You\'ve got the Kettle. You could thaw one field."',`una: That'd be a week's heat.
      solveig: It'd be a week's heat between six hundred and eleven of us. That's not much each.
-     There's a mutter. It goes round. It's people offering their stoves.`,{if:any($,'kt-lemon','tn-kettle'),set:'sp-fire',like:['juno',2]}],
+     A mutter goes round. It's people offering their stoves.`,{if:any($,'kt-lemon','tn-kettle'),set:'sp-fire',like:['juno',2]}],
      keep:['"They\'re company. Let them stay."',`una: …Yes.
      una: Yes. I think I'd miss them.`,{set:'sp-keep',like:['ledger',2]}]});$.pay(60);$.like('ledger',2)}}]);
 // ---------- a small war ----------
 T.side('kings','Kings',['tn-steps','tn-rask'],[
- {f:'ki2-1',at:['redoubt',17,12,'Two marines, tied to a stove'],who:[['pris1',16,12,1],['pris2',18,12,-1],['ilse',20,11,-1.4]],text:'Landfall\'s got two of the Protectorate\'s marines tied to a stove. Ilse will play for them. She\'s never lost.',run:async $=>{await tell($,`It's a warm stove. They've got a blanket each. One of them's got a mustache drawn on him.
+ {f:'ki2-1',at:['redoubt',17,12,'Two marines, tied to a stove'],who:[['pris1',16,12,1],['pris2',18,12,-1],['ilse',20,11,-1.4]],text:'Landfall\'s got two of the Protectorate\'s marines tied to a stove. Ilse will play for them. She\'s never lost.',run:async $=>{await tell($,`It's a warm stove. They have a blanket each. One of them's got a mustache drawn on him.
    ilse: They came up the cliff on Thursday. They'd got maps. They'd got them the wrong way up.
    pris1: Name, rank and number. That's all you'll… Is that soup?
    ilse: They're mine. It's fair. I won't hurt them, and I won't give them back. They eat like horses.
@@ -109,7 +109,7 @@ T.side('marit','Number Seventy-Two',['co-done'],[
    neve!: Don't. Don't, it's all right. It's fine.
    marit: Get up! Get up, so I can do it again!`);
    await choose($,'Neve\'s getting up. She\'s wiping her mouth. She\'s putting her hands behind her back.',{stop:['Stand between them.',`marit: She was eleven!
-     She's hitting you now. It's got no weight in it at all. After a bit, it's just her forehead.`,{like:['neve',2]}],
+     She's hitting you now. It has no weight in it at all. After a bit, it's just her forehead.`,{like:['neve',2]}],
      name:['"What was her name?"',`marit: …
      marit: Kari. She was called Kari.
      neve!: Seventy-two. Kari Holm. She'd got a loose tooth.
@@ -153,7 +153,7 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
    It *is* a sponge. It's a bath sponge.
    juno: Captain. I think that these are…
    gudrun: The Harvest Tea has been held in this hall for *a hundred and twelve years*.
-   They're all looking at you. They've got their good collars on.`);
+   They're all looking at you. They have their good collars on.`);
    await choose($,'Someone\'s handed you a fork.',{eat:['Eat a slice of every one of them.',`There's the sponge. There's something with raisins in it, and they aren't raisins. There's a thing that rings when you cut it.
      "It's a bit dry," you say.
      It's the biggest cheer you've ever had for anything.`,{set:'ck-ate',like:['juno',2]}],

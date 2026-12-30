@@ -20,7 +20,7 @@ after(S3,'a3-page',
   await choose($,'It\'s quite a small chair.',{nay:['"No. You put it there. You move it."',`She looks at it for a long time. It takes her both hands. It's only a kitchen chair.
      It leaves four marks on the floor. She stands on one of them.`,{set:'ch-hers',like:['juno',2],lean:'s1'}],move:['Move the chair.',`maren: I should come. I ought to come.
      moru!: You should put the kettle on. There will be six.`,{set:'ch-move',like:['moru',3]}],
-    ask:['"What else does it say?"',`maren: It does my husband. He's been dead for twelve years. It's got his cough.
+    ask:['"What else does it say?"',`maren: It does my husband. He's been dead for twelve years. It has his cough.
      The tap's running. There isn't anything under it.`,{set:'ch-ask',like:['neve',2]}]})}},
 {f:'a3-dark',goal:'Get the lights back on. There are three breakers, and it\'s dark, and you aren\'t alone.',need:3,parts:[
   {f:'dk-a',at:['dark',7,3,'The first breaker, in a hat shop'],run:async $=>{await $.ui.fx?.('echo','hush');await tell($,`Your lamp makes a small room, and the small room moves when you do.
@@ -33,7 +33,7 @@ after(S3,'a3-page',
   {f:'dk-b',at:['dark',17,11,'The second breaker, by a telephone'],run:async $=>{await tell($,`On the corner, the receiver of a public telephone's hanging down by its wire.
      The receiver's talking.
      mt: …said I'd only be a minute. I'd only be a minute. Captain? I've found the breaker. It's just down here.
-     Tomas is right behind you. He's got his hand over his own mouth.`);
+     Tomas is right behind you. He has his hand over his own mouth.`);
      await choose($,'It\'s got him almost perfectly. It\'s only that it doesn\'t know when to stop for breath.',{hang:['Hang up.',`*Click.*
        There are nine other telephones on this street. They all start to ring.`,{like:['tomas',2]}],
       talk:['Pick it up. "Who did you used to be?"',`It doesn't say anything for a while.
@@ -60,7 +60,7 @@ after(S3,'a3-page',
   const a=await choose($,'The kids are behind you. There\'s a full tank on Tomas\'s back. Every one of those faces is turned towards it.',{air:['Take the tank off. Put it down in the road. Open it.','',{skill:'insight',dc:f($,'dk-talk')?16:21,win:`It hisses. They come down off the roofs without any noise, and they get round it, in a ring.
      They don't take it. One of them's got its hands out.
      Something happens to the places where their faces go. They stop looking for anybody else's.
-     tomas: That's all that it was. That's all that it ever was. They're only… They'd run out. Whoever they were. They'd run out, and they never knew they could stop.
+     tomas: That's all that it was. That's all that it ever was. They'd run out. Whoever they were. They'd run out, and they never knew they could stop.
      When the tank's empty, there's only some frost, in the shape of a great many hands. They're all open.`,lose:`It hisses. They all come down at once.
      They don't want to share.`,won:'vo-air'}],
     stay:['Take your own mask off. Go and sit down with them.',`It's cold. It's like sitting down in a stream. They've all come round. You've got one breath, and you use it. You tell them your name, and what you had for breakfast.
@@ -75,11 +75,11 @@ after(S3,'a3-page',
   await tell($,`Maren's in the doorway. She's in Moru's boots.
    You can see her lips going. She gets to six, and she stops, and she does it again.
    mia: Are you the Resident? You've got my mum's letter. She wrote you nine.
-   maren: Yes. I've got them all. I'm so sorry. I read every one.
+   maren: Yes. I have them all. I'm so sorry. I read every one.
    maren: Shall we go and answer it?`);$.pay(120);$.find()}});
 // ---------- small jobs ----------
 S3.side('spoken','Is He Spoken For?',['a3-soup'],[
- {f:'sk-1',at:['arrivals',8,2,'Mrs. Pruett, straightening her cardigan'],who:[['pruett',8,1,0]],if:$=>aboard($,'ledger'),text:'Mrs. Pruett would like to have tea with Ledger. She\'s filled in a form about it. So has he.',run:async $=>{await tell($,`pruett: Your friend. The tall one, with the printer. Does he, would you say, have… hobbies?
+ {f:'sk-1',at:['arrivals',8,2,'Mrs. Pruett, straightening her cardigan'],who:[['pruett',8,1,0]],if:$=>aboard($,'ledger'),text:'Mrs. Pruett would like to have tea with Ledger. She\'s filled in a form about it. So has he.',run:async $=>{await tell($,`pruett: Your friend. The tall one, with the printer. Does he, would you say, have *hobbies*?
    ledger!: I have forms.
    All of his lights have gone the color of a sunset.
    pruett: So have I, dear. So have I.
@@ -109,7 +109,7 @@ S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
    She gives him her foot.`);await tell($,`She walks up the hall in them, and she walks back. They squeak.
    maren: They're lovely. They're just as nice as I'd thought.
    grumm: They'll give a bit. You've got to go out in them, mind.`);$.pay(60)}}]);
-S3.talk('dark','celli',20,8,-1.5,'Ottilie, with a cello','a3-voices',chat('xcel',`celli: It's got a wonderful echo. …Sorry. That was in poor taste.`,`celli: I'm doing requests. Somebody asked for *anything that isn't a lullaby*.`));
+S3.talk('dark','celli',20,8,-1.5,'Ottilie, with a cello','a3-voices',chat('xcel',`celli: It has a wonderful echo. Sorry. That was in poor taste.`,`celli: I'm doing requests. Somebody asked for *anything that isn't a lullaby*.`));
 after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand people, and five closed doors'],who:[['voll',5,8,1.2],['drayman',10,8,-1.5],['vane',4,10,1.6],['halb',13,8,-1.4]],goal:'The crack\'s getting longer. They\'re all down at the docks, and nobody\'s opened a door.',run:async $=>{
   await tell($,`They've got prams. There's a man with a bath on his back.
    There are five ramps, and there's a line of guns at the bottom of every one. They're all pointing them at each other.
@@ -152,7 +152,7 @@ S3.side('standby','Stand By',['a3-lanes'],[
    He's saying it to a cup.
    cass: When were you last relieved, Control?
    wilf: What's relieved?
-   There are sixteen ships on the board. There are six arms. They've all been told that they're next.`);
+   There are sixteen ships on the board and six arms, and every ship's been told that it's next.`);
    const a=await choose($,'It\'s an old chair. It\'s got a cushion on it that somebody\'s mum made.',{sit:['"Go and lie down. I\'ll take it."',`wilf: You can't. You've got to be qualified.
      He's asleep before he's got to the end of it. He's under the desk.`],later:['"Hold on a bit longer."',`wilf: Righto. Stand by.`]});if(a.id==='later')return false;
    const r=$.ui.play3?await $.ui.play3('standby'):{landed:12+Math.floor($.r()*5),lost:0};if(!r)return false;
@@ -182,9 +182,9 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
      She's underlined it twice.`,{set:'lb-num',like:['ledger',2]}]})}},
  {f:'lb-voll',at:['chamber',14,12,'Captain Voll, on his own, in four hundred seats'],who:[['voll',14,13,3.1]],run:async $=>{await tell($,`voll: She'd have been twenty-two. Freya. She did the lamps, on Corrigan. She rang up, and she said they'd been told to conserve. And then she didn't ring up.
    voll: You want to know what's wrong with mine? *Nothing's* wrong with it. Nobody can let you down, if you never asked them for anything.
-   He's got his hand on the back of the next seat. He's patting it.`);await choose($,'Downstairs, they\'re opening the doors.',{sit:['Sit in the row behind him. Don\'t say anything.',`He goes on patting it. After a bit, he stops.
+   He has his hand on the back of the next seat. He's patting it.`);await choose($,'Downstairs, they\'re opening the doors.',{sit:['Sit in the row behind him. Don\'t say anything.',`He goes on patting it. After a bit, he stops.
      voll: It's a terrible way to live. I wouldn't wish it on a dog.`,{set:'lb-voll2',like:['neve',3]}],name:['"There\'s a lady called Marit. She\'s got a bell with all of their names on it."',`voll: Has it got an F?
-     It has. You remember it. It's the hundred and fortieth. It's got a nice tone.`,{if:f($,'mr-name'),set:'lb-voll2',like:['neve',4]}]})}}],
+     It has. You remember that one, the hundred and fortieth. It had a nice tone.`,{if:f($,'mr-name'),set:'lb-voll2',like:['neve',4]}]})}}],
  run:async $=>{await tell($,`Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`)}});
 // ---------- have you got room? ----------
 after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who isn\'t in any of the queues'],who:[['frankie',6,8,1.5]],goal:'They\'ve nearly all gone aboard. There\'s one person left, standing by your own ramp.',run:async $=>{const o=$.S.hero.origin;

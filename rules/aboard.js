@@ -22,7 +22,7 @@ const NEWS={
     tomas: It's got a pilot light. Look at that. It just stays on.
     juno: You've cried at a stove.
     tomas: I've had something in my eye.
-    He makes soup for twelve. There aren't twelve of you. It all goes.`}],
+    He makes soup for twelve, and there aren't twelve of you, and it all goes.`}],
   garden:[{who:'moru',t:`There's earth on the floor of the commons, for the first time ever, and nobody's cross about it.
     moru: You are putting your hand in. No, no. Flat. You are asking it how it is.`},{who:'neve',t:`There's earth on the floor of the commons, for the first time ever, and nobody's cross about it.
     neve: We never had one of these. In the place. We had a picture of one.
@@ -41,7 +41,7 @@ const NEWS={
   ears:[{who:'neve',t:`She's got one earphone in, and her feet up on something that cost four hundred marks.
     neve: You can hear everything. There's a man on Kestrel who sings when he thinks he's off the air.
     neve: I'm not going to tell him.`}],
-  doc:[{who:'tomas',t:`It's got a glass lid, and a calm voice, and it's already told Tomas that he ought to lose some weight.
+  doc:[{who:'tomas',t:`It has a glass lid, and a calm voice, and it's already told Tomas that he ought to lose some weight.
     tomas: I'm not getting in it.
     juno: You'll get in it when I put you in it.
     tomas: …It's got a nice manner, I'll give it that.`}],
@@ -91,7 +91,7 @@ const SAY={
     [$=>f($,'om-done'),`juno: I keep opening the airlock to see if it's still dark. It's space. It's always dark. I don't know what I'm expecting.`],
     [$=>f($,'br'),`juno: I've been teaching Neve to land. She's good. She doesn't slow down. She'll learn, or she won't.`],
     [$=>f($,'ac'),`juno: I've never been to Earth. You're not supposed to say that. You're supposed to say you've never been back.`],
-    [w0,`juno: Go on. Sit in it. It's your ship. …Not like that.`],[w0,`juno: Listen. No, that's fine. It's when it stops doing that.`]],
+    [w0,`juno: Go on. Sit in it. It's your ship. Not like *that*.`],[w0,`juno: Listen. No, that's fine. It's when it stops doing that.`]],
   tomas:[[w0,`tomas: Pass me the… No. The other one. The one that looks like it.`],
     [w0,`tomas: I've counted the spoons. I make it twenty-three. There were seven when we left Kestrel.
       tomas: I'm not asking anybody anything. I'd just like it known that I've counted.`],

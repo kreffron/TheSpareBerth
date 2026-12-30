@@ -33,7 +33,7 @@ after(C,'ci-tower',
    Everybody falls over, slowly, in the same direction. It stops with its nose sticking out over Lake Street, and four stories of nothing underneath.
    motor: This is Lake. Doors open on the left. For the love of God, nobody use the right.`);
   await choose($,'Forty people are climbing out of the front car. They\'re looking at you as if you were in charge.',{ask:['"Can any of you stop her?"',`sub: Stop her? Honey, there's a valve. I designed the bilges on that class of ship. You turn one little screw, and they won't go anywhere but down.
-     She's got a hatpin. She's looking at it thoughtfully.`,{set:'el-valve',like:['tomas',3]}],
+     She has a hatpin. She's looking at it thoughtfully.`,{set:'el-valve',like:['tomas',3]}],
     home:['"Go home. Go to your families."',`Nobody moves.
      sub: And then who'd fix it?
      sub: We're coming with you. Try and stop us. We've had a boring year.`,{set:'el-come',like:['moru',2]}]});$.pay(90)}},
@@ -56,7 +56,7 @@ after(C,'ci-tower',
    tib: The Protectorate.
    Nobody wants to be the one to say it.`);
   await tell($,`On the wall, in pencil, a list you know. HALFWAY. PELL. KESTREL. TERN. Each has a neat little line through it, and a date.
-   There's one left. It says SECUNDA. It says TOMORROW.
+   There's one left, and it says SECUNDA, and TOMORROW.
    tib: And then I'm done. I get a clock.`);
   const a=await choose($,'He\'s wrapping up his crusts. He\'s tidy. He\'s closed thirty roads, and he\'s never once been told what was at the end of them.',{tell:['Tell him. One lever at a time. Say who lives there.',`you: They light a lamp for anybody who's out late. And there's a man there called Magnus, who carved cheeses out of wood, so that nobody'd worry.
      You tell him about a boy who found a bean on his glove.
@@ -75,7 +75,7 @@ after(C,'ci-tower',
      He looks at the wall. You can see it coming to him, from a long way off.
      tib: They go up.
      tib: They go up as well. My God. I never thought of that.`,{set:'ti-lever',like:['neve',2]}]});
-  await tell($,`He gets hold of TERN. It's stiff. He gets both hands to it. You get hold of the other side.
+  await tell($,`He gets hold of TERN, and it's stiff, so he puts both hands to it, and you take the other side.
    It goes up. It goes *clunk*. Somewhere a long way over your head, there's a road.
    tib: Oh. That's much nicer. It's got a much better noise.
    By the time you've reached the ladder, he's doing them two at a time.`);$.pay(100);$.find()}},
@@ -143,7 +143,7 @@ const BITS=[['dg-bun','a poppy-seed bun'],['dg-must','yellow mustard'],['dg-onio
 C.side('dog','Dragged Through the Garden',['ci-loop'],[
  {f:'do-1',at:['loop',10,5,'Mr. Papadakis, in despair'],who:[['hotdog',10,3,0]],text:'Mr. Papadakis hasn\'t made a true Chicago dog in his life. He\'s got the dog. He\'s missing the other eight things. Nobody\'s ever to mention ketchup.',run:async $=>{await tell($,`hotdog: You want to know a secret? I'm a fraud.
    hotdog: What you had? That was a sausage, and an onion, and a prayer. My grandfather made it right. *His* grandfather made it right. Eight things. You drag it through the garden. And there's no garden!
-   He's got a card. It's laminated. It's been laminated about four times.
+   He has a card. It's been laminated about four times.
    hotdog: "Bun, with the poppy seeds. Mustard, yellow. Relish, so green that you want to call somebody. Onion. Tomato. Pickle. Two sport peppers. Celery salt."
    hotdog: And you see that? At the bottom? In red?
    It says NEVER. It's been underlined so hard that it's gone through.`);
@@ -161,7 +161,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      tavern: It's a casserole! You cut it in squares, it's thin, you hold it in one hand, you hold a beer in the other. That's how God intended!
      dish: I'm Big Lou.
      tavern: *I'm* Lou.
-     They haven't spoken for thirty years, except like this. They've got one jar of mustard. It was their mother's.`);
+     They haven't spoken for thirty years, except like this. They have one jar of mustard. It was their mother's.`);
      await choose($,'They\'ve both got their arms folded. They both want to know what you think.',{deep:['"Deep dish."',`dish: HA!
        tavern: Ma always said that out-of-towners liked you best.
        dish: She said that about *you*.
@@ -175,7 +175,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      card!: I only did that once.`)}},
   {f:'dg-relish',at:['river',28,4,'A window in the lock-house, and it\'s glowing'],run:async $=>{await tell($,`On the sill, behind the glass, there's a jar.
      AUGIE'S GRANDMA'S, in blue ink.
-     tomas: He uses it for a night-light. Is it… safe?
+     tomas: He uses it for a night-light. Is that *safe*?
      juno: It's Chicago safe.
      You take two spoonfuls. It hums. You put it in Ledger, for the sake of everybody's pockets.`)}},
   {f:'dg-tom',at:['river',8,11,'A tomato plant, on somebody\'s windowsill'],run:async $=>{await tell($,`One. It's about as big as a marble. He's polished it.`);await choose($,'He\'s been looking after that tomato since April.',{trade:['Give him a seed, from Terrace Nine.','He looks at it. He puts on his other glasses.\n     "Does it like the dark?" he says.\n     You tell him that it sings.\n     He cuts the tomato himself. He does it with a ruler.',{like:['moru',2]}],tell:['"It\'s for a hot dog. A real one."','He puts the broom down.\n     "With the celery salt?" he says. His voice has gone.',{like:['caldis',1]}]})}},
@@ -187,7 +187,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
        She gives you a spear.`,{like:['neve',1]}]})}},
   {f:'dg-pep',at:['loop',28,4,'An Italian beef, and an argument'],who:[['beef',29,3,-.6]],run:async $=>{await tell($,`beef: Dry, wet, or dipped?
      juno: What's dipped?
-     She takes the whole sandwich. She puts it in the gravy. She holds it under. It's got the structural integrity of a wet sock.
+     She puts the whole sandwich in the gravy, and holds it under. It has the structural integrity of a wet sock.
      juno!: Oh my God.
      beef: You stand like this. Elbows on the counter. Feet back. That's the Italian stance. Otherwise it goes on your shoes.
      All of you do the stance. There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
@@ -239,12 +239,12 @@ C.side('cubs','There\'s Always Next Year',['ci-winnie'],[
  {f:'cb-2',at:['union',22,8,'Top of the ninth'],who:[['ump',25,9,-1.5],['kidc',26,10,-1.4],['teach',22,10,1.2]],text:$=>f($,'cb-lost')?'The Union Station Cubs won, four to three. Forty thousand people were awake. There\'s going to be a parade.':f($,'cb-hit')?'You won. Nobody\'s talking to you. Moru\'s been traded.':'It rained in the station. Nobody knows how. It\'s being replayed on Saturday.',run:async $=>{await tell($,`It's four to three, to the Cubs. There's a dentist on second base.
    They've been pretending not to watch, and then around the fourth inning somebody shouted at the umpire, and that was that. There's a man selling peanuts. You don't know where he got the peanuts.
    Moru struck out, looking. Caldis stole third, and then he gave it back. Juno's been thrown out for language.
-   The kid in the hat's on the mound. He's got his tongue sticking out.`);
+   The kid in the hat's on the mound. He has his tongue sticking out.`);
    if($.ui.play3)await $.ui.play3('sock');
    await choose($,'It\'s the last pitch. Here it comes. It\'s a sock.',{miss:['Swing. Miss it by a mile.','',{skill:'deception',dc:15,win:`You swing so hard that you go right round, and you sit down. There isn't a person in that station who'd swear you meant it.
      ump: Strike THREE!
      You've never heard the sound before. It's what forty thousand people do when they've just been given something.
-     kidc: WE WON! WE WON! It's NEXT YEAR!`,lose:`You swing. You wink at Neve. He sees you.
+     kidc: WE WON! WE WON! It's NEXT YEAR!`,lose:`You swing, and you wink at Neve, and he sees you do it.
      kidc: You did that on purpose!
      ump: Strike three! You're OUT! I don't care! It COUNTS!
      It counts. It turns out that nobody minds at all.`,set:'cb-lost',like:['moru',3]}],
@@ -277,7 +277,7 @@ C.side('six6','There Were Six of Us',['ci-winnie'],[
    winnie: Then you've got time to do our second paragraph. Sit down, Honor. Bernice can't add.
    There's one chair. It was Gladys's. She looks at it for a long time, and then she sits on the very edge.`);await tell($,`*Clack. Clack. Clack.*
    whit: "Thank you for yours of the fourteenth."
-   whit: You always start with "thank you for yours." You've spelled "yours" wrong.`);$.pay(80);$.find();return}await tell($,`She's standing a little way off. She's got her coat buttoned up wrong. She's looking at the typewriter.
+   whit: You always start with "thank you for yours." You've spelled "yours" wrong.`);$.pay(80);$.find();return}await tell($,`She's standing a little way off, with her coat buttoned up wrong, looking at the typewriter.
    whit: I shouldn't have come.
    winnie: You're late.
    She hasn't looked round.
@@ -320,14 +320,14 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
      tomas!: I'm overdue.`,{like:['tomas',5]}],shelf:['"Put it back. Somebody\'ll find it."',`He puts it back. Then he stops, and he looks at it for a moment, and he puts it back under Romance.`,{like:['tomas',4]}]})}},
  {f:'dy-neve',at:['nave',21,12,'Neve, with her head right back'],who:[['neve',21,13,.4]],run:async $=>{await tell($,`neve!: Shh. Look up.
    There's a man in it, in blue, and he's got a fish.
-   neve!: It's just glass. I went right up to it. It's all just bits of broken glass, and somebody's stuck it together with lead, and then you turn the light on behind it, and it's… it's that.
+   neve!: It's just glass. I went right up to it. It's all just bits of broken glass, and somebody's stuck it together with lead, and then you turn the light on behind it, and it's *that*.
    neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, towards you.`,{like:['neve',5]}]})}},
  {f:'dy-caldis',at:['loop',4,4,'Caldis, in the window of a hat shop'],who:[['caldis',4,3,.2]],run:async $=>{await tell($,`He's wearing a baseball cap. He's wearing it with enormous dignity.
    caldis!: I'm told that it commits me. I'm told that I shall have my heart broken every autumn, for the rest of my life, and that I'm not permitted to stop.
    caldis!: It's four hundred years since my family's been asked to join anything.`);await choose($,'The man in the shop\'s crying a little. He hasn\'t sold a hat since the spring.',{two:['Buy one as well.',`caldis!: No, no. It goes forward. One isn't a barbarian.`,{like:['caldis',5]}],suits:['"It suits you."',`caldis!: Do you know, I believe that it's the first crown that's ever fitted.`,{like:['caldis',4]}]})}},
  {f:'dy-ledger',at:['pier',11,3,'Ledger, reading to a gull'],who:[['ledger',11,4,3]],run:async $=>{await tell($,`ledger!: I have thirty-one poems about this lake. I have been checking them.
    ledger!: They are all wrong. They say that it is blue, or that it is gray. They say that it is like glass, and that it is like a sheet of iron. It is not *like* anything. I have been standing here for two hours. It has not been the same twice.
-   He's got the pencil out, and no book. You've never seen the one without the other.
+   He has the pencil out, and no book. You've never seen the one without the other.
    ledger!: I thought that I might try.`);await choose($,'It\'s only got one line on it. He\'s rubbed it out so many times that there\'s a hole.',{read:['"Can I hear it?"',`ledger!: It is not finished.
      He holds it out in front of him. All his lights have gone down low.
      ledger!: "It keeps on coming in."

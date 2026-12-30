@@ -4,8 +4,8 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 C.cast({rudy:['Rudy, with a watering can','teo'],halsted:['A dog called Halsted',null],nowak:['Mr. Nowak, who used to drive the L','oldman4'],eddie:['Eddie Vrba, printing','walk7'],marisol:['Marisol, with a pass','walk6'],morrie:['Morrie Blum, projectionist','reel'],ida:['Ida, who was seven','lady4'],delac:['Mrs. Delacroix, by the window','gran4'],teo:['Teo, from across the hall','bootboy'],ana:['Ana Marchetti, up a ladder','walk4'],medic5:['An ambulance man, asleep standing up','medic4'],pigeon:['A man on a roof, with pigeons','gardn'],bikes:['A girl who mends bicycles','sunniva'],offd:['A Continuance guard, on her break','contg'],sign4:['A man repainting a sign','walk5'],swim:['Two old ladies, in bathing caps','noodle'],nun4:['A young nun','nurseb'],soup5:['A boy, stirring','kid']});
 // ---------- a dog with somewhere to be ----------
 C.side('stray','A Dog Called Halsted',['ci-loop'],[
- {f:'dg4-1',id:'halsted',at:['loop',15,11,'A dog, with a ball'],text:'There\'s a dog in the Loop. He\'s got a sandwich in his mouth, and he isn\'t eating it.',run:async $=>{await tell($,`He's sitting in the middle of the street, and people are going round him. He's orange, with white socks. He's got a collar made out of a bit of seat belt, and a tag that says HALSTED ST.
-   He puts something down on your boot. It's a ball. It used to be for tennis. Then he picks up a sandwich, that he'd left by the curb. He looks at you, and he looks down the street.
+ {f:'dg4-1',id:'halsted',at:['loop',15,11,'A dog, with a ball'],text:'There\'s a dog in the Loop. He\'s got a sandwich in his mouth, and he isn\'t eating it.',run:async $=>{await tell($,`He's sitting in the middle of the street, and people are going round him. He's orange, with white socks. He has a collar made out of a bit of seat belt, and a tag that says HALSTED ST.
+   He puts something down on your boot. It's a ball, and it used to be for tennis. Then he picks up a sandwich, that he'd left by the curb. He looks at you, and he looks down the street.
    neve: He's asking.
    juno: He's a dog.
    neve: He's a dog who's *asking*.
@@ -13,10 +13,10 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    await choose($,'He\'s got the sandwich by one corner, so as not to get any on him.',{go:['Follow the dog.',`He'd clearly been expecting to have to explain it.`,{lean:'p1',like:['neve',3]}],
     throw:['Throw the ball first.',`It goes about a block. Then he looks at you, quite kindly.
      He goes and gets it. He's being polite. He puts it down, and he picks up the sandwich again, and he starts from the beginning.`,{like:['tomas',2]}]});$.ui.pet?.(15,11)}},
- {f:'dg4-2',id:'halsted',at:['union',27,11,'The dog, sitting nicely'],who:[['teach',29,13,-1.5]],text:'He goes round the station every day. He takes one sandwich from somebody different, and he carries it all the way to the Pier.',run:async $=>{await tell($,`He's sitting in front of a lady on a cot, with his head on one side. She's got a sandwich. She tears it in half.
+ {f:'dg4-2',id:'halsted',at:['union',27,11,'The dog, sitting nicely'],who:[['teach',29,13,-1.5]],text:'He goes round the station every day. He takes one sandwich from somebody different, and he carries it all the way to the Pier.',run:async $=>{await tell($,`He's sitting in front of a lady on a cot, with his head on one side. She has a sandwich. She tears it in half.
    teach: Oh, that's Halsted. He does the rounds. It's a different person every day, and he never comes to the same one twice in a week. We thought he'd got puppies.
    teach: But he's a boy. We checked. We did it as a project.
-   He's got two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
+   He has two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
    moru: Thank you. I will carry it.
    teach: He goes down to the Pier with them. Every day. We're not allowed that far.`)}},
  {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for nine days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backwards, pulling.
@@ -30,7 +30,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
      nowak: Oh, that's cold. That's *lovely*. Give him some.
      tomas: He'll get his. You first, sir. Both hands.
      The dog sneezes. Then he sticks his whole nose in it.`,{lean:'m1',set:'dg4-air',like:['tomas',3]}]});$.pay(20)}},
- {f:'dg4-4',id:'nowak',at:['nave',20,7,'A cot with a dog on it'],who:[['nowak',21,7,-1.5],['nurseb',19,6,.4]],text:'He\'s mending. The dog\'s got a job now. He does the rounds at Holy Name, and he only takes a sandwich if you\'re not going to finish it.',run:async $=>{await tell($,`nurseb: It's his lungs. It was nearly his everything. Another night, and… Well, it wasn't another night.
+ {f:'dg4-4',id:'nowak',at:['nave',20,7,'A cot with a dog on it'],who:[['nowak',21,7,-1.5],['nurseb',19,6,.4]],text:'He\'s mending. The dog\'s got a job now. He does the rounds at Holy Name, and he only takes a sandwich if you\'re not going to finish it.',run:async $=>{await tell($,`nurseb: It's his lungs. It was nearly his everything. Another night, and he'd have been under the sheet. Well, it wasn't another night.
    nurseb: And there are no dogs in here. It's a rule. I made it.
    It's hard to say which of them's better at it.
    nowak: He can't be on his own, Sister. He worries.`);
@@ -49,14 +49,14 @@ C.side('pass','Berth 4,117',['ci-tower'],[
  {f:'ps-1',id:'eddie',at:['loop',4,8,'A man whose coat\'s got a great many pockets'],who:[['eddie',4,7,0],['marisol',6,8,-1.4]],text:'There are passes for Honor Whitcombe\'s ships, for sale on the street. They\'ve all got the same number.',run:async $=>{await tell($,`eddie: Passes. Passes. Get your berth. Genuine, engraved. No? You look like people of discernment.
    They're thick and cream-colored, with a ship on them, and a gold edge. THE BEARER IS EXPECTED. BERTH 4,117.
    marisol: It's real, isn't it? It's got the ship. I gave him my mother's ring.
-   juno: Let me see that. …Let me see *hers*.
+   juno: Let me see that. Now let me see *hers*.
    There are four people in the line behind her, and they've all got one. Every one of them says 4,117.`);
    await choose($,'Eddie\'s stopped smiling. He\'s seen you count.',{loud:['"They\'re all the same number."',`You didn't say it loudly. It didn't need it.
      You watch it go. Nobody shouts. They all just look at the card in their hand, and then they look at the one next to it.
      marisol: But I told my kids.
      Eddie's gone. He's left the ring, on top of the mailbox.`,{lean:'h2',set:'ps-told',like:['ledger',2]}],
     quiet:['"Walk with me, Eddie."',`eddie: Sure. Sure! I love a walk.
-     You go round the corner. He gets the ring out before you've asked. He's got it wrapped up in a handkerchief, with a name on it.
+     You go round the corner. He gets the ring out before you've asked. He has it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`,{lean:'w2',set:'ps-quiet',like:['neve',2]}]});
    await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd sooner that you heard it down there.`)}},
  {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like small washing.
@@ -85,7 +85,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      eddie: I can do that. I could do that for the whole *city*. It wouldn't say where.
      marisol: It doesn't have to say where.
      You can hear him asking her how she spells it.`,{lean:'h2',set:'ps-names',like:['cass',3]}],
-    give:['Give the real one to Marisol.',`It's got a smudge on it. It's nowhere near as nice as hers.
+    give:['Give the real one to Marisol.',`It has a smudge on it. It's nowhere near as nice as hers.
      marisol: There's one bed.
      marisol: I've got a mother, and two kids, and my mother's got a bird.
      She tears it, once, across the ship.
@@ -124,7 +124,7 @@ C.side('film','How It Ends',['ci-winnie'],[
    caldis: Give me the suitcase.
    You don't know where he's got the hat from. He goes and stands in front of the screen, just where the man was, and his shadow goes up the wall behind him, twenty feet high.
    caldis: Well, somebody has to be the lady.`);
-   const l=await choose($,'There\'s a hat. It\'s Ida\'s. She\'s holding it out.',{juno:['Juno.',`juno: No. No! I don't… Give me that.
+   const l=await choose($,'There\'s a hat. It\'s Ida\'s. She\'s holding it out.',{juno:['Juno.',`juno: No. No! Give me that.
      She walks to the edge of the dock. There isn't a dock. You'd swear that you could hear the water.
      juno: *I've got something to tell you.*
      Three hundred people have stopped breathing.`,{if:aboard($,'juno'),like:['juno',3]}],neve:['Neve.',`She just *becomes* somebody who's got it on. It's the way she's standing.
@@ -149,20 +149,20 @@ C.side('film','How It Ends',['ci-winnie'],[
      There's a splash. It's Tomas, with a bucket.
      The hat comes down. It turns over and over, in the light, and it lands.
      cop: I TOLD you! I TOLD YOU!`,{set:'lr-splash',lean:'w1',like:['neve',3]}]});
-   await tell($,`It takes Morrie a while to get the lamp turned off. He's got something in his eye.
-   morrie: Same time tomorrow? I'll have to… I don't know what I'll do. I've never had to put up the *house lights*.`);$.pay(70);$.find()}}]);
+   await tell($,`It takes Morrie a while to get the lamp turned off. He has something in his eye.
+   morrie: Same time tomorrow? I don't know what I'll do. I've never had to put up the *house lights*.`);$.pay(70);$.find()}}]);
 // ---------- since Christmas ----------
 C.side('xmas','Since Christmas',['ci-el'],[
- {f:'xm-1',id:'delac',at:['el',10,4,'A small old lady, by the window'],who:[['delac',9,4,1.4]],text:'Mrs. Delacroix has been going round on the Brown Line since Christmas. She\'s got her key in her glove.',run:async $=>{await tell($,`She's got her best coat on, and a hat, and a string bag with an orange in it.
+ {f:'xm-1',id:'delac',at:['el',10,4,'A small old lady, by the window'],who:[['delac',9,4,1.4]],text:'Mrs. Delacroix has been going round on the Brown Line since Christmas. She\'s got her key in her glove.',run:async $=>{await tell($,`She has her best coat on, and a hat, and a string bag with an orange in it.
    delac: Is it still going round, dear?
    delac: I only came out for a dollar. The meter'd gone, you see. It was Christmas Eve. I said to Ray, "I'll be ten minutes." And it was a different man on the corner, and he hadn't any change.
    delac: I was forty minutes.
    There's a building, with a lot of dark windows. She turns her head as it goes by. She must do it every time.
-   delac: That's us. Third floor. I've got the key. I just haven't liked to.`);
+   delac: That's us. Third floor. I have the key. I just haven't liked to.`);
    await choose($,'The orange has gone quite hard. You don\'t think she\'s noticed.',{sit:['Sit down next to her.',`You go round again. She tells you about him. He couldn't whistle. He *thought* that he could.
      On the third time, when the dark windows are coming up, she takes hold of your sleeve.
      delac: Would you come? You wouldn't have to do anything.`,{lean:'p2',set:'xm-sat',like:['moru',3]}],
-    offer:['"Would you like somebody to go up with you?"',`delac: Oh, you're busy. You've got the whole world to do.
+    offer:['"Would you like somebody to go up with you?"',`delac: Oh, you're busy. You have the whole world to do.
      tomas: It'll keep. I went up some stairs like that once. I went on my own. I wouldn't recommend it.
      She thinks about it until the next station. She puts the orange in her pocket.`,{lean:'m1',like:['tomas',4]}]})}},
  {f:'xm-2',id:'rudy',at:['river',21,1,'A street door, with a Continuance padlock on it'],who:[['delac',20,2,2.8],['rudy',23,2,-1.5]],text:'They\'d padlocked the building. It\'s open now.',run:async $=>{await tell($,`NON-PAYMENT, it says. There's a boy of about ten sitting on the step, with a watering can.
@@ -226,7 +226,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
      Then a sort of a groan. It's fifteen stories high, and it's thinking about it.`,{like:['juno',2]}],
     wait:['"Do it at a quarter past. When they\'re changing shifts."',`cass: That's when I'd do it, miss.
      Somebody passes round a hot dog. At a quarter past she spits on her hands, and she throws it, and half of the ones who'd have come are looking for their hats.`,{lean:'w1',set:'bw-quiet',like:['cass',2]}]});
-   await battle($,[['enforcer',28,9,'Meter Captain'],['raider',26,11,'Meter Man 1'],['raider',29,5,'Meter Man 2'],['gunner',29,11,'Meter Marksman'],['burner',21,11,'Meter Man with a torch'],['drone',27,3,'Meter Drone 1'],...(f($,'bw-quiet')?[]:[['drone',20,8,'Meter Drone 2'],['spotter',29,7,'Meter Reader']])],{scale:.7,goal:{type:'guard',ward:['mender',24,5,'Ana','walk4'],text:'It only needs to go round once. Keep them away from Ana.'}},`There's a wheel, right over you. It's *nearly* moving. "Again!" somebody's yelling. "It went an INCH!"`);
+   await battle($,[['enforcer',28,9,'Meter Captain'],['raider',26,11,'Meter Man 1'],['raider',29,5,'Meter Man 2'],['gunner',29,11,'Meter Marksman'],['burner',21,11,'Meter Man with a torch'],['drone',27,3,'Meter Drone 1'],...(f($,'bw-quiet')?[]:[['drone',20,8,'Meter Drone 2'],['spotter',29,7,'Meter Reader']])],{scale:.64,goal:{type:'guard',ward:['mender',24,5,'Ana','walk4'],text:'It only needs to go round once. Keep them away from Ana.'}},`There's a wheel, right over you. It's *nearly* moving. "Again!" somebody's yelling. "It went an INCH!"`);
    await tell($,`There's a *tick*.
    One bulb comes on. It's at the very bottom. It's yellow, and it's about as bright as a match. It starts to go up.
    And then the one behind it comes on, and the one behind that.

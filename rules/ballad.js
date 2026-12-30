@@ -51,7 +51,7 @@ O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:
 T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`The captain's got a blanket round him, and a bowl, and nine people listening. "And then," he's saying, "I looked the pirate in the eye."
    He looks you in the eye.
    fitch: …Ah.
-   Everybody turns round. You can see them counting the hats.`,!count($)&&`fitch: Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel. I got… hungry.`);
+   Everybody turns round. You can see them counting the hats.`,!count($)&&`fitch: Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel. I got hungry.`);
   await choose($,'He\'s put the bowl down. He\'s holding the spoon as if it might be evidence.',{hungry:['"You must have been hungry."',`He nods. Someone fills the bowl up again. They'd known since the soup, it turns out. They'd wanted to hear how it ended.`,{lean:'m2'}],
    wash:['"Two bowls. You\'ll wash up for a week. For everybody."',`fitch: Yes, Captain.
      By Thursday, people are bringing him clean plates.`,{lean:'s2'}],
@@ -66,7 +66,7 @@ T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3'
    t==='d'&&`fitch: "*And no one's thanked the Captain yet. The Captain hasn't asked. / There's just a light, on some far rock, and somebody who's passed.*"`,
    !t&&`fitch: "*And no one's got the Captain down. I've tried it, line by line. / They're kind on Monday, hard by noon, and home again by nine.*"
    fitch: I don't think you're hard to rhyme, any more. I think you're just busy.`)}}]);
-B.side('ballad4','The Ballad of the Spare Berth, on the Stair',['br-full'],[{f:'ft-4',at:['stair',8,8,'An accordion, with somebody behind it'],who:[['fitch',8,9,2.8]],text:'Fitch had come to play for the Long Ward. He\'d got as far as the bottom of the Stair.',run:async $=>{await tell($,!count($)&&`There's a man you've never met. He's thin, and he's got a large hat with FITCH MERRIWEATHER, BALLADS on the band. He looks at you, and he knows who you are.`);await tell($,`He's at the bottom of the steps. He isn't playing. He's got his arms round the accordion.
+B.side('ballad4','The Ballad of the Spare Berth, on the Stair',['br-full'],[{f:'ft-4',at:['stair',8,8,'An accordion, with somebody behind it'],who:[['fitch',8,9,2.8]],text:'Fitch had come to play for the Long Ward. He\'d got as far as the bottom of the Stair.',run:async $=>{await tell($,!count($)&&`There's a man you've never met. He's thin, and he's got a large hat with FITCH MERRIWEATHER, BALLADS on the band. He looks at you, and he knows who you are.`);await tell($,`He's at the bottom of the steps with his arms round the accordion, not playing it.
    fitch: They asked me to come up. There's a lady in bed nine. She likes a waltz.
    fitch: I had a sister. It was the same cough. I was going to go in the next day.
    Somebody's laughing up there. Then they're coughing.
@@ -105,8 +105,8 @@ C.side('ballad6','The Ballad of the Spare Berth, All of It',$=>f($,'ci-last')&&c
    fitch: I had it wrong, you know. I kept putting you at the front. There's always somebody in front of you, whenever I ask. They say, "Oh, the Captain. Yes, they were stood over there. They were helping."
    He gets up on the suitcase. It's quite a small suitcase.
    It doesn't sound anything like a goose. It must be the ceiling.`);
-  await tell($,`It's got twenty-three verses. There's a verse for Juno. She's left the room. You can see her shoes, behind the pillar. There's a verse for a man called Magnus, and a verse for a hat.
-   It's got a bear in it, after all: a small one, in a cradle, on Tern.`,
+  await tell($,`It has twenty-three verses. One of them's for Juno, who's left the room. You can see her shoes, behind the pillar. There's a verse for a man called Magnus, and a verse for a hat.
+   It has a bear in it, after all: a small one, in a cradle, on Tern.`,
    t==='m'&&`fitch: "*So if you've done a dreadful thing, and can't think where to go, / there is a ship. There is a bunk. They'll ask you if you're cold. They'll know.*"`,
    t==='s'&&`fitch: "*So if there's something at your door, and no one hears you shout, / there is a ship. There's someone on it. They will ask it to get out.*"`,
    t==='h'&&`fitch: "*So if you've something hard to hear, and want it said out loud, / there is a ship. They'll sit you down. They will not draw a crowd.*"`,

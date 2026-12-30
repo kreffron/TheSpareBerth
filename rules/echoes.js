@@ -17,7 +17,7 @@ at(S3,'po-tern',{first:$=>say($,
    It's an envelope, with a hundred and twenty marks in it. She's written on the front: YOU OVERPAID. I HAVE NOT SLEPT.`,
  f($,'tn-count')&&`una: Ragna sends her regards. She says that she's counted the harbor money again, and you were right, and she'll thank you not to mention it.`,
  f($,'tn-kept')&&`una: And there's this, from Magnus.
-   It's a small cheese. You knock on it. It isn't wood.
+   It's a small cheese. You knock on it, to be sure, and it isn't wood.
    una: He says you're to have the first one that's real.`,
  any($,'ck-ate','ck-said','ck-shared','ck-tie')&&`una: They've had the cake contest again. There was flour. There were sixteen cakes on the table, and for a minute nobody would touch them. They only wanted to look.`)});
 at(S3,'a3-d2',{last:$=>f($,'d2-open')?say($,f($,'cs-swap')&&`There are two men on the far side, with a spade each.
@@ -32,11 +32,11 @@ at(S3,'a3-coup',{first:$=>say($,f($,'un-lamp')&&`Every light on the way to the L
 // ---------- the powers, on the Long Mile ----------
 // They've all been keeping count of you. Before they say what they want, they say what they think.
 at(S3,'po-vane',{first:$=>say($,warm($,'protectorate')?`Every man in the line comes to attention as you go by.
-   vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.`:cold($,'protectorate')?`There's a poster on the wall, with a drawing on it. It's got your nose.
+   vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.`:cold($,'protectorate')?`There's a poster on the wall, with a drawing on it. It has your nose.
    vane: I had them take down the other four. I thought we might leave you one.`:null)});
 at(S3,'po-rask',{first:$=>say($,warm($,'landfall')?`There are a couple of dozen Landfall people round you before you've reached the bandstand, and they all want to know if it's true about the barn.
    voll: Let them breathe. That's the Captain. That's the one who —
-   He shakes your hand instead. He's got a grip like a vice.`:cold($,'landfall')?`The drumming stops when you walk up.
+   He shakes your hand instead. He has a grip like a vice.`:cold($,'landfall')?`The drumming stops when you walk up.
    voll: We know whose side you were on. Say what you've come to say.`:null)});
 at(S3,'po-dray',{first:$=>say($,warm($,'dray')?`There's a clean cup on the table, with a saucer. She turns it the right way up when she sees you.
    drayman: You've been fair to the company. I don't get to say that to many people. I've written it down, so that I'll believe it later.`:cold($,'dray')?`The man by the door has a folder with your name on it.
@@ -47,7 +47,7 @@ at(S3,'po-tern',{last:$=>say($,warm($,'meliora')?`Somebody's holding an umbrella
    solheim: We can turn the scrubbers over to the dark piece in an hour. It isn't authorized. I'm going to go and do it now, before I'm asked if it is.`:cold($,'meliora')?`ledger: That was Director Solheim. She has sent me a bill. It is for weather.`:null)});
 at(S3,'a3-guns',{last:$=>{const k=best($);return of($,k)>=1?say($,{protectorate:`You find out later that it was Vane's sergeant who'd moved first. "I'd read about you, sir," he says. "I thought that you'd want it open."`,dray:`You find out later that Rusk's was the first door to be unlocked. She'd done it herself, before anybody'd said a word.`,landfall:`You find out later that it was Landfall who'd gone first. "It's what the Captain'd do," one of them had said.`,meliora:`You find out later that there'd been a sixth ship. It was a long white one, right at the end. There was a card on it, in neat writing. PLEASE COME IN. NO FORMS.`,oyelaran:`There's a man in Traffic with a pencil. He'd been shouting out names since dawn.`}[k]):null}});
 at(S3,'a3-session',{last:$=>{const n=friends($);return say($,n.length>=3&&`Una's still on the step, next to you. She's looking along the row.
-   una: That's company people, over there. And that's Landfall. They've got the same water bottle.
+   una: That's company people, over there. And that's Landfall. They have the same water bottle.
    una: You didn't do that today. You did that one at a time.`,!n.length&&`una: You haven't got a lot of friends up there, Captain. They didn't sign it for you. They signed it because they'd just watched it work.
    una: That's a good deal harder to get. I should be quite proud.`)}});
 
@@ -69,7 +69,7 @@ at(C,'ci-lungs',{last:$=>say($,any($,'rd-boats')&&`Out on the lake, through the 
    juno: I'd say, whoever's got hold of it, we've all got to be able to get our hands on it. So. Let's go and get our hands on it.`)});
 at(C,'ci-last',{last:$=>say($,any($,'el-valve','el-come')&&`Rosemary coughs. She's holding a small brass screw, between finger and thumb.
    sub: These'd be yours, dear. There are nine of them. One off each.
-   whit: Those are my… What do they do?
+   whit: Those are mine. What do they do?
    sub: They let you come back up.`)});
 at(C,'ci-steps',{first:$=>say($,f($,'rd-beds')&&`There are two hundred cots in the church, and every corner's been folded square. They're putting them in as they come: brass buttons, apron, brass buttons.`,f($,'rd-bell-on')&&`You can still hear the bell. He's been at it for three hours.
    nurseb!: I've told him. He says he's got his second wind.`)});
@@ -84,31 +84,36 @@ at(C,'ci-dunes',{first:async $=>{if($.S.place!=='dunes')await $.move('dunes',4,8
 // ---------- the powers, in Act 2: somebody's been sent ----------
 // One visit from each of them. What they've come for depends on what you've done to them.
 T.cast({writ:['Mr. Tolliver, from Dray','clerk'],solheim:['Director Solheim','solheim']});B.cast({solheim:['Director Solheim','solheim'],warrant:['Lieutenant Sharma, of the patrol','cop'],gorse:['Gorse, from Landfall','landfall-f']});
-T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')||cold($,'dray')),[{f:'sn-1',at:['strand',8,12,$=>warm($,'dray')?'A crate, with a man from Dray on it':'A man from Dray, with a long document'],who:[['writ',8,13,3]],
- text:$=>f($,'sn-gift')?'Dray Consolidated has sent you a set of shields, and a man to see you signed for them.':f($,'sn-paid')?'Dray sent a man to take the ship. You paid him to go home. He was relieved.':'Dray sent a man to take the ship. He\'s gone home without it.',run:async $=>{
+T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')||cold($,'dray')),[{f:'sn-1',at:['strand',8,12,$=>warm($,'dray')?'A crate, with a man from Dray on it':'A man from Dray, with a tin box on his knees'],who:[['writ',8,13,3]],
+ text:$=>f($,'sn-gift')?'Dray Consolidated has sent you a set of shields, and a man to see you signed for them.':f($,'sn-paid')?'Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved.':'Dray sent a man to buy Juno off the ship. He\'s gone home without her.',run:async $=>{
   if(warm($,'dray')){await tell($,`writ: Captain? Compliments of the Overseer. She says you've been reasonable. I've never had to deliver that before. I wasn't sure how to say it.
     He gets down off the crate. It's full of straw, and there's a set of rock shields in it, the good ones, the ones that they keep for the rescue crews.
     writ: She says to tell you there isn't an invoice. I did ask. Twice.
     juno: What's the catch?
     writ: I looked for one of those as well.`);$.perk('sp');$.set('sn-gift');return}
-  await tell($,`writ: Captain? Tolliver. Recoveries. It's nothing personal.
-    Your ship's on the front, with the number that she cost, and then a much bigger number.
-    writ: In respect of the ore dock. And thirty-one bonds. And there's a pump. I'm to take possession of the vessel, and I'm to do it nicely.
-    He looks at the *Spare Berth*. He looks at the sea, which has got ice in it.
-    writ: I don't actually know how to drive one.`);
+  await tell($,`writ: Captain? Tolliver, from Dray. I haven't come to see you, as a matter of fact. I've come to see Miss Abara.
+    He's got a tin box on his knees, and he's holding the lid down, because of the wind.
+    writ: It's her bond. And the little girl's. They'll let me burn them. I can do it here, if she likes, I've brought some matches.
+    writ: She's only got to not get back on the ship.
+    Nobody says anything.
+    writ: It's a good offer. I'd have liked it if somebody'd made it to me.`);
   const a=await choose($,'His shoes are wet through. He\'s come twelve days to do this.',{
-   pay:['"What would it take for you not to have found us?" (150 marks)',`writ: That's not… I'm not allowed…
-     writ: You were hard to find.`,{if:($.S.money||0)>=150,set:'sn-paid'}],
-   read:['"Page six. You\'ve charged us for the air that those people breathed while they were being rescued."','',{skill:'lore',dc:17,win:`writ: That's… Oh. Oh, that isn't nice, is it?
-     By the time he's finished, it's a cover sheet.`,lose:`writ: Yes, sir. Item forty. It's itemized.
-     He's got two large friends on the jetty.`,won:'sn-torn',like:['juno',2]}],
+   pay:['"And what happens to you, if she says no?" (150 marks)',`writ: Oh, it goes on mine.
+     You count it out on the lid of the box. He looks at it for so long that the sea gets into his shoes again.
+     writ: I'll say that I couldn't find you.`,{if:($.S.money||0)>=150,set:'sn-paid'}],
+   read:['"Hold one of them up to the light."','',{skill:'perception',dc:17,win:`It's a copy. They're both copies. You can see where the stamp's been drawn on.
+     writ: They told me that nobody'd look.
+     He has the lid open, and it's blowing about all over the beach, and he isn't trying to stop it.
+     writ: They'd have let me *burn* it. In front of her.`,lose:`writ: It looks all right to me, sir.
+     He has two large friends on the jetty. They've started to walk this way.`,won:'sn-torn',like:['juno',2]}],
    juno:['Look at Juno.',`juno: Tolliver. You were on the bond desk. On Three.
-     writ: …Miss Abara?
+     writ: Yes, miss.
      juno: You gave my Imani a boiled sweet. When I was signing hers. You couldn't look at me.
-     The wind's got hold of his twelve pages, and he lets it.
-     writ: I couldn't find you. I looked everywhere.`,{if:aboard($,'juno'),set:'sn-torn',like:['juno',4]}]});
-  if(f($,'sn-paid'))$.pay(-150);else if(!f($,'sn-torn')){await battle($,[['enforcer',10,12,'Recovery Agent Stubbs'],['trooper',12,11,'Recovery Agent 1'],['trooper',9,9,'Recovery Agent 2'],['gunner',14,12,'Recovery Agent 3'],['drone',12,8,'Company Drone']],{fall:{set:'sn-robbed',pay:120,text:`You wake up in your own bunk. There's a note on the blanket. "Couldn't get it started," it says. "Sorry about your eye. T. Tolliver."
-   They've taken a hundred and twenty marks. There's a receipt.`},scale:.7,goal:{type:"leader",text:"Stubbs is the only one on commission. Put him down."}},`You wake up in your own bunk. There's a note on the blanket. "Couldn't get it started," it says. "Sorry about your eye. T. Tolliver."`)}
+     She holds her hand out for the box. She takes the matches out of it, and she gives him the rest back.
+     juno: I'll burn it myself. When I've beaten it. Go home, Tolliver.
+     writ: I'd only got the one sweet. I'd been saving it.`,{if:aboard($,'juno'),set:'sn-torn',like:['juno',4]}]});
+  if(f($,'sn-paid'))$.pay(-150);else if(!f($,'sn-torn')){await battle($,[['enforcer',10,12,'Mr. Stubbs, from Dray'],['trooper',12,11,'Recovery Agent 1'],['trooper',9,9,'Recovery Agent 2'],['gunner',14,12,'Recovery Agent 3'],['drone',12,8,'Company Drone']],{fall:{set:'sn-robbed',pay:120,text:`You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."
+   His friends have taken a hundred and twenty marks. Somebody's left you a boiled sweet.`},scale:.7,goal:{type:"leader",text:"Stubbs is the only one on commission. Put him down."}},`You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."`)}
   $.stand('dray',1)}}]);
 T.side('send2','A Dry Coat',$=>f($,'tn-kettle')&&(warm($,'landfall')||cold($,'landfall')),[{f:'sn-2',at:['mile',12,9,$=>warm($,'landfall')?'A cairn, with a hat on it':'A cairn, with a wire on it'],
  text:$=>f($,'sn-hut')?'Landfall leaves dry coats on the White Mile, for whoever needs one. They\'ve started leaving yours by name.':'Landfall had left you something on the White Mile. You found it first.',run:async $=>{
@@ -120,32 +125,32 @@ T.side('send2','A Dry Coat',$=>f($,'tn-kettle')&&(warm($,'landfall')||cold($,'la
     neve: That's Landfall's. That's how I'd do it. No. I'd have done the wire white.`);
   const a=await choose($,'Neve\'s lying on her front in the snow. She\'s got her tongue between her teeth.',{
    cut:['Let her work.','',{skill:'sleight',dc:18,win:`She sits up with it in her lap. It's a tin of beans, with a clock in it.
-     neve: They've not even… There's nothing *in* it. It's only the bang. They wanted us to jump.
+     neve: There's nothing *in* it. It's only the bang. They wanted us to jump.
      She turns the card over, and writes on the back, NICE KNOT, and puts it all back as it was.`,lose:`It goes off. When it stops coming down, there are six of them standing round the edge of it, looking rather surprised that it worked.`,won:'sn-knot',like:['neve',3]}],
    leave:['Leave a coat under the top stone, and go round.',`It's your second-best one.
      When you come back that way, the wire's gone. So has the coat. Somebody has crossed out TRAITORS. They haven't thought of what to put instead.`,{set:'sn-knot',like:['moru',2]}]});
   if(!f($,'sn-knot'))await battle($,[['raider',15,7,'Landfall Scout 1'],['raider',10,6,'Landfall Scout 2'],['trooper',17,10,'Landfall Rifle 1'],['trooper',9,12,'Landfall Rifle 2'],['burner',16,12,'Landfall Welder']],{fall:{set:'sn-coats',text:`You wake up under a pile of coats. "You'll live," says somebody. "We didn't think that you'd be so old."
    They've gone, by the time you've dug your way out. They didn't take the coats. You wear one of them home, and it's a good one, which makes it worse.`},scale:.7,goal:{type:"stop",text:"That one’s seen you, and he’s off to tell somebody. Stop him."}},`You wake up under a pile of coats. "You'll live," says somebody. "We didn't think you'd be so old."`);
   $.stand('landfall',1)}}]);
-B.side('send3','The Lieutenant Regrets',$=>f($,'br-land')&&(warm($,'protectorate')||cold($,'protectorate')),[{f:'sn-3',at:['stair',9,12,$=>warm($,'protectorate')?'An officer, looking for somebody to salute':'An officer, with a warrant'],who:[['warrant',8,12,1.4]],
- text:$=>f($,'sn-pass')?'You\'ve got a letter of safe conduct. It\'s signed by a commander, and it\'s got tea on it.':'The patrol had a warrant for you. Lieutenant Sharma seems to have dropped it in the sea.',run:async $=>{
+B.side('send3','The Lieutenant Regrets',$=>f($,'br-land')&&(warm($,'protectorate')||cold($,'protectorate')),[{f:'sn-3',at:['stair',9,12,$=>warm($,'protectorate')?'An officer, looking for somebody to salute':'An officer, standing in everybody\'s way'],who:[['warrant',8,12,1.4]],
+ text:$=>f($,'sn-pass')?'You\'ve got a letter of safe conduct. It\'s signed by a commander, and it\'s got tea on it.':'The patrol was told to shut the stair until you gave yourself up. Lieutenant Sharma seems to have dropped her radio in the sea.',run:async $=>{
   if(warm($,'protectorate')){await tell($,`warrant: Captain! Lieutenant Sharma, sir, off the cutter. I'm to give you this, and I'm to say that Commander Vane says it isn't much.
     It's a letter of safe conduct, with a seal on it, and a ring where somebody's put down a mug.
     warrant: There's nobody left to honor it, really. But there are a good many of us who would.`);$.set('sn-pass');$.perk('rests');return}
-  await tell($,`warrant: Captain. Lieutenant Sharma. I've a warrant here for your arrest. It's for… There's quite a lot of it, sir.
-    She's about twenty-three. There's a queue of sick people going past, behind her, up two hundred steps, and she keeps having to move her elbow.
-    warrant: I'm to bring you back to Secunda. It says "forthwith."`);
-  const a=await choose($,'An old man on two sticks has stopped, next to her, to get his breath. She\'s given him her arm without noticing.',{
-   after:['"After we\'ve got them all up the steps."',`warrant: I… Yes. Obviously. After that.
-     She carries a gramophone, two babies, and a man called Osric's teeth. When she comes to look for the warrant, it's not in her pocket.
-     warrant: I must have put it down.`,{set:'sn-sea',like:['moru',3]}],
-   cass:['Cass salutes. "On whose signature, ma\'am?"',`warrant: It's a stamp. It's just… It's a stamp. There isn't anybody's name.
-     cass: I had seven of those, ma'am. I answered every one. I found out that there wasn't anybody at the other end.
-     She folds it till it won't fold any more.`,{if:aboard($,'cass'),set:'sn-sea',like:['cass',4]}],
+  await tell($,`warrant: Captain. Lieutenant Sharma. I'm to bring you back to Secunda. And I'm to keep this stair shut until you come.
+    She's about twenty-three. She has her arms out, from wall to wall, and four marines behind her who won't look at you. There's a line of sick people on the steps below, all the way down to the boats.
+    warrant: They said that you'd come quietly, if I did that. They said you were the type.`);
+  const a=await choose($,'An old man on two sticks has stopped, next to her, to get his breath. She\'s given him one of her arms, without noticing.',{
+   after:['"I\'ll come. After we\'ve got them all up the steps."',`warrant: Yes. Obviously. After that.
+     She carries a gramophone, two babies, and a man called Osric's teeth. When the last of them's gone in, she sits down on the bottom step, and she looks at her radio, and she drops it in the sea.
+     warrant: I was supposed to be *stopping* that.`,{set:'sn-sea',like:['moru',3]}],
+   cass:['Cass salutes. "Who gave you the order, ma\'am?"',`warrant: It was on the radio. It says the same thing every hour. It says it in the same *voice*.
+     cass: I had seven months of that, ma'am. I answered every one. I found out that there wasn't anybody at the other end.
+     She takes the radio off her belt. It goes a surprisingly long way out.`,{if:aboard($,'cass'),set:'sn-sea',like:['cass',4]}],
    run:['"You\'d have to catch us."',`warrant: Is that a no, sir?
      neve: I'd take it as one.
      The officer sighs. She does seem genuinely sorry about it.`,{like:['neve',1]}]});
-  if(!f($,'sn-sea'))await battle($,[['trooper',14,6,'Marine 1'],['trooper',11,5,'Marine 2'],['enforcer',13,4,'Marine Sergeant'],['spotter',15,3,'Marine Lookout'],['mender',12,3,'Marine Medic']],{scale:.68,goal:{type:"leader",who_:"Marine Sergeant",text:"Put the sergeant down, and they’ll have to think for themselves."}},`You wake up on the jetty, with your boots off. "I'll put that you got away," says the lieutenant. "You're bleeding on my form."`);
+  if(!f($,'sn-sea'))await battle($,[['trooper',14,6,'Marine 1'],['trooper',11,5,'Marine 2'],['enforcer',13,4,'Marine Sergeant'],['spotter',15,3,'Marine Lookout'],['mender',12,3,'Marine Medic']],{scale:.68,goal:{type:"leader",who_:"Marine Sergeant",text:"Put the sergeant down, and they’ll have to think for themselves."}},`You wake up on the jetty, with your boots off. "I'll put that you got away," says the lieutenant. "You're bleeding on my boots."`);
   $.stand('protectorate',1)}}]);
 B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')||cold($,'meliora')),[{f:'sn-4',at:['orchard',14,3,$=>warm($,'meliora')?'A tall woman, with a flowerpot':'A tall woman, with an invoice'],who:[['solheim',15,3,-1.5]],
  text:$=>f($,'sn-pot')?'Director Solheim has given the monks a tree. It\'s the first thing she\'s ever given away. She\'s written to ask how it is.':'Director Solheim came to charge you for the rain. She stayed for lunch.',run:async $=>{
@@ -153,7 +158,7 @@ B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')|
     It's a cutting, four inches high, with two leaves on it, and it's leaning towards Moru.
     solheim: It's off the oldest one. It ought to clean the air for about sixty people. I thought… You've got rather more than that. But I thought it'd be a start.
     moru!: It is a good start. What is it called?
-    solheim: It's got a number.
+    solheim: It has a number.
     moru!: No.
     solheim: No. I suppose it hasn't.`);$.set('sn-pot');$.perk('mk');return}
   await tell($,`solheim: Captain. I'm here in respect of the rain.

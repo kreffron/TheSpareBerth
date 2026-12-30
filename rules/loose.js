@@ -21,7 +21,7 @@ export async function askPp($){
   await choose($,'There\'s one bunk. You\'d been keeping it made up, for Frankie.',{take:['"Second on the left. There\'s a blanket."',`She looks at the letter pinned over it. She sleeps on top of the covers, so as not to spoil them.
      neve!: I'm putting a string across my door.`,{set:['bt-su','bt-1'],lean:'m1',like:['tomas',2]}],
     no:['"No. I\'m sorry. It\'s promised."',`masky: That's all right. It's only that you didn't look as if you'd hit me on purpose.
-     She puts her boots back on. She does them up slowly. You take off with an empty bunk.`,{set:'bt-su-no',lean:'d1',like:['neve',2]}],
+     She puts her boots back on, and does them up slowly. You take off with an empty bunk.`,{set:'bt-su-no',lean:'d1',like:['neve',2]}],
     turn:['"Halloran\'s got nine guards who\'d like a word."',`They come for her at the top of the ramp. She holds out both her hands before they've asked.
      juno!: She'd *got* out. That's the hard bit.`,{set:'bt-su-told',lean:'s1',like:['juno',-2]}]})}
 export async function askOm($){const b=full($,'ha');
@@ -143,7 +143,7 @@ after(B,'br-call',{f:'br-knife',id:'tomas-hurt',at:['ship',9,7,'Tomas, sitting d
 at(B,'br-land',{first:$=>say($,
  f($,'tk-day')?`There's no sign of her. She said a day, and it's been a day and a half.`:`ledger: There is a ship behind the second moon, with its lamps off. It has been there since we came out of the lane. She is letting us find it for her.`,
  f($,'bt-ha')&&`Hana goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
-   It's a girl. You hear her from the boat. She's furious.`,
+   It's a girl. You can hear how furious she is from the boat.`,
  f($,'bt-su')&&`Sunniva stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
  f($,'bt-ak')&&`Einar gets off with a bucket. By the time you've tied up, he's found somebody to give it to, and is scrubbing a step.`)});
 at(B,'br-gray0',{first:$=>say($,`fintan: You're the h-hands.
@@ -154,9 +154,9 @@ at(B,'br-last',{last:$=>say($,berth($)&&`There's a note on the bunk, under the p
 
 // ---------- a man on a bench ----------
 after(S3,'a3-powers',{f:'a3-bench',id:'lunch',at:['long',18,11,'A bench, and a man eating a sandwich'],who:[['slade',18,12,3.1]],goal:'There\'s an hour until anybody can see you. Have a sit down, on the Mile.',run:async $=>{
-  await tell($,`He's got a gray suit, and a tidy beard, and half an egg sandwich in greaseproof paper. He moves along without being asked.
+  await tell($,`He has a gray suit, and a tidy beard, and half an egg sandwich in greaseproof paper. He moves along without being asked.
    slade: I come out for eleven minutes. It's all there is, between the two o'clock and the quarter past.
-   He's got a notebook on his knee. It's all figures, in columns, in the smallest writing you've ever seen. He's done the sum twice, and it's come out the same, and he's drawn a line under it.
+   He has a notebook on his knee. It's all figures, in columns, in the smallest writing you've ever seen. He's done the sum twice, and it's come out the same, and he's drawn a line under it.
    slade: Do you know what they'd do, if I stopped? Nobody'd die. Not the first day. They'd just all breathe in at once.`);
   await choose($,'A little girl\'s come off her scooter, over there. He\'s the only grown-up who doesn\'t look round.',{what:['"What is it that you do?"',`slade: I decide who's next. That's all it is. There's a list. Someone's always got to be the last on it, and people get so upset if you tell them.
      slade: So I don't tell them.`,{set:'sl-list'}],
@@ -183,7 +183,7 @@ S3.side('sand','With Good Wishes',['a3-soup'],[
  {f:'sa-1',at:['long',26,4,'A shop with a ribbon on the door'],who:[['crane3',26,3,0],['buyer',24,5,1.4]],text:'A shop on the Long Mile is selling air filters, in lovely white boxes. You\'ve seen the boxes before.',run:async $=>{
   await tell($,`PUREAIR. FOR THE ONES YOU LOVE. There's a pyramid of white boxes in the window, each with a bow on it. There's a line out of the door.
    crane3: Captain! Arm three. Did you ever get that catch looked at?
-   It's Deputy Crane. He's got a new coat, and it fits him. The last time you saw him he'd ${any($,'crane-gone')?'lost forty tanks, a ring of keys, and the use of three ribs':'got a storeroom full of other people\'s air'}.
+   It's Deputy Crane. He has a new coat, and it fits him. The last time you saw him he'd ${any($,'crane-gone')?'lost forty tanks, a ring of keys, and the use of three ribs':'got a storeroom full of other people\'s air'}.
    crane3: No, I don't suppose you did. I had a lady in here asking about it. I said forty marks. She never even argued.`,
    `juno!: Ten thousand boxes. Halfway, and the Rest, and that ship. You sold them *sand*.
    crane3: I sold them boxes. It says so on the invoice. "Boxes, white, with bow." Protectorate Relief signed for it, and never once opened one. I'd have told them, if they'd asked.`);
@@ -205,7 +205,7 @@ S3.side('sand','With Good Wishes',['a3-soup'],[
       anselm: Nobody. It is terrible business. Sit up straight.`,lose:`crane3: Or what? You'll go. You always do. That's the lovely thing about ships.
       By the time you've come back with Rusk and four miners, there's only the ribbon on the door. And there he is, at the lock, with a suitcase. Rusk picks him up by the coat.
       rusk: Works Guard. Deputy. Under arrest. Been wanting to say that.`,won:'sa-work',set:'sa-dealt'}],
-    vance:['Send for Dr. Vance.',`She comes just as she is, with her sleeves rolled up. She's got a list. She doesn't raise her voice.
+    vance:['Send for Dr. Vance.',`She comes just as she is, with her sleeves rolled up. She has a list. She doesn't raise her voice.
      vance: Bed one. Osei, Comfort. She was a music teacher. Bed two.
      There are fifty-six. It takes twenty minutes. He tries to go, at nine. Nobody moves out of the way.
      vance: Bed fifty-six. Lark, Peter. He'd just learned to whistle.
@@ -245,10 +245,10 @@ S3.side('lisle','Are You Sure?',['a3-mile','bdg-done'],[
   await choose($,'Yusuf\'s looking at you. So\'s Lisle.',{hear:['"Tell him about it. All of it. And he can listen."',`It takes the whole of an afternoon. ${late?'There\'s a lot to tell about a piano teacher.':'He tells him about eleven people behind the trunks, and what each of them does before breakfast.'}
      Lisle doesn't say that he's sorry until the end. He asks if he may, first.
      yusuf3: No. Not yet. I'm coming back tomorrow. I haven't done the summers.`,{set:'lq-hear',lean:'h2',like:['tomas',2]}],
-    court:['"Una\'s setting up a court. He\'ll be the first one in it. It ought to be done properly."',`una: I haven't any robes. I've got a cardigan.
+    court:['"Una\'s setting up a court. He\'ll be the first one in it. It ought to be done properly."',`una: I haven't any robes. I have a cardigan.
      He pleads guilty before she's finished the question. She makes him wait, and she finishes it.
      una: Eleven years. And you'll work. There's a ward at the Rest that wants a night porter. You'll knock before you go in.`,{set:'lq-court',lean:'s2',like:['cass',2]}],
-    go:['Unlock the handcuffs. "Go home."',`lisle3: I haven't… I'm not sure that there is one.
+    go:['Unlock the handcuffs. "Go home."',`lisle3: I'm not sure that there is one.
      He sits there with his wrists apart. When you look back from the Mile, he's still on the bench, holding the chain up, so that it won't jingle.`,{set:'lq-go',lean:'m2',like:['juno',-1]}]})}}]);
 
 // ---------- what people remember ----------
@@ -256,7 +256,7 @@ export async function remember($,n=2){const seen=$.S.rem||=[];const l=REM.filter
   const pick=[],who=new Set();for(const r of l.sort((a,b)=>((a[0].length*7+$.S.level)%11)-((b[0].length*7+$.S.level)%11))){const w=r[1].split('!')[0];if(who.has(w))continue;who.add(w);pick.push(r);if(pick.length>=n)break}for(const[k]of pick)seen.push(k);await tell($,...pick.map(r=>r[1]))}
 at(T,'tn-una',{first:quarrel});at(B,'br-lift',{first:quarrel});at(S3,'a3-lanes',{first:quarrel});at(S3,'a3-lobby',{first:quarrel});at(C,'ci-win2',{first:quarrel});
 at(B,'br-mother',{first:$=>remember($,1)});at(B,'br-night',{first:$=>remember($,2)});at(B,'br-done',{first:$=>remember($,3)});
-at(S3,'a3-land',{first:$=>remember($,2)});at(S3,'a3-eve',{first:$=>remember($,1)});at(S3,'a3-done',{first:$=>remember($,2)});
+at(S3,'a3-land',{first:$=>remember($,2)});at(S3,'a3-lanes',{last:$=>remember($,2)});at(C,'ci-win2',{last:$=>remember($,3)});at(C,'ci-river',{first:$=>remember($,2)});at(S3,'a3-eve',{first:$=>remember($,1)});at(S3,'a3-done',{first:$=>remember($,2)});
 
 // And what he's lost, or hasn't
 at(S3,'a3-eve',{last:$=>say($,f($,'tk-hand')?`Tomas drops his fork. He looks at it, and at his hand, and picks it up with the other one. Neve starts to talk, loudly, about cheese.`:f($,'br-knife')&&`Tomas is showing Maren Achterberg his scar. He's got as far as the kettle.`)});
@@ -305,11 +305,11 @@ const TIN=[['filters',400,'New filters for the *Curlew*',`magnus: That's the *Cu
    He's had to take his glasses off.`],
  ['coupling',1800,'A drive coupling, for a ship with no name',`magnus: She's been on blocks for thirteen years. They took the coupling out to pay for the paint. There's a crew. They come and sit in her, on Sundays.
    magnus: I'm going to go and tell them. I'm going to go now. Can you watch the tin?
-   You watch the tin. It's ten minutes. You can hear the cheering from here.`],
+   You watch the tin for ten minutes. You can hear the cheering from here.`],
  ['doctor',3000,'A doctor, a proper one, for the hospital ship. For a year',`magnus: I'd put that one at the bottom. I didn't think that anybody'd get to the bottom.
-   He counts it twice. He isn't checking. He's only enjoying it.`]];
+   He counts it twice, not to check it, only because he's enjoying it.`]];
 S3.talk('long','magnus',8,11,1.6,'Magnus, with a tin','a3-mile',async $=>{const left=TIN.filter(q=>!f($,'tin-'+q[0]));
-  if(!f($,'tin-met')){$.set('tin-met');await tell($,`He's got a trestle table, and a cash box, and a list. He's wearing the scarf that says THINGS COST WHAT THEY COST.
+  if(!f($,'tin-met')){$.set('tin-met');await tell($,`He has a trestle table, and a cash box, and a list. He's wearing the scarf that says THINGS COST WHAT THEY COST.
    magnus: There are ships in that dock that'd go to Earth tomorrow, if they'd got one more thing each. I've been round, and I've asked them all what the thing is.
    magnus: I've had four hundred and six marks, and a button. It's a good button.`)}
   if(!left.length)return tell($,`There's a line through everything on the list.

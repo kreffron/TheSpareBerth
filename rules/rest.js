@@ -41,7 +41,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    Nobody's pushing. A monk's going up and down with a kettle.
    colm: Are you hungry?`);
   await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
-     It's still warm. It's got a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
+     It's still warm. It has a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
      colm: Thirty years I've had this boat, and there's only been one other who asked me that. You'll meet her.`,{set:'br-colm',like:['moru',1]}]});
   await tell($,`colm: That's all we ask. "Are you hungry?" We don't ask what's wrong with you, and we don't ask what you've done.
    colm: It's the lanes, d'you see. Four more shut since Sunday. That's four more pots of soup, and it's the same pot.
@@ -89,7 +89,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      hurt:['"Who\'s the worst?"','',{skill:'medicine',dc:20,win:`You look. It isn't the one who's moaning. It's the girl by the window, who's being no trouble at all. She's gone gray, right round the mouth.
        fintan: I walked past her. I've walked past her t-twice.`,lose:`You look. They all look the worst. You take the nearest, and you hold her cup.
        "You've got awful cold hands," she tells you. She doesn't let go of them.`,won:'fu-girl',like:['tomas',1]}],
-     brakes:['"Give me that trolley."',`It's got one bad wheel, and it's had it since before he was born.
+     brakes:['"Give me that trolley."',`It has one bad wheel, and it's had it since before he was born.
       It goes down the whole length of the ward without a sound. Two people wake up, because it's stopped squeaking.`,{like:['tomas',1]}]})}},
  {f:'fu-kitchen',at:['refectory',5,6,'A nun, with a ladle like an oar'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],run:async $=>{await tell($,`oonagh: You! Can you peel?
     oonagh: Can you peel and listen? Because he doesn't stop.

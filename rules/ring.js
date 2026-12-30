@@ -25,7 +25,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    ledger: Nobody appears to be in charge.`);
   await tell($,`There's a click. Then breathing.
    wilf: Um. Secunda Control?
-   wilf: Is that… You're not in a fleet, are you?
+   wilf: You're not in a *fleet*, are you?
    juno: We've got a sheep. Does that count?
    wilf: Oh, thank goodness. I'm Wilf. I'm Control. I'm not supposed to be. I do the teas. But Mr. Hallam went home on Monday, and then Miss Abiola went to look for him, and there's got to be somebody, hasn't there? So I've been saying "stand by" to everyone.`);
   await choose($,'He sounds younger than Cass. He sounds as though he\'s been crying, and has now stopped, because there was a call.',{good:['"You\'re doing it right, Wilf. That\'s all that it is."',`wilf: Is it? Really?
@@ -49,7 +49,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   const a=await choose($,'There are four thousand people behind you. They\'ve all stopped to hear how you do it.',{kind:['"What happens if you just stamp it?"','',{skill:'persuasion',dc:20,win:`You can see nobody's ever asked.
      pruett: Well, I suppose they'd go in.
      pruett: I've been here for thirty-one years. I've been so careful. I thought that if I did it all properly, then somebody'd come.
-     She stamps your hand. She looks at it. She stamps the man behind you.`,lose:`pruett: I'd be in dreadful trouble.
+     She stamps your hand, and looks at it, and stamps the man behind you.`,lose:`pruett: I'd be in dreadful trouble.
      pruett: Who with, though? I haven't seen a supervisor since August.
      It takes a minute to go in. Then she gets up on the counter, in her sensible shoes, and she says, "NEXT!" to everybody at once.`,set:'pr-kind',like:['juno',2]}],
     form:['Ledger clears his throat. "I have a form eleven."',`ledger: I have nine hundred. I print them. I find them soothing.
@@ -72,7 +72,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    A noise, long and low. You feel it in your feet.
    anselm: And there is that.`);
   await choose($,'Tomas has got down on his hands and knees. He\'s put his ear on the floor.',{what:['"Tomas?"',`tomas: She's cracked. The ring is. She's turning too fast for what's holding her together, and they've taken the power off the dampers.
-     tomas: I'd say… I don't like to say. Hours.`,{like:['tomas',2]}],
+     tomas: I don't like to say. Hours.`,{like:['tomas',2]}],
     help:['"What do you need?"',`anselm: Bowls. Always, it is bowls.
      anselm: And somebody to go and knock on her door. I have been, twice. I sang. I think that she turned the radio up.`,{like:['moru',1]}],
     side:['"Whose side are you on, Brother?"',`anselm: Hm! The side with the tap.
@@ -167,7 +167,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.
    He looks at his watch. He waits for it to come round to the minute.
    He pulls it.`);
-  await choose($,'It\'s coming down. There are people still under it, and you\'ve got time to get to some of them.',{shop:['The hatter. He\'s gone back in for his wife.',`They're on the stairs. She's got a cat under one arm.`,{set:'cr-shop',like:['tomas',1]}],
+  await choose($,'It\'s coming down. There are people still under it, and you\'ve got time to get to some of them.',{shop:['The hatter. He\'s gone back in for his wife.',`They're on the stairs. She has a cat under one arm.`,{set:'cr-shop',like:['tomas',1]}],
    guards:['Four of the order guard. Nobody\'s told them.',`You hit them from behind, and you all go over in a heap, on the right side of the line.
      The one on top of you can't be twenty. "We weren't told," he says.`,{set:'cr-guards',like:['cass',1]}]});await $.ui.fx?.('quake');
   $.set('a3-cut');await $.move('long',19,8);
@@ -188,14 +188,14 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await tell($,`ilune: There's a way round. There's always a way round, it's where the pipes go. Through the spine, and up through the Meadow, and in at the back.
    ilune: There are four bulkheads. He'll have shut them. They only open from the other side.
    cass: Then who's going to open them?
-   Your radio's going. It's Wilf. He's got four people on the line, and they're all talking at once.
+   Your radio's going. It's Wilf. He has four people on the line, and they're all talking at once.
    wilf: Um. *Spare Berth*? There's some people here who say they know you?`)}},
 {f:'a3-d1',at:['spine',8,6,'The first bulkhead'],goal:'Go down the staff hatch, into the spine. Somebody\'s on the other side of the first door.',run:async $=>{
   const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's eight feet high, and a foot thick. The wheel doesn't turn from this side.`);
   if(ok){await tell($,`There's a little round window, and there's a face in it. It's got a white cap on.
     halb: You took your time, Captain.
     The *Perpetua*'s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. There's a piano going.`);$.set('d1-open');$.pay(80)}
-  else{await tell($,`There's a little round window, and there's a face in it. It's got a white cap on. It isn't smiling.
+  else{await tell($,`There's a little round window, and there's a face in it. It has a white cap on. It isn't smiling.
     halb: You told my passengers that it was a small adjustment. They found out, in the end. They always do.
     halb: I'm sorry, Captain. They took a vote. It's the first that they've ever had. They'd like you to try the other door.
     There isn't another door.`);
@@ -214,7 +214,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   else{await tell($,`nasrin: It's you. I said it would be.
     nasrin: You came down to our valley, and you told us what to do. And then you went. I'm not cross. I only thought I'd say it, now that there's a door.
     nasrin: Say please.`);await choose($,'She\'s got her hand on the wheel. She\'s got all day.',{please:['"Please."',`nasrin: There. It doesn't cost anything. I don't know why people don't.
-     She turns it. It's a bit stiff. She does it with one hand.`,{set:'d2-open',like:['moru',2]}],pride:['"There isn\'t time for this."',`nasrin: There's always time. That's what a door's for.
+     It's a bit stiff. She turns it with one hand.`,{set:'d2-open',like:['moru',2]}],pride:['"There isn\'t time for this."',`nasrin: There's always time. That's what a door's for.
      It takes you twenty minutes to find the other way round. It's full of water. By the time you've come up in it, somebody's heard you.`]})}
   if(!f($,'d2-open'))await battle($,[['burner',21,6,'Masked Burner'],['trooper',20,4,'Masked Trooper 1'],['raider',20,8,'Masked Climber 1'],['raider',22,4,'Masked Climber 2'],['spotter',23,8,'Masked Spotter'],['mender',24,6,'Masked Medic']],{fall:{set:'d2-heard',text:`You wake up under a small tree. It's put one of its leaves over your eyes.
    nasrin: They left you. They'd got what they wanted. One of them went up the ladder with a radio.
@@ -231,7 +231,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     It takes about a minute.
     una: There. We've had practice.`);$.set('d3-open');$.pay(80)}
   await tell($,`A light comes on. It's a green one. She's hung it on the pipe, over the door, for whoever comes next.
-   una: That's three. There's a man up ahead with a ladder. He's got a stammer. He says you'll know him.`)}},
+   una: That's three. There's a man up ahead with a ladder. He has a stammer. He says you'll know him.`)}},
 {f:'a3-d4',id:'fintan',at:['spine',31,4,'Brother Fintan, holding up a ceiling'],who:[['fintan',31,3,0],['ros',30,5,.6]],goal:'Somebody\'s at the top of the ladder. Get out of the spine.',run:async $=>{
   await tell($,`A big man's got one arm straight up over his head, and about four tons of ceiling on it.
    fintan: Oh, g-good. I'd got an itch.

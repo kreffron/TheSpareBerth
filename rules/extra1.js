@@ -6,7 +6,7 @@ export const L=new World('liner',$=>f($,'pp-in')&&port($.S)==='pp');
 L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','imani'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','guest1'],larka:['Mrs. Lark, of the Academy','guest5'],tilly:['Bosun Tilly Marsden','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','guest3'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
 // ---------- a prince’s debts ----------
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
- {f:'pd-1',at:['suites',9,6,'A Sael lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She's got a cloth on it, and an inkwell, and a small bell. There's a queue of nobody.
+ {f:'pd-1',at:['suites',9,6,'A Sael lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She has a cloth on it, and an inkwell, and a small bell. There's a queue of nobody.
    serel: Is he with you? The tall one, with the excuses?
    caldis!: Serel. You look marvelous. You look as though you hadn't slept since I was ten.
    serel: The House of Annath sent me to ask for forty thousand marks. It's what you've lost at cards since the spring.
@@ -14,7 +14,7 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
    serel: Yes. That's just it. I've added it up. I'm afraid I add things up, it's a habit.
    She turns the ledger round. It's a neat column.
    serel: Every week, he loses the same sum. To the mark. Nobody's that unlucky, Captain. It'd take an artist.`);
-   await choose($,'He\'s stopped smiling. It\'s only for about as long as it takes to notice.',{ask:['"Lose it to whom?"',`serel: To the house. And then, every Friday, the house pays exactly that much to a "medical trust." It hasn't got a name on it. It's got two letters.
+   await choose($,'He\'s stopped smiling. It\'s only for about as long as it takes to notice.',{ask:['"Lose it to whom?"',`serel: To the house. And then, every Friday, the house pays exactly that much to a "medical trust." It hasn't got a name on it. It has two letters.
      caldis!: Serel. Please.
      serel: I. A.`,{set:'pd-ia'}],
      wit:['"What happens if nobody pays?"',`serel: Some young men come and hit him. I'm to say it nicely. They're in the Baggage Hold. They've had a long trip, and they've not been given any lunch.`],
@@ -29,10 +29,10 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
    "Prince," says the one with the sword. "It's nothing personal."
    caldis!: Hallo, Oren. How's your mother?
    "She says you still owe her a letter."`);
-   const stood=await battle($,[['rogue',19,6,'House Blade Oren'],['rogue',18,10,'House Blade of Annath'],['trooper',21,7,'Annath Guard 1'],['trooper',17,2,'Annath Guard 2'],['gunner',23,7,'Annath Rifle'],['mender',24,4,'Annath Physician']],{fall:{set:'pd-sword',text:`You wake up inside a trunk. It's full of somebody's scarves. There's a note pinned to you. It says "Sorry. O."
+   const stood=await battle($,[['rogue',19,6,'House Blade Oren'],['rogue',18,10,'House Blade of Annath'],['trooper',21,7,'Annath Guard 1'],['trooper',17,2,'Annath Guard 2'],['gunner',23,7,'Annath Rifle'],['mender',24,4,'Annath Physician']],{fall:{set:'pd-sword',text:`You wake up inside a trunk full of somebody's scarves, with a note pinned to you. It says "Sorry. O."
    serel: You won, Oren. It's unbecoming. Put him down.
    serel: I was sent to find out if he'd pay. He can't, so I've put down that I took his sword. Would he mind not wearing it where my clerk can see?
-   caldis!: I shall wear it on the other side.`},scale:.84,goal:{type:"leader",text:"Oren’s the one who was insulted. Put him down, and it’s settled."}},`You wake up inside a trunk. It's full of somebody's scarves. There's a note pinned to you. It says "Sorry. O."`);
+   caldis!: I shall wear it on the other side.`},scale:.84,goal:{type:"leader",text:"Oren’s the one who was insulted. Put him down, and it’s settled."}},`You wake up inside a trunk full of somebody's scarves, with a note pinned to you. It says "Sorry. O."`);
    if(stood)await tell($,`serel: That will do. Oren, tuck your shirt in.
    serel: I was sent to find out if he'd pay. I wasn't sent to find out why. I shall say he was rude to me.`)}},
  {f:'pd-4',at:['prom',17,6,'Caldis, throwing bread at a mechanical swan'],if:$=>aboard($,'caldis'),wait:$=>f($,'pp-truth')||f($,'gd-walk')||f($,'job-done'),who:[['caldis',17,7,-1.5]],text:$=>f($,'pd-left')?'You didn\'t ask Caldis about the two letters. He noticed. He\'ll remember it.':f($,'pd-paid')?'You put your own money into a trust with two letters on it. Caldis can\'t think of anything funny to say about it.':'You asked Caldis who the two letters were. He nearly told you.',run:async $=>{await tell($,`There's a tin swan in the fountain. It goes round.
@@ -42,7 +42,7 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
      caldis!: She thinks that it comes from an insurance company. She'd send it back. She'd send it back with a covering note.
      He's right on the edge of it.`,{set:'pd-asked',like:['caldis',1]}],
      leave:['"I\'m not going to ask."',`caldis!: No?
-     caldis!: That's… How extraordinarily inconvenient of you. I'd got a speech.
+     caldis!: How extraordinarily inconvenient of you. I'd got a speech.
      He doesn't make a single joke for six whole minutes.`,{set:'pd-left',like:['caldis',3]}],
      pay:['Put a hundred marks on the bench. "For the trust."',`caldis!: You don't know who it's for.
      He picks it up. He counts it again.`,{if:($.S.money||0)>=100,set:'pd-paid',like:['caldis',3]}]});
@@ -95,14 +95,14 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
      wren: Can I bring my rabbit?
      neve!: It's compulsory.`,{set:'ly-pell',like:['neve',2]}],
      stay:['"Keep her with you. Teach her when to be quiet."',`neve!: I could show her. It's like, you've got a door. You have to find out where the handle is.`,{set:'ly-stay',like:['neve',2]}],
-     neve:['"Neve?"',`neve!: Me? I can't… I'm not a school.
+     neve:['"Neve?"',`neve!: Me? I'm not a *school*.
      neve!: Saturdays. I've got Saturdays.`,{if:aboard($,'neve'),set:'ly-sat',like:['neve',3]}]});$.pay(90)}}]);
 // ---------- the strike ----------
 L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
  {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`Nobody's working. They're all just sitting there, politely, with their hands in their laps. There's a mountain of plates.
    tilly: Bosun Marsden. We've downed spoons. It's not a mutiny. We looked it up.
    ambrose: They pay us in these.
-   He's got a pocketful. They're blue, and they're pretty, and they've got a little gold ship on them.
+   He has a pocketful. They're blue, and they're pretty, and they've got a little gold ship on them.
    ambrose: They're only good in the Meridian Room. And if I go in the Meridian Room without a tray, then I'm trespassing.
    juno: That's scrip. That's scrip! They did that to my nan!
    tilly: We'd want it in money, please. That's all. And we'd want somebody to look at us when they said good morning.`);
@@ -110,7 +110,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
      med:['"Let me talk to Odile."',`ambrose: Miss Marchand? She's in the same boat, sir. It's the same chips. She just folds them nicer.`],
      cold:['"You\'ve picked a bad week."',`tilly: There's never been a good one. We did look.`]})}},
  {f:'st-2',at:['casino',24,3,'The cashier\'s cage'],text:'It\'s all in the cage book. The Varmas have been paying the crew in chips for fourteen years. They\'ve been calling it "Morale."',run:async $=>{await tell($,`It's brass, and it's got a small window, and behind it there's a big book.`);
-   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It goes back for fourteen years. It comes to three hundred and eighty thousand marks.`,lose:`He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead.`}],
+   await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It goes back for fourteen years. It comes to three hundred and eighty thousand marks.`,lose:`He has a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead.`}],
      truth:['"I\'d like to see how the crew\'s paid."',`He turns the book round.`,{like:['tomas',1]}],
      neve:['"Neve."',`You don't see her do it. You just notice that you're holding a page.`,{if:crew($,'neve'),like:['neve',1]}]})}},
  {f:'st-3',at:['prom',21,10,'Some gentlemen who\'ve come to help with the washing up'],text:'The House sent twenty valets down to wash up. They\'d brought sticks. They hadn\'t brought any aprons.',run:async $=>{await tell($,`Six men from the House, in tailcoats, are going down to the kitchens to "assist," and every one of them's got something up his sleeve.
@@ -154,7 +154,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
      "It's Cecily," she says. "I've been eating your lunch for nine years. Hold out your hand."
      The Bosun writes NO on the letter, and sends it back up with the plates.`,{set:'st-hat',like:['caldis',3]}]})}},
  {f:'st-4',at:['prom',14,9,'Odile, and a long bill'],who:[['tilly',13,9,1.4],['ambrose',15,10,-1.2]],text:$=>f($,'st-won')?'The crew were paid. In money. The Spoons have got a committee, and it\'s got a flag, with a spoon on it.':f($,'st-share')?'The crew own a fiftieth part of the Perpetua now. They\'ve asked for the bit with the kitchens.':'They went back to work, for the promise of it. The Bosun\'s framed the promise.',run:async $=>{await tell($,`odile: Three hundred and eighty thousand. I've read it twice. I kept on thinking that there'd be a joke at the end.
-   odile: I can sign for a good deal, Captain. I've got her stamp. I've had it for twenty years, and I've never used it for anything but flowers.`);
+   odile: I can sign for a good deal, Captain. I have her stamp. I've had it for twenty years, and I've never used it for anything but flowers.`);
    await choose($,'The whole Promenade\'s gone quiet. There\'s a duke, holding his own coat.',{sign:['"Use it."',`She breathes on it.
      odile: There.
      odile: Good morning, Mr. Ambrose.

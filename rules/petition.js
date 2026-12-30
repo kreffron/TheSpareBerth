@@ -16,7 +16,7 @@ const twist=($,k,t)=>known($,OPP[k])?tell($,t):null;
 
 // ---------- the liner: lost property ----------
 L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1',at:['crew',12,6,'A woman with a basket, waiting for you'],who:[['hetty',12,5,0]],text:$=>f($,'p1h')?'Hetty told Mr. Penhallow that she\'d sold his ring. He was so glad it wasn\'t his mind.':f($,'p1s')?'Hetty Pike\'s paying for a ring. It\'ll take thirty-one months.':f($,'p1w')?'Mr. Penhallow found his ring in his slipper. He\'s told everybody.':f($,'p1p')?'Mr. Penhallow has a new valet. His name\'s Joe Pike.':'Mr. Penhallow had a note under his door. He\'s had it framed.',run:async $=>{
-  await tell($,`She's got a basket of shirts on her hip. She's been folding the same one since you came through the door.`);
+  await tell($,`She has a basket of shirts on her hip. She's been folding the same one since you came through the door.`);
   await hello($,{m:`hetty: Is it you? They said I ought to come to you. They said you don't shout.`,s:`hetty: Is it you? They said you'd be hard about it. I thought, well, good. Somebody ought to be.`,h:`hetty: Is it you? They said you'd tell me straight. I've had everybody else tell me it's all right. It *isn't* all right.`,w:`hetty: Is it you? They said you were good at… at getting people out of things.`,p:`hetty: Is it you? They said you'd sit down. They said that's how I'd know.`,d:`hetty: Is it you? They said you're the one who takes things where they're meant to go.`,x:`hetty: Is it you? Nobody could tell me what you were like. I thought I'd just come and see.`});
   await tell($,`hetty: There was a ring. It was in a shirt. Cabin forty. I sold it, at Kestrel, to a man with a tray.
    hetty: My brother was on Inari. That's what a berth cost. I'd have sold my teeth.
@@ -36,7 +36,7 @@ L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1
    w:['"The man with the tray still has it. Give me an hour." It\'ll cost you 80 marks.',`He'd got it in a drawer. He'd been wondering why nobody wanted it.
      You put it in the toe of Mr. Penhallow's left slipper, while he's in the bath.
      You can hear the shout from two decks down.
-     hetty: He's telling everyone that he's a silly old fool. He's so happy. …I don't know if I feel better. Ought I to feel better?`,{lean:'w2',set:'p1w',if:($.S.money||0)>=80}],
+     hetty: He's telling everyone that he's a silly old fool. He's so happy. I don't know if I feel better. Ought I to feel better?`,{lean:'w2',set:'p1w',if:($.S.money||0)>=80}],
    p:['"He needs somebody to help him find things. Has your brother got a job?"',`Joe Pike is eighteen, and he's never held a clothes brush. By seven, they're both looking for a collar stud, under the bed, and he's telling him all about Inari. All of it.
      penh: So it was you that I bought. Well. You're a good deal more use.`,{if:known($,'p'),tag:'Known for putting people first',lean:'p2',set:'p1p'}]});
   if(a.id==='w')$.pay(-80);
@@ -60,7 +60,7 @@ O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:
    m:['"Mrs. Hobb. What would you have done?"',`Nothing comes out of it.
      hobb: I'd have…
      hobb: I'd have been halfway down the hill.
-     She's got the list in her hand, with his name on it. She tears it across. She stands there, with a bit in each hand.`,{lean:'m2',set:'p2m'}],
+     She has the list in her hand, with his name on it. She tears it across. She stands there, with a bit in each hand.`,{lean:'m2',set:'p2m'}],
    p:['"How many terraces are there? Everybody gives her a row."',`By dark, she's got a bean plant from every wall in the valley, in tins, and hats, and a boot. She goes up and down, looking at them.
      hobb: It's disgraceful. I've nowhere to put them.
      He's still carrying them.`,{lean:'p2',set:'p2p'}],
@@ -71,7 +71,7 @@ O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:
    s:['"He loses this year\'s share. And from tonight, there are two names on that gate. Always."',`Nobody argues.
      dell: That's fair.
      hobb: It's *more* than fair.
-     The next name on the sluice is his. The one after it's hers. They've got to sit there, the two of them, all night, with one lantern.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'p2s'}]});
+     The next name on the sluice is his. The one after it's hers. They have to sit there, the two of them, all night, with one lantern.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'p2s'}]});
   await twist($,a.id,`hobb: That's not what I was told to expect.`)}}]);
 
 // ---------- Tern: Signe’s biscuit ----------
@@ -124,13 +124,13 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
      you: That's a different question. Ask it then.
      It's sixteen days. She never says a word to him that isn't about his temperature. On the last day, she takes the needle out, and it doesn't hurt him at all.`,{lean:'d2',set:'p4d'}],
    p:['"Give me the cup. Go and lie down. I\'ll do his nights."',`And then she gives you the cup.
-     It's three nights. He talks. He's got a daughter. He doesn't know where.
+     It's three nights. He talks. He has a daughter somewhere, and he doesn't know where.
      Nell sleeps for fourteen hours.
      Anselm leaves you an orange. He's peeled it.`,{lean:'p2',set:'p4p'}],
    s:['"He gets well. And then he answers for it. In a court. By name."',`nell: Properly? With a judge?
      You write it down, there and then, on the back of a chart.
      rourke: Aye. I wondered when. I'd sooner that it was while I could remember them all.
-     He gives you fourteen names. She brings him his water after that. She wants him to live.`,{lean:'s2',set:'p4s'}],
+     He gives you fourteen names. After that she brings him his water herself. She wants him to live.`,{lean:'s2',set:'p4s'}],
    h:['"Tell him where you\'re from."',`nell: I'm from Corrie's Landing.
      He doesn't say anything for so long that you think he's gone.
      rourke: There was a house with a blue door. There was a kiddie down the well. I saw her hair. They said, "Anyone in there?" And I said, "No. There's nobody. It's dry."
@@ -139,7 +139,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
      nell: It was my door. It was me.`,{lean:'h2',set:'p4h'}],
    m:['"He\'s been trying to say something for an hour. It isn\'t about the water."',`Anselm's got up, off his stool. He's holding out a chair, for whoever wants it.
      rourke: I've done some things, love. I'd like to tell somebody, before I… You've got a kind face.
-     She hasn't. She's got a face like a shut door. She sits down.
+     She hasn't. She has a face like a shut door. She sits down.
      It takes him all night. In the morning, she holds the cup for him.
      nell: It isn't all right. It's never going to be all right. Drink your water.`,{if:known($,'m'),tag:'Known for mercy',lean:'m2',set:'p4m'}]});
   await twist($,a.id,`anselm: Forgive me. I had been told about you, and I believed it. It's a bad habit.`)}}]);
@@ -204,7 +204,7 @@ const MAIL={
  p5s:`lsprott: "Dear Captain. They've been made to work in Filing. All three of them. I'm their supervisor. I've started them on the top drawer. It's paper clips. Yours, E. Sprott."`};
 C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged($)>0,[{f:'pt-6',at:['union',24,11,'A mail carrier, with an old bag'],who:[['dolores',25,11,-1.4]],text:'They wrote back.',run:async $=>{
   const got=Object.keys(MAIL).filter(k=>f($,k));
-  await tell($,`She's got a leather bag. It's got an eagle on it. She's got the hat, and the shorts, and she's wearing two pairs of socks.
+  await tell($,`She has a leather bag. It has an eagle on it. She's got the hat, and the shorts, and she's wearing two pairs of socks.
    dolores: You the captain? I've been looking all over. I had you down for taller.
    dolores: It came in on the radio. All night. Wilf read it out, and Winnie typed it up. I said, "Well, that's mail." I haven't had any mail to carry since I got the job. I'm the ninth one. It goes down in the family.
    She licks her thumb. She counts them out.`);
@@ -226,6 +226,6 @@ C.side('case6','The Captain Will Hear You: The Mail',$=>f($,'ci-winnie')&&judged
    line:['"I ask what I promised. Then there\'s usually only one thing left."',`dolores: I promised their dad that I'd keep them in the same house.`,{lean:'d2'}],
    both:['"I tell them that they\'re both right, and I lock them in the kitchen."',`dolores: Does that work?
      you: That depends what's in the kitchen.
-     She's laughing. She's got a laugh like a dropped tray.`,{lean:'w2'}]});
+     She's laughing. She has a laugh like a dropped tray.`,{lean:'w2'}]});
   $.set('mail-in')}}]);
 export function judged($){return ['pt-1','pt-2','pt-3','pt-4','pt-5'].filter(k=>f($,k)).length}

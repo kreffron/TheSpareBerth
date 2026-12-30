@@ -46,7 +46,7 @@ export const WAY=[
    torch:['Go down and hold the torch.',`You hold it for three hours and fifty minutes. He says "left a bit" twenty times.
      tomas!: Thank you. People do *talk*, you see. They can't help it.`,{lean:'d1',like:['tomas',4],set:'way-torch'}]});$.rest(true)}],
  // ---------- an old boat ----------
- ['boat',()=>true,async $=>{await tell($,`It's a lifeboat. It's got no lights on, and it's turning over, slowly. There's frost on the inside of the window.
+ ['boat',()=>true,async $=>{await tell($,`It's a lifeboat. It has no lights on, and it's turning over, slowly. There's frost on the inside of the window.
    neve!: How long's it been out here?
    ${aboard($,'ledger')?`ledger!: The pattern of the hull was discontinued a hundred and four years ago.`:`tomas!: They stopped making those before my grandfather was born.`}
    There's one person in it. He's sitting up straight. On the wall, he's scratched a line for every day, and he's crossed them off in sevens. There are a hundred and sixty.`,`Under that, he's written: IF FOUND. I AM MATEO SANDOVAL, COOK. THERE WERE NINE OF US AND I WAS THE LAST SO I DID THE WASHING UP.`);
@@ -59,7 +59,7 @@ export const WAY=[
  // ---------- have you got a captain? ----------
  ['wed',()=>true,async $=>{await tell($,`There's an ore barge alongside, and it's flashing a lamp at you. It's flashing the same four words, over and over.
    juno!: "Have you got a…" Captain. "Have you got a captain." *They* must have a captain. Who's driving?
-   There are two of them in the airlock. She's got a clean collar on. He's got a clean everything.
+   There are two of them in the airlock. She has a clean collar on. He's got a clean everything.
    bargel: We'd like to get married, please. Our captain won't do it.
    bargeb: He's her dad.`);
   await choose($,'They\'re holding hands. They\'ve both got grease under their nails. It\'s the same grease.',{witness:['"I can\'t marry you. You do that yourselves. I can stand here while you say it."',`They hadn't thought of that.

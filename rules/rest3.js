@@ -14,9 +14,9 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    moru!: There is somebody on the stair. There are nine. They are walking quietly, and one of them is ill.
    caldis: How can you possibly…
    moru!: I am a doorkeeper.
-   They come up out of the dark. They've got gray masks on. It's an open door. They don't know what to do about it.`);
+   They come up out of the dark in gray masks, and the door's wide open. They don't know what to do about it.`);
   await tell($,`twin: Captain. I said I'd only ask once more. I seem to be bad at that.
-   twin: You've got four parts of a letter, and you're about to get the key. She'd like it back. I'd like… I'd like very much to go to bed.
+   twin: You've got four parts of a letter, and you're about to get the key. She'd like it back. I'd like very much to go to bed.
    twin: Please don't make me do this in a hospital.
    She's swaying. You wouldn't see it, if you hadn't spent the week learning what to look at.`);
   await choose($,'Caldis has put his cards down. He\'s put them down face up.',{hungry:['"Are you hungry?"',`One of the masked ones makes a small noise, and turns it into a cough.
@@ -33,7 +33,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    twin: Would you… I'm so sorry. I seem to have…
    She goes down all at once.
    You've never seen him run. You didn't know he could.`);
-  await tell($,`caldis: It's the mask. It's the wretched mask. Hold her head. It's got a catch, there's a catch, on the left. She never could do the left.
+  await tell($,`caldis: It's the mask. It's the wretched mask. Hold her head. It has a catch, there's a catch, on the left. She never could do the left.
    It comes off.
    She's slate blue, and she's gray right round the mouth. She's got a face made for coins. You've been looking at it over breakfast.
    juno: …That's the same face.
@@ -53,7 +53,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
   const b=await choose($,'All his life, he\'s had forty ways to say a thing. He\'s only used the one.',{trust:['"You could have asked me. I\'d have invited her."',`Nothing comes out. It's the first time, in all the time you've known him.
      caldis: Yes. I believe you would.
      He puts his forehead down on his sister's hair.`,{set:'ct-trust',like:['caldis',3]}],
-    done:['"It\'s done. Is there any soup left?"',`caldis: Is that… Is that it?
+    done:['"It\'s done. Is there any soup left?"',`caldis: Is that *it*?
      you: He's been carrying it since the *Perpetua*. His arms must be tired.
      He makes a noise. It isn't any of the forty.`,{if:known($,'m'),tag:'Known for mercy',lean:'m2',set:'ct-trust',like:['caldis',4]}],
     angry:['"There are eleven hundred people in there, Caldis."',`caldis: Yes.
@@ -62,9 +62,9 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      juno!: You're washing up. For a month.
      caldis: I should like that very much.`,{if:crew($,'juno'),set:'ct-trust',like:['caldis',2]}]})}},
 {f:'br-night',goal:'Nobody\'s going to sleep tonight. There are people on the Long Ward who could do with somebody to sit with them.',parts:[
- {f:'ni-il',at:['wards',28,11,'Two people with the same face'],who:[['ilune',28,12,0]],run:async $=>{await tell($,`He's in the chair. He's asleep with his mouth open. She isn't.
+ {f:'ni-il',at:['wards',28,11,'Two people with the same face'],who:[['ilune',28,12,0]],run:async $=>{await tell($,`He's asleep in the chair with his mouth open. She isn't.
     ilune: He used to do that at the opera.
-    ilune: I've got a list of everything I've done. I keep it up to date. I was so sure that somebody'd ask me for it. I thought that there'd be a man with a desk.
+    ilune: I have a list of everything I've done. I keep it up to date. I was so sure that somebody'd ask me for it. I thought that there'd be a man with a desk.
     ilune: And nobody's asked me anything. A fat nun came by, and asked me if I took milk.`);
    await choose($,'There\'s a little handwritten book on the blanket. It\'s open at the last page.',{forty:['"Did he ever do number forty?"',`ilune: He's just done it. He wrote it in while I was asleep. He thinks I didn't see.
       It's his best hand. "40. *Tell them you're hungry.*"
@@ -78,15 +78,15 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
  {f:'ni-bo',at:['wards',3,8,'Bo, who can\'t sleep'],who:[['bo',3,7,1]],run:async $=>{await tell($,`bo: Is it morning?
     you: Nearly.
     bo: What if I'm not better?
-    Nobody's supposed to have noticed. It's got a bonnet on.`);await choose($,'There\'s a good answer. You think of it about four days later.',{truth:['"Then I\'ll still be here. And so will the chicken."',`bo: She's called Bishop.
+    Nobody's supposed to have noticed. It has a bonnet on.`);await choose($,'There\'s a good answer. You think of it about four days later.',{truth:['"Then I\'ll still be here. And so will the chicken."',`bo: She's called Bishop.
       Bo moves up, about four inches. It's the biggest space in the whole hospital.
       You sit in it.`,{like:['moru',2]}],
      story:['Tell her a story.',`You get quite a lot of it wrong. She puts you right.
       You're just getting to the bit with the duke, when you find you've been telling it to the chicken.`,{like:['moru',1]}],
      count:['"Do you want to count the lamps with me?"',`bo: One. Two. Three. There's one that's flickering. Four.
       She gets to nineteen. You go on, for a while, by yourself.`,{like:['juno',1]}]})}},
- {f:'ni-fin',at:['wards',26,7,'A trolley, with somebody behind it'],who:[['fintan',27,7,-1.4],['vance',25,6,1]],run:async $=>{await tell($,`Fintan's sitting on the floor. Dr. Vance is sitting next to him. They've got one cup of tea.
-    fintan: I'm just having a m-minute. I'm not… I'm coming back. I've told her what time.
+ {f:'ni-fin',at:['wards',26,7,'A trolley, with somebody behind it'],who:[['fintan',27,7,-1.4],['vance',25,6,1]],run:async $=>{await tell($,`Fintan's sitting on the floor. Dr. Vance is sitting next to him. They have one cup of tea.
+    fintan: I'm just having a m-minute. I'm c-coming back. I've told her what time.
     vance: Two-fifteen. It's two-eleven.
     vance: There were fifty-six. I can tell you all of them. I've not told anybody. I say "the patients".`);await choose($,'There\'s a good solid bit of wall next to them.',{sit:['Sit down as well.',`vance: Anders. He'd got a tattoo of a horse. Aylward. She was a dentist. She said that my teeth were a disgrace…
       It takes longer than four minutes. Nobody looks at the clock.`,{set:'ni-vance',like:['moru',2]}],round:['"You two stay there. I\'ll do the round."',`You do the round. A man in bed thirty calls you Margaret, and you find you don't mind it at all.`,{like:['tomas',1]}]})}},
@@ -101,7 +101,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
     await choose($,'He\'s quite calm. He looks like a man on a platform, who\'s heard the train.',{ask:['"What do you want, Mr. Abernathy?"',`aber: Eleven years I've been lying here, working out my last words. I'd a good one. It'd got a bit of Latin in it.
       aber: I think I'd just like the window open.`,{like:['moru',2]}],
      moru:['"I\'ll get Moru."',`aber: Must you? She'll only make a fuss.
-      You get Moru. She takes his other hand. It disappears.
+      You get Moru. She takes his other hand, and it disappears.
       moru!: Hello, Arthur. I am hearing that you are carrying a goat.
       aber: Two miles, it was.`,{set:'ni-moru',like:['moru',3]}],
      stay:['Open the window. Stay.',`You can hear the sea.
@@ -111,7 +111,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      She doesn't let go for a long time.
      Moru's got her needle out. It's a small bell.
      moru!: Oh, yes. This one is never going to be quiet.`);$.set('ab-gone')}}],run:async $=>{await tell($,`It gets light. It's gray, and then it's a sort of pearl, and then there's a bird.
-    Fintan's going down the row with the soup. He gets to the end. He goes back. He counts them, with his finger.
+    Fintan's going down the row with the soup. He gets to the end, and goes back, and counts them with his finger.
     fintan: They're p-pink.
     fintan: Mother! Mother! They're all going pink!`)}},
 {f:'br-bells',id:'ropes',at:['door',19,3,'The bell tower, and eight ropes'],who:[['ita',18,4,0],['cuddy',21,3,-1],['colm',17,3,1],['oonagh',20,5,-2.6],['holiday',21,5,-2]],goal:'It\'s morning. Mother Ita\'s found her eight. Ring the changes, and read the letter.',run:async $=>{
@@ -153,7 +153,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ledger!: Look to one another. You have been the best of us, for two hundred years. You kept a law that we made up on a bad afternoon, and you kept it better than we did.
    ledger!: "Everyone who has had this letter has found it useful to say nothing. Please don't."`);
   await tell($,`tomas: "From this end." They're closing it. They're shutting themselves in.
-   cass: But why would they… What are they keeping out?
+   cass: What are they keeping out, though?
    ledger!: There is a page number, at the foot.
    ledger!: It says, "One of two."`);$.set('letter-key','letter-whole');
   const a=await choose($,'There\'s nobody in the room who\'s breathing.',{where:['"Where\'s the second page?"',`ilune: Maren's got it. She's had it for three months. She read the first one, and she shut the door, and she sat down on the floor, in her good suit. And then she read the second one, and she got up, and she started giving orders.
@@ -175,7 +175,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    pilar: I've still got one flare.`);
   await tell($,`vance: You could shut it. It'd hold. It's a ship's door, it's a foot thick. We could get nearly everybody in.
    vance: Nearly.
-   Moru's looking at the door. She's got one hand on it. You can see how easily it'd go.
+   Moru's looking at the door. She has one hand on it. You can see how easily it'd go.
    moru!: How many is "nearly"?
    vance: There are forty on the stair. They can't be moved.
    moru!: Ah.
@@ -229,11 +229,11 @@ export function summary($){const x=k=>f($,k),o=[`From here to Kestrel, they call
   o.push('Moru took the Door off its hinge.',x('be-both')?'Moru and Rosalind Tovar rang the Amity’s bell together.':'The Amity’s bell was rung.','Commander Sable is Ilune. She takes milk.',x('ct-trust')?'Caldis told you everything. You’d have invited her.':'Caldis told you what he’d done. You didn’t make it easy.');if(x('le-tell'))o.push('The letter’s read out every hour, after the bell.');o.push('Arthur Abernathy carried a goat for two miles.');
   for(const k in $.S.quests)if($.S.quests[k].d&&B.titles[k])o.push($.S.quests[k].s);return o}
 // People who’ve something to say when there’s nothing pressing
-B.talk('stair','colm',14,8,-1.5,'Colm',['br-land','!br-hail'],chat('bcolm',`colm: Are you hungry? …I've got to ask.`,`colm: There's a seal who comes. He's got a cough. I've put him on the list.`,`colm: I came in with a broken leg. That's thirty years ago. It's much better.`))
+B.talk('stair','colm',14,8,-1.5,'Colm',['br-land','!br-hail'],chat('bcolm',`colm: Are you hungry? I've got to ask.`,`colm: There's a seal who comes. He's got a cough. I've put him on the list.`,`colm: I came in with a broken leg. That's thirty years ago. It's much better.`))
 .talk('door','moru',14,7,0,'Moru, minding the Door',['br-door','!br-hail'],chat('bmoru',`moru: I am sitting.`,`moru: Somebody is always asking me what I am thinking about. I am thinking, "There is a draft."`,`moru: You are walking fast. It is a small island. You are only going to meet yourself.`))
 .talk('wards','fintan',13,6,-1.5,'Brother Fintan',['fu-ward','!br-night'],chat('bfin',`fintan: Mind your f-feet.`,`fintan: I only stammer when I've got t-time to. It's a great compliment.`,`fintan: Mrs. Osei's awake. She says you walk like her n-nephew.`))
 .talk('refectory','oonagh',6,5,-.6,'Sister Oonagh','fu-kitchen',chat('boon',`oonagh: There's eleven hundred and six. There's fourteen hundred and eighteen. I just put more water in.`,`oonagh: I'd a bakery, in the world. It'd got my name on it. I don't miss it. I miss the van.`,`oonagh: You're a good peeler. I've written it down.`))
-.talk('refectory','holiday',2,5,1,'Brother Anselm, on holiday','fu-kitchen',$=>tell($,$.next('bans',f($,'an-sleep')?[`Brother Anselm's asleep. He's got a tea towel on his face. It says A PRESENT FROM KESTREL. It goes up and down.`,`holiday: Zürich… No… The left boot…`]:[`holiday: In Appenzell, we say, "He who peels, prays." No, we do not. I have made it up. But it is good, no?`,`holiday: I had one of the men from the cordon ship. He was burned. He asked me if I minded that he had been, you know, burning us. I said, "Which hand?"`])))
+.talk('refectory','holiday',2,5,1,'Brother Anselm, on holiday','fu-kitchen',$=>tell($,$.next('bans',f($,'an-sleep')?[`Brother Anselm's asleep. He has a tea towel on his face. It says A PRESENT FROM KESTREL. It goes up and down.`,`holiday: Zürich… No… The left boot…`]:[`holiday: In Appenzell, we say, "He who peels, prays." No, we do not. I have made it up. But it is good, no?`,`holiday: I had one of the men from the cordon ship. He was burned. He asked me if I minded that he had been, you know, burning us. I said, "Which hand?"`])))
 .talk('orchard','cuddy',8,8,-1.2,'Brother Cuddy',['tu-bees'],$=>tell($,$.next('bcud',f($,'br-air')?[`cuddy: Look at them! Look at them go! They're drunk!`,`cuddy: They've been to tell Malachy. I saw them. They went all the way round his stone.`]:[`cuddy: Shh. They're sulking.`])))
 .talk('cells','cuddy',4,5,1.2,'Brother Cuddy',['fu-cells','!tu-bees'],chat('bcud2',`cuddy: She's laid it! It's blue!`))
 .talk('library','ita',12,8,3.14,'Mother Ita',['br-mother','!br-tune'],chat('bita',`ita: Mind the bucket.`,`ita: I'd a freighter called the *Merciful Heavens*. That's what everyone said, when they saw her.`))

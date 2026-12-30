@@ -46,12 +46,12 @@ const RIFT={
      You can hear her not talking to you, all the way to the engine room.`],
    stand:['"The rules are there for a reason."',`neve: Yeah. So was the box.
      She's gone before you've thought of anything.`]},
-  caldis:{open:`He's dressed for it. He's got the collar on.
+  caldis:{open:`He's dressed for it. He has the collar on.
    caldis: I should like to resign my commission.
    caldis: Then I should like to be given one, so that I can throw it at you.
    caldis: I left a house full of people who were always in the right. There were portraits of them, all the way up the stairs. Not one of them was smiling. I looked round, just now, and I thought that I'd got back in by mistake.`,ask:'He\'s quite serious. You can tell, because his cuffs don\'t match.',
    own:['"All right. I\'ve been insufferable. Give me the hat."',`caldis: *Which* hat?
-     There's always a hat. It's got a feather on it. You wear it to dinner. Nobody says a word, and Neve has to leave the room.
+     There's always a hat with a feather on it, and you wear it to dinner. Nobody says a word, and Neve has to leave the room.
      caldis: There. You see? One can't be a monument in that.`,'p'],
    talk:['"You yielded to a woman with a mop. She was in the right as well."',`He shuts it.
      caldis: That was a low blow. It was also rather good.
@@ -65,7 +65,7 @@ const RIFT={
    ledger: I was built by people who had two columns. It is how they did it. I did not know that there was another way, until I came here.`,ask:'He\'s opened the book. He\'s holding out the pencil.',
    own:['Take the pencil. Put them right, one line at a time.',`Some of them are quite hard to write.
      He checks each one. At the end, he blows on the page, though he hasn't got any breath.
-     ledger: They agree. …I find that I had been worried. I had not known that that was what it was.`,'h'],
+     ledger: They agree. I find that I had been worried. I had not known that that was what it was.`,'h'],
    talk:['"There ought to be a third column. For why."',`ledger: A third column.
      It's like somebody winding a large clock.
      ledger: That is highly irregular. I shall need a wider book.
@@ -73,16 +73,16 @@ const RIFT={
      He does it with both hands.`],
    stand:['"Then leave out the second column."',`ledger: That is what they said.
      He goes away down the passage. He's walking carefully.`]},
-  cass:{open:`He's standing to attention. He's got his kit bag with him. It's packed.
+  cass:{open:`He's standing to attention, with his kit bag packed beside him.
    cass: Permission to speak, sir.
-   cass: It's only that… I used to talk to people on the radio. For two years. I couldn't see them, and they couldn't see me. So it had to be true. That's all we'd got.
+   cass: I used to talk to people on the radio. For two years. I couldn't see them, and they couldn't see me. So it had to be true. That's all we'd got.
    cass: And you've told a few people a few things, sir. And they believed you. I was stood right there. I had my hat on.`,ask:'He\'s looking at a place just over your head.',
    own:['"Put the bag down, Cass. I\'ll go back, and I\'ll tell them."',`cass: All of them, sir?
      You get on the radio. It takes most of the watch. Some of them had guessed. One of them laughs. One of them doesn't.
      He's unpacked by the time you've finished. He's put his socks in your drawer.`,'h'],
    talk:['"What would you have told them, at three in the morning, with nothing to give them?"',`He's stopped looking over your head.
      cass: I told one of them that it was nearly light. It wasn't. It was only two.
-     cass: I've never told anybody that. I suppose it's not the same, but it's… I suppose it's next door.`,`cass: I'd have told them I'd got nothing, sir. And then I'd have stayed on the line.
+     cass: I've never told anybody that. I suppose it's not the same. It's next door, though.`,`cass: I'd have told them I'd got nothing, sir. And then I'd have stayed on the line.
      It's the worst thing that he could have done.`],
    stand:['"Sometimes the job\'s to say the thing that works."',`cass: Yes, sir.
      He puts it at the end of his bunk, where he can see it. He doesn't unpack it.`]},
@@ -131,7 +131,7 @@ const WHY=[
       tomas: I was so afraid you were going to say yes.`,{lean:'h2',like:['tomas',2]}],thirsty:['"I knew who was thirsty. I started from there."',`tomas: Yes. Yes, I suppose you could do a good deal worse.
       tomas: I taught ethics for a term, you know. Somebody was ill. It took me twelve weeks to say that.`,{lean:'p2',like:['tomas',2]}],there:['"I knew somebody had to, and that I was the one standing there."',`tomas: That's what it is, isn't it? One's just the person who's there.
       He holds up the boot. It's no better.`,{lean:'d2'}],hand:['"I knew that whoever I didn\'t choose would remember it. I made sure they could live with it."',`tomas: Goodness. All that, with your hand on a lever?`,{lean:'w2'}]})}},
- {f:'why-3',who:'cass',when:$=>f($,'tn-done')&&f($,'cass-in'),run:async $=>{await tell($,`He's on watch. He doesn't need to be. You're in dock.`,`cass: Sir? It was me, wasn't it? It was the log. They'd have been told nicely, if it hadn't been for me.
+ {f:'why-3',who:'cass',when:$=>f($,'tn-done')&&f($,'cass-in'),run:async $=>{await tell($,`He's on watch, though you're in dock and nobody's asked him to be.`,`cass: Sir? It was me, wasn't it? It was the log. They'd have been told nicely, if it hadn't been for me.
     cass: I just wondered. If I'd known that they were listening. Would it still have been right to say it?`);
   await choose($,'You can see all of Tern from here. It\'s small, and there\'s a lamp on.',{yes:['"Yes. It\'d have cost more. It\'d still have been right."',`cass: Yes, sir.
       cass: I thought you'd say that. I hoped you would. It's a bit frightening, though, isn't it?`,{lean:'d2',like:['cass',2]}],her:['"I wasn\'t thinking about right. I was looking at her."',`cass: At… oh.

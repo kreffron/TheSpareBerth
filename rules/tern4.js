@@ -30,7 +30,7 @@ T.side('light','The Left Half and the Right Half','tn-meet1',[
      draw:['"It was a draw."',`fitz: It never was.
      donal: Let me see that.
      They look for six seconds, which is a long time, with a boat.
-     donal: Well, I'll be… Get your end, you old fool!
+     donal: Well, I'll be blowed. Get your end, you old fool!
      fitz: *You* get *your* end!`,{if:f($,'li-draw'),set:'li-talk'}],
      self:['Take the left handle yourself.',`Donal stands there with his hands held out in front of him.
      donal: I'd have done it. I was going to do it.
@@ -46,11 +46,11 @@ T.side('bear','The Bear',['tn-houses'],[
  {f:'be-1',at:['skerry',4,14,'Nils, with a big net'],who:[['nils',5,14,-1.5]],text:'Nils says there\'s a bear on the Mile. It\'s white, it\'s as big as a house, and it hums.'.replace(/'/g,'’'),run:async $=>{await tell($,`nils: There's a bear.
    cass: There aren't any bears, Nils.
    nils: There's one. It's out on the Mile. It's white, and it's as big as a house, and it hums. I'm going to catch it. It'd do for everybody.
-   He's got the net on backward. He's got a jam sandwich, for the bear. There isn't any jam in it. There isn't very much sandwich.`);await choose($,'He\'s nine, and he\'s worked it out: how many people, and how much bear.',{help:['"You\'ll want somebody to hold the other end of that."',`nils: You can hold the sandwich.`],tell:['"I\'ll go and look. You guard the town."',`nils: Is that a real job?
+   He has the net on backward. He's got a jam sandwich, for the bear. There isn't any jam in it. There isn't very much sandwich.`);await choose($,'He\'s nine, and he\'s worked it out: how many people, and how much bear.',{help:['"You\'ll want somebody to hold the other end of that."',`nils: You can hold the sandwich.`],tell:['"I\'ll go and look. You guard the town."',`nils: Is that a real job?
      cass: It's the main one.
      He turns his net round, and stands up straight. He's still there when you get back.`,{like:['cass',1],set:'be-guard'}]})}},
  {f:'be-2',wait:'tn-kettle',at:['mile',21,13,'Something white, humming'],text:$=>f($,'be-kind')?'The bear was a survey crawler with a rug on it. Somebody had been keeping it warm. It gives rides on Sundays.':'The bear was a survey crawler with a rug on it. It had been guarding a box of seed potatoes for forty years.',run:async $=>{await tell($,`It *is* white. It *is* as big as a house. It gets up.
-   It's got a rug on. It's a proper one, about twenty rugs sewn together, and there are ears. Underneath it, something goes *mmmmmmm*.
+   It has a rug on. It's a proper one, about twenty rugs sewn together, and there are ears. Underneath it, something goes *mmmmmmm*.
    bear: HALT. SURVEY. PLEASE. KEEP. OFF.
    tomas: It's a crawler. It's a survey crawler, it must be a hundred. Somebody's dressed it.`);
    const a=await choose($,'It\'s standing in front of a box. It\'s been standing there long enough for its feet to freeze in.',{sand:['Hold out the sandwich.',`A thin arm comes out from under the rug. It takes the sandwich. It turns it over.
@@ -82,7 +82,7 @@ T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
     cass: She sent me a card. At midwinter. It said, "See you in the spring, if they let you out." I thought she'd just been busy.`)},
   {f:'hk-c',at:['kettle',21,12,'A drum of lamp oil, addressed to Post Eleven'],run:async $=>tell($,`There's one every month. "To the lad upstairs. Keep it lit. We can see it from the yard. L."
     cass: That's Sergeant Lund's writing.
-    cass: That's… She left. She was the first one who left.`)}]},
+    cass: She *left*. She was the first one who left.`)}]},
  {f:'hk-3',at:['kettle',17,11,'A woman, filling a drum'],who:[['lund2',18,11,-1.2]],text:'Sergeant Lund left first because she knew that if she stayed, she\'d have to order him to go. She\'s sent the oil every month. She\'d like her hook back.'.replace(/'/g,'’'),run:async $=>{await tell($,`She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she stands up.
    lund2: Patrolman. You've got flour on your ear.
    cass: Yes, Sergeant.
@@ -98,17 +98,17 @@ T.side('batch2','Number Twenty-Two',['tn-strand'],[
  {f:'ba-1',at:['mile',6,6,'Bare footprints, in the snow'],wait:'tn-kettle',text:'Somebody\'s walking about on Tern with no shoes on.'.replace(/'/g,'’'),run:async $=>{await tell($,`They're bare feet. They go off across the ice in a straight line, quite slowly.
    neve: …
    She's put her hand in one. It's the same size as hers.
-   neve: There were forty of us. They made us so that we'd not feel the cold. I've never… I always thought I'd got a condition.`)}},
+   neve: There were forty of us. They made us so that we'd not feel the cold. I always thought I'd got a condition.`)}},
  {f:'ba-2',at:['mile',5,14,'A man, sitting on the ice in his shirt'],who:[['sten',4,14,-1]],text:$=>f($,'ba-neve')?'Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears.':'Sten is Number Twenty-Two, of forty. He’s a postman. He says it’s a good job for it.',run:async $=>{await tell($,`A man of about thirty, with red hair, and a mailbag, is eating snow with a spoon.
    sten: Sorry. Don't mind me. I know what it looks like. I run a bit hot.
-   He stops. He's looking at Neve. She's got the same freckles.`);
+   He stops, because he's looking at Neve. She has the same freckles.`);
    if(crew($,'neve')){await tell($,`neve!: Behind the right ear.
      sten: …Twenty-two. You?
      neve: Forty.
-     sten: The last one? We thought… They told us there'd only been thirty-nine.
-     sten: Did you… Did yours ever come back? I used to think, if I was very good…
+     sten: The last one? They told us there'd only been thirty-nine.
+     sten: Did yours ever come back? I used to think, if I was very good…
      neve: No. Mine was a ferry pilot. She found me in a cargo lock. She gave me two names.
-     sten: I got a postman. He gave me a round.`);$.set('ba-neve');$.like('neve',3)}else await tell($,`sten: Have you got a… No. It doesn't matter. You just reminded me of somebody who's not with you.`);
+     sten: I got a postman. He gave me a round.`);$.set('ba-neve');$.like('neve',3)}else await tell($,`sten: No. It doesn't matter. You just reminded me of somebody who's not with you.`);
    await tell($,`sten: Folk think it's sad. It's not. I've got nine hundred square miles, and I can do them in my socks. There's a woman out at the eastern hulls who cries when she sees me. I bring her seeds.`);$.pay(70)}}]);
 // ---------- the band ----------
 T.side('band2','The Slow One',['co-done'],[
@@ -134,10 +134,10 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
      bond: They'd say I'd lost them.
      bond: It is, isn't it? It's shocking.`,{set:'pa-burn',like:['juno',2]}],
      cake:['"Come and have some supper."',`bond: I can't. I've got a paper on the table.
-     But he comes. It's Ragna. She gives him the good plate. She knows just who he is.
+     But he comes. It's Ragna who gives him the good plate. She knows just who he is.
      ragna: He's got nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},
  {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:'Three hundred and eighteen debts went up in a barrel, and the bond clerk plays the piano at the Keel on Saturdays. He hasn\'t paid for it either.'.replace(/'/g,'’'),run:async $=>{await tell($,`Everybody's brought something to toast.
-   bond: Sorley, H. One stove. One boat. One… I don't know what this is. It just says "hope".
+   bond: Sorley, H. One stove. One boat. I don't know what this is. It just says "hope".
    ragna: That's my middle name, you daft lad. Put it in.
    juno: Can I do one?
    She watches it all the way up. It’s a good while before she says anything.
@@ -145,7 +145,7 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
 // ---------- names ----------
 T.side('seven','Seven Places Laid',['tn-hulk'],[
  {f:'se7-1',at:['hulk',22,11,'Seven tags, on seven hooks'],text:'The seven who brought the grain ought to be somewhere that somebody can visit.',run:async $=>{await tell($,`AMARI, J. BOYLE. CHEN, L. CHEN, R. FOX. IDRISSI. VANE, T.
-   cass: Vane. That's… Sir, there's a Commander Vane on *Constancy*. He's on all of the lists.
+   cass: Vane. Sir, there's a Commander Vane on *Constancy*. He's on all of the lists.
    caldis: One does so hope that it's a common name.`)}},
  {f:'se7-2',wait:'tn-relief',at:['relief',20,4,'Commander Vane\'s desk'],who:[['vane',19,4,1.5]],text:'Theodora Vane was the commander\'s daughter. He\'d been told that it was a training accident.'.replace(/'/g,'’'),run:async $=>{await tell($,`vane: They told me it was a training accident. I had a nice letter.
    vane: She was twenty-six. She rang me up. She said, "Dad, I'm going to do something good, and you're not to be cross."`);

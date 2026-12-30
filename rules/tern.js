@@ -28,14 +28,14 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    The next voice is lower.
    post: This is the, ah, the Duty Officer. Answer the man, please. Over.
    This one's got a cold.
-   post: Gunnery here. We've got you in our sights. All… all of them.
+   post: Gunnery here. We've got you in our sights. All of them.
    neve: That's the same boy.
    tomas: He's doing very well with the gunner.`);
-  await choose($,'Somewhere behind the voice, there\'s a kettle coming to the boil. There\'s only one cup.',{play:['"Post Eleven, this is the *Spare Berth*. Give my regards to your gunner. Over."',`post: He… he says thank you. He's blushing. Over.`,{set:'cass-kind'}],
+  await choose($,'Somewhere behind the voice, there\'s a kettle coming to the boil. There\'s only one cup.',{play:['"Post Eleven, this is the *Spare Berth*. Give my regards to your gunner. Over."',`post: He says thank you. He's blushing. Over.`,{set:'cass-kind'}],
     one:['"How many of you are there?"',`post: Twelve! There are twelve of us. It's a full complement.
      post: It says so on the door.`],
     help:['"Do you need help, Post Eleven?"',`You can hear the kettle.
-     post: That's… Nobody's asked that. That's not in the book. I'd have to look it up.
+     post: Nobody's asked that. That's not in the book. I'd have to look it up.
      post: Over.`,{set:'cass-kind',like:['cass',1]}]});
   await tell($,`post: You're cleared to dock. Mind the left-hand clamp. We're waiting on a part.
    ledger: The part was discontinued thirty years ago. Would you like me to say so?
@@ -62,7 +62,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    neve: The ones who weren't in time.
    cass: They're in the log. I write those down first.`,`He turns the book round, and goes back a year, to show you a full page.
    "NO. 9. OFF A RAFT, WITH THREE OTHERS. COLD, AND VERY CROSS. ATE EVERYTHING. WOULD NOT GIVE A NEXT OF KIN."
-   There's a duck in the margin. It's got a hat on.
+   There's a duck in the margin. It has a hat on.
    cass: That one's Frankie, sir. Sang all night. I'd only just got the clarinet, so we… Do you *know* Frankie?
    cass: Four minutes, sir. I was in the bath.
    you: Where did Frankie go?
@@ -129,18 +129,18 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      cass: Nobody asks here, sir. You just say you've got too much. And then the other person helps you out with it.`,{set:'tn-rude'}]});
   await tell($,`It's a small slice. She cuts it with enormous care. It tastes of seaweed, and salt, and an old kitchen.
    ragna: Good?
-   juno: It's… I've never had anything like it.
+   juno: I've never had anything like it.
    ragna: There you are. Plenty more. Harald's sick of it.
    There isn't any more. There's just the plate.`);
   await tell($,`Four people in good coats are walking up between the hulls with a clipboard.
    ragna: Oh, for… It's Tuesday. It's the bond men.
    juno: Dray.
    ragna: They buy up what people owe. They come for a stove, or a boat. Last week it was Birk's front door. He'd had it from his dad.`);
-  await tell($,`He's a big, pink, cheerful man. He's got a child's sledge under his arm, with a name painted on it.
+  await tell($,`He's a big, pink, cheerful man. He has a child's sledge under his arm, with a name painted on it.
    bondc: Morning, Ragna! Isn't it bracing? I'm on commission, you know. I do so look forward to a Tuesday.
    bondc: We did the Lunds first. She'd hidden the baby's blanket under the baby! I had to laugh. I said, "I've got to have it, love, it's on the list." You should have seen her face.
      you: How old's the baby?
-   He's got the blanket on, round his neck. It's yellow.`);
+   He has the blanket on, round his neck. It's yellow.`);
   const b=await choose($,'The one with the clipboard\'s reading out a name. It\'s Harald\'s.',{juno:['Look at Juno.',`juno: Can I see that? The paper. I used to have one like it.
      She reads all of it. Then she folds it up small, and gives it back to him, and smiles.
      juno: That's lapsed. You want to be off this dock. I'll give you a count of ten.`,{if:crew($,'juno'),like:['juno',1],set:'tn-count'}],
@@ -181,7 +181,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      birk: We're getting a new one. We had too much door.
      cass!: Lotte!
      lotte: Oh no. Oh, Cass.
-     She's got a baby on one arm. She stands to attention with the rest of her.
+     She has a baby on one arm. She stands to attention with the rest of her.
      cass: This is Corporal Finch, sir. She does the biscuits.`);
     await choose($,'She\'s looking at his uniform. He\'s kept the creases just the way she taught him.',{you:['"You left him up there."',`lotte: I did. I left him my boots, and I left him the recipe, and I cried all the way down.
       lotte: He was twenty-one. I said, "Come on, Cass, it's over." And he said, "But what if somebody calls?"
@@ -213,7 +213,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    una: It's Tuesday. It's the open meeting. Anybody can speak, and nobody can speak twice, and I speak last, because I'm old, and I like it. Who's got something?
    hall2: The goat —
    una: Not the goat.`);
-  await tell($,`She's seventy, and straight. She's got a face like a good axe. She saw you before you'd got the door open.
+  await tell($,`She's seventy, and straight. She has a face like a good axe. She saw you before you'd got the door open.
    una: We've got guests. Guests can speak. It's only manners.`);
   await choose($,'Three hundred people turn round. It makes a noise like the sea.',{letter:['"You were sent a letter from Earth. I\'ve got the other three parts."',`una: I was. I didn\'t care for it.
      una: It was addressed to "The Governor". We haven't got one of those. I had it for a week, and then it was gone. Somebody'd been in my kitchen. They'd wiped their feet.`,{set:'tn-asked'}],
@@ -245,7 +245,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    una: You've been not quite finished since the autumn, Magnus.
    una: Captain. You've got honest boots. Go and help him with it.`)}},
 {f:'tn-store',goal:'Help Magnus Bly count what\'s in the Store.',parts:[
-  {f:'st-a',at:['larder',9,2,'Forty barrels marked HERRING'],run:async $=>tell($,`They're beautifully stacked. You knock on one. It goes *tock*.
+  {f:'st-a',at:['larder',9,2,'Forty barrels marked HERRING'],run:async $=>tell($,`They're beautifully stacked. You knock on one, and it goes *tock*.
     You lift a lid. It's full of ice, with one herring on the top, looking up.
     tomas: He's put a face on it.`)},
   {f:'st-b',at:['larder',3,5,'Flour, in sacks'],run:async $=>tell($,`The top barrel's flour. The rest are heavy, and they don't give. You put your knife in.

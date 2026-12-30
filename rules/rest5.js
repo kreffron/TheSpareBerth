@@ -9,7 +9,7 @@ after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty bo
  {f:'fg-horn',at:['stair',8,10,'The foghorn, which has got a bird in it'],who:[['colm',7,10,1.2]],run:async $=>{await tell($,`colm: It's nesting. She's got five. I can't sound it, I'd deafen the lot of them.
     You can't see the end of your own arm. There are people, though, all calling out, and all in different places.`);await choose($,'A foghorn\'s only a big noise. There are other big noises.',{moru:['Run up the Stair. "Moru! Laugh!"',`moru!: At what?
       Moru's laugh rolls out over the water. And then, one by one, all the little voices start coming from the same direction.`,{set:'fg-loud',like:['moru',2]}],
-     clar:['"Cass. Play the slow one."',`He's got it with him. He's always got it with him, now.
+     clar:['"Cass. Play the slow one."',`He has it with him. He's always got it with him, now.
       A sad, careful, wobbly sort of a noise, and it goes on and on. Out in the white, a man starts to cry.`,{if:crew($,'cass'),set:'fg-loud',like:['cass',2]}],
      eggs:['Move the eggs. One at a time.',`When it goes off, it blows Colm's cap into the sea.`,{like:['tomas',1]}]})}},
  {f:'fg-row',at:['stair',17,12,'A boat, with nobody in it'],run:async $=>{await tell($,`A shoe. A blanket, still warm.
@@ -36,20 +36,20 @@ B.fork('br-gray0',{f:'br-fork',id:'vance',at:['wards',12,6,'Dr. Vance, with a he
    bo: I'm all right as well.
    She's lying flat on her back, with a chicken on her.`);
   await choose($,'Nobody\'s wrong. That\'s what\'s the matter with it.',{isle:['"The island first. There are more people breathing it."',`Dr. Vance picks up the headset. She tells the ship. She doesn't dress it up.
-     ros: That's… No. That's quite right. It's only sums.
+     ros: No. That's quite right. It's only sums.
      She's put her hand over the microphone, while she tells everybody else.`,{set:'br-fork-isle',like:['tomas',1]}],
     ship:['"The ship first. They\'ve had it for longer."',`fintan: Right. Y-yes. I'd have said the same.
      He goes along the row, and he starts to pull the beds away from the left-hand wall. He gets twelve done before he has to sit down on one.`,{set:'br-fork-ship',like:['moru',2]}]})}},{isle:['br-under','br-scrub'],ship:['br-coal','br-lift']});
 after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to the kitchen. It takes four trips.`],goal:'There are fourteen hundred clean filters to make by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the kitchen.',need:3,parts:[
  {f:'cl-tree',at:['orchard',12,11,'Brother Cuddy, with a saw, not using it'],who:[['cuddy',12,10,.4]],run:async $=>{await tell($,`cuddy: Apple's best. There's nothing like it. It burns sweet.
-    He's got his hand on a tree. He's been standing there for some time.
+    He has his hand on a tree. He's been standing there for some time.
     cuddy: I planted this one. I was ten. I've told it a good deal.`);await choose($,'There are four thousand of them. It\'s only one. It\'s the oldest one.',{dead:['"What about the dead one, in the walled garden?"',`cuddy: That's Fintan's. That's Osric.
       You see them, from a long way off, two men, standing by a stick. And then Fintan takes the cane off it, and folds up the string, and puts it in his pocket.`,{set:'cl-osric',like:['moru',1]}],ask:['"Ask it."',`He puts his ear on it.
       cuddy: She says she was getting tired of me.
       He does it gently, and he says something after every stroke.`,{like:['moru',2]}],prune:['"Take a branch off every one."',`It's four thousand branches. It takes everybody who can hold a pair of clippers. There's a woman of ninety-one, up a ladder, singing.
       cuddy: They wanted doing. I'd been putting it off.`,{like:['tomas',1]}]})}},
  {f:'cl-pew',at:['library',4,11,'The choir stalls, in bits'],who:[['ita',5,11,-1.2]],run:async $=>tell($,`ita: They're four hundred years old. They came from Earth. They came all that way with somebody sitting on them.
-    She's got a crowbar.
+    She has a crowbar.
     ita: You can say your prayers standing. I looked it up.
     Every one's got a face carved on the end. She keeps back one. She puts it in her pocket.`)},
  {f:'cl-door',if:'br-under',at:['undercroft',12,10,'A great deal of old packing'],run:async $=>tell($,`The first ones came in crates, and these are the crates. There's writing on them. THIS WAY UP. There's a child's drawing of a whale.
@@ -61,7 +61,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
     vance: This isn't sterile!`)}],run:async $=>{await tell($,`You're nailing the lid on the last of them when the talking stops.
    Nine people stand in the doorway, in white suits, with glass over their faces, and a stretcher with straps on it.
    proctor: Dr. Adaeze Vance? We're from the Office. You're to come home. You've been exposed. There'll be a debrief.
-   vance: I'm fine. It isn't… Listen. It's the filters. You've got one on your back.
+   vance: I'm fine. Listen. It's the filters. You have one on your back.
    proctor: Yes, Doctor. They said you'd say that.`);
   const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Vance. She nods.
       There's a click. He breathes in. You watch it go all the way down. You watch his shoulders come after it.
@@ -75,7 +75,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
 {f:'br-lift',id:'lift',at:['plague',13,12,'A place for a clean filter'],who:[['ros',14,11,-.8]],goal:'The first three hundred filters are ready. Take them up to the Second Wind.',run:async $=>{const late=f($,'br-fork-isle');
   await tell($,late?`There's a scarf tied along the rail, so that you can find your way.
    ros: You came. I'd said you'd come. I'd said it a good many times.
-   She's sitting down, with a child's mask in her lap. It's got a rabbit on it. She's been passing it along the row, and counting, and she hasn't been having a turn.
+   She's sitting down, with a child's mask in her lap. It has a rabbit on it. She's been passing it along the row, and counting, and she hasn't been having a turn.
    tomas: Hold the light. Don't breathe in. There. *There.* Come on, you old thing.`:`ros: Already?
    tomas: Hold the light, would you? Don't breathe in. There. *There.* Come on, you old thing.`,`A hum, and then a bit less gravel in it. And then an old man down the row yawns, and it goes all the way along, bed after bed.`,
    late?`Captain Tovar tries to get up. She puts out her left hand for the rail. It goes to the rail, and it just lies there.
@@ -93,7 +93,7 @@ after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing
       You find a small sock in your bunk, about a month later. You keep it.`,{set:'bd-ship',like:['tomas',2]}],wall:['"There\'s a man in bed twelve who\'s been well since Friday. Come and look at him, hard."',`The man in bed twelve lasts about a minute and a half.
       "I'll get my coat," he says.`,{like:['neve',1]}]})}},
  {f:'bd-boy',at:['cloister',20,6,'A small boy, with a boot'],who:[['kidb',21,6,-1.4]],run:async $=>{await tell($,`kidb: I'm waiting for my dad. He's got the other one.
-    He's got a puddle.`);await choose($,'There were three hundred and twelve. You counted. They\'ve all come in.',{find:['Take his hand. Go and look.',`It's the ninth ward that you try. There's a man sitting up in bed, with one bare foot, shouting for somebody to let him up.
+    He has a puddle.`);await choose($,'There were three hundred and twelve. You counted. They\'ve all come in.',{find:['Take his hand. Go and look.',`It's the ninth ward that you try. There's a man sitting up in bed, with one bare foot, shouting for somebody to let him up.
       kidb: You left this.
       You go and look at a cupboard. It's a good cupboard.`,{like:['moru',3]}],boot:['"Shall we make the boot dry, while we wait?"',`You stuff it with newspaper. You're on the second hole when a voice behind you says, "That's mine, that is," all big, and hoarse, and astonished.`,{like:['juno',2]}]})}},
  {f:'bd-goat',at:['door',21,13,'A goat, and four people arguing about it'],run:async $=>tell($,`The goat's come a mile through the sea on Mr. Abernathy. It doesn't see why it should have to stop now.
@@ -144,7 +144,7 @@ B.side('sign','The Man Who Signed',['fu-ward','br-tune'],[
 B.side('dahl','If Somebody Calls',['br-land'],[
  {f:'da-1',at:['stair',3,8,'An old man in half of a uniform'],who:[['smith',3,9,2.6]],text:'Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says there\'s a boat calling, on the old channel. Nobody else can hear it.',run:async $=>{await tell($,`smith: You'll think I'm wandering. They all do. They're nice about it.
    smith: It's on sixty-one. It's the old channel. Nobody's listened to it for years. It comes on at the turn of the tide. "Mayday, Mayday. This is the *Curlew*."
-   cass: *Curlew*'s one of ours, sir. She was lost. That's… She's been lost for sixteen years.`);if(crew($,'cass'))await tell($,`smith: You believe me?
+   cass: *Curlew*'s one of ours, sir. She's been lost for sixteen years.`);if(crew($,'cass'))await tell($,`smith: You believe me?
      cass: You're on watch, Sergeant. It's in the log.
      The old man stands up straighter.`),$.like('cass',1)}},
  {f:'da-2',at:['cells',18,2,'A mast, down among the rocks'],text:'The *Curlew*\'s on the rocks, under the headland. She\'d been calling for fifteen years. Somebody\'d been using her for a den.',run:async $=>{await tell($,`She's wedged in a crack, where you'd never see her from the sea. There's a radio on the chart table, with a wire going up to a kite.

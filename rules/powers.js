@@ -15,7 +15,7 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
   await tell($,`tomas: …Sir?
    The old man gets down. He puts his shoes on, and does up both laces, before he'll shake hands.
    oyel: Mr. Reyhani. Your governor has held for twenty-six years. I never wrote to say so. I ought to have written.
-   tomas: Captain, this is Mr. Oyelaran. That's… It's his name on the door.`);
+   tomas: Captain, this is Mr. Oyelaran. It's *his* name on the door.`);
   await tell($,f($,'pp-tell')?`oyel: I heard you tell them, from the back stairs. It was very well said. Four thousand people, and nobody ran. But they've all got cousins, Captain, and I've shut the radio room. It opens again at eight.
    oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.`:f($,'pp-cover')?`oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.`:`oyel: Mr. Marsh will have told you. The lanes aren't failing. They're being shut. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
    `oyel: There are thirty-one ships in the lanes tonight. I know them all to speak to. In nine days there'll be none, and nobody will have run. But if everybody hears it tomorrow, then everybody will go tomorrow.
@@ -53,7 +53,7 @@ O2.side('oyel2','Somebody Asking the Time',['om-thirteen'],[{f:'oy-2',at:['hollo
    The wood keeps what it hears. You've got used to it by now: two hundred years of people calling one another in to supper. So you sit down on a root, and wait, and feel a bit foolish.
    And then somebody speaks, quite clearly, from about ten feet up a tree.
    pat: *Control, this is* Patience. *We're at the gate, with sixty-one aboard, and we've been asked to hold. Could somebody tell me the time, please?*`);
-  await tell($,`She sounds young. She sounds rather bored. She's eating something.
+  await tell($,`She sounds young, and rather bored, and she's eating something.
    lindy: It's an apple. She *always* says that. It's so boring. She doesn't even say a different thing. She'd not even started the apple at my birthday, and I had a cake.
    tomas: Say that again.
    lindy: I had a CAKE.
@@ -122,7 +122,7 @@ B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:[
      oyel: And what would I do with it?
      anselm: You would say it aloud, to the people it belongs to. After lunch. One should not do it on an empty stomach.`,{set:'oy-told',like:['moru',3]}],
    tomas:['Look at Tomas.',`He's had a speech ready for two years. You've heard bits of it, through the wall.
-     tomas: You could have said. I'd have… There were forty of us in that room, and we'd have built you a new gate. We'd have worked nights. You daft man. You poured us tea.
+     tomas: You could have said. There were forty of us in that room, and we'd have built you a new gate. We'd have worked nights. You daft man. You poured us tea.
      oyel: Yes.
      tomas: Well. Budge up.`,{if:aboard($,'tomas'),set:'oy-budge',like:['tomas',4]}]});
   await tell($,`oyel: This is what I wanted to ask you.
@@ -153,8 +153,8 @@ B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:[
    merope:['"Merope. You know what she\'d say."',`oyel: She'd say, "Wale, don't be so wet."
      He puts it away in the other pocket: the one that isn't for keeping things.
      oyel: I'll tell her that we're still holding. I'll do it myself. I'll start tonight.`,{set:'oy-merope',like:['juno',3]}],
-   tables:['"Both. Give the tables away, to anybody who can fly."',`oyel: That's my grandmother's whole… That's the company, Captain. There's nothing in the building but that, and some chairs.
-     He's got one of the brass plates in his case. He gets it out, and has a look at it. WE HAVE NEVER LEFT.
+   tables:['"Both. Give the tables away, to anybody who can fly."',`oyel: That's the company, Captain. There's nothing in the building but that, and some chairs.
+     He has one of the brass plates in his case. He gets it out, and has a look at it. WE HAVE NEVER LEFT.
      oyel: You do see it'd be the first time it was true?`,{set:'oy-tables',like:['caldis',3]}]});
   $.stand('oyelaran',a.id==='taygeta'?2:1);if(a.id==='merope')$.stand('protectorate',1);if(a.id==='tables')$.stand('landfall',1);
   await tell($,`He goes in through the Door with his hat in his hand, and Moru moves her stool to let him by.
@@ -164,7 +164,7 @@ B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:[
 S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:['arrivals',22,6,$=>home($)?'A young woman in an old uniform':'Mr. Oyelaran, at a barrier'],who:[['oyel',26,6,-1.5]],
  text:$=>f($,'oy-merope')?'Mr. Oyelaran tells the Patience the time himself, now. He\'s lent you the other watch. If there\'s ever anything to be done, it\'ll have to be done from Earth.':'The Patience came in at three o\'clock. She was thirty-five years late. Mr. Oyelaran met her himself.',run:async $=>{
   if(home($)){
-   await tell($,`There's a cap under her arm, with a badge on it that they stopped making before you were born. She's got an apple core, wrapped up in a handkerchief. She's looking for a bin.
+   await tell($,`There's a cap under her arm, with a badge on it that they stopped making before you were born. She has an apple core, wrapped up in a handkerchief. She's looking for a bin.
     folake: Excuse me. We were due in at three. I'm sure there's been a perfectly good reason, only nobody will stamp my form. They say it's expired.
     pruett!: It has, dear. By thirty-five years.
     She laughs. Then she has a proper look at the ceiling, and the queue, and at how everybody's got careful all of a sudden.
@@ -238,14 +238,14 @@ C.side('oyel6','The Last Lever',$=>f($,'ci-office')&&f($,'oy-5'),[{f:'oy-6',at:[
       And then there's a long, long pause, and a great deal of crackle, all the way from Secunda.
       oyel: You're late, Fola.
       pat: *…Who's that? That's not… Is that* Dad?
-      oyel: No. No, it's me. I've got your watch.`,{set:'oy-home',like:['tomas',3]}],
+      oyel: No. No, it's me. I have your watch.`,{set:'oy-home',like:['tomas',3]}],
     him:['"Hold on a moment, *Patience*. There\'s somebody who\'d like to tell you himself."',`It takes Wilf about a minute to find him. You can hear feet. You can hear somebody being told not to run.
       oyel: It's three o'clock, Fola.
       Nobody says anything. She's stopped chewing.
       pat: *Wale? What's happened to your* voice?`,{set:'oy-home',like:['cass',4]}]});
    $.stand('oyelaran',1)}
   await tell($,home($)&&`tib: It's been going since you put Tern up. I didn't like to answer it. I'm not cleared for telephones.
-    folake: Chicago? This is Traffic. Well, I say Traffic. It's me, and Wale, and a lad with a teaspoon. We've got a road open, and we wondered what you'd like sent down it.`,
+    folake: Chicago? This is Traffic. Well, I say Traffic. It's me, and Wale, and a lad with a teaspoon. We have a road open, and we wondered what you'd like sent down it.`,
    `oyel: Captain. I've thirty-one ships at the Secunda gate. They aren't warships. I'm afraid that several of them are ferries. But I've read them the queue, and nobody's pushed.`);
   await choose($,'You can hear engines behind him. You can hear somebody shouting out names.',{
    come:['"Send them. All of them. We\'ll leave a light on."',`oyel: Yes. I thought you'd say that. I've sent them.

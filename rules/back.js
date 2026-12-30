@@ -7,13 +7,13 @@ const AGAIN={
  pp:async $=>tell($,round($)?`She's just where you left her. She's exactly where you left her: that's the trouble with a circle.
    odile: Welcome home, Captain.
    odile: Nobody's gone anywhere. I thought I'd find that more restful.`:pell($)?`There's washing on the bridge rail. Somebody's put a slide on the gangway.
-   odile: Welcome home. We say that to everybody. It's got a good deal easier to mean.
+   odile: Welcome home. We say that to everybody. It has a good deal easier to mean.
    There's a wall by the door, with names on it, and little arrows.`:`The gangway's been worn shiny. There's a queue going up it, with towels.
    odile: Welcome home, Captain. The baths are through there. You'll need a number.
    odile: I had a duchess in the queue this morning. She was behind a man with a goat. They'd got on to recipes.`),
  om:async $=>tell($,`You can hear it before the ramp's down. It's a sort of long, soft roar.
    farid: You're late! You've missed the mud!
-   He's got a cow on a string. It looks extremely clean.`,aboard($,'ledger')&&`ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`,f($,'om-hale')&&!any($,'om-off','om-farm')?`farid: Your Mr. Hale's got a blister. He's shown it to everybody.`:`farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
+   He has a cow on a string. It looks extremely clean.`,aboard($,'ledger')&&`ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`,f($,'om-hale')&&!any($,'om-off','om-farm')?`farid: Your Mr. Hale's got a blister. He's shown it to everybody.`:`farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
  tn:async $=>tell($,`post: Post Eleven to *Spare Berth*. You're, um. You're welcome. Is that right? It says "State your business," but I don't like to.
    It isn't Cass. It's a girl's voice, and it's got a baby in the background.
    post: He left us a list. I've done it all. I did number nine twice.`,aboard($,'cass')&&`cass!: That's Lotte. She's put the clamp right. She's put the *clamp* right, sir. I'd been waiting two years for that part.
@@ -29,7 +29,7 @@ const NOW_={
   odile:$=>round($)?[`odile: I've started leaving one lamp out, on the Promenade, every night. Nobody's mentioned it. I think they'd like somebody to.`]:[`odile: I have the hotel, Captain. It's nine rooms, at the end of the dock. There are no curtains. I sat in the window, last night, and a man walked past, and he waved. I'd no idea who he was.`,`odile: Madam came to see it. She sat on a bed. She bounced. She'll deny it.`],
   rafael:$=>round($)?[`rafael: Same faces, same cards. I dealt a man four nines last night. He said, "Oh, good." He didn't even sit up.`]:[`rafael: I've got a class. Nine-year-olds. In the Meridian Room, in the mornings, before we open. I'm teaching them fractions with the chips.
    rafael: The house still wins on a tie. I've told them it isn't fair. They've written to the owner.`],
-  sione:$=>pell($)?null:round($)?[`sione: I had a letter from Meleane. She says, "When are you coming?" I've been trying to draw her a circle.`]:[`sione: She came! Meleane. She got a berth on an ice barge. She's as tall as my elbow, now. She's wearing the hat. It's… I'm told that it's *meant* to look like that.`],
+  sione:$=>pell($)?null:round($)?[`sione: I had a letter from Meleane. She says, "When are you coming?" I've been trying to draw her a circle.`]:[`sione: She came! Meleane. She got a berth on an ice barge. She's as tall as my elbow, now. She's wearing the hat. I'm told that it's *meant* to look like that.`],
   varma:$=>round($)?[`varma: They ask me if we'll be long. I say, "Not long." I've been thinking of having it put on a card.`]:f($,'pp-cover')?[`varma: You told them it was small. They've forgiven me. They've forgiven me so *easily*, Captain. I find I can't get warm.`]:[`varma: I've taken up welding. I'm out of practice. I burned a hole in my sleeve, and a boy of nineteen said, "Easy, Nan." I believe that it was a compliment.`,`varma: I went to see his name. They've put it on the dock, where everybody'll walk on it. He'd have been so pleased. He was always *underneath* things.`],
   kiran:$=>round($)?[`kiran: I go down and hold Tamsin's lamp. She says, "Left a bit." It's the only part of the day when I know what I'm for.`]:[`kiran: I've got a certificate. It says I may be trusted with a wrench of up to nine kilos, under supervision. I had it framed. Tamsin says that's not what it's for.`],
   pereira:$=>round($)?[`pereira: It's a good circle. I've made it a little wider. You wouldn't notice. *I* notice.`]:[`pereira: I got off. I walked to the end of the dock, and I stood there. My wife said, "Well?" And I said, "It doesn't *move*, my dear." It just stays there. It lets you stand on it.`,`pereira: I come up here in the evenings, to turn the lamps off. There's no need. I just like to say good night to her.`],
@@ -49,7 +49,7 @@ const NOW_={
   ragna:()=>[`ragna: There's a girl here from that ship. The blue one. She came off with a tray, and she never went back on. She says it's the soup.`],
   magnus:()=>[`magnus: Two hundred and thirty barrels. Of *herring*. I counted them twice. I went and got my wife, and she counted them. We just stood there.`],
   pip:()=>[`pip: They're coming in under the ice again. The big ones. They like the pipe. I go down and lie next to them. Nobody says anything. It's perfect.`],
-  solveig:()=>[`solveig: Four babies since you left! And it's only been… Well. They'd been *waiting*, the creatures. You don't like to, on an empty cupboard.`],
+  solveig:()=>[`solveig: Four babies since you left! They'd been *waiting*, the creatures. You don't like to, on an empty cupboard.`],
   gudrun:()=>[`gudrun: He'd have hated all this fuss. Tor. He'd have gone and stood in the shed. I went out to the shed, and I told him about it. It took me an hour.`],
   ilse:$=>f($,'rask-home')?[`ilse: He's on carrots. He's asked if he could be promoted to onions. His mother's thinking about it.`]:[`ilse: They come to me, now, and they say, "What do we do?" I say, "What do you *think* we do?" It takes a great deal longer. He used to just tell them.`]},
  br:{
@@ -78,7 +78,7 @@ L.side('doors9','Two Hundred Locked Doors',again('pp',$=>!round($)),[
     order:['"You run this ship. Tell them."',`odile: I run the flowers.
      odile: No. That isn't true anymore, is it?`,{like:['juno',1]}]})}},
  {f:'d9-2',goal:'Knock on three doors, on the Long Corridor.',text:'Mr. Lyle, in Suite Two, was dead for nine days before anybody knew. Odile has asked every guest aboard to come down to the Meridian Room.',parts:[
-  {f:'d9-a',at:['suites',16,2,'Suite Forty: Lord Aldous Penhale'],who:[['aldous',17,2,-1.4]],run:async $=>{await tell($,`aldous: No. I'm so sorry. I've got the *piano* in there.
+  {f:'d9-a',at:['suites',16,2,'Suite Forty: Lord Aldous Penhale'],who:[['aldous',17,2,-1.4]],run:async $=>{await tell($,`aldous: No. I'm so sorry. I have the *piano* in there.
    He's opened the door about four inches. Behind him there's a room that you could park a crawler in. There's a piano. There's one chair.
    aldous: Nobody's played it since Marjorie. I dust it.`);await choose($,'You can hear a child, a long way off, on the gangway. It\'s singing something about a crab.',{play:['"Would you like somebody to?"',`He listens. It gets to the bit with the hat.
      aldous: She's flat.
@@ -98,7 +98,7 @@ L.side('doors9','Two Hundred Locked Doors',again('pp',$=>!round($)),[
    odile: Ladies and gentlemen. Mr. Lyle died, in Suite Two. It was nine days before anybody knew. I'd like you to look at the person across from you, and to ask them what they're called.
    Nobody moves.
    nurse2: I'm Bel. These are all mine. That one's only half mine.
-   aldous: …Aldous. I've got a piano.`);
+   aldous: …Aldous. I have a piano.`);
   await choose($,'It\'s started. It\'s only a sort of mumble. It\'s two hundred people, all saying their own names.',{open:['"Take the locks off. All of them. Nobody eats alone."',`odile: I shall need a screwdriver.`,{set:'d9-open',like:['moru',3],lean:'p2'}],lots:['"Put all of the rooms in a hat. Everybody draws."',`Then the Dowager Quill-Hastings puts up her hand, with a crossbow in it.
      "I'd like it known," she says, "that I *adore* a raffle."`,{set:'d9-swap',like:['juno',3],lean:'s1'}],ask:['"Let them ask each other. Give it an evening."',`It takes four. By the end of it there's a goat in Suite Eighty, and somebody's teaching the piano to a boy of three, and there are only sixteen doors still shut.`,{like:['tomas',2],lean:'m1'}]});$.pay(140);$.like('juno',1)}}]);
 L.side('round9','A Boy Who Counted the Stars',again('pp',round),[
@@ -111,13 +111,13 @@ L.side('round9','A Boy Who Counted the Stars',again('pp',round),[
      pim2: …Does my mum know?`,{set:'r9-true',like:['tomas',2],lean:'h2'}],who:['"Who else have you shown?"',`pim2: Only Mina. She went a funny color. She said to show you.`,{lean:'w1'}],bun:['"It\'s a long way. It\'d look the same for a while."',`He looks at you. He looks at his notebook.
      pim2: Oh.
      He closes it. He's ten, and he's polite, and he's never going to ask you anything again.`,{set:'r9-lied',like:['neve',-2],lean:'w2'}]})}},
- {f:'r9-2',at:['ninth',20,9,'Madam Varma, with a notebook'],who:[['varma',20,8,.2],['kiran',22,8,-1]],text:$=>f($,'r9-stop')?'She\'s told them, at last. The Perpetua has turned for Halfway. Pim\'s got a chart, and they let him do the crosses.':'They\'ve given Pim a telescope. It\'s pointed at something else.',run:async $=>{await tell($,`varma: Somebody pushed it under my door. He's got a neat hand.
+ {f:'r9-2',at:['ninth',20,9,'Madam Varma, with a notebook'],who:[['varma',20,8,.2],['kiran',22,8,-1]],text:$=>f($,'r9-stop')?'She\'s told them, at last. The Perpetua has turned for Halfway. Pim\'s got a chart, and they let him do the crosses.':'They\'ve given Pim a telescope. It\'s pointed at something else.',run:async $=>{await tell($,`varma: Somebody pushed it under my door. He has a neat hand.
    varma: I've been over it for mistakes. I'm an engineer. There aren't any.
    kiran: He's *ten*, Mother.
    varma: Yes. I'd got it past two admirals and a bishop.`);
   await choose($,'She\'s holding it in both hands.',{stop:['"I told you to keep it quiet. I was wrong. Stop going round."','',{skill:'persuasion',dc:18,lever:['r9-true','din-husband'],win:`varma: Do you know what he's written, on the last page? "Maybe they have forgotten how to stop."
      She gets up. She goes to the speaking tube, and she takes the cover off.
-     varma: Arun? It's Ishani. …Yes. I rather think that it's *time*, don't you?`,lose:`varma: You were persuasive, the last time.
+     varma: Arun? It's Ishani. Yes. I rather think that it's *time*, don't you?`,lose:`varma: You were persuasive, the last time.
      She closes the notebook.
      varma: I'll think about it. I promise you that I shall think about nothing else.`,won:'r9-stop',like:['juno',2]}],let:['"Somebody else will see it. It\'ll be somebody louder."',`varma: Yes. That had occurred to me.`,{lean:'w1'}]});if(f($,'r9-stop')){$.S.flags.delete('dest-round');$.set('dest-halfway');$.like('tomas',2);$.like('juno',1)}$.pay(120)}}]);
 O2.cast({farid:['Farid Reyhani','farid'],hobb9:['A farmer from the bottom terrace','hobb'],zahra:['Zahra','zahra'],hale:['Mr. Hale, with a spade','hale'],nasrin:['Nasrin','nasrin'],wood:['The wood',null],orla:['Nan Orla','orla']});
@@ -168,12 +168,12 @@ T.side('back11','The Twelfth Chair',again('tn'),[
   await choose($,'He can\'t seem to put the bag down.',{why:['"Why did you come back?"',`finch9: I've got a good job. I've got a window. And every night, at about nineteen-forty, I'd stop what I was doing, and listen.
      finch9: You can't tell that to people. They ask if you've seen somebody.`,{like:['cass',1],lean:'h1'}],hard:['"He laid twelve places. Every Sunday."',`finch9: Oh, *no*.
      He has to sit on it.`,{like:['juno',2],lean:'s1'}],tea:['"Kettle\'s where you left it."',`finch9: Is it?
-     He goes and looks. He comes back, and he can't speak. He's holding it by the handle.`,{like:['moru',2],lean:'m1'}]})}},
+     He goes and looks, and he comes back holding it by the handle, and he can't speak.`,{like:['moru',2],lean:'m1'}]})}},
  {f:'b11-2',at:['post',10,4,'Twelve bunks, and one with a kitbag on it'],who:[['finch9',10,5,3],['lotte',11,3,3]],text:$=>f($,'b11-sorry')?'Finch said it. It was four words. Cass said it was quite all right, and then he said it wasn\'t, and then they did the washing up.':'Finch has got his old bunk back. Nobody\'s talked about it. The corners are perfect.',run:async $=>{await tell($,`lotte: He's made all of them. He's done it twice. I said, "There's only me on nights, and I've got a cot." He said, "It isn't for that."`,aboard($,'cass')?`cass!: I don't know what I'm supposed to say, sir. I had something. It was quite good. It had "abandoned" in it.
      cass!: And then he turns up, and he's got the same *socks*.`:`finch9: He's not here, is he? No. I asked the baby. I'd got a speech.`);
   await choose($,'It\'s only a little room. They\'re both carefully not looking at the hooks.',{push:['"Say it, Corporal."',`finch9: I'm sorry. I left you.`,{set:'b11-sorry',like:['cass',2],lean:'h1'}],cups:['Get down two cups. Put them next to each other.',`Then somebody laughs, and you don't see which of them it is, because they've both got their hands over their faces.
      finch9: I'm so *sorry*, lad.`,{set:'b11-sorry',like:['cass',3],lean:'m1'}],leave:['Leave them to it.',`There isn't any shouting. When you look in, one of them's washing, and one of them's drying.`,{like:['cass',1]}]});if(f($,'b11-sorry')&&aboard($,'cass'))await tell($,`cass!: It's all right, Corporal.
-     cass!: It wasn't, actually. It was *horrible*. …It's all right now.`)}},
+     cass!: It wasn't, actually. It was *horrible*. It's all right now.`)}},
  {f:'b11-3',at:['thing',10,8,'A dinner, with too many chairs'],who:[['una',10,5,.1],['ragna',8,8,1.2],['finch9',12,8,-1.2],['magnus',13,10,-1.5],['nils',8,10,1.2]],text:'Skerry gave a dinner. It was the first in two years with something on the plates. There were eleven patrolmen at it, by the end. They\'d written to one another.',run:async $=>{await tell($,`una: Sit! Sit down. There's *seconds*. I'd like you all to notice that. There's seconds, and I'm going to have them, and you can all watch.`,f($,'tn-lost')?`There's one chair with nobody in it. It's got Harald Sorley's hat on it.`:`Harald Sorley's on his third plate. He's crying. He says it's the mustard.`,`finch9: I wrote to the others. I hope that's all right. I only said, "He's still there. There's soup."
    There's a lot of snow, and there's a man in it, stamping his boots. And there's another. They all stop on the mat. They look at the hooks by the door.
    una: Well, don't let the warm out! How many are you?`);
@@ -186,7 +186,7 @@ B.side('planks','What to Do with a Door',again('br'),[
    ita: And there's one of the little ones been at it with a nail. Come and see.`,`It's down at the bottom corner, where a child could reach. It's a name, and a date. You get down on your knees, and you part the grass. They go all the way across.`);
   await choose($,'There must be hundreds of them. They\'re all at about the height of your belt.',{read:['Read some of them out.',`"Tam." "Little Ros." "Jun Park, age 6, I WAS SICK." "Bartholomew." "Me."
      ita: Sixty years I've been scrubbing that door. I thought it was *mice*.`,{like:['ledger',3],lean:'p1'}],why:['"Why down there?"',`fintan: It's what you d-do. When you're little, and you're w-waiting. You sit down, and you put your back against it.
-     He's got down next to you. He's found one. He's put his thumb on it.
+     He's down next to you with his thumb on one.
      fintan: That's m-mine.`,{like:['moru',3],lean:'m1'}]})}},
  {f:'pk-2',at:['wards',9,8,'A boy who won\'t say what he scratched'],who:[['danny9',9,9,3],['pilar',11,8,-1.5]],text:'The newest name on the Door belongs to a boy off the Second Wind. He\'d thought he\'d be sent away for it.',run:async $=>{await tell($,`danny9: It wasn't me.
    pilar: He's got the nail in his hand.

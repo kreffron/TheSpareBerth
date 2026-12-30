@@ -14,7 +14,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
    ledger!: Yes. I am sorry. I got behind.
    juno: He's not property. He's Ledger. He does the washing-up rota.
    invoice: I have a receipt.
-   It's got a price on it.`);
+   It has a price on it.`);
    await choose($,'Ledger\'s taken his hat off. He\'s holding it in front of him.',{no:['"He\'s not going anywhere."',`invoice: That is not an option on the form.
      She turns it over, to make sure.`,{like:['ledger',2]}],
      ask:['"Ledger. What do you want?"',`ledger!: I have never been asked that by somebody with a form.
@@ -46,7 +46,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      Somebody's thrown their knitting.
      ledger!: I… May I have the receipt?`,{if:($.S.money||0)>=60,set:['au-free','au-bought'],like:['ledger',4]}],
      names:['"Ledger. Read them the names."',`ledger!: There are four thousand, one hundred and eighteen.
-     nasrin: We've got all night.`,{set:'au-free',like:['ledger',3]}]});
+     nasrin: We have all night.`,{set:'au-free',like:['ledger',3]}]});
    if(f($,'au-bought'))$.S.money-=60;
    if(!any($,'au-stay','au-free')){await tell($,`nasrin: All those who think he's a person, say aye. All those who think he's a kettle…
      AYE, says the barn.
@@ -68,7 +68,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
     neve!: Okay. What's wrong with this bush?
     kidh: It's got Teo in it.
     neve!: It's got everybody in it. If they find one of you, then they've found the lot. You've got to spread out. It's horrid, I know. You've got to be on your own for a bit.`);
-    await choose($,'Twelve faces have come out. The youngest of them\'s eight, and the next one up is sixty-six. They don\'t like that one at all.',{pair:['"In twos. Nobody\'s on their own."',`neve!: That's… Yeah. That's better. I'd have liked that.
+    await choose($,'Twelve faces have come out. The youngest of them\'s eight, and the next one up is sixty-six. They don\'t like that one at all.',{pair:['"In twos. Nobody\'s on their own."',`neve!: Yeah. That's better. I'd have liked that.
       They all choose Teo.`,{set:'hd-pair',like:['neve',2]}],
       alone:['"She\'s right. One each."',`neve!: You're good at this. I hate that you're good at this.`,{set:'hd-one'}]})}},
   {f:'hd-b',at:['hollow',14,5,'Where not to put your feet'],run:async $=>{await tell($,`neve!: They don't look for people. They look for where people have been. Look. That's a heel. That's another one. That's somebody with a sweet.
@@ -93,21 +93,21 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
      "It's horrible," says somebody else.
      They go off after it. And then a tree says, "Can we do it again?"
      neve!: …
-     Neve's sat down on the floor. She's got both her hands over her mouth.`);$.like('neve',4)}
+     Neve's sat down on the floor. She has both her hands over her mouth.`);$.like('neve',4)}
    else{await tell($,`kidh: Ow.
      It's small. All the lamps come round at once.`);await battle($,[['enforcer',5,3,'Clearance Sergeant'],['trooper',3,5,'Clearance Hand 1'],['trooper',8,3,'Clearance Hand 2'],['spotter',4,8,'Clearance Lampman'],['drone',10,3,'Lamp Drone 1'],['drone',7,9,'Lamp Drone 2']],{scale:.76,goal:{type:'guard',ward:['mender',15,8,'Nan Orla','orla'],text:'Get between the lamps and Nan Orla. She won\'t hide.'}},`You wake up in a cupboard. There are three children in it. "Shh," they say. "You're doing it wrong."`);
      await tell($,`orla: I'm eighty-four. I'm not getting in a bush.
        neve!: That's going on the list.`);$.like('neve',2)}$.pay(90)}}]);
 // ---------- a small court ----------
 O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'caldis'),[
- {f:'cs-1',at:['moot',16,3,'Nasrin, with a chair nobody wants'],who:[['nasrin',15,3,1.2]],text:'The valley needs a judge who isn\'t anybody\'s cousin. Caldis Vo Annath has run away from exactly that chair for twenty years.',run:async $=>{await tell($,`nasrin: It's the small claims. We do them at the new moon. It's got to be somebody who isn't related to anyone, and we've run out.
+ {f:'cs-1',at:['moot',16,3,'Nasrin, with a chair nobody wants'],who:[['nasrin',15,3,1.2]],text:'The valley needs a judge who isn\'t anybody\'s cousin. Caldis Vo Annath has run away from exactly that chair for twenty years.',run:async $=>{await tell($,`nasrin: It's the small claims. We do them at the new moon. It has to be somebody who isn't related to anyone, and we've run out.
    nasrin: That one's a prince, isn't he? They're brought up to it.
    caldis!: Madam. I left home specifically so as not to sit in that chair.
    Somebody's painted a crown on it.
    nasrin: It's three cases. There's a cake.`);
    await choose($,'Caldis is looking at the stool with suspicion.',{dare:['"I bet you can\'t."',`caldis!: That is the oldest trick in the…
      His knees come up to his ears.`,{like:['caldis',2]}],
-     help:['"I\'ll sit next to you."',`caldis!: Would you? …Well, then. I shall want a hat.
+     help:['"I\'ll sit next to you."',`caldis!: Would you? Well, then. I shall want a hat.
      Somebody gives him a flowerpot. It rather suits him.`,{like:['caldis',3]}],
      off:['"He doesn\'t have to."',`caldis!: No. I don't, do I?
      caldis!: What sort of cake?`,{like:['caldis',2]}]})}},
@@ -128,7 +128,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'cal
    caldis!: Has the rabbit anything to say?
    The rabbit hasn't.`);
    await choose($,'Lindy\'s about seven. Her chin\'s going.',{serve:['"Community service. He can eat the weeds on row four."',`lindy: He'd love that.
-     caldis!: He isn't supposed to love it. …Very well. He may love it a little.`],
+     caldis!: He isn't supposed to love it. Oh, very well. He may love it a little.`],
      truth:['"What did it taste like?"',`lindy: I don't know! I only had a bit!
      The whole valley's got its hand over its mouth. So, a moment later, has the judge.
      caldis!: The court will take a short recess, so that it can laugh.`,{like:['caldis',1]}]})}},
@@ -148,7 +148,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'cal
      vera: They say, "Sands, Rowan, aged four." And they go on to the next. And I want somebody to say why.
      gosse: …I can do that.
      vera: I'll hold the page. You'll only drop it.`,{set:'cs-tell',like:['caldis',4]}],
-     water:['"He owes you water."',`caldis!: Yes. That's… Yes.
+     water:['"He owes you water."',`caldis!: Yes. Yes, that'll do.
      caldis!: Every day, Mr. Gosse. To her door. You'll knock, and she can take it, or she can throw it at you. That's up to her.
      gosse: For how long?
      Caldis doesn't say anything. He just looks at him, quite kindly, until the old man nods.`,{set:'cs-water',like:['caldis',3]}],

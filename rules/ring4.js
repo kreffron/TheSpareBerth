@@ -4,7 +4,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 S3.cast({billy:['Billy, off the Ninepence','bootboy'],eight:['Corporal Toft, number eight','ensign'],ordcap:['An officer of the order guard','trooper'],mrsk:['Mrs. Kettridge, whose boy got hurt','walk2'],joss:['Joss Kettridge, aged eleven','bootboy'],soon:['Auntie Soon, noodles','noodle'],bosun:['A bosun with a fiddle case','halloran'],keir:['Keir, of Landfall','jonas'],petra:['Petra Dunn, of Accounts','hand2'],josune:['Big Josune, hiding','sefa'],sched:['The Scheduler',null],stampb:['A boy who used to do the stamps','bootboy'],sweep:['A man with a broom','walk7'],gran4:['A small old lady','gran4'],soldl:['A Landfall girl in somebody else\'s boots','sunniva'],nurse4:['A nurse, asleep on her feet','walk6'],garden:['The gardener, and a donkey','gardn']});
 // ---------- thirty names ----------
 S3.side('names','Thirty Names',['a3-school'],[
- {f:'nm-1',at:['meadow',12,9,'A boy with a form he can\'t finish'],who:[['kidr2',12,8,1],['kidr',15,8,-1]],text:'The children in the meadow have only ever had numbers. There\'s a box on Mrs. Pruett\'s form, and it says NAME.',run:async $=>{await tell($,`He's got a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
+ {f:'nm-1',at:['meadow',12,9,'A boy with a form he can\'t finish'],who:[['kidr2',12,8,1],['kidr',15,8,-1]],text:'The children in the meadow have only ever had numbers. There\'s a box on Mrs. Pruett\'s form, and it says NAME.',run:async $=>{await tell($,`He has a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
    kidr2: I'm stuck on number one.
    Number one says NAME.
    kidr2: I put "Fourteen." The stamp lady said it was a nice number, but it wouldn't go in the box.
@@ -23,13 +23,13 @@ S3.side('names','Thirty Names',['a3-school'],[
      wilf: They can have the end ones. I've never dared to use them.
      wilf: Um. Would you ask whoever gets Ptolemy if I could… hear it, sometimes? I'd just like to know what it sounds like when somebody's shouting it up some stairs.`)}},
   {f:'nn-vane',at:['long',24,4,'Commander Vane, with a list of ships'],who:[['vane',24,3,0]],run:async $=>{await tell($,`vane: I don't know many children, Captain.
-     He's got the fleet register open on his knee. Most of it's been crossed out, with a ruler.
+     He has the fleet register open on his knee. Most of it's been crossed out, with a ruler.
      vane: These are the ones that I lost. *Marigold. Constance. Barnaby Rudge. Hesper.* They're good names. They were very well looked after.
      He does it along the fold, so that it comes away clean.
      vane: I'd rather like it if there were a *Constance* again. I'd rather like it if she were a nuisance.`);$.like('cass',1)}},
   {f:'nn-rusk',at:['long',20,12,'The Company, doing its accounts'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: Names. What are they paying?`);await choose($,'She isn\'t joking. She\'s got her pen out.',{pay:['Put down one mark.',`She looks at it. She writes you a receipt.
        drayman: That was my mother's. She'd have hated for it to go for nothing.
-       She's taken some trouble with the D.`,{set:'nn-paid',lean:'h1',like:['ledger',2]}],free:['"It\'s for thirty children, Rusk. They\'ve got nothing."',`drayman: Then they've got something in common with me at their age.
+       She's taken some trouble with the D.`,{set:'nn-paid',lean:'h1',like:['ledger',2]}],free:['"It\'s for thirty children, Rusk. They\'ve got nothing."',`drayman: Then they have something in common with me at their age.
        drayman: Dorothea. It was my mother's. And don't you go telling anybody that I gave it away.`,{lean:'p1',like:['juno',2]}]})}},
   {f:'nn-ans',at:['arrivals',20,12,'Brother Anselm, and the saints'],who:[['anselm',20,13,3]],run:async $=>{await tell($,`anselm: Names! I have hundreds. There are the saints. Some of them were difficult people. I find that this is a comfort.
      anselm: So. Take Fiacre. He is for gardeners, and also for cabs. Take Zita. She lost her keys all her life. Take Drogo: he is for coffee, and for those whom nobody thinks are handsome.
@@ -42,7 +42,7 @@ S3.side('names','Thirty Names',['a3-school'],[
   {f:'nn-voll',at:['long',29,10,'Captain Voll, on his own'],who:[['voll',30,9,-1.5]],run:async $=>{await tell($,`He goes on cleaning his gun. He's been cleaning the same bit since you walked up.
      voll: I had one. It was only used for nine years.
      He tears the corner off a cartridge box. He folds it over, and then he folds it over again.
-     voll: Don't read it out. Not where I can hear it. …Give it to somebody who runs.`);$.set('nm-folded');$.like('moru',1)}}]},
+     voll: Don't read it out. Not where I can hear it. Give it to somebody who runs.`);$.set('nm-folded');$.like('moru',1)}}]},
  {f:'nm-3',id:'kidr2',at:['meadow',13,10,'Thirty children, sitting in a ring'],who:[['kidr2',12,8,1],['kidr',15,8,-1],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],text:'Thirty children have got thirty names. There\'s one who\'s still thinking about it.',run:async $=>{await tell($,`You put them all out on the grass, with a stone on each one so that they don't blow away.
    They go round, slowly, with their hands behind their backs. They read each one out loud to see what it does to their mouths.
    pup1: *Barnaby Rudge.* I'm having both of it.
@@ -68,18 +68,18 @@ S3.side('names','Thirty Names',['a3-school'],[
     name:['"What do you call the pony?"',`She goes red.
      kidr: He hasn't got one. It isn't allowed. I call him *Him*.
      She takes one, and she reads it to the pony. It says *Dorothea*. He sneezes.
-     kidr: He doesn't mind. …I'll have what's left. I'll be whatever's left. I just didn't want him to be last.`,{set:'nm-pony',lean:'p1',like:['moru',3]}]});
+     kidr: He doesn't mind. I'll have what's left. I'll be whatever's left. I just didn't want him to be last.`,{set:'nm-pony',lean:'p1',like:['moru',3]}]});
    await tell($,`You can hear it from the top of the ladder: *chunk, chunk, chunk*, thirty times. After every one she says it out loud. She says "How do you do?"`);$.pay(80);$.find()}}]);
 // ---------- forty coats ----------
 S3.side('coats','Forty Coats',['a3-mile'],[
  {f:'fc-1',id:'eight',at:['arrivals',22,3,'Somebody\'s breathing, behind the curtain'],who:[['eight',23,2,-1]],text:'There are forty order guards hiding in a sick bay on Arrivals. They\'ve taken off their coats, and they haven\'t got anything else to put on.',run:async $=>{await tell($,`There are forty people behind that curtain. They're in their undershirts.
-   The first one up is the one who had an 8 on his collar. He's got the collar in his hand.
+   The first one up is the one who had an 8 on his collar. He has the collar in his hand.
    eight: Please don't shout. We've resigned.
    eight: We didn't know how you do it. There isn't a form. So we took them off, and we folded them up, and then we didn't have any clothes.
    There's a heap of gray coats by the wall. They've been folded beautifully.`);
    const a=await choose($,'If they go out there in gray, then the crowd will have them. If they go back, then the captain will.',{cass:['"Attention," says Cass. Then he thinks about it. "No. Sit down."',`cass: I did two years on my own on a rock because of a coat like that. I thought it was the coat that was doing it.
      cass: Which of you's hurt somebody?
-     Then a hand goes up at the back. It's a boy with big ears. It's got a 31 on the cuff.
+     Then a hand goes up at the back. It's a boy with big ears. It has a 31 on the cuff.
      cass: Thank you. That's the worst bit over. It isn't, but it's what they told me.`,{if:crew($,'cass'),set:'fc-owned',lean:'h1',like:['cass',4]}],
     hurt:['"Which one of you hit the boy with the stick?"',`Nobody'd told them you knew. It was only that there's always one.
      A lad at the back puts his hand up. He's got big ears. There's a 31 on his cuff.
@@ -100,7 +100,7 @@ S3.side('coats','Forty Coats',['a3-mile'],[
     joss:['Ask Joss what he wants.',`joss: I want to know why he looked so scared. I was the one with the bin.
      His mother shuts her eyes.
      joss: And I want the bin back.`,{set:'fc-meet',lean:'p1',like:['juno',3]}]})}},
- {f:'fc-c',id:'ordcap',at:['arrivals',21,4,'An officer, reading out numbers'],who:[['ordcap',21,5,2.6],['eight',23,2,-1]],text:$=>f($,'fc-house')?'The order guard came for their deserters. Caldis took all forty of them into his household, on the spot. It\'s an old form of words, and it can\'t be unsaid.':f($,'fc-gave')?'The order guard came for their deserters. They went away with one of them, the boy with the big ears. He walked over by himself.':'The order guard came for their deserters. They went away without any.',run:async $=>{await tell($,`There's an officer in front of the curtain, in a clean gray coat. He's got a dozen men behind him, and a list.
+ {f:'fc-c',id:'ordcap',at:['arrivals',21,4,'An officer, reading out numbers'],who:[['ordcap',21,5,2.6],['eight',23,2,-1]],text:$=>f($,'fc-house')?'The order guard came for their deserters. Caldis took all forty of them into his household, on the spot. It\'s an old form of words, and it can\'t be unsaid.':f($,'fc-gave')?'The order guard came for their deserters. They went away with one of them, the boy with the big ears. He walked over by himself.':'The order guard came for their deserters. They went away without any.',run:async $=>{await tell($,`There's an officer in front of the curtain, in a clean gray coat. He has a dozen men behind him, and a list.
    ordcap: Four to forty-three. You've got until I've finished reading.
    ordcap: Four.
    Nobody moves. You can hear them not moving.
@@ -136,14 +136,14 @@ S3.side('coats','Forty Coats',['a3-mile'],[
  {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`Wilf had found eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
    anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
-   eight: They look like… just coats.`,f($,'fc-house')&&`There's a bit of gold thread sewn inside every collar. It came out of Caldis's cuff. He's got hardly any cuff left.`,f($,'fc-gave')&&`The boy with the big ears is back. They let him out when they let out everybody else. He's got a black eye, and he won't say who gave it to him.`);
+   eight: They look like coats. Just coats.`,f($,'fc-house')&&`There's a bit of gold thread sewn inside every collar. It came out of Caldis's cuff. He's got hardly any cuff left.`,f($,'fc-gave')&&`The boy with the big ears is back. They let him out when they let out everybody else. He has a black eye, and he won't say who gave it to him.`);
    if(f($,'fc-meet'))await tell($,`Somebody's standing in front of him, and comes up to about his belt.
      joss: You're thirty-one.
      It takes him three goes to start. He says he hears it, at night. He means the arm.
      joss: It made a noise like a biscuit.
      Nobody breathes.
      joss: Can you do a horse? Everybody's just put their name.
-     He does him a horse. It goes right round to the elbow. She doesn't say anything at all. But after a bit, she hands him a towel.`);
+     He does him a horse that goes right round to the elbow, and she doesn't say anything at all. But after a bit, she hands him a towel.`);
    else await tell($,`mrsk: I've given in my paper. There's a lady called Pruett, and she's put it in a tray. She says it's the first one ever in that tray.
      The lad with the big ears has signed it as well. He's put his real name under it, and where he'll be. He's called Colin.
      mrsk: I still want it done right. But I'm glad he's called something.`);
@@ -178,7 +178,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
      It takes Tomas twelve seconds, because he keeps looking at her hand.`,{if:crew($,'moru'),set:'so4-neat',like:['moru',2]}]});
    await tell($,`There's a gurgle. It goes off up the hatch.`)}},
  {f:'so4-3',id:'soon',at:['long',31,3,'A red lamp, lit'],who:[['soon',31,1,0],['queue',29,3,1.5],['eight',33,3,-1.5]],text:'The pot never went off the boil. She says it\'s got a bit of you in it now. Not literally.',run:async $=>{await tell($,`soon: Watch.
-   She turns off the gas. She does all of it. There's a small blue *pop*.
+   She turns off the gas, all of it, with a small blue *pop*.
    You can hear the whole shop listening.
    It goes on bubbling.
    soon: Well, Nan. There you are. It wasn't the fire. It was only the pot.
@@ -194,7 +194,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
  {f:'qt-1',id:'celli',at:['dark',20,8,'Ottilie, turning over a page'],who:[['celli',21,8,-1.5]],text:'The Secunda Quintet were on the last page when the lights went out. There were five of them. They\'re in five different fleets now.',run:async $=>{await tell($,`celli: We were playing *here*. In that window. It was Founders' Night. There were cakes.
    celli: We'd got to the last page. There's a tune, and it goes all the way through, and everybody's had it but me. And I'd just put my bow up. And she turned the lights off.
    She's still got the music. There's a ring on it, from a cup.
-   celli: And then everybody had to be *on a side*. Halvor went to the fleet. Keir's put on a green coat. Petra's got a job with that woman who's bought all the sandwiches. And I don't know where Josune is, and she's six foot one, and she's got a double bass.
+   celli: And then everybody had to be *on a side*. Halvor went to the fleet. Keir's put on a green coat. Petra's got a job with that woman who's bought all the sandwiches. And I don't know where Josune is, and she's six foot one, and she has a double bass.
    celli: I just want to know how it *ends*. It's been eleven weeks. I hear it when I'm washing up.`);
    await choose($,'She\'s not looking at you. She\'s looking at four empty chairs in a hat shop window.',{get:['"We\'ll go and get them."',`celli: They won't come. They'd have to stand next to one another.
      caldis: Madam, I've sung with a man whom I'd shot. It was a perfectly good duet.`,{like:['caldis',3]}],
@@ -215,7 +215,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
        keir: I'll get my case.`,{like:['juno',1]}]})}},
   {f:'qq-petra',at:['long',18,11,'Petra Dunn, counting sandwiches'],who:[['petra',17,11,1.5]],run:async $=>{await tell($,`petra: Ninety-four. Ninety-five. She has me do it hourly.
      petra: She pays. I've got two little ones, and she *pays*. I'm not proud of it. I was second fiddle. You do get used to not being asked.
-     She's got a callus, under her chin. She keeps touching it.`);await choose($,'Rusk is watching you, from the window.',{ask:['"Rusk! Can we borrow your clerk?"',`drayman!: By the hour or by the day?
+     She has a callus, under her chin. She keeps touching it.`);await choose($,'Rusk is watching you, from the window.',{ask:['"Rusk! Can we borrow your clerk?"',`drayman!: By the hour or by the day?
        "By the page."`,{lean:'h1',like:['juno',2]}],five:['"We\'re not asking second fiddle. We\'re asking Petra."',`petra: You'll want the tempo from me, you know. Halvor rushes. He's always rushed. Nobody's ever *told* him.`,{lean:'p1',like:['moru',2]}]})}},
   {f:'qq-jos',at:['meadow',24,4,'A tree that\'s got a double bass behind it'],who:[['josune',25,4,-1.5]],run:async $=>{await tell($,`She's six foot one. She's standing behind a tree that's about as wide as a broom.
      josune: Nobody's here.
@@ -242,7 +242,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
    bosun: I didn't rush.`);$.set('qt-done');$.pay(90);$.find();$.stand('landfall',1);$.stand('protectorate',1)}}]);
 // ---------- until countermanded ----------
 S3.side('carryon','Until Countermanded',['a3-page'],[
- {f:'uc-1',id:'maren',at:['residence',12,4,'Maren, holding a piece of paper'],who:[['maren',13,2,-.6]],text:'Slade ran out of the back door last night. There was a new order this morning. It had his name on it.',run:async $=>{await tell($,`She's been washing up. She's got a piece of paper in one hand, and she's holding it by the corner.
+ {f:'uc-1',id:'maren',at:['residence',12,4,'Maren, holding a piece of paper'],who:[['maren',13,2,-.6]],text:'Slade ran out of the back door last night. There was a new order this morning. It had his name on it.',run:async $=>{await tell($,`She's been washing up. She has a piece of paper in one hand, and she's holding it by the corner.
    maren: This came at six. It's an order. It says that the ration's going down to two.
    maren: They come at six every morning. I used to hear the bell go. I thought, what a hard worker.
    It's got Slade's signature at the bottom. It's a good one. It's exactly the same as the one above it, and the one above that.`);

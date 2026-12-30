@@ -18,9 +18,9 @@ B.side('bigbook','One Line Each',['br-mother','fu-ward'],[
      ledger!: I can write four hundred words a minute. But I do not think that this is a thing that one ought to do quickly.`,{like:['ledger',2]}]})}},
  {f:'bb-2',goal:'Three people who\'ve been here for weeks, and haven\'t got a line. Find out something true.',need:3,text:'Three lines. They took all afternoon. Ledger says that it\'s the most difficult arithmetic he\'s ever done.',parts:[
   {f:'bb-a',at:['wards',6,7,'A woman in bed twelve, facing the wall'],run:async $=>{await tell($,`There's a chart. It says GRAY, and BOTH LUNGS, and NOT TALKING.`);await choose($,'There\'s a small row of things on her windowsill. There\'s a button, a shell and half a pencil.',{ask:['"Which one\'s your favorite?"',`An arm comes out. It moves the shell about half an inch to the left.
-      ledger!: "Mrs. Petrov. Knew where things ought to go."`,{like:['ledger',1]}],sit:['Sit down, and don\'t say anything.',`It's about ten minutes. She starts to hum. It's a dance.
+      ledger!: "Mrs. Petrov. Knew where things ought to go."`,{like:['ledger',1]}],sit:['Sit down, and don\'t say anything.',`After about ten minutes she starts to hum. It's a dance.
       ledger!: "Mrs. Petrov. Was a better dancer than you would think."`,{like:['ledger',1]}]})}},
-  {f:'bb-b',at:['refectory',21,8,'A man who eats fast'],run:async $=>{await tell($,`He's got his arm round the bowl.
+  {f:'bb-b',at:['refectory',21,8,'A man who eats fast'],run:async $=>{await tell($,`He has his arm round the bowl.
      juno: You're all right. I do that. It's from Inari.
      He moves his arm.
      ledger!: What would you like it to say?
@@ -125,7 +125,7 @@ B.side('name','What They Called Him',['br-sable'],[
    There are some gentlemen behind the pillars.`);
    await battle($,[['rogue',8,2,'House Blade Captain'],['rogue',20,8,'House Blade 1'],['trooper',18,10,'Annath Guard 1'],['trooper',6,9,'Annath Guard 2'],['gunner',21,4,'Annath Rifle'],['mender',20,12,'Annath Physician'],['raider',4,4,'Annath Climber']],{scale:.82,goal:{type:"leader",text:"Put the captain down. The rest of them are only here because he is."}},`Somebody tall, in a borrowed dressing gown with a duck on it, is standing over you, with a sword. "I've had an egg," says Ilune. "I'm feeling much better."`);
    await tell($,`ilune: Vessin. Do go home.
-   He goes. He leaves seven trunks. They're mostly hats.`);if(f($,'nm-claim'))$.stand('protectorate',1);$.pay(90)}}]);
+   He goes, and he leaves seven trunks behind, mostly hats.`);if(f($,'nm-claim'))$.stand('protectorate',1);$.pay(90)}}]);
 // ---------- a statue that cries ----------
 
 // ---------- a ship that ought to fly ----------
@@ -147,15 +147,15 @@ B.side('second','A Second Wind',['br-beds'],[
      tomas: I think that this is what they meant.`)}},
   {f:'sw-c',at:['refectory',17,8,'The impossible one'],run:async $=>{await tell($,`tomas!: It wants to be flexible, and it wants to take four hundred degrees, and it's got to be exactly fourteen meters long. They don't make it. There's one shop on Pell.
      oonagh: What, like that?
-     It's the washing line. It's the kitchen washing line. It's got tea towels on it.
+     It's the kitchen washing line. It's still got the tea towels on.
      oonagh: It came off a boat.
-     tomas!: That's lane cord. That's… Sister, that's worth more than the building.`)}}]},
- {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas!: It'll either go, or it'll… No. It'll go.
+     tomas!: That's lane cord. Sister, that's worth more than the building.`)}}]},
+ {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas!: It'll go. It'll either go, or we shan't know about it. It'll go.
    ros: You do it. It's your coupling.
    tomas: I've only ever done it on paper.
    Then there's a cough, and a long noise. And all of the lights come on, from one end of her to the other, and somewhere a toilet flushes.
    ros: …It's never done that.`);
-   await choose($,'Tomas has got his hand flat on the bulkhead. He\'s not wiping his eyes. He\'s just leaving them.',{fleet:['"How many other ships have got that coupling?"',`tomas!: All of them. Every one that the Company's scrapped. There must be… There must be two hundred.
+   await choose($,'Tomas has got his hand flat on the bulkhead. He\'s not wiping his eyes. He\'s just leaving them.',{fleet:['"How many other ships have got that coupling?"',`tomas!: All of them. Every one that the Company's scrapped. There must be two hundred.
      ros: I know where most of them are parked.
      You feel as though you ought to stand back.`,{set:'sw-fleet',like:['tomas',4]}],
      ilya:['"Somebody ought to tell Ilya."',`tomas: He'll say he told me so.

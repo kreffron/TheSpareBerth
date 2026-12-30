@@ -7,7 +7,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 // Lose, and you usually get up and have another go. But some fights only happen once: "fall" is what comes of losing one of those
 export async function battle($,foes,o,lost){for(;;){$.falls=!!o?.fall;const won=await $.fight(foes,o);$.falls=false;if(won)return true;if(o?.fall){if(o.fall.set)$.set(o.fall.set);if(o.fall.pay)$.pay(-Math.min($.S.money||0,o.fall.pay));await tell($,o.fall.text);$.rest(true);return false}await tell($,lost);$.rest(true)}}
 T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hole'],who:[['pip',22,13,-2.4]],goal:'Find Pipaluk, who dives. She\'ll be at the hole, on the Strand.',run:async $=>{
-  await tell($,f($,'tn-fork-kettle')&&`She's got the lid back on the hole, and she's sitting on it.
+  await tell($,f($,'tn-fork-kettle')&&`She has the lid back on the hole, and she's sitting on it.
    pip: I went down on my own. You're not meant to. I wanted to count.
    She doesn't say how many.`,`pip: Shh.
    Wind, and the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
@@ -30,7 +30,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   {f:'sb-net',at:['seabed',22,12,'A net, a mile long'],run:async $=>tell($,`A net, fine, goes off into the green on both sides. It's full. They hang there, quite still, all the same silver.
     The net's got a tag on it. RECOVERY OF ASSETS IN LIEU.
     juno!: They took the fish. They sent a machine down to take the fish.
-    cass: You can't do that. You can't… There's children up there. There's a baby.`)},
+    cass: You can't do that. There's children up there. There's a baby.`)},
   {f:'sb-bell',at:['seabed',4,12,'Something round, in the weed'],run:async $=>{await tell($,`A ship's bell. It says GOOD INTENT, and a date, four years ago.
     ${f($,'tn-mile')?`cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.`:`cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);$.set('tn-bell')}}],run:async $=>{
   await tell($,`The light's coming back. It's low, and it's steady, and it's going up and down between the weeds. There's another one behind it.
@@ -95,7 +95,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    eskil: I've got too many of those as well.`,f($,'tn-fork-sea')&&`cass: Let me see, sir. Please.
    It's the left one. Two of the toes are white, and they make a noise on the ice like dice.
    eskil: Ah. Well. I wasn't using those.
-   cass: He went out for a fish, sir. There's been fish since four o'clock. There's one on everybody's table. There wasn't anybody who could tell him.`);if(f($,'tn-fork-sea'))$.set('tn-toes')
+   cass: He went out for a fish, sir. There's been a fish on everybody's table since four o'clock. There wasn't anybody who could tell him.`);if(f($,'tn-fork-sea'))$.set('tn-toes')
   await tell($,`cass: Sir? What's that?
    A wall of ice, blue, as high as a church. And a mast, coming out of the top of it.
    eskil: That's the *Intent*. Everybody knows that. She came down four years back, in the dark.
@@ -141,7 +141,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    cass!: Nobody, ma'am. It's so that it's been said.
    nils: Cass? It's Nils. We always listen. We have it on for supper.
    nils: What's four hundred tons?
-   There's a kitchen behind him. It ought to be noisy. There isn't the sound of one spoon.
+   There's a kitchen behind him that ought to be noisy, and there isn't the sound of one spoon.
    cass!: Oh.`)}},
 {f:'tn-out',id:'lamps',at:['mile',17,8,'Lamps, coming out over the ice'],who:[['ragna',18,7,1.5],['birk',19,9,1.5],['pip',16,9,1.5]],goal:'Cass read it all out on the evening log, and every kitchen in Skerry had the radio on. Get back across the ice.',run:async $=>{
   await tell($,`It's a line of lamps, coming out over the ice from Skerry. Some of the people have got coats on.
@@ -196,5 +196,5 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     keep:['"Stay in by the stove tonight. They need the food first."',`una: Don't be kind to me. I can't get my boots on, if people are kind to me.
      But her shoulders have come down. You think she'd have thanked you, if there'd been a word for it.
      cass: Sir. She's had four years of tonight.`,{set:'una-kept',like:['cass',-1]}]});
-  await tell($,`una: Your letter's with Aksel. He's got it up at the quarry, in his grandmother's sewing box. The Hundred Steps. He's got the heart of my Kettle there, too. It's running his heaters.
+  await tell($,`una: Your letter's with Aksel. He has it up at the quarry, in his grandmother's sewing box. The Hundred Steps. He has the heart of my Kettle there, too. It's running his heaters.
    una: He's not a bad boy. I taught him to read. That's what frightens me. He'll have got it all worked out.`)}});

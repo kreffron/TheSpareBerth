@@ -154,11 +154,11 @@ const LOOK=[
   ['town',late,'st-wall',41,10,'Names, on a wall',`There are names on it. It goes back sixty years.
    It's a hundred and nine names long. The paint's fresh at the bottom, and there's a bit of space left.`],
   ['town',late,'st-board',31,22,'The notice board',`LOST: one glove, left. FOUND: one glove, left. Neither of them has looked at the other's notice.`],
-  ['town',late,'st-scare',35,49,'A scarecrow',`There aren't any birds on Inari. He's got a good hat, all the same, and somebody's changed his scarf since yesterday.`],
+  ['town',late,'st-scare',35,49,'A scarecrow',`There aren't any birds on Inari. He has a good hat, all the same, and somebody's changed his scarf since yesterday.`],
   ['town',late,'st-meter',60,25,'An air meter',`It's got a slot for marks, and a dial. When you tap the glass, it goes to FAIR.`],
   ['town',late,'st-hop',29,33,'Chalk squares, on the ground',`Hopscotch. It goes one to ten, and then somebody's written HOME.
    You could just walk round it.`],
-  ['under',late,'st-court',57,16,'A goal, painted on the wall',`Somebody's painted a goalkeeper in it, with his arms out. He's got a paper face that changes. This week, it's Overseer Rusk.`],
+  ['under',late,'st-court',57,16,'A goal, painted on the wall',`Somebody's painted a goalkeeper in it, with his arms out. He has a paper face that changes. This week, it's Overseer Rusk.`],
   ['under',late,'st-names',2,16,'Candle stubs',`Each one's burned to a different height, as if somebody comes at different times and only ever lights the one.`],
   ['under',late,'st-canal',34,42,'Black water',`There's a paper boat on it, tied up with thread, so that it can't leave.`],
   ['works',late,'st-turbine',52,22,'Number four',`There IS a heart. It says B + , and then nothing.`],
@@ -173,7 +173,7 @@ const LOOK=[
   ['mine',late,'st-pool',31,35,'Water, in the dark',`Something down there's gone a good deal further, because the light comes back a slightly different color.`],
   ['mine',late,'st-tally',46,35,'Tally marks',`Somebody counted shifts on this wall. He got to four hundred and two, and then he drew a boat.`],
   ['terrace',any,'st-stone',44,25,'A sluice',`There's a brass plate on it, with a list of names and times. TUES, 4 TO 6: RAHMA. Somebody's crossed out the 6 and put 6:30, and somebody else has put, *I saw that.*`],
-  ['terrace',any,'st-crow',28,43,'A scarecrow, with a badge',`The badge says SECURITY. It's got a real person's photograph on it, and he looks a good deal less alert than the scarecrow does.`],
+  ['terrace',any,'st-crow',28,43,'A scarecrow, with a badge',`The badge says SECURITY. It has a real person's photograph on it, and he looks a good deal less alert than the scarecrow does.`],
   ['hollow',any,'st-planks',30,28,'A plank walk',`There's a pair of boots at the end, side by side, with the laces tucked in. They're dry.`],
   ['hollow',any,'st-tree',44,8,'A tree with buttons on it',`There's one the size of a plate. Whoever does it has started on a second tree.`],
   ['skerry',any,'st-post',46,31,'A signpost',`It's got nine arms. HOME, 0. THE LARDER, 1. The last arm's blank, and points straight down.`],

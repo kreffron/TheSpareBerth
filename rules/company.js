@@ -17,7 +17,7 @@ juno cass|You don't need to call out the corners, Cass. / Sorry, ma'am. Clear le
 juno cass|When'd you last eat? / Oh six hundred, ma'am. / That's not food, that's a time. Here. / …Is this your lunch? / It's yours. Eat it where I can see you.
 juno moru|Two hundred and twenty. What's that like? / You are coming into a room, and you are forgetting why? / Yes. / It is that. But it is a nice room.
 juno moru br-done|I brought up two hundred and twelve. / I am carrying two hundred and twelve. / …That's the same number. / Yes. I am thinking about it a good deal.
-tomas neve|Don't touch that. / I'm not touching it. / You're leaning at it. / It's got a loose panel. I'm being restrained.
+tomas neve|Don't touch that. / I'm not touching it. / You're leaning at it. / It has a loose panel. I'm being restrained.
 tomas neve|Were you good at school? / I was in a cupboard at school. / …I only meant, you'd have been good at it. / Oh. …What, at sums? / At all of it.
 tomas caldis|That coat's held on with a safety pin. / It's an heirloom. / The coat, or the pin? / I'd rather not say which came first.
 tomas caldis|Did you never have a job? / I was a prince until I was thirty. / And then? / And then somebody asked me to wash up. I've never been so happy.

@@ -28,7 +28,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    juno!: The mayor said a year.
    ledger!: He said a year on two.`)}},
 {f:'ci-des',id:'mayor',at:['union',14,5,'The mayor, sitting on the floor'],who:[['mayor',14,4,0]],goal:'Nine days. Somebody\'s got to tell the mayor.',run:async $=>{
-  await tell($,`He's under the microphone, with his back against the wall. He's got a blue card in his hand.
+  await tell($,`He's under the microphone, with his back against the wall. He has a blue card in his hand.
    mayor: Nine, right? I did it on my fingers.
    mayor: You ever wonder how she knew? About the welders, and the lady with the submarines? You'd only had the list an hour.
    mayor: She calls me, Thursdays. "What've you got for me, Desmond?" And I tell her. I thought I was *bragging*.
@@ -89,13 +89,13 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    winnie: You never said, dear.
    whit: You asked me if I wanted a cup of tea.`);
   await tell($,`She shuts the case. She looks you right in the eye.
-   whit: So they won't be told. I'll take nine thousand, and the rest of them will think that it's a power cut. They'll sit down, because the post says to, and they'll go to sleep. I've had thirty-five years to think of something kinder. If you've got it, I'd honestly like to hear it.
+   whit: So they won't be told. I'll take nine thousand, and the rest of them will think that it's a power cut. They'll sit down, because the post says to, and they'll go to sleep. I've had thirty-five years to think of something kinder. If you have it, I'd honestly like to hear it.
    whit: But I won't be *charmed*, Captain. You'll have to show me.`);
   const won=()=>WH.filter(k=>f($,k)).length;
   // One: people can't bear to know
   await choose($,'First: that people can\'t be told. "Forty thousand in one room," she says. "And you\'d stand up, and say it."',{told:[f($,'pp-tell')?'"We told a ship. Eleven hundred people, in one theater."':'"We told three thousand, on Secunda."','',{skill:'persuasion',dc:24,lever:['pp-tell'],win:`whit: And?
        "They asked what they could do."
-       She's got her pen out. She doesn't write anything. She only looks at it.
+       Her pen's out, but she doesn't write anything. She only looks at it.
        whit: All of them?
        "A woman in the fourth row went to put her children to bed."`,lose:`whit: How many doors?
        You have to think about it.
@@ -113,7 +113,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
        ledger!: Yes. I once made the same error with a forest.`,lose:`whit: I expect that a good many of them can. And what would they weld, Captain? With nine days of air?`,won:'wh-a2'}],
     river:['"You\'ve only counted the engines."','',{skill:'engineering',dc:24,lever:['ri-turn'],win:`tomas!: She's not on her own down there, or she shouldn't be. There's warm water, there's things that grow. The river's been running since lunchtime. What's your figure for the lake?
        whit: Nought. It's always been nought.
-       tomas!: Go and put your hand in it.`,lose:`whit: I've got the lake down as nought. It's been nought for sixty years. I'd love to see your figure.
+       tomas!: Go and put your hand in it.`,lose:`whit: I have the lake down as nought. It's been nought for sixty years. I'd love to see your figure.
        Tomas hasn't got one. He's got a feeling, and he knows what she'd say.`,won:'wh-a2'}],
     ships:['"What have you got down for your own ships?"','',{skill:'systems',dc:24,lever:['el-valve'],win:`"Nine thousand," she says. "All safe."
        You tell her about Rosemary, and a hatpin, and a small brass screw.

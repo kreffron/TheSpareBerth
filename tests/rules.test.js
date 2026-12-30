@@ -5,7 +5,7 @@ const world=(units,map=flat,seed=1)=>{const s=E.newFight({map,units,seed});units
 const put=(u,x,y)=>(u.x=x,u.y=y,u);
 test('modifiers and proficiency',()=>{assert.deepEqual([8,10,15,17].map(E.mod),[-1,0,2,3]);assert.deepEqual([1,4,5].map(E.prof),[2,2,3])});
 test('advantage averages about 13.8',()=>{const r=E.rng(1);let t=0;for(let i=0;i<40000;i++)t+=E.d20(r,1);assert.ok(Math.abs(t/40000-13.825)<.1)});
-test('hit points match the rulebook',()=>{assert.deepEqual(party(1).map(h=>h.hpMax),[12,10,10,10]);assert.deepEqual(party(1).map(h=>h.chargeMax),[0,0,3,3]);assert.equal(party(5)[2].chargeMax,11)});
+test('hit points match the rulebook',()=>{assert.deepEqual(party(1).map(h=>h.hpMax),[12,10,10,12]);assert.deepEqual(party(1).map(h=>h.chargeMax),[0,0,3,3]);assert.equal(party(5)[2].chargeMax,11)});
 test('starting scores use the standard array plus 2 and 1',()=>{const v=party(1)[0];assert.equal(v.mods.str,3);assert.equal(v.ac,16)});
 test('kinetic does half to shields, shock double',()=>{const t=party(3)[0],s=world([t]);E.damage(s,t,8,'kinetic');assert.equal(t.sp,4);assert.equal(t.hp,t.hpMax);E.damage(s,t,2,'shock');assert.equal(t.sp,0)});
 test('damage past the shield carries over',()=>{const t=party(1)[0],s=world([t]);E.damage(s,t,7,'thermal');assert.equal(t.hp,t.hpMax-3)});

@@ -7,7 +7,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x),lv=($,a)=>a+Math.round($
 for(const w of[L,O2,T,B,S3,C])w.cast({fairw:['Colonel Augusta Fairweather, retired','edda'],olwen:['Big Olwen','raider-f'],quell:['Professor Quell, who’s in','miner'],hogg:['Captain Merrily Hogg','landfall-f'],pym:['Under-Secretary Pym','inspector'],ninth2:['The Ninth Postman','wilf'],bag:['A mailbag, on a nail',null]});
 const after=($,n)=>tell($,n===1&&`You cross it off. There are five left.`,n>1&&n<6&&`You cross ${['','','that','that','that','that'][n]} one off. ${['','','Four','Three','Two','One'][n]} left.`);
 const count=$=>['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length+1;
-const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There's a mailbag on a nail, at about head height. It's got your ship's name on it, and a bullet hole.
+const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.
    There are six letters in it, and a card. It's been typed by somebody with a missing e.
    "D*ad L*tt*r Offic*, K*str*l. To th* Spar* B*rth. Th*s* six won't op*n th* door. W*'v* s*nt nin* postm*n. W*'d lik* th*m all back. Th* lett*rs, w* m*an. Th* postm*n hav* r*sign*d."`);
   await tell($,`tomas: Nine. What did they do to nine postmen?
@@ -32,7 +32,7 @@ L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['bagga
    fairw: That's fourteen years. I thought it was from the bank.`);
   $.pay(60+$.S.level*8);$.loot('w.duel');await tell($,`She gives you her gloves. She says that a lady doesn't hold a grudge without them, and she's done with it.`);await after($,1)}}]);
 O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lantern',14,8,'A barge, with teeth'],who:[['olwen',16,8,-1.5]],text:'Big Olwen thought they\'d come to take the dogs away. It was only somebody asking how they were.',run:async $=>{await bag($);
-  await tell($,`There's a barge pulled up in the reeds. It's got four dogs on it. They aren't, when you look, altogether dogs. Somebody's welded the ears on.
+  await tell($,`There's a barge pulled up in the reeds. It has four dogs on it. They aren't, when you look, altogether dogs. Somebody's welded the ears on.
    olwen: You're from the Kennel. You can tell the Kennel they can come and get them. They can come one at a time, and bring a bucket.
    The letter says, "To Whoever's Got My Boys."`);
   const a=await choose($,'One of the dogs has started to wag. It\'s setting off the one next to it.',{sit:['Sit down on the bank. Hold out your hand.','',{skill:'medicine',dc:lv($,13),win:`The biggest one comes over. It puts its whole head in your lap.
@@ -54,7 +54,7 @@ T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['stra
    There's a harpoon in the snow, by your foot.
    quell: If it's from the Faculty, I've died! It was sudden!`);
   const a=await choose($,'It\'s from the Faculty. It\'s got a crest on it, and three owls.',{lie:['"It\'s from a fan."','',{skill:'deception',dc:lv($,14),win:`quell: A what?
-     The tent flap opens. He's got a beard like a hedge in winter, and he's trying to do his hair.`,lose:`quell: I haven't got any fans! I've looked!`}],
+     The tent flap opens. He has a beard like a hedge in winter, and he's trying to do his hair.`,lose:`quell: I haven't got any fans! I've looked!`}],
    ice:['"Is it true, what you said about the ice?"','',{skill:'science',dc:lv($,13),win:`quell: …That it's singing? That it isn't cracking, it's singing, it does it in fifths, and if you'd only sit still for— Who are you? Come in! Come in, you're letting the cold out!`,lose:`quell: *Which* thing? I said four hundred things! They laughed at all of them!`}],
    push:['Post it under the flap.',`It comes back out again. There's a harpoon through it.`]});
   if(!a.ok)await battle($,[['lobber',17,11,'Professor Quell','miner'],['turret',14,11,'A machine for measuring snow'],['damper',19,11,'A machine for stopping noises'],['roller',20,13,'A machine for rolling'],['pylon',13,13,'A machine for heat']],{scale:.88,goal:{type:"leader",text:"Put the Professor down, and nobody else knows how to work them."}},`quell: Hello? Hello? Oh, dear. I've never hit anybody. Have some tea. It's only slightly fish.`);
@@ -65,7 +65,7 @@ T.side('letters3','Dead Letters: The Professor',['tn-rask'],[{f:'wl-3',at:['stra
    quell: Well, he says. I've got a bit to add.`);
   $.pay(100+$.S.level*8);$.gain('glass2');$.loot('harpoon.3~cold');await tell($,`He says you'd better have the harpoon. He's going to need both hands, for the owls.`);await after($,count($)-1)}}]);
 B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['causeway',10,7,'A lady pirate, looking tired'],who:[['hogg',12,5,-1.2]],text:'Captain Hogg\'s been running for twenty-two years. She owed a library four marks.',run:async $=>{await bag($);
-  await tell($,`She's sitting on an anchor, with her boots off. She's got a fine hat, and her crew are round the back of the rocks, breathing.
+  await tell($,`She's sitting on an anchor, with her boots off. She has a fine hat, and her crew are round the back of the rocks, breathing.
    hogg: I know who you are. You're the Law. You've got that walk.
    hogg: Twenty-two years, you've been after me. Thirty ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
    It's quite a thin envelope. It's got a window in it.`);
@@ -80,12 +80,12 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    hogg: They don't even mention the Dauphine!
    She puts the hat on your head. She says she won't be wanting it, where there's a garden.`);
   await choose($,'She goes through all her pockets. She\'s got a ruby, and a fork. She hasn\'t got four marks.',{pay:['Pay it for her.',`hogg: I've robbed thirty ships, and not one of them's offered to lend me a thing.
-     She gives you the ruby. You try to give it back. She won't have it.`,{like:['juno',1],lean:'m1',set:'wl-paid'}],
+     She gives you the ruby. You try to give it back, and she won't have it.`,{like:['juno',1],lean:'m1',set:'wl-paid'}],
    book:['"Have you still got the book?"',`She has. It's in her coat, on the left. It's fallen open at the same page for twenty-two years. It's a reef knot.
      hogg: I only wanted to know how it ended.`,{like:['ledger',2],lean:'h1'}]});if(f($,'wl-paid'))$.pay(-4);
   $.pay(150+$.S.level*9);$.loot('w.tricorne');await after($,count($)-1)}}]);
 S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',at:['long',25,11,'An office, with the blinds down'],who:[['pym',27,9,-1]],text:'Mr. Pym hadn\'t opened his mail for seven years. He\'d been sure it was all complaints.',run:async $=>{await bag($);
-  await tell($,`There's a desk at the end of the Long Mile, behind some tall plants. It's got a sign that says NO.
+  await tell($,`There's a desk at the end of the Long Mile, behind some tall plants. It has a sign that says NO.
    Behind the desk there's a hill. It's envelopes.
    pym: Put it with the others. Don't tell me who it's from. I approve things. I approved the water. Do you know what people write to a man who approves the water?
    There's a small light on the desk. It's going red.`);
@@ -99,11 +99,11 @@ S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',
    There's one that's just a drawing of a tap. There's one with a biscuit in it.
    pym: Fourteen.
    ledger: I make it fourteen. I looked for more.
-   He takes the sign off his desk. He turns it over. It says YES? on the back, in the same paint. He says that it was always meant to be that way up.`);
+   He takes the sign off his desk, and turns it over. It says YES? on the back, in the same paint. He says that it was always meant to be that way up.`);
   $.pay(200+$.S.level*10);$.gain('spring2');$.loot('inkwell');await after($,count($)-1)}}]);
 C.side('letters6','Dead Letters: The Ninth Postman',$=>f($,'ci-winnie')&&['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length>1,[{f:'wl-6',at:['river',22,6,'A hut under the bridge, with a mail slot'],who:[['ninth2',24,5,-1.2]],text:'The last one was for a postman. He\'d been carrying it himself for eighteen years.',run:async $=>{await bag($);
   await tell($,`The last one hasn't got a name on it. It's only got a drawing of a bridge.
-   There's a hut under the bridge. It's got a mail slot. There's a gun in it.
+   There's a hut under the bridge, with a mail slot, and a gun in the slot.
    ninth2: We don't want any!
    ninth2: I was one of you! I know how you are! It starts with one! It starts with "Would you mind," and then you're sixty, and you've got no knees!`);
   const a=await choose($,'Nine postmen went out. This is the ninth.',{cap:['Take your hat off. Say, "I\'ve got one I can\'t read the address on."','',{skill:'insight',dc:lv($,13),win:`The gun comes back in, a bit at a time.

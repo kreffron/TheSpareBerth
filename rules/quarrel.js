@@ -19,7 +19,7 @@ export const ROW={
    juno: They've got one less, and there's some poor kid on the washing-up who'll have it stopped out of her wages. I was that kid.
    neve: I was the kid who didn't have a spoon.`,'It\'s quite a nice spoon.',{
   a:['"Take it back."',`She goes. It's a long way, and she takes the stairs hard, so that everybody can hear.
-     juno: Ta. …She'll have put it somewhere clever. They'll be weeks finding it.`,{like:['juno',2],lean:'h1'}],
+     juno: Ta. She'll have put it somewhere clever. They'll be weeks finding it.`,{like:['juno',2],lean:'h1'}],
   b:['"It\'s one spoon, Juno."',`juno: It's always one spoon.
      neve: I'll send them two. When we're rich. I'll put a *note* in.`,{like:['neve',2],lean:'m1'}]}],
 'juno caldis':[`caldis: I tipped the fellow. One does.
@@ -50,7 +50,7 @@ export const ROW={
    cass: …I didn't see the wedge.
    juno: No. You lot never do.`,'He\'s gone red, right up to the hair.',{
   a:['"Look for the wedge, Cass. Every time. Then come and find me."',`cass: Yes, sir.
-     He's got one in his pocket, from then on. You can hear it knocking.`,{like:['juno',2],lean:'d1'}],
+     He has one in his pocket, from then on. You can hear it knocking.`,{like:['juno',2],lean:'d1'}],
   b:['"He was the only one of us who moved, Juno."',`juno: I know he was.
      juno: That's what frightened me, you daft lad. Come here. You've got grease on your ear.`,{like:['cass',2],lean:'m1'}]}],
 'juno moru':[`juno: You've left the hatch open again.
@@ -148,7 +148,7 @@ export const ROW={
      neve: That was *amazing*. You did it to the Captain!`,{like:['neve',2],lean:'d1'}],
   b:['"I like it. I always know who\'s pleased to see me."',`cass: Thank you, sir.
      neve: Oh, now he's going to salute that.
-     He's got his hand halfway up.`,{like:['cass',2],lean:'p1'}]}],
+     He has his hand halfway up.`,{like:['cass',2],lean:'p1'}]}],
 'neve moru':[`moru: You are not eating the crust.
    neve: I'm saving it.
    moru: For what?
@@ -186,7 +186,7 @@ export const ROW={
    caldis: I don't *want* it back.
    moru: No. You are wanting to be a man who is giving away his coat. It is a nice man. But he is standing a long way off.`,'He\'s only got his shirtsleeves. It isn\'t warm.',{
   a:['"She\'s only round the corner."',`He goes. He's back in ten minutes, without the coat, and with some sort of a bun.
-     caldis: Philippa. She's got a sister in the trade. She says that the lining's a disgrace.
+     caldis: Philippa. She has a sister in the trade. She says that the lining's a disgrace.
      moru: You see? *Now* it is a present.`,{like:['moru',2],lean:'p1'}],
   b:['"There are people who\'d sooner not be thanked, Moru."',`moru: Yes. I am worrying about those people.
      caldis: So do I, dear lady. I used to dine with most of them.
