@@ -40,3 +40,6 @@ save(mix(a,R,top=('b34a3a',.9),low=('a08a5c',),skin=(.66,.575,.52)),'p-girl.3')
 a,R=boy();R=only(R,('hair','skin','top','low'))
 save(mix(a,R,top=('8a4a34',.95),low=('3a465c',),hair=('2a2220',.8),skin=(.62,.535,.48)),'p-boy.2')
 save(mix(a,R,top=('2e4a6c',.95),low=('66645e',),hair=('8c4a26',.9)),'p-boy.3')
+# Batch forty, in the meadow on Secunda, all have Neve's hair
+a,R=girl();R=only(R,('brow','hair','top','skin','low'));save(mix(a,R,top=('d8d2c0',.9),low=('4a6a7a',),hair=('7a2f1c',.7),brow=('5a3122',.6)),'p-girl.4')
+a,R=boy();R=only(R,('hair','skin','top','low'));save(mix(a,R,top=('8a7a3c',.95),low=('45504a',),hair=('7a2f1c',.9)),'p-boy.4')
