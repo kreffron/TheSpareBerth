@@ -23,7 +23,7 @@ L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['bagga
      fairw: …Boys. Stand down.`,lose:`It hits the hatboxes, and slides down, and one of the porters treads on it.
      fairw: Assault! You all saw it!`}],
    go:['Walk up, and knock on the hatbox.',`fairw: Right. You were warned.`]});
-  if(!a.ok)await battle($,[['enforcer',29,2,'Porter, paid in jam'],['bulwark',30,5,'Porter with a wardrobe door'],['spotter',31,2,'The Colonel’s Nephew'],['cutthroat',28,6,'Bellboy'],['gunner',31,5,'Head Porter']],{scale:.85,goal:{type:"alarm",who_:"Head Porter",text:"The bellboy’s off to fetch the rest of the staff. Stop him."}},`fairw: And stay out! …Is he breathing? Check that he's breathing. I'm not a monster.
+  if(!a.ok)await battle($,[['enforcer',29,2,'Porter, paid in jam'],['bulwark',30,5,'Porter with a wardrobe door'],['spotter',31,2,'The Colonel’s Nephew'],['cutthroat',28,6,'Bellboy','trooper'],['gunner',31,5,'Head Porter']],{scale:.85,goal:{type:"alarm",who_:"Head Porter",text:"The bellboy’s off to fetch the rest of the staff. Stop him."}},`fairw: And stay out! …Is he breathing? Check that he's breathing. I'm not a monster.
      You've had worse pillows.`);
   await tell($,`She reads it twice, and then she sits down on a trunk.
    fairw: It's from Winifred. It's dated. It's been to four planets.

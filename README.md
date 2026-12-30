@@ -79,7 +79,7 @@ The game shows these from the main menu and rolls them at the end. The list it u
 - Rusted metal (Metal041B, Metal053C and Metal056C) by ambientCG (https://ambientcg.com), CC0. The floors are DiamondPlate005D, 006B, 008C and 009, MetalPlates001, 005 and 009, MetalWalkway010, Concrete042B, Rock029, Ground053 and Ground089 (`tools/floors.py`). `tools/wear.py` turns the rust into `assets/light/wear.webp`.
 - The forest floor is Ground068 by ambientCG, CC0.
 - The hotel, swamp and dock pieces in `assets/hotel.glb` and `assets/wild.glb` are by vinish.dev, CC BY 4.0. Ferns, grasses, rocks and mushrooms are from the Stylized Nature MegaKit by Quaternius, CC0.
-- Voices in `assets/voice/` were made with Kokoro (https://github.com/hexgrad/kokoro), Apache 2.0. `tools/lines.mjs` finds the lines, `tools/speak.py` records them, `tools/pack.py` packs them, and `tools/cast.json` says who sounds like what.
+- The first voices are out of the game until the script is final. They’re kept in `old-voices/`, and were made with Kokoro (https://github.com/hexgrad/kokoro), Apache 2.0. `tools/lines.mjs` finds the lines, `tools/speak.py` records them, `tools/pack.py` packs them, and `tools/cast.json` says who sounds like what.
 - Facility Alert Siren 1 by FiveBrosStopMosYT. The file asks for credit.
 - Modular SciFi MegaKit, Sci-Fi Essentials Kit, Ultimate Space Kit, Universal Animation Library 1 and 2 by Quaternius, CC0.
 - Mines and Caves, and sci-fi container and furniture pieces, by loafbrr, CC0.

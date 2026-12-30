@@ -72,10 +72,6 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[Mixamo, by Adobe](https://www.mixamo.com)**: Playing the guitar, piano, violin and drums, singing, batting and pitching, fishing, leaning, sulking, limping, chatting on a bench, typing, crying, shaking hands, paddling, creeping, taking hold from behind, roaring, leaping, kicking, boxing, ducking, giving orders, getting dizzy, stretching, push-ups, cards, and mending things on the floor.
 - **[The 100STYLE Dataset - Ian Mason](https://ianxmason.github.io/100style)**: How people stand: at ease, hands in pockets, behind the back, on the hips, arms folded, on the phone. CC BY 4.0. Adapted.
 
-## Voices
-
-- **[Kokoro](https://github.com/hexgrad/kokoro)**: An open speech model by hexgrad. Apache License 2.0. No real person was recorded or copied.
-
 ## Food and instruments
 
 - **[Kenney](https://kenney.nl/assets/food-kit)**: Food Kit. CC0.

@@ -4,7 +4,7 @@ import {T} from './tern.js';
 import {battle} from './tern2.js';
 import {COURSES,autoRace} from './race.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-T.cast({donal:['Donal, on the left','donal'],fitz:['Fitz, on the right','fitz'],sten:['Sten, with no shoes on','sten'],goat:['The goat',null],bear:['The bear',null],hanne:['Hanne Rask','hanne'],lund2:['Sergeant Lund','lund2'],tor:['Tor’s knitting',null],bond:['A bond clerk, on his own','bond']});
+T.cast({donal:['Donal, on the left','donal'],fitz:['Fitz, on the right','fitz'],sten:['Sten, with no shoes on','sten'],pack1:['An ice hunter, asleep','icehunter'],pack2:['Another ice hunter','icehunter'],pack3:['A smaller ice hunter','icehunter'],goat:['The goat',null],bear:['The bear',null],hanne:['Hanne Rask','hanne'],lund2:['Sergeant Lund','lund2'],tor:['Tor’s knitting',null],bond:['A bond clerk, on his own','bond']});
 // ---------- the light ----------
 T.side('light','The Left Half and the Right Half','tn-meet1',[
  {f:'li-1',at:['farlight',7,7,'A lighthouse keeper, facing left'],who:[['donal',6,8,-1.2],['fitz',21,8,1.2]],text:'Donal and Fitz have kept Farewell Light for thirty years. They haven\'t spoken for nine of them. Donal would like you to tell Fitz that he\'s a stubborn old goat.'.replace(/'/g,'’'),run:async $=>{await tell($,`There's a line painted down the middle of the lighthouse. It goes across the yard, and over the wood pile, and up the door.
@@ -99,10 +99,23 @@ T.side('batch2','Number Twenty-Two',['tn-strand'],[
    neve: …
    She's put her hand in one. It's the same size as hers.
    neve: There were forty of us. They made us so that we'd not feel the cold. I always thought I'd got a condition.`)}},
- {f:'ba-2',at:['mile',5,14,'A man, sitting on the ice in his shirt'],who:[['sten',4,14,-1]],text:$=>f($,'ba-neve')?'Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears.':'Sten is Number Twenty-Two, of forty. He’s a postman. He says it’s a good job for it.',run:async $=>{await tell($,`A man of about thirty, with red hair, and a mailbag, is eating snow with a spoon.
+ {f:'ba-2',at:['mile',5,14,'A man, sitting on the ice in his shirt'],who:[['sten',4,14,-1],['pack1',3,12,.6],['pack2',5,12,2.2],['pack3',7,13,-2.4]],text:$=>f($,'ba-neve')?'Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears.':'Sten is Number Twenty-Two, of forty. He’s a postman. He says it’s a good job for it.',run:async $=>{await tell($,`A man of about thirty, with red hair, and a mailbag, is eating snow with a spoon. On both sides of him there's a drift, about as long as a boat. The drifts are breathing.
    sten: Sorry. Don't mind me. I know what it looks like. I run a bit hot.
-   He stops, because he's looking at Neve. She has the same freckles.`);
-   if(crew($,'neve')){await tell($,`neve!: Behind the right ear.
+   sten: That's what I tell people. It's the other way about, really. They hunt by the heat, these lads, and I don't give any off. They think I'm a rock. It's quite restful.
+   Three long white heads have come up off the ice. They aren't looking at Sten.`);
+   const with_=crew($,'neve'),a=await choose($,'You can see your own breath. So can they.',{neve:with_&&['Look at Neve.',`neve: …Yeah. All right.
+      She walks out in between them, with her hands in her pockets. Not one of them turns its head. She sits down against the biggest. After a bit she moves its paw, because it's on her foot.
+      Everybody else goes backward, very slowly, for about a hundred yards.
+      Sten's stopped, with the spoon halfway.
+      sten: They didn't look at you.`,{set:'ba-sat',like:['neve',4]}],
+     gloves:['Take off your gloves, still warm, and throw them a long way.','',{skill:'survival',dc:20,win:`They go up like two birds. All three heads go round after them, and then all three of the rest go after the heads. You hear them arguing about it for some time.
+      sten: That's good, that is. I'll remember that. I'll tell the woman at the hulls.`,lose:`They land about ten feet away. It was a good idea. You can't feel your fingers, and now there are three of them on their feet.`,won:'ba-gloves'}],
+     back:['"Nobody run."',`Somebody's boot slips. It's a small sound, and it goes a long way.`]});
+   if(!f($,'ba-sat')&&!f($,'ba-gloves')){await battle($,[['stalker',9,12,'Ice Hunter 1','icehunter'],['stalker',4,10,'Ice Hunter 2','icehunter'],['stalker',9,17,'Ice Hunter 3','icehunter']],{scale:.95},`You wake up in a snowdrift, with a mailbag on top of you. It's the only thing on the Mile that's the same temperature as he is.
+     sten: They'd have come back for you. I told them you were a parcel.`);$.set('ba-shot');await tell($,`It's gone very quiet. Sten puts the spoon away.
+     sten: No, I know. It was you or them. I'd known that one since she'd fit in the bag.`)}
+   if(with_&&!f($,'ba-sat'))await tell($,`He stops, because he's looking at Neve. She has the same freckles.`);
+   if(with_){await tell($,`neve!: Behind the right ear.
      sten: …Twenty-two. You?
      neve: Forty.
      sten: The last one? They told us there'd only been thirty-nine.

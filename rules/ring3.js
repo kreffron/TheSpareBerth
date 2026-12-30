@@ -4,7 +4,7 @@ import {battle} from './tern2.js';
 import {S3} from './ring.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 const after=(w,k,...l)=>w.story.splice(w.story.findIndex(c=>c.f===k)+1,0,...l);export {after};
-S3.cast({mia:['A girl who can count','kid'],grumm:['Mr. Grumm, shoes','walk5'],celli:['Ottilie, with a cello','walk2']});
+S3.cast({mia:['A girl who can count','kc1'],grumm:['Mr. Grumm, shoes','walk5'],celli:['Ottilie, with a cello','walk2']});
 S3.door('residence','dark',25,6,'The dark piece',[1,7],'a3-page',$=>tell($,`At the end of the hall there's a gray door, with a chair against it.`));S3.door('dark','residence',0,7,'Back into the light',[24,6]);
 after(S3,'a3-page',
 {f:'a3-chair',id:'chair',at:['residence',22,7,'A chair, up against a door'],who:[['maren',21,6,1.4]],goal:'Maren\'s stopped in the hall. She\'s looking at a chair.',run:async $=>{

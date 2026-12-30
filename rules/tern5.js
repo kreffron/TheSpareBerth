@@ -3,7 +3,7 @@ import {tell,choose,chat,crew,aboard} from './kit.js';
 import {T} from './tern.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-T.cast({ane:['Ane, from the eastern hulls','ane'],otto:['Otto, from the eastern hulls','otto'],berth:['Bertha',null],siv:['Siv, who left a hat','siv'],jonas:['Jonas, who kept his','jonas'],pell2:['Quartermaster Dunn','dunn'],kid:['A child','nils'],machine:['The machine',null]});
+T.cast({ane:['Ane, from the eastern hulls','ane'],otto:['Otto, from the eastern hulls','otto'],berth:['Bertha',null],siv:['Siv, who left a hat','siv'],jonas:['Jonas, who kept his','jonas'],pell2:['Quartermaster Dunn','dunn'],kid:['A child','kc2'],machine:['The machine',null]});
 const after=(flag,...c)=>{const i=T.story.findIndex(q=>q.f===flag);T.story.splice(i+1,0,...c)};
 // ---------- a bad night, after the count ----------
 after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Larder with your arms full.`],goal:'The wind\'s got up in Skerry. Somebody\'s banging a pan. That means everybody out.',parts:[

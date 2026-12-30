@@ -1,6 +1,9 @@
 // What your crew remember. One line for each small thing you did; they turn up at the table, a few at a time, or when you sit down with somebody.
 export const REM=[
  ['ci-who',`tomas!: "There's a guy, but he's in Denver." I've been saying it all day. I believe that it's the best description of a government I ever heard.`],
+ ['ba-sat',`neve!: I sat down with those ice hunters, out on the Mile. Nobody's ever been *pleased* before that I'm cold.`],
+ ['ba-gloves',`tomas!: You threw your gloves to those animals. I've knitted you another pair. They're not very good. Do throw them, if it comes up.`],
+ ['ba-shot',`cass!: Sten still goes and sits out there, sir. He says that it's a bit less restful.`],
  ['wh-kept',`juno!: Winnie's still got that list. Nine thousand names. She's got it up over her desk, face out.`],
  ['un-honest',`juno!: You told that mayor to say a year, and he's said it. On every platform, himself. He's gone hoarse. Nobody screamed.`],
  ['lo-down',`neve!: I've still got a boot print on my back, from that street. It's a nine and a half.`],
