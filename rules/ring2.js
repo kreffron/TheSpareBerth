@@ -110,7 +110,9 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    ledger!: "So we're shutting ourselves in. It seemed the decent thing.
    ledger!: "This isn't an order. We haven't got any more of those. It's only that a few of us thought somebody ought to know. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
    ledger!: "Chicago. Tuesday."`);
-  await tell($,`It's a small kitchen. For a while, all that you can hear is the tap.
+  await choose($,'Ledger folds it, along the old crease. It\'s a small kitchen, and all that you can hear is the tap.',{again:['"Read me the last bit again."',`ledger!: "We're where we always were. We're on the lake. We'll keep a light on."
+     He doesn't need to look at it.`],when:['"How old is it?"',`maren: Eleven weeks. It came with the ordinary post. It was underneath a seed catalog.`],quiet:['Don\'t say anything.',`Nobody else does, either. Under the table, somebody\'s hand has found somebody else\'s.`]});
+  await tell($,`Una gets up, and turns the tap off.
    juno!: They were dying. They were dying, and they said it was the weather.
    neve!: They could've asked. Why didn't they just —
    tomas!: You don't, though. Do you? You think you'll get it fixed first, and then you'll mention it. I've done it with a boiler.

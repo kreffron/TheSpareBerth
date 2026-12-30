@@ -213,3 +213,11 @@ body:is(.film,.racing) #way,body:has(#talk:not([hidden])) #way,body:has(#sheet:n
 
 /* On a phone held upright the words get the whole width, and the longer ones wait behind the ? */
 @media(max-width:600px){#aim{flex-wrap:wrap;gap:6px}#aimtext{flex:1 1 100%;font-size:15px;line-height:1.28}#aimtext .more{display:none}#aim button{flex:1}#aim #about{flex:0 0 46px}}
+
+/* ---------- the action buttons: one row out, one drawer open ---------- */
+#acts{display:block;overflow:visible;padding-bottom:0}#acts .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#acts .row::-webkit-scrollbar{display:none}#acts .sub{border-left:2px solid var(--cyan);padding-left:8px;margin-top:2px}
+#acts button.drawer{min-width:78px;--b:#7fd4ff88}#acts button.drawer::after{content:'▾';float:right;margin:-17px 0 0 8px;color:#7fd4ff;transition:transform .15s}#acts button.drawer.open{background:var(--edge),#12414c;color:#bdf3ff}#acts button.drawer.open::after{transform:rotate(180deg)}
+@media(min-width:900px){#acts .row{flex-wrap:wrap}#acts button{min-height:48px}}
+@media(max-width:600px){#acts .row:not(.sub){flex-wrap:wrap}#acts .row:not(.sub) button{flex:1 1 22%;min-width:0;min-height:46px;padding:4px 7px;font-size:14px}#acts .row:not(.sub) button small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#acts .row .end{position:static;box-shadow:none;text-align:center}}
+
+.tag.crowd>:not(i){display:none}

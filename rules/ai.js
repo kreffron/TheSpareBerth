@@ -15,7 +15,7 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
       if(t.cond.marked&&t.cond.marked.side===u.side)d+=t.cond.marked===u?3.5*u.markDice:t.cond.marked.pb;if((u.smite||u.rift)&&w.melee)d+=4.5*(u.smite||u.rift)/u.attacks;
       if(u.precision&&(E.cover(s,p,t)===0||u.cond.hidden))d+=3.5*u.precision;
       const e=E.hitChance(s,u,t,w,p)*Math.min(d,t.hp+t.sp)*u.attacks,kill=d>=t.hp+t.sp?2:0;
-      const v=e*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3)-p.d*.01-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
+      const v=e*(t.ward&&s.round<3?.4:t.ward?.7:1)*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3)-p.d*.01-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
     u.moved=w0}
   return b}
 // A guess at what one of them’s going to do next, for the player to look at. It asks the same question they will, from where everybody’s standing now
