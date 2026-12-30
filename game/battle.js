@@ -14,7 +14,7 @@ let s,events=[],me=null,sel={mode:'move'},done=null,busy=false,moves=new Map(),L
 const say=t=>$('ticker').textContent=t,name=u=>u.side==='enemy'&&s.units.filter(v=>v.kind===u.kind).length<2?u.name.replace(/ \d+$/,''):u.name;
 
 // ---------- playback: turn rule events into motion ----------
-const LADY=/-f$|^p-(juno|neve|moru|rusk|sable|serge|una|ragna|oda|solveig|orla|zahra|lund|sefa|holt|voss|wen|pia|varma|tamsin|odile|quist|oriel|thorne|marrable|amal|hadda|lupe|winnie|achterberg|whit|crane|tikk|echo)$/,ouch=(f,how)=>{const u=f.u;if(f.rig==='bot'||f.tin||u.kind==='stalker')return;const g=u.id==='you'?null:sex(u.id);hurt(u.id||u.name,g?g==='f':LADY.test(f.file),how)};
+const LADY=/-f$|^p-(juno|neve|moru|rusk|sable|serge|una|ragna|oda|solveig|orla|zahra|lund|sefa|holt|voss|wen|pia|varma|tamsin|odile|quist|oriel|thorne|marrable|amal|hadda|lupe|winnie|achterberg|whit|tikk|echo)$/,ouch=(f,how)=>{const u=f.u;if(f.rig==='bot'||f.tin||u.kind==='stalker')return;const g=u.id==='you'?null:sex(u.id);hurt(u.id||u.name,g?g==='f':LADY.test(f.file),how)};
 let blow=null; // the last thing that could throw somebody: where it came from and how hard
 // One broken picture must never stop a fight: whatever goes wrong or takes too long is skipped, because the rules have already happened
 const safely=e=>new Promise(r=>{let t=0;const i=setInterval(()=>{if(!document.hidden&&(t+=500)>=14000){clearInterval(i);console.warn('skipped '+e.t);r()}},500);(async()=>act(e))().catch(x=>console.error(x)).then(()=>{clearInterval(i);r()})});
