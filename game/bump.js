@@ -10,6 +10,8 @@ const inside=(q,x,z,g)=>{const dx=x-q.x,dz=z-q.z,c=Math.cos(q.r),n=Math.sin(q.r)
 const shut=(x,z)=>{const c=map[Math.floor(z/TS+H/2)]?.[Math.floor(x/TS+W/2)];return!c||!open(c)},tight=(x,z)=>shut(x+RAD,z)||shut(x-RAD,z)||shut(x,z+RAD)||shut(x,z-RAD)||shut(x+RAD*.7,z+RAD*.7)||shut(x-RAD*.7,z+RAD*.7)||shut(x+RAD*.7,z-RAD*.7)||shut(x-RAD*.7,z-RAD*.7);
 // How many separate pieces a floor is in, leaving out the crumbs
 function pieces(free,w,h,diag,least){const seen=new Uint8Array(w*h),q=new Int32Array(w*h);let n=0;for(let i=0;i<w*h;i++){if(!free[i]||seen[i])continue;let a=0,b=0;q[b++]=i;seen[i]=1;while(a<b){const c=q[a++],x=c%w,y=(c/w)|0;for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){if(!j&&!k||!diag&&j&&k)continue;const X=x+k,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;const d=Y*w+X;if(!free[d]||seen[d]||j&&k&&(!free[y*w+X]||!free[Y*w+x]))continue;seen[d]=1;q[b++]=d}}if(b>=least)n++}return n}
+// A chair that's been pushed in
+export function shift(name,x,z,nx,nz,r){for(const l of[about,raw]){const q=l.find(q=>q.name===name&&Math.abs(q.x-x)+Math.abs(q.z-z)<.01);if(q){q.x=nx;q.z=nz;q.r=r}}}
 export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const w=Math.round(W*TS/CELL),h=Math.round(H*TS/CELL),at=(i,j)=>[(i+.5)*CELL-W*TS/2,(j+.5)*CELL-H*TS/2],free=new Uint8Array(w*h),tiles=new Uint8Array(W*H),mid=(x,y)=>[(x+.5-W/2)*TS,(y+.5-H/2)*TS];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const[x,z]=at(i,j);free[j*w+i]=tight(x,z)?0:1}for(let y=0;y<H;y++)for(let x=0;x<W;x++)tiles[y*W+x]=open(map[y][x])?1:0;
   let n=pieces(free,w,h,false,10),m=pieces(tiles,W,H,true,1);const out=[];
