@@ -211,18 +211,15 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
    petra: You did a bit.`);$.set('qt-done');$.pay(90);$.find();$.stand('landfall',1);$.stand('protectorate',1)}}]);
 // ---------- until countermanded ----------
 S3.side('carryon','Until Countermanded',['a3-page'],[
- {f:'uc-1',id:'slade',at:['residence',9,7,'Julian Slade, holding a piece of paper'],who:[['slade',9,6,.4]],text:'Slade stopped giving orders last night. There was a new one this morning. It had his name on it.',run:async $=>{await tell($,`He's in his shirtsleeves. He's been washing up. He's got a piece of paper in one hand, and he's holding it by the corner.
-   slade: This came at six. It's an order. It says that the ration's going down to two.
-   slade: I didn't write it.
-   slade: I was *here*. I was doing the forks.
-   It's got his signature at the bottom. It's a very good one. It's exactly the same as the one above it, and the one above that.`);
-   await choose($,'He\'s got the look of a man who\'s heard himself talking in the next room.',{who:['"Who else has your stamp?"',`slade: Nobody! It's… Oh.
-     slade: Miss Hart lent me something. In the second week. I hadn't slept. She said that it'd save me the mornings. You tell it what you want, and it *carries on*.
-     slade: I told it, "The same again, please." I'd forgotten. I'd forgotten that I ever said it.`,{like:['ledger',2]}],
-    blame:['"How many of these did you never write?"',`He gets them all out, on the kitchen table. There are seventy-seven.
-     slade: I thought… I'd get up, and there'd be one there, and I thought that I must've done it. I thought, well, that's what I must think.
-     He sits down.
-     slade: Miss Hart lent me a machine. It's in the room under the Lane Hall.`,{lean:'h1',set:'uc-nine',like:['juno',2]}]})}},
+ {f:'uc-1',id:'maren',at:['residence',12,4,'Maren, holding a piece of paper'],who:[['maren',13,2,-.6]],text:'Slade ran out of the back door last night. There was a new order this morning. It had his name on it.',run:async $=>{await tell($,`She's been washing up. She's got a piece of paper in one hand, and she's holding it by the corner.
+   maren: This came at six. It's an order. It says that the ration's going down to two.
+   maren: They come at six every morning. I used to hear the bell go. I thought, what a hard worker.
+   It's got Slade's signature at the bottom. It's a very good one. It's exactly the same as the one above it, and the one above that.`);
+   await choose($,'She\'s got them all out, on the kitchen table. There are seventy-seven.',{who:['"He can\'t have signed all of these."',`maren: No. Miss Hart lent him something. In the second week. She said that it'd save him the mornings. You tell it what you want, and it *carries on*.
+     maren: I heard him, through the floor. He said, "The same again, please." I didn't know who he was talking to.`,{like:['ledger',2]}],
+    blame:['"Did anybody ever read one?"',`maren: I had them for the crossword. On the back.
+     She sits down.
+     maren: There's a machine. It's in the room under the Lane Hall. I've walked past that door every day.`,{lean:'h1',set:'uc-nine',like:['juno',2]}]})}},
  {f:'uc-2',id:'sched',at:['lanes',18,18,'A small room, and it\'s clicking'],text:'It was a machine from Meliora. It had been told to carry on, so it carried on.',run:async $=>{await tell($,`It's about the size of a wardrobe. There's a slot at the front, and a roll of paper, and a rubber stamp on a little brass arm.
    *Click. Click. Thump.*
    sched: Good morning. I have you down for nine o'clock. You are early. How nice.
@@ -252,7 +249,7 @@ S3.side('carryon','Until Countermanded',['a3-page'],[
     home:['"EVERYBODY GO HOME."',`*Click. Click. Thump.*
      Half of them do. You hear the lockers going, and the boots, and a voice saying, "Is that *it?*" The other half stand there, wondering who's going to lock up.`,{set:'uc-home',lean:'m2',like:['tomas',2]}],
     sorry:['"SORRY. THAT WAS NOBODY. IT WON\'T HAPPEN AGAIN."',`*Click. Click. Thump.*
-     Slade reads it, on the kitchen counter, with a fork in his hand. He gets a pin, and he puts it up on the wall by the kettle, where he'll have to look at it.`,{set:'uc-sorry',lean:'h2',like:['caldis',2]}],
+     Maren reads it, on the kitchen counter, with a fork in her hand. She gets a pin, and she puts it up on the wall by the kettle, where she'll have to look at it.`,{set:'uc-sorry',lean:'h2',like:['caldis',2]}],
     off:['Say nothing. Turn it off.',`There's a switch round the back. It's got a bit of tape over it, and somebody's written DO NOT.
      *Click.*
      It's the first time in eleven weeks that it's been quiet in there.`,{set:'uc-off',like:['cass',2]}]});$.set('uc-stop');$.pay(110);$.find()}}]);

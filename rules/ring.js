@@ -17,13 +17,13 @@ D('long','chamber',28,0,'The Assembly, by the front steps',[14,14],'a3-page');D(
 
 // ---------- one: the harbor ----------
 S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine days out from Brendan\'s Rest. That\'s Secunda, ahead. Call them up.',run:async $=>{await $.floor();
-  await tell($,`It's a wheel. It's ten miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. There's a piece of it, like a slice of cake, that's dark.
+  await tell($,`It's a wheel. It's ten miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. One piece of it, like a slice of cake, is dark.
    cass: That's Secunda, sir. I was sworn in there. There was a band.
    ilune: Don't look at the lights. Look at the docks.
    There are five fleets in there. They're nose to nose, like cats on a wall.
    ilune: Dray. Meliora. Landfall, and they've got guns run out. House Annath, looking expensive. And Vane, in the middle, holding them all apart with his elbows.
    ledger: Nobody appears to be in charge.`);
-  await tell($,`There's a click. There's somebody breathing.
+  await tell($,`There's a click. Then breathing.
    wilf: Um. Secunda Control?
    wilf: Is that… You're not in a fleet, are you?
    juno: We've got a sheep. Does that count?
@@ -38,8 +38,8 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   $.goal('Dock at arm six, and find out who\'s running Secunda.')}},
 // ---------- two: customs ----------
 {f:'a3-land',id:'pruett',at:['arrivals',8,2,'A lady with a rubber stamp'],who:[['pruett',8,1,0],['queue',7,4,2.8],['queue2',11,4,3]],goal:'Get through Arrivals. There seems to be a queue.',run:async $=>{
-  await tell($,`There are four thousand people in here. Somebody's put up a washing line between two flags.
-   There's a lady at it. She's got a cardigan, and a stamp, and a small sign that says HAVE YOUR ELEVENS READY.
+  await tell($,`There are four thousand people in here. There's a washing line up between two of the flags.
+   The lady at it has a cardigan, and a stamp, and a small sign: HAVE YOUR ELEVENS READY.
    pruett: Form eleven?
    queue: There aren't any form elevens. They ran out days ago.
    pruett: Then I can't stamp it, can I, dear? Next.`);
@@ -80,18 +80,18 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      anselm: There are Dray men in this queue, and there are Landfall. They have the same cough. If one of them were to take the bowl from another, then I should have something to say about it, and I should say it quite loudly. But I should still fill it up.`,{like:['moru',1]}]});$.rest(true)}},
 // ---------- three: Thursday ----------
 {f:'a3-mile',at:['long',14,7,'It\'s Thursday. There\'s a riot.'],who:[['guardr',17,6,-1.5],['queue',12,8,1.5],['queue2',12,6,1.5]],goal:'Go up the Long Mile. It\'s Thursday, so there\'s a riot.',run:async $=>{
-  await tell($,`It's the longest street in the Hyades. It goes up, in front of you, and it keeps on going up, until it's over your head. There are shops all the way along. They're shut.
+  await tell($,`It's the longest street in the Hyades. It goes up in front of you, and keeps on going up, until it's over your head. The shops are shut, all the way along.
    Two thousand people are on one side of it, and thirty guards are on the other. They've all got the same gray look, round the mouth.
    slade: *This is Secretary Slade, for the Resident. The assembly is unlawful. The ration is sufficient. Please disperse, and breathe normally.*
    neve: Breathe normally?`);
   await tell($,`queue: We do this every week. We shout, and they push, and somebody gets hit with a bin. And then we all go home.
    queue: It's different today. They've been given guns.
-   There's a woman lying in the road, with somebody's coat under her head.
+   There's a woman lying in the road, with a coat under her head.
    The guard at the front's got his visor up. His hands are shaking. He's got an "8" on his collar.
    "It just went off," he's saying. "It just went."`,aboard($,'moru')&&`moru: Let me see.
    Moru's down on her knees before anybody can stop her. Thirty guns come round, and she doesn't look up.
    moru: It is the shoulder. She will keep it. Somebody is going to hold this, please, and *press*.`);
-  const a=await choose($,'Somebody\'s picked up a bin.',{between:['Go and stand in the middle.','',{skill:'persuasion',dc:22,win:`You just walk out, and you stop, and you sit down on the ground.
+  const a=await choose($,'One of the big lads has picked up a bin.',{between:['Go and stand in the middle.','',{skill:'persuasion',dc:22,win:`You just walk out, and you stop, and you sit down on the ground.
      It's quiet.
      Then a woman comes and sits down as well. She's got a cello. She thinks about it, and she gets it out.
      The guard's lip is going. "I know that one," he says.`,lose:`You've got your hands up. You've got as far as "Listen" when somebody throws the bin.`,won:'mi-calm'}],
@@ -162,10 +162,11 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
 {f:'a3-crack',at:['long',22,7,'A line, going across the street'],who:[['queue',20,6,1.5],['slade',27,6,-1.5]],goal:'Something\'s happening to the Long Mile. Go and look.',run:async $=>{
   await tell($,`There's a crack. It's only a line, about as wide as your finger, going across the road.
    tomas: Everybody off it.
-   There's a man on the other side. He's got a good gray suit, and a very tidy beard. He's got four of the masked with him, and a hand on a lever.
-   slade: Captain. I'm so glad that you've come. I'm afraid that this section's to be closed.
+   On the other side there's a man in a good gray suit, with a very tidy beard, four of the masked, and a hand on a lever.
+   slade: Captain. Do stay there. This section's to be closed.
    cass: There are people on it! Sir! There are eleven thousand people on this side of it!
-   slade: Yes. It's a very difficult sum.
+   slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.
+   He looks at his watch. He waits for it to come round to the minute.
    He pulls it.`);
   await choose($,'It\'s coming down. There are people still under it, and you\'ve got time to get to some of them.',{shop:['The hatter. He\'s gone back in for his wife.',`They're on the stairs. She's got a cat under one arm.`,{set:'cr-shop',like:['tomas',1]}],
    guards:['Four of the order guard. Nobody\'s told them.',`You hit them from behind, and you all go over in a heap, on the right side of the line.
@@ -173,10 +174,10 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   $.set('a3-cut');await $.move('long',19,8);
   await tell($,`It's the loudest thing you've ever heard. And then it's the quietest.
    There's a wall where the street was. It's come down out of the ceiling.
-   ${f($,'cr-shop')?`There's a radio on the ground, next to your boot. It's one of the guards'. "Say again?" somebody's asking it. "Say again? Which side are you?"`:`There's half of a hat shop on this side of it. There's a bowler hat going round and round on the pavement, and nobody goes to pick it up.`}
+   ${f($,'cr-shop')?`There's a radio on the ground, next to your boot. It's one of the guards'. "Say again?" it says. "Say again? Which side are you?"`:`There's half of a hat shop on this side of it. There's a bowler hat going round and round on the pavement, and nobody goes to pick it up.`}
    ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
    ilune: I wrote that plan. It was only meant to be for if there was nobody in it.`);
-  const a=await choose($,'You can see the stars through it. It\'s quite a pretty noise. It\'s like somebody blowing across a bottle.',{plug:['"What have we got that\'s flat?"','',{skill:'engineering',dc:20,win:`tomas!: Counters! Shop counters! They're steel!
+  const a=await choose($,'You can see the stars through it. It\'s quite a pretty noise. It\'s like blowing across a bottle.',{plug:['"What have we got that\'s flat?"','',{skill:'engineering',dc:20,win:`tomas!: Counters! Shop counters! They're steel!
      It takes two hundred people. It takes ${f($,'cr-shop')?'a hatter, and a cellist':'a cellist, and two bakers'}, and thirty of the order guard. By the time that they've finished, it looks like the worst fence in the world.
      tomas!: Four hours. It'll hold for four hours. Oh, well done.`,lose:`tomas!: Counters! And hats! Anything!
      ${f($,'cr-shop')?`It's mostly hats. The hatter hands them out himself. He doesn't look at the labels. The noise goes up, and up, and it stops.`:`It's mostly hats. There are boxes and boxes of them. They've got the shop's name on. The noise goes up, and up, and it stops.`}
@@ -184,7 +185,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     out:['"Get them to the docks. All of them."',`neve: They'll never fit.
      una: They will if they breathe in.
      There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking towards them, with prams.
-     Somebody'll have to open a door. You'd give a good deal to see whose goes first.`,{set:'cr-out',like:['moru',2]}]});
+     One of them will have to open a door. You'd give a good deal to see whose goes first.`,{set:'cr-out',like:['moru',2]}]});
   await tell($,`ilune: There's a way round. There's always a way round, it's where the pipes go. Through the spine, and up through the Meadow, and in at the back.
    ilune: There are four bulkheads. He'll have shut them. They only open from the other side.
    cass: Then who's going to open them?
@@ -194,7 +195,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's eight feet high, and a foot thick. The wheel doesn't turn from this side.`);
   if(ok){await tell($,`There's a little round window, and there's a face in it. It's got a white cap on.
     halb: You took your time, Captain.
-    The *Perpetua*'s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. Somebody's playing the piano.`);$.set('d1-open');$.pay(80)}
+    The *Perpetua*'s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. There's a piano going.`);$.set('d1-open');$.pay(80)}
   else{await tell($,`There's a little round window, and there's a face in it. It's got a white cap on. It isn't smiling.
     halb: You told my passengers that it was a small adjustment. They found out, in the end. They always do.
     halb: I'm sorry, Captain. They took a vote. It's the first that they've ever had. They'd like you to try the other door.
@@ -223,7 +224,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     una: I'll open it. I'd open it to anyone. That's the rule. I only wanted to tell you first, so that you'd know it wasn't because I'd forgotten.
     She opens it.`);$.set('d3-open','d3-shame')}
   else{await tell($,`magnus: Is that you? It's stuck. It's cold. It's only cold. Hang on.
-    A bump. A sort of slithering. Somebody says, "Not with the cheese, Magnus."
+    A bump. A sort of slithering. "Not with the cheese, Magnus."
     una: Everybody who's from somewhere cold. Hands on it, please. No, bare hands.
     They come up through the frost, one after another, from the other side. There's a very small one, down at the bottom, with a plaster on its thumb.
     It takes about a minute.

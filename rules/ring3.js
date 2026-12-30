@@ -24,7 +24,7 @@ after(S3,'a3-page',
 {f:'a3-dark',goal:'Get the lights back on. There are three breakers, and it\'s very dark, and you aren\'t alone.',need:3,parts:[
   {f:'dk-a',at:['dark',7,3,'The first breaker, in a hat shop'],run:async $=>{await $.ui.fx?.('echo','hush');await tell($,`Your lamp makes a small room, and the small room moves when you do.
      It's a street. It's got trees in tubs, and they've all died standing up. The shops still have their signs out. OPEN, says the hat shop.
-     There are heads in the window. You count them, and there are nine.`);
+     There are heads in the window. Nine of them.`);
      await choose($,'The breaker\'s at the back. You\'ll have to walk past them.',{count:['Count them again on the way out.',`Eight.
        neve: I hate this.`,{like:['neve',1]}],
       no:['Don\'t count them.',`You pull the switch. One lamp comes on, a long way down the street. It's yellow, and it's no bigger than a star.
@@ -39,8 +39,8 @@ after(S3,'a3-page',
        mc: Please. We're still in here.
        mc: Cold.
        It isn't anyone's voice, that one. You don't think it's used it before.`,{set:'dk-talk',like:['moru',3]}]})}},
-  {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`There are little coats, on little pegs. It's gone eleven weeks, and somebody's drawn on the wall, in chalk. There's a row of lines, in fives.
-     You can hear children, down there. They're singing. It's quiet, and it's a bit flat.
+  {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`There are little coats, on little pegs. There's chalk on the wall, too: a long row of lines, in fives.
+     There are children singing, down there. It's quiet, and a bit flat.
      juno: That's them. That isn't us. That's not anybody that we know. That's really —
      neve: How do you know?
      juno: They've got the words wrong. It never gets the words wrong.`);
@@ -50,7 +50,7 @@ after(S3,'a3-page',
      mia: …Miss! They got it right! They had to think about it!`);$.set('dk-kids')}}],
   run:async $=>{$.set('a3-dark');await $.move('dark',9,7);await tell($,`They come on one after another, all the way up the street, very fast.`)}},
 {f:'a3-voices',id:'voices',at:['dark',15,7,'All of them, standing very politely in the road'],who:[['twelve',19,6,-1.5],['mj',21,8,-1.5],['mt',11,8,1.5],['mn',8,6,1.4],['my',22,5,-1.4],['mc',13,3,.2]],goal:'The lights are on. You wish they weren\'t.',run:async $=>{
-  await tell($,`They're standing in the street. They've got too many places to bend. There's one in a hat.
+  await tell($,`They're standing in the street, with too many places to bend. One's in a hat.
    They've just got their heads on one side.
    mj: Stay where I can hear you.
    mn: Seal it. Seal it. Seal it.
@@ -120,9 +120,9 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
   await tell($,`Mrs. Pruett's got up on her counter.
    pruett: Excuse me. Excuse me. Would whoever's next like to come forward, please?
    They're all looking at the ramps.
-   And then somebody lets go of somebody's hand. It's the girl from the school. She walks out across the empty bit in the middle. She stops at the first gun.
+   And then the girl from the school lets go of her mother's hand. She walks out across the empty bit in the middle. She stops at the first gun.
    mia: Are you full?`);
-  const a=await choose($,'You can hear the plaster falling. Four captains have all looked at their boots.',{go:['Go and stand behind her.',`You just go and stand there. So does Juno. So does a man with a bath.
+  const a=await choose($,'Four captains have all looked at their boots.',{go:['Go and stand behind her.',`You just go and stand there. So does Juno. So does a man with a bath.
      halb: …No.
      halb: No, sweetheart. We've six hundred beds, and a pianist.
      halb: DOWN RAMP!`,{set:'gu-stand',like:['juno',3]}],
@@ -133,7 +133,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
     shame:['"Which one of you wants to be the last?"',`caldis: I've attended a number of balls. It's always the same. Nobody wants to be first. But I've seen men break their ankles so as not to be last.
      Three ramps come down at once. One of them lands on Voll's foot.`,{set:'gu-shame',like:['caldis',3]}]});
   await tell($,`
-   They go up the Company's ramp, and they go up Landfall's. There's a boy with somebody else's boots on, and he's got a birdcage in each hand.
+   They go up the Company's ramp, and they go up Landfall's. There's a boy with his father's boots on, and he's got a birdcage in each hand.
    drayman: There's children in my cabin. There's jam.
    juno: You all right?
    drayman: Do you know how long it is since anybody asked me for a plate?
@@ -182,13 +182,13 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
      She's underlined it twice.`,{set:'lb-num',like:['ledger',2]}]})}},
  {f:'lb-voll',at:['chamber',14,12,'Captain Voll, on his own, in four hundred seats'],who:[['voll',14,13,3.1]],run:async $=>{await tell($,`voll: She'd have been twenty-two. Freya. She did the lamps, on Corrigan. She rang up, and she said they'd been told to conserve. And then she didn't ring up.
    voll: You want to know what's wrong with mine? *Nothing's* wrong with it. Nobody can let you down, if you never asked them for anything.
-   He's got his hand on the back of the next seat. He's patting it.`);await choose($,'You can hear them opening the doors, downstairs.',{sit:['Sit in the row behind him. Don\'t say anything.',`He goes on patting it. After a bit, he stops.
+   He's got his hand on the back of the next seat. He's patting it.`);await choose($,'Downstairs, they\'re opening the doors.',{sit:['Sit in the row behind him. Don\'t say anything.',`He goes on patting it. After a bit, he stops.
      voll: It's a terrible way to live. I wouldn't wish it on a dog.`,{set:'lb-voll2',like:['neve',3]}],name:['"There\'s a lady called Marit. She\'s got a bell with all of their names on it."',`voll: Has it got an F?
      It has. You remember it. It's the hundred and fortieth. It's got a very nice tone.`,{if:f($,'mr-name'),set:'lb-voll2',like:['neve',4]}]})}}],
  run:async $=>{await tell($,`Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`)}});
 // ---------- have you got room? ----------
 after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who isn\'t in any of the queues'],who:[['frankie',6,8,1.5]],goal:'They\'ve nearly all gone aboard. There\'s one person left, standing by your own ramp.',run:async $=>{const o=$.S.hero.origin;
-  await tell($,`There's somebody on the dock with a kitbag, reading the name on the side of your ship.
+  await tell($,`There's a man on the dock with a kitbag, reading the name on the side of your ship.
    frankie: The *Spare Berth*. You've got a nerve.
    You've had seven years to think of what to say. None of it's there.
    frankie: I wasn't going to ask. I only came down to see if it was true.`,

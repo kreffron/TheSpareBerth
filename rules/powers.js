@@ -17,7 +17,7 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
    oyel: Mr. Reyhani. Your governor has held for twenty-six years. I never wrote to say so. I ought to have written.
    tomas: Captain, this is Mr. Oyelaran. That's… It's his name on the door.`);
   await tell($,f($,'pp-tell')?`oyel: I heard you tell them, from the back stairs. It was very well said. Four thousand people, and nobody ran. But they've all got cousins, Captain, and I've shut the radio room. It opens again at eight.
-   oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.`:f($,'pp-cover')?`oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.`:`oyel: Mr. Marsh will have told you. The lanes are being shut from the far end. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
+   oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.`:f($,'pp-cover')?`oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.`:`oyel: Mr. Marsh will have told you. The lanes aren't failing. They're being shut. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
    `oyel: There are thirty-one ships in the lanes tonight. I know them all to speak to. In nine days there'll be none, and nobody will have run. But if everybody hears it tomorrow, then everybody will go tomorrow.
    neve: So you want us to lie for you.
    oyel: I want you to be late. It isn't the same. I've built a company on the difference.`);
@@ -133,7 +133,7 @@ B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, wh
   await tell($,`juno: Six hundred. I'm sorry. But it's six hundred. That's not even —
    cass: She asks the time, ma'am.
    juno: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
-   neve: You don't know that. You don't know she's got tomorrow. What happens to a shut lane, when Earth's finished shutting them?
+   neve: You don't know that. You don't know she's got tomorrow. What happens to a shut lane, when they've finished shutting them?
    Nobody answers. They've all looked round at Tomas.
    tomas: …It stops. I think it'd just stop.`);
   await tell($,`caldis: May I be vulgar? Why does it take a key?

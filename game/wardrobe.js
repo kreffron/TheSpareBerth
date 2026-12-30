@@ -39,7 +39,7 @@ export const NAMED={
  yusuf:P('m','man',5,'short','black','shirt:e8e4d8 jacket:6a5a3c:weave trousers:4a4438 shoes:2c241c',{beard:true}),
  jude:P('m','man',3,'parted','brown','shirt:6a7a5a:plaid trousers:4a4a4c boots:33281e',{shape:slim}),
  serel:P('f','woman',6,'long','white','shirt:4a3a7a longskirt:4a3a7a scarf:d8c070 belt:d8c070 shoes:241c30',{size:1.05,shape:slim}),
- slade:P('m','man',2,'parted','gray','shirt:e8ecf0 jacket:3a4048 trousers:3a4048 shoes:141418',{shape:{sw:.9}}),
+ slade:P('m','man',2,'parted','gray','shirt:e8ecf0 jacket:59626c:pin trousers:59626c:pin shoes:141418',{beard:true,shape:{sw:.9}}),
  teach:P('f','woman',5,'long','black','shirt:c8a048:knit skirt:5a4a3a:plaid leggings:2c2830 boots:4a3224'),
  // ---- Tern
  gudrun:P('f','woman',1,'buns','fair','shirt:4a6a8a:knit longskirt:5a4a42:weave apron:d8d0c0 boots:3a2a20',{shape:stout}),

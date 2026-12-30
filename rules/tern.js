@@ -74,7 +74,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
    cass: Six hundred people for ninety days. It isn't ours. It's for if something happens.`);
   const a=await choose($,'Three minutes. He\'s looking at the board, and then at the twelve hooks.',{stand:['"Then it isn\'t theirs either. Where do you want us?"',`He stands up a bit straighter.
      cass: The tank door, sir. By the lockers. If you'd be so kind.`,{like:['cass',1]}],
-    call:['Take the microphone. "*Marigold*, this is the Duty Officer. All twelve of us."','',{skill:'deception',dc:18,lever:'cass-kind',win:`There's a burst of static. Somebody says, "They said there'd be one."
+    call:['Take the microphone. "*Marigold*, this is the Duty Officer. All twelve of us."','',{skill:'deception',dc:18,lever:'cass-kind',win:`There's a burst of static, and then a woman's voice. "They said there'd be one."
       Two of the four boarding lines go slack. They're having an argument about it.`,lose:`A laugh. "We know your voice, son. My cousin used to be your cook."`,won:'mar-fewer'}],
     ask:['"*Marigold*. Nobody\'s refused air. How many are you, and what do you need?"','',{skill:'persuasion',dc:19,win:`A long silence.
       freight: …Twenty-three. We've four days. We were going to ask. And then we thought, well. Nobody gives you anything.
@@ -113,7 +113,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   await tell($,`He stops, and goes back, and hangs his cap on the first hook.
    cass: So that it's not empty, sir.`);
   $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a plant?
-   It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down, and which goat bites. Somebody else minds the ship for this one.');await $.move('post',7,10)}},
+   It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down, and which goat bites. The ship can mind itself for this one.');await $.move('post',7,10)}},
 // ---------- two: nobody in Skerry needs anything ----------
 {f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has a part of the letter.',run:async $=>{
   await tell($,`The cold's got a smell. There are ships here, dozens of them, and they're all frozen in up to the windows, and nobody's dug them out in forty years.
@@ -127,7 +127,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
     need:['"Is there anything you need down here? We\'ve room aboard."',`It's as if you'd said something filthy.
      ragna: Need? We don't need anything. We've got too much. I was just saying to Harald. I said, "We've got far too much, Harald, I don't know where to put it." Need.
      cass: Nobody asks here, sir. You just say you've got too much. And then the other person helps you out with it.`,{set:'tn-rude'}]});
-  await tell($,`It's a very small slice. She cuts it with enormous care. It tastes of seaweed, and salt, and somebody's grandmother.
+  await tell($,`It's a very small slice. She cuts it with enormous care. It tastes of seaweed, and salt, and a very old kitchen.
    ragna: Good?
    juno: It's… I've never had anything like it.
    ragna: There you are. Plenty more. Harald's sick of it.
@@ -139,7 +139,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   const b=await choose($,'The one with the clipboard\'s reading out a name. It\'s Harald\'s.',{juno:['Look at Juno.',`juno: Can I see that? The paper. I used to have one like it.
      She reads all of it. Then she folds it up very small, and gives it back to him, and smiles.
      juno: That's lapsed. You want to be off this dock. I'll give you a count of ten.`,{if:crew($,'juno'),like:['juno',1],set:'tn-count'}],
-    pay:['Pay it. (120 marks)',`He counts it twice. He looks at you as if you'd done something to him.
+    pay:['Pay it. (120 marks)',`He goes through it coin by coin. He looks at you as if you'd done something to him.
      ragna: You'd no right to do that.
      ragna: …Harald had put too much by for them anyway. It was in the way. I'll have him bring it round to you. In about thirty years.`,{if:($.S.money||0)>=120,set:'tn-paid',like:['cass',1]}],
     law:['"Tern\'s left the Protectorate. Whose court is that from?"','',{skill:'lore',dc:19,win:`He opens his mouth. He looks at the letterhead.
@@ -149,14 +149,14 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   if(!f($,'tn-law')&&b.id!=='pay')for(;;){const w=await $.fight([['enforcer',18,6,'Bailiff Sergeant'],['trooper',20,5,'Bailiff 1'],['trooper',20,8,'Bailiff 2'],['burner',22,6,'Bailiff with a torch'],['spotter',23,9,'Bailiff’s Lookout']],{scale:.86,goal:{type:"stop",text:"He’s got the box under his arm, and he’s off down the hill with it. Stop him."}});if(w)break;await tell($,`ragna: Up you get. They've had the stove. We've another one. We've plenty.
     There isn't another one. She's burning a chair. The bond men have stopped to argue about how to carry it.`);$.rest(true)}
   else await tell($,`The bond men go. They go slowly, so as to look as though it was their idea.`);
-  await tell($,`ragna: I'd too many visitors anyway. Go on up. The Speaker's at the Keel, but there's no meeting until after supper. You'll have to have supper first.
-   ragna: Look for a lamp in the window. That means there's food and to spare, and come in. That's the rule. That's the only rule.
+  await tell($,`ragna: I'd too many visitors anyway. Go on up, you're letting the heat out. The Speaker's at the Keel, and she'll not see you hungry, so you've supper to get through first. Don't argue.
+   ragna: Lamp in the window means food and to spare. You go in. You sit down. You don't say "Oh, I couldn't." That's the only rule we've got.
    cass: She means that, sir. It's from the first winter. If you've got enough, you put your lamp in the window. It's what it's for.`)}},
 {f:'tn-houses',goal:'Skerry\'s houses are lit up like a birthday. A lamp in the window means "plenty here, come in". Try three.',need:3,parts:[
   {f:'ho-a',at:['skerry',9,7,'A blue hull, with a lamp in the window'],who:[['gudrun',10,6,-1.5]],run:async $=>{await tell($,`There are five of them. They all stand up when you come in, and there are five chairs, so then they all stay standing.
      gudrun: Sit, sit! You're doing us a kindness. We can't get through it.
      The soup’s very hot, and very clear. You can see the bottom of the bowl.
-     gudrun: The children have eaten.
+     gudrun: The children have eaten! They’ve eaten ever so well!
      The children look at her.`);
     await choose($,'There are seven bowls on the shelf. There\'s dust in four of them.',{eat:['Eat it slowly. "It\'s the best I\'ve had in a month."',`gudrun: It's the salt.
       She's so pleased that she has to go and do something to the stove.`,{like:['cass',1]}],
@@ -235,17 +235,17 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   {f:'st-b',at:['larder',3,5,'Flour, in sacks'],run:async $=>tell($,`The top barrel's flour. The rest are heavy, and they don't give. You put your knife in.
     juno: Sand.
     cass: There isn't any sand on Tern, sir. He'd have had to import it.`)},
-  {f:'st-c',at:['larder',18,6,'A shelf of cheeses'],run:async $=>tell($,`The cheeses are round, and yellow, and waxed. They're wood. Somebody's carved them. They've carved the little holes.
+  {f:'st-c',at:['larder',18,6,'A shelf of cheeses'],run:async $=>tell($,`The cheeses are round, and yellow, and waxed. They're wood. Even the little holes have been carved.
     ledger: This one is signed.
     It says M. BLY, on the bottom, very small.`)}],
   who:[['magnus',9,8,.5,'larder']],run:async $=>{await tell($,`magnus: You've found the cheeses.
     He's sitting on a keg with a lantern between his feet.
-    magnus: I was a carpenter. It was only going to be the one. There was a gap, and I thought, well, it'll upset people.
-    magnus: Nineteen days. If we're careful. We've been careful since October. There's six hundred and eleven of us.`);
+    magnus: I was a joiner. You see a gap, you fill it. It was only going to be the one.
+    magnus: Nineteen days, and that's planed right down. We've been careful since October. There's six hundred and eleven of us.`);
     await tell($,`magnus: You mustn't tell them. Do you know what they'd do? They'd stop eating. All the old ones. So that there'd be more. They'd just say they weren't hungry.
      cass: Mr. Bly. I had two helpings on Sunday.`);
     const a=await choose($,'He\'s taken his hat off. He\'s wringing it out, and there\'s nothing in it.',{tell:['"They ought to know. It\'s theirs."',`magnus: I know it is.
-      magnus: They came out ever so well. That's what's so awful. I was proud of them.
+      magnus: It's a lovely bit of pine. That's what's so awful. I did three coats on the rind.
       "I'll do it," he says. "I'd sooner that it was me."`,{set:'tn-told',like:['cass',1]}],
       keep:['"I\'ll keep it. For now. While we find out why."',`magnus: Thank you. Oh, thank you.
       juno: I hope you know what you're doing.`,{set:'tn-kept'}],

@@ -26,7 +26,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
 {f:'tn-dive',goal:'Under the ice. Find out where the warm water\'s stopped, and what\'s down here with a light on.',parts:[
   {f:'sb-pipe',at:['seabed',12,9,'The mouth of a great pipe'],run:async $=>tell($,`The vent's as high as a house. It ought to be roaring. There's a trickle, and you put your glove in it, and it's hardly warmer than the rest.
     tomas: That's a tenth. That's a tenth of what it's for. There's nothing wrong with the pipe. Somebody's not sending anything down it.`)},
-  {f:'sb-net',at:['seabed',22,12,'A net, a mile long'],run:async $=>tell($,`There's a net, very fine, going off into the green on both sides. It's full. They're all quite still, and they're all the same silver.
+  {f:'sb-net',at:['seabed',22,12,'A net, a mile long'],run:async $=>tell($,`A net, very fine, goes off into the green on both sides. It's full. They hang there, quite still, all the same silver.
     There's a tag on it. RECOVERY OF ASSETS IN LIEU.
     juno: They took the fish. They sent a machine down to take the fish.
     cass: You can't do that. You can't… There's children up there. There's a baby.`)},
@@ -70,20 +70,20 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
 {f:'tn-mile',goal:'Follow the sledge tracks out over the White Mile.',parts:[
   {f:'mi-a',at:['mile',8,8,'Sledge tracks, deep ones'],run:async $=>tell($,`Two runners, a hand deep, going east. And there's another set beside them, going the same way. They're small, and they drag a bit on the left.
     cass: That's Eskil. That's old Eskil, he's got a hip. He's eighty-one. What's he doing out here?`)},
-  {f:'mi-b',at:['mile',22,4,'A fishing hole, with a chair by it'],run:async $=>{await tell($,`It's a kitchen chair. There's a fish on the ice. It's about as long as your hand. It's frozen.
+  {f:'mi-b',at:['mile',22,4,'A fishing hole, with a chair by it'],run:async $=>{await tell($,`A kitchen chair. A fish on the ice, about as long as your hand, frozen.
     "For the twelve at Solveig's. Gone to try farther out. E."
     cass: He's gone to get another one, sir.`);$.set('mi-fish')}},
   {f:'mi-c',at:['mile',29,11,'A scarf, frozen to a sledge'],run:async $=>tell($,`The wind's getting up. You can't see Skerry anymore.
     ledger: It is thirty-one below. A man of eighty-one, of ordinary build, has about two hours. He has been gone for ${f($,'tn-fork-sea')?'seven':'three'}.
     cass: He'll have sat down somewhere, sir. He knows not to walk about in it.`)}],run:async $=>{
-  await tell($,`And then it's all white, and it's all noise, and you're holding on to somebody's belt.`);
+  await tell($,`And then it's all white, and it's all noise, and you're holding on to the belt in front.`);
   const a=await choose($,'You could walk past him at an arm\'s length and never know.',{lamp:['Stop. Put all your lamps in one place, up high. Let *him* find *you*.',`cass: A lamp in the window! Sir, that's… Yes. Yes, sir!
      He stands there with it held up over his head, in the wind, with his arms shaking, for forty minutes. He doesn't ask to be relieved.`,{like:['cass',2],set:'mi-lamp'}],
     track:['Follow the bad hip.','',{skill:'survival',dc:19,win:`There's a scrape, about as long as a finger, and then another one after it.`,lose:`You find a scrape. It's yours. You've been round in a circle, and it's cost you an hour, and you can't feel your left hand.`,won:'mi-track'}],
     clarinet:['"Cass. Did you bring the clarinet?"',`He looks as if he'd rather that you'd hit him.
      It's the most dreadful noise. It goes out over the ice like a goose that's had bad news. He plays it again, and again. And away off to the left, quite cross, somebody starts to sing it properly.`,{if:crew($,'cass'),set:'mi-song',like:['cass',2]}]});
-  await tell($,`He's sitting against a wall of ice with his hood up. He's got a line down a crack. There's something standing over him.
-   It's as big as a barn. It was a snowplow, once. It's got one headlamp, and somebody's painted eyes on it, a very long time ago. It's trying to clear him off the road.
+  await tell($,`He's sitting against a wall of ice with his hood up and a line down a crack. Something's standing over him.
+   It was a snowplow, once, as big as a barn, with one headlamp and a pair of painted eyes. It's trying to clear him off the road.
    eskil: Shoo! Shoo! I'm fishing!`);
   await battle($,[['walker',26,7,'The Old Plow'],['stalker',30,5,'Grit Spreader 1'],['stalker',31,11,'Grit Spreader 2'],['drone',28,3,'Marker Drone']],{scale:.95,goal:{type:'guard',ward:['trooper',24,8,'Old Eskil','eskil'],text:'Keep the plow off Old Eskil. He won\'t move. He\'s got a bite.'}},`eskil: It's gone to turn round. It takes it a while. Are you any good at this?`);
   await tell($,`Its lamp dims, and brightens. It says, in a very old, polite voice, "THE COUNCIL APOLOGIZES FOR ANY DELAY." And then it sits down.
@@ -103,7 +103,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   {f:'hu-log',at:['hulk',24,4,'The bridge log'],run:async $=>tell($,`intent: Good Intent, out of Secunda, Protectorate relief. Four hundred tons, grain, seed, medicine. For Tern. The Resident says they're to have it anyway. Nobody's refused.
     intent: We've been told to put on our lights, so that they can see we're friendly.
     cass: They *did* send. They sent it, and nobody… I've been telling people we were sorry. For two years. I thought we'd just forgotten them.`)},
-  {f:'hu-hole',at:['hulk',8,7,'A hole in the hull'],run:async $=>{await tell($,`There's a hole in the hull. It's gone in, not out. There's a bit of casing stuck in the bulkhead, and you can read half of it. It's a mining charge.
+  {f:'hu-hole',at:['hulk',8,7,'A hole in the hull'],run:async $=>{await tell($,`The hole in the hull goes in, not out. A bit of casing's stuck in the bulkhead, and you can read half of it. It's a mining charge.
     juno: That's not an accident. That's a hundred-pounder on a line. You hang them in a shaft, and you wait for something to come down. Somebody strung the sky.`);await tell($,`neve: They told us it was a gunship.
     She says it quietly. She says it to the hole.
     neve: They said the Protectorate had sent a gunship to Tern, and Landfall had stopped it. There was a party.`);$.set('hu-mined')}},
@@ -116,7 +116,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     juno: And there's fresh tracks. Look. Somebody's been taking it. A sledge at a time.`);$.set('hu-food')}}],run:async $=>{
   await tell($,`There's a light, at the far end of the corridor, and people coming down the ladder with a sledge and a list. They're whistling.
    recruit: …You're not on nights.`);
-  const a=await choose($,'He\'s about seventeen. He\'s got a green armband, and he\'s got a sack of oats on his shoulder with GOOD WISHES written on it.',{ask:['"Does your mother know where this comes from?"','',{skill:'persuasion',dc:20,win:`recruit: They said it was ours. They said that Landfall bought it.
+  const a=await choose($,'He\'s about seventeen. He\'s got a green armband, and a sack of oats on his shoulder with GOOD WISHES written on it.',{ask:['"Does your mother know where this comes from?"','',{skill:'persuasion',dc:20,win:`recruit: They said it was ours. They said that Landfall bought it.
       He reads it. You can see he hadn't.
       recruit: I had two bowls this morning. My sister's at Solveig's.
       Two of the others put theirs down too.`,lose:`recruit: It's not for the town. It's for the fight. Aksel says that if they get it, then they'll never… Sarge? Sarge!`,won:'hu-boys',like:['cass',1]}],
@@ -139,7 +139,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    cass!: Nobody, ma'am. It's so that it's been said.
    nils: Cass? It's Nils. We always listen. We have it on for supper.
    nils: What's four hundred tons?
-   There's a kitchen behind him. It ought to be noisy. You can't hear one spoon.
+   There's a kitchen behind him. It ought to be noisy. There isn't the sound of one spoon.
    cass!: Oh.
    cass!: Oh, sir. What have I done?`)}},
 {f:'tn-out',id:'lamps',at:['mile',17,8,'Lamps, coming out over the ice'],who:[['ragna',18,7,1.5],['birk',19,9,1.5],['pip',16,9,1.5]],goal:'Cass read it all out on the evening log, and every kitchen in Skerry had the radio on. Get back across the ice.',run:async $=>{
@@ -163,7 +163,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     una:['Go to the Keel. Stand in the door.',`They haven't knocked. They're standing outside in a half circle, with their lamps, and nobody's raised a voice.
       A woman steps up with a pan. She puts it down on the step, and she goes home. A man puts down a pair of boots. It goes on for an hour.
       Everything she ever gave to anybody is on that step. You stand there until the last of them's gone.`,{set:'to-una',like:['juno',1]}]});
-  await tell($,!f($,'to-quarry')&&`Somebody fired, up on the ridge. It hit Birk in the arm. The boy who did it carried him home, and he's still sitting in the kitchen, and nobody's told him he can go.`,
+  await tell($,!f($,'to-quarry')&&`A boy fired, up on the ridge, and hit Birk in the arm. The boy carried him home, and he's still sitting in the kitchen, and nobody's told him he can go.`,
    !f($,'to-ice')&&`Two of them walked straight past the ship in the dark, and kept going. Eskil found them at midnight. He'd taken Bertha.`)}},
 {f:'tn-una',id:'una',at:['thing',10,5,'Una Thorsen, on her own'],who:[['una',10,3,0]],goal:'Una\'s been ringing the bell for a meeting. Go to the Keel.',run:async $=>{
   await tell($,!f($,'to-una')&&`There's a heap of things on the step: pans, boots, a cradle, a good coat. They've brought it all back.`,

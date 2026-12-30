@@ -38,22 +38,22 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      cass: They never once sent anybody back.`]})}},
 {f:'br-land',id:'colm',at:['stair',12,8,'A man in a very small boat'],who:[['colm',14,8,-1.5]],goal:'Put down at Brendan\'s Rest.',run:async $=>{
   await tell($,`There are ships all over the water. And there's a stair going up out of the sea, and there are people on it, all the way to the top, in blankets.
-   Nobody's pushing. Somebody's going up and down with a kettle.
+   Nobody's pushing. Tora's going up and down with a kettle.
    colm: Are you hungry?`);
   await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
      It's still warm. It's got a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
      colm: Thirty years I've had this boat, and there's only been one other who asked me that. You'll meet her.`,{set:'br-colm',like:['moru',1]}]});
   await tell($,`colm: That's all we ask. "Are you hungry?" We don't ask what's wrong with you, and we don't ask what you've done.
-   colm: It's the lanes, d'you see. They've shut four more since Sunday. If you're sick now, then there's nowhere to be sick in.
+   colm: It's the lanes, d'you see. Four more shut since Sunday. That's four more pots of soup, and it's the same pot.
    caldis: And how many do you turn away?
    colm: How many do we what?`);
-  await tell($,`There are eight men in good gray coats, and they've got a stretcher, and there's somebody on it who'd rather not be.
+  await tell($,`There are eight men in good gray coats, and they've got a stretcher, and the man on it would rather not be.
    colm: Oh, now. That's not nice. That's Mr. Lacey, and he's only just got comfortable.
    bailie: He owes fourteen thousand. He can be sick on his own time.
    juno: Hold my bread.`);
   await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. Somebody's given you a cup of tea.
     colm: They've stopped for a breather. It's a great many stairs.`);
-  await tell($,`Somebody's putting a blanket on the chief.
+  await tell($,`Two of them are putting a blanket on the chief.
    bailie: What are you doing?
    An old woman's looking at his head. "Are you hungry?" she says.`)}},
 {f:'br-door',id:'moru',at:['door',14,8,'Somebody very large, sitting in a doorway'],who:[['moru',14,7,0]],goal:'Climb the Stair, and see who\'s at the top.',run:async $=>{
@@ -64,7 +64,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
   await tell($,`moru: I am Moru. I keep the door. It is a very easy job. It is this.
    She does nothing. She does it beautifully.
    moru: That is all. The hard part is sitting.`);
-  await choose($,'There isn\'t a lock on it. There isn\'t a handle. There\'s a hinge as thick as your body, and somebody\'s oiled it, every day, for a very long time.',{shut:['"Does it shut?"',`moru: Yes.
+  await choose($,'There isn\'t a lock on it. There isn\'t a handle. There\'s a hinge as thick as your body, and it\'s been oiled this morning.',{shut:['"Does it shut?"',`moru: Yes.
      It's the shortest thing she's said. She's looking at the hinge.
      moru: It is shutting very well. It is a good door.`,{set:'mo-shut'}],
     bells:['"What are the bells for?"',`moru: They are people. I am sitting with them, and then they are going, and I am getting out my needle.
@@ -103,7 +103,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
  {f:'fu-cells',at:['cells',5,5,'An old man, telling a hole about God'],who:[['cuddy',4,5,1.2]],run:async $=>{await tell($,`They're stone. They're round, and they're about as big as a bathtub, and they've been here for a hundred and fifty years, and the wind goes straight through them.
     cuddy: Shh! She's laying. That's a puffin, that is. She'd no business surviving the trip. I've told her so.
     cuddy: These are for being on your own in. It's very good for you, about once. I've got nine families in them. There's a set of twins in Saint Kevin's. He'd have had a fit.`);
-   await choose($,'There\'s a baby crying in the next one, and somebody\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon.`,{like:['moru',1]}],
+   await choose($,'There\'s a baby crying in the next one, and its father\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon.`,{like:['moru',1]}],
      goats:['"What do they eat?"',`cuddy: Apples. Honey. Whatever Oonagh's got. There was a man here who only ate the weather. He was very holy. He died.
       He gives you an apple. It's small, and it's green, and it's the best one you'll ever have.`],
      bees:['"You\'re the beekeeper. You\'ve got veils on the hook, and you\'re not wearing one."',`cuddy: They're not flying.

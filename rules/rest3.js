@@ -39,7 +39,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    juno: …That's the same face.
    ilune: Hello, Cal.
    ilune: You've got soup on your collar.`);$.set('ilune');
-  const a=await choose($,'He\'s got her head on his knees. He\'s got a glove on his left hand. She\'s got one on her right.',{door:['"Moru. Can we get a bed?"',`moru!: There is always a bed. I am making one.
+  const a=await choose($,'Her head\'s on his knees. He\'s got a glove on his left hand. She\'s got one on her right.',{door:['"Moru. Can we get a bed?"',`moru!: There is always a bed. I am making one.
      She does it with one arm. She stops at the sill, and she looks at the eight in the masks.
      moru!: You are all coming in. You are letting out the warm.`,{set:'il-in',like:['caldis',2]}],
     know:['"You knew."',`caldis: Since Inari.
@@ -128,7 +128,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ita: That's it. That's all of it. I told him to write it down!
    ledger!: It wants one more. It wants the first bell, to come home. There are eight ropes, and I have counted nine beams.`);
   await tell($,`moru!: It is not in the tower.
-   She's in the doorway. She's got something in her hands, wrapped in a bit of red blanket. It's a child's blanket.
+   She's in the doorway, with something in her hands, wrapped in a bit of a child's red blanket.
    moru!: It is off the *Amity*. She was drifting, after. We are going back for her. There is only this. I am keeping it in my trunk.
    moru!: Malachy is saying to me, every year, "Moru, when are you going to give me my last note?" And I am saying, "When I am ready."
    Captain Tovar's across the room. She's got a small boy on her hip, and he's got a boot.
@@ -200,7 +200,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    Moru looks at her. She looks at the stool.
    moru!: It is a hard job. It is mostly soup.`);
   await choose($,'The bell goes. It\'s the hour. Somebody got up.',{come:['"There\'s a cabin. It\'s got a low ceiling."',`moru!: They are all having low ceilings. I am used to it. I am breathing *out*.
-     She's already got her bag. It's been there since breakfast.`,{like:['moru',2]}],
+     She's already got her bag.`,{like:['moru',2]}],
     end:['"What was the end of the joke? Ada\'s. The one about the priest."',`moru!: I am never knowing. She is laughing too much.
      A voice behind you says, "Is that the one with the bicycle?" It's Colm.
      colm: "And he says, 'Well, Father, it was there when I went in.'"

@@ -37,8 +37,8 @@ export class World{
     const more=this.left($,S);const txt=(typeof c.text==='function'?c.text($):c.text)||c.goal||$.S.quests?.[id]?.s||'';$.quest(id,curl(T),curl(txt),!more);await $.ui.refresh?.()}
   active($){return Object.keys(this.sides).map(id=>[id,this.step($,id)]).filter(q=>q[1])}
   people($,place){if(!this.open($))return[];const o=[],add=(id,x,y,turn)=>{id=frankie($,id);if(!$.S.crew.includes(id)&&!o.some(q=>q.id===id))o.push({id,x,y,turn:turn||0})};
-    const c=this.now($);for(const p of[...(c?.who?[c]:[]),...this.live($,c)])for(const[id,x,y,t,w]of p.who||[])if((w||p.at?.[0]||c.at?.[0])===place)add(id,x,y,t);
-    for(const[,s]of this.active($))for(const p of this.live($,s))for(const[id,x,y,t,w]of p.who||[])if((w||p.at[0])===place)add(id,x,y,t);
+    const c=this.now($);for(const p of[...(c?.who?[c]:[]),...this.live($,c)])for(const[id,x,y,t,w,q]of p.who||[])if((w||p.at?.[0]||c.at?.[0])===place&&(!q||q($)))add(id,x,y,t);
+    for(const[,s]of this.active($))for(const p of this.live($,s))for(const[id,x,y,t,w,q]of p.who||[])if((w||p.at[0])===place&&(!q||q($)))add(id,x,y,t);
     for(const t of[...this.talks,...this.folk])if(t.place===place&&ok($,t.when))add(t.id,t.x,t.y,t.turn);return o}
   spots($,place,p0){const p=(id,x,y,label,...r)=>p0(id,x,y,curl(typeof label==='function'?label($):label),...r);for(const d of this.doors)if(d.a===place){const open=ok($,d.when)&&this.open($);if(open)p('to'+d.b,d.x,d.y,d.label,$=>$.move(d.b,...d.to),true);else if(d.shut&&this.open($))p('to'+d.b,d.x,d.y,d.label,d.shut,true)}
     if(!this.open($))return;const c=this.now($);for(const q of this.live($,c))if(q.at[0]===place)p(q.id||q.f,q.at[1],q.at[2],q.at[3],$=>this.done($,c,q));

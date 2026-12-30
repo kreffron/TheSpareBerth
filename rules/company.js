@@ -130,7 +130,7 @@ export async function drawer($,tell,choose){const S=$.S,f=k=>S.flags.has(k),up=w
 // What the captain wants. Six letters have come back, and there’s one thing that none of them says.
 const TWO={station:`You had the two end bunks, on a ring where the air tasted of pennies. Frankie had the top one.`,ground:`You grew up under the same sky. It was a ceiling, really. Somebody'd painted clouds on it, and Frankie had a name for every one.`,vat:`You came out of the same batch, four minutes apart. Frankie was first. You've never been allowed to forget it.`,synth:`You came off the same line, with the next number along. Frankie picked out both of your names.`};
 export async function goneAway($){await K.tell($,`marrable: And there's one of yours come back. Same as last time.
-   It's your own handwriting on the front. Somebody's stamped it GONE AWAY.
+   It's your own handwriting on the front. The post office has stamped it GONE AWAY.
    marrable: I don't read them. I only weigh them. That's the sixth. Who's Frankie?`);
   const a=await K.choose($,'Juno\'s found something interesting to look at on the wall.',{sis:['"My sister."','',{set:'fr-s'}],bro:['"My brother."','',{set:'fr-b'}],friend:['"My oldest friend."','',{set:'fr-f'}]});
   await K.tell($,TWO[$.S.hero.origin]||TWO.station,`marrable: And where's Frankie gone?

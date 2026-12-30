@@ -17,7 +17,7 @@ export async function arrive($){$.set('row-eve');$.S.hour=18.5;await $.move('tow
 
 // What there is to do with an hour. Two the first night, and one the second
 const HOUR={
-  neve:['Walk down to the dock gate with Neve.',async $=>{await tell($,`You can't get through, but there's a grille, and you can see the container from there. Somebody's propped its doors open with a chair.
+  neve:['Walk down to the dock gate with Neve.',async $=>{await tell($,`You can't get through, but there's a grille, and you can see the container from there. Its doors have been propped open with a chair.
       neve: I'd got the papers. I'd got a van. I'd got a man on the gate who was only going to look the other way.
       you: What happened?
       neve: He looked. He's got children, and he looked. …I'd have looked.`);
@@ -63,7 +63,7 @@ async function night($){$.S.hour=22.5;$.set('fn-night');await $.move('town',8,14
       juno: Captain? You've gone quiet.
       you: I'm all right. Have mine.
       Nobody mentions it in the morning. There's an egg in your soup.`,{like:['juno',1],set:'fn-gave'}],still:['Lie still, and count.',`You get to two thousand and something.`],cot:['Get up, and see to the people next door.',`You carry the cot down to the cellar between you, where it isn't so bad. It takes four minutes, and it takes you an hour to get over it.`,{like:['juno',1],set:'fn-cot'}]});
-  await tell($,`Then something coughs, a long way down, and the pumps start. You can hear the whole building breathe in.
+  await tell($,`Then something coughs, a long way down, and the pumps start. The whole building breathes in.
       neve: And they get charged for that?
       juno: By the hour.
       neve: Right.`);

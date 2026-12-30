@@ -61,7 +61,7 @@ at(C,'ci-winnie',{last:$=>{const t=f($,'pg-know')?'We do know how they work.':f(
    ledger!: Somebody said it, in the kitchen. I thought it ought to travel with the letter. It is only four words. They are quite heavy.`:`winnie: "It could finish us as well. We've thought about that. We're coming anyway."
    ledger!: The Captain said the first part. The rest is my own. I hope it was in order.`),t&&`She puts it in her hat.`)}});
 at(C,'rd-boat',{first:$=>say($,f($,'ci-post')&&`Somebody's been at the sea wall with a brush. The letters are six feet high, and they're still wet. SOMEBODY WROTE BACK.
-   lupe: That was my mom. She borrowed a ladder.`,f($,'ci-berth')&&`Somebody's nailed an old cupboard door to the post where your ship's tied up. BERTH 1, it says. RESERVED.
+   lupe: That was my mom. She borrowed a ladder.`,f($,'ci-berth')&&`An old cupboard door's been nailed to the post where your ship's tied up. BERTH 1, it says. RESERVED.
    lupe: You asked for a berth. I never got to give anybody one.`,f($,'ci-mask')&&`kidc: Hey. Hey, Captain. Here.
    It's your mask. He's kept it in his hat.
    kidc: I only used it twice. I saved you half.`)});

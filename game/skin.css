@@ -221,3 +221,16 @@ body:is(.film,.racing) #way,body:has(#talk:not([hidden])) #way,body:has(#sheet:n
 @media(max-width:600px){#acts .row:not(.sub){flex-wrap:wrap}#acts .row:not(.sub) button{flex:1 1 22%;min-width:0;min-height:46px;padding:4px 7px;font-size:14px}#acts .row:not(.sub) button small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#acts .row .end{position:static;box-shadow:none;text-align:center}}
 
 .tag.crowd>:not(i){display:none}
+
+/* ---- a fight on a phone: the middle of the picture belongs to the fight. The party sits in one row on top of the panel, and the buttons fold away ---- */
+#cam #more{display:none}
+@media(max-width:699px) and (orientation:portrait){
+body:not(:has(#top[hidden])) #crew{left:6px;right:6px;top:auto;bottom:calc(var(--ph,0px) + 6px);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;transition:bottom .2s}
+body:not(:has(#top[hidden])) #crew button{grid-template-columns:36px 1fr;column-gap:5px;width:auto;min-height:44px;padding:3px 5px 3px 3px}
+body:not(:has(#top[hidden])) #crew .pic{grid-row:1/6;width:36px;height:38px}
+body:not(:has(#top[hidden])) #crew i{height:5px;align-self:center}
+body:not(:has(#top[hidden])) #cam{top:calc(env(safe-area-inset-top) + 142px);right:6px;gap:5px}
+body:not(:has(#top[hidden])) #cam #more{display:block}
+body:not(:has(#top[hidden])) #cam:not(.open) button:not(#more):not(#auto.on){display:none}
+#order.few{gap:5px}#order.few div{width:42px;height:46px;flex:0 0 42px}#order.few div.now{width:50px;height:54px;flex-basis:50px}
+}

@@ -7,7 +7,7 @@ T.cast({ane:['Ane, from the eastern hulls','ane'],otto:['Otto, from the eastern 
 const after=(flag,...c)=>{const i=T.story.findIndex(q=>q.f===flag);T.story.splice(i+1,0,...c)};
 // ---------- a bad night, after the count ----------
 after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Larder with your arms full.`],goal:'The wind\'s got up in Skerry. Somebody\'s banging a pan. That means everybody out.',parts:[
- {f:'sm-roof',at:['skerry',11,11,'A roof, thinking about leaving'],who:[['gudrun',12,10,-1.4]],run:async $=>{await tell($,`It's a green hull. It's been upside down for sixty years, and tonight it's remembered it's a boat. It's lifting. There's a rope over it, and Gudrun's on the end of the rope, and her feet aren't always on the ground.
+ {f:'sm-roof',at:['skerry',11,11,'A roof, thinking about leaving'],who:[['gudrun',12,10,-1.4]],run:async $=>{await tell($,`The green hull's been upside down for sixty years, and tonight it's remembered it's a boat. It's lifting. They've got a rope over it, and Gudrun's on the end of the rope, and her feet aren't always on the ground.
     gudrun: Lovely evening!`);
    await choose($,'It goes up. It comes down. It\'s got four people inside.',{hold:['Get on the rope.','',{skill:'athletics',dc:19,win:`There's a long moment when it's just about even between you and the whole of the sky. And then it sits down, with a thump.`,lose:`You go up with it. When it comes down, it comes down on the woodshed.
       gudrun: We'd too much wood.`,won:'sm-held',like:['juno',1]}],
@@ -19,13 +19,13 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
  {f:'sm-lamp',at:['skerry',26,10,'A small voice, from inside a snowdrift'],who:[],run:async $=>{await tell($,`kid: I'm not lost.
     kid: I'm not. I was taking Mrs. Finch some fish. I've still got it.
     She has. It's the fish. You've met this fish.`);
-   await choose($,'It\'s forty yards to the nearest door. You can\'t see your own hand.',{carry:['Put her inside your coat.',`She's all elbows. She's never wrong. She's got her eyes shut.
+   await choose($,'It\'s forty yards to the nearest door. You can\'t see your own hand.',{carry:['Put her inside your coat.',`All elbows, eyes shut, and never wrong.
       kid: You go by the smell.`,{like:['cass',1]}],
      rope:['Tie everyone together, and go by the pipe.','',{skill:'survival',dc:18,win:`You find the pipe with your shin. You could kiss it. It's barely warm, but it goes where it goes.`,lose:`You find the pipe. It's the wrong pipe. You arrive, all six of you, in Magnus's bath.
       magnus: Is it the meeting?`}]})}},
  {f:'sm-store',at:['larder',8,6,'Water, coming under the door'],who:[['magnus',9,8,.5]],run:async $=>{await tell($,`magnus: It's the drain! It's backed up! It'll get the flour!
     There's one sack of real flour.
-    magnus: I can do this all night! I've very good balance!`);
+    magnus: I can do this all night! I've put in roofs!`);
    await choose($,'There\'s a grating, under two feet of black water, and there\'s something stuck in it.',{dive:['Hold your breath.',`It's so cold that it's a noise.
       It's a cheese.
       magnus: …That's one of my better ones.`,{like:['cass',1]}],
@@ -86,9 +86,9 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
    She's got one glove. She puts it on her right hand, and she takes the back way out.`);$.set('sb-met')}});
 // ---------- the Constancy, before anyone decides anything ----------
 after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and nobody\'s come out. Go aboard and see what she\'s carrying.',parts:[
- {f:'co-crates',at:['relief',5,6,'Crates, stacked to the roof'],run:async $=>tell($,`They're all empty. They're air tanks, the big gray ones, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
+ {f:'co-crates',at:['relief',5,6,'Crates, stacked to the roof'],run:async $=>tell($,`Air tanks, the big gray ones, all empty, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
    ledger: They have brought two hundred and forty people, and nothing at all to give anybody. I would not call it a relief ship. I would call it a bucket.`)},
- {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`There are two beds, and there are nine people. They're not hurt. They're just thin. One of them's asleep with a spoon in his hand.
+ {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`Two beds, nine people. They're not hurt, only thin. One of them's asleep with a spoon in his hand.
    ensign: They fainted. On watch. It isn't catching. It's… We're on a third.
    ensign: We haven't been paid since the spring.
    cass: We've got biscuits.
@@ -96,7 +96,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
  {f:'co-orders',at:['relief',19,2,'A desk, with a lamp flashing on it'],run:async $=>{await tell($,`The lamp on it's marked LANE, and it's flashing.
    honor: Resident? …No. You breathe differently. Who's that?
    honor: A courier! How nice. It's four in the morning here, and I'm after one small number, and nobody will give it to me. How many ships have you got, out there, that could still make a long crossing?`);
-   await choose($,'She\'s got a pleasant, tired sort of voice. You can hear a pencil.',{one:['"I\'ve got one."',`honor: One. And what does she carry?
+   await choose($,'A pleasant, tired sort of voice. There\'s a pencil going.',{one:['"I\'ve got one."',`honor: One. And what does she carry?
      You tell her. It's eleven people, and a lot of rope, and a berth that you keep empty.
      honor: Empty? Whatever for?
      You say it's for whoever needs it.
@@ -114,7 +114,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
    caldis: That's her hand, at the top. I know it well. I've had letters.
    He seems to hear himself. He goes and looks at a crate.`);$.set('cal-hint')}}],run:async $=>{await tell($,`And that's when the lights go red.
    ensign: That's the air! Somebody's in the pipe!
-   It's a cleaner. It's a cleaning machine, off a much bigger ship, and it's got into the vents, and it's been living on whatever it could find. There's a whole family of them.
+   A cleaning machine, off a much bigger ship. It's got into the vents, and been living on whatever it could find, and had a family.
    machine: DUST. DUST. *DUST.*`);
   await choose($,'She fills up the whole of the corridor. There are five small ones behind her, holding on to her hose.',{ask:crew($,'ledger')&&['"Ledger. What does she want?"',`ledger: She wishes to know where the ship is that she is supposed to be cleaning. I have told her it is not her fault. It left without her.
       The big brush stops going round.
