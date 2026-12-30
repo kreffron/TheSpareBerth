@@ -1,3 +1,4 @@
+import {SOLID,WET} from './tops.js';
 // Every map in the game. One character is one tile (5 ft). Letters are furniture; see KEY.
 // Cover: o low, P high, # wall. A space is outside the hull.
 import {BAY} from './bay.js';
@@ -2213,9 +2214,12 @@ export const PLACES={
 // Walkways on legs: [x, y, 'e' or 's', how many squares across the top, what it's made of]. Two squares of stairs at each end.
 // tools/ways.mjs picks the spots: nobody stands, talks or fights there, and there's always another way round.
 export const WAYS={town:[[29,3,'e',8]],works:[[24,25,'e',8]],flats:[[38,31,'e',8]],kestrel:[[27,25,'e',8]],gallery:[[24,19,'e',8]],deep:[[26,7,'s',8]],floor:[[11,18,'e',8]],
-  skin:[[37,16,'e',8]],strand:[[43,15,'e',8,'wood']],skerry:[[40,27,'s',8,'wood']],loop:[[50,13,'s',8]],river:[[43,25,'e',8]],pier:[[8,6,'e',8]]};
+  skin:[[37,16,'e',8]],strand:[[43,15,'e',8,'wood']],skerry:[[40,27,'s',8,'wood']],loop:[[50,13,'s',8]],river:[[44,17,'s',4]],pier:[[3,1,'e',8]]};
 export const along=([x,y,d,n])=>Array.from({length:n+4},(_,i)=>[x+(d==='e'?i:0),y+(d==='s'?i:0),i===0||i===n+3?.5:i===1||i===n+2?1:1.5]);
 for(const id in PLACES){const p=PLACES[id];p.id=id;p.props=[];p.map=p.style==='bay'?p.grid:p.grid.map((row,y)=>[...row].map((c,x)=>{const k=KEY[c];if(!k)return c===' '?'#':c;if(k[1])p.props.push({n:k[1],c,x,y,r:k[2],s:k[3]});return k[0]}).join(''));if(p.rise||WAYS[id]){const u=p.map.map(r=>new Array(r.length).fill(0));for(const[x0,y0,x1,y1,h]of p.rise||[])for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)u[y][x]=/[.oP^]/.test(p.map[y][x])?h:0;p.map.ups=u;u.soft=!p.rise||!!p.soft;if(WAYS[id]){u.base=u.map(r=>[...r]);for(const w of WAYS[id])for(const[x,y,h]of along(w))u[y][x]=h}}}
+// What's on the raised floors and under the walkways takes up room as well
+for(const[l,c]of[[SOLID,'o'],[WET,'~']])for(const id in l){const p=PLACES[id],m=p.map.map(r=>[...r]),deck=new Set((WAYS[id]||[]).flatMap(w=>along(w).map(q=>q[0]+','+q[1])));for(const[x,y]of l[id])if(m[y]?.[x]==='.'&&!deck.has(x+','+y))m[y][x]=c;const u=p.map.ups;p.map=m.map(r=>r.join(''));if(u)p.map.ups=u}
+for(const[x,y]of[[44,20],[44,21]]){const p=PLACES.river,u=p.map.ups,r=[...p.map[y]];r[x]='.';p.map[y]=r.join('');p.map.ups=u}
 // Things in the scenery that go off when shot
 for(const id in PLACES){const p=PLACES[id];p.barrels=[];p.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(p.style==='bay'?c==='o'&&(x*7+y*13)%10>5&&(x*7+y*13)%10<8:c==='n'||c==='b')p.barrels.push({x,y,cold:c==='b'})}))}
 export const voidAt=(p,x,y)=>(p.grid[y]?.[x]??' ')===' ';
@@ -2253,7 +2257,7 @@ export const THINGS={
   prom:[['easel',22.6,9.4,-0.8,1.1],['cage',2,10.3,0.6,1.1]],
   under:[['bunting',12.5,4.62,0,1.3],['washing',4.6,9.4,3.14,1],['prams',19.6,8.6,0.4,1],['drawings',21,4.62,0,1],['chairs',13.6,9.3,3.14,1],['stove',8,11.6,1.57,0.9],['posters',9.6,4.62,0,1]],
   six:[['quilts',11,3.4,3.14,0.8],['drawings',3,4.62,0,0.9],['names',15.6,4.62,0,1],['still',20,3.3,3.14,1]],
-  town:[['posters',8,9.6,0,1],['flowers',13.4,6.6,0,1.2]],
+  town:[['posters',5.6,9.6,0,1],['flowers',13.4,6.6,0,1.2]],
   works:[['tools',11.4,0.62,0,1],['cups',12.6,0.62,0,0.9],['cards',4.6,5.6,0.2,1],['boots',20,4.6,0,1]],
   mine:[['lampwall',4,0.62,0,1],['boots',7,0.75,0,1]],
   gallery:[['lampwall',19,0.62,0,1],['shrine',6,0.75,0,1],['cups',22.6,10.3,3.14,1]],

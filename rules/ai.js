@@ -1,13 +1,13 @@
 // Plays either side with one heuristic: good shot from the safest tile. Used for testing and as a first enemy AI.
 import * as E from './engine.js';
-import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';import {waver} from './temper.js';
+import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';import {waver} from './temper.js';import {lever,pull,reachOf} from './stage.js';
 const {dist}=E;
 function best(s,u){let b=null;const enemies=E.foes(s,u);
   const base=u.move-u.moved,far=u.rush&&u.bonus?u.speed:0;
   const T=u.temper,close=T==='rush'&&enemies.length?p=>Math.min(...enemies.map(f=>dist(f,p))):null;
   for(const p of E.reach(s,u,base+far).values()){if(T==='guard'&&u.post&&dist(p,u.post)>3)continue;if(p.d>base&&!enemies.some(f=>dist(f,p)<=1))continue; // Rush must end next to a foe
     let risk=0;for(const f of enemies){if(f.cond.held)continue;let r=0;for(const w of f.weapons){const e=w.melee?(dist(f,p)<=f.speed+1?.6*(E.avg(w.dice)+w.bonus):0):(dist(f,p)<=w.range[1]&&E.sees(s,f,p)?E.hitChance(s,f,{...u,x:p.x,y:p.y},w)*(E.avg(w.dice)+w.bonus):0);if(e*f.attacks>r)r=e*f.attacks}risk+=r}
-    if(s.danger?.length&&inDanger(s,p.x,p.y,u))risk+=u.hpMax*.6;
+    if(s.danger?.length&&inDanger(s,p.x,p.y,u))risk+=u.hpMax*(u.side==='enemy'&&s.danger.every(d=>d.place||d.side===u.side)?.1:.6); // They keep half an eye on the machinery. Only half
     if(!u.disengaged)for(const f of enemies)if(dist(f,u)<=1&&dist(f,p)>1&&f.react&&f.weapons.some(w=>w.melee))risk+=6;
     const w0=u.moved;u.moved=w0+p.d;
     for(const w of u.weapons)for(const t of enemies){if(p.d>base&&!w.melee||!E.canHit(s,u,t,w,p))continue;
@@ -18,6 +18,11 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
       const v=e*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3)-p.d*.01-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
     u.moved=w0}
   return b}
+// A guess at what one of them’s going to do next, for the player to look at. It asks the same question they will, from where everybody’s standing now
+export function foresee(s,u){if(u.cond.held)return{say:'Can’t move'};if(s.danger?.some(d=>d.by===u))return{say:'About to strike the red'};if(u.kind==='pylon')return{say:'Holding a shield up'};if(u.errand==='alarm'&&!s.goal?.rung)return{say:'Going for the alarm'};if(u.errand==='stop')return{say:'Getting away'};
+  const v={...u,moved:0,move:u.cond.prone?Math.floor(u.speed/2):u.speed,bonus:1,action:1,cond:{...u.cond}},units=s.units.map(x=>x===u?v:x),b=best({...s,units},v);if(!b){const f=E.foes(s,u).sort((a,c)=>dist(a,u)-dist(c,u))[0];return f?{say:'Moving up'}:null}
+  if(u.role==='mend'&&E.friends(s,u).some(a=>a!==u&&!a.ward&&dist(a,u)<=7&&a.hp<a.hpMax*.7))return{say:'Patching somebody up'};
+  const p=E.hitChance(s,v,b.t,b.w,b.p);return{t:b.t,melee:!!b.w.melee,w:b.w,p:Math.round(p*100),n:Math.round((E.avg(b.w.dice)+b.w.bonus)*u.attacks),sure:p>.5}}
 const path=p=>{const o=[];while(p.prev){o.unshift({x:p.x,y:p.y});p=p.prev}return o};
 function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;const got=E.attack(s,u,t,b.w);if(got.hit&&u.trick==='thief')lift(s,u,t);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){E.flat(t);s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
 function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u)){if(dist(u,f)>p.range||!E.sees(s,u,f))continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const c={x:f.x+dx,y:f.y+dy};
@@ -35,6 +40,7 @@ export function takeTurn(s,u,begun=false){
   if(u.side!=='hero'){if(waver(s,u))return;if(u.errand&&errand(s,u))return E.endTurn(s,u)}
   const hero=u.side==='hero',allies=E.friends(s,u);
   if(!hero&&(u.boss||u.trick||u.role||u.pack)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
+  if(hero&&u.action){const l=lever(s,u);if(l){const T=reachOf(s,l),c=s.units.filter(v=>!v.dead&&T.some(q=>q.x===v.x&&q.y===v.y));if(c.length>1&&c.every(v=>v.side==='enemy')){pull(s,u,l);if(E.over(s))return}}}
   if(hero){
     const hurt=allies.filter(a=>a.down&&a.succ<3||a.hp<a.hpMax*.35).sort((a,b)=>b.down-a.down||a.hp-b.hp)[0];
     if(u.cls==='fieldtech'&&hurt&&knows(u,'patch')&&u.charge>=1&&dist(u,hurt)<=6){E.power(s,u,'patch',hurt);u.bonus=0}

@@ -5,10 +5,12 @@ const V=T.Vector3,G=-15,bodies=[],LIMIT=170;let root=null,solid=()=>0,onLand=nul
 let floor=()=>0;export function world(group,s,f,land){clear();root=group;solid=s;floor=f;onLand=land}
 export function clear(){for(const b of bodies)b.m.parent?.remove(b.m);bodies.length=0}
 const geo={},mat={},G_=(k,f)=>geo[k]??=f(),M_=(c,o={})=>mat[c]??=new T.MeshStandardMaterial({color:c,roughness:.55,metalness:.35,...o});
+// a small carton, with tape on it
+const carton=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#a8845a';x.fillRect(0,0,128,128);for(let i=0;i<300;i++){x.fillStyle=`rgba(${i%2?'60,40,20':'255,235,200'},.07)`;x.fillRect(Math.random()*128,Math.random()*128,14,1)}x.fillStyle='rgba(222,200,150,.8)';x.fillRect(0,54,128,20);x.fillStyle='rgba(60,40,24,.55)';x.fillRect(0,63,128,2);x.strokeStyle='rgba(70,46,26,.6)';x.lineWidth=3;x.strokeRect(1.5,1.5,125,125);x.fillStyle='#efe8d8';x.fillRect(78,14,38,28);x.fillStyle='#3a3a3a';for(let i=0;i<4;i++)x.fillRect(82,19+i*6,i%2?20:30,2);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
 const KINDS={
   can:()=>[G_('can',()=>new T.CylinderGeometry(.055,.055,.17,10)),M_(0xb8432f),.07],can2:()=>[G_('can',()=>new T.CylinderGeometry(.055,.055,.17,10)),M_(0x3f7f8c),.07],
   mug:()=>[G_('mug',()=>new T.CylinderGeometry(.06,.05,.12,10)),M_(0xe6e0d3,{metalness:0}),.065],ball:()=>[G_('ball',()=>new T.SphereGeometry(.13,16,12)),M_(0xe0a11b,{metalness:0}),.13],
-  box:()=>[G_('box',()=>new T.BoxGeometry(.26,.2,.2)),M_(0x9a7a52,{metalness:0,roughness:.9}),.12],nut:()=>[G_('nut',()=>new T.CylinderGeometry(.05,.05,.05,6)),M_(0x8d949c,{metalness:.8}),.04],
+  box:()=>[G_('box',()=>new T.BoxGeometry(.28,.17,.2)),mat.carton??=new T.MeshStandardMaterial({map:carton(),roughness:.92,metalness:0}),.12],nut:()=>[G_('nut',()=>new T.CylinderGeometry(.05,.05,.05,6)),M_(0x8d949c,{metalness:.8}),.04],
   rock:()=>[G_('rock',()=>new T.DodecahedronGeometry(.13,0)),M_(0x6b564a,{metalness:0,roughness:1}),.11],lamp:()=>[G_('lampb',()=>new T.CylinderGeometry(.06,.08,.2,8)),M_(0xffc060,{emissive:0xff9a30,emissiveIntensity:1.2}),.09],
   case:()=>[G_('case',()=>new T.CylinderGeometry(.014,.014,.06,6)),M_(0xd8a840,{metalness:.9,roughness:.25}),.02],shard:()=>[G_('shard',()=>new T.TetrahedronGeometry(.09)),M_(0x4c5258),.05],
   chunk:()=>[G_('chunk',()=>new T.BoxGeometry(.18,.12,.22)),M_(0xc0602a),.09],plate:()=>[G_('plate',()=>new T.BoxGeometry(.3,.03,.22)),M_(0x8a9098),.06],glass:()=>[G_('glass',()=>new T.TetrahedronGeometry(.06)),M_(0x9fe4f4,{transparent:true,opacity:.7}),.03]};

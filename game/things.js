@@ -109,3 +109,5 @@ export const build=n=>once('built'+n,()=>{seed=n.length*997+n.charCodeAt(0);cons
 export const NAMES=Object.keys(T_);
 // place: list of [name, x, y, turn, scale, lift] in tiles
 export function lay(list,{stage,pos,TS}){const c=new V();for(const[n,x,y,r=0,s=1,l=0]of list||[]){const src=build(n),o=src.clone();o.userData.thing=n;pos(x,y,c);o.position.set(c.x+(x-Math.round(x))*0,c.y+l,c.z);o.rotation.y=r;o.scale.setScalar(s);stage.add(o)}}
+
+export {B,C,cloth,metal,glow,pic,box,cyl,ball,plane,ring,R,W,W2,DK};

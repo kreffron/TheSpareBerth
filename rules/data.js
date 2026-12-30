@@ -211,10 +211,10 @@ export const ENEMIES = {
 // People and things who’ve turned up since. from: whoever they stand in for, which is also how they dress. since: the level they start turning up at.
 const m=(s,d,c,i,q,h)=>({str:s,dex:d,con:c,int:i,wis:q,cha:h});
 export const NEWER={
-  bulwark: {name:'Bulwark', since:5, from:['trooper','thug'], hp:34, ac:14, speed:5, role:'wall', brave:true, mods:m(3,0,3,0,1,0), weapons:[w('pistol',5,3),w('baton',6,4)]},
-  hound:   {name:'Hound', since:5, from:['drone'], hp:14, ac:14, speed:9, machine:true, rush:true, trick:'pounce', mods:m(2,3,1,-3,1,-4), weapons:[{id:'bite',name:'Clamp',dice:'1d8',type:'kinetic',melee:true,atk:5,bonus:2}]},
-  roller:  {name:'Roller', since:5, from:['drone'], hp:17, ac:14, speed:9, machine:true, rush:true, role:'boom', mods:m(0,2,1,-4,0,-4), weapons:[{id:'prod',name:'Prod',dice:'1d4',type:'shock',melee:true,atk:4,bonus:1}]},
-  cutthroat:{name:'Cutthroat', since:6, from:['raider','thug'], hp:17, ac:14, speed:8, role:'cut', lurk:true, rush:true, mods:m(1,4,1,0,1,0), weapons:[w('monoblade',5,4),w('pistol',4,2)]},
+  bulwark: {name:'Bulwark', since:4, from:['trooper','thug'], hp:34, ac:14, speed:5, role:'wall', brave:true, mods:m(3,0,3,0,1,0), weapons:[w('pistol',5,3),w('baton',6,4)]},
+  hound:   {name:'Hound', since:3, from:['drone'], hp:14, ac:14, speed:9, machine:true, rush:true, trick:'pounce', mods:m(2,3,1,-3,1,-4), weapons:[{id:'bite',name:'Clamp',dice:'1d8',type:'kinetic',melee:true,atk:5,bonus:2}]},
+  roller:  {name:'Roller', since:4, from:['drone'], hp:17, ac:14, speed:9, machine:true, rush:true, role:'boom', mods:m(0,2,1,-4,0,-4), weapons:[{id:'prod',name:'Prod',dice:'1d4',type:'shock',melee:true,atk:4,bonus:1}]},
+  cutthroat:{name:'Cutthroat', since:5, from:['raider','thug'], hp:17, ac:14, speed:8, role:'cut', lurk:true, rush:true, mods:m(1,4,1,0,1,0), weapons:[w('monoblade',5,4),w('pistol',4,2)]},
   lobber:  {name:'Lobber', since:6, from:['gunner','raider'], hp:20, ac:12, speed:5, role:'lob', mods:m(2,1,2,0,1,0), weapons:[w('pistol',4,1)]},
   tender:  {name:'Tender', since:7, from:['drone'], hp:15, ac:14, sp:4, rec:2, speed:7, machine:true, role:'mend', mods:m(0,2,1,2,1,-4), weapons:[{id:'arc',name:'Weld spark',dice:'1d6',type:'shock',range:[8,8],close:true,atk:4,bonus:1}]},
   gnats:   {name:'Gnats', since:7, from:['drone'], hp:15, ac:11, speed:8, machine:true, rush:true, thick:true, mods:m(-2,4,0,-4,1,-4), weapons:[{id:'sting',name:'Stings',dice:'1d6',type:'shock',melee:true,atk:6,bonus:1}], attacks:2},

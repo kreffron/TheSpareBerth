@@ -109,6 +109,8 @@ export function canHit(s,a,t,w,from=a){const d=dist(from,t);return w.melee?d<=(w
 export function hitChance(s,a,t,w,from=a){w=loaded(a,w);const{adv,cov,high,aid,aura}=attackMods(s,a,t,w,from);const need=t.ac+guardOf(s,t)+cov+aura-w.atk-high-aid-(a.cond.steady?2.5:0);
   let p=Math.min(.95,Math.max(.05,(21-need)/20));return adv>0?1-(1-p)**2:adv<0?p*p:p}
 
+// What one of them would do to somebody stood there, on average: the best thing it's got, all its attacks
+export function threat(s,f,u,p){if(f.cond.held||f.down||f.dead)return 0;let r=0;const at_={...u,x:p.x,y:p.y};for(const w of f.weapons){const d=dist(f,p),e=w.melee?(d<=f.speed+(w.reach||1)?.65*(avg(w.dice)+w.bonus):0):d<=w.range[1]&&sees(s,f,p)?hitChance(s,f,at_,w)*(avg(w.dice)+w.bonus):0;if(e*f.attacks>r)r=e*f.attacks}return r}
 export function damage(s,t,n,type,src){ // returns HP lost
   if(n<=0||t.dead)return 0;if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
   const ms=type==='shock'?2:type==='kinetic'?.5:1;
@@ -275,6 +277,7 @@ export function over(s){const g=s.goal,up=s.units.filter(u=>u.side==='hero'&&!u.
 export function newRound(s){s.round++;const g=s.goal;if(g?.type==='reach'&&g.from===s.round)say(s,'opens',{});if(g?.type==='seize'){const at_=l=>l.filter(u=>!u.down&&!u.dead&&!u.ward&&inZone(s,u)).length,us=at_(s.units.filter(u=>u.side==='hero')),them=at_(s.units.filter(u=>u.side==='enemy'));if(us&&us>=them)g.got++;say(s,'seized',{got:g.got,need:g.need,us,them})}
   if(g?.type==='hold'||g?.type==='clock'||g?.type==='touch'&&g.rounds)say(s,'round',{left:Math.max(0,g.rounds-s.round+1)});
   for(const w of[...coming(g)]){if(w.at>s.round&&s.units.some(u=>u.side==='enemy'&&!u.dead))continue;g.waves=g.waves.filter(x=>x!==w);for(const u of w.units){let b=null;for(let d=0;d<12&&!b;d++)for(let y=u.y-d;y<=u.y+d&&!b;y++)for(let x=u.x-d;x<=u.x+d;x++)if(Math.max(Math.abs(x-u.x),Math.abs(y-u.y))===d&&open(at(s,x,y))&&!occupied(s,x,y)){b=[x,y];break}if(!b)continue;[u.x,u.y]=b;u.init=d20(s.r)+u.mods.dex+s.r()*.01;s.units.push(u);say(s,'arrive',{u})}}
+  if(s.tick){s.tick(s);const w=over(s);if(w)return w}
   s.order=[...s.units].sort((a,b)=>b.init-a.init);
   // Nobody has laid a finger on anybody for a long while: they can’t get at you, you can’t get at them, and somebody has to go home first
   const sum=s.units.reduce((t,u)=>t+(u.dead?0:u.hp),0)+'/'+(g?.left?.length||0)+'/'+(g?.waves?.length||0);s.quiet=sum===s.sum?(s.quiet||0)+1:0;s.sum=sum;if(s.quiet>=(g?10:7)&&g?.type!=='hold'&&!over(s))return'hero';return over(s)}
