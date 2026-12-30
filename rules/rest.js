@@ -38,7 +38,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      cass: They never once sent anybody back.`]})}},
 {f:'br-land',id:'colm',at:['stair',12,8,'A man in a very small boat'],who:[['colm',14,8,-1.5]],goal:'Put down at Brendan\'s Rest.',run:async $=>{
   await tell($,`There are ships all over the water. And there's a stair going up out of the sea, and there are people on it, all the way to the top, in blankets.
-   Nobody's pushing. Tora's going up and down with a kettle.
+   Nobody's pushing. A monk's going up and down with a kettle.
    colm: Are you hungry?`);
   await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
      It's still warm. It's got a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
@@ -51,7 +51,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    colm: Oh, now. That's not nice. That's Mr. Lacey, and he's only just got comfortable.
    bailie: He owes fourteen thousand. He can be sick on his own time.
    juno: Hold my bread.`);
-  await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. Somebody's given you a cup of tea.
+  await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{way:[{q:'They’ve come up two hundred steps with a stretcher, in good coats. They’re the color of beetroot.',text:'“It’s another three hundred to the top. After you.”',skill:'persuasion',dc:17,win:'He looks up. He looks at the stairs. He sits down on the nearest one, quite suddenly, and goes on going down.\nThe rest of them stand there with the stretcher. Mr. Lacey gets off it, and holds it steady for them.',lose:'bailie: I do these every morning, sunshine.'},{text:'“Fourteen thousand? Ledger. Have a look at that paper.”',skill:'lore',dc:18,win:'ledger!: It is an excellent paper. It is made out to a Mr. Lacey who died in 2790. He would be two hundred and six.\nThe chief takes it back. He reads it. It takes the wind out of him, and there wasn’t a lot, after the stairs. He has to sit down.',lose:'ledger!: It appears to be in order. I am so sorry.'}],scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. Somebody's given you a cup of tea.
     colm: They've stopped for a breather. It's a great many stairs.`);
   await tell($,`Two of them are putting a blanket on the chief.
    bailie: What are you doing?

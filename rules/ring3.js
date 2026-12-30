@@ -17,7 +17,8 @@ after(S3,'a3-page',
    neve!: …Captain. It was on that ship. The *Candlemas*. It was on that ship, and we welded it shut.
    tomas: They go where the air's running out. They don't want us. They want what we're breathing.
    maren: There are six people in there. I've sat in the kitchen for eleven weeks, and I've listened to it ask.`);
-  await choose($,'It\'s quite a small chair.',{move:['Move the chair.',`maren: I should come. I ought to come.
+  await choose($,'It\'s quite a small chair.',{nay:['"No. You put it there. You move it."',`She looks at it for a long time. It takes her both hands. It's only a kitchen chair.
+     It leaves four marks on the floor. She stands on one of them.`,{set:'ch-hers',like:['juno',2],lean:'s1'}],move:['Move the chair.',`maren: I should come. I ought to come.
      moru!: You should put the kettle on. There will be six.`,{set:'ch-move',like:['moru',3]}],
     ask:['"What else does it say?"',`maren: It does my husband. He's been dead for twelve years. It's got his cough.
      The tap's running. There isn't anything under it.`,{set:'ch-ask',like:['neve',2]}]})}},

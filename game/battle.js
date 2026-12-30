@@ -219,7 +219,8 @@ const targetsLeft=()=>E.foes(s,me).some(t=>t.cond.marked!==me&&E.sees(s,me,t));
 function takeBack(){const q=undo;undo=null;if(!q||busy||me!==q.u)return;Object.assign(me,{x:q.x,y:q.y,moved:q.moved});if(q.hidden)me.cond.hidden=true;V.pos(me.x,me.y,V.fig(me).root.position);find(me);play('page');say('As you were');sel={mode:'move'};refresh()}
 async function spend(fn){undo=null;busy=true;$('panel').classList.add('busy');const keep=sel;sel={mode:'move'};V.show([]);V.mark([]);try{fn(keep)}catch(x){console.error(x)}await playback();busy=false;
   if(E.over(s)||me.down||me.dead)return endTurn();if(!canShoot()&&!me.bonus&&!left()&&!me.overdrive&&!(me.freeMark&&targetsLeft()))return endTurn();refresh()}
-function confirm(){if(busy||!me||$('go').hidden)return;play('confirm');const m=me,quick=m.cls==='infiltrator'&&m.bonus,pay=()=>{if(quick)m.bonus=0;else m.action=0};
+let sure=null;
+function confirm(){if(busy||!me||$('go').hidden)return;if(/of your own/.test($('aimtext').textContent)){const k=$('aimtext').textContent;if(sure!==k){sure=k;play('deny');$('go').textContent='Hit them anyway';$('go').classList.add('risky');return}}sure=null;$('go').classList.remove('risky');play('confirm');const m=me,quick=m.cls==='infiltrator'&&m.bonus,pay=()=>{if(quick)m.bonus=0;else m.action=0};
   spend(k=>{switch(k.mode){
     case'move':{const p=[];let n=moves.get(k.tile.y*100+k.tile.x);while(n.prev){p.unshift({x:n.x,y:n.y});n=n.prev}const was={u:m,x:m.x,y:m.y,moved:m.moved,hidden:m.cond.hidden},from=events.length;E.move(s,m,p);if(events.slice(from).every(e=>e.t==='step')&&!m.down&&!m.dead)undo=was;break}
     case'weapon':{const w=m.weapons.find(x=>x.id===k.id);let n=w.power?1:strikes||m.attacks;if(!strikes||w.power)m.action=0;while(n>0&&!k.target.dead){E.attack(s,m,k.target,w);n--}strikes=w.power?0:n;break}
@@ -238,7 +239,7 @@ let cur=null;export function pad(k,dx=0,dy=0){if(!me||busy||Cards.isOpen())retur
   if(k==='who'){const u=s.units.find(u=>!u.dead&&u.x===cur?.x&&u.y===cur?.y);if(u)peekAt(u);return}if(k==='end')return endTurn();if(k==='b'){const h=$('acts').querySelector('.held');if(h)h.classList.remove('held');return cancel()}
   if(k==='a'){const h=$('acts').querySelector('.held');if(h){h.classList.remove('held');h.click();V.cursor(cur);return}if(!$('go').hidden&&(sel.ready||sel.group))return confirm();return touch({unit:s.units.find(u=>!u.dead&&u.x===cur.x&&u.y===cur.y&&u!==me)||null,tile:{...cur}})}
   V.cursor(cur);const p=V.pos(cur.x,cur.y);if(!inView(p))V.look(p);if(sel.mode==='move'){const n=moves.get(cur.y*100+cur.x);if(n?.d){sel.tile={x:n.x,y:n.y};paint()}}}
-const tap=(x,y)=>me&&!busy&&(V.cursor(null),cur=null,touch(V.pick(x,y,s.units.filter(u=>!u.dead))));
+const tap=(x,y)=>me&&!busy&&(V.cursor(null),cur=null,touch(V.pick(x,y,s.units.filter(u=>!u.dead),sel.mode!=='move'&&targets?.()||null)));
 function touch(h){if(!me||busy)return;const a=area(),t=targets();
   if(!a&&!h.unit&&h.tile&&!['kit','touch','mark','order','stim'].includes(sel.mode)&&sel.mode!=='power'){const b=barrels().find(b=>b.x===h.tile.x&&b.y===h.tile.y);if(b){if(sel.mode==='barrel'&&sel.tile===b)return confirm();sel={mode:'barrel',tile:b};play('select');return refresh()}if(sel.mode==='barrel'){sel={mode:'move'};return refresh()}}
   if(sel.mode==='barrel'&&h.unit)sel={mode:'move'};

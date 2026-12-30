@@ -3,7 +3,7 @@ import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {join,must} from './perpetua.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const T=new World('tern',$=>f($,'tn')&&port($.S)==='tn');
-T.cast({frankie:['Frankie','frankie'],frankm:['Frankie','frankm'],hart:['Clemency Hart, of Meliora','hart'],honor:['A voice on a very long line',null],cass:['Cass','cass'],post:['Patrol Post Eleven','cass'],una:['Una Thorsen','una'],ragna:['Ragna, harbormistress','ragna'],magnus:['Magnus Bly, storekeeper','magnus'],pip:['Pipaluk, who dives','pip'],eskil:['Old Eskil','eskil'],rask:['Aksel Rask of Landfall','rask'],ilse:['Ilse, Rask’s second','ilse'],vane:['Commander Vane','vane'],ensign:['An ensign','ensign'],nils:['Nils, aged nine','nils'],gudrun:['Gudrun','gudrun'],birk:['Birk','birk'],lotte:['Lotte','lotte'],solveig:['Sister Solveig','solveig'],recruit:['A boy with a rifle','recruit'],hall2:['Somebody at the back',null],freight:['A man with a cutting torch','raider'],intent:['The Good Intent’s log',null]});
+T.cast({bondc:['Mr. Purdy, of Dray','purdy'],frankie:['Frankie','frankie'],frankm:['Frankie','frankm'],hart:['Clemency Hart, of Meliora','hart'],honor:['A voice on a very long line',null],cass:['Cass','cass'],post:['Patrol Post Eleven','cass'],una:['Una Thorsen','una'],ragna:['Ragna, harbormistress','ragna'],magnus:['Magnus Bly, storekeeper','magnus'],pip:['Pipaluk, who dives','pip'],eskil:['Old Eskil','eskil'],rask:['Aksel Rask of Landfall','rask'],ilse:['Ilse, Rask’s second','ilse'],vane:['Commander Vane','vane'],ensign:['An ensign','ensign'],nils:['Nils, aged nine','nils'],gudrun:['Gudrun','gudrun'],birk:['Birk','birk'],lotte:['Lotte','lotte'],solveig:['Sister Solveig','solveig'],recruit:['A boy with a rifle','recruit'],hall2:['Somebody at the back',null],freight:['A man with a cutting torch','raider'],intent:['The Good Intent’s log',null]});
 // ---------- ways through ----------
 const D=(...a)=>T.door(...a);
 D('ship','post',20,2,'Down the dock, to Post Eleven',[10,11],'tn-call');D('post','ship',10,12,'Your ship',[20,2]);
@@ -136,6 +136,10 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
    ragna: Oh, for… It's Tuesday. It's the bond men.
    juno: Dray.
    ragna: They buy up what people owe. They come for a stove, or a boat. Last week it was Birk's front door. He'd had it from his dad.`);
+  await tell($,`He's a big, pink, cheerful man. He's got a child's sledge under his arm, with a name painted on it.
+   bondc: Morning, Ragna! Isn't it bracing? I'm on commission, you know. I do so look forward to a Tuesday.
+   bondc: We did the Lunds first. She'd hidden the baby's blanket under the baby! I had to laugh. I said, "I've got to have it, love, it's on the list." You should have seen her face.
+   He's got the blanket on, round his neck. It's yellow.`);
   const b=await choose($,'The one with the clipboard\'s reading out a name. It\'s Harald\'s.',{juno:['Look at Juno.',`juno: Can I see that? The paper. I used to have one like it.
      She reads all of it. Then she folds it up very small, and gives it back to him, and smiles.
      juno: That's lapsed. You want to be off this dock. I'll give you a count of ten.`,{if:crew($,'juno'),like:['juno',1],set:'tn-count'}],
@@ -148,7 +152,14 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   if(b.id==='pay')$.pay(-120);
   if(!f($,'tn-law')&&b.id!=='pay')for(;;){const w=await $.fight([['enforcer',18,6,'Bailiff Sergeant'],['trooper',20,5,'Bailiff 1'],['trooper',20,8,'Bailiff 2'],['burner',22,6,'Bailiff with a torch'],['spotter',23,9,'Bailiff’s Lookout']],{scale:.86,goal:{type:"stop",text:"He’s got the box under his arm, and he’s off down the hill with it. Stop him."}});if(w)break;await tell($,`ragna: Up you get. They've had the stove. We've another one. We've plenty.
     There isn't another one. She's burning a chair. The bond men have stopped to argue about how to carry it.`);$.rest(true)}
-  else await tell($,`The bond men go. They go slowly, so as to look as though it was their idea.`);
+  else await tell($,`The bond men go. They go slowly, so as to look as though it was their idea.
+   bondc: Same time next week, then! Tell your Harald I said to wrap up!`);
+  await choose($,'He\'s still got the blanket on.',{take:['Hold out your hand for it.',`bondc: What, this? It's worth nothing. I only had it off them for the look of the thing.
+     He takes it off, and he drops it, and he puts his boot on it, and turns. Then he goes.
+     Ragna's got it into hot water before he's off the dock.`,{like:['juno',1],set:'bond-bl'}],
+    name:['"What\'s your name?"',`bondc: Purdy! Two d's? No, one! Why?
+     ledger!: I am writing it down.
+     bondc: Oh, lovely. Put that I'm *thorough*.`,{set:'bond-name',lean:'s1'}]});
   await tell($,`ragna: I'd too many visitors anyway. Go on up, you're letting the heat out. The Speaker's at the Keel, and she'll not see you hungry, so you've supper to get through first. Don't argue.
    ragna: Lamp in the window means food and to spare. You go in. You sit down. You don't say "Oh, I couldn't." That's the only rule we've got.
    cass: She means that, sir. It's from the first winter. If you've got enough, you put your lamp in the window. It's what it's for.`)}},
