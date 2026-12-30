@@ -33,7 +33,9 @@ export function ask(s,u){u.action=0;s.asks=(s.asks||0)+1;s.askedAt=s.round;const
 // Where nobody’s said exactly where, find somewhere sensible on the floor there is.
 const all=(map,u,n)=>[...E.reach({map,units:[]},u,n).values()];
 export function lay(g,map,party,list){if(!g)return g;const lead=party[0],who=list.find(u=>g.who_&&u.name===g.who_)||list[0];
-  if(g.type==='leader'){who.chief=true;if(!who.boss)who.hp=who.hpMax=Math.round(who.hpMax*1.45);who.spMax=who.sp=who.sp+4+2*(who.rank||1);who.nerve=0;return g}
+  if(g.type==='leader'){who.chief=true;if(!who.boss)who.hp=who.hpMax=Math.round(who.hpMax*1.45);who.spMax=who.sp=who.sp+4+2*(who.rank||1);who.nerve=0;
+    // Whoever’s in charge should last two or three rounds, or there’s no fight, only an errand
+    const L=Math.max(...party.map(u=>u.level||1));if(L>3)who.hp=who.hpMax=Math.max(who.hpMax,Math.round(Math.min(20*(L+2),who.hpMax*2.6)));return g}
   const home=E.reach({map,units:[]},lead,90),far=p=>home.get(p.y*100+p.x)?.d??99,patch=c=>{const o=[];for(let y=c.y-1;y<=c.y+1;y++)for(let x=c.x-1;x<=c.x+1;x++)if(home.has(y*100+x))o.push({x,y});return o};
   if(g.type==='seize'){if(!g.zone?.length){const C={x:list.reduce((t,u)=>t+u.x,0)/list.length,y:list.reduce((t,u)=>t+u.y,0)/list.length},m={x:(C.x+lead.x)/2,y:(C.y+lead.y)/2};let b=null;for(const p of home.values()){if(p.d<3||p.d>14||patch(p).length<7)continue;const v=Math.hypot(p.x-m.x,p.y-m.y)-2.5*(map.ups?.[p.y]?.[p.x]||0);if(!b||v<b.v)b={v,p}}if(!b)return null;g.zone=patch(b.p)}g.need||=3;g.got=0;return g}
   if(g.type==='touch'&&g.auto&&!g.points?.length){const l=[];for(const p of [...home.values()].filter(p=>p.d>3&&p.d<16&&patch(p).length>5).sort((a,b)=>Math.abs(a.d-8)-Math.abs(b.d-8)))if(l.length<g.auto&&l.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>5)&&!list.some(u=>u.x===p.x&&u.y===p.y))l.push({x:p.x,y:p.y,label:g.label||'Work it'});if(l.length<g.auto)return null;g.points=l;return g}
