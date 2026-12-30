@@ -11,7 +11,7 @@ T.side('warmend','The Warm End',['tn-dive'],[
    pip: It was all right while the pipe was cold. Now it's running again, and there's a warm end, and something's moved into it.
    ${crew($,'neve')?'neve: What sort of something?\n   ':''}pip: I didn't stop to ask. I gave it eleven tugs.`)}},
  {f:'wm-2',at:['seabed',24,4,'A side pipe. It\'s warm'],text:$=>f($,'wm-left')?'You left the things in the pipe alone, and moved the rope. Pipaluk\'s put up a sign. Nobody\'s sure who it\'s for.':'The things in the warm end of the pipe have gone somewhere deeper. You left the eggs where they were.',run:async $=>{await tell($,`It's the only warm place on the whole of the seabed.
-   There's a heap of rope in there, all chewed up small, and pressed down in the middle.
+   Inside, there's a heap of rope, all chewed up small, and pressed down in the middle.
    ${crew($,'cass')?'cass: Sir. I think that we\'re standing on somebody\'s doorstep.\n   ':''}Something unfolds. It's got more legs than it needs, and there's a hook on the end of every one.`);
    const won=await $.fight([['stalker',21,5,'Pipe Claw 1','reaper'],['stalker',26,2,'Pipe Claw 2','reaper'],['stalker',19,8,'Pipe Claw 3','reaper'],['stalker',27,8,'Pipe Claw 4','reaper']],{scale:.9,way:{q:'They\'ve stopped between you and the pipe. They aren\'t coming any nearer.',text:'Put your lamp down. Go backward, slowly, and don\'t look at the heap.',skill:'survival',dc:15,win:'You go back one step at a time. When you\'re about ten yards off, the biggest one picks up the lamp. She carries it in, and puts it down in the middle of the rope, where it\'s warm.',lose:'You go back one step. There\'s one behind you.'}});
    if(!won){$.rest(true);await tell($,`You come up a good deal faster than you went down.
@@ -197,6 +197,6 @@ T.side('wrong','A Light in the Wrong Place',['tn-chase'],[
      donal: You get to polish it.
      It's as if somebody'd told him about Christmas.`,{set:'wl-light',like:['cass',2]}],
      pike:['"Where would you like to go?"',`smith2: With her.
-     She's in the cell at Post Eleven. She gives you a promise, and a set of false keys, and the end of her scarf.
+     It takes a bit of arranging, because she's in the cell at Post Eleven. She gives you a promise, and a set of false keys, and the end of her scarf.
      cass: I've written it down as "left on foot." They did, sir.`,{set:'wl-pike',like:['neve',2]}]});$.pay(90);$.stand('landfall',1)}}]);
 T.talk('farlight','smith2',9,6,1,'Smith, polishing','wl-light',chat('xsmi',`smith2: I've been up fourteen times!`,`smith2: They both told me not to listen to the other one.`));

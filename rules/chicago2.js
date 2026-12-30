@@ -148,10 +148,10 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
    await choose($,'There\'s a man on the other side of the street, in a long coat. He\'s looking at the hot dog cart. He licks his lips.',{swear:['"We\'ll find them. All eight."',`hotdog: You'd do that? For a hot dog?
      caldis: I've started wars for less.`,{like:['caldis',2]}],why:['"What\'s so bad about ketchup?"',`Everyone in the street has stopped walking.
      hotdog: …They're from out of town. They don't KNOW.
-     benny: Jeez, you guys.`,{set:'do-why',like:['neve',2]}]})}},
+     `,{set:'do-why',like:['neve',2]}]})}},
  {f:'do-2',goal:'Eight things for the last true Chicago dog. Somebody in this city\'s still got every one of them.',need:8,text:'All eight. They\'re in Moru\'s pocket. She says it\'s the best that her coat\'s ever smelled.',parts:[
   {f:'dg-bun',at:['union',28,13,'A teacher, and a very old lunchbox'],who:[['teach',29,13,-1.5]],run:async $=>{await tell($,`teach: Poppy seeds? We grew them for science. They've each got a jar. They've each got a name.
-     There are thirty children, watching you.
+     Thirty jars, and thirty children, watching you.
      teach: You'd need about two hundred for one bun. Ask nicely.`);await choose($,'The one on the end is called Gerald. He\'s got a face drawn on him.',{ask:['"Would Gerald like to be famous?"',`It takes ten minutes, and there's a show of hands.
        You get two hundred and thirty seeds, and a note that says that Gerald likes to be near the top.`,{like:['tomas',1]}]})}},
   {f:'dg-must',at:['loop',6,10,'The deep dish side of the street'],who:[['dish',5,10,1.5],['tavern',8,10,-1.5]],run:async $=>{await tell($,`Somebody's painted a white line down the middle of the sidewalk, and there's a man on each side of it. They've got the same nose.
@@ -188,9 +188,9 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
   {f:'dg-pep',at:['loop',28,4,'An Italian beef, and an argument'],who:[['beef',29,3,-.6]],run:async $=>{await tell($,`beef: Dry, wet, or dipped?
      juno: What's dipped?
      She takes the whole sandwich. She puts it in the gravy. She holds it under. It's got the structural integrity of a wet sock.
-     juno: Oh my God.
+     juno!: Oh my God.
      beef: You stand like this. Elbows on the counter. Feet back. That's the Italian stance. Otherwise it goes on your shoes.
-     There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
+     All of you do the stance. There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
        You see your grandmother. You see the beginning of the world. You see, very briefly, God, and he's got a glass of milk.
        beef: That's a sport pepper. Take the jar, honey. You earned it.`,{like:['juno',3]}],buy:['Pay for two.',`beef: Two? You want two? Who eats two?
        hotdog!: It's TWO! It's ALWAYS TWO!
@@ -293,7 +293,7 @@ C.talk('river','ketch',18,3,.4,'A man in a long coat',['do-1','!do-3'],chat('xke
 C.talk('union','teach',29,13,-1.5,'A teacher with thirty kids',['ci-union','dg-bun'],chat('xtea',`teach: They want to know if Gerald was brave.`,`teach: We're doing fractions. It's going fine. It's three-quarters of the way to fine.`));
 after(C,'ci-need',{f:'ci-car',id:'car',at:['loop',22,9,'A long black car, and Captain Gage'],who:[['gage',21,9,1.5],['benny',18,9,1.4],['cop',24,9,-1.5]],goal:'There\'s a long black car in the Loop, and it\'s waiting for you.',run:async $=>{
   await tell($,`gage: It's six blocks. I thought you'd like to see it.
-   There aren't any headlights. They pass you things, through the window: here's where the theaters were. Here's where they had the parade.`);
+   You go slowly, without any headlights. They tell you things, through the window: here's where the theaters were. Here's where they had the parade.`);
   await tell($,`You go past a school. You go past a line. It goes right round the block, and then it goes round again. It's all people with coins in their hands, and there's one post at the front.
    juno: How long's that take?
    gage: About as long as a breath. That's what they say here. It means about an hour.

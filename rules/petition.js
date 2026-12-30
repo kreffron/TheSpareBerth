@@ -95,7 +95,7 @@ T.side('case3','The Captain Will Hear You: Signe\'s Share',['tn-rask'],[{f:'pt-3
      You put yours on the counter. Everybody who came with you does it, too. It's about a week.
      magnus: Give her my best.
      He gets it out without any trouble at all.`,{lean:'m2',set:'p3m'}],
-   d:['"There are eleven children, Mr. Ness. It\'s got to come back."',`He's got it all in her basket. Four months. Every biscuit's been wrapped up in paper, and tied, with a bow.
+   d:['"There are eleven children, Mr. Ness. It\'s got to come back."',`He's back in an hour, with all of it in her basket. Four months. Every biscuit's been wrapped up in paper, and tied, with a bow.
      halvard: She'd be ashamed of me. She'd have made me stand in the corridor.
      Magnus counts them in. He can't see the numbers.
      Nobody's told them why.`,{lean:'d2',set:'p3d'}],
@@ -158,7 +158,7 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
      There are seven engagements broken off. On the second day, a woman stands up, in front of everybody, and says it herself, before they get to her. And somebody goes and stands next to her.
      By Friday, there's a queue to say it.
      Nobody's looking at anybody sideways. They all know.`,{lean:'h2',set:'p5h'}],
-   m:['"There\'s an urn in the tea shop. It\'s always short of fuel."',`He puts them in one at a time. He doesn't read them. He knows them.
+   m:['"There\'s an urn in the tea shop. It\'s always short of fuel."',`He puts the letters in, one at a time. He doesn't read them. He knows them.
      sprott: There. It goes up quite quickly.
      They all know, by breakfast. Nobody ever finds out who. Everybody on the Mile is very, very kind to everybody else, for years.`,{lean:'m2',set:'p5m'}],
    d:['"Lock it up. Twenty years. Write the date on it, and let everybody see you do it."',`sprott: Twenty.

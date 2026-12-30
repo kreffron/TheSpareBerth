@@ -39,7 +39,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    ita: Captain. You've got a ship. You've had whatever's going, I should think. Go up and look. Take them some bread.
    moru: I am…
    You hadn't seen her do that.
-   moru: I am staying with the door.`);await tell($,`She's got one hand flat on the wall.`)}},
+   moru: I am staying with the door.`);await tell($,`Moru's got one hand flat on the wall.`)}},
 {f:'br-wind',goal:'Go aboard the Second Wind, and find out what\'s really wrong with her.',parts:[
  {f:'wi-ros',at:['plague',22,2,'The captain, asleep on her feet'],who:[['ros',23,3,-1.4]],run:async $=>{await tell($,`ros: You came in.
     She hasn't got a mask on. She's about thirty-five, and she's gray, and it isn't illness. One hand's on the wheel. It's tied there, with a scarf.
@@ -115,7 +115,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    Captain Tovar's behind her, on the stair. She's got the book.
    ros: It says they stopped knocking after nine minutes. It says they could see her, through the glass. It says, "There's a very young one, and she's crying. Don't frighten her. We'll go and sit down."`);
   await tell($,`Every bell on that coat is ringing.
-   moru: They are stopping for me?
+   moru!: They are stopping for me?
    ros: It's the last line. My gran used to read it to us. She said, "That's who you come from."`);
   await tell($,`She sits down on the stair. Then she sits down as well, on the next one up, and she puts her arm as far round as it'll go.
    Nobody says anything.`);
@@ -169,7 +169,7 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
       pilar: Again! Again!
       Fintan's got his hand over his eyes.`,{set:'pi-fast',like:['juno',1]}]})}},
  {f:'cw-sand',at:['causeway',30,7,'The far sand'],run:async $=>tell($,`You walk out until there's nothing in any direction. It's flat, and it shines, and there's a sky under your feet.
-   And there's a light, up there. It's coming down a good deal too fast.
+   And there's a light, up in the real one. It's coming down a good deal too fast.
    cass: She's got no left engine, sir. She's doing it on one.
    juno: Everyone get off the X.`)}],run:async $=>{
   await tell($,`It isn't a landing. It's a sort of argument. There's a wall of water, and there's a noise like the end of a piano, and there's steam. And then the door falls off.
@@ -183,7 +183,7 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
   await battle($,[['burner',34,8,'Cordon Cleanser 1'],['drone',30,5,'Cordon Drone 1'],['burner',29,10,'Cordon Cleanser 2'],['walker',35,6,'Cordon Marshal']],{scale:f($,'br-pink')?.36:.42,goal:{type:'hold',rounds:6,ward:['trooper',24,7,'Captain Tovar','ros'],text:'Three hundred and twelve people are walking to the island. Give them six rounds to get there, and keep Captain Tovar on her feet.',waves:[{at:2,foes:[['drone',19,8,'Cordon Drone 2'],['drone',16,5,'Cordon Drone 3']]},{at:4,foes:[['burner',36,7,'Cordon Cleanser 3'],['stalker',28,5,'Bell Buoy']]}]}},`The water's round your ankles. You're being dragged by the collar. It's a pram.
     aber: I'm not supposed to have excitement!`);
   await tell($,`The last of them comes up out of the sea with the water round his waist. He's carrying two other people's children, and one of their goats.
-   There's just a line of jam jars, going out, one after the other. They go *plip*.
+   The causeway's gone. There's just a line of jam jars, going out, one after the other. They go *plip*.
    ita: How many?
    ledger!: Three hundred and twelve.
    ita: How many should there be?

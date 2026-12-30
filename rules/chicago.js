@@ -20,7 +20,7 @@ D('river','lungs',33,7,'The Lungs',[1,8],'ci-river',$=>tell($,`The door's steel,
 D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a truck. There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
 
 C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run:async $=>{await $.floor();
-  await tell($,`It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
+  await tell($,`You'd all thought that Earth would be blue. It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
    neve: It's… Is that it? It's so small.
    juno: My dad had a picture. It was off a calendar.
    Tomas has moved over, so that there's room for her at the glass.
@@ -141,7 +141,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      juno: Good. That's sense, that is.
      kidc: It's supposed to be warm. It's supposed to stir up the lake, so stuff grows, so there's air. But the wheel's stuck. It's been stuck since my grandpa.`);
      await choose($,'It\'s eight feet across. It\'s got rust on it like bark.',{turn:['Turn it.','',{skill:'athletics',dc:21,win:`It doesn't move. It *moves*.
-       There's a groan, from under the whole street. And the river, which has been lying there like an old dog, gets up, and goes for a walk.`,lose:`It doesn't move. Then the kid gets on as well, in his hat.
+       There's a groan, from under the whole street. And the river, which has been lying there like an old dog, gets up, and goes for a walk.`,lose:`The wheel doesn't move. Then the kid gets on as well, in his hat.
        It moves.
        kidc: I did that! That was ME!`,set:'ri-turn'}],
       moru:['"Moru. Would you mind?"',`moru: Lefty loosey?
@@ -184,7 +184,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      You've got up every morning for seven years, and it's been there every time, sitting on the end of the bed.
      She doesn't write anything down.`,{if:f($,'fr-aboard'),set:'to-who',like:['juno',4]}],
     ask:['"Has anybody asked the ones who are staying?"',`whit: What would be the point?
-     juno: They might know something that you don't. There's a lady on the Brown Line who built submarines.
+     juno!: They might know something that you don't. There's a lady on the Brown Line who built submarines.
      whit: …What was her name?`,{set:'to-ask',like:['juno',4]}]});
   await tell($,`whit: I was so hoping that you'd be sensible.
    whit: It's at midnight. You're welcome to the lemons.
@@ -225,7 +225,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`tomas: May I?
    He puts his hand flat on the side of it. You've seen him do that to a kettle.
    tomas: She isn't broken. She's lonely. They were never meant to work on their own, poor things. There ought to be a wood, to feed her. There ought to be warm water going past. Somebody built a lung, and they forgot to build the rest of the body.
-   ledger: This part, here. It is a scrubber. It is a number six.
+   ledger!: This part, here. It is a scrubber. It is a number six.
    juno: …You're joking.`);
   await choose($,'Every one of them is looking at it. It\'s all in there. It\'s everywhere that you\'ve been.',{call:['Get on the radio. "Everybody? We need you to talk us through it."',`A crackle; eleven days of nothing.
      ferry: Is that Tomas? It's Hollis! What color's the flange? — No, dear, you want the brown leaves — Tell her to listen for a tick —
@@ -330,7 +330,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      And then the speaker on the wall goes *pop*.
      ferry: Tern here. We've been talking. We've got a hundred and twelve spare beds. — Terrace Nine. There's a barn. — This is the *Perpetua*. We have six hundred cabins, and I'm told that the ice sculpture will have to go. — Inari. It's Dov. We're putting up more plates.
      There's one from every world. Miss Okafor types it all down.`,{if:many&&ships,set:'an-both',like:['moru',5]}],
-    know:['"You don\'t need saving. You need to know how. We\'ll send everybody who does."',`tomas: I'll start on Monday. I'd want a bench.
+    know:['"You don\'t need saving. You need to know how. We\'ll send everybody who does."',`tomas!: I'll start on Monday. I'd want a bench.
      augie!: You can have *my* bench.
      There's the lady with the mitten. There's a girl who can't be more than nine.
      mayor: Is this a class? Are we having a class?
@@ -357,6 +357,11 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    benny: Do I gotta charge you?
    juno: No, Benny.
    He takes off the tank. He puts it down on the sand.`);
+  await choose($,'It\'s nearly dark. There\'s room in three places.',{roof:['Lie down on the sand, next to Neve.',`neve!: Don't talk. I'm listening to it not have a lid on.`,{like:['neve',2]}],
+    lake:['Take your boots off, and go and stand in it.',`It's so cold that you shout. Up on the dune, forty people cheer.
+     It comes up over your feet, and goes back, and comes up again. Nobody's running it.`,{like:['cass',1]}],
+    cart:['Help Mr. Papadakis with the onions.',`hotdog: Finer. *Finer*. What are you, building a wall?
+     He takes the knife off you. He gives you a hot dog. He won't take anything for it, and he's furious about that as well.`,{like:['tomas',1]}]});
   await tell($,`They've made a fire. Mr. Papadakis has brought the cart. He got it up the hill by shouting at it.
    neve!: It's got no roof.
    She's lying on her back. There's just the sky, going up and up, and there's air in it, and nobody made it, and nobody's selling it.

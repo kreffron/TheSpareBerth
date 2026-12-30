@@ -27,8 +27,8 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   {f:'sb-pipe',at:['seabed',12,9,'The mouth of a great pipe'],run:async $=>tell($,`The vent's as high as a house. It ought to be roaring. There's a trickle, and you put your glove in it, and it's hardly warmer than the rest.
     tomas: That's a tenth of what it's for. There's nothing wrong with the pipe. Somebody's not sending anything down it.`)},
   {f:'sb-net',at:['seabed',22,12,'A net, a mile long'],run:async $=>tell($,`A net, very fine, goes off into the green on both sides. It's full. They hang there, quite still, all the same silver.
-    There's a tag on it. RECOVERY OF ASSETS IN LIEU.
-    juno: They took the fish. They sent a machine down to take the fish.
+    The net's got a tag on it. RECOVERY OF ASSETS IN LIEU.
+    juno!: They took the fish. They sent a machine down to take the fish.
     cass: You can't do that. You can't… There's children up there. There's a baby.`)},
   {f:'sb-bell',at:['seabed',4,12,'Something round, in the weed'],run:async $=>{await tell($,`A ship's bell. It says GOOD INTENT, and a date, four years ago.
     ${f($,'tn-mile')?`cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.`:`cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);$.set('tn-bell')}}],run:async $=>{
@@ -57,7 +57,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   {f:'kt-b',at:['kettle',14,2,'A lemon tree'],run:async $=>{await tell($,`Behind a glass wall, five lemon trees in tubs, on the coldest world in the Hyades. One lemon.
     There's a card. "TERN'S LEMON. NOT RIPE."
     cass: Everyone comes to look at it, sir. On Sundays. Nobody's ever touched it.`);$.set('kt-lemon')}},
-  {f:'kt-c',at:['kettle',4,9,'An empty space, with bolts round it'],run:async $=>tell($,`tomas: That's where the core goes. It's the heart. Look at these. Somebody undid them. They used the right spanner, and they put the bolts in a tin, so that they wouldn't get lost.
+  {f:'kt-c',at:['kettle',4,9,'An empty space, with bolts round it'],run:async $=>tell($,`tomas!: That's where the core goes. It's the heart. Look at these. Somebody undid them. They used the right spanner, and they put the bolts in a tin, so that they wouldn't get lost.
     neve: That's how we do it. That's how Landfall does it.`)}],run:async $=>{
   await tell($,`tomas: Who's touched the green scarf?
    Four men have come to the top of the stair, with cans on their backs, and a clipboard.
@@ -78,7 +78,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     cass: He'll have sat down somewhere, sir. He knows not to walk about in it.`)}],run:async $=>{
   await tell($,`And then it's all white, and it's all noise, and you're holding on to the belt in front.`);
   const a=await choose($,'You could walk past him at an arm\'s length and never know.',{lamp:['Stop. Put all your lamps in one place, up high. Let *him* find *you*.',`cass: A lamp in the window! Sir, that's… Yes. Yes, sir!
-     He stands there with it held up over his head, in the wind, with his arms shaking, for forty minutes. He doesn't ask to be relieved.`,{like:['cass',2],set:'mi-lamp'}],
+     He ties the lamps to a boat hook. He stands there with it held up over his head, in the wind, with his arms shaking, for forty minutes. He doesn't ask to be relieved.`,{like:['cass',2],set:'mi-lamp'}],
     track:['Follow the bad hip.','',{skill:'survival',dc:19,win:`There's a scrape, about as long as a finger, and then another one after it.`,lose:`You find a scrape. It's yours. You've been round in a circle, and it's cost you an hour, and you can't feel your left hand.`,won:'mi-track'}],
     clarinet:['"Cass. Did you bring the clarinet?"',`He looks as if he'd rather that you'd hit him.
      It's the most dreadful noise. It goes out over the ice like a goose that's had bad news. He plays it again, and again. And away off to the left, quite cross, somebody starts to sing it properly.`,{if:crew($,'cass'),set:'mi-song',like:['cass',2]}]});
@@ -171,7 +171,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    una: I rang for a meeting. That was an hour ago.
    In Skerry, everybody brings their own chair. There aren't any chairs.
    una: I'd got it ready, you know. I've had it ready for four years. And that boy's read it out between the weather and good night.
-`+(crew($,'cass')?`cass: I'm sorry, ma'am.
+`+(crew($,'cass')?`cass!: I'm sorry, ma'am.
    una: Whatever for? You're the only one who said it.`:`She isn't angry with him. She seems to be trying it, to see if she could be.`));
   await choose($,'She\'s darning a very small sock. It isn\'t hers. She hasn\'t got anybody that small.',{bell:['Put the ship\'s bell on the table.',`una: I've been waiting four years for somebody to do that.`,{if:f($,'tn-bell')}],
     why:['"Why didn\'t you tell them?"',`The needle stops.
@@ -182,7 +182,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    una: I knew what it was in the morning. It was the kindest thing that anybody'd ever done to us. And we'd killed it.
    una: So I thought, I'll tell them after the winter. And then it was after the next.`);
   await tell($,`una: And then we'd have starved to death next door to it, Captain, because I couldn't stand to be thanked by those people.
-   cass: You could have asked *me*, ma'am.
+   cass!: You could have asked *me*, ma'am.
    una: I know I could. You'd have said yes. That's why nobody could ever ask you.`);
   const a=await choose($,'She\'s got her thimble on. Everybody out there knows what she did. Nobody\'s asked her why.',{self:['"They won\'t come in. So go out to them. I\'ll walk next to you."',`una: Next to me. Not in front.
      You say, next to.

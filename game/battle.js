@@ -4,7 +4,7 @@ import * as E from '../rules/engine.js';
 import {takeTurn,foresee} from '../rules/ai.js';import {set as SET} from './settings.js';import {canAsk,askPct,ask} from '../rules/temper.js';
 import {about as beast} from '../rules/beasts.js';import {POWERS,maxTier,GRENADES,NEWER} from '../rules/data.js';
 import * as Cards from './cards.js';import {STIM,stimName,bagNote,use as useStim} from '../rules/stims.js';import * as Panels from './panels.js';import * as Map_ from './map.js';
-import {play,music,hurt} from './sound.js';import {sex} from './who.js';
+import {play,music,heat,hurt} from './sound.js';import {sex} from './who.js';
 const $=id=>document.getElementById(id),{dist}=E,wait=V.wait;
 const BEAM={kinetic:0xffe2a0,thermal:0xff5a36,shock:0x8fb6ff,force:0xc79bff};
 import {STUNT,left as unused,aimFor,canLand,stunt as doStunt} from '../rules/arts.js';
@@ -127,6 +127,8 @@ function note(e){const n=u=>name(u),add=(k,t)=>{log.push([k,t]);if(log.length>40
   case'hurt':add('sub',`${n(e.u)} loses ${[e.shield?e.shield+' shield':'',e.lost?e.lost+' hit points':''].filter(Boolean).join(' and ')||'nothing'}.`);break;case'heal':add('sub',`${n(e.u)} gets back ${e.n} hit points.`);break;case'drop':add(e.u.side==='hero'?'bad':'good',`${n(e.u)} is ${e.dead?'out of it':'down'}.`);break;case'note':add('sub',`${n(e.u)}: ${e.text}`);break;
   case'power':add(side(e.u),`${n(e.u)} uses ${POWERS[e.id].name}.`);break;case'stunt':add(side(e.u),`${n(e.u)}: ${STUNT[e.id][0]}.`);break;case'grenade':add(side(e.u),`${n(e.u)} throws a ${GRENADES[e.kind].name.toLowerCase()}.`);break;case'stim':add(side(e.u),`${n(e.u)} uses: ${stimName(e.id)}${e.target!==e.u?', on '+n(e.target):''}.`);break;case'warn':add('bad',e.text+'.');break;case'lever':add('good',`${n(e.u)}: ${e.l.label.toLowerCase()}.`);break;case'windup':add('bad',`${n(e.u)} is winding up.`);break;case'boom':add('sub','Something on the floor goes off.');break;case'burst':add('sub',e.cold?'A coolant tank bursts.':'A barrel goes up.');break;case'arrive':add('bad',`${n(e.u)} turns up.`);break;case'fails':add('bad',e.dead?`${n(e.u)} is lost.`:`${n(e.u)} is fading, ${e.fails||0} of 3, and holding on, ${e.succ||0} of 3.`);break}}
 
+// How loud the fight ought to feel: later rounds, a boss at half, and one of you on the floor
+function swell(){const b=s.units.some(u=>u.boss&&u.hp<=u.hpMax/2&&!u.dead),d=s.units.some(u=>u.side==='hero'&&u.down),hurt=s.units.some(u=>u.side==='hero'&&!u.down&&u.hp<u.hpMax*.4);heat(.35+.15*Math.min(3,s.round-1)+(b?.3:0)+(d?.3:hurt?.12:0))}
 // ---------- the player's turn ----------
 let tipOnce=()=>{};export const setTip=f=>tipOnce=f;
 let ready=[];
@@ -270,7 +272,7 @@ export async function battle(heroes,foes,place,level,{seed=Date.now(),goal=null,
         for(const g of group){s.now=g;g.sl=0;const ok=E.startTurn(s,g);if(ok)for(let k=g.level>=8?2:1;k--;)E.droneShot(s,g);await playback();if(ok)ready.push(g);else E.endTurn(s,g);if(win=E.over(s))break}
         while(!win&&ready.length){const v=ready.find(x=>!x.down&&!x.dead&&!byItself(x))||ready.find(x=>!x.down&&!x.dead);if(!v){for(const g of ready)E.endTurn(s,g);break}if(byItself(v)){s.now=v;busy=true;say(`${v.name}’s turn`);order();labels();crew();const p=V.fig(v).root.position;if(!inView(p))V.look(p);await wait(260);try{takeTurn(s,v,true)}catch(x){console.error(x);E.endTurn(s,v)}ready=ready.filter(x=>x!==v);await playback();busy=false;win=E.over(s);continue}const m=await playerTurn(v);if(m==='auto')continue;E.endTurn(s,m);ready=ready.filter(x=>x!==m);await playback();win=E.over(s)}ready=[]}
       win=E.over(s)}
-    if(win)break;win=E.newRound(s);log.push(['round','Round '+s.round]);zones();await playback()}
+    if(win)break;win=E.newRound(s);log.push(['round','Round '+s.round]);swell();zones();await playback()}
   V.field(null);s.now=null;const won=win==='hero',up=s.units.filter(u=>u.side==='hero'&&!u.down&&!u.dead);if(won)up.forEach((u,i)=>V.fig(u).once(['yes','cheer','hello','joy'][(i+s.units.length)%4],{cap:1.9}));play(won?'victory':'deny');await wait(1500);
   for(const m of mines_.values())V.unmine(m);mines_.clear();mines.left=s.mines;music(null);V.knobs([]);V.zone([]);V.danger([]);V.beacons([]);$('fgoal').hidden=true;Panels.hide();$('top').hidden=true;$('ticker').textContent='';V.tagsOn(false);V.show([]);V.mark([]);return{won,all:s.units,rounds:s.round,standing:up.length}}
 // Everybody just as they were before it began, so that it can begin again

@@ -80,7 +80,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       freight: …Twenty-three. We've four days. We were going to ask. And then we thought, well. Nobody gives you anything.
       cass: I've got a form for it! I've got a form! Tell them it's free!`,lose:`freight: We need all of it. There's a man at Pell pays by the ton.`,won:'mar-peace'}]});
   if(f($,'mar-peace')){await tell($,`Cass stamps twenty-three forms. He offers twenty-three biscuits.
-    There are six at the back who'd rather have had the lot.
+    Not everybody’s cheering. There are six at the back who’d rather have had the lot.
     freight: That's a nice story. Load it up.`)}
   for(;;){const w=await $.fight([['burner',19,8,'Freight Cutter'],['trooper',20,5,'Freight Hand 1'],['raider',21,6,'Freight Hand 2'],['gunner',18,9,'Ship’s Gunner'],...(f($,'mar-fewer')||f($,'mar-peace')?[]:[['trooper',16,7,'Freight Hand 3'],['enforcer',21,7,'Bosun Kray']])],{scale:f($,'mar-peace')?.62:.8,goal:{type:'guard',ward:['trooper',12,7,'Cass','cass'],text:'Hold the tank door, and keep Patrolman Idowu on his feet.'}});if(w)break;await tell($,`cass: I've got you, sir. I've got you. It's all right. I do this one all the time.
      You wake up under a blanket with a number on it. They've had a tenth of the air.`);$.rest(true)}
@@ -110,7 +110,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
     order:['"Patrolman. I\'m relieving you. For a week."',`cass: Are you allowed to do that, sir?
       You tell him you've no idea.
       cass: Then neither of us knows you can't.`]});
-  await tell($,`He stops, and goes back, and hangs his cap on the first hook.
+  await tell($,`He puts on the one coat. He stops, and goes back, and hangs his cap on the first hook.
    cass: So that it's not empty, sir.`);
   $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a plant?
    It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down. The ship can mind itself for this one.');await $.move('post',7,10)}},
@@ -177,7 +177,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       It's gone in four seconds. She doesn't thank you.`,{set:'ho-share',like:['tomas',1]}]})}},
   {f:'ho-b',at:['skerry',24,11,'A pale hull, with a lamp in the window'],who:[['birk',23,10,2.8],['lotte',26,11,-2]],run:async $=>{await tell($,`There's a sheet where the front door was.
      birk: We're getting a new one. We had too much door.
-     cass: Lotte!
+     cass!: Lotte!
      lotte: Oh no. Oh, Cass.
      She's got a baby on one arm. She stands to attention with the rest of her.
      cass: This is Corporal Finch, sir. She does the biscuits.`);
@@ -226,8 +226,12 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
    He's been leaning on the wall. He's forty-five, and handsome, and he looks as though he's sorry for everybody and means it.
    rask: Aksel Rask. Landfall. I grew up two doors down from here. My mother's lamp was the green one.
    rask: I've got it. It says what I've been telling you all for three winters. Nobody's coming.`);
-  await tell($,`rask: Earth isn't coming, and the Protectorate isn't, unless it's to take something. If we stood together, nobody'd ever send us a bond man again. I'm not asking for much. I'm asking for a hundred and fifty hands.
-   una: To hold what?
+  await tell($,`rask: Earth isn't coming, and the Protectorate isn't, unless it's to take something. If we stood together, nobody'd ever send us a bond man again. I'm not asking for much. I'm asking for a hundred and fifty hands.`);
+  await choose($,'He\'s looked at every face in the room, one after another. He\'s got to yours.',{ask:['"What happens to the hundred and fifty who say no?"',`rask: Nothing happens to them. That's the trouble. Nothing's been happening to them for years.`,{set:'rk-ask',lean:'w1'}],
+    know:['"What does it say after \'nobody\'s coming\'?"',`He's quite still, for a second.
+     rask: You've read the others. I haven't. You tell me.`,{set:'rk-page',like:['ledger',1]}],
+    wait:['Look at Una.',`She's looking at her hands. She's known him since he was as high as the stove.`,{set:'rk-una',like:['moru',1]}]});
+  await tell($,`una: To hold what?
    rask: You know what, Una.
    una: I like to hear people say it.`);
   await tell($,`nils: Do they get dinner?

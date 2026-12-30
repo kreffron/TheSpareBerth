@@ -40,7 +40,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ilune: Hello, Cal.
    ilune: You've got soup on your collar.`);$.set('ilune');
   const a=await choose($,'Her head\'s on his knees. He\'s got a glove on his left hand. She\'s got one on her right.',{door:['"Moru. Can we get a bed?"',`moru!: There is always a bed. I am making one.
-     She does it with one arm. She stops at the sill, and she looks at the eight in the masks.
+     She picks the Commander up, with one arm. She stops at the sill, and she looks at the eight in the masks.
      moru!: You are all coming in. You are letting out the warm.`,{set:'il-in',like:['caldis',2]}],
     know:['"You knew."',`caldis: Since Inari.
      caldis: I knew it by the way that she apologized.`,{set:'il-know'}],
@@ -59,7 +59,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
     angry:['"There are eleven hundred people in there, Caldis."',`caldis: Yes.
      It's just that. It's as though he'd put down something heavy and expensive, and found out that it was only heavy.`,{set:'ct-angry',like:['juno',1]}],
     juno:['Look at Juno.',`juno: I sold out a shift, once. For Imani. I'd do it again. I'd hate it again.
-     juno: You're washing up. For a month.
+     juno!: You're washing up. For a month.
      caldis: …I should like that very much.`,{if:crew($,'juno'),set:'ct-trust',like:['caldis',2]}]})}},
 {f:'br-night',goal:'Nobody\'s going to sleep tonight. There are people on the Long Ward who could do with somebody to sit with them.',parts:[
  {f:'ni-il',at:['wards',28,11,'Two people with the same face'],who:[['ilune',28,12,0]],run:async $=>{await tell($,`He's in the chair. He's asleep with his mouth open. She isn't.
@@ -79,7 +79,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
     You say it's nearly.
     bo: What if I'm not better?
     Nobody's supposed to have noticed. It's got a bonnet on.`);await choose($,'There\'s a good answer. You think of it about four days later.',{truth:['"Then I\'ll still be here. And so will the chicken."',`bo: She's called Bishop.
-      She moves up, about four inches. It's the biggest space in the whole hospital.
+      Bo moves up, about four inches. It's the biggest space in the whole hospital.
       You sit in it.`,{like:['moru',2]}],
      story:['Tell her a story.',`You get quite a lot of it wrong. She puts you right.
       You're just getting to the bit with the duke, when you find you've been telling it to the chicken.`,{like:['moru',1]}],
@@ -124,8 +124,12 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
   if($.ui.bells){const r=await $.ui.bells('voyage');if(r?.good)$.set('be-true')}
   await tell($,f($,'be-true')?`It isn't like playing something. It's like being a leaf, on something that's got a great many leaves. And then it's somebody else's turn.`:`You're late. You're early. You go up with the rope, at one point, and Colm has to pull you down by the boots.`,
    `Sixty-one. Sixty-two. Sixty-three.
-   And it stops. It just hangs there. 
-   ita: That's it. That's all of it. I told him to write it down!
+   And it stops. It just hangs there.`);
+  await choose($,'Eight ropes, and eight people holding them, and nobody knows what comes next.',{stay:['Don\'t let go.',`Nobody does. You can hear all eight of you breathing.`,{lean:'h1',like:['ledger',1]}],
+    mal:['"What would Malachy have done?"',`colm: Gone for his tea.
+     cuddy: He'd have waited. He'd have waited till one of us got it.`,{like:['tomas',1]}],
+    home:['"How did it start?"',`ilune: With the little one. By itself.`,{like:['caldis',1]}]});
+  await tell($,`ita: That's it. That's all of it. I told him to write it down!
    ledger!: It wants one more. It wants the first bell, to come home. There are eight ropes, and I have counted nine beams.`);
   await tell($,`moru!: It is not in the tower.
    She's in the doorway, with something in her hands, wrapped in a bit of a child's red blanket.
@@ -213,7 +217,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ita: You'll have noticed it's got dark. There are nine lanes gone since this morning. They've read your letter on every world that's got a radio, and nobody's rioted. They're all ringing one another up.
    ita: But there's a fleet, at Secunda. She's called it in. She's sitting in the middle of it with the door shut. I'd say she's frightened out of her wits.
    ita: Go gently. I would.`);
-  await tell($,`There's somebody drying. She's got a dressing gown on, with a duck.
+  await tell($,`Caldis has washed up. He's got help with the drying: a woman in a dressing gown, with a duck on it.
    ilune: I know every lock on that ring. I put half of them in.
    ilune: I'll need to be told when to go to bed.
    moru!: Now.

@@ -63,7 +63,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
  {f:'hd-1',at:['thirteen',20,5,'Nan Orla, looking up at the trees'],who:[['orla',20,6,-.4]],text:'The village has hidden from the company for twenty-six years. The company\'s got better lamps now. Nan Orla wants somebody to give them all lessons.',run:async $=>{await tell($,`orla: They've got them new lamps. The white ones. They go through a hedge like a hot spoon.
    orla: We've always just gone quiet. It's not enough, now, is it? You've got a girl who was never found, till she wanted to be.
    neve!: I got found. I got found loads. It's only that I kept a list of why.
-   orla: That'll do. That's a syllabus.`)}},
+   orla: That'll do.`)}},
  {f:'hd-2',goal:'Teach the village three things about not being found.',need:3,text:'They know how to do it now. Two of them are so good at it that nobody\'s seen them since lunch.',parts:[
   {f:'hd-a',at:['thirteen',6,5,'The whole village, in one bush'],run:async $=>{await tell($,`The bush is giggling. It's got twenty-four feet, and most of them are in slippers.
     neve!: Okay. What's wrong with this bush?
@@ -176,7 +176,7 @@ O2.side('eel','The One That Got Everybody\'s Hat',['bo-done'],[
     ledger: That is the Meliora maintenance call. "All clear. All clear." It is what they play when a pipe is clean.
     ledger: It is Unit Three. It was switched off in 2650. I do not think that anybody told it.`)}}]},
  {f:'ee-3',at:['mere',7,4,'A light, coming up slowly'],text:$=>f($,'ee-work')?'Unit Three has got the whole of Ombra\'s pipes to clean again. It\'s very happy. There\'s a hum in the taps.':f($,'ee-rest')?'Unit Three\'s switched off, and it was thanked. Len goes and sits by it, on Sundays.':'Unit Three lives in the mere. Everybody\'s sewn their hats on.',run:async $=>{await tell($,`It comes up. It's a hundred feet long, and it's jointed, like a bracelet, and it's got weed all down its back.
-   It's got a light in the middle. It looks at you. It looks at your hat.
+   Where its face ought to be there's a ring of brushes, with a light in the middle. It looks at you. It looks at your hat.
    And behind it, in the reeds, there's an engine, and a harpoon.
    "Stand clear!" says somebody in mint green. "That's salvage!"`);
    await battle($,[['enforcer',15,11,'Clearance Whaler'],['gunner',6,3,'Clearance Gunner'],['trooper',11,8,'Clearance Hand 1'],['trooper',9,6,'Clearance Hand 2'],['drone',7,6,'Net Drone 1'],['drone',4,5,'Net Drone 2']],{scale:.82,goal:{type:'guard',ward:['walker',5,5,'Unit Three','walker'],text:'They want to cut Unit Three up for parts. Keep them off it.'}},`You wake up in something wet and round, and you're being very carefully brushed. It's done behind your ears.`);

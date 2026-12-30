@@ -143,7 +143,7 @@ T.side('east','The Eastern Hulls',['tn-storm'],[
      angry:['"There\'s a baby down there with no front door."',`ane: I know. I can hear it, when the wind's right.`,{like:['cass',1]}]});
    await tell($,`Something crunches, outside. It's a lot of boots.`);
    await battle($,[['enforcer',26,14,'Bailiff Collector'],['trooper',24,12,'Bailiff 1'],['trooper',27,10,'Bailiff 2'],['burner',29,9,'Bailiff with a torch'],['mender',25,15,'Bailiff’s Medic']],{scale:.76,goal:{type:'guard',ward:['trooper',30,13,'Ane','ane'],text:'Keep them away from Ane\'s door.'}},`You wake up indoors. It's four families to a hull, and they've given you the bed.`);$.pay(90)}},
- {f:'ea-3',at:['skerry',4,4,'Una\'s own front door'],who:[['otto',5,3,.4],['ane',3,3,.6],['una',4,2,0]],text:$=>f($,'ea-lamp')?'There are fourteen new lamps on Tern, at the eastern end. You can see them from the Keel.':'Una went out to the eastern hulls herself, with a lamp under each arm. It took her six years and twenty minutes.',run:async $=>{await tell($,`They won't come any nearer.
+ {f:'ea-3',at:['skerry',4,4,'Una\'s own front door'],who:[['otto',5,3,.4],['ane',3,3,.6],['una',4,2,0]],text:$=>f($,'ea-lamp')?'There are fourteen new lamps on Tern, at the eastern end. You can see them from the Keel.':'Una went out to the eastern hulls herself, with a lamp under each arm. It took her six years and twenty minutes.',run:async $=>{await tell($,`The two of them have stopped at the gate. They won't come any nearer.
    una: Who's that? Is that… You're the ones from the east. We thought you'd… We've left you alone. We thought you liked it.
    otto: We thought you did.`);
    await choose($,'It goes on for a bit. Nobody\'s going to say it. It\'s killing them.',{lamp:['Take the lamp out of Una\'s window. Put it in Otto\'s hands.',`una: That's my lamp.
@@ -179,7 +179,7 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
      There are two chairs, and one of them's got a cushion on it that nobody's sat on.`);await choose($,'You look in the bag. "For anything else, sit with them."',{sit:['Sit in the other chair.',`Neither do you. There's a clock.
       hanne: He used to do that. Kick the leg.
       You've been kicking the leg. You stop. "No," she says. "Don't stop."
-      She makes tea at about four. She hadn't meant to.`,{set:'dr2-sat',like:['cass',1]}],pill:['Give her something for it.',`hanne: Thank you. That's very kind. I'll have it later.
+      At about four, she makes tea. She hadn't meant to.`,{set:'dr2-sat',like:['cass',1]}],pill:['Give her something for it.',`hanne: Thank you. That's very kind. I'll have it later.
       There's a row of them.`]})}}],run:async $=>{await tell($,`solveig: That's the list. That's the whole list. I've never got to the bottom of it before.
    solveig: It'll be longer tomorrow. But that's tomorrow's. Sit by the cat.`);$.pay(90)}}]);
 // ---------- hats ----------
@@ -232,12 +232,12 @@ T.side('run','The Council Apologizes',['tn-mile'],[
    You don't know how a snowplow can sound as though it's been crying.`);$.like('cass',1);$.perk('sp')}}]);
 // ---------- what Tor knitted ----------
 T.side('knit','What Tor Knitted',['tn-kettle'],[
- {f:'kn-1',at:['kettle',23,12,'A knitting basket'],who:[['lund2',22,13,-.4,'kettle']],text:'Tor ran the Kettle for thirty years, and never wrote anything down. He knitted it. There are nine scarves, and nobody can read them.',run:async $=>{await tell($,`There's plain, and there's purl, and there are little knots, and every so often there's a red stitch that doesn't go with anything.
+ {f:'kn-1',at:['kettle',23,12,'A knitting basket'],who:[['lund2',22,13,-.4,'kettle']],text:'Tor ran the Kettle for thirty years, and never wrote anything down. He knitted it. There are nine scarves, and nobody can read them.',run:async $=>{await tell($,`No two of them are the same. There's plain, and there's purl, and there are little knots, and every so often there's a red stitch that doesn't go with anything.
    ledger: Oh. Oh, how lovely. It is a log. It is thirty years of pressure readings, in wool. Every row is an hour. May I hold it?
    tomas: What's the red?
    ledger: The red is when it went bang.`)}},
  {f:'kn-2',goal:'Three more scarves are still tied to the valves. Read them.',text:'The scarves are a warning. There\'s something under the Kettle that wakes up every thirty years, and it\'s been twenty-nine and a half.',parts:[
-  {f:'kn-a',at:['kettle',6,8,'A scarf with a pattern of waves'],run:async $=>tell($,`It goes up a bit more. It's like breathing. It's been getting slowly deeper, for as long as he'd been knitting it.
+  {f:'kn-a',at:['kettle',6,8,'A scarf with a pattern of waves'],run:async $=>tell($,`The needle goes up, and comes down, and goes up a bit more. It's like breathing. It's been getting slowly deeper, for as long as he'd been knitting it.
     There's a note sewn into the end. "SHE SNORES."`)},
   {f:'kn-b',at:['kettle',11,8,'A scarf with nothing on it but knots'],run:async $=>{await choose($,'It\'s knots all the way along. There\'s a long one, and there are two short.',{read:['Read it with your thumb.','',{skill:'lore',dc:19,win:`It's dots and dashes. It says IF SHE SITS UP, SING.`,lose:`It's knots. You've got your thumb stuck in one.`,won:'kn-sing'}],ledger:['Give it to Ledger.',`ledger: "If she sits up, sing." I have checked it. I have checked it twice. It does say *sing*.`,{if:crew($,'ledger'),set:'kn-sing',like:['ledger',2]}],cut:['Unpick it, carefully.',`In the middle there's a small brass key, with a label. "BIG DOOR."`]})}},
   {f:'kn-c',at:['kettle',20,5,'A very small scarf, half finished'],run:async $=>tell($,`It's green, and still on the needles, and about long enough for a baby.
@@ -285,5 +285,5 @@ T.side('wed','Corporal Finch\'s Wedding',['tn-heat'],[
    cass: Yes, Sergeant?
    lund2: You've got flour on your ear.`);
    await choose($,'Somebody\'s found the other half of the tuba.',{dance:['Dance.',`You dance with the goat. At some point you're dancing with Commander Vane, and he's got his eyes shut, and he's very good.`,{like:['caldis',1]}],
-     dish:['Do the dishes.',`There's a queue of people to help you.
+     dish:['Do the dishes.',`Four hundred plates, and a queue of people to help you.
       juno: This is the best bit. It's always the best bit.`,{like:['juno',1]}]});$.like('cass',2);$.perk('kits')}}]);

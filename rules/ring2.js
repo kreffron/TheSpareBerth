@@ -94,7 +94,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`maren: Well. You'd better have it. It was always for you, really. It says so on the front.
    maren: I'd put the kettle on first.`)}},
 {f:'a3-page',id:'page2',at:['residence',12,4,'Page two of two'],who:[['maren',13,2,-.6]],goal:'It\'s on the kitchen table. Read it.',run:async $=>{
-  await tell($,`There aren't enough chairs. Una's on the coal scuttle.
+  await tell($,`Everybody's come in, and there aren't enough chairs. Una's on the coal scuttle.
    ledger!: May I?
    ledger!: "Page two of two. We expect that you've read the first, and that you're angry. You'd be right to be.
    ledger!: "We said that we were closing the roads. We didn't say why, because we were ashamed.
@@ -184,7 +184,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      maren: You'd have to have it so that nobody could ever sit on a floor for eleven weeks again, and not be noticed.
      cass: Weekly tea, ma'am. It could go in the oath.`,{set:'end-reform',like:['cass',4]}],
     charter:['"Let the companies run it. With a cap, and an inspector, and a door that never shuts."',`drayman: …A cap.
-     juno: And you publish the books. All of them. And if anybody's air gets cut off, ever, for any reason, then it's yours that goes first.
+     juno!: And you publish the books. All of them. And if anybody's air gets cut off, ever, for any reason, then it's yours that goes first.
      drayman: That's outrageous.
      juno: Yeah. Sign it.`,{set:'end-charter',like:['juno',2]}],
     none:['"Nobody. Let them go. Let every world choose its own friends."',`voll: YES!

@@ -304,9 +304,9 @@ const REM=[
 ].filter(r=>r[1]);
 export async function remember($,n=2){const seen=$.S.rem||=[];const l=REM.filter(([k,t])=>f($,k)&&!seen.includes(k)&&((t.match(/^(\w+)!:/)||[])[1]?aboard($,t.match(/^(\w+)!:/)[1]):true)&&!(t.startsWith('frankie')&&!f($,'a3-room')));if(!l.length)return;
   const pick=[],who=new Set();for(const r of l.sort((a,b)=>((a[0].length*7+$.S.level)%11)-((b[0].length*7+$.S.level)%11))){const w=r[1].split('!')[0];if(who.has(w))continue;who.add(w);pick.push(r);if(pick.length>=n)break}for(const[k]of pick)seen.push(k);await tell($,...pick.map(r=>r[1]))}
-at(B,'br-mother',{first:$=>remember($,2)});at(B,'br-night',{first:$=>remember($,2)});at(B,'br-done',{first:$=>remember($,3)});
-at(S3,'a3-land',{first:$=>remember($,2)});at(S3,'a3-eve',{first:$=>remember($,3)});at(S3,'a3-done',{first:$=>remember($,2)});
-at(C,'ci-dunes',{last:$=>remember($,3)});
+at(B,'br-mother',{first:$=>remember($,1)});at(B,'br-night',{first:$=>remember($,2)});at(B,'br-done',{first:$=>remember($,3)});
+at(S3,'a3-land',{first:$=>remember($,2)});at(S3,'a3-eve',{first:$=>remember($,1)});at(S3,'a3-done',{first:$=>remember($,2)});
+
 // And what he's lost, or hasn't
 at(S3,'a3-eve',{last:$=>say($,f($,'tk-hand')?`Tomas drops his fork. He looks at it, and at his hand, and picks it up with the other one. Neve starts to talk, very loudly, about cheese.`:f($,'br-knife')&&`Tomas is showing Maren Achterberg his scar. He's got as far as the kettle.`)});
 at(C,'ci-last',{last:$=>say($,f($,'tk-hand')&&`tomas!: I felt that. The last two. When she started up. I *felt* that.
@@ -345,8 +345,27 @@ at(C,'ci-down',{first:async $=>{await tell($,`Day four, in the lane. There's not
      There's a line of jars all along the galley. There are sixty-one of them. She's labeled every one: ONE.`,{if:aboard($,'moru'),like:['moru',2],set:'lane-moru'}],
     frankie:['It\'s Frankie, in the pilot\'s chair, with both feet up.',`frankie: I used to do this. When you were asleep. I'd sit here and steer us into things.
      frankie: …I never told you I missed it.`,{set:'lane-fr'}]})}});
-at(C,'ci-dunes',{last:async $=>{await choose($,'It\'s nearly dark. There\'s room in three places.',{roof:['Lie down on the sand, next to Neve.',`neve!: Don't talk. I'm listening to it not have a lid on.`,{like:['neve',2]}],
-    lake:['Take your boots off, and go and stand in it.',`It's so cold that you shout. Up on the dune, forty people cheer.
-     It comes up over your feet, and goes back, and comes up again. Nobody's running it.`,{like:['cass',1]}],
-    cart:['Help Mr. Papadakis with the onions.',`hotdog: Finer. *Finer*. What are you, building a wall?
-     He takes the knife off you. He gives you a hot dog. He won't take anything for it, and he's furious about that as well.`,{like:['tomas',1]}]})}});
+
+// ---------- Magnus's tin: somewhere for the money to go ----------
+// Every ship that’s going to Earth wants something it hasn’t got. What you put in is mentioned on the ice, at the wire, and on the sand.
+const TIN=[['filters',400,'New filters for the *Curlew*',`magnus: That's the *Curlew*. That's two hundred and eleven people who won't have to take turns.
+   He writes it down. Then he goes back, and draws a very small ship next to it.`],
+ ['beds',900,'Mattresses for the *Good Intent*. All six hundred',`magnus: Six hundred. *New* ones. They'll have never been slept on. They'll have to be told what they're for.
+   He's had to take his glasses off.`],
+ ['coupling',1800,'A drive coupling, for a ship with no name',`magnus: She's been on blocks for eleven years. They took the coupling out to pay for the paint. There's a crew. They come and sit in her, on Sundays.
+   magnus: I'm going to go and tell them. I'm going to go now. Can you watch the tin?
+   You watch the tin. It's eleven minutes. You can hear the cheering from here.`],
+ ['doctor',3000,'A doctor, a proper one, for the hospital ship. For a year',`magnus: I'd put that one at the bottom. I didn't think that anybody'd get to the bottom.
+   He counts it twice. He isn't checking. He's only enjoying it.`]];
+S3.talk('long','magnus',8,11,1.6,'Magnus, with a tin','a3-mile',async $=>{const left=TIN.filter(q=>!f($,'tin-'+q[0]));
+  if(!f($,'tin-met')){$.set('tin-met');await tell($,`He's got a trestle table, and a cash box, and a list. He's wearing the scarf that says THINGS COST WHAT THEY COST.
+   magnus: There are ships in that dock that'd go to Earth tomorrow, if they'd got one more thing each. I've been round, and I've asked them all what the thing is.
+   magnus: I've had four hundred and six marks, and a button. It's a good button.`)}
+  if(!left.length)return tell($,`There's a line through everything on the list.
+   magnus: I don't know what to do with my hands.`);
+  const l=left.map(([k,n,t])=>({id:k,text:`${t} (${n} marks)`,ok:($.S.money||0)>=n}));
+  const c=await $.ask(`You have ${$.S.money||0} marks. What'll you pay for?`.replace(/'/g,'’'),[...l.filter(o=>o.ok).map(({id,text})=>({id,text})),{id:'no',text:'Not today.'}]);
+  const id=c?.id??c;const q=TIN.find(t=>t[0]===id);if(!q)return tell($,l.some(o=>o.ok)?`magnus: No. No, of course. It's a lot.`:`magnus: It's all right. Come and look at the button.`);
+  $.pay(-q[1]);$.set('tin-'+q[0]);$.like?.('cass',1);await tell($,q[3])});
+const tins=$=>TIN.filter(q=>f($,'tin-'+q[0])).length;
+at(C,'ci-dunes',{first:$=>tins($)?tell($,tins($)===4?`There are four ships over the lake that weren't coming. One of them's got a name now. It's painted on the side, a bit crooked. It says THE BUTTON.`:f($,'tin-coupling')?`There's a ship over the lake that spent eleven years on blocks. Somebody's painted a name on her. It says THE BUTTON.`:`There's a ship going over, low down, with all her lights on. She'd wanted one more thing. You'd paid for it.`):null});

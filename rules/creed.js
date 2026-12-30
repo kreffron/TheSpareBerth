@@ -17,7 +17,7 @@ const RIFT={
      You tell her the thing that you've been keeping back. She lets out a breath.
      juno: See? I'm still here. Get up, you're in my chair.`,'h'],
    talk:['"I did it so that nobody\'d get shot. Count them, Juno. They\'re all still walking."',`juno: …Huh.
-     She gets all the way round, and starts again.
+     She's counting them, on her fingers. She gets all the way round, and starts again.
      juno: All right. All right. But you tell me first, next time. I want to be in on it.`,`juno: That's just what *he'd* have said.
      She doesn't slam the door. You wish she had.`],
    stand:['"It worked. I\'d do it again."',`juno: I know you would. That's what I came in to find out.`]},

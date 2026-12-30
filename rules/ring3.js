@@ -31,7 +31,7 @@ after(S3,'a3-page',
       no:['Don\'t count them.',`You pull the switch. One lamp comes on, a long way down the street. It's yellow, and it's no bigger than a star.
        You don't look at the window.`]})}},
   {f:'dk-b',at:['dark',17,11,'The second breaker, by a telephone'],run:async $=>{await tell($,`On the corner, the receiver of a public telephone's hanging down by its wire.
-     It's talking.
+     The receiver's talking.
      mt: …said I'd only be a minute. I'd only be a minute. Captain? I've found the breaker. It's just down here.
      Tomas is right behind you. He's got his hand over his own mouth.`);
      await choose($,'It\'s got him almost perfectly. It\'s only that it doesn\'t know when to stop for breath.',{hang:['Hang up.',`*Click.*
@@ -49,10 +49,10 @@ after(S3,'a3-page',
      mia: What's seven times eight?
      It takes you a second.
      mia: …Miss! They got it right! They had to think about it!`);$.set('dk-kids')}}],
-  run:async $=>{$.set('a3-dark');await $.move('dark',9,7);await tell($,`They come on one after another, all the way up the street, very fast.`)}},
+  run:async $=>{$.set('a3-dark');await $.move('dark',9,7);await tell($,`The lights come on one after another, all the way up the street, very fast.`)}},
 {f:'a3-voices',id:'voices',at:['dark',15,7,'All of them, standing very politely in the road'],who:[['twelve',19,6,-1.5],['mj',21,8,-1.5],['mt',11,8,1.5],['mn',8,6,1.4],['my',22,5,-1.4],['mc',13,3,.2]],goal:'The lights are on. You wish they weren\'t.',run:async $=>{
   await tell($,`They're standing in the street, with too many places to bend. One's in a hat.
-   They've just got their heads on one side.
+   They aren't doing anything. They've just got their heads on one side.
    mj: Stay where I can hear you.
    mn: Seal it. Seal it. Seal it.
    my: What do *you* want.`);
@@ -61,7 +61,7 @@ after(S3,'a3-page',
      They don't take it. One of them's got its hands out.
      Something happens to the places where their faces go. They stop looking for anybody else's.
      tomas: That's all that it was. That's all that it ever was. They're only… They'd run out. Whoever they were. They'd run out, and they never knew they could stop.
-     There's some frost, in the shape of a great many hands. They're all open.`,lose:`It hisses. They all come down at once.
+     When the tank's empty, there's only some frost, in the shape of a great many hands. They're all open.`,lose:`It hisses. They all come down at once.
      They don't want to share.`,won:'vo-air'}],
     stay:['Take your own mask off. Go and sit down with them.',`It's very cold. It's like sitting down in a stream. They've all come round. You've got one breath, and you use it. You tell them your name, and what you had for breakfast.
      There's a hand on your sleeve, and then another.

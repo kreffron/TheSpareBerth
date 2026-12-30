@@ -46,7 +46,7 @@ B.side('bigbook','One Line Each',['br-mother','fu-ward'],[
      He leaves a gap. It's exactly the right size.`,{set:'bb-wait',like:['ledger',3]}]});$.pay(40)}}]);
 // ---------- two more of the forty ----------
 B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
- {f:'fo2-1',at:['wards',28,3,'Two people in one bed, with red hair'],who:[['k11',27,4,.6],['k30',29,4,-.6]],text:'Two more of Batch Forty have turned up on the Long Ward. They walked here. They\'d heard there was a door.',run:async $=>{await tell($,`They've got a blanket round them both. It's how you'd sit if you'd never been able to see behind you.
+ {f:'fo2-1',at:['wards',28,3,'Two people in one bed, with red hair'],who:[['k11',27,4,.6],['k30',29,4,-.6]],text:'Two more of Batch Forty have turned up on the Long Ward. They walked here. They\'d heard there was a door.',run:async $=>{await tell($,`They're sitting up, back to back, with a blanket round them both. It's how you'd sit if you'd never been able to see behind you.
    Neve's stopped in the doorway.
    neve!: …Eleven?
    k11: Forty. You got tall.
@@ -152,7 +152,7 @@ B.side('weep','Saint Brendan Has Something in His Eye',['br-full'],[
      quiet:['"It\'s your saint, Mother. You\'ll know."',`ita: I'll tell them on Sunday. I'd like to get the words right. I've never had to say thank you for a leak.`,{set:'we2-quiet',like:['moru',2]}],
      cuddy:['Look at Brother Cuddy. He\'s bursting.',`cuddy: There's a SPRING! There's a spring, and it's under the NETTLES!`,{set:'we2-cud',like:['cass',1]}]});
    await tell($,`She holds her jar up. The light comes through it.
-   ita: It tastes of foot.`);$.pay(70);$.find()}}]);
+   `);$.pay(70);$.find()}}]);
 // ---------- a ship that ought to fly ----------
 B.side('second','A Second Wind',['br-beds'],[
  {f:'sw-1',at:['plague',21,8,'Captain Tovar, looking at her engine'],who:[['ros',20,8,1.4]],text:'The Second Wind got three hundred and twelve people here on one engine. Captain Tovar would like her to go home on two.',run:async $=>{await tell($,`ros: That's the left one. That used to be the left one.
@@ -160,7 +160,7 @@ B.side('second','A Second Wind',['br-beds'],[
    ros: They say I should let her go for scrap. She's sixty years old. She's got a list. The toilets have never worked.
    ros: She's never lost anybody, either.
    tomas: May I look? I'll only look.
-   tomas: It isn't the engine. The engine's all right. It's the lane coupling. I wrote a paper about this. Nobody read it.
+   tomas!: It isn't the engine. The engine's all right. It's the lane coupling. I wrote a paper about this. Nobody read it.
    ros: …"Reyhani, on Couplings"? I've got that in the bathroom.`);
    await choose($,'He\'s gone pink, right up to the ears.',{big:['"What would it take?"',`tomas: Three things. I could write you a list. One of them's impossible.`,{like:['tomas',3]}],
      why:['"Where would she go?"',`ros: Wherever they won't open the door. There's always somewhere.`,{like:['tomas',2]}]})}},
@@ -170,18 +170,18 @@ B.side('second','A Second Wind',['br-beds'],[
   {f:'sw-b',at:['undercroft',18,9,'A very old coil, still in its paper'],run:async $=>{await tell($,`There's a tag on it. "SPARE. FOR WHEN IT MATTERS."
      tomas: That's the *Merciful*'s. That's a hundred and fifty years old. Somebody kept that, and dusted it, for a hundred and fifty years.
      tomas: I think that this is what they meant.`)}},
-  {f:'sw-c',at:['refectory',17,8,'The impossible one'],run:async $=>{await tell($,`tomas: It wants to be flexible, and it wants to take four hundred degrees, and it's got to be exactly fourteen meters long. They don't make it. There's one shop on Pell.
+  {f:'sw-c',at:['refectory',17,8,'The impossible one'],run:async $=>{await tell($,`tomas!: It wants to be flexible, and it wants to take four hundred degrees, and it's got to be exactly fourteen meters long. They don't make it. There's one shop on Pell.
      oonagh: What, like that?
      It's the washing line. It's the kitchen washing line. It's got tea towels on it.
      oonagh: It came off a boat.
-     tomas: That's lane cord. That's… Sister, that's worth more than the building.
+     tomas!: That's lane cord. That's… Sister, that's worth more than the building.
      oonagh: Well, you can't have it till they're dry.`)}}]},
- {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas: It'll either go, or it'll… No. It'll go.
+ {f:'sw-3',at:['plague',19,8,'A button, and everybody\'s fingers crossed'],who:[['ros',20,8,1.4]],text:$=>f($,'sw-fleet')?'The Second Wind flies. There\'s a queue of other captains who\'ve heard there\'s a man who can do couplings. They\'re calling themselves the Second Fleet.':'The Second Wind flies. The toilets still don\'t work.',run:async $=>{await tell($,`tomas!: It'll either go, or it'll… No. It'll go.
    ros: You do it. It's your coupling.
    tomas: I've only ever done it on paper.
    Then there's a cough, and a very long noise. And all of the lights come on, from one end of her to the other, and somewhere a toilet flushes.
    ros: …It's never done that.`);
-   await choose($,'Tomas has got his hand flat on the bulkhead. He\'s not wiping his eyes. He\'s just leaving them.',{fleet:['"How many other ships have got that coupling?"',`tomas: All of them. Every one that the Company's scrapped. There must be… There must be two hundred.
+   await choose($,'Tomas has got his hand flat on the bulkhead. He\'s not wiping his eyes. He\'s just leaving them.',{fleet:['"How many other ships have got that coupling?"',`tomas!: All of them. Every one that the Company's scrapped. There must be… There must be two hundred.
      ros: I know where most of them are parked.
      You feel as though you ought to stand back.`,{set:'sw-fleet',like:['tomas',4]}],
      ilya:['"Somebody ought to tell Ilya."',`tomas: He'll say he told me so.

@@ -77,7 +77,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    juno: Four hundred?
    moru: You are quick. Good. You can carry.`);$.like('moru',1)}},
 {f:'br-full',goal:'Mother Ita will see you when you\'ve made yourselves useful. The ward, the kitchen and the headland could all do with a hand.',parts:[
- {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. And it's quiet. It isn't the bad sort. It's like a library with soup in it.
+ {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`A long white room, full of light. There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. And it's quiet. It isn't the bad sort. It's like a library with soup in it.
     fintan: Mind your f-feet. That's Mrs. Osei. She's asleep. She's n-not dead, we've checked.
     fintan: I'm Fintan. I was a surgeon. In the l-little war, on Pell. I've done everything on that trolley except the brakes.`);
    await choose($,'He\'s got four trays, and there are ten people looking at him.',{trays:['Take three of them.',`fintan: Oh, thank God. I m-mean that. It's a working expression.

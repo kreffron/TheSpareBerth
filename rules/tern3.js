@@ -100,7 +100,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     order:['"I need you both. Can you work with her?"',`cass: Yes, sir.
      cass: I'd have liked you to have asked it the other way round. But yes, sir.`,{set:'co-order'}]});
   await tell($,`Neve's come up behind you. She doesn't make any noise. She's got a piece of paper, and it's been folded so often that it's coming apart.
-   neve: You can have it. The list. I know it by heart anyway.
+   neve!: You can have it. The list. I know it by heart anyway.
    cass: No, ma'am. You keep it.
    cass: Would you… Would you read me the ones on either side of him? I'd like to know who he was sitting with.
    neve: Ninety. Anna Bright. She was nine. She'd got a recorder.`);$.set('co-done');$.like('neve',1)}},
@@ -126,7 +126,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     cass: …The relief, sir.
     vane: You're the relief. I mean, we're relieving *you*. There's nothing in here about Tern. They left, didn't they?`);
   await tell($,`It’s very quiet. The kettle clicks off.
-    cass: There are six hundred and eleven people down there, sir. If something goes wrong with the Kettle again, then that's their air.
+    cass!: There are six hundred and eleven people down there, sir. If something goes wrong with the Kettle again, then that's their air.
     vane: I know. I can count. I’ve got Secunda on half rations and a riot every week, and I’ve got all of it in writing, and none of it’s got my name on.`);
   const a=await choose($,'He’s gray in the face, with a darn in his glove. Not a wicked man. He’s been handed a piece of paper.',{page:['"Page one, Commander. What does your oath say the post is?"','',{skill:'persuasion',dc:21,lever:'co-wept',win:`cass: "The watch shall be kept wheresoever there be persons in want of it." It's on page one, sir. I used to think it was about the station.
       Vane takes the book. He's not opened one in years. He reads it, with his lips moving.
@@ -178,7 +178,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
      gudrun: Good evening, Una.
      Una looks as though she'd sooner have been hit.
      cass: …`);
-  const a=await choose($,'There\'s a sack in your arms. About sixty people have stopped shouting, to see where you\'re going to put it down.',{earth:['Read out the label. "Somebody sent you this, and never heard back. Write to them. As equals."',`cass: I'd be very proud, sir. If they would. I'd come down and bring it myself. I'd wear my gloves.
+  const a=await choose($,'There\'s a sack in your arms. About sixty people have stopped shouting, to see where you\'re going to put it down.',{earth:['Read out the label. "Somebody sent you this, and never heard back. Write to them. As equals."',`cass!: I'd be very proud, sir. If they would. I'd come down and bring it myself. I'd wear my gloves.
       birk: What do you say, though? To people that you've…
       una: "As equals". You'd have to write that down for us, Captain. In quite big letters.`,{if:f($,'va-turned'),set:'tn-earth',like:['cass',1]}],
     landfall:['"Rask had one thing right. There are ten more worlds like this one. Stand with them, and feed each other."',`ilse: I'd bring you the names. I've got them all. There are good people on that list. It's only the one at the top that needs crossing out.

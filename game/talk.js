@@ -31,7 +31,7 @@ function duo(f,w){if(V.torch||V.place.style==='space'||f.ghost||f.abed||f.sat||f
 let telling=0,wide=false;
 function stepBack(t){const f=last&&last!=='you'&&V.fig(cast(last));
   // Nobody's spoken yet: after a look at the place, a look at the people looking at it
-  if(!last&&!about){const h=V.fig(cast('you'));if(++telling!==2&&telling%4||!h||h.sat||h.abed||V.torch||V.place.style==='space'||deeds(t,room().names,g=>spoke[g],sex).length)return;const p=h.root.position,D=tall()?3.5:3.1;V.shotOf(h,p,h.turn+(telling%4?.5:-.6),D,.1,V.headOf(h).y-p.y-.4);wide=true;return}
+  if(!last&&!about){const h=V.fig(cast('you'));if((++telling!==2&&telling%4)&&!(telling===1&&V.jammed())||!h||h.sat||h.abed||V.torch||V.place.style==='space'||deeds(t,room().names,g=>spoke[g],sex).length)return;const p=h.root.position,D=tall()?3.5:3.1;V.shotOf(h,p,h.turn+(telling%4?.5:-.6),D,.1,V.headOf(h).y-p.y-.4);wide=true;return}
   if(++telling%2||!f||f.ghost||f.abed||f.sat||V.torch||V.place.style==='space'||deeds(t,room().names,g=>spoke[g],sex).length)return;const p=f.root.position,s=telling%4?.75:-.75,D=tall()?3.6:3.3;const L=V.headOf(f).y-p.y-.42,y=V.shotOf(f,p,f.turn+s,D,.13,L);if(V.cam.cover>1.5||V.waist(f,p,y,D,.13,L)>3){const w=last;last=null;focus(w);return}wide=true}
 // Back to whoever was talking, after a look at somebody listening
 const back=()=>{if(aside){const w=aside;aside=null;last=null;focus(w)}};

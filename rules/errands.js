@@ -12,7 +12,7 @@ const q=($,id,text,done)=>$.quest(id,TITLES[id],curl(text),done);
 async function ansgar($){
   if(f($,'er-thumb'))return tell($,f($,'er-thumb-tell')?`ansgar: They come in one at a time, and they watch the needle. I say, "Go on, get closer." I've never had so much company.`:`ansgar: It's reading true. It's a horrible feeling. I keep on wanting to apologize to it.`);
   if(f($,'er-slips')){await tell($,`ansgar: You've been talking to Ferd.
-     He goes over and shuts it, and then he gets down on his knees, and feels about behind the counterweight.
+     He goes over and shuts the door, and then he gets down on his knees, and feels about behind the counterweight.
      It's a washer, about as big as a coin. The gum's gone hard. It's forty years old.
      ansgar: My dad put that there. They stood behind him while he did it. He told me what it was for on his last day, and he said he was sorry, and he gave me the gum.`);
     const a=await choose($,'It\'s a very small washer. It\'s had four parts in a hundred off everybody on this moon.',{
@@ -24,7 +24,7 @@ async function ansgar($){
          It's Kemal who breaks the quiet. "So we *did* beat the day shift," he says.`,{set:'er-thumb-tell',like:['juno',2]}],
       other:['Stick it on the other side.',`The needle goes up by eight.
          ansgar: That's… You can't do that. That's stealing. That's exactly as much stealing.
-         neve: It'd take forty years to come out even.
+         neve!: It'd take forty years to come out even.
          ansgar: …I'll set an alarm.`,{set:'er-thumb-top',like:['neve',2]}]});
     $.set('er-thumb');$.stand('dray',-1);$.stand('landfall',1);return q($,'thumb',a.id==='other'?'The scales on Cutter\'s Row now read four parts in a hundred heavy. It ought to be square in forty years.':'The scales on Cutter\'s Row read true, for the first time in forty years.',true)}
   if($.active('thumb'))return tell($,`ansgar: I didn't say anything. You didn't hear it from me. Ferd's got pay slips. I'm not saying why I'd mention that.`);
@@ -39,7 +39,7 @@ async function ferd($){
        ferd: I thought it was me. I thought, I must be bad at guessing. I've been out by the same amount since I was sixteen.
        juno: Four in a hundred.
        ferd: Every time! What are the chances of that?
-       He sits down on the tin.
+       Ferd sits down on the tin.
        ferd: Oh, the *swine*.`);$.set('er-slips');return q($,'thumb','Ferd\'s slips go back forty years, and they\'re all out by the same amount. Lay them on Ansgar\'s counter.')}
   return false}
 
@@ -150,7 +150,7 @@ async function sheep($){
   await tell($,`It's lying down, with its back to you. It's got boots on as well.
      rory: …Baa.
      moru: That is not how they are saying it.
-     He's got a sheepskin tied round him with string, and he's about eighteen, and he's soaking.
+     The sheep sits up. He's got a sheepskin tied round him with string, and he's about eighteen, and he's soaking.
      rory: I was with the bailiffs. When they came for the man on the stretcher. I'd got the other end of it. And somebody hit the chief, and I ran up here, and I've been a sheep since.
      rory: They'll be looking for me. You sign for four years. If you go before, they put the rest of it on your mam.`);
   const a=await choose($,'Twenty-two sheep are watching to see what you do.',{

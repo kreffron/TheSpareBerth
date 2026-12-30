@@ -168,3 +168,14 @@ body.racing #hud,body.racing #crew,body.racing #cam,body.racing #stick,body.raci
 #credits button{position:fixed;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 14px);min-height:44px;padding:0 20px;font:700 17px/1 "Chakra Petch",sans-serif;background:#262c36;color:#fff;border:0}
 
 .ball{background:none;grid-template-rows:auto 1fr auto auto}.ball header{background:linear-gradient(#0c0a08d8,#0c0a0800);padding-bottom:18px}.ball .gap{min-height:0;touch-action:none}.ball .told{background:#0c0a08c8;border-radius:10px;padding:8px 14px;min-height:0;margin-bottom:8px}
+
+/* the lift: doors over everything, and the light from each floor going by in the crack */
+#liftdoors{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}#liftdoors[hidden]{display:none}
+#liftdoors i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#0b0d10,#23282d 12%,#1b2024 48%,#262c31 52%,#14181b 92%,#050607);transition:transform .6s cubic-bezier(.6,0,.3,1);box-shadow:0 0 40px #000}
+#liftdoors i::after{content:'';position:absolute;inset:14% 12%;border:2px solid #0d1012;border-radius:6px;box-shadow:inset 0 0 0 1px #343b41}
+#liftdoors i:first-child{left:0;transform:translateX(-101%)}#liftdoors i:last-child{right:0;transform:translateX(101%) scaleX(-1)}
+#liftdoors.shut i:first-child{transform:none}#liftdoors.shut i:last-child{transform:scaleX(-1)}
+#liftdoors b{position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;opacity:0;z-index:1;background:repeating-linear-gradient(180deg,#0000 0 34vh,#ffe2ad 38vh 50vh,#0000 54vh 60vh);background-size:100% 60vh;box-shadow:0 0 26px 6px #ffcf8a22}
+#liftdoors.going b{opacity:.9;animation:floors .62s linear infinite}#liftdoors.down.going b{animation-direction:reverse}@keyframes floors{to{background-position:0 60vh}}
+#liftdoors.going i{animation:judder .31s infinite}@keyframes judder{50%{translate:0 1px}}
+@media (prefers-reduced-motion:reduce){#liftdoors.going b,#liftdoors.going i{animation:none}}

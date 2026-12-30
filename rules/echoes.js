@@ -30,7 +30,7 @@ at(S3,'a3-d2',{last:$=>f($,'d2-open')?say($,f($,'cs-swap')&&`There are two men o
    nasrin: They've been like this since they swapped houses. They've never been so happy.`):null});
 at(S3,'a3-lobby',{first:$=>say($,f($,'wi-good')&&`There's a cup of tea waiting for you at the top of the steps. There's a label tied to the handle. It says, STAND BY.`)});
 at(S3,'a3-coup',{first:$=>say($,f($,'un-lamp')&&`Every light on the way to the Lane Hall has gone out. All but one.`),last:$=>say($,any($,'end-reform','end-charter')&&f($,'vo-asked')&&`voll: You asked me what happened the morning after. I've been thinking about it ever since. I'd only ever got as far as the night.`,f($,'la-tomas')&&`wilf: It ought to have come apart, you know. The ring. About an hour ago.
-   tomas: I moved the load about.
+   tomas!: I moved the load about.
    wilf: I know. I put it in the book. I put, "Asked nicely."`)});
 
 // ---------- the powers, on the Long Mile ----------
@@ -38,7 +38,7 @@ at(S3,'a3-coup',{first:$=>say($,f($,'un-lamp')&&`Every light on the way to the L
 at(S3,'po-vane',{first:$=>say($,warm($,'protectorate')?`Every man in the line comes to attention as you go by.
    vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.`:cold($,'protectorate')?`There's a poster on the wall, with a drawing on it. It's got your nose.
    vane: I had them take down the other four. I thought we might leave you one.`:null)});
-at(S3,'po-rask',{first:$=>say($,warm($,'landfall')?`There are a couple of dozen of them round you before you've reached the bandstand, and they all want to know if it's true about the barn.
+at(S3,'po-rask',{first:$=>say($,warm($,'landfall')?`There are a couple of dozen Landfall people round you before you've reached the bandstand, and they all want to know if it's true about the barn.
    voll: Let them breathe. That's the Captain. That's the one who —
    He shakes your hand instead. He's got a grip like a vice.`:cold($,'landfall')?`The drumming stops when you walk up.
    voll: We know whose side you were on. Say what you've come to say.`:null)});

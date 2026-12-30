@@ -28,7 +28,7 @@ L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['bagga
   await tell($,`She reads it twice, and then she sits down on a trunk.
    fairw: It's from Winifred. It's dated. It's been to four planets.
    fairw: We fell out over a piano. She says I can have it. She says she never could play the damned thing.
-   She puts it in the pocket where the bullets were.
+   She puts the paper in the pocket where the bullets were.
    fairw: That's fourteen years. I thought it was from the bank.`);
   $.pay(60+$.S.level*8);$.loot('w.duel');await tell($,`She gives you her gloves. She says that a lady doesn't hold a grudge without them, and she's done with it.`);await after($,1)}}]);
 O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lantern',14,8,'A barge, with teeth'],who:[['olwen',16,8,-1.5]],text:'Big Olwen thought they\'d come to take the dogs away. It was only somebody asking how they were.',run:async $=>{await bag($);
@@ -71,7 +71,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    It's quite a thin envelope. It's got a window in it.`);
   const a=await choose($,'You can see some of it through the window. It says OVERDUE.',{tell:['"It\'s a library book."','',{skill:'persuasion',dc:lv($,14),win:`hogg: …*The Boy's Book of Knots?*
      Behind the rocks, somebody says, "Oh, *Merrily*."`,lose:`hogg: That's exactly what the Law would say.`}],
-   creep:['Let Neve have a look at what\'s behind the rocks.','',{skill:'stealth',dc:lv($,13),win:`neve: There's six. They've got all the guns in one pile, to keep them dry. …They had.
+   creep:['Let Neve have a look at what\'s behind the rocks.','',{skill:'stealth',dc:lv($,13),win:`neve!: There's six. They've got all the guns in one pile, to keep them dry. …They had.
      hogg: …You know, I'm nearly grateful.`,lose:`neve: They're not all asleep! They're not any of them asleep!`}],
    law:['"I\'m not the Law. I\'m the post."',`hogg: Nobody's this keen on the post!`]});
   if(!a.ok)await battle($,[['fencer',12,5,'Captain Merrily Hogg','landfall-f'],['cutthroat',14,6,'Pirate, with a cold'],['thief',9,5,'Pirate, new'],['binder',15,4,'Pirate with a net'],['lobber',13,8,'Pirate, very keen'],['raider',10,4,'Pirate’s mate']].map(e=>e[0]==='thief'?['raider',...e.slice(1)]:e),{scale:.9,goal:{type:"leader",text:"Put the captain down, and it isn’t a ship, it’s only some people."}},`hogg: Up you get. That's it. I'll tell you what, that was the best one we've had in years. Will you be all right?`);
@@ -86,7 +86,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
   $.pay(150+$.S.level*9);$.loot('w.tricorne');await after($,count($)-1)}}]);
 S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',at:['long',25,11,'An office, with the blinds down'],who:[['pym',27,9,-1]],text:'Mr. Pym hadn\'t opened his mail for seven years. He\'d been sure it was all complaints.',run:async $=>{await bag($);
   await tell($,`There's a desk at the end of the Long Mile, behind some very tall plants. It's got a sign that says NO.
-   There's a hill behind it. It's envelopes.
+   Behind the desk there's a hill. It's envelopes.
    pym: Put it with the others. Don't tell me who it's from. I approve things. I approved the water. Do you know what people write to a man who approves the water?
    There's a small light on the desk. It's going red.`);
   const a=await choose($,'You can hear boots.',{open:['Take one off the hill, and open it yourself.','',{skill:'insight',dc:lv($,14),win:`"Dear Mr. Pym. It came on Tuesday. It was hot. I had a bath. I had another bath. My husband says I've got to stop writing to you, but I thought you'd want to know."`,lose:`You've picked the wrong one. It's from a man who wanted it colder.`}],
@@ -115,7 +115,7 @@ C.side('letters6','Dead Letters: The Ninth Postman',$=>f($,'ci-winnie')&&['wl-1'
    ninth2: That's mine. I mean I was carrying it. Nineteen years ago. It came off the last boat in, and it was the bottom one in the bag, and I couldn't find the street. I looked for a year. I handed it in, and I handed in my cap, and I said, I'm no good at this.
    ninth2: It says on the front. Somebody's looked it up. They've changed the name. The street was there the whole time.
    juno: Where is it?
-   There's a sign on it. You can only see half of it, for the rust.
+   The bridge has a sign on it. You can only see half of it, for the rust.
    ninth2: It's here.`);
   await choose($,'It\'s number forty. There\'s a lamp on in number forty.',{him:['Get his cap down off the nail.',`He puts it on in the dark glass of the window. He gets it straight.
      You can't hear what's said. You can see him touch his cap.`,{like:['tomas',2],lean:'p1',set:'wl-cap'}],

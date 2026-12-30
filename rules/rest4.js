@@ -15,7 +15,7 @@ async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set
   const pick=['hunt','bob','two'],o={};for(const k of pick){if(k==='bob'&&!R.best.hunt||k==='two'&&!R.best.bob)continue;o[k]=[`${METHODS[k].name}. ${METHODS[k].text}`,'']}o.no=['Listen for a bit.',`You sit on the bench. After a while, you couldn't say how long you've been there.`];
   const a=await choose($,'The ropes are moving a little, by themselves.',o);if(a.id==='no')return;const r=$.ui.bells?await $.ui.bells(a.id):autoRing(a.id,()=>$.r(),.3);if(!r)return;const first=r.good&&!R.best[a.id];if(r.good)R.best[a.id]=Math.max(R.best[a.id]||0,r.share);
   if(first){if(METHODS[a.id].pay)$.pay(METHODS[a.id].pay);await tell($,{hunt:`kit7: You did it! You went all the way to the back!
-     colm: And nobody went up to the ceiling.`,bob:`colm: Now. *That's* ringing. My father'd have cried. He cried at everything, mind you.
+     `,bob:`colm: Now. *That's* ringing. My father'd have cried. He cried at everything, mind you.
      Your hands hurt. You'd like to do it again.`,two:`Afterward, there's a hum in the wood.
      ita: Who was on three and six?
      ita: That was Malachy's pair. I'd not thought I'd hear those two talking to each other again.`}[a.id]);if(a.id==='two'){$.set('be-won');$.like('moru',2);$.perk('sp');$.quest('ring',B.titles.ring,'You’ve rung Malachy’s pair. They’ve carved your name on the beam. It’s spelled wrong. It’s an honor: they spell everybody’s wrong.',true)}}
@@ -82,14 +82,14 @@ B.side('wheels','Mostly a Flare',['br-mother'],[
   {f:'wh-b',at:['undercroft',4,9,'An old Orun gyroscope'],if:'br-under',run:async $=>tell($,`It's still going round. It has been for two hundred years. It's about as big as a dinner plate, and when you pick it up, it leans over, and has a look at you.
      moru: That is the balance. It is out of the galley. It is so that the soup is not falling over.
      moru: Take it. It is bored.`)},
-  {f:'wh-c',at:['orchard',14,5,'A turbine, being used as a bird bath'],if:'!br-under',run:async $=>tell($,`It's full of water, and wrens. You wait until they've finished.
+  {f:'wh-c',at:['orchard',14,5,'A turbine, being used as a bird bath'],if:'!br-under',run:async $=>tell($,`The bell's full of water, and wrens. You wait until they've finished.
      cuddy: You'll bring me another one? They're particular. They like a bit of depth.`)}]},
  {f:'wh-3',at:['stair',4,8,'The top of a very long slope'],who:[['pilar',4,7,.4],['fintan',2,8,1.4]],wait:'br-mother',text:'It goes like a rocket. That\'s because it mostly is one. Fintan held the torch.',run:async $=>{await tell($,`fintan: What's th-that?
    pilar: It's a chair.
    fintan: It's got a fuse.
    He looks at the chair. He looks at the slope. He looks at her, for quite a long time.
    fintan: That's a really s-stupid idea.
-   He gets his matches out.`);await tell($,`There's a noise, and there's a line on the ground, and it's on fire. And a very long way off, somebody's yelling. It goes all the way round the bay.
+   He gets his matches out.`);await tell($,`You never actually see it go. There's a noise, and there's a line on the ground, and it's on fire. And a very long way off, somebody's yelling. It goes all the way round the bay.
    She comes back on foot. That's to say, she comes back on her hands, up two hundred steps, with no eyebrows.
    pilar: It wants a brake.`);$.like('juno',1);$.like('tomas',1);$.pay(80)}}]);
 // ---------- library fine ----------
@@ -100,7 +100,7 @@ B.side('book2','Ninety-One Years Overdue',['br-mother'],[
  {f:'bk-2',at:['cells',8,5,'A cell with a lot of books in it'],who:[['cuddy',9,4,-1]],text:'Brother Cuddy\'s got it. He\'s been trying to give it back since he was nine.',run:async $=>{await tell($,`cuddy: Oh.
    He's a hundred years old, and he's gone white.
    cuddy: I dropped it in the honey. I was only little. I thought they'd send me away. So I thought, I'll just learn it. Then it won't matter. I'll learn all of it, and I'll do it so well that nobody'll ever need to look it up.
-   It's stuck shut. It smells wonderful.`);await choose($,'There are nine hives in that orchard. There are four thousand trees on the island. There isn\'t anything else in the Hyades like it.',{pay:['"I think you\'ve paid it."',`He opens and shuts his mouth.
+   It's stuck shut. It smells wonderful.`);await choose($,'There are nine hives in that orchard. There are four thousand trees on the island. There isn\'t anything else in the Hyades like it.',{pay:['"I think you\'ve paid it."',`He sits down on the bed. He opens and shuts his mouth.
      cuddy: Have I? D'you think? I never knew when to stop.`,{like:['moru',2]}],back:['"Come and tell her. I\'ll come with you."',`cuddy: Will you hold the book?
      You hold the book. He holds your sleeve, all the way down the hill.`,{set:'bk-went',like:['cass',2]}]})}},
  {f:'bk-3',at:['library',4,4,'The returns desk'],who:[['kit7',3,5,1.2],['cuddy',5,5,-1.4]],text:'Volume two\'s back on the shelf. It won\'t open. It doesn\'t matter: he\'s dictating it.',run:async $=>{await tell($,`kit7: But this is sticky.
@@ -153,7 +153,7 @@ B.side('insp','A Visiting Inspector',['br-meet'],[
       arch: They only take a sample.`,lose:`arch: Sandwiches.
       One of the sandwiches moves.`,won:'in-bag'}]})}},
  {f:'in-2',at:['orchard',21,6,'Something eating the walls'],who:[['cuddy',20,7,1]],text:'The Assessors had started with the orchard wall. They\'d assessed about ten yards of it.',run:async $=>{await tell($,`cuddy: They're eating it! They're eating my wall! That's been up for a hundred and forty years!
-   They take a bite, and they stop, and there's a small bell, and a bit of paper comes out. It says how much it was worth.`);await battle($,[['stalker',20,8,'Mule Assessor 1'],['stalker',17,4,'Mule Assessor 2'],['stalker',23,9,'Mule Assessor 3'],['drone',15,6,'Valuer 1'],['drone',24,3,'Valuer 2'],['walker',18,11,'The Senior Assessor']],{scale:.84},`You've been assessed. It's on a bit of paper, pinned to your coat. It says ELEVEN MARKS, AS SEEN.`)}},
+   The mules are about as big as dogs. They take a bite, and they stop, and there's a small bell, and a bit of paper comes out. It says how much it was worth.`);await battle($,[['stalker',20,8,'Mule Assessor 1'],['stalker',17,4,'Mule Assessor 2'],['stalker',23,9,'Mule Assessor 3'],['drone',15,6,'Valuer 1'],['drone',24,3,'Valuer 2'],['walker',18,11,'The Senior Assessor']],{scale:.84},`You've been assessed. It's on a bit of paper, pinned to your coat. It says ELEVEN MARKS, AS SEEN.`)}},
  {f:'in-3',at:['refectory',17,8,'A man with no hat'],who:[['arch',18,8,-1.4],['bo',16,7,1]],text:$=>f($,'in-tour')?'The report says that the island isn\'t worth anything at all. He\'s underlined it. He\'s staying till Thursday.':'He filed it under "Priceless", which is a thing that his company hasn\'t got a form for.',run:async $=>{await tell($,`He's got a bowl of soup. He's got a chicken on his knee.
    arch: I've been trying to put a figure on it. I've got the roof. I've got the land. And then there's a line for "Goodwill".
    There are about four hundred people in here. Somebody's teaching somebody else to read.

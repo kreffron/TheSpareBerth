@@ -60,7 +60,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      You go round the corner. He gets the ring out before you've asked. He's got it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`,{lean:'w2',set:'ps-quiet',like:['neve',2]}]});
    await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd sooner that you heard it down there.`)}},
- {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`There are cards drying on a line, all the way down the wall, like very small washing.
+ {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like very small washing.
    eddie: I'm an engraver. I did the dollar bill. I did the lady's hair. So then I get a letter. "The bearer is expected." They'll need money, see, where they're going. They'll need somebody to draw it.
    He takes one down that isn't on the line. It's in a frame, on its own.
    eddie: That's the real one. That's mine. It's a terrible bit of printing. I could've wept.
@@ -73,7 +73,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
     frank:['"I sold one of those once, more or less. I told somebody that there was a berth."',`eddie: What happened? When they found out?
      "Walked," you say. "Came aboard, in the end. Still hasn't unpacked."
      eddie: …Huh. But came aboard.`,{if:f($,'fr-aboard'),lean:'h2',like:['juno',4]}]})}},
- {f:'ps-3',id:'board4',at:['union',16,1,'A big, empty board that says DEPARTURES'],who:[['eddie',14,2,1.2],['marisol',18,2,-1.2],['mayor',16,3,3]],text:$=>f($,'ps-all')?'There are six hundred and thirteen passes on the big board. They all say the same number. It\'s as if they\'d all been given the same address.':'They gave them back, one at a time. He\'s printing something else now. It\'s got a different name on every one.',run:async $=>{await tell($,`There are six hundred people under the board, and they've all got a card. Some of them are angry. Most of them are only holding on to it.
+ {f:'ps-3',id:'board4',at:['union',16,1,'A big, empty board that says DEPARTURES'],who:[['eddie',14,2,1.2],['marisol',18,2,-1.2],['mayor',16,3,3]],text:$=>f($,'ps-all')?'There are six hundred and thirteen passes on the big board. They all say the same number. It\'s as if they\'d all been given the same address.':'They gave them back, one at a time. He\'s printing something else now. It\'s got a different name on every one.',run:async $=>{await tell($,`Word's got round. There are six hundred people under the board, and they've all got a card. Some of them are angry. Most of them are only holding on to it.
    eddie: My name's Eddie Vrba. I made them up. I'm sorry. I didn't have the heart, and then I'd done it six hundred times.
    marisol: I knew.
    marisol: I knew when I saw the lady in front of me had one. I just wanted to have it in my pocket. I'd put my hand on it, on the train.
@@ -222,7 +222,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
      tavern: That's *evidence*.
      It's in a steel drum. It's gone a sort of gold color. Tomas puts his finger in it, and rubs it, and holds it up to the light. He's got tears in his eyes.
      tomas: It's perfect. What *is* that?
-     dish: Mozzarella, mostly.`)}}]},
+     dish: You couldn't do that again if you tried.`)}}]},
  {f:'bw-3',id:'ana',at:['pier',23,6,'A switch, as long as your arm'],who:[['ana',24,5,-2.6]],text:'It\'s on. You can see it from Indiana.',run:async $=>{await tell($,`ana: Okay. That's the belt. That's the fuse. And whatever that is.
    ana: It takes a lot. When I throw this, half the meters on the lakefront are going to dip. They'll come. They'll come with wrenches. I need it to go round *once*.`);
    const a=await choose($,'It\'s a very big wheel. It\'s a very dark night.',{now:['"Do it."',`She throws it.
@@ -234,7 +234,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
    await tell($,`There's a *tick*.
    One bulb comes on. It's at the very bottom. It's yellow, and it's about as bright as a match. It starts to go up.
    And then the one behind it comes on, and the one behind that.
-   It's red and white and gold, and it's in the lake as well, upside down. It goes on up into the brown sky, and it's got its own little patch of evening round it.
+   The wheel's lit, all the way round. It's red and white and gold, and it's in the lake as well, upside down. It goes on up into the brown sky, and it's got its own little patch of evening round it.
    Down at the end of the pier there's a woman, with a lamp in her hand. She's forgotten to put it down.
    lupe: …*Ana?*
    ana: Yeah. So. I was wrong.`);

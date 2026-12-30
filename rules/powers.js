@@ -130,9 +130,12 @@ B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, wh
    It's as long as your hand, and it's made of brass and something blue. It's warm, from his pocket.
    oyel: It's a gate key. There were forty. This one still works. It'll open a shut lane, once, for about four minutes, and then it's a paperweight.
    oyel: There's a hospital ship stuck behind Merope. Five hundred and ninety-four aboard, and the sort of fever that doesn't wait. The board has voted for Merope, and the board's right. I'm the chairman. I've had it in my pocket for nine days.`);
+  await choose($,'It\'s warm, and it weighs almost nothing. He\'s holding it as if it were full to the brim.',{who:['"Does your sister know that you\'ve got it?"',`oyel: She asked me what was the matter. She's never once been able to leave a thing alone.`,{like:['caldis',1]}],
+    nine:['"Nine days?"',`oyel: I kept thinking that something would happen. It's how I've done most things.`,{like:['juno',1]}],
+    quiet:['Don\'t say anything.',`The wind gets up. He puts his other hand over it, like a man with a match.`,{like:['ledger',1]}]});
   await tell($,`juno: Six hundred. I'm sorry. But it's six hundred. That's not even —
    cass: She asks the time, ma'am.
-   juno: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
+   juno!: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
    neve: You don't know that. You don't know she's got tomorrow. What happens to a shut lane, when they've finished shutting them?
    Nobody answers. They've all looked round at Tomas.
    tomas: …It stops. I think it'd just stop.`);

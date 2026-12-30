@@ -113,7 +113,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    await choose($,'The cashier\'s got his back to you. He\'s doing a jigsaw.',{lift:['Reach through and turn the pages.','',{skill:'sleight',dc:14,win:`MORALE (CREW). It goes back for fourteen years. It comes to three hundred and eighty thousand marks.`,lose:`He's got a piece of sky in his hand. You buy ten marks' worth of chips, and you read it upside down instead.`}],
      truth:['"I\'d like to see how the crew\'s paid."',`He turns the book round.`,{like:['tomas',1]}],
      neve:['"Neve."',`You don't see her do it. You just notice that you're holding a page.`,{if:crew($,'neve'),like:['neve',1]}]})}},
- {f:'st-3',at:['prom',21,10,'Some gentlemen who\'ve come to help with the washing up'],text:'The House sent twenty valets down to wash up. They\'d brought sticks. They hadn\'t brought any aprons.',run:async $=>{await tell($,`They're in tailcoats. They're going down to the kitchens to "assist," and every one of them's got something up his sleeve.
+ {f:'st-3',at:['prom',21,10,'Some gentlemen who\'ve come to help with the washing up'],text:'The House sent twenty valets down to wash up. They\'d brought sticks. They hadn\'t brought any aprons.',run:async $=>{await tell($,`Six men from the House, in tailcoats, are going down to the kitchens to "assist," and every one of them's got something up his sleeve.
    tilly: Oh, no, you don't. Not in my scullery.
    ambrose: They'll break the good plates!`);
    await battle($,[['enforcer',22,8,'House Butler, assisting'],['trooper',24,10,'House Valet 1'],['trooper',20,7,'House Valet 2'],['thug',25,7,'House Valet 3'],['burner',26,9,'House Pastry Chef'],['spotter',27,5,'House Under-Butler']],{scale:.82,goal:{type:"alarm",who_:"House Valet 1",text:"One of the valets is going for the bell pull. Stop him."}},`You wake up in a sink. It's the pan sink. Somebody's put a towel under your head. "Two of them are locked in the bread oven," says the Bosun. "It's off. We're not animals."`)}},
@@ -149,11 +149,10 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
  {f:'kt-2',at:['prom',3,10,'A very old lady on a bench'],who:[['edda',2,10,1.4]],text:'Mrs. Lyle left Kent six years ago. There aren\'t any roses. Nobody\'s been outdoors there since she was seventy.',run:async $=>{await tell($,`edda: It's a lovely photograph. That's Tenterden. I was married in that church.
    edda: He's selling it, is he? He's welcome. You can't stand in it.
    tomas: I'm sorry?
-   edda: Well, you can't go out, dear. Nobody's been out for twenty years. It's all indoors, now. They bring it round in the mornings.
-   tomas: They bring what round?
-   She pats his hand.
-   edda: The air.`);
-   await choose($,'She says it exactly as you\'d say "the milk."',{more:['"Mrs. Lyle. How long has it been like that?"',`edda: Oh, it was always going to. They said it was only the summers. And then it was only London.
+   edda: Well, you can't go out, dear. Nobody's been out for twenty years. It's all indoors, now.
+   tomas: Not allowed out? Of *where?*
+   She pats his hand.`);
+   await choose($,'She says it as you\'d say that the shop was shut.',{more:['"Mrs. Lyle. How long has it been like that?"',`edda: Oh, it was always going to. They said it was only the summers.
      edda: We were told not to mention it, when we left. They gave us a form. They said it'd only upset people.
      tomas: …Captain. That isn't on any of the news. I'd have seen that.`,{set:'ea-air',like:['tomas',2]}],
      home:['"Do you miss it?"',`edda: Every minute.
@@ -161,7 +160,7 @@ L.side('earth','A Nice Little Place in Kent',['dressed'],[
  {f:'kt-3',at:['suites',24,5,'Sir Peregrine\'s door, half open'],who:[['foss',25,8,-2.8],['bibi',27,8,2.6]],text:$=>f($,'ea-back')?'Sir Peregrine gave it all back. He was quite good at it. He\'d never tried it in that direction before.':f($,'ea-stow')?'Sir Peregrine\'s money went to the people behind the wall. He says it\'s the best return he\'s ever had.':'Sir Peregrine was asked to leave. As nobody can leave, he\'s been put in the laundry.',run:async $=>{await tell($,`There's a heap of jewelry on the bed, about as big as a dog.
    bibi: I *said* that the old lady'd talk.
    foss: She's got a very honest face. I nearly sold her a farm.
-   He just gets slightly smaller.
+   He doesn't jump. He just gets slightly smaller.
    foss: I've never been, you know. To Earth. I was born on a barge. I had that picture over my bed. I used to think, if I could only get enough of them to believe it…`);
    await choose($,'The Contessa\'s got a hand in her bag. It isn\'t for a handkerchief.',{back:['"Give it back. All of it. In person."','',{skill:'persuasion',dc:14,win:`bibi: Peregrine. He's got a point.
      He goes down the whole queue, with a tray. He knows everyone's name. He says the stream had turned out to be seasonal.`,lose:`bibi: I'll give *you* back.
@@ -177,7 +176,7 @@ L.side('trays','Forty Trays',['pp-below'],[
    juno: They threw it in the fountain?
    ambrose: They clapped, miss.
    There's a teaspoon on the floor. There's another one, a bit further on. It's a trail.`)}},
- {f:'tr-2',at:['baggage',25,10,'Thirty-nine trays, in a circle'],text:'The trays were holding a funeral. Nobody had ever shown them how. They\'d got it nearly right.',run:async $=>{await tell($,`They're hanging in the air, in a ring, at about the height of your chest.
+ {f:'tr-2',at:['baggage',25,10,'Thirty-nine trays, in a circle'],text:'The trays were holding a funeral. Nobody had ever shown them how. They\'d got it nearly right.',run:async $=>{await tell($,`All thirty-nine of them are hanging in the air, in a ring, at about the height of your chest.
    In the middle there's a napkin. It's been folded into a swan.
    tray: *Bip*.
    trays: *Bip*.

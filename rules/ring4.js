@@ -55,7 +55,7 @@ S3.side('names','Thirty Names',['a3-school'],[
    pup4: I'll run it in first.`,`kidr2: Ptolemy. P, T, O…
    He's got to the end of the box. He writes smaller. He turns the form round, and goes up the side.`);
    const a=await choose($,'The girl on the pony hasn\'t taken one. She\'s been round twice.',{wait:['"You don\'t have to pick today."',`kidr: Don't I?
-     neve: I was nobody for ages. It's all right. You get to look at everything first.
+     neve!: I was nobody for ages. It's all right. You get to look at everything first.
      kidr: What do they call me until then?
      neve: …"Oi"?
      She laughs. It's the first time you've heard it. The pony's as surprised as anybody.`,{set:'nm-oi',lean:'m1',like:['neve',4]}],
@@ -73,7 +73,7 @@ S3.side('names','Thirty Names',['a3-school'],[
 // ---------- forty coats ----------
 S3.side('coats','Forty Coats',['a3-mile'],[
  {f:'fc-1',id:'eight',at:['arrivals',22,3,'Somebody\'s breathing, behind the curtain'],who:[['eight',23,2,-1]],text:'There are forty order guards hiding in a sick bay on Arrivals. They\'ve taken off their coats, and they haven\'t got anything else to put on.',run:async $=>{await tell($,`There are forty people behind that curtain. They're in their undershirts.
-   It's the one who had an 8 on his collar. He's got the collar in his hand.
+   The first one up is the one who had an 8 on his collar. He's got the collar in his hand.
    eight: Please don't shout. We've resigned.
    eight: We didn't know how you do it. There isn't a form. So we took them off, and we folded them up, and then we didn't have any clothes.
    There's a heap of gray coats by the wall. They've been folded beautifully.`);
@@ -100,7 +100,7 @@ S3.side('coats','Forty Coats',['a3-mile'],[
     joss:['Ask Joss what he wants.',`joss: I want to know why he looked so scared. I was the one with the bin.
      His mother shuts her eyes.
      joss: And I want the bin back.`,{set:'fc-meet',lean:'p1',like:['juno',3]}]})}},
- {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`There was eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
+ {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`Wilf had found eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
    anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
    eight: They look like… just coats.`);
@@ -160,7 +160,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
 S3.side('quintet','Until the Last Page',['a3-voices'],[
  {f:'qt-1',id:'celli',at:['dark',20,8,'Ottilie, turning over a page'],who:[['celli',21,8,-1.5]],text:'The Secunda Quintet were on the last page when the lights went out. There were five of them. They\'re in five different fleets now.',run:async $=>{await tell($,`celli: We were playing *here*. In that window. It was Founders' Night. There were cakes.
    celli: We'd got to the last page. There's a tune, and it goes all the way through, and everybody's had it but me. And I'd just put my bow up. And she turned the lights off.
-   There's a ring on it, from a cup.
+   She's still got the music. There's a ring on it, from a cup.
    celli: And then everybody had to be *on a side*. Halvor went to the fleet. Keir's put on a green coat. Petra's got a job with that woman who's bought all the sandwiches. And I don't know where Josune is, and she's six foot one, and she's got a double bass.
    celli: I just want to know how it *ends*. It's been eleven weeks. I hear it when I'm washing up.`);
    await choose($,'She\'s not looking at you. She\'s looking at four empty chairs in a hat shop window.',{get:['"We\'ll go and get them."',`celli: They won't come. They'd have to stand next to one another.
@@ -178,7 +178,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
      keir: It was very good rosin.`);await choose($,'He\'s humming again. You don\'t think he knows.',{true:['"You weren\'t wrong about Corrigan."',`keir: No. I wasn't.
 
        keir: …He wasn't wrong either. That's what's so *annoying*. All right. But I'm keeping the coat on.`,{lean:'h1',like:['neve',2]}],part:['"What does the viola do on the last page?"',`keir: Oh, it's lovely, it goes *under* everybody. It just holds on to the one note, and they all sort of… lean on it.
-       He puts his head in his hands.
+       Keir's heard himself. He puts his head in his hands.
        keir: I'll get my case.`,{like:['juno',1]}]})}},
   {f:'qq-petra',at:['long',18,11,'Petra Dunn, counting sandwiches'],who:[['petra',17,11,1.5]],run:async $=>{await tell($,`petra: Ninety-four. Ninety-five. She has me do it hourly.
      petra: She pays. I've got two little ones, and she *pays*. I'm not proud of it. I was second fiddle. You do get used to not being asked.
@@ -191,7 +191,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
      josune: So I said I'd just go and get my bow, and I went out of the window, with this. I've been up here for eleven weeks. I've been playing it to the ducks. They don't clap, but they don't ask.`);await choose($,'A duck\'s come and sat on her foot.',{floor:['"They\'ve had no floor since you left."',`She thinks about that. She picks up the bass.
        josune: Is Keir still cross about the rosin?`,{like:['tomas',2]}],duck:['"Bring the duck."',`josune: Can I?
        It's too late now.`,{set:'qt-duck',lean:'m1',like:['neve',2]}]})}}]},
- {f:'qt-3',id:'celli',at:['long',27,8,'Five chairs, on the bandstand'],who:[['celli',28,8,-1.5],['bosun',27,6,.4],['petra',29,6,-.4],['keir',30,7,-1],['josune',30,9,-2]],text:'It ends quietly. All five of them stop at the same time, and nobody\'s told them to.',run:async $=>{await tell($,`They've put the chairs as far apart as they'll go. There are people from every fleet round the bandstand, with their arms folded.
+ {f:'qt-3',id:'celli',at:['long',27,8,'Five chairs, on the bandstand'],who:[['celli',28,8,-1.5],['bosun',27,6,.4],['petra',29,6,-.4],['keir',30,7,-1],['josune',30,9,-2]],text:'It ends quietly. All five of them stop at the same time, and nobody\'s told them to.',run:async $=>{await tell($,`The quintet's put its chairs as far apart as they'll go. There are people from every fleet round the bandstand, with their arms folded.
    bosun: She can't come in like that. Not in that coat.
    keir: You can't come in at all. You haven't got a *G string*.
    petra: From the last page, please. In three.

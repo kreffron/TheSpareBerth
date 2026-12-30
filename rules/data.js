@@ -242,3 +242,13 @@ export const BUDGET = {1:[10,14,18], 2:[14,18,22], 3:[22,26,30], 4:[26,30,38], 5
   11:[34,42,56], 12:[36,48,56], 13:[40,52,64], 14:[44,52,72], 15:[48,62,80], // Elite
   16:[30,40,50], 17:[36,46,58], 18:[38,48,64], 19:[40,52,70], 20:[44,58,72]}; // Apex
  // normal, hard, deadly
+// A few of the ones with names do something that nothing else does. [the trick (engine.js), what it says, other numbers]
+export const ODD={};
+for(const[k,odd,say,more]of[
+  ['marrow','seven','A roll of seven is a critical as well.'],['quiet','alone','4 more damage to anybody with nobody beside them.'],['paperknife','fresh','5 more damage to anybody who hasn’t been hurt yet.'],
+  ['opinion','again','If you miss, your next shot with it is at +5.'],['neighbor','stay','If you were hidden, and it finishes somebody, then you still are.'],['wabash','early','6 more damage in the first round.'],
+  ['psalter','verse','Every hit in a row does 2 more damage than the last, up to 8.'],['chorus','echo','Every other hit does 5 more damage.'],['plumbline','argue','It does 4 damage when it misses.'],
+  ['noon','far','6 more damage from further than eight tiles.'],['gossip','crowd','2 more damage for everybody standing beside its target, up to 6.'],['toast','warm','If it finishes somebody, you and anybody beside you get 5 hit points back.'],
+  ['middlec','tune','+3 to hit anybody who’s got one of your friends beside them.'],['spoon','scold','Whoever it hits can’t react until their next turn.'],['captains','vow','6 more damage while one of you is down.'],
+  ['surveyor','','+3 more to shields and machines.',{ion:3}],['lamplight','','Lights its target up.',{flare:1}],['burner','','A critical sets its target alight.',{ember:1}],['thunder','','Somebody beside your target takes half as much, once a turn.',{split:'once'}]]){
+  const w=WEAPONS[k];if(!w)throw new Error('No weapon '+k);if(odd){w.odd=odd;ODD[k]=say}Object.assign(w,more||{});w.note=w.note.replace(' For when you’re right.','').replace(' Made for cutting cable.','').replace(' For opening letters.','')+' '+say}

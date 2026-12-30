@@ -31,7 +31,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await choose($,'He sounds younger than Cass. He sounds as though he\'s been crying, and has now stopped, because there was a call.',{good:['"You\'re doing it right, Wilf. That\'s all that it is."',`wilf: Is it? Really?
      wilf: *Spare Berth*, you're clear for arm six. Mind the bit that's come off.`,{set:'wi-good',like:['cass',2]}],
     sleep:['"When did you last sleep?"',`wilf: There's a chair.
-     tomas: Son, I'm an engineer. I'm going to sit up with you on this channel until we're docked. You just say what you see.
+     tomas!: Son, I'm an engineer. I'm going to sit up with you on this channel until we're docked. You just say what you see.
      wilf: …I see a sheep.`,{set:'wi-good',like:['tomas',2]}],
     who:['"Who\'s giving the orders?"',`wilf: Everybody. That's sort of the trouble.
      wilf: The Resident's shut her door. It's been eleven weeks. There's a Secretary Slade, and he comes on and reads things out. They're signed by her. I don't think she knows.`,{set:'wi-slade',like:['ledger',1]}]});
@@ -58,7 +58,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     push:['Lift the barrier. Hold it up.',`You put your shoulder under it. And then it isn't, because there's a man next to you, and a woman with a cello.
      pruett: You can't do that! There's a procedure!
      pruett: …Mind the step. It's worn.`,{set:'pr-push',like:['neve',2]}]});
-  await tell($,`They take down the washing. They go past her, one after another, and every one of them says, "Thank you."
+  await tell($,`The whole queue takes down its washing. They go past her, one after another, and every one of them says, "Thank you."
    pruett: They never used to say that.`);$.pay(100)}},
 {f:'a3-soup',id:'anselm',at:['arrivals',20,12,'A smell of leeks'],who:[['anselm',20,13,3],['vance',23,12,-1.2]],goal:'There\'s somebody you know, over by the wall. He\'s got a pot.',run:async $=>{
   await tell($,`anselm: Ah! *Grüezi!* You are thinner. Sit.
@@ -182,7 +182,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      tomas!: Four hours. It'll hold for four hours. Oh, well done.`,lose:`tomas!: Counters! And hats! Anything!
      ${f($,'cr-shop')?`It's mostly hats. The hatter hands them out himself. He doesn't look at the labels. The noise goes up, and up, and it stops.`:`It's mostly hats. There are boxes and boxes of them. They've got the shop's name on. The noise goes up, and up, and it stops.`}
      tomas!: Three hours. I wouldn't lean on it.`,won:'cr-plug'}],
-    out:['"Get them to the docks. All of them."',`neve: They'll never fit.
+    out:['"Get them to the docks. All of them."',`neve!: They'll never fit.
      una: They will if they breathe in.
      There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking towards them, with prams.
      One of them will have to open a door. You'd give a good deal to see whose goes first.`,{set:'cr-out',like:['moru',2]}]});

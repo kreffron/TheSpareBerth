@@ -64,8 +64,11 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
     arm:['Give her your arm.',`She weighs about as much as the typewriter. You know, because she's brought the typewriter.
      winnie: Well, I might want to make a note.`,{set:'w2-arm',like:['moru',3]}]})}},
 {f:'ci-top2',id:'whit',at:['tower',14,5,'Honor Whitcombe, packing'],who:[['whit',15,5,-1.5],['winnie',13,7,.9],['gage',18,8,-1.5]],goal:'Take Miss Okafor up the tower. She\'s got something to ask.',run:async $=>{
-  await tell($,`The elevator's off. It's a hundred and ten floors, in the dark. Moru carries Miss Okafor from the nineteenth.
-   One small case, with a cardigan in it, and a slide rule. The lemons have gone.
+  await tell($,`The elevator's off. It's a hundred and ten floors, in the dark. Moru carries Miss Okafor from the nineteenth.`);
+  await choose($,'Floor fifty-five. You\'ve all stopped, without anybody saying to. There\'s a window.',{look:['Look out of it.',`It's all dark, right out to the lake, except for the streets with people sitting in them. They've each got a light. From up here it's like looking down at the sky.`,{set:'st-look',like:['neve',1]}],
+    ask:['"What was she like, Miss Okafor? Before?"',`winnie: Honor? She used to do the voices. When we did the letters. She did a *wonderful* Denver.`,{set:'st-ask',like:['moru',1]}],
+    on:['"Come on. It\'ll be worse if we sit down."',`winnie: That's right. I've sat down in this building before, and they gave me a job.`,{set:'st-on',like:['juno',1]}]});
+  await tell($,`One small case, with a cardigan in it, and a slide rule. The lemons have gone.
    whit: I hope that you aren't going to shout. I've had such a long day.
    winnie: Honor.
    whit: …Hello, Win. You shouldn't be out in this.
