@@ -9,7 +9,7 @@ const say=($,...t)=>{const l=t.filter(Boolean);return l.length?tell($,...l):null
 
 // ---------- the empty bunk ----------
 // One bunk. Every world has a person on the dock who'd like it, and it's the same bunk each time.
-B.cast({masky:['Private Sunniva, without her mask','masked'],hanab:['Hana, eight months gone','walk2'],aksel:['Einar, seventeen','jonas']});
+B.cast({masky:['Private Sunniva, without her mask','masked'],hanab:['Hana, eight months gone','hanab'],aksel:['Einar, seventeen','jonas']});
 const WHO={su:'Sunniva',ha:'Hana',ak:'Einar'},berth=$=>['su','ha','ak'].find(k=>f($,'bt-'+k));
 const full=($,k)=>{const b=berth($);return b&&b!==k?b:null};
 export async function askPp($){
