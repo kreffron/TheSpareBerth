@@ -108,52 +108,50 @@ export function aboard($,p,tell,choose){const S=$.S;if(!S.flags.has('act2'))retu
 
 // ---------- one old debt ----------
 export async function drawer($,tell,choose){const S=$.S,f=k=>S.flags.has(k),up=w=>S.crew.includes(w)||(S.bench||[]).includes(w);
-  if(!f('debt-1')){$.set('debt-1');await tell($,`There's a drawer in the chart table that sticks. You know what's in it. You give it a thump anyway.
+  if(!f('debt-1')){$.set('debt-1');await tell($,`There's a drawer in the chart table that sticks.
    "BILL OF SALE. One courier, secondhand, with rope. SOLD to the bearer. PRICE: one berth, to be kept empty, for whoever needs it next. TERMS: until it's paid. W. Pascoe, Master."
    You'd walked off a freighter, at Pell, with nothing but a coat. You'd been asleep in his hold for two days before he found you. He gave you some breakfast. Then he had a look at you, and he gave you the ship.
    That's the old debt. You've been paying it off ever since. It never seems to get any smaller.
    juno: That isn't a debt. That's a habit.`);
     await choose($,'It\'s a very small piece of paper, for a whole ship.',{back:['"He said he\'d be back for it."',`neve: And was he?
-     He wasn't. You left a light on for the first year. You've never said so to anybody. You've just said so to everybody.`,{like:['neve',1]}],
+     You left a light on for the first year. You've never said so to anybody.`,{like:['neve',1]}],
      rope:['"I\'ve still got the rope."',`tomas: We've got a great deal of the rope.`,{like:['tomas',1]}]});return}
-  if(up('moru')&&!f('debt-moru')){$.set('debt-moru');await tell($,`The drawer's already open. Moru doesn't fit in here, so she's reading it from the corridor, at arm's length.
+  if(up('moru')&&!f('debt-moru')){$.set('debt-moru');await tell($,`Moru doesn't fit in here, so she's reading it from the corridor, at arm's length.
    moru: Walter Pascoe. He is owing me a game of cards.
-   She doesn't have to look for the bell. It's low down, on the left, and it's got a dent in it.
+   It's low down, on the left, and it's got a dent in it.
    moru: He is coming to us six winters ago, on somebody's mail boat. He is asking everyone who docks, "Is there a courier about, with too much rope?" And one day, somebody is saying yes. And he is asking, "Is there anybody in it?"`);
     await choose($,'She\'s holding the bell quite still, so that it won\'t start without you.',{what:['"What did they tell him?"',`moru: They are saying that it is full.
-     moru: He is laughing until he has to lie down. It is a very good way of going. I am recommending it.
-     She lets go of the bell. It's got a rude sort of a clank.`,{like:['moru',3]}],
-     ring:['Hold out your hand for it.',`It weighs about as much as an egg. You give it a shake. *Clank*, it says. It sounds just like him.
+     moru: He is laughing until he has to lie down. It is a very good way of going. I am recommending it.`,{like:['moru',3]}],
+     ring:['Hold out your hand for it.',`It weighs about as much as an egg. *Clank*, it says.
      moru: Yes. He is always saying that.`,{like:['moru',3]}]});return}
-  await tell($,f('debt-moru')?`"One berth, to be kept empty." You put it back. You give the drawer a thump.`:`It's still there. It still says the same thing. You put it back.`)}
+  await tell($,f('debt-moru')?'':`It still says the same thing.`)}
 
 // ---------- Frankie ----------
 // What the captain wants. Six letters have come back, and there’s one thing that none of them says.
 const TWO={station:`You had the two end bunks, on a ring where the air tasted of pennies. Frankie had the top one.`,ground:`You grew up under the same sky. It was a ceiling, really. Somebody'd painted clouds on it, and Frankie had a name for every one.`,vat:`You came out of the same batch, four minutes apart. Frankie was first. You've never been allowed to forget it.`,synth:`You came off the same line, with the next number along. Frankie picked out both of your names.`};
 export async function goneAway($){await K.tell($,`marrable: And there's one of yours come back. Same as last time.
-   She pushes it across the counter. It's your own handwriting on the front. Somebody's stamped it GONE AWAY.
+   It's your own handwriting on the front. Somebody's stamped it GONE AWAY.
    marrable: I don't read them. I only weigh them. That's the sixth. Who's Frankie?`);
   const a=await K.choose($,'Juno\'s found something interesting to look at on the wall.',{sis:['"My sister."','',{set:'fr-s'}],bro:['"My brother."','',{set:'fr-b'}],friend:['"My oldest friend."','',{set:'fr-f'}]});
   await K.tell($,TWO[$.S.hero.origin]||TWO.station,`marrable: And where's Frankie gone?
-   You say that if you knew that, you'd have put it on the envelope.
    marrable: No. Well. Stamps are four marks. I'll put you down for one.
    You put the letter inside your coat, with the other five.`)}
 export async function twice($){await K.tell($,`You go down the queue. It's four thousand faces, and it takes you most of a day. Then you go back to the beginning.
    juno!: That's twice you've been down that line. Is it Frankie?`);
   await K.choose($,'She\'s got two cups of something. She\'s holding one of them out.',{say:['"Frankie asked me for a berth once. I said we were full."',`juno!: And were you?
-     You shake your head. You were mate on a freighter. There were two bunks going begging. You and Frankie had had a row, about a coat, and you'd got your thumb on the button, and you said it.
-     She doesn't tell you that it's all right. She drinks her coffee. Then she goes and starts at the other end of the line.`,{set:'fr-told',like:['juno',2]}],
+     You were mate on a freighter. There were two bunks going begging. You and Frankie had had a row, about a coat, and you'd got your thumb on the button, and you said it.
+     She doesn't tell you that it's all right. Then she goes and starts at the other end of the line.`,{set:'fr-told',like:['juno',2]}],
     count:['"I\'m only counting."',`juno!: Right. I do that as well. I count things, when there's something that I'm not telling somebody.`]})}
 // The roots go up the relay mast. They’ve had two hundred years of radio to listen to.
 export async function gotRoom($,said){await K.tell($,said?`wood: Frankie.
      It goes a long way off, and it comes back.`:`wood: Frankie?
-     You didn't say that. You're quite sure you didn't say that.`,`wood: Frankie. Any room? Have you got any room?
-   Nan Orla's put her spoon down. The roots go all the way up to the relay mast, she says. They've been listening to the radio for two hundred years. They keep the bits that they don't understand.
+     You're quite sure you didn't say that.`,`wood: Frankie. Any room? Have you got any room?
+   The roots go all the way up to the relay mast, she says. They've been listening to the radio for two hundred years.
    wood: We're full.
    That one's in your voice.
    teo: *Were* you full?`);
   await K.choose($,'He\'s eight. He really does want to know.',{no:['"No."',`teo: Oh.
-     He thinks about it. He pushes his bread across to you.
+     He pushes his bread across to you.
      orla: Did you ever tell them so, love? No. Well. It'll keep. But it won't keep forever.`,{set:'fr-told'}],
-    quiet:['Look at your soup.',`Nobody says anything. They're very kind about it. The wood's still trying it over, under the floor, a bit at a time. *Full. Full? Full.*
+    quiet:['Look at your soup.',`They're very kind about it.
      orla: That'll do, now. Leave the poor thing be.`]});$.set('fr-wood')}

@@ -63,7 +63,7 @@ const BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];
 const here=($,w)=>{if(!BAND.includes(w))return true;if(stranger($.S,w))return false;const S=$.S;return S.crew.includes(w)||!(S.bench||[]).includes(w)||S.place==='ship'||together(S,w)||!!$.ui.here?.(w)};
 const up=($,l)=>l[2]?!stranger($.S,l[0]):here($,l[0]);
 // If the one who’d have asked stayed aboard, then you ask it yourself, so that nobody’s left answering a question that nobody put
-const MINE=/would you like me|\bfor me\?|^May I (?!be)|^Lefty/i;
+const MINE=/would you like me|\bfor me\?|\bMay I (?!be)|^Lefty/i;
 export const standIn=($,l,at)=>{const q=l[at],n=l[at+1];return BAND.includes(q[0])&&!up($,q)&&n&&n[0]&&n[0]!==q[0]&&n[0]!=='you'&&up($,n)&&/\?["”*…]*$/.test(q[1])&&!MINE.test(q[1])};
 // “He takes off his glasses” is about whoever’s just spoken. If they aren’t here, then nor are the glasses
 const HE=['tomas','caldis','cass'],SHE=['juno','neve','moru'];

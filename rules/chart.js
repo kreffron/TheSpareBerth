@@ -34,7 +34,7 @@ async function open($){const l=chart($),ui=$.ui.chart;let k;
 export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot($))return tell($,STAY[was]);
   if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';return Ring.start($)}
   (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
-    `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days. Somebody wins all of the matches at cards, and it isn't clear who.`,`It's quiet, between places. You can hear everyone breathing. You hadn't known that you'd miss it.`,
+    `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`It's quiet, between places. You can hear everyone breathing.`,
     `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
   await $.move('ship',21,7);await $.floor();$.muster(false);await onTheWay($);
   if(first)return BEGIN[k]($);
@@ -43,7 +43,7 @@ const BEGIN={pp:async $=>{$.goal('Take the tender across to the Perpetua. Ilya M
 // Somewhere’s finished. If that’s the last of the three, Ledger has something to show you.
 export async function finish($,k,list,card){const S=$.S;$.set(MAP[k].over);S.port=k;if(doneOf(S)===3&&!f($,'four')){$.set('four');await four($)}$.goal(chartGoal(S));
   const n=parts(S);await $.ui.end?.(list,{...card,note:k==='br'?'Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first.':n===4?'That’s all four. The next place is on the chart.':'The chart’s in the cockpit. You can go on to somewhere new, and you can always come back.'})}
-async function four($){await tell($,`ledger!: Four parts. I have laid them over one another. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is a very old one: monks used it.
+async function four($){await tell($,`ledger!: Four parts. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is a very old one: monks used it.
     tomas!: Monks?
     ledger!: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
     juno!: That's Brendan's Rest. That's the hospice. They take anybody.`)}

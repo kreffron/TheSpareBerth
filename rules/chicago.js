@@ -9,20 +9,19 @@ export const C=new World('chicago',$=>f($,'ch'));
 C.cast({guardc:['One of the Continuance','contg'],lupe:['Lupe Marchetti, harbormaster','lupe'],winnie:['Miss Winifred Okafor','winnie'],mayor:['Mayor Desmond Kowalski','mayor'],card:['Cardinal Wieczorek','card'],whit:['Honor Whitcombe, of the Continuance','whit'],gage:['Captain Gage','gage'],benny:['Benny, who sells air','benny'],motor:['Darnell, who drives the L','motor'],augie:['Augie, of the Lungs','augie'],teach:['A teacher with thirty kids','teach'],cop:['A cop with no gun','cop'],pa:['The station loudspeaker',null],hotdog:['Mr. Papadakis, hot dogs','hotdog'],nurseb:['Sister Bernadette','nurseb'],kidc:['A kid in a Cubs hat','kid'],lake:['The lake',null],ferry:['A radio, full of people',null]});
 const D=(...a)=>C.door(...a);
 D('ship','pier',20,2,'Out onto Earth',[2,7],'ci-down');D('pier','ship',0,7,'Your ship',[20,2],'ci-down',$=>0);
-D('pier','loop',31,7,'Into the Loop',[1,8],'ci-land',$=>tell($,`There's an airlock. There's a slot in it. "ONE HOUR: ONE DOLLAR."`));D('loop','pier',0,8,'The Pier',[30,7]);
+D('pier','loop',31,7,'Into the Loop',[1,8],'ci-land',$=>tell($,`There's a slot in it. "ONE HOUR: ONE DOLLAR."`));D('loop','pier',0,8,'The Pier',[30,7]);
 D('loop','union',9,15,'Union Station',[16,1],'ci-loop',$=>tell($,`Over the big doors, somebody's painted a sign by hand. "FULL. COME IN ANYWAY."`));D('union','loop',16,0,'Up to the street',[9,14]);
 D('loop','nave',18,0,'Holy Name',[13,16],'ci-winnie',$=>tell($,`A church, with a great many bicycles outside it, and a bell going.`));D('nave','loop',13,17,'Out to State Street',[18,1]);
 D('loop','river',33,8,'Down to the river',[1,6],'ci-winnie');D('river','loop',0,6,'Up to the Loop',[32,8]);
 D('loop','tower',27,0,'The tower. A hundred and ten floors.',[2,10],'ci-tower0');D('tower','loop',0,10,'Down. All the way down.',[27,1]);
-D('river','lungs',33,7,'The Lungs',[1,8],'ci-river',$=>tell($,`The door's steel, and as big as a house. It hums. You can feel it in your fillings.`));D('lungs','river',0,8,'Out to the river',[32,7]);
-D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a truck. There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
+D('river','lungs',33,7,'The Lungs',[1,8],'ci-river',$=>tell($,`The door's steel, and as big as a house. It hums.`));D('lungs','river',0,8,'Out to the river',[32,7]);
+D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
 
 C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run:async $=>{await $.floor();
-  await tell($,`You'd all thought it would be blue.
-   It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
+  await tell($,`It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
    neve: It's… Is that it? It's so small.
-   juno: My dad had a picture. It was off a calendar. He'd never have…
-   She doesn't finish. Tomas has moved over, so that there's room for her at the glass.
+   juno: My dad had a picture. It was off a calendar.
+   Tomas has moved over, so that there's room for her at the glass.
    cass: Permission to take my hat off, sir.
    ledger: I have three hundred and six poems about it. I do not believe that any of them were written from here.
    caldis: No. They'd have been shorter.`);
@@ -37,30 +36,29 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
     berth:['"Requesting a berth."',`lupe!: Honey. You can have the whole damn lake.`,{set:'ci-berth',like:['cass',2]}]});}},
 {f:'ci-land',id:'lupe',at:['pier',8,7,'A woman with a flashlight, running'],who:[['lupe',9,7,-1.5],['kidc',11,9,-1.4]],goal:'Go down the ramp.',run:async $=>{
   if($.S.place==='ship')await $.move('pier',2,7);
-  await tell($,`A big wheel stands over the pier, with no lights on it. Out in the water there's a wall, as high as a house, and the lake's leaning on the other side.
+  await tell($,`A big wheel stands over the pier, with no lights on it.
    The air's thick. It's like breathing through a sweater. There's a red lamp on a post. It says POOR. Under that there's a small one, and it says DON'T RUN.
-   She's been running. She's about thirty. She's got a harbormaster's cap on, and pajamas.
+   She's been running. She's got a harbormaster's cap on, and pajamas.
    lupe: Hi. Hi! I'm Lupe. I'm the harbormaster. There isn't a harbor. It was my dad's job, and his mom's. We do the light.
    lupe: Nobody's come down that ramp in my life. I had a speech. It's gone.`);
   await tell($,`kidc: Are they aliens?
    juno: I'm from Inari.
    kidc: Is that near Milwaukee?
    moru: Yes.`);
-  await choose($,'She\'s got hold of your sleeve. She doesn\'t seem to know it.',{hug:['Hug her.',`She smells of coffee, and lamp oil. She's holding on so hard that it hurts.
+  await choose($,'She\'s got hold of your sleeve. She doesn\'t seem to know it.',{hug:['Hug her.',`She's holding on so hard that it hurts.
      lupe: Every night. Every night. My sister said I was nuts.`,{like:['neve',2]}],
-    air:['Give her your mask. "Try this. It\'s from home."',`She takes one breath. She stops.
+    air:['Give her your mask. "Try this. It\'s from home."',`She stops.
      lupe: It doesn't taste of anything.
-     She has another. She's crying. She takes it off and puts it on the kid.
+     She has another. She takes it off and puts it on the kid.
      lupe: That's what it's supposed to be like, buddy. Remember that.`,{like:['tomas',2],set:'ci-mask'}],
     who:['"Who wrote the letter?"',`lupe: The letter? That was the ladies at the station.
      lupe: It went out with the mail. The boats fly themselves. Nobody told the government. I mean, there's a guy, but he's in Denver.`,{set:'ci-who',like:['ledger',2]}]});
   await tell($,`lupe: You gotta see the mayor. He's at Union Station. Everybody's at Union Station. You go through the Loop. Bring singles.`)}},
 {f:'ci-loop',id:'benny',at:['loop',12,8,'A boy with a tank on his back'],who:[['benny',13,8,-1.5],['hotdog',10,5,.4],['cop',17,10,-1.2]],goal:'Go through the Loop, to Union Station.',run:async $=>{
-  await tell($,`The buildings go up until they're only a sort of idea. There's a railroad, over your head, on iron legs. Every few yards there's a post, with a slot, and a hose.
+  await tell($,`The buildings go up until they're only a sort of idea. There's a railroad, over your head, on iron legs.
    People are walking slowly, with their mouths shut. They stop. They put a coin in. They have a breath, and they pass it along.
    benny: Air! Get your air! Clean as you’ll get! Buck an hour, two bits a puff!
-   juno: …What did he say?
-   It's gone very cold, where Juno's standing.`);
+   juno: …What did he say?`);
   await tell($,`benny: Lady, I don't set the price. I got a permit. The Continuance does the price. I just do the yelling.
    juno: And if somebody hasn't got it?
    benny: Then I turn around, and I tie my shoe. And I leave the hose out.
@@ -69,7 +67,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   const a=await choose($,'There are three men coming up the street. They\'ve got brass buttons, and a wrench. They\'ve been watching his shoes.',{juno:['Juno steps in front of him.',`juno: My name's Juno Abara. I was born owing for my air. You going to charge *him* for it?
      One of them laughs. He's the only one who does.`,{if:crew($,'juno'),set:'lo-juno',like:['juno',4]}],
     pay:['"How much does he owe?"',`"Four hundred and thirty dollars," says the big one. "It's not just the kid's. It's the street's. He's been letting it run since March."
-     All up and down the street, people have stopped. They're looking at the boy. They've only just seen him.`,{set:'lo-all',like:['cass',2]}],
+     All up and down the street, people have stopped. They're looking at the boy.`,{set:'lo-all',like:['cass',2]}],
     wrench:['"That\'s a nice wrench."',`"It's for shutting things off," he says.
      tomas: It's for opening them. You're holding it upside down.`,{like:['tomas',3]}]});
   await battle($,[['enforcer',20,7,'Meter Man Doyle'],['raider',19,5,'Meter Man 1'],['raider',19,10,'Meter Man 2'],['gunner',23,6,'Meter Marksman'],['burner',22,9,'Meter Man with a torch'],['drone',18,3,'Meter Drone 1'],['drone',18,12,'Meter Drone 2']],{scale:.7,goal:{type:"leader",text:"Put Doyle down, and the rest will remember they live round here."},way:{q:"Doyle’s got the wrench over his shoulder. He hasn’t swung it yet.",text:"“Who shuts yours off, Doyle?”",skill:"persuasion",dc:17,win:"He opens his mouth. It takes him a while to think of the answer. It isn't one that he likes.\n He puts the wrench down on the hot dog cart. \"I've got a kid,\" he says, to nobody. The others look at the wrench. Nobody picks it up.",lose:"\"Nobody,\" he says. \"I'm staff.\""}},`You wake up with a hot dog in your mouth. "Eat," says a man in an apron. "On the house. You were magnificent. You were terrible, but you were magnificent."`);
@@ -77,31 +75,29 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    hotdog: Here. Everything on it. No, no, no. Not ketchup. What are you, an animal?
    caldis: I've dined with seven crowned heads. I should like it to be known that this is better.
    benny: You people are nuts. Where are you even from?
-   Somebody's opened a hose. Then somebody else has. They're hanging open, all the way up the street, hissing like cats.`);$.pay(60)}},
+   Somebody's opened a hose. They're hanging open, all the way up the street, hissing like cats.`);$.pay(60)}},
 {f:'ci-union',id:'mayor',at:['union',16,8,'A tired man, on a bench, with a clipboard'],who:[['mayor',16,7,0],['teach',10,9,1],['winnie',22,6,-1.2]],goal:'Union Station. Everybody\'s there.',run:async $=>{
-  await tell($,`You've never been in a bigger room. The roof's glass, and as long as a ship. There are forty thousand people in here, asleep, in rows, on benches and on the floor. They're all breathing together. 
-   There's a sign over them that says DEPARTURES. There's nothing on it.
+  await tell($,`The roof's glass, and as long as a ship. There are forty thousand people in here, asleep, in rows, on benches and on the floor.
+   There's a sign over them that says DEPARTURES.
    mayor: Hey. Watch your feet. She's only just got off.
    mayor: Des Kowalski. I'm the mayor. I ran unopposed. Everyone else took a step back.`);
-  await tell($,`mayor: So here's how it is. There's thirty-one million in the city. We've got three engines that make the air. They're down under the lake. We call 'em the Lungs. They were put in five hundred years ago, by somebody who died.
-   mayor: We hit them. That's what we do. There's a guy called Augie, and he's got a wrench, and he hits them. And last week, one of them quit.
+  await tell($,`mayor: There's thirty-one million in the city. We've got three engines that make the air. They're down under the lake. We call 'em the Lungs. They were put in five hundred years ago, by somebody who died.
+   mayor: We hit them. There's a guy called Augie, and he's got a wrench, and he hits them. And last week, one of them quit.
    ledger: How long do you have?
-   mayor: On two? A year. It's not the year that gets me. It's that I gotta stand here and look like it's ten.`);
+   mayor: On two? A year. It's that I gotta stand here and look like it's ten.`);
   await choose($,'He\'s got a "KISS ME, I\'M POLISH" mug. It\'s empty. He\'s holding it so as to have something to hold.',{know:['"We\'ve been making air by hand for two hundred years. All of us."',`mayor: …You know how they work?
      tomas: I know how I'd do it.
      He puts down the mug. He puts it down extremely carefully.
      mayor: Say it again. Say it slow.`,{like:['tomas',3]}],
     honest:['"Tell them that it\'s a year."',`mayor: You know what'd happen?
      juno: Yeah. We did it. Three thousand people. Nobody screamed.
-     He looks out over all those benches.
      mayor: Huh.`,{set:'un-honest',like:['juno',2]}],
     sleep:['"When did you last lie down?"',`mayor: I'm the mayor.
-     A lady on the next bench moves over. She pats it. She doesn't open her eyes.`,{like:['moru',2]}]});
+     A lady on the next bench moves over. She pats it.`,{like:['moru',2]}]});
   await tell($,`mayor: You wanna know who wrote you? That's her. Over there, with the typewriter. Don't tell her I sent you. She scares me.`)}},
 {f:'ci-winnie',id:'winnie',at:['union',22,7,'The person who wrote the letter'],who:[['winnie',22,6,0]],goal:'The lady with the typewriter wrote it. Go and tell her that it came.',run:async $=>{
-  await tell($,`She's about eighty-five. She's behind a brass window that says TICKETS. She's got a hat on, with a pin in it. She types with two fingers, and she doesn't stop.
+  await tell($,`She's about eighty-five. She's got a hat on, with a pin in it. She types with two fingers, and she doesn't stop.
    winnie: Window's closed, sweetheart. There aren't any trains.
-   You put it down in front of her. It's four pieces, and a fifth, and it's been taped.
    She stops.`);
   await tell($,`winnie: Well, look at that. That's my *k*. It sticks.
    winnie: There were six of us. It was a Tuesday. Gladys said somebody ought to tell those poor people. And I said, tell them what? And she said, tell them we're sorry. So I got out the good paper.
@@ -114,7 +110,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      winnie: And did you?
      cass: Yes, ma'am.
      winnie: Then I'd say there was somebody there.
-     He pins it back on. It takes him two goes.`,{if:aboard($,'cass'),set:'wn-cass',like:['cass',5]}],
+     It takes him two goes.`,{if:aboard($,'cass'),set:'wn-cass',like:['cass',5]}],
     gladys:['"Is Gladys here?"',`winnie: She went in the spring. It was her chest.
      winnie: She'd say, "Did they write back, Win?" Every morning. I'd say, "It's a long way, Gladys."
      You take her hand. It's all ink.
@@ -124,7 +120,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   $.find()}},
 // ---------- what they need ----------
 {f:'ci-need',goal:'Find out what the city needs, from the people who\'d know. The church, the river, the railroad.',need:3,parts:[
-  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`There are nine hundred cots. They're between the pews, and they're on top of them. It smells of soup, and candles, and very old stone.
+  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`There are nine hundred cots. It smells of soup, and candles, and very old stone.
      card: Would you hold that? No, the bottom. Thank you. It's the bulb.
      nurseb: He's the cardinal. We've told him to stay off the ladder.
      card: I'm only Tomasz. I'm the one who's tall enough. …I'm not, but I've got the ladder.`);
@@ -142,55 +138,52 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      kidc: It used to go *that* way. They turned it round so they wouldn't have to drink their own poop.
      juno: Good. That's sense, that is.
      kidc: It's supposed to be warm. It's supposed to stir up the lake, so stuff grows, so there's air. But the wheel's stuck. It's been stuck since my grandpa.`);
-     await choose($,'It\'s eight feet across. It\'s got rust on it like bark.',{turn:['Turn it.','',{skill:'athletics',dc:21,win:`It doesn't move. It doesn't move. It *moves*.
-       There's a groan, from under the whole street. And the river, which has been lying there like an old dog, gets up, and goes for a walk.`,lose:`It doesn't move. You've got everyone on it. Then the kid gets on as well, in his hat.
+     await choose($,'It\'s eight feet across. It\'s got rust on it like bark.',{turn:['Turn it.','',{skill:'athletics',dc:21,win:`It doesn't move. It *moves*.
+       There's a groan, from under the whole street. And the river, which has been lying there like an old dog, gets up, and goes for a walk.`,lose:`It doesn't move. Then the kid gets on as well, in his hat.
        It moves.
        kidc: I did that! That was ME!`,set:'ri-turn'}],
       moru:['"Moru. Would you mind?"',`moru: Lefty loosey?
        kidc: Yeah!
-       She does it with a finger. She looks quite apologetic.`,{if:crew($,'moru'),set:'ri-turn',like:['moru',2]}]});await tell($,`tomas: Warm water, going round and round. That's Tern. That's exactly what they did, at the Kettle. It's the same thing. It's only bigger.
+       She looks quite apologetic.`,{if:crew($,'moru'),set:'ri-turn',like:['moru',2]}]});await tell($,`tomas: Warm water, going round and round. That's Tern. That's exactly what they did, at the Kettle. It's the same thing. It's only bigger.
        tomas: Una's got a woman who can talk to it.`)}},
   {f:'ne-rail',id:'motor',at:['loop',24,11,'A train, with its driver asleep on it'],who:[['motor',24,12,3]],run:async $=>{await tell($,`motor: Doors closing. Doors… Sorry. I do it in my sleep.
      motor: Darnell. I drive the Brown Line. It goes round and round. Folks get on it 'cause it's warm. I got a lady who's been on since Christmas.
      motor: You want to know what we need? I'll tell you. We need a guy who knows a guy. Everybody here can fix something. My cousin does boilers. There's a lady on the third car who built submarines. But nobody's asked them. They're all lying there thinking it's just them.`);
-     await choose($,'There are four hundred people on this train. They\'re all pretending not to listen.',{ask:['"Who here can weld?"',`The wheels go round. Somebody coughs. And then, four rows back, an old lady puts up her hand. It's got a mitten on it.
+     await choose($,'There are four hundred people on this train. They\'re all pretending not to listen.',{ask:['"Who here can weld?"',`Somebody coughs. And then, four rows back, an old lady puts up her hand.
        Then there's another. Then you can't count them.
        ledger: I shall need a new page.`,{set:'ra-list',like:['ledger',4]}],
-      ride:['Ride it round, once.',`It goes *clack-clack*. It goes between the buildings, so close that you can see into the kitchens. The sun's coming up. It's red, and it's enormous, and it's in every window.
-       motor: Every day. I tell them, look left. They look right.
-       You all look left.`,{set:'ra-ride',like:['cass',2]}]})}}],
-  meet:['loop',18,8,`You're on your way back when every light in the Loop goes out. It's only for a second. When they come on again, there's a long black car, with its door open.`],
+      ride:['Ride it round, once.',`It goes *clack-clack*. It goes between the buildings, so close that you can see into the kitchens. It's red, and it's enormous, and it's in every window.
+       motor: Every day. I tell them, look left. They look right.`,{set:'ra-ride',like:['cass',2]}]})}}],
+  meet:['loop',18,8,`You're on your way back when every light in the Loop goes out. When they come on again, there's a long black car, with its door open.`],
   run:async $=>{await tell($,`gage: Captain? Captain Gage. Continuance Guard. Miss Whitcombe would like to give you dinner.
      She's got a very straight back. She's got a gun, and she's keeping her hand well away from it, so that you'll notice.
-     gage: It's a nice view. I'd go. She doesn't ask twice. It's not that she's mean. She's just busy.`);$.set('ci-tower0');$.pay(80)}},
+     gage: It's a nice view. She doesn't ask twice.`);$.set('ci-tower0');$.pay(80)}},
 {f:'ci-tower',id:'whit',at:['tower',14,5,'Honor Whitcombe, and dinner for ten'],who:[['whit',15,5,-1.5],['gage',18,8,-1.5],['foss',10,3,.6]],goal:'You\'ve been invited to dinner, at the top of the tower.',run:async $=>{
   await tell($,`It's a hundred and ten floors up. The air's perfect. You'd forgotten. There are lemons, in a bowl.
    You can see the whole city, and it's dark, and there are thirty-one million people in it.
    foss: Captain! What a small galaxy! I'm in tickets, now.
    whit: Do sit down. I'm Honor. I'm not going to pretend that I'm nice. It wastes such a lot of time.`,f($,'wh-one')?`whit: We've spoken, you know. I rang a ship. You've got a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I rang a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
-   whit: The seats are from Meliora. A Miss Hart sent them on ahead, before the lanes went. She's marvelous. I've never had to ask her for anything twice.`);
+   whit: The seats are from Meliora. A Miss Hart sent them on ahead, before the lanes went. She's marvelous.`);
   await tell($,`tomas: And what do they run on? Your ships?
    whit: The Lungs. The other two. I'll need them both.
-   Somebody puts down a fork.
-   whit: Yes. I know. I did the arithmetic when I was twenty-six, and I threw up in a wastebasket. They've got a year. They've got a year whatever anybody does. I can save nine thousand. How many can you save, Captain? I'm asking. I'd truly love to know.`);
+   whit: Yes. I did the arithmetic when I was twenty-six, and I threw up in a wastebasket. They've got a year whatever anybody does. I can save nine thousand. How many can you save, Captain? I'm asking. I'd truly love to know.`);
   await choose($,'She means it. That\'s what\'s so awful. She\'s got a pen in her hand.',{all:['"All of them. Or I\'m going to try."',`whit: That isn't a number.
      moru: No. It is an answer.`,{set:'to-all',like:['moru',4]}],
     plain:['"I don\'t know. I didn\'t know the last four times, either."',`whit: And what happened, the last four times?
-     You tell her. You tell her about the ones that you got to, and then you tell her about the ones that you didn't. You tell her their names. It takes a while.
+     You tell her about the ones that you got to, and then you tell her about the ones that you didn't. You tell her their names.
      Nobody's eating.
      whit: …Nobody ever tells me about the ones that they didn't.`,{if:known($,'h'),tag:'Known for honesty',lean:'h2',set:'to-all',like:['ledger',4]}],
     who:['"Who chose the nine thousand?"',`whit: I did.
      whit: I'm not on it, if that's what you're wondering. I'm sixty-one, and I've got a bad heart. It would've been a waste of a chair.
-     Nobody'd expected that. Even Captain Gage looks round.`,{set:'to-who',like:['neve',2]}],
+     Even Captain Gage looks round.`,{set:'to-who',like:['neve',2]}],
     berth:['"Somebody asked me for a berth once. I said we were full."',`whit: And were you?
      You say no.
      whit: Then you know that it can be done. One gets up in the morning. One has breakfast.
-     You say that you do know. You've got up every morning for seven years, and it's been there every time, sitting on the end of the bed.
+     You've got up every morning for seven years, and it's been there every time, sitting on the end of the bed.
      She doesn't write anything down.`,{if:f($,'fr-aboard'),set:'to-who',like:['juno',4]}],
     ask:['"Has anybody asked the ones who are staying?"',`whit: What would be the point?
      juno: They might know something that you don't. There's a lady on the Brown Line who built submarines.
-     whit: …What was her name?
-     For just a moment, she looked twenty-six.`,{set:'to-ask',like:['juno',4]}]});
+     whit: …What was her name?`,{set:'to-ask',like:['juno',4]}]});
   await tell($,`whit: I was so hoping that you'd be sensible.
    whit: It's at midnight. You're welcome to the lemons.
    gage: I'll walk you down.
@@ -202,19 +195,16 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    There's one left. It's got the Continuance on it.
    gage: That's far enough, Captain. Please. I really mean please.`);
   const a=await choose($,'There are people behind you. You hadn\'t noticed. There\'s a man in an apron. There\'s a boy with a tank on his back. There\'s a very old lady, with a hat, and a typewriter.',{gage:['"Is your sister at Union Station?"','',{skill:'persuasion',dc:f($,'gage-doubt2')?20:23,win:`gage: Row nine.
-     She doesn't move. She's looking past you.
-     "Chrissy?" says somebody in the crowd.
+     She's looking past you.
      She takes her cap off. She drops it in the river.
      gage: Half of them'll come with me. I can't speak for the other half. They've got boats.`,lose:`gage: Don't.
-     She's got her eyes shut.
      gage: Fire. God forgive me. Over their heads.
      Some of them aren't very good shots.`,won:'gage-turn'}],
     post:['"Captain Gage. Who are you guarding?"',`gage: The bridge.
-     You say you didn't ask her what.
-     The bridge is a long one, and the far end of it's full of people. Somebody's holding up a baby, to see.
+     The bridge is a long one, and the far end of it's full of people.
      gage: …I took an oath. It had the word "people" in it. It was right near the beginning.
      She takes her cap off. She turns round, so that she's facing the other way.`,{if:known($,'d'),tag:'Known for doing your duty',lean:'d2',set:'gage-turn',like:['cass',3]}],
-    winnie:['Let Miss Okafor go first.',`She walks right up to the front. She looks at the nearest one. He's about twenty.
+    winnie:['Let Miss Okafor go first.',`She walks right up to the front. She looks at the nearest one.
      winnie: I know you. You're Dolores's boy. Does she know you're out here?
      "…No, ma'am."
      winnie: Then you'd better go home and tell her.
@@ -224,68 +214,67 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`The bridge comes down. It comes down with a bang that you can hear in Milwaukee.
    And everybody walks across.`)}},
 {f:'ci-lungs',id:'augie',at:['lungs',9,8,'An old man with a wrench'],who:[['augie',10,8,-1.5]],goal:'Go down into the Lungs.',run:async $=>{
-  await tell($,`It's under the lake. You can hear it, leaning on the roof.
-   There are three of them. They're as big as cathedrals. They go up into the dark, and they've each got a name, in brass. HURON. ERIE. MICHIGAN. Two of them are breathing. In, and out. The third one's just standing there.
+  await tell($,`It’s under the lake. You can hear it, leaning on the roof.
+   There are three of them, as big as cathedrals, and they've each got a name, in brass. HURON. ERIE. MICHIGAN. Two of them are breathing. The third one's just standing there.
    augie: You from upstairs? You got a hat? You need a hat.
    augie: Augie. Fifty-one years. I hit 'em. That one there, she stopped. I hit her, and I hit her. I told her she could have Sunday off.
    He's been crying. He's got grease on it.`);
   await tell($,`tomas: May I?
-   He puts his hand flat on the side of it. He shuts his eyes. You've seen him do that to a kettle.
-   tomas: She isn't broken. She's lonely. They were never meant to work on their own, poor things. There ought to be a wood, to feed her. There ought to be warm water going past. There's a whole… Somebody built a lung, and they forgot to build the rest of the body.
+   He puts his hand flat on the side of it. You've seen him do that to a kettle.
+   tomas: She isn't broken. She's lonely. They were never meant to work on their own, poor things. There ought to be a wood, to feed her. There ought to be warm water going past. Somebody built a lung, and they forgot to build the rest of the body.
    ledger: This part, here. It is a scrubber. It is a number six.
    juno: …You're joking.`);
-  await choose($,'Every one of them is looking at it. It\'s all in there. It\'s everywhere that you\'ve been.',{call:['Get on the radio. "Everybody? We need you to talk us through it."',`A crackle; eleven days of nothing. And then there are about nine people, all talking at once.
+  await choose($,'Every one of them is looking at it. It\'s all in there. It\'s everywhere that you\'ve been.',{call:['Get on the radio. "Everybody? We need you to talk us through it."',`A crackle; eleven days of nothing.
      ferry: Is that Tomas? It's Hollis! What color's the flange? — No, dear, you want the brown leaves — Tell her to listen for a tick —
      augie: Who *are* all these people?
      neve: That's just home.`,{set:'lu-call',like:['tomas',4]}],
-    augie:['"Augie. What does she sound like, when she\'s happy?"',`He's never been asked. He thinks about it. And then he does it. He does it with his whole face. It's a sort of *hoom*.
-     tomas: That's sixty cycles. She's been on fifty! For five hundred years! Oh, you poor old girl.
+    augie:['"Augie. What does she sound like, when she\'s happy?"',`He's never been asked. He does it with his whole face. It's a sort of *hoom*.
+     tomas: That's sixty cycles. She's been on fifty! Oh, you poor old girl.
      augie: I knew it. I knew she wasn't lazy.`,{set:'lu-augie',like:['ledger',2]}]});
   await tell($,`Something moves, at the far end. Then there's a light. It's a very bright one, and it's got a lot of boots behind it.
    whit: Captain. I did say midnight.`)}},
 {f:'ci-last',id:'huron',at:['lungs',16,8,'Between the engines and everybody else'],who:[['augie',14,9,1.2],['whit',27,8,-1.5]],goal:'Hold the Lungs.',run:async $=>{
   await tell($,`She's come herself. She's got a lamp, and a long blue coat, buttoned right up to the neck. She's got a hundred men, and a machine that was built for lifting ships.
-   whit: Take the core out of Erie. Then Michigan. Be gentle.
+   whit: Take the core out of Erie. Then Michigan.
    moru: No, thank you.
-   You hadn't told anybody to line up. They've done it anyway, on either side of you. Juno's cracking her knuckles. Neve's hair is coming down, and she's stopped bothering about it. Tomas has given Augie his good wrench, and kept the bad one.
+   You hadn't told anybody to line up. They've done it anyway, on either side of you. Juno's cracking her knuckles. Tomas has given Augie his good wrench, and kept the bad one.
    caldis!: I'd prepared something memorable, you know.
    juno!: Say it after.
    caldis!: There may not be an —
    juno!: Say it after.
-   ledger!: A hundred and four, and one machine. We are eight. I make it thirteen each. I have allowed for the Captain to have fourteen.
+   ledger!: A hundred and four, and one machine. I make it thirteen each. I have allowed for the Captain to have fourteen.
    cass!: Very fair.`);
   const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),any($,'gage-turn'),any($,'ri-winnie'),any($,'lu-call'),!!top($,22),['pt-1','pt-2','pt-3','pt-4','pt-5'].filter(k=>f($,k)).length>2,f($,'oy-fleet'),friends($).length>=2].filter(Boolean).length;
-  const hd=top($,8);await tell($,hd==='m'&&`One of her guards has stopped. He's looking at you.
+  const hd=top($,8);await tell($,hd==='m'&&`One of her guards has stopped.
      guardc: They said that if you put it down, you'd let us go home. Is that… is that so?
-     You say yes. He puts it down. He puts it down so carefully. He goes home.`,
-   hd==='s'&&`One of her guards has stopped. She's gone a bad color.
+     He puts it down so carefully. He goes home.`,
+   hd==='s'&&`One of her guards has stopped.
      guardc: That's them. Nobody told me it was them.
-     There's a lamp on the floor, and it's still rolling. There isn't anybody with it.`,
+     There's a lamp on the floor, and it's still rolling.`,
    hd==='h'&&`guardc: Ma'am? You told us they came here to steal it.
      guardc: Captain? Did you?
      You say no.
-     He looks at you. He looks at Honor Whitcombe. He takes off his helmet, and he goes and stands on the other side of the room.`,
-   hd==='w'&&`There were going to be some more of them. There's a truck, on Lower Wacker, with twenty people in it. Somebody rang them up, in Honor Whitcombe's voice, and told them it was tomorrow.
+     He takes off his helmet, and he goes and stands on the other side of the room.`,
+   hd==='w'&&`There's a truck, on Lower Wacker, with twenty people in it. Somebody rang them up, in Honor Whitcombe's voice, and told them it was tomorrow.
      neve: I did the cough.`,
-   hd==='p'&&`You can hear feet on the stairs behind you: a great many. It's a teacher, and a cabdriver, and a man with a hot dog cart. They haven't got anything with them. One of them's got a ladle.
+   hd==='p'&&`You can hear feet on the stairs behind you: a great many. It's a teacher, and a cabdriver, and a man with a hot dog cart. One of them's got a ladle.
      hotdog: We heard you could use a hand.`,
    hd==='d'&&`cass: Posts.
      Everybody's already there.`);
   await battle($,[['walker',25,8,'The Ship-Lifter'],['enforcer',24,5,'Continuance Captain'],['trooper',23,11,'Continuance Guard 1'],['trooper',26,4,'Continuance Guard 2'],['gunner',27,12,'Continuance Marksman'],['burner',24,13,'Continuance Burner'],['mender',28,6,'Continuance Medic']],{scale:.66-.03*Math.min(7,n),goal:{type:'guard',ward:['enforcer',13,8,'Augie','augie'],text:'Augie\'s starting Huron. Keep him at it.',waves:[{at:2,foes:[['trooper',28,3,'Continuance Guard 3'],['raider',28,13,'Continuance Boatman 1']]},{at:4,foes:[['raider',27,9,'Continuance Boatman 2'],['spotter',28,11,'Continuance Spotter']]}]}},`You wake up, and there's a wrench next to you. It's still warm. "I hit *him*," says Augie. "It's the same principle."`);
   $.set('huron-on');await $.move('lungs',14,9);
-  await tell($,`And then you can hear the water dripping.
-   And then there's a noise. It's so low that you think it's your own heart.
+  await tell($,`And then there's a noise. It's so low that you think it's your own heart.
    *Hoom.*
    augie: …Hey. Hey! There she is! There's my GIRL!
-   Huron takes a breath. It goes on, and on, as if she'd been saving it up. Erie comes in underneath. Then Michigan. You've never heard three of anything sound so pleased to see each other.`);
-  await tell($,`Honor Whitcombe has sat down, on a step. She's got her pen out. She's got her list.
+   Huron takes a breath. It goes on, and on, as if she'd been saving it up. You've never heard three of anything sound so pleased to see each other.`);
+  await tell($,`Honor Whitcombe has sat down, on a step. She's got her list.
    whit: That's sixty cycles. That's… You'd get seven years, on that. You'd get twenty, with something growing.
    whit: I had it wrong.
    whit: I had it wrong for thirty-five years. I could have asked somebody.`);
   await choose($,'She isn\'t crying. She\'s just crossing things out.',{firm:['"Get up. There are thirty-one million people upstairs, and you\'re good at lists."',`She looks at you as if you'd slapped her.
      whit: They'll never… They'd have to see me.
-     You say yes. You say that that's the first thing on the list.
-     She gets up. She does up her coat. She gets the buttons wrong, and she undoes them, and does them again.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'wh-tell',like:['juno',3]}],
+     You say that that's the first thing on the list.
+     She does up her coat. She gets the buttons wrong, and she undoes them, and does them again.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'wh-tell',like:['juno',3]}],
     seat:['Sit down next to her.',`whit: What do I do now?
      moru: You are good at lists.
      There are thirty-one million people upstairs, and somebody's got to find out which of them can weld.
@@ -294,56 +283,56 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      winnie: No, they won't, dear. They'll be furious. And then somebody'll give you a sandwich.`,{set:'wh-tell',like:['juno',3]}]});$.pay(200)}},
 // ---------- the answer ----------
 {f:'ci-answer',id:'pamike',at:['union',16,4,'A microphone, and thirty-one million people'],who:[['juno',13,8,2.8],['tomas',19,8,-2.8],['neve',12,9,2.6],['caldis',20,9,-2.6],['cass',15,9,3],['ledger',17,10,3],['moru',15,11,3],['mayor',14,4,1.2],['winnie',18,4,-1.2],['lupe',19,6,-1.4],['card',12,6,1]],goal:'They\'re waiting for you, at Union Station.',run:async $=>{
-  await tell($,`It's six in the morning. Everybody's awake.
-   mayor: I told them. A year, like you said. I told them everything. You know what they did? They asked what time was breakfast.
-   mayor: So now they want to hear from you. It goes out to the whole city. And Wilf's got it going out the other end, on your side. He says to say hi.
-   He taps it. It goes *thunk*. It goes *thunk* on nineteen worlds.`);
+  await tell($,`It's six in the morning.
+   mayor: I told them. A year, like you said. You know what they did? They asked what time was breakfast.
+   mayor: So now they want to hear from you. It goes out to the whole city. And Wilf's got it going out the other end, on your side.
+   He taps it. It goes *thunk* on nineteen worlds.`);
   await tell($,`winnie: You don't have to be fancy. I'd just say it.
    They wrote to you, because somebody ought to know. They told you not to come. They said they were sorry.
    And there's a law, that's older than anybody. Whoever's out there, you let them in. It's only that nobody'd ever thought which *side* of the door they'd be on.`);
-  const hd=top($,8);await tell($,hd==='m'&&`Somebody's holding up a sheet, at the back. It's got WE HEARD YOU DON'T STAY MAD on it, in house paint.`,hd==='s'&&`They've all stood up. You think they'd been told that you'd like it.`,hd==='h'&&`Nobody's asking if it'll be good news. They've heard about you. They've just got hold of each other's hands.`,hd==='w'&&`"What's the angle?" somebody shouts. There's a laugh. It's a friendly one. They'd quite like there to *be* an angle.`,hd==='p'&&`They've left a gap, at the front. It takes you a moment. It's a chair. They've saved you a seat.`,hd==='d'&&`Somebody's got the letter. It's the first page, and the second. They've put them up on the big board, where the trains go. ARRIVED, it says.`);
+  const hd=top($,8);await tell($,hd==='m'&&`Somebody's holding up a sheet, at the back. It's got WE HEARD YOU DON'T STAY MAD on it, in house paint.`,hd==='s'&&`They've all stood up.`,hd==='h'&&`They've heard about you. They've just got hold of each other's hands.`,hd==='w'&&`"What's the angle?" somebody shouts. It's a friendly one. They'd quite like there to *be* an angle.`,hd==='p'&&`They've left a gap, at the front. They've saved you a seat.`,hd==='d'&&`Somebody's got the letter. It's the first page, and the second. They've put them up on the big board, where the trains go. ARRIVED, it says.`);
   const ships=any($,'sw-fleet','nm-claim','end-reform','d1-open','oy-fleet'),many=['d1-open','d2-open','d3-open','me-land'].filter(k=>f($,k)).length+(top($,22)?1:0)+(f($,'mail-in')?1:0)>=3;
   const a=await choose($,'What does the Hyades say?',{both:['"Open the road. Both ways. What we\'ve got is yours, and there\'s a berth for whoever wants one."',`Nobody cheers. It isn't like that. It's just that forty thousand people have all breathed out.
      And then the speaker on the wall goes *pop*.
      ferry: Tern here. We've been talking. We've got a hundred and twelve spare beds. — Terrace Nine. There's a barn. — This is the *Perpetua*. We have six hundred cabins, and I'm told that the ice sculpture will have to go. — Inari. It's Dov. We're putting up more plates.
-     It goes on for forty minutes. There's one from every world. Miss Okafor types it all down.`,{if:many&&ships,set:'an-both',like:['moru',5]}],
+     There's one from every world. Miss Okafor types it all down.`,{if:many&&ships,set:'an-both',like:['moru',5]}],
     know:['"You don\'t need saving. You need to know how. We\'ll send everybody who does."',`tomas: I'll start on Monday. I'd want a bench.
      augie!: You can have *my* bench.
-     There are hands up, all over the hall. There's the lady with the mitten. There's a girl who can't be more than nine.
+     There's the lady with the mitten. There's a girl who can't be more than nine.
      mayor: Is this a class? Are we having a class?
      ledger: I have prepared a syllabus.`,{set:'an-know',like:['tomas',5]}],
     berth:['"Come home with us. As many as there\'s room for. And then we\'ll come back for more."',`cass: There'll be room. We'll *make* room.
-     It takes a while to sink in. There's a man in the front, with a baby. He looks at the big, empty sign that says DEPARTURES.
+     There's a man in the front, with a baby. He looks at the big, empty sign that says DEPARTURES.
      There's a rattle. It hasn't moved for sixty years. All the little letters go round and round.
      It says TERN. It says 7:15.`,{if:ships,set:'an-berth',like:['cass',5]}],
     sorry:['"We can\'t. I\'m sorry. There isn\'t enough. I had to come and say it to you myself."',`It's very quiet.
      winnie: Well. Thank you for coming, honey. It was a long way.
-     She means it. You think you'd have liked it better if she'd thrown something.
+     You think you'd have liked it better if she'd thrown something.
      Tomas has put his bag down. He puts it down on the floor of Union Station, and he undoes it, and he gets out his wrench.
      tomas: *I* can.`,{set:'an-no',like:['tomas',-2]}]});
   await tell($,`pa: The seven fifteen…
    The loudspeaker clears its throat. It's been a long time.
    pa: The seven fifteen is now boarding.
-   There isn't a train. It doesn't seem to matter. Everybody's got up.`)}},
+   There isn't a train. Everybody's got up.`)}},
 {f:'ci-dunes',id:'last',at:['dunes',14,7,'A fire, on the sand'],who:[['juno',12,6,.8],['tomas',16,6,-.8],['neve',11,8,1.6],['caldis',17,8,-1.6],['cass',13,9,2.8],['ledger',15,9,-2.8],['moru',12,10,2.6],['lupe',18,5,-1],['benny',20,9,-1.5],['winnie',10,5,.8],['frankie',19,7,-1.5]],goal:'Lupe says there\'s something that you\'ve got to see. It\'s in Indiana.',run:async $=>{
   if(!await goodbye($,'chi-done','to the city'))return false;if($.S.place!=='dunes')await $.move('dunes',4,8);
-  await tell($,`The hill's made of sand, and it's an hour round the bottom of the lake. You go up it, and it slides, and you go up it again.
+  await tell($,`The hill’s made of sand. You go up it, and it slides, and you go up it again.
    And there's the water, all the way to the end of the world. And there's the city, across it, no bigger than your thumb, with its lights on.
    The post says FAIR. Lupe hits it. It goes on saying FAIR.
    lupe: It's never said that.
    benny: Do I gotta charge you?
    juno: No, Benny.
-   He takes off the tank. He puts it down on the sand. He looks as if he might float.`);
+   He takes off the tank. He puts it down on the sand.`);
   await tell($,`Somebody's made a fire. Mr. Papadakis has brought the cart. He got it up the hill by shouting at it.
    neve!: It's got no roof.
-   She's lying on her back. She's never done it before. None of you have. There isn't a wall. There's just the sky, going up and up, and there's air in it, and nobody made it, and nobody's selling it.
+   She's lying on her back. There's just the sky, going up and up, and there's air in it, and nobody made it, and nobody's selling it.
    neve!: It just keeps going.
    ledger!: I have been counting the breaths. I stopped. I find I would rather simply listen.`);
   // One good engine, one old debt. It’s been there since the first minute.
   await tell($,`ledger!: Captain. I have been doing the accounts, and there is one that will not close.
-   He's got a piece of paper. It's soft, all along the folds.`,f($,'debt-1')?`It's out of the drawer that sticks.`:`It's out of the drawer in the chart table, the one that sticks. You'd forgotten that anybody else knew.`,`"BILL OF SALE. One courier, secondhand, with rope. PRICE: one berth, to be kept empty, for whoever needs it next. W. Pascoe, Master."
+   He's got a piece of paper. It's soft, all along the folds.`,f($,'debt-1')?'':`It's out of the drawer in the chart table, the one that sticks.`,`"BILL OF SALE. One courier, secondhand, with rope. PRICE: one berth, to be kept empty, for whoever needs it next. W. Pascoe, Master."
    ledger!: It was first paid at Cutter's Dock. I have found four hundred and twelve payments since. I cannot tell whether you are in debt, or whether you are the bank.`,f($,'fr-aboard')&&`frankie: You can put me down as one of them. I've unpacked.
-   You'd seen. There was a kitbag hanging on the back of the door this morning, with nothing in it. You hadn't liked to mention it.`);
+   There was a kitbag hanging on the back of the door this morning, with nothing in it. You hadn't liked to mention it.`);
   await choose($,'The fire goes *pop*. They\'re all listening, and they\'re all pretending to look at the lake.',{close:['"Then stamp it. We\'re done."',`He's borrowed Mrs. Pruett's stamp. He's been carrying it about since Secunda, in case. *Chunk*.
      "PAID," it says. He blows on it.
      neve!: So who's got the spare one now?
@@ -351,22 +340,20 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      tomas!: Oh, don't. I've only just sat down.`,{set:'debt-paid',like:['tomas',3]}],
     open:['"Leave it open."',`ledger!: Yes. I had hoped that you would say so. I had already written it in.
      He turns the paper round, to show you. "Balance outstanding," it says, in very small, even writing. "See over."
-     You turn it over. There's nothing on the back. There's just the lake, behind it, with the light coming through.`,{set:'debt-open',like:['ledger',3]}]});
+     There's nothing on the back. There's just the lake, behind it, with the light coming through.`,{set:'debt-open',like:['ledger',3]}]});
   await choose($,'The sun\'s going down behind Chicago. It\'s the right color. It\'s the color that it is in the songs.',{juno:['Look at Juno.',`She's got her shoes off. She's standing in the lake, up to her ankles. She's got her head back, and her eyes shut, and she's just breathing it, in, and out.
-     juno!: Hey, Dad.
-     She doesn't say anything else.`,{like:['juno',5]}],
-    home:['"What do we do tomorrow?"',`They all look at you.
-     caldis!: I'd rather thought breakfast.
+     juno!: Hey, Dad.`,{like:['juno',5]}],
+    home:['"What do we do tomorrow?"',`caldis!: I'd rather thought breakfast.
      tomas!: I've got a class at nine.
      cass!: There's a light wants keeping, sir. Lupe's going to show me the crank.
      moru!: There is a door, at the station. It is always open. There is a draft. I thought somebody could sit in it.`,{like:['cass',2]}],
-    quiet:['Don\'t say anything.',`You don't. Nobody does. Somebody leans on somebody. The fire goes *pop*.
-     Along the beach, there's a very small bell. It's Moru's coat. It's only the wind.`,{like:['moru',2]}]});
+    quiet:['Don\'t say anything.',`Somebody leans on somebody. The fire goes *pop*.
+     Along the beach, there's a very small bell. It's only the wind.`,{like:['moru',2]}]});
   if(f($,'fr-aboard'))await tell($,`Somebody's got hold of your arm. It's Frankie, with a needle. That coat's had a hole in the elbow since the Lungs.
    frankie: Hold still. I'm still cross with you.
    You hold still.`);
   for(const id of['juno','caldis'])if(f($,'love-'+id)){$.ui.mood?.('artemis');await LOVE[id]($);break}
-  await tell($,`Up there, low down, there's a patch of light. You'd have to know where to look. It's six or seven stars, in the shape of a V. It's the face of a bull.
+  await tell($,`You'd have to know where to look. It's six or seven stars, in the shape of a V. It's the face of a bull.
    winnie: Is that you? Is that where you're from?
    You tell her which one's Tern. You tell her which one's got the bell on it.
    winnie: They look so close.`);
@@ -377,7 +364,7 @@ const LOVE={juno:$=>tell($,`She comes back up the sand. She sits down against yo
    juno: I worked it out. What I'd have owed, by now.
    juno: I'm going to spend it on you. Every minute. It's going to be awful.`),
  caldis:$=>tell($,`caldis: I've been trying to think of something devastating.
-   You wait. He opens his mouth. He shuts it.
+   He opens his mouth. He shuts it.
    caldis: No. It's gone. I'm afraid that I'm simply happy. How perfectly mortifying. Do keep hold of my hand.`)};
 export function summary($){const x=k=>f($,k),o=[`People have a name for you, now. It’s “${title($.S)}.”`,...portrait($.S)];
   o.push(x('end-league')?'Nineteen worlds meet on the first Tuesday, in a room with a kettle. Nobody can speak twice.':x('end-reform')?'The flag’s still there. Every world has a key to it. There’s weekly tea, and it’s in the oath.':x('end-charter')?'The air’s run by the companies, under a cap. Ledger is the inspector. They’re terrified.':'Every world went its own way. Una Thorsen rings round on Sundays, to see who’s all right.');
