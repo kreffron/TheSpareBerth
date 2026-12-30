@@ -60,7 +60,7 @@ B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
      you: It's soup.
      k11: What do we have to do for it?`,{like:['neve',2]}]});
    await tell($,`k11: There's somebody behind us. It's Handler Six. She's got the leash.`)}},
- {f:'fo2-2',at:['stones',20,7,'Somebody walking among the stones, with a leash'],text:'Handler Six has gone, and she\'s left the leash behind. Eleven\'s using it to tie up beans.',run:async $=>{await tell($,`What he's got isn't a leash. It's a little gray box, with a dial on it.
+ {f:'fo2-2',at:['stones',20,7,'Somebody walking among the stones, with a leash'],text:'Handler Six has gone, and she\'s left the leash behind. Eleven\'s using it to tie up beans.',run:async $=>{await tell($,`What she's got isn't a leash. It's a little gray box, with a dial on it.
    hunt: Forty! My goodness. And you'd got such a lovely cell.
    hunt: I've only come for the pair. But I'd get a bonus for three.
    She turns the dial. Neve sits down, quite slowly.

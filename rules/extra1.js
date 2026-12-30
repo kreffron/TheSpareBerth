@@ -49,12 +49,12 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
    if(f($,'pd-paid'))$.S.money-=100;else $.pay(60)}}]);
 // ---------- the clever child ----------
 L.side('wren','Hide and Seek',['dressed','pp-below'],[
- {f:'ly-1',at:['prom',6,5,'A small girl, counting to a hundred'],who:[['wren',6,6,.4]],text:'Cordelia Wren is eight. She\'s won hide-and-seek forty-one times in a row. She says that the other children are "so loud."',run:async $=>{await tell($,`wren: Ninety-eight. Ninety-nine. A hundred. Pim's in the big plant. Theo's under the lady. Oh, that's not fair, Henrietta's just gone to have her tea.
+ {f:'ly-1',at:['prom',6,5,'A small girl, counting to a hundred'],who:[['wren',6,6,.4]],text:'Cordelia Wren is eight. She\'s won hide-and-seek forty-one times in a row. She says that the other children are "so loud."',run:async $=>{await tell($,`wren: Ninety-eight. Ninety-nine. A hundred. Pim, you're in the plant. Theo, you're under the lady. HENRIETTA'S GONE IN FOR HER TEA! That's *cheating!* I'm telling!
    She hasn't turned round. She's got her face in a pillar.
    neve: How d'you know where they are?
-   wren: I can hear them. Not with my ears. You're the lady who's hungry.
+   wren: I can hear them. They're stupid. They think *really hard* about not being in the plant. You're thinking about buns.
    neve: …
-   wren: You're really, really loud.`);
+   wren: You've thought about them four times. Now it's five.`);
    if(crew($,'neve'))await tell($,`neve: Who else have you told?
      wren: Mummy. She cried. And then she told the Larks. They're ever so nice. They've got a school.`),$.like('neve',1);else await tell($,`wren: Mummy cried. And then she told the Larks. They're ever so nice. They've got a school.`)}},
  {f:'ly-2',at:['suites',27,8,'A nice couple, with a brochure'],who:[['larka',27,9,-1.5],['lark',28,8,-1.5],['wrenm',25,8,1.5]],text:'The Larks run a school for gifted children on Secunda. It\'s got ponies. It hasn\'t got any visiting days.',run:async $=>{await tell($,`larka: And there are ponies. And a lake. And the food's marvelous, isn't it, darling?
@@ -117,6 +117,42 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    tilly: Oh, no, you don't. Not in my scullery.
    ambrose: They'll break the good plates!`);
    await battle($,[['enforcer',22,8,'House Butler, assisting'],['trooper',24,10,'House Valet 1'],['trooper',20,7,'House Valet 2'],['thug',25,7,'House Valet 3'],['burner',26,9,'House Pastry Chef'],['spotter',27,5,'House Under-Butler']],{scale:.82,goal:{type:"alarm",who_:"House Valet 1",text:"One of the valets is going for the bell pull. Stop him."}},`You wake up in a sink. It's the pan sink. Somebody's put a towel under your head. "Two of them are locked in the bread oven," says the Bosun. "It's off. We're not animals."`)}},
+ {f:'st-l',at:['prom',14,9,'Four thousand people, and no lunch'],who:[['auberon',13,9,1.4],['duke1',15,10,-1.2]],text:$=>f($,'st-taught')?'The passengers made their own lunch. A duchess has learned about bread knives. Somebody\'s asked who does the plates.':f($,'st-kids')?'The children were fed, and nobody else was. It gave people time to think.':'Nobody upstairs got any lunch. They\'re hungry, and they\'re starting to be frightened of the kitchens.',run:async $=>{await tell($,`It's ten past one. Four thousand people have come down to lunch, and there isn't any.
+   They're being good about it. They're standing next to the tables, in case that helps.
+   auberon: One rang, darling. One rang twice. Does one ring *harder?*`,crew($,'caldis')&&`caldis: I know this one. I had it for a whole winter, on Pell. First you ring. Then you're angry. Then you find out where the bread is.`,crew($,'caldis')&&crew($,'juno')&&`juno: How many people used to dress you?
+   caldis: Four. One of them only did the glove.
+   juno: What were they called?
+   He opens his mouth, and nothing comes out of it.
+   caldis: The glove was Ansel. I never asked about the others.
+   juno: No.
+   caldis: You needn't look at me like that. I know what it says about me.
+   juno: I'm not looking at you. I'm looking at the four of them.
+   They don't speak to each other again until the evening.`);
+   await choose($,'A steward would only have to walk across the room. There are six hundred of them downstairs, and they aren\'t going to.',{teach:['Take them down to the kitchens, forty at a time, and show them how.',`There's a duchess who's never held a bread knife. She holds it like a fish. By three o'clock she's made eleven sandwiches, and she's put her name on all of them.
+     Then she sees the plates.
+     "Does somebody do that every *day?*" she says.`,{set:'st-taught',like:['caldis',2]}],
+     kids:['"Children first. Everybody else can wait, and see what it\'s like."',`The Bosun sends up ninety boiled eggs, and a note. CHILDREN ONLY. WE CAN COUNT.
+     Nobody argues. A man in a sash holds a tray for a small girl, for as long as it takes her to choose.`,{set:'st-kids',like:['juno',2]}],
+     let:['Let them be hungry. It\'s only one lunch.',`By four, somebody's eaten the centerpiece.
+     There's a man of eighty at the back, who hasn't said anything to anybody. He sits down on the floor, and then he can't get up. The Bosun comes up herself, with a bowl. She doesn't look at you.`,{set:'st-hard',lean:'d1'}]})}},
+ {f:'st-o',at:['crew',6,10,'The Bosun, with a letter'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:$=>f($,'st-split')?'The House offered to pay the stewards, and nobody else. You told them to take it. Four hundred and ten people heard you.':f($,'st-hat')?'The House offered to pay the stewards, and nobody else. They turned it down. The passengers found the money for Ambrose\'s girl.':'The House offered to pay the stewards, and nobody else. They turned it down. It cost Ambrose more than anybody.',run:async $=>{await tell($,`It's on good paper. It came down in the plate lift.
+   tilly: They'll pay the stewards. In full, in money, tonight. That's a hundred and ninety of us.
+   ambrose: That's me. I'm a steward.
+   tilly: And the kitchens and the laundry go back to chips, and we all say there was never a strike.
+   ambrose: It's my girl's eyes. They can do them, on Halfway. It's four thousand marks. I've *got* four thousand marks.
+   He puts his hand in his pocket. It's blue, and it's got a little gold ship on it.
+   Six hundred people are being careful not to look at him.`);
+   await choose($,'The Bosun\'s holding the letter out to you. She\'d like somebody else to be the one to say it.',{hold:['"Nobody goes back until everybody goes back."',`Ambrose nods. He goes on nodding.
+     ambrose: No. That's right. That's what I'd say.
+     ambrose: It's what I'd say if it was somebody else's girl.`,{set:'st-held',lean:'s1',like:['juno',1]}],
+     take:['"Take it. That\'s a hundred and ninety people paid."',`tilly: There are four hundred and ten in here who'll remember who said that.
+     She isn't angry. She folds it up small.
+     tilly: Go on, Ambrose. Go up and sign. And then come back down here, and sit with us anyway.
+     He does both.`,{set:'st-split',lean:'w1',like:['tomas',1]}],
+     hat:any($,'st-taught','st-kids')&&['"There are people upstairs who know what you do now. Ask them."',`It's the duchess who comes. She's still got butter on her sleeve. She takes off an earring, and then she takes off the other one.
+     ambrose: I can't take that, ma'am.
+     "It's Cecily," she says. "I've been eating your lunch for nine years. Hold out your hand."
+     The Bosun writes NO on the letter, and sends it back up with the plates.`,{set:'st-hat',like:['caldis',3]}]})}},
  {f:'st-4',at:['prom',14,9,'Odile, and a long bill'],who:[['tilly',13,9,1.4],['ambrose',15,10,-1.2]],text:$=>f($,'st-won')?'The crew were paid. In money. The Spoons have got a committee, and it\'s got a flag, with a spoon on it.':f($,'st-share')?'The crew own a fiftieth part of the Perpetua now. They\'ve asked for the bit with the kitchens.':'They went back to work, for the promise of it. The Bosun\'s framed the promise.',run:async $=>{await tell($,`odile: Three hundred and eighty thousand. I've read it twice. I kept on thinking that there'd be a joke at the end.
    odile: I can sign for a good deal, Captain. I've got her stamp. I've had it for twenty years, and I've never used it for anything but flowers.`);
    await choose($,'The whole Promenade\'s gone quiet. There\'s a duke, holding his own coat.',{sign:['"Use it."',`She breathes on it.
@@ -131,7 +167,12 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
      She stamps the bill.`,won:'st-share'}],
      wait:['"After the gala. You have my word."',`tilly: That's thirteen years of after.
      tilly: All right. But you'll write it down.`,{set:'st-late'}]});
-   if(!any($,'st-share','st-late'))$.set('st-won');$.pay(100)}}]);
+   if(!any($,'st-share','st-late'))$.set('st-won');
+   if(f($,'st-split'))await tell($,`There's a hundred and ninety down one side of the bill, crossed off. The laundry have come up to see it signed. They stand a little way off from the stewards. It isn't far. You notice it, though.`);
+   else if(f($,'st-held'))await tell($,f($,'st-late')?`Ambrose doesn't say anything. He's turning a small blue chip over and over, in his pocket. You can hear it.`:`ambrose: There's a boat to Halfway on Friday. I've got two tickets. Look. I've got them here.
+   He gets them out, so that you can look.`);
+   else if(f($,'st-hat'))await tell($,`Ambrose has gone. He went on the noon tender, with a small girl in dark glasses, and a pair of earrings in a sock.`);
+   $.pay(100)}}]);
 // ---------- a man selling Earth ----------
 
 // ---------- the trays ----------

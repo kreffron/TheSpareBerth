@@ -175,43 +175,71 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`maren: My name's Maren. I'm the Resident. I've been on the floor.
    They laugh, sort of.
    maren: I had a letter, and I hid it, because I thought you'd be frightened. I'm going to read it now. And then I'm going to sit down, and I don't think I shall get up again. Not in that chair.`);
-  await tell($,`Three thousand people have all noticed they're breathing.
-   voll: They cut us loose! Then we're free! There's nothing to hold us!
+  await tell($,`voll: They cut us loose! Then we're free! There's nothing to hold us!
    drayman: There's nothing to feed you, either. One charter. One price. I can have the lights on by Monday.
-   vane: There's a flag. It could again, if it told the truth. I'd carry it.
+   vane: There's a flag. It could mean something again, if it told the truth. I'd carry it.
    una: Or we could just do it ourselves. Nineteen worlds, and a room. And a kettle.
-   They stop. And they all look at you.`);
-  const a=await choose($,'You\'re only the post.',{league:['"Una\'s right. Nineteen worlds, and a room. Nobody above, and nobody left out."',`una: Seconded.
-     una: And I won't be chairing it. I'm seventy. It'll go round. It'll be Nasrin first.
-     nasrin: It'll be what?`,{set:'end-league',like:['tomas',3]}],
-    reform:['"Keep the flag. Make it tell the truth. Every world gets a key to it."',`vane: I'd serve under that. I'd polish it.
-     maren: You'd have to have it so that nobody could ever sit on a floor for eleven weeks again, and not be noticed.
-     cass: Weekly tea, ma'am. It could go in the oath.`,{set:'end-reform',like:['cass',4]}],
-    charter:['"Let the companies run it. With a cap, and an inspector, and a door that never shuts."',`drayman: …A cap.
-     juno!: And you publish the books. All of them. And if anybody's air gets cut off, ever, for any reason, then it's yours that goes first.
-     drayman: That's outrageous.
-     juno: Yeah. Sign it.`,{set:'end-charter',like:['juno',2]}],
-    none:['"Nobody. Let them go. Let every world choose its own friends."',`voll: YES!
+   And then it's everybody. They're standing on the seats. Somebody's thrown a hymn book.
+   speaker: Hands! We'll have hands! Those in favor of… *What* are we in favor of?`);
+  await tell($,`Half of them have put up both.
+   ledger!: I make it one thousand, four hundred. And something.
+   He's never said "and something" in his life.
+   ledger!: I am sorry. I find that I am rather slow.
+   juno!: Captain. Look up.
+   There's a row of fans, right up in the roof. The pigeon's sitting on one of them. It isn't going round.
+   juno!: This room's been shut since the spring, and nobody's told the air that we were coming. That's three thousand people, for twenty minutes. We've got about ten. And there's two doors.`);
+  const a=await choose($,'If you say it wrong, three thousand people are going to run at two doors.',{league:['"Una! Nasrin! You know your own people. Take them out, a world at a time."',`una: *Skerry!* On your feet! Smallest first!
+     nasrin: Ombra! You heard her! Jude, put that down!
+     It goes up through the seats, in nineteen different voices, and there isn't anybody in charge of it. Kestrel's got hold of Halfway's coats. They meet in the doorway, and it all stops.
+     "After you."
+     "No, no. After *you*."
+     una: Oh, for heaven's sake. *Both!*`,{set:'end-league',like:['tomas',3]}],
+    reform:['"Commander Vane! Put your people on the doors. And tell everybody the truth."',`She gets up on a chair. She's got her cap under her arm.
+     vane: The air in here is bad. It'll take us eight minutes to get everybody out, and we've got ten. If you'd like to know how I know that, I'll tell you outside.
+     It's what she's like, and they believe her. There's a line of blue coats down each stair, holding hands, so that nobody goes over the edge. Some of them can't be twenty.
+     They're the last ones out. Cass is the very last.
+     cass!: All clear, ma'am. I looked under the seats.`,{set:'end-reform',like:['cass',4]}],
+    charter:['"Rusk! They\'re your fans! How long, and how much?"',`drayman: Four minutes. Two, if nobody asks me for a receipt!
+     juno!: I'm asking!
+     She's already got her shoes off. She goes up the lighting ladder in her stockings, at sixty, with a wrench in her teeth and the key round her neck. There's a bang, and a lot of feathers.
+     And then it comes down on you, cold, like somebody opening a window on the sea.
+     juno!: And you publish what it cost. All of it. And there's a cap. And if anybody's air ever gets cut off, then it's yours that goes first.
+     drayman: I'm up a *ladder*, Abara!
+     juno!: Yeah. Say yes.`,{set:'end-charter',like:['juno',2]}],
+    none:['"Everybody look after whoever\'s next to you! Now! Go!"',`They do. It isn't tidy. There's a miner with a duchess over his shoulder. There's a man from Landfall carrying one of Rusk's clerks, and telling him what he thinks of him, all the way down.
+     It takes nearly all of the ten minutes. Eleven people faint, and all eleven of them wake up outside, on somebody's coat.
+     Voll went back in twice. They weren't his.`,{set:'end-none',like:['neve',1]}]});
+  await $.move('long',28,2);
+  await tell($,`Three thousand people are sitting on the front steps of the Assembly, in the sun, with their collars undone. Somebody's handing round water, in a hat.
+   speaker: We never finished the vote.
+   Nobody says anything. They're looking at whose coat they've got.`,
+   a.id==='league'?`maren: Didn't we?
+     una: I'm not chairing it. I'm seventy. It can go round. Nasrin can have it first.
+     nasrin: I can have *what?*`:a.id==='reform'?`maren: Commander? Could you do that again on Monday? All of it. The chair as well.
+     vane: I'd want every world to have a key. And I'd want somebody to come round every week, and see that nobody's sitting on the floor.
+     cass!: There could be tea, ma'am. It could go in the oath.`:a.id==='charter'?`drayman: A cap. An *inspector*. You're a wicked woman, Abara.
+     juno!: You got it going in two minutes. I timed you. You could have done that for Kestrel.
+     Rusk's looking at her feet. There's a hole in one of her stockings.
+     drayman: Give me the pen.`:`voll: That's it, then. No flag. No charter. That's what we *said!*
      It's the only cheer. It goes up, and it comes down again. He looks round to see who else was in it.
-     una: Well. That's an answer. It's a lonely one. I'd still come if you rang.`,{set:'end-none',like:['neve',1]}]});
-  await tell($,`speaker: It's been moved! Those in favor?
-   But it starts on the left, with nineteen people who came on a mail boat. And then it goes up the stairs, and along the lights, and there are hands, right up into the dark.
-   ledger: I make it one thousand, nine hundred and forty. And one pigeon.`);
-  await tell($,`The door at the back opens. It's Clemency Hart.
-   Una takes her hat off the seat next to her.
-   una: There's a chair here, love. We've been keeping it.
+     una: Well. It's an answer. It's a lonely one. I'd still come if you rang.`);
+  await tell($,`Mrs. Pruett's found the back of an old seating plan. It goes along the bottom step, and then up to the next one. It takes most of the afternoon. People keep losing the pencil.
+   ledger: One thousand, nine hundred and forty names. I have also got a feather.`);
+  await tell($,`Somebody's come along the Mile, and stopped at the bottom of the steps. It's Clemency Hart.
+   Una takes her hat off the step next to her.
+   una: There's a place here, love. We've been keeping it.
    hart: That is kind. No, thank you. I won't.
    una: You'd not have to say anything. You'd only have to sit.
    hart: But then I'd be somebody who left six hundred beds empty. And if I don't, it was only the timetable.
    hart: I do hope that you all get on.
-   Una looks at the hat for a bit. She puts it back on the chair.`);
-  await tell($,`One of them isn't counting. One of them has left.`);$.pay(120)}},
+   Una looks at the hat for a bit. She puts it back on the step.`);
+  await tell($,`pruett: I've stamped three thousand and one hands, dear. I've counted three thousand of them out.`);$.pay(120)}},
 {f:'a3-coup',id:'switch',at:['lanes',13,8,'Secretary Slade, at the wire'],who:[['slade',18,7,-1.5],['wilf',16,10,-1.2],['maren',17,12,-2.2],['voll',20,9,-1.6,0,$=>any($,'end-reform','end-charter')],['rask',24,8,-1.5,0,$=>any($,'end-reform','end-charter')]],goal:'All the lights have dipped. Somebody\'s in the Lane Hall. Run!',run:async $=>{
   const w=any($,'end-reform','end-charter');
   await tell($,`It's Slade. He's still got his good gray suit on. There isn't a crease in it.
-   slade: Captain. You had a vote. I heard. It went on for a long time.`);
+   slade: Captain. I'm told that you didn't finish the vote. I'd stayed for it. It got very quiet in there.`);
   if(w)await tell($,`He hasn't come by himself. Voll's next to him, with twenty of Landfall, and a cutting torch. He's crying.
-   voll: You voted for them! They let Corrigan go! They let my girl go dark, and you put your hand up!
+   voll: You voted for them! They let Corrigan go! They let my girl go dark, and you signed it!
      you: I did. I'm sorry about your girl.
    slade: Captain Voll wants somebody to be sorry. I only want it cut. It comes to the same thing.`);
   else await tell($,`He's got fifty of the masked behind him, and Dray's own guards as well. Somebody's carrying the torch for him.
@@ -228,7 +256,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`It's pretty. It doesn't make any difference.`,won:'cu-half'}]});
   const s=(f($,'cu-half')?.6:.68)-(!w&&f($,'uc-stop')?.05:0);
   await battle($,w?[['enforcer',21,8,'Landfall Captain Voll'],['raider',20,4,'Landfall Hauler 1'],['raider',22,12,'Landfall Hauler 2'],['trooper',23,6,'Landfall Rifle 1'],['trooper',19,13,'Landfall Rifle 2'],['burner',22,4,'Landfall Welder'],['mender',24,10,'Landfall Medic']]:[['rogue',21,8,'Masked Colonel'],['enforcer',20,4,'Masked Breaker'],['trooper',22,12,'Masked Trooper 1'],['trooper',23,6,'Masked Trooper 2'],['gunner',19,13,'Masked Gunner'],['spotter',22,4,'Masked Spotter'],['mender',24,10,'Masked Medic']],
-   {scale:s,goal:{type:'leader',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s holding the wire together with his hands. Keep him up, and put whoever\'s in charge down.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
+   {scale:w?s*.88:s,goal:{type:'leader',ward:['trooper',14,10,'Wilf','wilf'],text:'Wilf\'s holding the wire together with his hands. Keep him up, and put whoever\'s in charge down.',waves:[{at:3,foes:w?[['raider',3,5,'Landfall Hauler 3'],['trooper',3,11,'Landfall Rifle 3']]:[['trooper',3,5,'Masked Trooper 3'],['raider',3,11,'Masked Climber']]}]}},`Wilf's got both arms round the wire. His hair's standing straight up. "I'm all right!" he's shouting. "I'm all RIGHT! Do it AGAIN!"`);
   if(w)await tell($,`Voll's sitting against the wall. Rask has come in. He sits down next to him.
    rask: What was she called?
    voll: …Freya.

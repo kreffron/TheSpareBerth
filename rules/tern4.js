@@ -166,15 +166,16 @@ T.side('green','The Green Lamp',['tn-rask'],[
    hanne: You'll be the ones who've been up to the quarry. Is he eating?
    you: He’s eating.
    hanne: I know what he did. They came round, one at a time, to not tell me.`)}},
- {f:'gr-2',at:['redoubt',14,13,'A green lampshade, in a sewing box'],text:$=>f($,'gr-ask')?'You asked Aksel Rask what he was hungry for. It took him most of the afternoon.':'You took Hanne her green lampshade. She put it in the window, and she didn’t light it, and she didn’t put it away.',run:async $=>{await tell($,`He’d taken the lampshade with him. He’s wrapped it in three jumpers. There's a bit of paper pinned to it, with a child's writing. "MUM'S. DO NOT BREAK. A."`);
+ {f:'gr-2',at:['redoubt',14,13,'A green lampshade, in a sewing box'],text:$=>f($,'gr-ask')?'You asked Aksel Rask what he was hungry for. It took him most of the afternoon.':'You took Hanne her green lampshade, and she wouldn’t have it. It’s Aksel’s. It’s gone back to him, with a note about washing it.',run:async $=>{await tell($,`He’d taken the lampshade with him. He’s wrapped it in three jumpers. There's a bit of paper pinned to it, with a child's writing. "MUM'S. DO NOT BREAK. A."`);
    if(!f($,'rask-gone')){await choose($,f($,'rask-home')?'He\'s at the sink, at home, with his sleeves up. He\'s got to do all of them. There are three hundred.':'He\'s in the cell at Post Eleven. It smells of thyme.',{ask:['"What are you hungry for, Aksel?"',`rask: I wanted them to ask me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say they needed me.
      rask: And I knew they wouldn't. I knew it. I'd got one in my own window.`,{set:'gr-ask',like:['neve',1]}],give:['Give it to him, and go.',`There's a crack in it, and it's been mended, badly, by somebody who was about six.`]})}
    $.like('cass',1)}},
- {f:'gr-3',at:['skerry',28,3,'Hanne Rask'],who:[['hanne',29,3,-1.2]],text:$=>f($,'gr-ask')?'The green lamp’s out. It’s the first time Hanne’s ever asked anybody for anything. She asked for her son.':'There’s a green lampshade in Hanne Rask’s window.',run:async $=>{await tell($,f($,'gr-ask')?`You tell her what he said. She goes on sweeping for a bit.
+ {f:'gr-3',at:['skerry',28,3,'Hanne Rask'],who:[['hanne',29,3,-1.2]],text:$=>f($,'gr-ask')?'The green lamp’s out. It’s the first time Hanne’s ever asked anybody for anything. She asked for her son.':'Hanne Rask wouldn’t have her lampshade back. She’d sooner that he had something of hers.',run:async $=>{await tell($,f($,'gr-ask')?`You tell her what he said. She goes on sweeping for a bit.
    hanne: Three winters. He was waiting for me, and I was waiting for him. We're a polite family.
    She lights it. It's green, all over the snow. And then she licks her finger, and puts it out again.
-   hanne: There. Now go and tell him his mother needs something.`:`hanne: Oh, you've brought it back.
-   She puts it in the window, and turns it round, so that the crack's at the back.`);$.pay(60)}}]);
+   hanne: There. Now go and tell him his mother needs something.`:`hanne: No. Oh, no. I can't take that.
+   She's got her hands behind her back, like a child in a shop.
+   hanne: He took it so that he'd have something of mine. If I have it back, then he hasn't. You give it to him. You tell him that it wants washing.`);$.pay(60)}}]);
 // ---------- the regatta ----------
 Object.assign(COURSES,{
  bay:{name:'Round the Hulls',ice:true,text:'Seven hundred meters of old ice, between ships that never left.',length:700,seed:17,bend:.7,width:10,every:20,pace:.96,stake:20,purse:80},

@@ -93,7 +93,7 @@ S3.side('letters5','Dead Letters: The Under-Secretary',['a3-powers'],[{f:'wl-5',
    list:['"Mr. Pym. How many of these have you read?"','',{skill:'intimidation',dc:lv($,13),win:`pym: One. The first one. It was from my mother.
      He turns the little light off.`,lose:`pym: Guards! It's talking to me!`}],
    leave:['Put it on the hill.',`The hill falls over. It falls over on the alarm.`]});
-  if(!a.ok)await battle($,[['bulwark',24,8,'Office Guard with a filing cabinet'],['loader',28,7,'The Shredder'],['trooper',23,6,'Office Guard 1'],['mender',30,8,'Occupational Health'],['tender',29,5,'Repairs'],['gunner',22,9,'Office Guard 2']],{scale:.88,goal:{type:"alarm",who_:"Office Guard 1",text:"One of them’s going to pull the fire alarm. Stop him."}},`Somebody's been fanning you with an envelope.
+  if(!a.ok)await battle($,[['bulwark',24,8,'Office Guard with a filing cabinet'],['loader',28,7,'The Shredder'],['trooper',23,6,'Office Guard 1'],['mender',30,8,'Occupational Health'],['tender',29,5,'Repairs'],['gunner',22,9,'Office Guard 2']],{scale:.76,goal:{type:"alarm",who_:"Office Guard 1",text:"One of them’s going to pull the fire alarm. Stop him."}},`Somebody's been fanning you with an envelope.
      pym: You were only out for a minute. I approved it.`);
   await tell($,`There are four thousand of them. You just take one, and open it, and hand it to him, and take another.
    There's one that's just a drawing of a tap. There's one with a biscuit in it.

@@ -81,16 +81,16 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    juno: Four hundred?
    moru: You are quick. Good. You can carry.`);$.like('moru',1)}},
 {f:'br-full',goal:'Mother Ita will see you when you\'ve made yourselves useful. The ward, the kitchen and the headland could all do with a hand.',parts:[
- {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`A long white room, full of light. There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. And it's quiet. It isn't the bad sort. It's like a library with soup in it.
+ {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`A long white room, full of light. There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. And it's quiet. There are two hundred people in here, and not one of them's got the breath to call out.
     fintan: Mind your f-feet. That's Mrs. Osei. She's asleep. She's n-not dead, we've checked.
     fintan: I'm Fintan. I was a surgeon. In the l-little war, on Pell. I've done everything on that trolley except the brakes.`);
    await choose($,'He\'s got four trays, and there are ten people looking at him.',{trays:['Take three of them.',`fintan: Oh, thank God. I m-mean that. It's a working expression.
-      You learn that you've got to look at the person before you look at the soup.`,{like:['moru',1]}],
+      You learn to look at the person first. Some of them can't lift the spoon.`,{like:['moru',1]}],
      hurt:['"Who\'s the worst?"','',{skill:'medicine',dc:20,win:`You look. It isn't the one who's moaning. It's the girl by the window, who's being no trouble at all. She's gone gray, right round the mouth.
        fintan: I walked past her. I've walked past her t-twice.`,lose:`You look. They all look the worst. You take the nearest, and you hold her cup.
        "You've got awful cold hands," she tells you. She doesn't let go of them.`,won:'fu-girl',like:['tomas',1]}],
      brakes:['"Give me that trolley."',`It's got one bad wheel, and it's had it since before he was born.
-      It goes down the whole length of the ward by itself, without a sound. Everybody claps.`,{like:['tomas',1]}]})}},
+      It goes down the whole length of the ward without a sound. Two people wake up, because it's stopped squeaking.`,{like:['tomas',1]}]})}},
  {f:'fu-kitchen',at:['refectory',5,6,'A nun, with a ladle like an oar'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],run:async $=>{await tell($,`oonagh: You! Can you peel?
     oonagh: Can you peel and listen? Because he doesn't stop.
     Brother Anselm's at the sink, with his sleeves rolled up. He's got suds in his beard. He's so pleased to see you that he drops a pot.

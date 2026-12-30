@@ -1,6 +1,6 @@
 // Sitting down with somebody, any time you’re aboard: where they came from, what they make of what you did, what they know,
 // and how they think you’re doing. And supper, after every world, when they argue about it.
-import {tell,choose,aboard,curl} from './kit.js';import {rank} from './bonds.js';import {top,cool} from './character.js';import {over,port,THREE} from './leave.js';import {chat} from './aboard.js';
+import {tell,choose,aboard,curl} from './kit.js';import {rank} from './bonds.js';import {top,cool} from './character.js';import {over,port,THREE} from './leave.js';import {chat} from './aboard.js';import {REM} from './remarks.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 const NAME={juno:'Juno',tomas:'Tomas',neve:'Neve',caldis:'Caldis',ledger:'Ledger',cass:'Cass',moru:'Moru'};
 export const WHO=Object.keys(NAME);
@@ -373,7 +373,7 @@ moru:{'':`moru: You are still cooking. I am not lifting the lid.`,m:`moru: You a
 // ---------- sitting down ----------
 const past=($,w)=>PAST[w].find((c,i)=>!f($,`pa-${w}-${i}`)&&(!c.when||c.when($))&&rank($.S.likes?.[w]||0,w)>=NEED[i]);
 const fresh=($,w)=>($.S.told||={})[w]!==($.S.homes||0);
-export async function sit($,w){const S=$.S;for(let n=0;n<6;n++){const c=fresh($,w)?past($,w):null,v=VIEW[w].find(q=>!f($,q.f)&&q.when($)),t=top($)||'',how=(S.howd||={})[w]!==t||n===0&&!(w in S.howd),K=KNOW[w].filter((q,i)=>!f($,`kn-${w}-${i}`));
+export async function sit($,w){const S=$.S,seen=S.rem||=[],r=REM.find(([k,t])=>f($,k)&&!seen.includes(k)&&t.startsWith(w+'!:'));if(r){seen.push(r[0]);await tell($,r[1])}for(let n=0;n<6;n++){const c=fresh($,w)?past($,w):null,v=VIEW[w].find(q=>!f($,q.f)&&q.when($)),t=top($)||'',how=(S.howd||={})[w]!==t||n===0&&!(w in S.howd),K=KNOW[w].filter((q,i)=>!f($,`kn-${w}-${i}`));
     const a=await $.ask(n?`${NAME[w]} hasn’t got up.`:`${NAME[w]} moves over, and makes some room.`,[{id:'past',text:`“Tell me about ${c?.n.replace(/'/g,'’')}.”`,if:!!c},{id:'view',text:`“I’ve been thinking about ${v?.n.replace(/'/g,'’')}.”`,if:!!v},{id:'know',text:K.length?`“${K[0][0].replace(/'/g,'’')}”`:'',if:K.length>0},{id:'how',text:'“How do you think I’m doing?”',if:how},{id:'chat',text:'Just sit for a bit.'},{id:'bye',text:'Get up.'}]);
     if(a.id==='bye')return;
     if(a.id==='past'){await $.ui.fx?.('private',w);await c.run($);$.set(`pa-${w}-${PAST[w].indexOf(c)}`);S.told[w]=S.homes||0;await $.ui.fx?.('private')}

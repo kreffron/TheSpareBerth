@@ -52,7 +52,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
  {f:'wi-sick',at:['plague',5,7,'Ninety people, on ninety blankets'],run:async $=>{await tell($,`Nobody's coughing. That's what you notice. They're gray round the mouth, and cold, and slow, like people who've been underwater.
     juno: I've seen this.
     juno: I've seen this. It's not a sickness. It's bad air. You get it in a shaft, when the scrubber's gone. We called it "going to the seaside".`);await choose($,'There\'s a little boy, holding a man\'s boot. He says it\'s his dad\'s, and that his dad\'s only resting.',{sit:['Sit down by him. "What\'s he resting from?"',`He thinks about it. "Being brave," he says.
-      You try on the boot.`,{like:['moru',1]}],check:['Check the pattern. Who\'s ill, and where do they sleep?','',{skill:'medicine',dc:20,win:`It isn't families. It isn't friends. It's a row. It's everybody who sleeps on the left-hand side, under the same white pipe.`,lose:`You draw a map of it. It looks a bit like a row.`,won:'wi-row',like:['tomas',1]}]})}},
+      He lets you hold the boot for a bit.`,{like:['moru',1]}],check:['Check the pattern. Who\'s ill, and where do they sleep?','',{skill:'medicine',dc:20,win:`It isn't families. It isn't friends. It's a row. It's everybody who sleeps on the left-hand side, under the same white pipe.`,lose:`You draw a map of it. It looks a bit like a row.`,won:'wi-row',like:['tomas',1]}]})}},
  {f:'wi-filter',at:['plague',13,12,'A lovely white box, with the end of a ribbon on it'],run:async $=>{await tell($,`An air filter, brand new. PROTECTORATE RELIEF, SECUNDA. WITH GOOD WISHES.
     tomas: That's not ours. We'd never… Oh, no. That isn't charcoal. It's painted sand.
     He's got it open on his knee. He rubs some between his fingers, and they go gray.
@@ -77,7 +77,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
      vance: That's… No. We tested those. *I* tested those. I tested the one.`],
     row:['"Look at who\'s got it. Look where they sleep."',`vance: Left side. Left side. Left… They were on the left side at Secunda. All fifty-six. I moved the others to the right. I thought I'd saved them.`,{if:f($,'wi-row'),set:'gr-row',like:['cass',1]}]});
   await tell($,`vance: I put those in. At Secunda. I thought they'd help.
-   She's still. It's like watching a building decide.
+   She doesn't move for some time.
    fintan: I walked out of a t-tent, once. On Pell. There were thirty men in it.
    fintan: You can have the next bed, if you want. We don't ask. But I c-could really do with somebody who can count.
    She takes off her coat.

@@ -1,6 +1,6 @@
 // Loose ends, tied. The night Commander Sable got what she wanted; what it cost Tomas; three people who asked for the empty bunk;
 // a man eating his lunch; the one who sold the sand; and the lieutenant who always asked if you were sure.
-import {tell,choose,chat,crew,aboard} from './kit.js';
+import {tell,choose,chat,crew,aboard} from './kit.js';import {quarrel} from './quarrel.js';import {REM} from './remarks.js';
 import {B} from './rest.js';import './rest2.js';import './rest5.js';import {S3} from './ring.js';import './ring2.js';import {T} from './tern.js';import './tern3.js';import {C} from './chicago.js';import {after} from './ring3.js';import './ring4.js';import './echoes.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 const find=(w,k)=>[...w.story,...w.story.flatMap(c=>c.parts||[])].find(c=>c.f===k);
@@ -252,63 +252,9 @@ S3.side('lisle','Are You Sure?',['a3-mile','bdg-done'],[
      He sits there with his wrists apart. When you look back from the Mile, he's still on the bench, holding the chain up, so that it won't jingle.`,{set:'lq-go',lean:'m2',like:['juno',-1]}]})}}]);
 
 // ---------- what people remember ----------
-// Forty small things you did, and never heard about again. Whichever of them are true turn up, a few at a time, when everybody's sitting down.
-const REM=[
- ['lo-lacey',`tomas!: Colm's written. Mr. Lacey's hat's still on the rail. They've all put a bit in, for the fare, if anybody can find out where to send it.`],
- ['lo-lacey',`juno!: I had them look him up. Lacey. He's on the third dock at Pell, sweeping. He's told them that he's only there for the winter.`],
- ['kt-brass',`cass!: They sent the valve back, sir. The one that they took off the Kettle. There was a bill for the postage.`],
- ['pd-sword',`caldis!: Oren's written. He says that he's sorry about the trunk. He says that I ought to have ducked.`],
- ['sn-coats',`neve!: I've still got that coat. From the scouts. There's a name in the collar. I might write to him.`],
- ['d2-heard',`ledger!: I have been thinking about the man with the radio. He looked at us for some time before he used it.`],
- ['said-please',`tomas!: You said "please" to a lift, once. On Inari. I've been saying it to them ever since. You'd be amazed.`],
- ['oriel-warned',`neve!: Oriel said it'd be polite for a year. Do you remember? It's been nine months.`],
- ['mask-freed',`juno!: That lad in the mask, that you let walk, back in the yards. He sent a card. It just says "Home."`],
- ['imani-knows',`juno!: Imani's still got the present. She's furious with it. She sleeps with it.`],
- ['six-silent',`neve!: I had a letter from a kid in the walls. "We are still quiet. We have a drum now." I think that's a joke.`],
- ['gerald-ines',`tomas!: Gerald's gone back to work. He takes the tickets. He won't tear them. He says that it hurts them.`],
- ['serge-friend',`caldis!: I met a guard who sends you his regards. A large man. Serge. He's taken up the flute, and it's losing.`],
- ['nj-',null],
- ['haskin-turned',`juno!: Haskin's teaching sums. In the Row. He does it with bottle caps. He's *good*, that's what gets me.`],
- ['er-duck-fr',`frankie: Who's been drawing ducks in my margins?`],
- ['er-sheep-dead',`neve!: Rory's told his mam that he isn't dead. She hit him with a tray. He says that it was lovely.`],
- ['er-thumb-top',`tomas!: Ansgar set that alarm. Forty years from last week.`],
- ['hd-one',`neve!: They're still having one each, at Thirteen. Even the big ones. Even when nobody's looking. I *asked*.`],
- ['ly-sat',`neve!: I've got to be back by Saturday. I've got forty children on Saturday. They've done their homework. I don't know what I'm supposed to do with it.`],
- ['pd-asked',`caldis!: My sister sent back your covering note. She's corrected the spelling.`],
- ['cs-away',`caldis!: They've put up a stone, for the one in the middle. It hasn't got a name on it. It says EXCUSE ME.`],
- ['oy-who',`ledger!: Mr. Oyelaran writes that his elder sister has beaten him at cards again. He underlines "elder."`],
- ['tm-cut',`ledger!: The bridge at the Last Step has not been put back. I think about the noise it made.`],
- ['r9-lied',`ledger!: Pim has not written. I said that he would not. I should have liked to be wrong.`],
- ['pk-wall',`neve!: They've run out of wall, on the ship. They've started on the ceiling.`],
- ['bdg-near',`caldis!: I dreamed that you'd all let go of the wheel. It was very nearly a good dream. There was a buffet.`],
- ['din-delay',`tomas!: Pereira's sent a chart. He's drawn it himself. It's got a *beach* on it.`],
- ['har-tip',`caldis!: Theodora Harcourt's bought the card table. She's told everybody that you taught her to cheat.`],
- ['cal-letters',`caldis!: I've had no letters this month. Not one. I keep on looking in the box. I'd no idea that one could miss it.`],
- ['tun-moth',`cass!: Mina's written, sir. She's found another one. It's bigger. She's put it on the payroll.`],
- ['wi-sand',`tomas!: I still can't look at a white box with a ribbon on it.`],
- ['fo2-crew',`neve!: The kid from bed eleven's coming for Christmas. They've sent a list. It says "a Christmas."`],
- ['jo-knows',`moru!: The wren has laid. It is five. The joke is still working.`],
- ['cl-osric',`tomas!: Osric's stick has flowered. There was a service.`],
- ['mo-full',`moru!: I had two breakfasts. I am only telling you.`],
- ['sg-juno',`juno!: I got a pen. It's green. It hasn't got a chip in it. I might put one in.`],
- ['bb-wait',`ledger!: I have written the next line. I am not going to tell you what it is. I wished you to know that there is one.`],
- ['li-jar',`cass!: There's a jar come for you, sir. From Skerry. It says that they've got too much of it. It's empty.`],
- ['be-guard',`cass!: That lad with the net's still on watch, sir. They've built him a hut.`],
- ['tn-potatoes',`cass!: The potatoes came up. About a third. They're forty-one years late, and they're lovely.`],
- ['mi-song',`cass!: They've got the other verse, sir. It was in the hen house all the time.`],
- ['rask-nils',`cass!: Rask's put a lamp in his window. Una wrote. She didn't say anything else about it.`],
- ['ha-mam',`cass!: Siv's mam cried, sir. Siv says to tell you that you were right, and that she's never going to say so again.`],
- ['co-order',`cass!: I've been thinking about what you asked me. The other way round. I think she could work with me. I think it'd be all right.`],
- ['ki2-stay',`cass!: That's four of them that've done their bootlaces up on Tern now, and never come undone. I've put them in the log as "unexplained."`],
- ['way-notes',`moru!: The baker on Thursday is writing back to him. It is the *same lamp*. They have moved nine feet closer.`],
- ['way-log',`neve!: ANYBODY CALLED SANDOVAL has written again. There's a dozen of us, now.`],
- ['way-home',`cass!: The sister sent a line about that lad, sir. There's flowers. She doesn't know who's leaving them.`],
- ['tk-tea',`tomas!: I've found out what was in that tin, by the way. You'll laugh. It was *polish*.`],
- ['bt-ha-right',`ledger!: There is a radio message, from Ombra. It is only crying. Somebody holds it up to the microphone every evening at six.`],
- ['bt-ak-home',`cass!: Birk's got a boy living with him, sir. He says that he'd too much house.`],
-].filter(r=>r[1]);
 export async function remember($,n=2){const seen=$.S.rem||=[];const l=REM.filter(([k,t])=>f($,k)&&!seen.includes(k)&&((t.match(/^(\w+)!:/)||[])[1]?aboard($,t.match(/^(\w+)!:/)[1]):true)&&!(t.startsWith('frankie')&&!f($,'a3-room')));if(!l.length)return;
   const pick=[],who=new Set();for(const r of l.sort((a,b)=>((a[0].length*7+$.S.level)%11)-((b[0].length*7+$.S.level)%11))){const w=r[1].split('!')[0];if(who.has(w))continue;who.add(w);pick.push(r);if(pick.length>=n)break}for(const[k]of pick)seen.push(k);await tell($,...pick.map(r=>r[1]))}
+at(T,'tn-una',{first:quarrel});at(B,'br-lift',{first:quarrel});at(S3,'a3-lanes',{first:quarrel});at(S3,'a3-lobby',{first:quarrel});at(C,'ci-win2',{first:quarrel});
 at(B,'br-mother',{first:$=>remember($,1)});at(B,'br-night',{first:$=>remember($,2)});at(B,'br-done',{first:$=>remember($,3)});
 at(S3,'a3-land',{first:$=>remember($,2)});at(S3,'a3-eve',{first:$=>remember($,1)});at(S3,'a3-done',{first:$=>remember($,2)});
 

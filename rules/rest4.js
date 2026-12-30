@@ -5,7 +5,7 @@ import {battle} from './tern2.js';
 import {METHODS,autoRing} from './bells.js';
 import {EXTRA} from './guide.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-B.cast({osei2:['Mrs. Osei','osei2'],pyrrhus:['A man in bed twenty-two','osric'],wreck:['A wrecker','raider-f'],kit7:['A novice','novice'],crab:['The crab',null],lena:['Lena Tovar’s letter',null],arch:['A visiting inspector','inspector']});
+B.cast({osei2:['Mrs. Osei','osei2'],pyrrhus:['A man in bed twenty-two','osric'],wreck:['A wrecker','raider-f'],greta:['Greta Vesey, who steers the Sandpiper','sefa'],kit7:['A novice','novice'],crab:['The crab',null],lena:['Lena Tovar’s letter',null],arch:['A visiting inspector','inspector']});
 // ---------- the ropes ----------
 B.thing('door','tower',18,3,$=>f($,'be-won')?'The ringing chamber':'Eight ropes, with woolly stripes','br-full',ringers);
 B.titles.ring='Up to the Back, and Home Again';EXTRA.ring=()=>['door','tower'];
@@ -58,15 +58,55 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
  {f:'wr-1',at:['cells',26,8,'A light, where there oughtn\'t to be one'],who:[['cuddy',23,9,1.2]],text:'Somebody\'s been lighting a second lamp on the headland. Ships steer by it, and they find the rocks.',run:async $=>{await tell($,`cuddy: That's not ours. We don't light that side. That side's all teeth.
    There's a pile of ash, and there's a big lantern. And down below, there's a ship with her back broken.
    cuddy: That's three this month. I'd thought it was only the weather.`)}},
+ {f:'wr-n',at:['cells',26,8,'The headland, after dark'],who:[['cuddy',23,9,1.2]],text:$=>f($,'wr-lost')?'The false light was lit again, and the Sandpiper steered by it. Eight people got ashore. Jon Vesey, who did the cooking, didn\'t.':f($,'wr-safe')?'The false light was lit again, and the Sandpiper steered by it. You turned her away with a yard to spare.':'The false light was lit again, and the Sandpiper steered by it. You put it out. She struck, but slowly, and all nine of them got ashore. Everything she was bringing went down.',run:async $=>{await tell($,`You wait up for them, in a hole in the wall, with a blanket. Nobody comes past you. But at two in the morning the big lantern's burning, and you never saw who lit it.
+   cuddy: There's somebody out there.
+   Two lamps, a green one and a white one. They're coming straight in.
+   cuddy: That's the *Sandpiper*. That's the supply boat. There's nine aboard her. She thinks that we're the harbor.
+   ${crew($,'moru')?'moru: How long is it?':'How long, you ask him.'}
+   cuddy: Till the teeth? About four minutes.`);
+   const a=await choose($,'The lantern\'s as tall as you are. She\'s steering for the middle of it.',{out:['Put it out.',`It's very dark, and for a moment nothing happens.
+     Then somebody shouts, a long way down. Both of her lamps swing round together. She's trying to stop.
+     She strikes, but she strikes with her side.`,{set:'wr-side'}],
+     run:['Pick it up, and run for the harbor side with it.','',{skill:'athletics',dc:16,win:`It weighs as much as a man. You run along the top of the cliff with it in your arms, and down there the green lamp comes round after you.
+     She goes by the last rock with about a yard to spare. Somebody on deck puts up a hand. They think you're being friendly.`,lose:`You get about halfway. Then your foot goes into a hole, and you're lying on your face, and the lantern's gone over the edge.
+     She follows it in.`,won:'wr-safe'}],
+     sig:['Put your coat over it. Off, on, off. "Stand away."','',{skill:'piloting',dc:16,win:`Off. On. Off. You do it again. Your sleeve's on fire.
+     The white lamp stops. It goes up and down twice. That's "understood."
+     It takes her a long time to turn round. You go on signaling until she's well out, and then you put your sleeve out.`,lose:`Off. On. Off.
+     It's an old signal. Either they don't know it, or they can't make it out. The lamps don't stop.
+     The noise comes up the cliff a second after she hits.`,won:'wr-safe'}]});
+   if(f($,'wr-safe'))return void await tell($,`cuddy: That's Vesey's boat. He does the cooking. She steers.
+   He's sat down on the grass. He's got hold of a handful of it.
+   cuddy: That'd have been nine.`);
+   if(f($,'wr-side'))await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
+   moru: I am too heavy to float. It is very useful.
+   They come in along the rope, one at a time. She says each of their names back to them as they go past. There are nine.
+   The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`:`Colm's boats are out before you're down the path. There are nine people in the water, and there are nine on the sand.
+   The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`);
+   else{$.set('wr-lost');await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
+   They come in along the rope, one at a time.
+   moru: That is eight.
+   She stands there until it gets light. Nobody can get her to come out.
+   moru: He is called Jon. She told me. He did the cooking. I am calling him, and he is not answering.`:`Colm's boats are out before you're down the path. By four, there are eight people on the sand.
+   greta: Jon. Where's Jon? He was behind me.
+   They look until it gets light. Colm finds him. He did the cooking.`)}}},
  {f:'wr-2',at:['causeway',31,3,'A shed full of other people\'s luggage'],wait:'br-under',text:'They were wreckers. They\'d been taking luggage from people on their way to a hospital. Half of them had been patients.',run:async $=>{await tell($,`There are suitcases, stacked up to the roof. They've been opened. Somebody's sorted out the toys, and put them on a shelf.
    wreck: That's far enough. We don't hurt anyone. We pull them out. We always pull them out.
    juno: You put them in.
-   wreck: There's fourteen of us. They'd have us, up there. They'd feed us. And they'd look at us, all kind…`);
+   wreck: There's fourteen of us. They'd have us, up there. They'd feed us. And they'd look at us, all kind…`,f($,'wr-lost')&&`"There was a man on that boat," you say.
+   wreck: We went in after. We looked. We always look.
+   There's a trunk by the door, and it's still wet. VESEY, it says, on the lid.`);
    await battle($,[['enforcer',29,5,'Wrecker Chief'],['raider',25,4,'Wrecker 1'],['raider',33,7,'Wrecker 2'],['burner',30,8,'Wrecker Lampman'],['spotter',22,3,'Wrecker Lookout'],['trooper',27,8,'Wrecker 3']],{scale:.95,goal:{type:"leader",text:"Put the chief down, and the rest will look after themselves."}},`You're on the sand, with your boots off, and somebody's going through your pockets, and apologizing.`);$.pay(120)}},
- {f:'wr-3',at:['refectory',22,8,'Fourteen people, not sitting down'],who:[['wreck',21,7,.4],['oonagh',23,7,-.6]],text:$=>f($,'wr-job')?'Colm\'s got fourteen new hands on the boats. They know where all of the rocks are.':'They sat down, in the end. Sister Oonagh didn\'t look at them kindly at all. It seemed to help.',run:async $=>{await tell($,`oonagh: Well? It's going cold.
+ {f:'wr-3',at:['refectory',22,8,'Fourteen people, not sitting down'],who:[['wreck',21,7,.4],['oonagh',23,7,-.6],['greta',18,8,1.2,'refectory',$=>f($,'wr-lost')]],text:$=>f($,'wr-named')?'The wreckers said Jon Vesey\'s name to his sister. They\'re staying. So is she, for now. They wash up at the same sink.':f($,'wr-court')?'The wreckers will answer for Jon Vesey. Ledger\'s got it written down, with the name of the one who lit the lamp.':f($,'wr-job')?'Colm\'s got fourteen new hands on the boats. They know where all of the rocks are.':'They sat down, in the end. Sister Oonagh didn\'t look at them kindly at all. It seemed to help.',run:async $=>{await tell($,`oonagh: Well? It's going cold.
    wreck: We're not… We robbed them. That's Mrs. Osei's bag. I've got her slippers on.
    oonagh: Are you hungry?
-   Nobody says anything.`);await choose($,'She\'s got the oar in her hand.',{job:['"Who knows that coast better than you do?"',`wreck: Nobody.
+   Nobody says anything.`,f($,'wr-lost')&&`There's a woman at the end of the table, in somebody else's jersey. She's been there for two days. She hasn't eaten anything, either.
+   greta: Is that them?
+   oonagh: That's them, my love.
+   greta: My brother did the cooking.`);await choose($,f($,'wr-lost')?'Fourteen people are looking at the floor. She\'s looking at each of them.':'She\'s got the oar in her hand.',{name:f($,'wr-lost')&&['"His name was Jon Vesey. Say it to her."',`They say it. It isn't together. There's one at the back who can't, and has to do it last, on his own.
+     Greta Vesey pushes the bread down the table. It goes a long way. For some time, nobody takes any.`,{set:'wr-named',lean:'h1',like:['moru',3]}],court:f($,'wr-lost')&&['"They\'ll answer for it, in front of somebody. All fourteen."',`wreck: I lit it. The others only carried. Would you put that down?
+     greta: Put down that he said so.
+     Ledger puts it down. He rules a line under it.`,{set:'wr-court',lean:'s1',like:['ledger',2]}],job:['"Who knows that coast better than you do?"',`wreck: Nobody.
      wreck: …Oh.
      colm: I could use a hand. I could use fourteen. I've been hitting that one with the seaweed on it since I was a lad.`,{set:'wr-job',like:['moru',2]}],wash:['"There are fourteen hundred bowls. There\'s the sink."',`wreck: That's… Yes. That's fair.
      They nearly run.`,{like:['juno',1]}]});}}]);

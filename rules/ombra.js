@@ -1,5 +1,5 @@
 // Act 2, Ombra: farms in the light, and underneath them the forest that somebody planted to make the air.
-import {closes,port,parts,Count,over} from './leave.js';
+import {quarrel} from './quarrel.js';import {closes,port,parts,Count,over} from './leave.js';
 import {EXTRA} from './guide.js';
 import {join,must} from './perpetua.js';
 import * as L2 from './ombra2.js';
@@ -55,7 +55,7 @@ async function hale($){if(f($,'om-hale'))return $.say([['hale',$.next('ha1',['It
   const a=await $.ask('He’s bitten his nails down to nothing.',[{id:'dry',text:'You know what happened the last time.'},{id:'letter',text:'You’ve got a letter that belongs to somebody else.'},{id:'lie',text:'“It’s only weather”?',skill:'insight',dc:14}]);
   await $.say(a.id==='dry'?[['hale','Yes. I was six. I was in Meliora Central. They gave us the day off school, for the anniversary of the company.'],['hale','I didn’t find out what else had happened that day until I took this job.']]:a.id==='letter'?[['hale','“Whoever Speaks for Ombra.” I did think about that, for quite a while. Then I put it in the safe.']]:a.ok?[['','He looks at the pylon, through the window, and then quickly at you.'],['hale','It isn’t off because of the bill. All right? It’s off because it’s *off*. I sent the order to start it again nine days ago. Nothing happened.']]:[['hale','That came out badly. I’d practiced it, too.']]);
   await $.say([['hale','I’ll make you an offer. The feed pump’s down in the wood, on the far side of the mere. It’s stopped. I sent six people, and they came back running, and they won’t say why.'],['hale','Get it going, and there’ll be rain, and I’ll lose the bill in a drawer. And I’ll give you your letter.'],['hale','If the head office hears first, they’ll send a burn crew down to “clear the obstruction.” I’d rather that they didn’t. I’ve heard it singing, you see.']]);
-  $.goal('Mr. Hale has a paper for the farmers to sign. The whole valley’s meeting about it, in the Long Barn on Terrace Nine.')}
+  $.goal('Mr. Hale has a paper for the farmers to sign. The whole valley’s meeting about it, in the Long Barn on Terrace Nine.');await quarrel($)}
 
 // ---------- down ----------
 async function gardeners($){$.set('ls-fight');await $.say([['','The last of the light is a line on your sleeve. Then you’ve walked out from under it, and you find you’ve stopped.'],['neve','Nobody say it’s dark. I’ll scream.'],['','Something clips a twig, quite close to you. Snip. It waits. Snip.'],[$.S.crew.includes('tomas')?'tomas':'you','Oh. Oh, my goodness. They’re the gardeners. Meliora sent them down to plant the place. Two hundred years ago. Nobody ever told them to stop.'],['juno','And what are we?'],[$.S.crew.includes('tomas')?'tomas':'you','I should think we’re weeds.']].filter(l=>l[0]===''||has($,l[0])));

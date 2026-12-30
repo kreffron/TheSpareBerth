@@ -46,9 +46,9 @@ at(S3,'po-tern',{last:$=>say($,warm($,'meliora')?`Somebody's holding an umbrella
    solheim: Captain. They asked if anybody from Meliora would vouch for you. I found I'd stood up.
    solheim: We can turn the scrubbers over to the dark piece in an hour. It isn't authorized. I'm going to go and do it now, before I'm asked if it is.`:cold($,'meliora')?`ledger: That was Director Solheim. She has sent me a bill. It is for weather.`:null)});
 at(S3,'a3-guns',{last:$=>{const k=best($);return of($,k)>=1?say($,{protectorate:`You find out later that it was Vane's sergeant who'd moved first. "I'd read about you, sir," he says. "I thought that you'd want it open."`,dray:`You find out later that Rusk's was the first door to be unlocked. She'd done it herself, before anybody'd said a word.`,landfall:`You find out later that it was Landfall who'd gone first. "It's what the Captain'd do," one of them had said.`,meliora:`You find out later that there'd been a sixth ship. It was a long white one, right at the end. There was a card on it, in neat writing. PLEASE COME IN. NO FORMS.`,oyelaran:`There's a man in Traffic with a pencil. He'd been shouting out names since dawn.`}[k]):null}});
-at(S3,'a3-session',{last:$=>{const n=friends($);return say($,n.length>=3&&`Una's leaning on the rail, next to you. She's looking at the hands.
-   una: That's company people, over there. And that's Landfall. They're sitting in the same row.
-   una: You didn't do that today. You did that one at a time.`,!n.length&&`una: You haven't got a lot of friends up there, Captain. They didn't vote for you. They voted for it.
+at(S3,'a3-session',{last:$=>{const n=friends($);return say($,n.length>=3&&`Una's still on the step, next to you. She's looking along the row.
+   una: That's company people, over there. And that's Landfall. They've got the same water bottle.
+   una: You didn't do that today. You did that one at a time.`,!n.length&&`una: You haven't got a lot of friends up there, Captain. They didn't sign it for you. They signed it because they'd just watched it work.
    una: That's a good deal harder to get. I should be quite proud.`)}});
 
 // ---------- Chicago ----------

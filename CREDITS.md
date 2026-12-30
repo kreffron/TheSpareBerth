@@ -28,6 +28,9 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
   - [Pumpkin Polka](https://www.scottbuckley.com.au/library/pumpkin-polka/) by Scott Buckley. Sock baseball. CC BY 4.0.
   - [Katabasis II](https://www.scottbuckley.com.au/library/katabasis-ii/) by Scott Buckley. The Lungs. CC BY 4.0.
   - [Juggernaut](https://www.scottbuckley.com.au/library/juggernaut/) by Scott Buckley. The big fights. CC BY 4.0.
+  - [Legionnaire (2022 Remaster)](https://www.scottbuckley.com.au/library/legionnaire-2022/) by Scott Buckley. The big fights, turn about. CC BY 4.0.
+  - [Goliath](https://www.scottbuckley.com.au/library/goliath/) by Scott Buckley. Anything the size of a house. CC BY 4.0.
+  - [Ambush](https://www.scottbuckley.com.au/library/ambush/) by Scott Buckley. Whatever comes out of the dark. CC BY 4.0.
   - [Simulacra](https://www.scottbuckley.com.au/library/simulacra/) by Scott Buckley. The last fight. CC BY 4.0.
   - [Hymn To The Dawn](https://www.scottbuckley.com.au/library/hymn-to-the-dawn/) by Scott Buckley. The dunes. CC BY 4.0.
   - [What We Don’t Say](https://www.scottbuckley.com.au/library/what-we-dont-say/) by Scott Buckley. What the others tell you, aboard. CC BY 4.0.
@@ -83,6 +86,10 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **[Poly Haven](https://polyhaven.com)**: Skies, room lighting, pipes, lamps, shelves and tools; and the woods, rocks, cliffs, leaves, harbor things, houseplants, clocks, desks, workshops, and Chicago street things, and the garden, workshop and shed things, gnome included; and the busts, statues, vases, radios, cameras, televisions, typewriters, board games and other things that people leave lying about. CC0.
 - **[ambientCG](https://ambientcg.com)**: Floors, tiles, carpets, rusted metal, concrete, forest ground, wood, marble, onyx, cobbles, brick, plaster, snow and ice. CC0.
 
+## Pictures on the fight buttons
+
+- **[Lorc, Delapouite and the other artists of game-icons.net](https://game-icons.net)**: CC BY 3.0. Changed for the game: recolored.
+
 ## Sound
 
 - **[Kenney](https://kenney.nl)**: Sci-Fi Sounds, Interface Sounds, RPG Audio, Casino Audio and Particle Pack. CC0.
@@ -90,6 +97,7 @@ Everybody whose work is in *The Spare Berth*. The game shows this same list from
 - **Fun Gi Development**: Sci-fi ambience. CC0.
 - **SRG774**: Dark Sci-Fi Audio Pack. CC0.
 - **[On Freesound, all CC0](https://freesound.org)**: Artem_Zaitsev, heavy robot footsteps. harrisonlace, mecha movement. Moistgoatman and Qvantor, machines powering down. Nerdwizard78, a machine unfolding. Hemplock, a charge building. Darsycho, a shriek. NicknameLarry, a roar. Breviceps, a heavy fall. cappellacciocrew, jameswrowles, qubodup, kyles, jmayoff and Pixeliota, picks, pins, locks, latches and vaults. EGYT5453, notKlaatu, Qvantor and Funky_Audio, computers. snapssound and ldezem, screwdrivers and drills.
+- **[Also on Freesound](https://freesound.org)**: timmeh515 and samsterbirdies, metal hitting the ground. Temponatura, a train going by. legand569, an old steam engine. akkaittou, ice cracking. artninja, falling rocks. elliottklein and szegvari, electricity. martian and 2100385_Joshua_Blignaut, metal being hit. chris_dagorne, storm waves. video-beb, an energy shield. Shortened, layered and made louder or quieter.
 - **[TinyWorlds](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud)**: Different steps on wood, stone, leaves, gravel and mud. CC0.
 - **[SkyRae](https://opengameart.org/node/68589)**: “Female Warrior Grunts”, some of the voices in a fight. CC BY 3.0. Shortened, made quieter and re-encoded.
 - **[Charlotte Duckett](https://opengameart.org/node/13804)**: “Female Soldier Voice”, some of the others. Voice Recordings Copyright 2012 Charlotte Duckett. CC BY 3.0. Only the plain recording is used: shortened, pitched and made quieter.

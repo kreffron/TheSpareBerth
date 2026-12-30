@@ -1,7 +1,7 @@
 // More to do on Secunda: thirty children who want names, forty coats, a pot that’s never gone out, a quintet, and a machine that’s still giving orders.
 import {tell,choose,chat,crew,aboard,known} from './kit.js';import {battle} from './tern2.js';import {S3} from './ring.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-S3.cast({billy:['Billy, off the Ninepence','bootboy'],eight:['Corporal Toft, number eight','ensign'],mrsk:['Mrs. Kettridge, whose boy got hurt','walk2'],joss:['Joss Kettridge, aged eleven','bootboy'],soon:['Auntie Soon, noodles','noodle'],bosun:['A bosun with a fiddle case','halloran'],keir:['Keir, of Landfall','jonas'],petra:['Petra Dunn, of Accounts','hand2'],josune:['Big Josune, hiding','sefa'],sched:['The Scheduler',null],stampb:['A boy who used to do the stamps','bootboy'],sweep:['A man with a broom','walk7'],gran4:['A small old lady','gran4'],soldl:['A Landfall girl in somebody else\'s boots','sunniva'],nurse4:['A nurse, asleep on her feet','walk6'],garden:['The gardener, and a donkey','gardn']});
+S3.cast({billy:['Billy, off the Ninepence','bootboy'],eight:['Corporal Toft, number eight','ensign'],ordcap:['An officer of the order guard','trooper'],mrsk:['Mrs. Kettridge, whose boy got hurt','walk2'],joss:['Joss Kettridge, aged eleven','bootboy'],soon:['Auntie Soon, noodles','noodle'],bosun:['A bosun with a fiddle case','halloran'],keir:['Keir, of Landfall','jonas'],petra:['Petra Dunn, of Accounts','hand2'],josune:['Big Josune, hiding','sefa'],sched:['The Scheduler',null],stampb:['A boy who used to do the stamps','bootboy'],sweep:['A man with a broom','walk7'],gran4:['A small old lady','gran4'],soldl:['A Landfall girl in somebody else\'s boots','sunniva'],nurse4:['A nurse, asleep on her feet','walk6'],garden:['The gardener, and a donkey','gardn']});
 // ---------- thirty names ----------
 S3.side('names','Thirty Names',['a3-school'],[
  {f:'nm-1',at:['meadow',12,9,'A boy with a form he can\'t finish'],who:[['kidr2',12,8,1],['kidr',15,8,-1]],text:'The children in the meadow have only ever had numbers. There\'s a box on Mrs. Pruett\'s form, and it says NAME.',run:async $=>{await tell($,`He's got a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
@@ -100,10 +100,43 @@ S3.side('coats','Forty Coats',['a3-mile'],[
     joss:['Ask Joss what he wants.',`joss: I want to know why he looked so scared. I was the one with the bin.
      His mother shuts her eyes.
      joss: And I want the bin back.`,{set:'fc-meet',lean:'p1',like:['juno',3]}]})}},
+ {f:'fc-c',id:'ordcap',at:['arrivals',21,4,'An officer, reading out numbers'],who:[['ordcap',21,5,2.6],['eight',23,2,-1]],text:$=>f($,'fc-house')?'The order guard came for their deserters. Caldis took all forty of them into his household, on the spot. It\'s an old form of words, and it can\'t be unsaid.':f($,'fc-gave')?'The order guard came for their deserters. They went away with one of them, the boy with the big ears. He walked over by himself.':'The order guard came for their deserters. They went away without any.',run:async $=>{await tell($,`There's an officer in front of the curtain, in a clean gray coat. He's got a dozen men behind him, and a list.
+   ordcap: Four to forty-three. You've got until I've finished reading.
+   ordcap: Four.
+   Nobody moves. You can hear them not moving.
+   ordcap: Five.
+   He isn't a shouter. He sounds like a man reading out a bus timetable.
+   The boy with the big ears has got up. There's nothing on his feet.
+   "I'm thirty-one," he says. "It was my idea. You can have me, and leave the rest."
+   eight: It wasn't his idea. It wasn't anybody's. We just stopped.`);
+   const a=await choose($,'The officer\'s looking at the boy. Then he looks at you, to see if you\'re going to be any trouble.',{stand:['Go and stand next to the boy.',`ordcap: Oh, dear.
+     He folds up the list. He puts it away, and he does up the pocket.`],
+     house:crew($,'caldis')&&['Caldis has straightened his collar. "One moment," he says.',`caldis: Captain, you appear to be reading out my household.
+     ordcap: Your what?
+     caldis: I took them on this morning. All forty. "Bread, and a roof, and no hand laid on them." It's a very old form of words. There. I've said it now, in front of witnesses, and it can't be taken back. My family has been trying to take back one of those for three hundred years.
+     ordcap: You're the prince of nothing.
+     caldis: Quite so. And here they all are, in it.
+     The officer looks at his list. There isn't a column for that.
+     ordcap: You'd have to feed them.
+     caldis: Yes. I expect somebody will show me how.
+     He counts his men. He counts the witnesses. After a while he writes something down, and it's a short word, and they go.
+     caldis: I've just adopted forty people. I hadn't even had a drink.
+     eight: What do we call you, sir?
+     caldis: Late, generally.`,{set:'fc-house',lean:'m1',like:['caldis',4]}],
+     give:['"He broke a child\'s arm. Let him go with them."',`Nobody stops him. He walks across by himself. He's shaking, and he's trying to do it in step.
+     ordcap: That's one.
+     He looks at the curtain for some time. There are a lot of feet under it.
+     ordcap: I make it one. I can't seem to find the others.
+     When they've gone, Corporal Toft sits down on the floor. He's holding a collar with a 31 on it.`,{set:'fc-gave',lean:'s2',like:['juno',-2]}]});
+   if(a.id==='stand'){const stood=await battle($,[['enforcer',17,5,'Masked Order Captain'],['trooper',16,3,'Masked Order Guard 1'],['trooper',16,8,'Masked Order Guard 2'],['gunner',13,6,'Masked Marksman'],['spotter',14,9,'Masked Spotter']],{scale:.8,fall:{set:'fc-gave',text:`You wake up on one of the cots. There are thirty-nine people round it.
+     eight: He went with them. He said that it was only one of him.
+     He's holding a collar with a 31 on it.`},goal:{type:'leader',text:'Put the officer down, and the rest will go home.'}});
+    if(stood){$.set('fc-stood');await tell($,`They pick him up between them. One of them's left his hat. He looks at the curtain, and he looks at the hat, and then he goes in behind it and sits down with the others.
+     eight: Forty-one.`)}}}},
  {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`Wilf had found eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
    anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
-   eight: They look like… just coats.`);
+   eight: They look like… just coats.`,f($,'fc-house')&&`There's a bit of gold thread sewn inside every collar. It came out of Caldis's cuff. He's got hardly any cuff left.`,f($,'fc-gave')&&`The boy with the big ears is back. They let him out when they let out everybody else. He's got a black eye, and he won't say who gave it to him.`);
    if(f($,'fc-meet'))await tell($,`Somebody's standing in front of him, and comes up to about his belt.
      joss: You're thirty-one.
      It takes him three goes to start. He says he hears it, at night. He means the arm.

@@ -65,10 +65,10 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
    proctor: Yes, Doctor. They said you'd say that.`);
   const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Vance. She nods.
       There's a click. He breathes in. You watch it go all the way down. You watch his shoulders come after it.
-      proctor: …I haven't had a proper breath since August.`,lose:`proctor: Please don't make this hard. I've got to do it nicely. It's on the form.`,won:'pr-half',like:['moru',1]}],
+      proctor: …I haven't had a proper breath since August.`,lose:`proctor: Please don't make this hard. I don't know what to do if it's hard.`,won:'pr-half',like:['moru',1]}],
     stand:['Stand in front of her.',`You stand in front of her. So does Sister Oonagh. So does Mrs. Osei, with a rolling pin. In a minute or so, there are two hundred people standing in front of her.
      proctor: Oh, dear.`,{like:['juno',1]}]});
-  await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'leader',ward:['mender',13,7,'Dr. Vance','vance'],text:'He\'s the one with the paperwork. Put him down, and the rest will have to go back for a new form. Look after Dr. Vance.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
+  await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'leader',ward:['mender',13,7,'Dr. Vance','vance'],text:'He\'s the only one who\'s sure about this. Put him down, and the rest will want to go home. Look after Dr. Vance.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
   await tell($,`Sister Oonagh takes the glass off the big one herself.
    oonagh: Gray as a sock. Sit there. Can you hold a hammer?`)}},
 // ---------- up to the ship with the first of them ----------
@@ -124,10 +124,12 @@ B.side('sign','The Man Who Signed',['fu-ward','br-tune'],[
      clerk9: Green. With a gold band.
      juno: It had a chip in it. By the nib. It scratched.
      It's quiet, in that corner of the ward.`);$.set('sg-juno')}},
- {f:'sg-2',at:['stair',9,4,'Four men with a warrant for Mr. Quillon'],text:'Dray wants its records back. Mr. Quillon brought eleven thousand carbon copies with him, in his suitcase.',run:async $=>{await tell($,`bailie: Quillon, A. Theft of company property. He's got the carbons. Every bond on Inari. If those got about, then people'd be able to see what they started with.
+ {f:'sg-2',at:['stair',9,4,'Four men, and a can of lamp oil'],text:'Dray doesn\'t want its records back. It wants them burned. Mr. Quillon brought eleven thousand carbon copies with him, in his suitcase.',run:async $=>{await tell($,`bailie: You haven't seen us. There's an old man up there with a suitcase, and there's going to be a bit of a fire. Just the one bed.
+   bailie: He's got the carbons. Every bond on Inari. If those got about, then people'd be able to see what they started with.
    juno: He's got the what?
-   bailie: We'll just take the suitcase, miss. And him. He won't be long. They tell us he won't be long.`);
-   await battle($,[['enforcer',9,6,'Bailiff Archivist'],['trooper',13,3,'Bailiff 1'],['trooper',7,8,'Bailiff 2'],['burner',12,7,'Bailiff with a torch'],['spotter',19,4,'Bailiff’s Clerk'],['mender',20,6,'Bailiff’s Medic']],{scale:.94,goal:{type:"leader",text:"Put the archivist down. Nobody else knows which box it’s in."}},`You wake up on the forty-first step. There's an old lady, sitting on the lid of it, knitting.
+   bailie: It's only paper, miss.
+   juno: He's *in* the bed.`);
+   await battle($,[['enforcer',9,6,'Man with the Matches'],['trooper',13,3,'Oil Carrier 1'],['trooper',7,8,'Oil Carrier 2'],['burner',12,7,'Man with a Torch'],['spotter',19,4,'Lookout on the Stair'],['mender',20,6,'Dray’s Medic']],{scale:.94,goal:{type:"leader",text:"Put the one with the matches down. The rest are only carrying the oil."}},`You wake up on the forty-first step. There's an old lady, sitting on the lid of it, knitting.
      "They asked me to move," she says.`)}},
  {f:'sg-3',at:['wards',10,10,'Mr. Quillon, with a suitcase on his knees'],who:[['clerk9',10,11,3]],text:$=>f($,'sg-sit')?'Juno read him her own. Eleven thousand, one hundred and four. Then she did up his top button.':'The carbons went to Inari on the next boat. Oriel\'s reading them out in the street.',run:async $=>{await tell($,`clerk9: I didn't take them to be brave. I just thought somebody ought to have a copy. I've always believed in copies.
    clerk9: I'd say I was sorry. I've got it written down, somewhere. But there are eleven thousand of you. I shouldn't know where to start.`);

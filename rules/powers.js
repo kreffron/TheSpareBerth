@@ -47,27 +47,27 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
 O2.side('oyel2','Somebody Asking the Time',['om-thirteen'],[{f:'oy-2',at:['hollow',6,6,'A small girl on a stump, listening'],who:[['lindy',5,5,.6]],
  text:'There\'s a ship called the Patience in the shut lane to Old Taygeta, with sixty-one people aboard. It\'s been thirty-five years. For them, it\'s been about forty minutes.',run:async $=>{
   if(aboard($,'tomas'))await must($,'tomas','There\'s a light coming along the Hollow Way, fast, with Tomas under it. "They said that Lindy\'s got a radio," he says.');
-  await tell($,`lindy: Shh! It's nearly time.
-   neve: For what?
-   lindy: For the lady.
+  await tell($,`lindy: You're not allowed here. It's my stump.
+   neve: What're you doing on it?
+   lindy: Waiting for the lady. She's late. I'm going to miss my tea.
    The wood keeps what it hears. You've got used to it by now: two hundred years of people calling one another in to supper. So you sit down on a root, and wait, and feel a bit foolish.
    And then somebody speaks, quite clearly, from about ten feet up a tree.
    pat: *Control, this is* Patience. *We're at the gate, with sixty-one aboard, and we've been asked to hold. Could somebody tell me the time, please?*`);
   await tell($,`She sounds young. She sounds rather bored. She's eating something.
-   lindy: It's an apple. She says it every night, only it's not the same. At my birthday she hadn't started it.
+   lindy: It's an apple. She *always* says that. It's so boring. She doesn't even say a different thing. She'd not even started the apple at my birthday, and I had a cake.
    tomas: Say that again.
-   lindy: She hadn't started it.
+   lindy: I had a CAKE.
    Tomas feels behind him for something to sit on. There's nothing there. He sits down anyway.
    tomas: That's a company call sign. It isn't a recording, Captain. It's now. She's in a lane, and somebody's shut it, and it's still going by in there. It's only going by slowly.
    ledger: Thirty-five years. I make that forty-one minutes.
    tomas: "The minutes showed the lane was empty." Oh, you poor man. Oh, you terrible old man.`);
   await choose($,'Lindy\'s drawn her. She\'s got a hat with a badge on it, and an apple.',{
-   time:['"What do you say back?"',`lindy: I tell her the time. She can't hear me. It'd be rude not to.
+   time:['"What do you say back?"',`lindy: I tell her what it is. She never says thank you.
      She cups her hands round her mouth.
      lindy: IT'S TEN PAST SIX!
      It goes a long way up. You listen to it go.`,{set:'oy-time',like:['neve',2]}],
-   mast:['"Why can you hear her, when we never could?"',`lindy: I was born up at the mast. Under where the lane went. We can all do it, from up there. We're good at listening.
-     lindy: Mam says I'm not to tell the man with two watches. He came when I was five. He asked us what the lady said, and gave us all a sweet. And then he went round the back of the barn, and was sick.
+   mast:['"Why can you hear her, when we never could?"',`lindy: 'Cause you're old. All of us from the mast can. Pip can do it with his mouth full.
+     lindy: I'm not supposed to tell the man with two watches. He came when I was five, and he asked us what she said, and he gave us all a sweet. It was a *mint*. And then he went round the back of the barn, and was sick.
      neve: So he knows. About the kids. About her. He's known the whole time.`,{set:'oy-mast',like:['neve',3]}],
    tomas:['Sit down next to Tomas.',`tomas: I thought he'd done it for the money. I've been angry for two years. I'd got it all worked out.
      tomas: It'd be a great deal easier if it had been the money.
@@ -105,7 +105,7 @@ T.side('oyel3','Seven Hundred Evenings',['tn-log'],[{f:'oy-3',at:['post',7,4,'Ca
    He rings off. Cass looks at the clock. He uncaps his pen.`)}}]);
 
 // ---------- Brendan's Rest: nine seconds ----------
-B.side('oyel4','One Key',['br-land'],[{f:'oy-4',at:['door',22,12,'An old man, who won\'t come in'],who:[['oyel',23,12,-1.5]],
+B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:['door',22,12,'An old man, who won\'t come in'],who:[['oyel',23,12,-1.5]],
  text:$=>f($,'oy-taygeta')?'One key, one lane, four minutes. You told him to spend it on the Patience. The hospital ship behind Merope will have to come the long way round.':f($,'oy-merope')?'One key, one lane, four minutes. You told him to spend it on the hospital ship behind Merope. The Patience is still holding.':'You told him to give the lane tables away, to anybody who can fly. It\'ll be the end of the company. It might just be enough for both.',run:async $=>{
   if(aboard($,'tomas'))await must($,'tomas','Tomas has seen who\'s on the bench. "I\'d like to be there for this one," he says. "If I shout, you\'re to stop me."');
   await tell($,`He's been here for three days. He won't come in. Moru has brought him three dinners, and he's eaten the last one.
@@ -255,3 +255,6 @@ C.side('oyel6','The Last Lever',$=>f($,'ci-office')&&f($,'oy-5'),[{f:'oy-6',at:[
   $.set('oy-fleet');$.pay(100)}}]);
 // Where the two of them are, before and after
 S3.stand('arrivals','folake',21,6,1.5,$=>home($)&&f($,'a3-land','oy-4')&&!f($,'oy-5'));S3.stand('arrivals','folake',25,6,1.5,$=>home($)&&f($,'oy-5'));S3.stand('arrivals','oyel',26,6,-1.5,'oy-5');
+
+// The best question on the Rest: nobody should walk past it. If you haven't been to see him by the time the tune's found, you're asked to
+{const s=B.sides.oyel4.steps[0],i=B.story.findIndex(c=>c.f==='br-tune');if(i<0)throw new Error('No br-tune');B.story.splice(i+1,0,{f:'oy-4',at:s.at,who:s.who,goal:'There\'s an old man outside the Door, who\'s been there for three days. Moru would like somebody to talk to him.',run:async $=>{if(await s.run($)===false)return false;$.set('oy-4');$.quest('oyel4','One Key',typeof s.text==='function'?s.text($):s.text,true)}})}
