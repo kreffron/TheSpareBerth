@@ -108,7 +108,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
        winnie: Do you know what the door was like, Honor? On the boathouse? It opened inwards. So she stood in it.
        whit: You never told me that, either.`,lose:`whit: I know how it goes. I used to have it over my desk. I took it down in the March.`,won:'wh-a1'}]});
   // Two: the sum
-  await choose($,'Second: the sum. She gives you the slide rule. "Go on," she says. "Find me the mistake."',{weld:['"You\'ve counted thirty-one million passengers. How many of them can weld?"','',{skill:'persuasion',dc:24,lever:['ra-list'],win:`ledger!: Four hundred, on one train. I have their names. One of them has built three submarines.
+  await choose($,'Second: the sum. She gives you the slide rule. "Go on," she says. "Find me the mistake."',{weld:['"You\'ve counted thirty-one million passengers. How many of them can weld?"','',{skill:'science',dc:24,lever:['ra-list'],win:`ledger!: Four hundred, on one train. I have their names. One of them has built three submarines.
        whit: I had them down as *load*.
        ledger!: Yes. I once made the same error with a forest.`,lose:`whit: I expect that a good many of them can. And what would they weld, Captain? With nine days of air?`,won:'wh-a2'}],
     river:['"You\'ve only counted the engines."','',{skill:'engineering',dc:24,lever:['ri-turn'],win:`tomas!: She's not on her own down there, or she shouldn't be. There's warm water, there's things that grow. The river's been running since lunchtime. What's your figure for the lake?

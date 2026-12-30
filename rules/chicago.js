@@ -199,7 +199,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`The bridges are going up. They're going up one after another, all along the river.
    There's one left. It's got the Continuance on it.
    gage: That's far enough, Captain. Please. I really mean please.`);
-  const a=await choose($,'People have come up behind you. You hadn\'t noticed. A man in an apron. A boy with a tank on his back. An old lady, with a hat, and a typewriter.',{gage:['"Is your sister at Union Station?"','',{skill:'persuasion',dc:f($,'gage-doubt2')?20:23,win:`gage: Row nine.
+  const a=await choose($,'People have come up behind you. You hadn\'t noticed. A man in an apron. A boy with a tank on his back. An old lady, with a hat, and a typewriter.',{gage:['"Is your sister at Union Station?"','',{skill:'insight',dc:f($,'gage-doubt2')?20:23,win:`gage: Row nine.
      She's looking past you.
      She takes her cap off. She drops it in the river.
      gage: Half of them'll come with me. I can't speak for the other half. They've got boats.`,lose:`gage: Don't.

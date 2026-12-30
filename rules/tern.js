@@ -76,7 +76,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      cass: The tank door, sir. By the lockers. If you'd be so kind.`,{like:['cass',1]}],
     call:['Take the microphone. "*Marigold*, this is the Duty Officer. All twelve of us."','',{skill:'deception',dc:18,lever:'cass-kind',win:`There's a burst of static, and then a woman's voice. "They said there'd be one."
       Two of the four boarding lines go slack. They're having an argument about it.`,lose:`A laugh. "We know your voice, son. My cousin used to be your cook."`,won:'mar-fewer'}],
-    ask:['"*Marigold*. Nobody\'s refused air. How many are you, and what do you need?"','',{skill:'persuasion',dc:19,win:`A long silence.
+    ask:['"*Marigold*. Nobody\'s refused air. How many are you, and what do you need?"','',{skill:'piloting',dc:19,win:`A long silence.
       freight: …Twenty-three. We've four days. We were going to ask. And then we thought, well. Nobody gives you anything.
       cass: I've got a form for it! I've got a form! Tell them it's free!`,lose:`freight: We need all of it. There's a man at Pell pays by the ton.`,won:'mar-peace'}]});
   if(f($,'mar-peace')){await tell($,`Cass stamps twenty-three forms. He offers twenty-three biscuits.

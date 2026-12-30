@@ -154,7 +154,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    birk: It's our own lads up there. They've got rifles, and it's dark.
    pip: And there's forty gone round to Una's. I didn't like the look of them. They were being nice.`);
   const a=await choose($,'You can be in one place.',{ice:['Take the front of the line. Rope them together, and walk them in.','',{skill:'survival',dc:18,win:`You count them onto the rope, and at the ship you count them off again. It's three hundred and six, both times.`,lose:`You count three hundred and six onto the rope, and three hundred and four off it. You go back. They're sitting behind the pram, the pair of them, trying not to be a trouble to anybody.`,set:'to-ice',like:['cass',1]}],
-    quarry:['Run for the quarry road. Get in front of Gudrun.','',{skill:'persuasion',dc:20,win:`gudrun: Get out of the way, please.
+    quarry:['Run for the quarry road. Get in front of Gudrun.','',{skill:'acrobatics',dc:20,win:`gudrun: Get out of the way, please.
       you: There's a boy on that ridge who's seventeen, and he can't see your face.
       gudrun: I know he's seventeen. He had my soup on Sunday. He sat there and said it was lovely, and he knew.
       She doesn't put the boat hook down. But she stops walking, and so does everybody behind her.`,lose:`gudrun: Get out of the way, please.

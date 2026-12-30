@@ -92,8 +92,9 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
    ensign: You've got what?`);$.set('co-thin')}},
  {f:'co-orders',at:['relief',19,2,'A desk, with a lamp flashing on it'],run:async $=>{await tell($,`The lamp on it's marked LANE, and it's flashing.
    honor: Resident? …No. You breathe differently. Who's that?
+   There's a square of glass over the lamp. It warms up, a line at a time, and there's a woman in it. She's gray, and neat, and she's writing something down.
    honor: A courier! How nice. It's four in the morning here, and I'm after one small number, and nobody will give it to me. How many ships have you got, out there, that could still make a long crossing?`);
-   await choose($,'A pleasant, tired sort of voice. There\'s a pencil going.',{one:['"I\'ve got one."',`honor: One. And what does she carry?
+   await choose($,'She\'s looking at you as if you\'d come about a job.',{one:['"I\'ve got one."',`honor: One. And what does she carry?
      You tell her. It's eleven people, and a lot of rope, and a berth that you keep empty.
      honor: Empty? Whatever for?
      you: It's for whoever needs it.

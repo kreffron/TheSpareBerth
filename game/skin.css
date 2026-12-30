@@ -237,3 +237,9 @@ body:not(:has(#top[hidden])) #cam:not(.open) button:not(#more):not(#auto.on){dis
 
 /* who that is, the first time they're mentioned */
 #words .gloss{display:block;margin-top:6px;font:400 14px/1.35 "Saira Semi Condensed",sans-serif;color:#9fd0c8;font-style:normal}
+
+/* a face on a screen, a hundred and fifty light-years off */
+#caller{position:fixed;left:50%;top:max(9vh,60px);translate:-50% 0;width:min(44vw,210px);aspect-ratio:.86;background:#0b1a1c center/cover;border:1px solid #7fe8dc66;border-radius:8px;filter:grayscale(.75) sepia(.35) hue-rotate(120deg) contrast(1.1);box-shadow:0 0 34px #4fd8c855,inset 0 0 40px #001a;z-index:6;animation:warm .9s steps(9) both}
+#caller::after{content:'';position:absolute;inset:0;border-radius:8px;background:repeating-linear-gradient(0deg,#0006 0 1px,#0000 1px 3px)}#caller[hidden]{display:none}
+@keyframes warm{0%{clip-path:inset(0 0 100% 0);opacity:.4}100%{clip-path:inset(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#caller{animation:none}}

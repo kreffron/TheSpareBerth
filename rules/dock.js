@@ -22,7 +22,7 @@ export const DOCK={
     {id:'med',skill:'medicine',dc:10,need:'wen',text:'Ask Wen how people are breathing.',
       win:{set:['fever'],lines:[['wen','Fast. Headaches. Some are flushed, and the old ones are asleep and won’t wake.'],['@','That’s bad air. From out here, though, it would look exactly like a fever.']]},
       lose:{lines:[['wen','I don’t know what you’re asking me. Please hurry.'],['rusk','She’s stalling. So are you.']]}},
-    {id:'walk',skill:'persuasion',dc:15,need:['hands','wen'],lever:['hands'],text:'Ask the hired guns to walk away.',
+    {id:'walk',skill:'medicine',dc:15,need:['hands','wen'],lever:['hands'],text:'Ask the hired guns to walk away.',
       win:{set:['walked'],lines:[['@','You’re not paid enough to listen to that knocking for the rest of your lives.'],['orr','No. We’re not.'],['','The two gunmen sling their rifles and leave by the side door. Neither looks at Rusk.'],['rusk','Fine. I never needed them.']],standing:{dray:-1}},
       lose:{lines:[['orr','I’ve got a bond too, Captain. Mine’s got six years on it.'],['','He doesn’t look happy about it.']]}},
     {id:'air',skill:'persuasion',dc:16,lever:['log','wen'],text:'Call on the Common Air. Nobody is refused.',

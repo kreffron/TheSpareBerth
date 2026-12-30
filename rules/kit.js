@@ -71,7 +71,7 @@ export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&BAND.includ
 export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&up($,l)).map(l=>[l[0]&&l[2]?l[0]+'!':frankie($,l[0]),l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
-  if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply)await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}
+  if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply&&(!a.own||a.more))await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}
 // The same person, a different thing each time
 export const chat=(k,...l)=>$=>tell($,$.next(k,l));
 export const crew=($,k)=>$.S.crew.includes(k);

@@ -8,7 +8,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   {f:'rs-boys',at:['redoubt',9,2,'Boys, round a stove'],who:[['recruit',10,3,-1.2]],run:async $=>{await tell($,`There are about twenty of them. They're all somebody's son or daughter, and they've all got the same hat. The same grandmother, by the look of it.
      recruit: You're the ones from the ship. We heard. We have the log on as well. Everybody does.
      recruit: Is it right? Are our mams hungry?`);
-    await choose($,'They\'re eating porridge. They\'re eating it as if it might be taken off them.',{home:['"They\'ve got nineteen days of food left, at home. Did anybody say?"','',{skill:'persuasion',dc:20,lever:'hu-boys',win:`A girl at the back puts her spoon down, carefully, so that it doesn't make a noise.
+    await choose($,'They\'re eating porridge. They\'re eating it as if it might be taken off them.',{home:['"They\'ve got nineteen days of food left, at home. Did anybody say?"','',{skill:'survival',dc:20,lever:'hu-boys',win:`A girl at the back puts her spoon down, carefully, so that it doesn't make a noise.
       recruit: He said they were fine. He said they'd got lamps in.
       By the time you get to the top of the steps there are a dozen hats on the ground.`,lose:`recruit: That's what he said you'd say.`,won:'rs-left',like:['cass',1]}],
       join:['"Where do I sign up?"','',{skill:'deception',dc:19,win:`They're so pleased. They find you a hat. They tell you where everything is, all at once: the guns, and the grain, and the big warm box that runs the heaters.`,lose:`"You're old," says somebody, not unkindly.`,won:'rs-hat'}],
@@ -130,7 +130,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   await tell($,`It’s quiet. The kettle clicks off.
     cass!: There are six hundred and eleven people down there, sir. If something goes wrong with the Kettle again, then that's their air.
     vane: I know. I can count. I’ve got Secunda on half rations and a riot every week, and I’ve got all of it in writing, and none of it’s got my name on.`);
-  const a=await choose($,'He’s gray in the face, with a darn in his glove. Not a wicked man. He’s been handed a piece of paper.',{page:['"Page one, Commander. What does your oath say the post is?"','',{skill:'persuasion',dc:21,lever:'co-wept',win:`cass: "The watch shall be kept wheresoever there be persons in want of it." It's on page one, sir. I used to think it was about the station.
+  const a=await choose($,'He’s gray in the face, with a darn in his glove. Not a wicked man. He’s been handed a piece of paper.',{page:['"Page one, Commander. What does your oath say the post is?"','',{skill:'lore',dc:21,lever:'co-wept',win:`cass: "The watch shall be kept wheresoever there be persons in want of it." It's on page one, sir. I used to think it was about the station.
       Vane takes the book. He's not opened one in years. He reads it, with his lips moving.
       vane: Well, blast.`,lose:`vane: It says a lot of things, son. I had it by heart, once.`,won:'va-turned',like:['cass',2]}],
     letter:['Show him the letter. All four parts.','',{skill:'insight',dc:20,win:`He reads the first page, and he sits down on somebody's bunk. It hasn't been sat on for two years.

@@ -63,7 +63,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
    proctor: Dr. Adaeze Vance? We're from the Office. You're to come home. You've been exposed. There'll be a debrief.
    vance: I'm fine. It isn't… Listen. It's the filters. You've got one on your back.
    proctor: Yes, Doctor. They said you'd say that.`);
-  const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'persuasion',dc:22,win:`He looks at Dr. Vance. She nods.
+  const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Vance. She nods.
       There's a click. He breathes in. You watch it go all the way down. You watch his shoulders come after it.
       proctor: …I haven't had a proper breath since August.`,lose:`proctor: Please don't make this hard. I've got to do it nicely. It's on the form.`,won:'pr-half',like:['moru',1]}],
     stand:['Stand in front of her.',`You stand in front of her. So does Sister Oonagh. So does Mrs. Osei, with a rolling pin. In a minute or so, there are two hundred people standing in front of her.

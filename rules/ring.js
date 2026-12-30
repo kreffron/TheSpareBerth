@@ -90,7 +90,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    "It just went off," he's saying. "It just went."`,aboard($,'moru')&&`moru: Let me see.
    Moru's down on her knees before anybody can stop her. Thirty guns come round, and she doesn't look up.
    moru: It is the shoulder. She will keep it. Somebody is going to hold this, please, and *press*.`);
-  const a=await choose($,'One of the big lads has picked up a bin.',{between:['Go and stand in the middle.','',{skill:'persuasion',dc:22,win:`You just walk out, and you stop, and you sit down on the ground.
+  const a=await choose($,'One of the big lads has picked up a bin.',{between:['Go and stand in the middle.','',{skill:'athletics',dc:22,win:`You just walk out, and you stop, and you sit down on the ground.
      It's quiet.
      Then a woman comes and sits down as well. She's got a cello. She thinks about it, and she gets it out.
      The guard's lip is going. "I know that one," he says.`,lose:`You've got your hands up. You've got as far as "Listen" when somebody throws the bin.`,won:'mi-calm'}],

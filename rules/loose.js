@@ -121,7 +121,7 @@ after(B,'br-call',{f:'br-knife',id:'tomas-hurt',at:['ship',9,7,'Tomas, sitting d
     ask:['"What\'s next to it?"','',{skill:'insight',dc:15,win:`fintan: That's the r-right question. That's the only question. There's a big one runs along the inside, and it'll be jumping. Go in from the *other* side.
       You go in from the other side.`,lose:`The line goes. There's a hiss, and one word in it, and you all agree afterward that it was "left."
       Nobody'd thought to ask whose.`}]});
-  await did('He\'s stopped naming the parts of the pump.',{name:['"Tomas. What comes after the impeller?"','',{skill:'persuasion',dc:15,lever:'tk-tea',win:`It takes him a long time.
+  await did('He\'s stopped naming the parts of the pump.',{name:['"Tomas. What comes after the impeller?"','',{skill:'engineering',dc:15,lever:'tk-tea',win:`It takes him a long time.
       tomas!: …Seal. Then the… It's the wear ring. *Everybody* forgets the wear ring.
       Neve's laughing, and it isn't laughing.`,lose:`He doesn't say.
       juno!: Tomas. TOMAS.

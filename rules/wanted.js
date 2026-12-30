@@ -17,7 +17,7 @@ L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['bagga
   await tell($,`The first one's for a Colonel A. She's in the corner of the Baggage Hold. She's built a wall out of hatboxes, and she's got a rifle through the gap where the handle goes.
    fairw: That's far enough! I know a writ when I see one! I've had thirty!
    Two large porters step out from behind a wardrobe.`);
-  const a=await choose($,'It isn\'t a writ. It\'s a small blue envelope, and it smells of lavender.',{smell:['"It smells of lavender, Colonel."','',{skill:'persuasion',dc:lv($,13),win:`The rifle goes down by about an inch.
+  const a=await choose($,'It isn\'t a writ. It\'s a small blue envelope, and it smells of lavender.',{smell:['"It smells of lavender, Colonel."','',{skill:'perception',dc:lv($,13),win:`The rifle goes down by about an inch.
      fairw: …Say that again.
      fairw: Stand down, boys. Go and have a sandwich.`,lose:`fairw: That's what they all smell of! It's a trick!`}],throw_:['Throw it over the wall, and duck.','',{skill:'sleight',dc:lv($,12),win:`It goes over the top like a paper dart. There's the noise of somebody putting on her glasses.
      fairw: …Boys. Stand down.`,lose:`It hits the hatboxes, and slides down, and one of the porters treads on it.
@@ -37,7 +37,7 @@ O2.side('letters2','Dead Letters: Big Olwen',['om-thirteen'],[{f:'wl-2',at:['lan
    The letter says, "To Whoever's Got My Boys."`);
   const a=await choose($,'One of the dogs has started to wag. It\'s setting off the one next to it.',{sit:['Sit down on the bank. Hold out your hand.','',{skill:'medicine',dc:lv($,13),win:`The biggest one comes over. It puts its whole head in your lap.
      olwen: …He don't do that. He's never done that. Gerald! Gerald! Get off!`,lose:`Then somebody trod on somebody's tail.`,like:['moru',1]}],
-   read:['Read it out, loudly.','',{skill:'persuasion',dc:lv($,14),win:`"Dear whoever. I had to let them go when the Kennel shut. The big one doesn't like thunder. If you put a coat over him, he'll think that it's stopped."
+   read:['Read it out, loudly.','',{skill:'intimidation',dc:lv($,14),win:`"Dear whoever. I had to let them go when the Kennel shut. The big one doesn't like thunder. If you put a coat over him, he'll think that it's stopped."
      It's thundering now, a bit, over the hills. She takes off her coat.`,lose:`You get as far as "Kennel."`}],
    no:['"I\'m only the postman."',`olwen: That's what the last one said!`]});
   if(!a.ok)await battle($,[['handler',17,5,'Big Olwen','raider-f'],['hound',14,6,'Gerald'],['hound',16,10,'Other Gerald'],['hound',19,5,'Susan'],['hound',12,8,'The Small One']],{scale:.9,goal:{type:"leader",text:"Put Olwen down, and the dogs will want to know what’s for supper."}},`You wake up with something heavy lying on your legs. It's breathing on you.
