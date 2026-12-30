@@ -29,7 +29,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      twin: Yes. I rather thought so.`]});
   await battle($,[['rogue',14,12,'Masked Adept'],['trooper',9,11,'Masked Trooper 1'],['trooper',18,11,'Masked Trooper 2'],['gunner',21,12,'Masked Gunner'],['mender',12,13,'Masked Medic'],...(f($,'sb-filter')?[]:[['enforcer',15,11,'Masked Breaker'],['raider',7,9,'Masked Climber']])],{scale:f($,'sb-filter')?.78:.92,goal:{type:'guard',ward:['enforcer',14,7,'The Doorway','moru2'],text:'Eleven hundred people are asleep behind you. Nobody gets past the Door.'}},`moru!: You are sleeping on duty. It is all right. I am doing it all the time.
     They haven't come in. Not one of them wants to be the first.`);
-  await tell($,`They're sitting down, wherever they happened to be. She hasn't even got her sword out.
+  await tell($,`They're sitting down, wherever they happened to be. And the tall one hasn't moved at all. She hasn't even got her sword out.
    twin: Would you… I'm so sorry. I seem to have…
    She goes down all at once.
    You've never seen him run. You didn't know he could.`);

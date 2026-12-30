@@ -30,7 +30,7 @@ L.side('case1','The Captain Will Hear You: Lost Property',['pp-table'],[{f:'pt-1
      She puts it under his door, and she runs.
      He's got his good jacket on. He tells the whole table that he's been robbed. He's absolutely radiant.`,{lean:'m2',set:'p1m'}],
    s:['"You\'ll pay it back. Every mark, every month. And he\'ll know what it\'s for."',`hetty: How much is it?
-     It's thirty-one months.
+     You work it out together, on the back of a laundry list. It's thirty-one months.
      Her shoulders have come down.
      hetty: I can do that. I didn't know there'd be a number. I thought it'd just be like this.`,{lean:'s2',set:'p1s'}],
    w:['"The man with the tray still has it. Give me an hour." It\'ll cost you 80 marks.',`He'd got it in a drawer. He'd been wondering why nobody wanted it.
@@ -146,7 +146,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
 
 // ---------- Secunda: the drawer ----------
 S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a very big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
-  await tell($,`He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
+  await tell($,`It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
   await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and six.`,p:`sprott: Captain. They say you think about the people. It's all people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
   await tell($,`sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
    sprott: It's who told. If you told the Order something about somebody, you got a page. A neighbor who'd said something. A cousin with a radio. They got extra air, for it. Or they got left alone. That was usually it. They got left alone.

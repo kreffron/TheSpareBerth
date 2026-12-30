@@ -123,7 +123,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     quiet:['Put out the lamp.','',{skill:'stealth',dc:19,win:`It's very dark, all of a sudden. You know where the door is, and they don't.`,lose:`There's a crash. It was the mess lamp.`,won:'hu-dark'}],
     fight:['"Put it down."',`"Make me," says somebody at the back, who isn't seventeen.`]});
   await battle($,[['enforcer',5,7,'Landfall Sergeant'],['raider',3,6,'Landfall Hauler 1'],['trooper',6,6,'Landfall Rifle 1'],['spotter',4,7,'Landfall Lookout'],...(f($,'hu-boys')?[]:[['raider',2,7,'Landfall Hauler 2'],['burner',7,7,'Landfall Welder']])],{scale:f($,'hu-boys')||f($,'hu-dark')?.8:.92,goal:{type:"alarm",who_:"Landfall Rifle 1",text:"One of them’s off up the ladder, to fetch the others. Stop him."}},`The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
-  await tell($,`They've left the sledge.
+  await tell($,`They've gone up the ladder, faster than they came down. They've left the sledge.
    cass: They mined the food. And then they let everyone go hungry next to it.
    cass: Sir, I'd like to be angry. I don't think I've got the hang of it.
    juno: You're doing fine.`);

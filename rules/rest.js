@@ -77,19 +77,19 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    juno: Four hundred?
    moru: You are quick. Good. You can carry.`);$.like('moru',1)}},
 {f:'br-full',goal:'Mother Ita will see you when you\'ve made yourselves useful. The ward, the kitchen and the headland could all do with a hand.',parts:[
- {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. It isn't the bad sort. It's like a library with soup in it.
+ {f:'fu-ward',at:['wards',12,6,'A monk, carrying four trays'],who:[['fintan',13,6,-1.5],['nurse',18,7,1]],run:async $=>{await tell($,`There's a bed every six feet, and there's somebody in every bed, and there's somebody on the floor between them. And it's quiet. It isn't the bad sort. It's like a library with soup in it.
     fintan: Mind your f-feet. That's Mrs. Osei. She's asleep. She's n-not dead, we've checked.
     fintan: I'm Fintan. I was a surgeon. In the l-little war, on Pell. I've done everything on that trolley except the brakes.`);
    await choose($,'He\'s got four trays, and there are ten people looking at him.',{trays:['Take three of them.',`fintan: Oh, thank God. I m-mean that. It's a working expression.
       You learn that you've got to look at the person before you look at the soup. The ninth one's got no hands, and he's very funny about it.`,{like:['moru',1]}],
      hurt:['"Who\'s the worst?"','',{skill:'medicine',dc:20,win:`You look. It isn't the one who's moaning. It's the girl by the window, who's being no trouble at all. She's gone gray, right round the mouth.
        fintan: …I walked past her. I've walked past her t-twice.`,lose:`You look. They all look the worst. You take the nearest, and you hold her cup.
-       She doesn't let go of them.`,won:'fu-girl',like:['tomas',1]}],
+       "You've got awful cold hands," she tells you. She doesn't let go of them.`,won:'fu-girl',like:['tomas',1]}],
      brakes:['"Give me that trolley."',`It's got one bad wheel, and it's had it since before he was born.
       It goes down the whole length of the ward by itself, without a sound. Everybody claps.`,{like:['tomas',1]}]})}},
  {f:'fu-kitchen',at:['refectory',5,6,'A nun, with a ladle like an oar'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],run:async $=>{await tell($,`oonagh: You! Can you peel?
     oonagh: Can you peel and listen? Because he doesn't stop.
-    He's got suds in his beard. He's so pleased to see you that he drops a pot.
+    Brother Anselm's at the sink, with his sleeves rolled up. He's got suds in his beard. He's so pleased to see you that he drops a pot.
     holiday: Captain! You came! Look at this. Look at it. I am having such a rest!`);
    await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
       oonagh: That's what they're for. You can't tell a person anything across a desk.`,{like:['moru',1]}],
@@ -127,7 +127,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    ita: Find those, and I'll find eight people who can stand up. And we'll ring it.`);
   await tell($,`ita: Frankie! Bed nine. Ah, no, love. No. Gone.
    ita: Gone on the boat. In the spring. Mended the roof, drew ducks on every dressing gown in the house, and couldn't stand the porridge.
-   She's got a tin box down from the shelf. It says GONE AWAY.
+   She's got a tin box down from the shelf. There's a rubber stamp in it. It says GONE AWAY.
    ita: There were six letters, and they all got here. Frankie'd read them, standing just where you are. And then it'd be, "Mother, can I have a lend of your stamp?"`);
   await choose($,'You\'ve got them inside your coat, all six. You\'d thought nobody had ever opened them.',{say:['"Did Frankie say anything?"',`ita: "It says sorry five times, and it doesn't say what for." I'm only telling you what I was told.`,{set:'fr-sorry'}],
     why:['"You could have written to me yourself."',`ita: I could. It wasn't mine to write.

@@ -9,13 +9,13 @@ export const C=new World('chicago',$=>f($,'ch'));
 C.cast({guardc:['One of the Continuance','contg'],lupe:['Lupe Marchetti, harbormaster','lupe'],winnie:['Miss Winifred Okafor','winnie'],mayor:['Mayor Desmond Kowalski','mayor'],card:['Cardinal Wieczorek','card'],whit:['Honor Whitcombe, of the Continuance','whit'],gage:['Captain Gage','gage'],benny:['Benny, who sells air','benny'],motor:['Darnell, who drives the L','motor'],augie:['Augie, of the Lungs','augie'],teach:['A teacher with thirty kids','teach'],cop:['A cop with no gun','cop'],pa:['The station loudspeaker',null],hotdog:['Mr. Papadakis, hot dogs','hotdog'],nurseb:['Sister Bernadette','nurseb'],kidc:['A kid in a Cubs hat','kid'],lake:['The lake',null],ferry:['A radio, full of people',null]});
 const D=(...a)=>C.door(...a);
 D('ship','pier',20,2,'Out onto Earth',[2,7],'ci-down');D('pier','ship',0,7,'Your ship',[20,2],'ci-down',$=>0);
-D('pier','loop',31,7,'Into the Loop',[1,8],'ci-land',$=>tell($,`There's a slot in it. "ONE HOUR: ONE DOLLAR."`));D('loop','pier',0,8,'The Pier',[30,7]);
+D('pier','loop',31,7,'Into the Loop',[1,8],'ci-land',$=>tell($,`There's an airlock. There's a slot in it. "ONE HOUR: ONE DOLLAR."`));D('loop','pier',0,8,'The Pier',[30,7]);
 D('loop','union',9,15,'Union Station',[16,1],'ci-loop',$=>tell($,`Over the big doors, somebody's painted a sign by hand. "FULL. COME IN ANYWAY."`));D('union','loop',16,0,'Up to the street',[9,14]);
 D('loop','nave',18,0,'Holy Name',[13,16],'ci-winnie',$=>tell($,`A church, with a great many bicycles outside it, and a bell going.`));D('nave','loop',13,17,'Out to State Street',[18,1]);
 D('loop','river',33,8,'Down to the river',[1,6],'ci-winnie');D('river','loop',0,6,'Up to the Loop',[32,8]);
 D('loop','tower',27,0,'The tower. A hundred and ten floors.',[2,10],'ci-tower0');D('tower','loop',0,10,'Down. All the way down.',[27,1]);
 D('river','lungs',33,7,'The Lungs',[1,8],'ci-river',$=>tell($,`The door's steel, and as big as a house. It hums.`));D('lungs','river',0,8,'Out to the river',[32,7]);
-D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
+D('union','dunes',32,9,'Lupe\'s truck. An hour round the lake.',[4,8],'ci-answer',$=>tell($,`There's a truck. There's a dog in it.`));D('dunes','union',0,8,'Back to the city',[31,9]);
 
 C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run:async $=>{await $.floor();
   await tell($,`It's the color of a dishcloth: gray, with some brown in it. All the way down one side, where the sun's just catching it, there's an edge as thin as a wire. *That's* the color that it is in the songs.
@@ -75,7 +75,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    hotdog: Here. Everything on it. No, no, no. Not ketchup. What are you, an animal?
    caldis: I've dined with seven crowned heads. I should like it to be known that this is better.
    benny: You people are nuts. Where are you even from?
-   Somebody's opened a hose. They're hanging open, all the way up the street, hissing like cats.`);$.pay(60)}},
+   Somebody's opened a hose. Then somebody else has. They're hanging open, all the way up the street, hissing like cats.`);$.pay(60)}},
 {f:'ci-union',id:'mayor',at:['union',16,8,'A tired man, on a bench, with a clipboard'],who:[['mayor',16,7,0],['teach',10,9,1],['winnie',22,6,-1.2]],goal:'Union Station. Everybody\'s there.',run:async $=>{
   await tell($,`The roof's glass, and as long as a ship. There are forty thousand people in here, asleep, in rows, on benches and on the floor.
    There's a sign over them that says DEPARTURES.
@@ -152,7 +152,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      await choose($,'There are four hundred people on this train. They\'re all pretending not to listen.',{ask:['"Who here can weld?"',`Somebody coughs. And then, four rows back, an old lady puts up her hand.
        Then there's another. Then you can't count them.
        ledger: I shall need a new page.`,{set:'ra-list',like:['ledger',4]}],
-      ride:['Ride it round, once.',`It goes *clack-clack*. It goes between the buildings, so close that you can see into the kitchens. It's red, and it's enormous, and it's in every window.
+      ride:['Ride it round, once.',`It goes *clack-clack*. It goes between the buildings, so close that you can see into the kitchens. The sun's coming up. It's red, and it's enormous, and it's in every window.
        motor: Every day. I tell them, look left. They look right.`,{set:'ra-ride',like:['cass',2]}]})}}],
   meet:['loop',18,8,`You're on your way back when every light in the Loop goes out. When they come on again, there's a long black car, with its door open.`],
   run:async $=>{await tell($,`gage: Captain? Captain Gage. Continuance Guard. Miss Whitcombe would like to give you dinner.
@@ -290,7 +290,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`winnie: You don't have to be fancy. I'd just say it.
    They wrote to you, because somebody ought to know. They told you not to come. They said they were sorry.
    And there's a law, that's older than anybody. Whoever's out there, you let them in. It's only that nobody'd ever thought which *side* of the door they'd be on.`);
-  const hd=top($,8);await tell($,hd==='m'&&`Somebody's holding up a sheet, at the back. It's got WE HEARD YOU DON'T STAY MAD on it, in house paint.`,hd==='s'&&`They've all stood up.`,hd==='h'&&`They've heard about you. They've just got hold of each other's hands.`,hd==='w'&&`"What's the angle?" somebody shouts. It's a friendly one. They'd quite like there to *be* an angle.`,hd==='p'&&`They've left a gap, at the front. They've saved you a seat.`,hd==='d'&&`Somebody's got the letter. It's the first page, and the second. They've put them up on the big board, where the trains go. ARRIVED, it says.`);
+  const hd=top($,8);await tell($,hd==='m'&&`Somebody's holding up a sheet, at the back. It's got WE HEARD YOU DON'T STAY MAD on it, in house paint.`,hd==='s'&&`They've all stood up.`,hd==='h'&&`Nobody's asking if it'll be good news. They've heard about you. They've just got hold of each other's hands.`,hd==='w'&&`"What's the angle?" somebody shouts. There's a laugh. It's a friendly one. They'd quite like there to *be* an angle.`,hd==='p'&&`They've left a gap, at the front. They've saved you a seat.`,hd==='d'&&`Somebody's got the letter. It's the first page, and the second. They've put them up on the big board, where the trains go. ARRIVED, it says.`);
   const ships=any($,'sw-fleet','nm-claim','end-reform','d1-open','oy-fleet'),many=['d1-open','d2-open','d3-open','me-land'].filter(k=>f($,k)).length+(top($,22)?1:0)+(f($,'mail-in')?1:0)>=3;
   const a=await choose($,'What does the Hyades say?',{both:['"Open the road. Both ways. What we\'ve got is yours, and there\'s a berth for whoever wants one."',`Nobody cheers. It isn't like that. It's just that forty thousand people have all breathed out.
      And then the speaker on the wall goes *pop*.

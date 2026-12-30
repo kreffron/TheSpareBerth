@@ -72,7 +72,7 @@ after(S3,'a3-page',
     fight:['"Juno. The one in the hat."',`juno: That one’s down.`,{like:['juno',2]}]});
   if(!f($,'vo-air'))await battle($,[['stalker',19,6,'The Twelfth'],['stalker',21,9,'Echo 1'],['stalker',13,3,'Echo 2'],['stalker',10,10,'Echo 3'],['stalker',23,5,'Echo 4'],['stalker',18,11,'Echo 5']],{scale:.74,goal:{type:"reach",need:3,text:"Don’t stop to fight them. Get three of you to the far door, with the children."}},`"What's nine times six?" says a small voice. You tell it. "Oh, good," it says.`);
   await tell($,`Maren's in the doorway. She's in Moru's boots.
-   She gets to six, and she stops, and she does it again.
+   You can see her lips going. She gets to six, and she stops, and she does it again.
    mia: Are you the Resident? You've got my mum's letter. She wrote you nine.
    maren: Yes. I've got them all. I'm so sorry. I read every one.
    maren: Shall we go and answer it?`);$.pay(120);$.find()}});
@@ -184,7 +184,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
    voll: You want to know what's wrong with mine? *Nothing's* wrong with it. Nobody can let you down, if you never asked them for anything.
    He's got his hand on the back of the next seat. He's patting it.`);await choose($,'You can hear them opening the doors, downstairs.',{sit:['Sit in the row behind him. Don\'t say anything.',`He goes on patting it. After a bit, he stops.
      voll: It's a terrible way to live. I wouldn't wish it on a dog.`,{set:'lb-voll2',like:['neve',3]}],name:['"There\'s a lady called Marit. She\'s got a bell with all of their names on it."',`voll: Has it got an F?
-     It has. It's the hundred and fortieth. It's got a very nice tone.`,{if:f($,'mr-name'),set:'lb-voll2',like:['neve',4]}]})}}],
+     It has. You remember it. It's the hundred and fortieth. It's got a very nice tone.`,{if:f($,'mr-name'),set:'lb-voll2',like:['neve',4]}]})}}],
  run:async $=>{await tell($,`Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`)}});
 // ---------- have you got room? ----------
 after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who isn\'t in any of the queues'],who:[['frankie',6,8,1.5]],goal:'They\'ve nearly all gone aboard. There\'s one person left, standing by your own ramp.',run:async $=>{const o=$.S.hero.origin;

@@ -99,7 +99,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
      neve!: Saturdays. I've got Saturdays.`,{if:aboard($,'neve'),set:'ly-sat',like:['neve',3]}]});$.pay(90)}}]);
 // ---------- the strike ----------
 L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
- {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`They're all just sitting there, politely, with their hands in their laps. There's a mountain of plates.
+ {f:'st-1',at:['crew',6,10,'Six hundred people, not washing up'],who:[['tilly',6,9,0],['ambrose',4,10,1.2]],text:'The crew haven\'t been paid since the spring. They\'ve been paid in casino chips. You can only spend them upstairs, and they aren\'t allowed upstairs.',run:async $=>{await tell($,`Nobody's working. They're all just sitting there, politely, with their hands in their laps. There's a mountain of plates.
    tilly: Bosun Marsden. We've downed spoons. It's not a mutiny. We looked it up.
    ambrose: They pay us in these.
    He's got a pocketful. They're blue, and they're very pretty, and they've got a little gold ship on them.
@@ -176,12 +176,12 @@ L.side('trays','Forty Trays',['pp-below'],[
    ambrose: They've been odd since we docked. That was when the big one, Number Nine, went over the rail. In the Ninth Deck. Somebody'd bet somebody that it couldn't swim.
    juno: They threw it in the fountain?
    ambrose: They clapped, miss.
-   There's a teaspoon on the floor. It's a trail.`)}},
+   There's a teaspoon on the floor. There's another one, a bit further on. It's a trail.`)}},
  {f:'tr-2',at:['baggage',25,10,'Thirty-nine trays, in a circle'],text:'The trays were holding a funeral. Nobody had ever shown them how. They\'d got it nearly right.',run:async $=>{await tell($,`They're hanging in the air, in a ring, at about the height of your chest.
    In the middle there's a napkin. It's been folded into a swan.
    tray: *Bip*.
    trays: *Bip*.
-   One of them goes forward. It puts down a sugar lump.
+   There's a long pause. One of them goes forward. It puts down a sugar lump.
    tomas: Oh, my word. They don't… Nobody programmed that.`);
    const a=await choose($,'They\'ve seen you. Thirty-nine little lights have all come round.',{hat:['Take off your hat.',`You haven't got a hat. You do it anyway.
      Thirty-nine lights go down, and come up again. They've left a gap in the ring, about as wide as you are.`,{set:'tr-in',like:['tomas',1]}],

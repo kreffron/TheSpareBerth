@@ -21,7 +21,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
     She has. It's the fish. You've met this fish.`);
    await choose($,'It\'s forty yards to the nearest door. You can\'t see your own hand.',{carry:['Put her inside your coat.',`She's all elbows. She's never wrong. She's got her eyes shut.
       kid: You go by the smell.`,{like:['cass',1]}],
-     rope:['Tie everyone together, and go by the pipe.','',{skill:'survival',dc:18,win:`You find the pipe with your shin. It's barely warm, but it goes where it goes.`,lose:`You find the pipe. It's the wrong pipe. You arrive, all six of you, in Magnus's bath.
+     rope:['Tie everyone together, and go by the pipe.','',{skill:'survival',dc:18,win:`You find the pipe with your shin. You could kiss it. It's barely warm, but it goes where it goes.`,lose:`You find the pipe. It's the wrong pipe. You arrive, all six of you, in Magnus's bath.
       magnus: Is it the meeting?`}]})}},
  {f:'sm-store',at:['larder',8,6,'Water, coming under the door'],who:[['magnus',9,8,.5]],run:async $=>{await tell($,`magnus: It's the drain! It's backed up! It'll get the flour!
     There's one sack of real flour.
@@ -86,7 +86,7 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
    She's got one glove. She puts it on her right hand, and she takes the back way out.`);$.set('sb-met')}});
 // ---------- the Constancy, before anyone decides anything ----------
 after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and nobody\'s come out. Go aboard and see what she\'s carrying.',parts:[
- {f:'co-crates',at:['relief',5,6,'Crates, stacked to the roof'],run:async $=>tell($,`They're all empty. They're the big gray ones, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
+ {f:'co-crates',at:['relief',5,6,'Crates, stacked to the roof'],run:async $=>tell($,`They're all empty. They're air tanks, the big gray ones, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
    ledger: They have brought two hundred and forty people, and nothing at all to give anybody. I would not call it a relief ship. I would call it a bucket.`)},
  {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`There are two beds, and there are nine people. They're not hurt. They're just thin. One of them's asleep with a spoon in his hand.
    ensign: They fainted. On watch. It isn't catching. It's… We're on a third.
@@ -119,12 +119,12 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
   await choose($,'She fills up the whole of the corridor. There are five small ones behind her, holding on to her hose.',{ask:crew($,'ledger')&&['"Ledger. What does she want?"',`ledger: She wishes to know where the ship is that she is supposed to be cleaning. I have told her it is not her fault. It left without her.
       The big brush stops going round.
       ledger: I have told her that there is a great deal of dust in Skerry. She would like the address.`,{like:['ledger',3]}],mess:['Tip out a sack of flour, at the far end.','',{skill:'sleight',dc:19,win:`You've never seen anybody so happy. She goes past you without touching the walls. All five of the small ones go after her, in a line.
-      ensign: That's the bread, though.`,lose:`It goes everywhere.
+      ensign: That's the bread, though.`,lose:`You drop it. It goes everywhere.
       They do behind your ears.
-      ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`It's full. There are seven caps in it, and a boot.
+      ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`The bag's full. There are seven caps in it, and a boot.
       She makes a noise like a kettle being taken off, and she sits down.`,lose:`ensign: You're all right. You've been polished, that's all.`,like:['tomas',1]}]});
   await tell($,`ensign: We thought she was haunted. We've had a priest.
-   He's got a biscuit in his other one, and he's holding it very carefully.
+   He shakes your hand. He's got a biscuit in the other one, and he's holding it very carefully.
    ensign: The Commander's at the lock. He's not… He's all right. He's just been carrying it for a long time.`)}});
 // ---------- the eastern hulls ----------
 T.side('east','The Eastern Hulls',['tn-storm'],[
@@ -160,7 +160,7 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
  {f:'dr2-2',wait:'tn-hulk',at:['hulk',22,9,'A locked case, with a red cross on it'],text:'The Good Intent was carrying medicine. Somebody\'d been guarding it.',run:async $=>{await tell($,`Every bottle's in its own little sock. There's a card. "For chests, for ears, for not sleeping. For anything else, sit with them. Dr. L. Chen."
    tomas: She'd labeled it. She didn't know who'd be opening it, and she'd labeled it for them.
    The sick bay's got a nurse. It's got six arms, and it's been waiting for four years for somebody to be unwell.`);
-   await battle($,[['walker',18,7,'The Night Nurse'],['drone',14,7,'Orderly 1'],['drone',24,10,'Orderly 2'],['stalker',11,7,'Surgical Arm'],['mender',20,7,'Drip Stand']],{scale:.82,way:{q:"“VISITING HOURS ARE OVER,” it says.",text:"“We’re not visitors. We’re admissions.”",skill:"deception",dc:17,win:"It looks at its list. It looks at you. \"BEDS NINE TO TWELVE,\" it says. \"NO TALKING.\" It holds the door.",lose:"It looks at its list. \"NOTHING BY MOUTH,\" it says. That's worse."}},`You're tucked in so tightly that you can't move your arms. It says NIL BY MOUTH.`);
+   await battle($,[['walker',18,7,'The Night Nurse'],['drone',14,7,'Orderly 1'],['drone',24,10,'Orderly 2'],['stalker',11,7,'Surgical Arm'],['mender',20,7,'Drip Stand']],{scale:.82,way:{q:"“VISITING HOURS ARE OVER,” it says.",text:"“We’re not visitors. We’re admissions.”",skill:"deception",dc:17,win:"It looks at its list. It looks at you. \"BEDS NINE TO TWELVE,\" it says. \"NO TALKING.\" It holds the door.",lose:"It looks at its list. \"NOTHING BY MOUTH,\" it says. That's worse."}},`You're tucked in so tightly that you can't move your arms. There's a chart. It says NIL BY MOUTH.`);
    await tell($,`It goes down gently. The last thing that it does is straighten a pillow.`);$.find();$.find()}},
  {f:'dr2-3',goal:'A few doors, and one bag of medicine.',text:$=>f($,'dr2-sat')?'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. You sat with Hanne. It was the only thing that worked.':'Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. Hanne took the pills, and said thank you, and shut the door.',parts:[
   {f:'dr2-a',if:'!tn-lost',at:['strand',8,13,'Harald Sorley\'s hull'],who:[['ragna',9,13,-1.4]],run:async $=>{await tell($,`ragna: He says it's nothing. He's been saying it since September.
@@ -194,7 +194,7 @@ T.side('hats','Eleven Hats',['tn-rask'],[
       siv: She never cries.`,{set:'ha-mam',like:['juno',1]}]})}},
  {f:'ha-2',at:['redoubt',20,15,'A boy who\'s kept his hat on'],who:[['jonas',19,15,1.4]],text:'Jonas wouldn\'t take his hat off. Four of his friends wouldn\'t either.',run:async $=>{await tell($,`jonas: You think you've won. You haven't. He was right. I've read it. I've read the letter.
    jonas: They'll send another bill. They always do. And who'll stand up then? Magnus?
-   He's got a point, and he's got a rifle, and he's seventeen. They're trying to look like twenty.`);
+   He's got a point, and he's got a rifle, and he's seventeen. There are four more of them behind the tent. They're trying to look like twenty.`);
    const a=await choose($,'His hands are shaking. He\'s seen you see it.',{sit:['Sit down. "Go on, then. What would you do?"','',{skill:'persuasion',dc:20,win:`He's got it all ready. It takes him half an hour. Some of it's very good.
       You say he ought to say it on Tuesday.
       jonas: They won't let me speak.

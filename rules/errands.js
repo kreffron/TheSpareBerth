@@ -13,7 +13,7 @@ async function ansgar($){
   if(f($,'er-thumb'))return tell($,f($,'er-thumb-tell')?`ansgar: They come in one at a time, and they watch the needle. I say, "Go on, get closer." I've never had so much company.`:`ansgar: It's reading true. It's a horrible feeling. I keep on wanting to apologize to it.`);
   if(f($,'er-slips')){await tell($,`ansgar: You've been talking to Ferd.
      He goes over and shuts it, and then he gets down on his knees, and feels about behind the counterweight.
-     It's a washer, about as big as a coin. It's forty years old.
+     It's a washer, about as big as a coin. The gum's gone hard. It's forty years old.
      ansgar: My dad put that there. They stood behind him while he did it. He told me what it was for on his last day, and he said he was sorry, and he gave me the gum.`);
     const a=await choose($,'It\'s a very small washer. It\'s had four parts in a hundred off everybody on this moon.',{
       off:['"Take it off."',`ansgar: Just like that?

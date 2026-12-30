@@ -78,7 +78,7 @@ const RIFT={
    cass: It's only that… I used to talk to people on the radio. For two years. I couldn't see them, and they couldn't see me. So it had to be true. That's all we'd got.
    cass: And you've told a few people a few things, sir. And they believed you. I was stood right there. I had my hat on.`,ask:'He\'s looking at a place just over your head.',
    own:['"Put the bag down, Cass. I\'ll go back, and I\'ll tell them."',`cass: All of them, sir?
-     It takes most of the watch. Some of them had guessed. One of them laughs. One of them doesn't.
+     You get on the radio. It takes most of the watch. Some of them had guessed. One of them laughs. One of them doesn't.
      He's unpacked by the time you've finished. He's put his socks in your drawer.`,'h'],
    talk:['"What would you have told them, at three in the morning, with nothing to give them?"',`He's stopped looking over your head.
      cass: …I told one of them that it was nearly light. It wasn't. It was only two.

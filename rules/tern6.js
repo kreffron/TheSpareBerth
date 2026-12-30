@@ -42,7 +42,7 @@ T.side('spring','Waiting for Spring',['tn-dive','tn-store'],[
      solveig: It's more that it matters what sort of people we are. Isn't it?`,{like:['ledger',1]}]})}},
  {f:'sp-2',goal:'Nine people came in with the hulls, forty years ago. Somebody must have written something down.',need:3,text:'Nine names. They\'ve all got somebody. It just took a while to introduce them.',parts:[
   {f:'sp-a',at:['strand',8,13,'The oldest hull, with a book in the wall'],run:async $=>{await tell($,`It's a log. The first page says THE PATIENT GRISELDA. OUT OF PELL. NINETY SOULS.`);
-    await choose($,'It\'s frozen shut.',{warm:['Put it inside your coat, and wait.',`It's like carrying a fish.
+    await choose($,'It\'s frozen shut.',{warm:['Put it inside your coat, and wait.',`It takes an hour. It's like carrying a fish.
       ledger: Five. There are five here who did not get off.`,{like:['ledger',1]}],
       force:['Crack it open.','',{skill:'sleight',dc:19,win:`It goes, with a noise like a biscuit.`,lose:`It goes. It goes into about nine hundred pieces. It takes you all evening, on the floor. ${aboard($,'ledger')?`Ledger helps. He says it's the nicest evening he's had for years.`:`Neve does the edges first. She says that you always do the edges first.`}`}]})}},
   {f:'sp-b',at:['skerry',6,8,'Old Hanne, who never forgets a hat'],who:[['hanne',7,9,-1.2]],run:async $=>{await tell($,`hanne: The one with the red hair, that was the cook. I had a dance with him. He was called… He'd got a silly name. Percival. Percival *Snow*.
@@ -168,7 +168,7 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
  {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus won, with a cake made out of ledger paper. You could still read the numbers. That was the point.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and twelve years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.`);
    await choose($,'There\'s a small tin cup, with a hundred and twelve names on it.',{dora:['"The sponge."',`dora: It's very light!
      It is.`,{set:'ck-dora'}],
-     magnus:['"The paper one. Everybody ought to have a slice."',`They all take a page. It goes very quiet, from one end of the table to the other.
+     magnus:['"The paper one. Everybody ought to have a slice."',`They pass it along. They all take a page. It goes very quiet, from one end of the table to the other.
      gudrun: Oh, Magnus. You silly man. Why didn't you say?
      magnus: I'd used up all of the icing.`,{set:'ck-magnus',like:['cass',2]}],
      tie:['"It\'s a tie."',`"Between which ones?" says everybody.

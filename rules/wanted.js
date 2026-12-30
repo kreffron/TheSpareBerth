@@ -80,7 +80,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
    hogg: They don't even mention the Dauphine!
    She puts the hat on your head. She says she won't be wanting it, where there's a garden.`);
   await choose($,'She goes through all her pockets. She\'s got a ruby, and a fork. She hasn\'t got four marks.',{pay:['Pay it for her.',`hogg: I've robbed thirty ships, and not one of them's offered to lend me a thing.
-     She gives you the ruby. She won't have it.`,{like:['juno',1],lean:'m1',set:'wl-paid'}],
+     She gives you the ruby. You try to give it back. She won't have it.`,{like:['juno',1],lean:'m1',set:'wl-paid'}],
    book:['"Have you still got the book?"',`She has. It's in her coat, on the left. It's fallen open at the same page for twenty-two years. It's a reef knot.
      hogg: I only wanted to know how it ended.`,{like:['ledger',2],lean:'h1'}]});if(f($,'wl-paid'))$.pay(-4);
   $.pay(150+$.S.level*9);$.loot('w.tricorne');await after($,count($)-1)}}]);

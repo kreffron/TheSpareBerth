@@ -49,13 +49,13 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
       There's a crumb on her sleeve. She eats that.`,{like:['moru',1]}],
      book:['"What\'s the book?"',`ros: Family thing. It's off the *Amity*. My great-great… There's about eight greats. She was the captain. She didn't come home.
       ros: It's got the last day in it. I read it, when I can't sleep. I always hope it'll be different.`,{set:'wi-amity'}]})}},
- {f:'wi-sick',at:['plague',5,7,'Ninety people, on ninety blankets'],run:async $=>{await tell($,`That's what you notice. They're gray, right round the mouth, and they're cold, and they're slow. They look like people who've been underwater.
+ {f:'wi-sick',at:['plague',5,7,'Ninety people, on ninety blankets'],run:async $=>{await tell($,`They're not coughing. That's what you notice. They're gray, right round the mouth, and they're cold, and they're slow. They look like people who've been underwater.
     juno: I've seen this.
     juno: I've seen this. It's not a sickness. It's bad air. You get it in a shaft, when the scrubber's gone. We called it "going to the seaside".`);await choose($,'There\'s a little boy, holding somebody\'s boot. He says it\'s his dad\'s, and that his dad\'s only resting.',{sit:['Sit down by him. "What\'s he resting from?"',`He thinks about it. "Being brave," he says.
-      You try on the boot.`,{like:['moru',1]}],check:['Check the pattern. Who\'s ill, and where do they sleep?','',{skill:'medicine',dc:20,win:`It isn't friends. It's a row. It's everybody who sleeps on the left-hand side, under the same white pipe.`,lose:`You draw a map of it. It looks a bit like a row.`,won:'wi-row',like:['tomas',1]}]})}},
+      You try on the boot.`,{like:['moru',1]}],check:['Check the pattern. Who\'s ill, and where do they sleep?','',{skill:'medicine',dc:20,win:`It isn't families. It isn't friends. It's a row. It's everybody who sleeps on the left-hand side, under the same white pipe.`,lose:`You draw a map of it. It looks a bit like a row.`,won:'wi-row',like:['tomas',1]}]})}},
  {f:'wi-filter',at:['plague',13,12,'A lovely white box, with the end of a ribbon on it'],run:async $=>{await tell($,`It's an air filter, brand new. PROTECTORATE RELIEF, SECUNDA. WITH GOOD WISHES.
     tomas: That's not ours. We'd never… Oh, no. That isn't charcoal. It's painted sand.
-    He's got it open on his knee. They've gone gray.
+    He's got it open on his knee. He rubs some between his fingers, and they go gray.
     tomas: It doesn't clean anything. It just lets it by, and puts a bit of itself in. Somebody sold them ten thousand of these. Somebody signed for it.`);$.set('wi-sand')}}],run:async $=>{await tell($,`Something thumps, outside. And there's a voice, very calm, coming from everywhere at once.
    cordon: This vessel is under quarantine. Boarding is an offense. Sterilization will commence. Thank you for your patience.
    ros: That's Secunda. They've been following us for a week. They said they'd only watch.`);
@@ -131,7 +131,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    It isn't angry. It's a machine that cleans the air, and it's been told that the air's dirty. And *you're* what's breathing it.`);
   await battle($,[['walker',14,3,'The Lung'],['drone',8,10,'Duct Drone 1'],['drone',21,7,'Duct Drone 2'],['burner',16,11,'Furnace Hand 1'],['stalker',19,10,'Scrubber Arm 1'],['stalker',12,10,'Scrubber Arm 2']],{scale:.85,goal:{type:'touch',points:[[5,3,'Fresh-air valve'],[7,10,'Main damper'],[22,10,'Dust gate']],rounds:9,text:'Open the old valves before the whole island goes gray.'}},`moru!: I have got you. I am standing on it. It is a little bit cross.
     She's been holding the damper open with her foot.`);
-  await tell($,`It coughs so hard that you hear the windows go, three floors up. It's long, and it's cold, and it smells of seaweed.
+  await tell($,`It coughs so hard that you hear the windows go, three floors up. And there's a breath. It's long, and it's cold, and it smells of seaweed.
    ${late?`And up there, in the orchard, there are two hives that Cuddy's taken the lids off, and shut again. There's a third. He's kneeling down beside it with his ear on the wood. After a long time, somebody very small comes out, and shakes herself, and has a look at the sky.`:`And up there, in the orchard, on the lid of a hive, somebody very small comes out, and shakes herself, and has a look at the sky.`}
    tomas: There. There. Good girl.`);$.set('br-air')}},
 {f:'br-meet',id:'ita',at:['refectory',14,7,'Everyone who can stand up'],who:[['ita',15,7,-1.4],['vance',17,8,-1.6],['fintan',18,6,-1.8],['oonagh',12,8,1.2],['cuddy',20,10,-2],['ros',12,6,.6],['aber',21,3,-.8],['pilar',16,10,2.8]],goal:'Mother Ita\'s asked everyone to come to the long table. The monks, and the sick as well.',run:async $=>{

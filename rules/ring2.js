@@ -165,7 +165,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 // ---------- the Assembly ----------
 {f:'a3-session',id:'speaker',at:['chamber',14,8,'The floor of the Assembly'],who:[['speaker',14,5,0],['maren',11,6,.5],['slade',10,4,.4],['drayman',22,8,-1.5],['voll',21,11,-2],['una',7,9,1.5],['nasrin',6,11,1.6],['vane',18,4,-.4]],goal:'It\'s first bell. Go up the front steps, and into the Assembly.',run:async $=>{
   await tell($,`Nobody's been in since the spring, except for a pigeon.
-   There are three thousand in here. They're on the stairs, and they're in the lights. She's stamping hands.
+   There are three thousand in here. They're on the stairs, and they're in the lights. Mrs. Pruett's on the door. She's stamping hands.
    speaker: Order! Has anyone seen the bell?
    Moru holds something out. It's very small, and it's cracked. It used to be the Amity's.
    *Ting.*

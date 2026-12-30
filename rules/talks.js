@@ -459,7 +459,7 @@ async function stowaway($){await tell($,`There's a noise in the hold. It's comin
      tomas!: Yes. He'd have liked that. It's half a stop. It means that there's more to come.`,{like:['tomas',3]}],
     admiral:['"Admiral."',`It looks round. It seems to have been called that for years.
      cass!: Do we salute, sir?
-     It doesn't salute back.`,{like:['juno',2]}],
+     You all end up doing it. It doesn't salute back.`,{like:['juno',2]}],
     tuesday:['"What day is it?"',`neve!: Tuesday.
      The cat's ears go up.
      neve!: See? It *knows*.`,{like:['neve',3]}],
@@ -467,5 +467,5 @@ async function stowaway($){await tell($,`There's a noise in the hold. It's comin
   $.set('cat-'+a.id,'cat-in');await tell($,`moru!: It has eaten already. It has eaten your supper, Captain.`);await $.ui.refresh?.()}
 const purr=async $=>{const n=called($),N=n[0].toUpperCase()+n.slice(1);$.ui.pet?.(13.6,8.7);await tell($,$.next('catx',[`You scratch behind an ear. It turns its head round, so that you can do the other one.`,
    `${N}'s asleep on the warm bit of the deck, over the coolant line. Somebody's put a folded blanket under there. It's got very neat corners. You think you know whose.`,aboard($,'ledger')?`ledger!: I have been told that I am comfortable. It was not said in words. I was sat on, for three hours and nine minutes. I did not like to move.`:`It's brought you something. It's a bolt.`,
-   `${N} looks at the airlock, and then at you.`,aboard($,'caldis')?`caldis!: I had a cat, at the palace. She had her own footman. I once saw her dismiss him.`:`It isn't looking at you. It just happened to be going that way.`]))};
+   `${N} looks at the airlock, and then at you.`,aboard($,'caldis')?`caldis!: I had a cat, at the palace. She had her own footman. I once saw her dismiss him.`:`After a minute there's something warm against your leg. It isn't looking at you. It just happened to be going that way.`]))};
 export const spots=($,p)=>{if(!f($,'act2'))return;if(supper($))p('supper',9,6,'Supper, and an argument',eat);p('sitdown',11,5,'A bench, and a pot of tea',table_);if(!f($,'cat-in')){if([...THREE].some(k=>over($.S,k)))p('stowaway',18,9,'Something\'s moving, in the potatoes',stowaway)}else p('shipcat',14,8,curl(called($)[0].toUpperCase()+called($).slice(1)+', on patrol'),purr)};

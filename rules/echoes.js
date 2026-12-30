@@ -65,7 +65,7 @@ at(C,'rd-boat',{first:$=>say($,f($,'ci-post')&&`Somebody's been at the sea wall 
    lupe: You asked for a berth. I never got to give anybody one.`,f($,'ci-mask')&&`kidc: Hey. Hey, Captain. Here.
    It's your mask. He's kept it in his hat.
    kidc: I only used it twice. I saved you half.`)});
-at(C,'ci-river',{first:$=>say($,f($,'na-light')&&`You come down State Street in the dark, and it isn't dark. It's one bulb, in one church, and the doors are open.
+at(C,'ci-river',{first:$=>say($,f($,'na-light')&&`You come down State Street in the dark, and it isn't dark. There's a light at the end of it, up high, blue and gold. It's one bulb, in one church, and the doors are open.
    Half the street's walking by it.`),last:$=>say($,f($,'na-both')&&`One of the guards who's put his gun down is singing, under his breath, to keep his teeth from chattering.
    card!: Ah! There you are. How's the chest?`)});
 at(C,'ci-lungs',{last:$=>say($,any($,'rd-boats')&&`Out on the lake, through the round window, there's a string of small lights. There are about two hundred of them, and one of them's a bathtub.`,f($,'ev-true')&&`cass: Still frightened, sir?
@@ -73,7 +73,7 @@ at(C,'ci-lungs',{last:$=>say($,any($,'rd-boats')&&`Out on the lake, through the 
    caldis: He's leaking again.
    tomas: It's the oil.`,f($,'ev-juno')&&`juno: You asked what I'd say. If it was me that had to say it.
    juno: I'd say, whoever's got hold of it, we've all got to be able to get our hands on it. So. Let's go and get our hands on it.`)});
-at(C,'ci-last',{last:$=>say($,any($,'el-valve','el-come')&&`She's holding a very small brass screw, between finger and thumb.
+at(C,'ci-last',{last:$=>say($,any($,'el-valve','el-come')&&`Rosemary coughs. She's holding a very small brass screw, between finger and thumb.
    sub: These'd be yours, dear. There are nine of them. One off each.
    whit: Those are my… What do they do?
    sub: They let you come back up.`)});
@@ -182,7 +182,7 @@ O2.thing('terrace','airsign',18,6,'The rain bill, nailed to a post','om-ledger',
    A hundred and sixty-one.`));
 T.thing('skerry','airsign',13,8,'A slate, hung up by the pump','tn-houses',$=>tell($,`It's chalk. BIRK: ONE TANK SPARE. GUDRUN: HALF, AND A BLANKET. MAGNUS: NONE, SORRY. Then it goes on for a while, and right at the bottom, in different writing: MAGNUS, THERE'S ONE ON YOUR STEP. DON'T MAKE A FUSS.
    Nobody's signed that one.`));
-B.thing('door','airsign',17,11,'The Rule, cut into the stone','br-door',$=>tell($,`There used to be thirty rules. They've been chiseled off, one at a time, by a great many different hands, over two hundred years.
+B.thing('door','airsign',17,11,'The Rule, cut into the stone','br-door',$=>tell($,`There used to be thirty rules. You can see where they were. They've been chiseled off, one at a time, by a great many different hands, over two hundred years.
    There's a date by each gap. The last one that went was NO GOATS.
    There's one left. LET THEM IN.`));
 S3.thing('arrivals','airsign',14,10,'A chart of collar settings','a3-land',$=>tell($,`RESIDENTS: FIVE. VISITORS: THREE. PERSONS IN A QUEUE: TWO.

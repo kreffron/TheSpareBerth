@@ -57,7 +57,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      marisol: But I told my kids.
      Eddie's gone. He's left the ring, on top of the mailbox.`,{lean:'h2',set:'ps-told',like:['ledger',2]}],
     quiet:['"Walk with me, Eddie."',`eddie: Sure. Sure! I love a walk.
-     He gets the ring out before you've asked. He's got it wrapped up in a handkerchief, with a name on it.
+     You go round the corner. He gets the ring out before you've asked. He's got it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`,{lean:'w2',set:'ps-quiet',like:['neve',2]}]});
    await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd sooner that you heard it down there.`)}},
  {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`There are cards drying on a line, all the way down the wall, like very small washing.

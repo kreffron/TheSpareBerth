@@ -35,7 +35,7 @@ export const WAY=[
      Nobody says anything. Then a different voice comes on, and it's about sixteen.
      hats: The mine shut. They gave us the boats instead of the wages.
      Neve puts in a ham. When you look back, they've moved two of the boats out of the way, and they're waving with the hats.`,{lean:'m2',like:['neve',3],set:'way-ham'}]});
-  if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`They're very decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
+  if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`You end up paying. They're very decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
  // ---------- the lights go ----------
  ['dark',()=>true,async $=>{await tell($,`It isn't a bang. It's a sort of sigh. The lights go down to nothing, and then there isn't a hum anymore.
    tomas!: Nobody move. It's all right. It's the main relay. It's *only* the main relay.
@@ -53,7 +53,7 @@ export const WAY=[
   await choose($,'There are nine bowls. They\'re all clean. They\'re in a stack, by size.',{words:['Say something for him. Out loud.',`You haven't got a book. You say what you can remember of it. ${aboard($,'moru')?'Moru knows the rest. She\'s got it in a language that he might have had. ':'Tomas knows some of the rest, and it turns out that Juno does, too. '}You say his name. You say "and the other eight", because he'd want you to.
      You leave a light in the window.`,{lean:'m2',like:['moru',2],set:'way-words'}],
    home:['"He\'s been out here long enough. Bring him in."',`He rides in the hold. Somebody puts the bowls in with him, and Juno goes back, and takes one out again, and puts it on your own shelf, with the others.
-     There's a chapel at the next port. She asks what he did.`,{lean:'d2',like:['cass',2],set:'way-home'}],
+     There's a chapel at the next port. The sister there writes his name in a book. She asks what he did.`,{lean:'d2',like:['cass',2],set:'way-home'}],
    log:['"Write it all down. Somebody\'ll have been wondering."',`It takes Neve all night. She does all hundred and sixty days. Mostly they're about soup.
      You post it at the next port, with a hundred years' worth of stamps. It says, TO ANYBODY CALLED SANDOVAL.`,{lean:'h1',like:['neve',2],set:'way-log'}]})}],
  // ---------- have you got a captain? ----------
@@ -76,7 +76,7 @@ export const WAY=[
  // ---------- everybody’s going the other way ----------
  ['convoy',()=>true,async $=>{await tell($,`There's something across the lane, and it goes on for as far as you can see. It's barges. There are sixty of them, nose to tail, and there isn't a light on any of them.
    neve!: Who *are* they?
-   One of them waves, and then they've all seen you, and it goes all the way down the line.
+   There are children in the windows. One of them waves, and then they've all seen you, and it goes all the way down the line.
    barge: Sorry, *Spare Berth!* We'll be about nine hours! Mind the end one, it hasn't got any brakes!`);
   await choose($,'They can\'t see where they\'re going. They\'re doing it by shouting.',{lamp:['Put every lamp you\'ve got on, and stand in the turning.',`You hang there for nine hours, with every lamp on. They come up out of the dark, one after another. They go round you, and they each ring a bell.
      There's a man on the last barge, with a very small baby, and he's holding it up so that it can see.`,{lean:'m2',like:['juno',2],set:'way-lamp'}],

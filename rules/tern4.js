@@ -138,7 +138,7 @@ T.side('band2','The Slow One',['co-done'],[
  {f:'bd-3',at:['thing',10,3,'The Skerry Band, plus one'],who:[['cass',10,2,0],['gudrun',12,2,0],['birk',8,2,0],['una',9,8,3]],text:'Cass played the slow one, all the way to the end. There\'s a sharp in it. He got it.'.replace(/'/g,'’'),run:async $=>{await tell($,`It's a full house. Everyone's brought a chair.
    It isn't good. The drum's late, and the half of a tuba is only half. And there's a clarinet, going along over the top of it, carefully.
    And there's a gap. He doesn't play over it. He just waits, with his eyes shut, counting, for sixteen bars.`);
-   await tell($,crew($,'neve')?`Neve's at the back, by the door. She's counting too. She's not counting bars.`:'',`He gets it.
+   await tell($,crew($,'neve')?`Neve's at the back, by the door. She's counting too. She's not counting bars.`:'',`And there's a sharp. He gets it.
    He opens his eyes. He hadn't expected to find anybody.
    una: Well, I thought that was awful. Do it again.`);$.like('cass',3);$.perk('rests')}}]);
 // ---------- bonds ----------

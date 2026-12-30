@@ -74,7 +74,7 @@ export async function tellAll($){await $.say([['marrable','You’re back. You sa
 // By now they’ve heard about you, all the way out here. Whatever it is that they’ve heard, you can use it.
 const CALLED={
   m:['Known for mercy','“You know what I do with people who put their guns down. I let them go home.”',[['k1','…That’s what they’re saying. They’re saying that one of them got a blanket.'],['','It’s a very small thing to turn on. It turns.']]],
-  s:['Known for being strict','“I’m going to count to three. I’ve never had to say two.”',[['','“One,” you say. It’s nine jerrycans, all going down at once.'],['k1','I didn’t want to. I want you to know I didn’t want to.']]],
+  s:['Known for being strict','“I’m going to count to three. I’ve never had to say two.”',[['','“One,” you say. There’s a noise like a lot of saucepans. It’s nine jerrycans, all going down at once.'],['k1','I didn’t want to. I want you to know I didn’t want to.']]],
   h:['Known for honesty','“There’s room at Halfway. I’ve been told that I don’t say things unless they’re so.”',[['k1','That’s what they said about you. They said, that’s the one who’ll tell you when you’re dying.'],['','He looks as if he’d been waiting for somebody he could believe.']]],
   w:['Known for being shrewd','“Before you go to any trouble, that’s the wrong pump. That one’s soup.”',[['quill','It most certainly is not! It’s — oh. Oh! Yes. Yes, it’s soup. Gallons. Very thick.'],['','Somebody laughs, and it goes round, and it’s very hard to rob anybody after that.']]],
   p:['Known for putting people first','“Which of you has got kids aboard? Show me. I’ll start with those.”',[['','Then they’ve all got their hands up.'],['k1','Two. They’re two and four. They’re in the lettuce.']]],

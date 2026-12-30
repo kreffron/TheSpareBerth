@@ -86,7 +86,7 @@ S3.side('ballad5','The Ballad of the Spare Berth, on the Mile',['a3-powers'],[{f
    fitch: They'll give me a room. It's got a window. If I don't, there's a form.
    The two men in gray are looking at a shop.`);
   await choose($,'It\'s ten to six. There are people coming out to listen.',{wrong:['"Sing it. Get the words wrong."',`He's never sung so beautifully. "*Hooray, hooray,*" he sings, "*there is no* air *today*."
-     The whole street's got it by the second chorus. They've not been told what to do about a chorus.`,{lean:'w2',like:['neve',1]}],
+     The whole street's got it by the second chorus. The men in gray are clapping along. They've not been told what to do about a chorus.`,{lean:'w2',like:['neve',1]}],
    no:['"Tell them no. I\'ll be standing here."',`"No, thank you," says Fitch. His voice cracks in the middle. He says it again, and it doesn't.
      The men look at him. They look at you. One of them starts to write it down, and then he's looking at his pencil as if he couldn't think what it was for.`,{lean:'d2',like:['juno',1]}],
    true:['"Sing them yours."',`fitch: It isn't finished.

@@ -7,7 +7,7 @@ B.cast({toll:['A toll buoy',null],proctor:['A proctor from Secunda','proctor'],m
 const after=(flag,...c)=>{const i=B.story.findIndex(q=>q.f===flag);B.story.splice(i+1,0,...c)};
 after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty boats out in it. Colm wants anybody who can row.',parts:[
  {f:'fg-horn',at:['stair',8,10,'The foghorn, which has got a bird in it'],who:[['colm',7,10,1.2]],run:async $=>{await tell($,`colm: It's nesting. She's got five. I can't sound it, I'd deafen the lot of them.
-    You can't see the end of your own arm. They're all calling out, and they're all in different places.`);await choose($,'A foghorn\'s only a big noise. There are other big noises.',{moru:['Run up the Stair. "Moru! Laugh!"',`moru!: At what?
+    You can't see the end of your own arm. You can hear people, though. They're all calling out, and they're all in different places.`);await choose($,'A foghorn\'s only a big noise. There are other big noises.',{moru:['Run up the Stair. "Moru! Laugh!"',`moru!: At what?
       It rolls out over the water. And then, one by one, all the little voices start coming from the same direction.`,{set:'fg-loud',like:['moru',2]}],
      clar:['"Cass. Play the slow one."',`He's got it with him. He's always got it with him, now.
       It's a sad, careful, wobbly sort of a noise, and it goes on and on. Somebody out there starts to cry.`,{if:crew($,'cass'),set:'fg-loud',like:['cass',2]}],
@@ -85,7 +85,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
    ros: It'll come back. I steer with the right.`:`The boy with the boot's asleep on top of it. The hand's pink.
    ros: I can smell the tea. I didn't know I couldn't.`);$.set(late?'br-hand':'br-pink');
   await choose($,'There\'s one filter over.',{keep:['Leave it with her.',`She writes the date on it.`,{like:['moru',1]}],
-    row:['"Who\'s at the end of the row?"',`It's an old man who's been telling everybody that he's fine. He's asleep before you've got the last screw in.
+    row:['"Who\'s at the end of the row?"',`It's an old man who's been telling everybody that he's fine. You fix it up over his head. He's asleep before you've got the last screw in.
       ros: That's the pilot. He's landing us tonight.
       juno: …Oh, good.`,{like:['juno',1]}]});if(late)await tell($,`ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know it was eleven hours.`)}});
 after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.',need:4,parts:[
@@ -97,7 +97,7 @@ after('br-cause',{f:'br-beds',goal:'Three hundred and twelve people are standing
     He's got a puddle.`);await choose($,'There were three hundred and twelve. You counted. They\'ve all come in.',{find:['Take his hand. Go and look.',`It's the ninth ward that you try. There's a man sitting up in bed, with one bare foot, shouting for somebody to let him up.
       kidb: You left this.
       You go and look at a cupboard. It's a very good cupboard.`,{like:['moru',3]}],boot:['"Shall we make the boot dry, while we wait?"',`You stuff it with newspaper. You're on the second hole when somebody behind you says, "That's mine, that is," and it's a big, hoarse, astonished sort of a voice.`,{like:['juno',2]}]})}},
- {f:'bd-goat',at:['door',21,13,'A goat, and four people arguing about it'],run:async $=>tell($,`It's come a mile through the sea on Mr. Abernathy. It doesn't see why it should have to stop now.
+ {f:'bd-goat',at:['door',21,13,'A goat, and four people arguing about it'],run:async $=>tell($,`The goat's come a mile through the sea on Mr. Abernathy. It doesn't see why it should have to stop now.
     "It's a hospital," says somebody. "It's a guest," says somebody else.
     It goes up the steps, and past everybody, and down the middle of the Long Ward. It gets into the one by the window.`)},
  {f:'bd-cell',at:['cells',22,10,'Saint Kevin\'s, with a light in it'],who:[['mirela',23,10,-1.4]],run:async $=>tell($,`mirela: We can move up. There's four of us. There's room for six, if two of them are thin.

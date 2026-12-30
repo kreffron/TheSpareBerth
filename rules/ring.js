@@ -80,7 +80,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      anselm: There are Dray men in this queue, and there are Landfall. They have the same cough. If one of them were to take the bowl from another, then I should have something to say about it, and I should say it quite loudly. But I should still fill it up.`,{like:['moru',1]}]});$.rest(true)}},
 // ---------- three: Thursday ----------
 {f:'a3-mile',at:['long',14,7,'It\'s Thursday. There\'s a riot.'],who:[['guardr',17,6,-1.5],['queue',12,8,1.5],['queue2',12,6,1.5]],goal:'Go up the Long Mile. It\'s Thursday, so there\'s a riot.',run:async $=>{
-  await tell($,`It's the longest street in the Hyades. It goes up, in front of you, and it keeps on going up, until it's over your head. They're shut.
+  await tell($,`It's the longest street in the Hyades. It goes up, in front of you, and it keeps on going up, until it's over your head. There are shops all the way along. They're shut.
    Two thousand people are on one side of it, and thirty guards are on the other. They've all got the same gray look, round the mouth.
    slade: *This is Secretary Slade, for the Resident. The assembly is unlawful. The ration is sufficient. Please disperse, and breathe normally.*
    neve: Breathe normally?`);
@@ -192,14 +192,14 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    wilf: Um. *Spare Berth*? There's some people here who say they know you?`)}},
 {f:'a3-d1',at:['spine',8,6,'The first bulkhead'],goal:'Go down the staff hatch, into the spine. Somebody\'s on the other side of the first door.',run:async $=>{
   const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's eight feet high, and a foot thick. The wheel doesn't turn from this side.`);
-  if(ok){await tell($,`There's a face in it. It's got a white cap on.
+  if(ok){await tell($,`There's a little round window, and there's a face in it. It's got a white cap on.
     halb: You took your time, Captain.
     The *Perpetua*'s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. Somebody's playing the piano.`);$.set('d1-open');$.pay(80)}
-  else{await tell($,`There's a face in it. It's got a white cap on. It isn't smiling.
+  else{await tell($,`There's a little round window, and there's a face in it. It's got a white cap on. It isn't smiling.
     halb: You told my passengers that it was a small adjustment. They found out, in the end. They always do.
     halb: I'm sorry, Captain. They took a vote. It's the first that they've ever had. They'd like you to try the other door.
     There isn't another door.`);
-    await choose($,'Neve\'s looking at the hinges.',{cut:['Cut it.','',{skill:'engineering',dc:21,win:`It takes the torch, and the spare torch. It falls in with a noise like the end of the world. They've left a tray. It's got fourteen glasses of water on it.`,lose:`When it does go, there's something on the other side that had been waiting for it.`}],
+    await choose($,'Neve\'s looking at the hinges.',{cut:['Cut it.','',{skill:'engineering',dc:21,win:`It takes the torch, and the spare torch. It falls in with a noise like the end of the world. There's nobody there. They've left a tray. It's got fourteen glasses of water on it.`,lose:`When it does go, there's something on the other side that had been waiting for it.`}],
      sorry:['Put your hand on the window. "You\'re right. I should have told them."',`She doesn't say anything. She looks at your hand.
      Then, slowly, the wheel goes round.
      halb: There. Was that so hard?`,{set:'d1-open',like:['cass',2]}]})}
