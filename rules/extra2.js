@@ -4,7 +4,7 @@ import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const O2=new World('forest',$=>f($,'om')&&port($.S)==='om');
-O2.cast({invoice:['Invoice, an audit machine','invoice'],tully:['Tully Bright, of the top wall','walk5'],perrin:['Perrin Bright, of the bottom wall','walk4'],gosse:['Old Gosse','gosse'],lindy:['Lindy, whose rabbit it was','imani'],vera:['Vera Sands','vera'],eel:['Unit Three',null],kidh:['A child, in a cupboard',null]});
+O2.cast({invoice:['Invoice, an audit machine','invoice'],tully:['Tully Bright, of the top wall','walk5'],perrin:['Perrin Bright, of the bottom wall','walk4'],gosse:['Old Gosse','gosse'],lindy:['Lindy, whose rabbit it was','lindy'],vera:['Vera Sands','vera'],eel:['Unit Three',null],kidh:['A child, in a cupboard',null]});
 // ---------- the auditor ----------
 O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
  {f:'au-1',at:['rain',11,5,'A machine, waiting, with a form'],who:[['invoice',12,5,-1.4]],text:'Meliora has sent another audit machine to collect Ledger. She\'s newer, and she\'s polite, and she\'s got a form with his serial number on it.',run:async $=>{await tell($,`She's got good posture. She's standing exactly in the middle of the carpet, and she's been there since six.

@@ -179,7 +179,7 @@ T.side('back11','The Twelfth Chair',again('tn'),[
    una: Well, don't let the warm out! How many are you?`);
   await choose($,'They\'re looking at you. No. They\'re looking past you, at whoever\'s laid the table.',{eleven:['"Eleven. And one who never left."',`Nobody cheers. They come in, one after another, and every one of them stops, on the way past, and touches the back of the twelfth chair.`,{like:['cass',3],lean:'d2'}],late:['"They\'re late."',`una: They're *very* late. There's pudding.
      There's a roar. It takes about ten minutes to get everybody sat down.`,{like:['cass',2],lean:'m1'}]});$.pay(140);$.like('cass',1)}}]);
-B.cast({fintan:['Brother Fintan','fintan'],ita:['Mother Ita','ita'],danny9:['A boy from the Second Wind','kidc'],pilar:['Pilar','pilar']});
+B.cast({fintan:['Brother Fintan','fintan'],ita:['Mother Ita','ita'],danny9:['A boy from the Second Wind','teo'],pilar:['Pilar','pilar']});
 B.side('planks','What to Do with a Door',again('br'),[
  {f:'pk-1',at:['door',9,12,'The Door, lying down'],who:[['fintan',9,11,.2],['ita',11,12,-1.3]],text:'The Door\'s been lying on its side in the grass since Moru took it off. It\'s two hundred years old. Everybody has an idea about it.',run:async $=>{await tell($,`fintan: It's good oak. It's from E-Earth. It'd make a t-table.
    ita: It'd make a table, and a bench, and a lid for the well. I've had forty-one suggestions. Somebody wants it for a *raft*.

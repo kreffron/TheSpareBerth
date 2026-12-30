@@ -16,7 +16,7 @@ const CUT={
   knit:()=>[[0x9a3a34,1,at(dome(1.12),0,-.04,0,0,0,[1,.98,1.06])],[0xe8dcc4,1,at(cyl(1.15,1.15,.3,28,true),0,.04,0,0,0,[1,1,1.05])],[0xe8dcc4,1,at(new T.IcosahedronGeometry(.27,1),0,1.14,0)]]};
 // a straw hat, and enough net to keep the bees out
 CUT.veil=()=>[[0xd8b878,1,at(dome(1.06),0,.02,0,0,0,[1,.7,1.06])],[0xd8b878,1,at(cyl(1.75,1.85,.06,32),0,.03,0)],[0x2a2824,1,at(cyl(1.72,1.5,1.9,32,true),0,-.92,.05),.34],[0x6a4a2c,.9,at(cyl(1.08,1.1,.14),0,.12,0,0,0,[1,1,1.05])]];
-export const HAT={ibra:'veil',card:'skull',tib:'visor',gage:'peaked',motor:'peaked',kidc:'base',ump:'base',donal:'flat',sten:'knit',nils:'knit',lund2:'knit'};
+export const HAT={ibra:'veil',card:'skull',tib:'visor',gage:'peaked',motor:'peaked',kidc:'base',ump:'base',donal:'flat',sten:'knit',lund2:'knit'};
 const cache=new Map();
 export function wear(body,kind,sit=.42){let mesh=null;body.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o});if(!mesh)return;const i=mesh.skeleton.bones.findIndex(b=>b.name==='Head');if(i<0)return;let h;try{h=headOf(mesh)}catch{return}if(!(h.h.y>0))return;
   const parts=cache.get(kind)||cache.set(kind,CUT[kind]().map(([c,r,g,a])=>[g,new T.MeshStandardMaterial({color:c,roughness:r,side:T.DoubleSide,...(a?{transparent:true,opacity:a,depthWrite:false}:{})})])).get(kind),g=new T.Group();for(const[a,m]of parts){const q=new T.Mesh(a,m);q.castShadow=true;q.userData.keep=true;g.add(q)}

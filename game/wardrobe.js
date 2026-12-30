@@ -4,7 +4,7 @@ const SKIN=[0,0xfff2ea,0xf6dccb,0xe4c2a6,0xc8a080,0xa8805f,0x8a6750,0x70503f],IN
 const P=(sex,build,skin,hair,dye,wear,o={})=>({sex,build,...(/child|small/.test(build)?{body:'f'}:{}),skin:SKIN[skin],hair,dye:INK[dye],wear:wear.split(' ').map(w=>{const[g,c,p]=w.split(':');return[g,parseInt(c,16),p||'plain']}),...o});
 const old={fat:.35,head:1.07},stout={fat:.75},slim={sw:.8,th:.74};
 // Too small to be robbed
-export const small=k=>/child|small/.test((NAMED[k]||CROWD?.[k]||{}).build||'')||/^(wick|orla|cuddy|pip|tykk|tikk)$/.test(k||'');
+export const small=k=>/child|small/.test((NAMED[k]||CROWD?.[k]||{}).build||'')||/^(wick|orla|cuddy|pip|tykk|tikk|tilde|lindy)$/.test(k||'');
 export const NAMED={
  // ---- children
  imani:P('f','child',6,'buns','black','tee:e0a030:stripe trousers:5a6a8a shoes:a83a30',{size:1.0}),
