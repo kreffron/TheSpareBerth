@@ -1,6 +1,6 @@
 // Chicago’s streets, put together from the Downtown City MegaKit (Quaternius, CC0): each block is a shop front,
 // a stack of windows with some of the lamps lit, and a cornice.
-import * as T from 'three';
+import * as T from 'three';import {bake} from './thrift.js';
 const FACE=[[0,1,0],[1,0,Math.PI/2],[0,-1,Math.PI],[-1,0,-Math.PI/2]],CHUNK=24;
 // [wide window (two bays), narrow window (one bay), shop window, door frame, door, cornice]
 const KIND=[
@@ -33,7 +33,11 @@ export function blocks(p,{lib,stage,TS,W,H,wall,hash,melt,sign,skip}){const kit=
         put(s[5],x,(rise+1)*3,z,r,w/2)}
       if(bays>1&&!skip?.(cx,cz)){const[x,z]=spot(0);signs.push([SIGN[nth%SIGN.length],HUE[nth%HUE.length],x+Math.sin(r)*.3,z+Math.cos(r)*.3,r,Math.min(len*.62,3.4)]);nth++}a+=n}
     u=e}});
-  for(const k in by){const l=by[k],o=kit.getObjectByName(k.split('|')[0]);if(!o)throw new Error('No city piece called '+k);o.updateWorldMatrix(true,true);const inv=o.matrixWorld.clone().invert();o.traverse(c=>{if(!c.isMesh)return;const im=new T.InstancedMesh(c.geometry,M[c.material.name],l.length),lit=/FakeInterior/.test(c.material.name),rel=inv.clone().multiply(c.matrixWorld);l.forEach(([mm,lamp],i)=>{im.setMatrixAt(i,q.multiplyMatrices(mm,rel));if(lit)im.setColorAt(i,lamp||DARK[0])});im.computeBoundingSphere();im.receiveShadow=true;im.castShadow=false;stage.add(im)})}
+  // One street front is one piece for each material. Only the lit rooms behind the windows are still laid one by one, because each has its own lamp
+  const block=new Map();for(const k in by){const l=by[k],[n,...cell]=k.split('|'),o=kit.getObjectByName(n);if(!o)throw new Error('No city piece called '+k);o.updateWorldMatrix(true,true);const inv=o.matrixWorld.clone().invert();o.traverse(c=>{if(!c.isMesh)return;const lit=/FakeInterior/.test(c.material.name),rel=inv.clone().multiply(c.matrixWorld);
+    if(!lit){const key=cell.join('|')+'|'+c.material.name;(block.get(key)||block.set(key,{m:M[c.material.name],l:[]}).get(key)).l.push(...l.map(([mm])=>({geometry:c.geometry,matrix:mm.clone().multiply(rel)})));return}
+    const im=new T.InstancedMesh(c.geometry,M[c.material.name],l.length);l.forEach(([mm,lamp],i)=>{im.setMatrixAt(i,q.multiplyMatrices(mm,rel));im.setColorAt(i,lamp||DARK[0])});im.computeBoundingSphere();im.receiveShadow=true;im.castShadow=false;stage.add(im)})}
+  for(const{m,l}of block.values()){const o=new T.Mesh(bake(l),m);o.userData.own=true;o.receiveShadow=true;stage.add(o)}
   // a dim hallway behind each door, so that nobody sees through the building
   {const im=new T.InstancedMesh(new T.PlaneGeometry(1,3),new T.MeshBasicMaterial({color:0x3a2a1a}),back.length);im.userData.own=true;back.forEach(([x,z,r,w],i)=>im.setMatrixAt(i,q.clone().compose(new T.Vector3(x,1.5,z),Q.setFromAxisAngle(up,r),new T.Vector3(w,1,1))));im.computeBoundingSphere();stage.add(im)}
   for(const[t,bg,x,z,r,w]of signs){const o=sign(t,bg,w);o.position.set(x,2.75,z);o.rotation.y=r;stage.add(o)}}

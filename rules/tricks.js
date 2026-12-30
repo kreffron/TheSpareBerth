@@ -42,6 +42,9 @@ export function vary(foes,level,r){if(level<3)return foes;const n={},cap={pylon:
 export const turnout=(arms=[],fit={})=>arms.reduce((t,id)=>{const w=WEAPONS[id]||ARMOR[id];return t+(w?Math.max(1,w.plus||0):WEAR[id.slice(2)]?WEAR[id.slice(2)][3]+1:0)},0)+Object.values(fit).filter(Boolean).reduce((t,m)=>t+(/2$/.test(m)?2:1),0);
 // Word gets round. What you’ve found still helps a great deal, but they turn up a bit better dressed as well.
 export function match(list,n,k=1){n*=k;if(n<2)return;for(const u of list){u.hp=u.hpMax=Math.round(u.hpMax*(1+.014*n));const a=Math.round(n/16),d=Math.round(n/6.5);for(const w of u.weapons){w.atk+=a;w.bonus+=d}if(u.saves)for(const s in u.saves)u.saves[s]+=Math.round(n/18);if(n>14)u.ac+=Math.round(n/24)}}
+// They learn as well. You go on getting better than they do, but not so much better that it stops mattering whether they’re behind something.
+const WARY=[0,0,0,0,.5,1.5,1.5,1.5,1.5,2,2,2.5,2.5,3,3,3,3,3.5,3.5,3.5,3.5];
+export function wary(list,level,r=()=>.5){const w=WARY[Math.min(20,level)];for(const u of list){if(u.wary)continue;u.wary=1;u.ac+=Math.floor(w)+(r()<w%1?1:0);u.hp=u.hpMax=Math.max(1,Math.round(u.hpMax*(1-w*.028)))}}
 const say=(s,t,o)=>s.on&&s.on({t,...o});
 export const inDanger=(s,x,y,u)=>s.danger?.some(d=>d.side!==u.side&&d.tiles.some(t=>t.x===x&&t.y===y));
 const square=(s,c,r)=>{const o=[];for(let y=c.y-r;y<=c.y+r;y++)for(let x=c.x-r;x<=c.x+r;x++)if(E.open(E.at(s,x,y)))o.push({x,y});return o};

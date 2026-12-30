@@ -20,7 +20,7 @@ varying vec3 vRp,vRn;uniform sampler2D uRk,uMs;vec3 tri(sampler2D t,vec3 p,vec3 
 {vec3 n=normalize(vRn),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;vec3 a=tri(uRk,vRp*${scale.toFixed(3)},w),b=tri(uRk,vRp*${(scale*.27).toFixed(3)}+.4,w);float l=dot(a,vec3(.33)),k=dot(b,vec3(.33));vec3 g=tri(uMs,vRp*.8,w);
 rkM=smoothstep(${(.62-moss*.5).toFixed(3)},${(.95-moss*.35).toFixed(3)},n.y+(k-.4)*1.1+(l-.4)*.5);rkH=l*(1.-rkM*.6)+rkM*dot(g,vec3(.33))*.8;vec3 rock=diffuseColor.rgb*(.2+l*1.5)*(.5+k*1.1);rock*=.72+.28*smoothstep(-.6,.5,n.y);diffuseColor.rgb=mix(rock,g*vec3(.72,1.02,.5)*1.15,rkM);}`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec2 dh=vec2(dFdx(rkH),dFdy(rkH))*.12;normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}`)};
+{vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);vec2 dh=vec2(dFdx(rkH),dFdy(rkH));dh*=.12/(1.+(abs(dh.x)+abs(dh.y))*11.);normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}`)};
   m.customProgramCacheKey=()=>'crag'+moss+scale+(was?was.toString().length:0);m.flatShading=false;return m}
 // A boulder: a ball with pieces struck off it, then weathered
 export function boulder(k,sy=1){let s=k*7919+13;const R=()=>(s=(s*16807)%2147483647)/2147483647,P=Array.from({length:11},()=>{const a=R()*6.283,y=R()*2-1,c=Math.sqrt(1-y*y);return[Math.cos(a)*c,y,Math.sin(a)*c,.6+R()*.3]}),O=[R()*9,R()*9,R()*9];

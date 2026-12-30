@@ -19,5 +19,12 @@ export function build(p,{stage,above,TS,W,H,skin}){const roofed=p.style==='mine'
   const x0=-(W/2+PAD+.5)*TS,z0=-(H/2+PAD+.5)*TS,nx=Math.ceil(-2*x0/CELL),nz=Math.ceil(-2*z0/CELL),band=(BAND[p.id]||BAND.mine).map(c=>new T.Color(c));
   const mat=skin||craggy(new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,side:T.DoubleSide}),{moss:-2,scale:.2});
   const make=(g,to)=>{const q=g.attributes.position,c=new Float32Array(q.count*3),a=new T.Color();for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),h=(y+Math.sin(x*.35+o)*.4+Math.sin(z*.3)*.4+Math.sin(x*2+z*1.7)*.08)*1.5+20,k=Math.floor(h),t=step(h-k,.7,1);a.copy(band[(k*3+(k>>2))%4]).lerp(band[((k+1)*3+((k+1)>>2))%4],t);c.set([a.r,a.g,a.b],i*3)}g.setAttribute('color',new T.BufferAttribute(c,3));const m=new T.Mesh(g,mat);m.userData.own=true;m.castShadow=to===stage;m.receiveShadow=true;m.frustumCulled=false;to.add(m);return m};
-  make(nets((x,y,z)=>Math.min(f(x,y,z),(CUT-y)*3),x0,-.5,z0,nx,Math.ceil((CUT+1)/CELL),nz),stage);
+  const low=make(nets((x,y,z)=>Math.min(f(x,y,z),(CUT-y)*3),x0,-.5,z0,nx,Math.ceil((CUT+1)/CELL),nz),stage);stage.userData.rock=sinks(low,{TS,W,H,CUT});
   make(nets(f,x0,CUT-.4,z0,nx,Math.ceil((TOP-CUT+.8)/CELL),nz),above)}
+
+// In a fight, rock that would stand between you and somebody sinks to knee height. want: one number a tile, 1 to sink it.
+const KNEE=.5;
+function sinks(m,{TS,W,H,CUT}){const g=m.geometry,P=g.attributes.position,N=g.attributes.normal,y0=new Float32Array(P.count),n0=N.array.slice(),at=new Int32Array(P.count*4),wt=new Float32Array(P.count*4),now=new Float32Array(W*H);let to=now.slice(),busy=false;
+  for(let i=0;i<P.count;i++){y0[i]=P.getY(i);const x=Math.max(0,Math.min(W-1.001,P.getX(i)/TS+W/2-.5)),z=Math.max(0,Math.min(H-1.001,P.getZ(i)/TS+H/2-.5)),a=Math.floor(x),b=Math.floor(z),u=x-a,v=z-b;at.set([b*W+a,b*W+a+1,(b+1)*W+a,(b+1)*W+a+1],i*4);wt.set([(1-u)*(1-v),u*(1-v),(1-u)*v,u*v],i*4)}
+  return{mesh:m,want(f){to=f;busy=true},step(e){if(!busy)return;busy=false;for(let i=0;i<now.length;i++){const d=to[i]-now[i];if(Math.abs(d)>.01){now[i]+=d*e;busy=true}else now[i]=to[i]}
+    const A=P.array,B=N.array;for(let i=0;i<P.count;i++){const j=i*4,k=now[at[j]]*wt[j]+now[at[j+1]]*wt[j+1]+now[at[j+2]]*wt[j+2]+now[at[j+3]]*wt[j+3],s=k>.75?1:k<.25?0:(k-.25)*2,h=CUT+.3-(CUT+.3-KNEE)*s,y=y0[i],q=i*3,c=y>h;A[q+1]=c?h+(y-h)*.06:y;const f=c?Math.min(1,(y-h)*3):0;B[q]=n0[q]*(1-f);B[q+1]=n0[q+1]*(1-f)+f;B[q+2]=n0[q+2]*(1-f)}P.needsUpdate=N.needsUpdate=true}}}
