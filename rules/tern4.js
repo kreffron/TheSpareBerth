@@ -74,7 +74,7 @@ T.side('bear','The Bear',['tn-houses'],[
       bear: OH. GOOD.`,lose:`bear: THAT. IS. LAST CENTURY'S. SIGN. OFF.`,won:'be-kind'}],
      fight:['Get round it, and get the box.','']});
    if(!f($,'be-kind'))await battle($,[['walker',22,12,'The Bear'],['drone',18,15,'Survey Drone 1'],['drone',25,10,'Survey Drone 2'],['stalker',24,15,'Ice Corer']],{scale:.62,way:{q:"It’s stood up. It’s a survey machine, and it’s wearing most of a bear.",text:"Lie down. Bears like it when you lie down.",skill:"survival",dc:17,win:"It sniffs you, with something that isn't a nose. It sits down next to you. It seems to have been wanting the company.",lose:"This one's read a different book."}},`It's drawn a line in the snow with one foot, and you're on the other side of it. It's given you your hat back.`);
-   await tell($,`"SEED POTATOES. DO NOT EAT. (THIS MEANS YOU, OLAF.)"
+   await tell($,`"SEED POTATOES. 2806."
     ledger: They have been frozen for forty-one years. About a third of them are only asleep.`);$.set('tn-potatoes');$.loot('polecoat')}},
  {f:'be-3',at:['skerry',4,14,'Nils, on guard'],who:[['nils',5,14,-1.5]],text:'Nils didn\'t catch a bear. He\'s got forty-one rows of potatoes instead, and he\'s counting them.'.replace(/'/g,'’'),run:async $=>{await tell($,`nils: Did you get it?
    You give him the box.

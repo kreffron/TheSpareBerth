@@ -7,7 +7,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[['kidr',15,8,-1],['kidr2',12,8,1],['larka',22,8,-1.5],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],goal:'You\'ve come up in a field. There\'s grass. There\'s a girl, on a pony.',run:async $=>{
   if(aboard($,'neve'))await must($,'neve','Neve\'s come up beside you. She\'s stopped with one foot still on the ladder.');
   await tell($,`The far side of the ring goes over the top of it like a bridge. It's the most beautiful place you've seen in a year.
-   There are thirty children. They've all got red hair.
+   Thirty children, and they've all got red hair.
    neve: Oh.
    kidr: You're not staff.
    kidr2: Name, please? And which number are you?
@@ -36,13 +36,13 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    The gate at the end of the field has been locked for twenty years. She gives it a kick.`);$.pay(80)}},
 {f:'a3-lanes',id:'tank2',at:['lanes',13,8,'A model of everywhere'],who:[['wilf',17,6,-1.2]],goal:'Go through the gate, into the Lane Hall. That\'s where all of the power\'s going.',run:async $=>{
   await tell($,`The room's round, and as big as a cathedral. And in the middle of it, turning, there's everywhere.
-   There are wires of light, going from one to the next. There ought to be forty-one. You can count nineteen.
+   Wires of light go from one to the next. There ought to be forty-one. You can count nineteen.
    While you're looking, one of them goes out.
    wilf: You came! I'm Wilf! I brought you some tea. It's cold. It was hot when I set off.`);
   await tell($,`tomas: It isn't us. I thought she was closing them. It's all coming from the other end.
    ledger: Earth is closing the lanes. We knew this. It was on page one.
    tomas: Look where the power's going. It's all of it, it's the whole city, it's going down one wire. She's holding one of them open.
-   There's one wire that's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that's been cut in the wall.
+   One wire's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that's been cut in the wall.
    cass: That's the road to Earth, sir.`);
   await choose($,'It\'s shaking. It\'s like a rope with something very heavy on the end of it.',{why:['"She\'s starving a city to keep a door open?"',`ilune!: That's Maren. She never did do things by halves.
      ilune!: And she won't have told anyone. She'll have thought it'd frighten them.`,{set:'la-why',like:['caldis',2]}],
@@ -60,7 +60,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
 {f:'a3-door',id:'mat',at:['residence',5,7,'A mat, a bell, and eleven weeks of milk'],goal:'There\'s a plain little door, at the back of the Lane Hall. Ring the bell.',run:async $=>{
   if(aboard($,'caldis'))await must($,'caldis','Caldis has straightened his cuffs. He\'s written to her every week for a year. He\'s never seen her kitchen.');
   await tell($,`You'd thought it would be grand. It's a hall, with a bicycle in it.
-   There are cups on the stairs, and on the piano. Every one of them's got an inch of cold tea in it.
+   Cups on the stairs, and on the piano, each with an inch of cold tea in it.
    maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
   await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. She's about seventy. She's got a good suit on, and no shoes.
    maren: You'll be the courier. You're very late.
@@ -107,7 +107,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await choose($,'Ledger folds it, along the old crease. It\'s a small kitchen, and all that you can hear is the tap.',{again:['"Read me the last bit again."',`ledger!: "We're where we always were. We're on the lake. We'll keep a light on."
      He doesn't need to look at it.`],when:['"How old is it?"',`maren: Eleven weeks. It came with the ordinary post. It was underneath a seed catalog.`],quiet:['Don\'t say anything.',`Under the table, somebody\'s hand has found somebody else\'s.`]});
   await tell($,`Una gets up, and turns the tap off.
-   juno!: They were dying. They were dying, and they said it was the weather.
+   juno!: They were dying, and they said it was the weather.
    neve!: They could've asked. Why didn't they just —
    tomas!: You don't, though. You think you'll get it fixed first, and then you'll mention it. I've done it with a boiler.
    neve!: It's a planet, Tomas.
@@ -169,10 +169,10 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    *Ting.*
    It goes quiet all the way up to the roof.`);
   await tell($,`maren: My name's Maren. I'm the Resident. I've been on the floor.
-   There's a sort of laugh.
+   They laugh, sort of.
    maren: I had a letter, and I hid it, because I thought you'd be frightened. I'm going to read it now. And then I'm going to sit down, and I don't think I shall get up again. Not in that chair.`);
   await tell($,`Three thousand people have all noticed they're breathing.
-   voll: So they cut us loose. They cut us loose! Then we're free! There's nothing to hold us!
+   voll: They cut us loose! Then we're free! There's nothing to hold us!
    drayman: There's nothing to feed you, either. One charter. One price. I can have the lights on by Monday.
    vane: There's a flag. It could again, if it told the truth. I'd carry it.
    una: Or we could just do it ourselves. Nineteen worlds, and a room. And a kettle.
@@ -209,7 +209,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   if(w)await tell($,`He hasn't come by himself. Voll's next to him, with twenty of Landfall, and a cutting torch. He's crying.
    voll: You voted for them! They let Corrigan go! They let my girl go dark, and you put your hand up!
    slade: Captain Voll wants somebody to be sorry. I only want it cut. It comes to the same thing.`);
-  else await tell($,`There are forty of the masked behind him, and he's got Dray's own guards as well. Somebody's carrying the torch for him.
+  else await tell($,`He's got forty of the masked behind him, and Dray's own guards as well. Somebody's carrying the torch for him.
    slade: Nineteen worlds, and a room. And tomorrow there'll be four billion more at the door, and you'll have a vote on that as well. I'd sooner it was done tonight.`,f($,'uc-stop')?`He goes over to the slot in the wall, where the orders come out. He waits. Nothing does.
    "Have we got the slip, sir?" says somebody, at the back. "Only there's always been a slip."
    You hear a good many boots, going quietly back down the stairs.`:`He's got a slip of paper. He holds it up, so that everybody can see the stamp. It says CUT FINAL LANE.
@@ -252,10 +252,10 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    wilf: I've had a sleep. I'm properly Control now. They voted.
    maren!: Captain. You'll find a kettle in your galley. I'd like it to go somewhere.`);
   const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),true].filter(Boolean).length;
-  await tell($,n>3?`There's a liner, lit from end to end. There's a mail boat.
+  await tell($,n>3?`A liner, lit from end to end. A mail boat.
     una!: We thought we'd come as far as the gate.`:`There aren't as many as there might have been. There's a mail boat, and a very old hospital tug, with a big man standing on the roof of it, waving.
     una!: It's only us. The others are thinking about it.`);
-  const hd=top($,8);await tell($,hd==='m'&&`There's one ship that you don't know. It's black, and it's got the marks painted out. You let its captain go, once. He's flashing his lamp. It says, "SORRY."`,
+  const hd=top($,8);await tell($,hd==='m'&&`One ship, you don't know. It's black, with the marks painted out. You let its captain go, once. He's flashing his lamp. It says, "SORRY."`,
    hd==='s'&&`They're all exactly the same distance apart, and nobody's cutting in.`,
    hd==='h'&&`Every one of them's got its log open, on the common channel, for anybody to read. "We thought you'd want it straight," says somebody.`,
    hd==='w'&&`There's one that shouldn't be there at all. It's meant to be in dry dock. "We told them it was a parade," says a voice. "We learned it off you."`,

@@ -28,7 +28,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    ledger: I have three hundred and six poems about it. I do not believe that any of them were written from here.
    caldis: No. They'd have been shorter.`);
   await tell($,`tomas: There's no traffic. There's no beacon. There's nobody on the radio at all, it's just… No. Wait.
-   There's a light. It's down on the shore of a lake as big as a sea, going on and off, and it isn't regular. It's being done by hand.
+   A light. It's down on the shore of a lake as big as a sea, going on and off, and it isn't regular. It's being done by hand.
    lupe!: …body copy? This is Chicago. I say this every night. I don't know why I say it. This is Chicago harbor light. Come on in, the coffee's terrible.
    cass: Harbor light, this is the *Spare Berth*, out of the Hyades. We copy you, ma'am.
    Nothing. Nothing, for so long that you think she must have gone.
@@ -39,7 +39,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
 {f:'ci-land',id:'lupe',at:['pier',8,7,'A woman with a flashlight, running'],who:[['lupe',9,7,-1.5],['kidc',11,9,-1.4]],goal:'Go down the ramp.',run:async $=>{
   if($.S.place==='ship')await $.move('pier',2,7);
   await tell($,`A big wheel stands over the pier, with no lights on it.
-   The air's thick. It's like breathing through a sweater. There's a red lamp on a post. It says POOR. Under that there's a small one, and it says DON'T RUN.
+   The air's thick. It's like breathing through a sweater. There's a red lamp on a post. It says POOR. 
    She's been running. She's got a harbormaster's cap on, and pajamas.
    lupe: Hi. Hi! I'm Lupe. I'm the harbormaster. There isn't a harbor. It was my dad's job, and his mom's. We do the light.
    lupe: Nobody's come down that ramp in my life. I had a speech. It's gone.`);
@@ -122,7 +122,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   $.find()}},
 // ---------- what they need ----------
 {f:'ci-need',goal:'Find out what the city needs, from the people who\'d know. The church, the river, the railroad.',need:3,parts:[
-  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`There are nine hundred cots. It smells of soup, and candles, and very old stone.
+  {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`Nine hundred cots, and a smell of soup, and candles, and very old stone.
      card: Would you hold that? No, the bottom. Thank you. It's the bulb.
      nurseb: He's the cardinal. We've told him to stay off the ladder.
      card: I'm only Tomasz. I'm the one who's tall enough. …I'm not, but I've got the ladder.`);
@@ -136,7 +136,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
        card: I don't hold with what they're doing. I've told Miss Whitcombe so, to her face, and I'll tell her again on Sunday. But he was cold.`,{set:'na-both',like:['moru',3]}],
       light:['Do the bulb for him.',`It's only a bulb. It takes a moment to warm up. And then there's a whole ceiling up there, blue and gold, that nobody's seen for a year.
        Nine hundred people say "Oh."`,{set:'na-light',like:['caldis',2]}]})}},
-  {f:'ne-river',id:'lockk',at:['river',14,6,'A lock-keeper\'s wheel, stuck'],who:[['kidc',15,8,-1]],run:async $=>{await tell($,`There's a river. It runs backwards. There's a sign that says they did it on purpose.
+  {f:'ne-river',id:'lockk',at:['river',14,6,'A lock-keeper\'s wheel, stuck'],who:[['kidc',15,8,-1]],run:async $=>{await tell($,`The river runs backwards. A sign says that they did it on purpose.
      kidc: It used to go *that* way. They turned it round so they wouldn't have to drink their own poop.
      juno: Good. That's sense, that is.
      kidc: It's supposed to be warm. It's supposed to stir up the lake, so stuff grows, so there's air. But the wheel's stuck. It's been stuck since my grandpa.`);
@@ -161,7 +161,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      She's got a very straight back. She's got a gun, and she's keeping her hand well away from it, so that you'll notice.
      gage: It's a nice view. She doesn't ask twice.`);$.set('ci-tower0');$.pay(80)}},
 {f:'ci-tower',id:'whit',at:['tower',14,5,'Honor Whitcombe, and dinner for ten'],who:[['whit',15,5,-1.5],['gage',18,8,-1.5],['foss',10,3,.6]],goal:'You\'ve been invited to dinner, at the top of the tower.',run:async $=>{
-  await tell($,`It's a hundred and ten floors up. The air's perfect. You'd forgotten. There are lemons, in a bowl.
+  await tell($,`A hundred and ten floors up, the air's perfect. You'd forgotten. There are lemons, in a bowl.
    You can see the whole city, and it's dark, and there are thirty-one million people in it.
    foss: Captain! What a small galaxy! I'm in tickets, now.
    whit: Do sit down. I'm Honor. I'm not going to pretend that I'm nice. It wastes such a lot of time.`,f($,'wh-one')?`whit: We've spoken, you know. I rang a ship. You've got a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I rang a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
@@ -337,7 +337,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      ledger: I have prepared a syllabus.`,{set:'an-know',like:['tomas',5]}],
     berth:['"Come home with us. As many as there\'s room for. And then we\'ll come back for more."',`cass: There'll be room. We'll *make* room.
      There's a man in the front, with a baby. He looks at the big, empty sign that says DEPARTURES.
-     There's a rattle. It hasn't moved for sixty years. All the little letters go round and round.
+     A rattle. It hasn't moved for sixty years. All the little letters go round and round.
      It says TERN. It says 7:15.`,{if:ships,set:'an-berth',like:['cass',5]}],
     sorry:['"We can\'t. I\'m sorry. There isn\'t enough. I had to come and say it to you myself."',`It's very quiet.
      winnie: Well. Thank you for coming, honey. It was a long way.
@@ -374,7 +374,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      tomas!: Oh, don't. I've only just sat down.`,{set:'debt-paid',like:['tomas',3]}],
     open:['"Leave it open."',`ledger!: Yes. I had hoped that you would say so. I had already written it in.
      He turns the paper round, to show you. "Balance outstanding," it says, in very small, even writing. "See over."
-     There's nothing on the back. There's just the lake, behind it, with the light coming through.`,{set:'debt-open',like:['ledger',3]}]});
+     Nothing's on the back. Just the lake, behind it, with the light coming through.`,{set:'debt-open',like:['ledger',3]}]});
   await choose($,'The sun\'s going down behind Chicago. It\'s the right color. It\'s the color that it is in the songs.',{juno:['Look at Juno.',`She's got her shoes off. She's standing in the lake, up to her ankles. She's got her head back, and her eyes shut, and she's just breathing it, in, and out.
      juno!: Hey, Dad.`,{like:['juno',5]}],
     home:['"What do we do tomorrow?"',`caldis!: I'd rather thought breakfast.

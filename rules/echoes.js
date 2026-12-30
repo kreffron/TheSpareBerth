@@ -189,6 +189,6 @@ S3.thing('arrivals','airsign',14,10,'A chart of collar settings','a3-land',$=>te
    BREATHE LESS, she's saying. FEEL MORE.
    Somebody's drawn a mustache on her. Somebody else has drawn her an extra tank.`));
 C.thing('loop','airsign',26,8,'A post, with a slot in it','ci-loop',$=>tell($,`ONE HOUR: ONE DOLLAR. You can see there's something underneath, where the damp's got in.
-   PUBLIC AIR, it says. FREE. PLEASE DO NOT WASTE. CITY OF CHICAGO, 2311.
+   PUBLIC AIR, it says. FREE. CITY OF CHICAGO, 2311.
    juno: It used to be free.
    juno: Somebody had to come round with a brush. Somebody stood here, and painted over it.`));

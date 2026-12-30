@@ -19,7 +19,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
   await tell($,`You know some of these faces. They opened the hoses for him, this morning.
    It goes one way, and then it goes the other. There are thirty hands on it. The valve snaps off, and the whole tank empties itself down a storm drain, in about four seconds.
    They all stand there.
-   hotdog: Shame on you. *Shame* on you! He's a *kid!*
+   hotdog: *Shame* on you! He's a *kid!*
    Nobody looks at anybody. They sit down again, a long way apart.`);
   await tell($,`benny: I'd have given it to them. I just needed 'em to ask.
    ledger!: One engine, for thirty-one million people. I make it nine days. I have checked it twice, and I should be so glad to be wrong.
@@ -65,7 +65,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
      winnie: Well, I might want to make a note.`,{set:'w2-arm',like:['moru',3]}]})}},
 {f:'ci-top2',id:'whit',at:['tower',14,5,'Honor Whitcombe, packing'],who:[['whit',15,5,-1.5],['winnie',13,7,.9],['gage',18,8,-1.5]],goal:'Take Miss Okafor up the tower. She\'s got something to ask.',run:async $=>{
   await tell($,`The elevator's off. It's a hundred and ten floors, in the dark. Moru carries Miss Okafor from the nineteenth.
-   It's one small case. There's a cardigan in it, and a slide rule. The lemons have gone.
+   One small case, with a cardigan in it, and a slide rule. The lemons have gone.
    whit: I hope that you aren't going to shout. I've had such a long day.
    winnie: Honor.
    whit: …Hello, Win. You shouldn't be out in this.

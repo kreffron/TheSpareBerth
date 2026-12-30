@@ -24,13 +24,13 @@ after(S3,'a3-page',
      The tap's running. There isn't anything under it.`,{set:'ch-ask',like:['neve',2]}]})}},
 {f:'a3-dark',goal:'Get the lights back on. There are three breakers, and it\'s very dark, and you aren\'t alone.',need:3,parts:[
   {f:'dk-a',at:['dark',7,3,'The first breaker, in a hat shop'],run:async $=>{await $.ui.fx?.('echo','hush');await tell($,`Your lamp makes a small room, and the small room moves when you do.
-     It's a street. It's got trees in tubs, and they've all died standing up. The shops still have their signs out. OPEN, says the hat shop.
+     A street. The trees in the tubs have all died standing up. The shops still have their signs out. OPEN, says the hat shop.
      There are heads in the window. Nine of them.`);
      await choose($,'The breaker\'s at the back. You\'ll have to walk past them.',{count:['Count them again on the way out.',`Eight.
        neve: I hate this.`,{like:['neve',1]}],
       no:['Don\'t count them.',`You pull the switch. One lamp comes on, a long way down the street. It's yellow, and it's no bigger than a star.
        You don't look at the window.`]})}},
-  {f:'dk-b',at:['dark',17,11,'The second breaker, by a telephone'],run:async $=>{await tell($,`There's a public telephone, on the corner. The receiver's hanging down by its wire.
+  {f:'dk-b',at:['dark',17,11,'The second breaker, by a telephone'],run:async $=>{await tell($,`On the corner, the receiver of a public telephone's hanging down by its wire.
      It's talking.
      mt: …said I'd only be a minute. I'd only be a minute. Captain? I've found the breaker. It's just down here.
      Tomas is right behind you. He's got his hand over his own mouth.`);
@@ -40,7 +40,7 @@ after(S3,'a3-page',
        mc: Please. We're still in here.
        mc: Cold.
        It isn't anyone's voice, that one. You don't think it's used it before.`,{set:'dk-talk',like:['moru',3]}]})}},
-  {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`There are little coats, on little pegs. There's chalk on the wall, too: a long row of lines, in fives.
+  {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`Little coats, on little pegs. There's chalk on the wall, too: a long row of lines, in fives.
      There are children singing, down there. It's quiet, and a bit flat.
      juno: That's them. That isn't us. That's not anybody that we know. That's really —
      neve: How do you know?
@@ -141,10 +141,10 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
    It takes four hours. Afterwards, it turns out that they'd all got on.`);
   await tell($,`There were five ramps, and only four of them came down. The fifth is Meliora's. You go and knock on it.
    hart!: Captain! I'm so sorry. We're Thursday week.
-   There’s a long window in the side. You can see six hundred beds, all made up, with a folded towel on each.
+   Through the long window in the side, you can see six hundred beds, all made up, with a folded towel on each.
    You tell her that there's nobody in them.
    hart!: No. They're reserved.
-   She sails at ten past four. It's exactly the time that it said on the timetable.`,f($,'ha-boy')&&`There's a boy on the dock with no coat on. He's got four of Meliora's air tanks on a trolley. He says nobody'd scheduled them.`);
+   She sails at ten past four. It's exactly the time that it said on the timetable.`,f($,'ha-boy')&&`A boy with no coat on has brought four of Meliora's air tanks up the dock, on a trolley. He says nobody'd scheduled them.`);
   if(f($,'vo-heard','ru-sand'))await tell($,`You pass Voll, and Overseer Rusk, sitting on the same crate. He's holding a baby. She's holding its hat.`);
   $.pay(100);$.stand('protectorate',1);$.stand('landfall',1)}});
 // ---------- the chair ----------
@@ -189,7 +189,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
  run:async $=>{await tell($,`Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`)}});
 // ---------- have you got room? ----------
 after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who isn\'t in any of the queues'],who:[['frankie',6,8,1.5]],goal:'They\'ve nearly all gone aboard. There\'s one person left, standing by your own ramp.',run:async $=>{const o=$.S.hero.origin;
-  await tell($,`There's a man on the dock with a kitbag, reading the name on the side of your ship.
+  await tell($,`A man with a kitbag is reading the name on the side of your ship.
    frankie: The *Spare Berth*. You've got a nerve.
    You've had seven years to think of what to say. None of it's there.
    frankie: I wasn't going to ask. I only came down to see if it was true.`,

@@ -424,7 +424,7 @@ export const SUPPER={
    juno: You did notice. You told me they had too many curtains.`,`cass!: I ought to have noticed. I was up there for two years, with a telescope. I used to look at the lamps. I'd think, "They're having a nice time."`,f($,'tn-own')?`tomas: And now they owe nobody anything. It's magnificent. I do hope they've got enough oats.`:f($,'tn-trade')?`tomas: And we asked them for help! I thought that Una was going to *burst*. I've never seen anybody so pleased to be put to trouble.`:`tomas: And they've signed something. I'm never quite easy when people have signed something. But they did it with the lamps on.`);
   await choose($,'Cass has stopped eating. He\'s lined up all of the bones.',{call:['"If somebody\'s in trouble, they\'d better say so. On this ship. That\'s an order."',`cass!: Yes, sir.
      cass!: …I don't like herring, sir.
-     There's a short, astonished silence. Then Neve reaches over, and takes it off his plate.
+     Nobody breathes. Then Neve reaches over, and takes it off his plate.
      neve: Me neither. I'm just really hungry.`,{lean:'h2',like:['cass',2]}],look:['"We\'ll look harder. Next time it\'s lit up like a birthday, we go and check the kitchen."',`juno: That's going on the wall.
      It's got a fish on it.`,{lean:'p2',like:['juno',2]}],proud:['"Let them have been proud. It was all that they\'d got left."',`tomas: Yes. I think I'd have wanted that.
      cass!: So would they, sir. They'd have died of it.

@@ -69,7 +69,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await tell($,`anselm: So. I will tell you what I have been told, in the queue. It is the best newspaper.
    anselm: The air is on half. The heat is on half. The dark piece, there, is where eleven thousand people used to live, and they turned it off to save power. And the power, it goes to one room. It goes to the Lane Hall.
    anselm: And everyone in this ring thinks that somebody else is about to shoot.
-   There’s a noise, long and low. You feel it in your feet.
+   A noise, long and low. You feel it in your feet.
    anselm: And there is that.`);
   await choose($,'Tomas has got down on his hands and knees. He\'s put his ear on the floor.',{what:['"Tomas?"',`tomas: She's cracked. The ring is. She's turning too fast for what's holding her together, and they've taken the power off the dampers.
      tomas: I'd say… I don't like to say. Hours.
@@ -86,7 +86,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    neve: Breathe normally?`);
   await tell($,`queue: We do this every week. We shout, and they push, and somebody gets hit with a bin. And then we all go home.
    queue: It's different today. They've been given guns.
-   There's a woman lying in the road, with a coat under her head.
+   A woman's lying in the road, with a coat under her head.
    The guard at the front's got his visor up. His hands are shaking. He's got an "8" on his collar.
    "It just went off," he's saying. "It just went."`,aboard($,'moru')&&`moru: Let me see.
    Moru's down on her knees before anybody can stop her. Thirty guns come round, and she doesn't look up.
@@ -160,7 +160,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   run:async $=>{$.pay(80)}},
 // ---------- five: the ring ----------
 {f:'a3-crack',at:['long',22,7,'A line, going across the street'],who:[['queue',20,6,1.5],['slade',27,6,-1.5]],goal:'Something\'s happening to the Long Mile. Go and look.',run:async $=>{
-  await tell($,`There's a crack. It's only a line, about as wide as your finger, going across the road.
+  await tell($,`A crack. Only a line, about as wide as your finger, going across the road.
    tomas: Everybody off it.
    On the other side there's a man in a good gray suit, with a very tidy beard, four of the masked, and a hand on a lever.
    slade: Captain. Do stay there. This section's to be closed.
@@ -173,7 +173,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      The one on top of you can't be twenty. "We weren't told," he says.`,{set:'cr-guards',like:['cass',1]}]});await $.ui.fx?.('quake');
   $.set('a3-cut');await $.move('long',19,8);
   await tell($,`It's the loudest thing you've ever heard. And then it's the quietest.
-   There's a wall where the street was. It's come down out of the ceiling.
+   Where the street was, there's a wall. It's come down out of the ceiling.
    ${f($,'cr-shop')?`There's a radio on the ground, next to your boot. It's one of the guards'. "Say again?" it says. "Say again? Which side are you?"`:`There's half of a hat shop on this side of it. There's a bowler hat going round and round on the pavement, and nobody goes to pick it up.`}
    ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
    ilune: I wrote that plan. It was only meant to be for if there was nobody in it.`);
@@ -206,10 +206,10 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      halb: There. Was that so hard?`,{set:'d1-open',like:['cass',2]}]})}
   if(!f($,'d1-open'))await battle($,[['walker',12,6,'Masked Breacher'],['trooper',11,4,'Masked Trooper 1'],['trooper',11,8,'Masked Trooper 2'],['gunner',14,5,'Masked Gunner'],['drone',10,3,'Order Drone 1'],['drone',10,9,'Order Drone 2']],{scale:.74,goal:{type:"seize",need:3,text:"They want the door. Stand in it."}},`You wake up in the dark, with the pipes ticking. Somebody's put a slice of lemon in it.`)}},
 {f:'a3-d2',at:['spine',17,6,'The second bulkhead, and something growing through it'],goal:'Get to the second bulkhead.',run:async $=>{
-  await tell($,`There's a smell. It's rain.
+  await tell($,`You can smell rain.
    Something's coming through the edge of the door. It's thin, and green, with a very small leaf on the end.`);
   if(any($,'mo-yours','mo-honest','mo-halfway','mo-jude','mo-half','jude-girl')){await tell($,`nasrin: Stand back! She's never done one this big!
-    It's a root: as thick as your arm, and then as thick as your leg. It bends in the middle.
+    A root: as thick as your arm, and then as thick as your leg. It bends in the middle.
      And there, behind it, holding a pot in both hands, is Farid.
     farid: It's a cutting! We only brought it for the window!`);$.set('d2-open');$.pay(80)}
   else{await tell($,`nasrin: It's you. I said it would be.
@@ -232,7 +232,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await tell($,`A light comes on. It's a green one. She's hung it on the pipe, over the door, for whoever comes next.
    una: That's three. There's a man up ahead with a ladder. He's got a stammer. He says you'll know him.`)}},
 {f:'a3-d4',id:'fintan',at:['spine',31,4,'Brother Fintan, holding up a ceiling'],who:[['fintan',31,3,0],['ros',30,5,.6]],goal:'Somebody\'s at the top of the ladder. Get out of the spine.',run:async $=>{
-  await tell($,`There's a big man, with one arm straight up over his head. He's got about four tons of ceiling on it.
+  await tell($,`A big man's got one arm straight up over his head, and about four tons of ceiling on it.
    fintan: Oh, g-good. I'd got an itch.
    ros: He's been there for half an hour. He said "Mind out," and then he put his hand up, and he's been telling us about bees.`);
   await choose($,any($,'me-land','be-both')?'There are twenty people coming up the ladder behind you. They were on the Second Wind, once. They\'ve got a bed each, on their backs.':'There are twenty people coming up the ladder behind you. Some of them were in tents, on a beach. They don\'t say anything about it. They\'ve brought beds.',{moru:['Moru puts her bag down.',`moru: Move over, please.

@@ -13,7 +13,7 @@ D('strand','skerry',29,5,'Up to Skerry',[1,6],'tn-strand');D('skerry','strand',0
 D('strand','mile',16,17,'Out onto the White Mile',[1,8],'tn-kettle',$=>tell($,`It's flat, and it's white, and it goes on until it's sky.
   juno: Not without a reason. And a map. And a coat.`));D('mile','strand',0,8,'Back to the Strand',[16,16]);
 D('skerry','thing',11,4,'The Keel, where they meet',[10,11],'tn-houses',$=>tell($,`It's the biggest hull of all, upside down, with a chimney.
-  "MEETING TONIGHT. BRING YOUR OWN CHAIR. DO NOT BRING UP THE GOAT."`));D('thing','skerry',10,12,'Out into the cold',[11,5]);
+  "MEETING TONIGHT. BRING YOUR OWN CHAIR."`));D('thing','skerry',10,12,'Out into the cold',[11,5]);
 D('skerry','larder',22,10,'The Store',[1,6],'tn-meet1',$=>tell($,`There's a padlock on it. It's the only lock you've seen in Skerry. Somebody's tied a ribbon on it, so that it won't look like one.`));D('larder','skerry',0,6,'Up into the town',[22,11]);
 D('strand','seabed',22,11,'Down through the ice',[1,3],'tn-dive0',$=>tell($,`It's a hole. It's perfectly round, and perfectly black, and the water in it goes slowly up and down.`));D('seabed','strand',0,3,'Up the line',[21,11]);
 D('skerry','kettle',31,7,'The warm road, to the Kettle',[1,7],$=>f($,'tn-fork')||f($,'tn-dive'),$=>tell($,`There's a road, and there's a pipe beside it as thick as a man. You put your hand on it. It's about as warm as a cat.`));D('kettle','skerry',0,7,'Back along the warm road',[30,7]);
@@ -84,7 +84,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
     freight: That's a nice story. Load it up.`)}
   for(;;){const w=await $.fight([['burner',19,8,'Freight Cutter'],['trooper',20,5,'Freight Hand 1'],['raider',21,6,'Freight Hand 2'],['gunner',18,9,'Ship’s Gunner'],...(f($,'mar-fewer')||f($,'mar-peace')?[]:[['trooper',16,7,'Freight Hand 3'],['enforcer',21,7,'Bosun Kray']])],{scale:f($,'mar-peace')?.62:.8,goal:{type:'guard',ward:['trooper',12,7,'Cass','cass'],text:'Hold the tank door, and keep Patrolman Idowu on his feet.'}});if(w)break;await tell($,`cass: I've got you, sir. I've got you. It's all right. I do this one all the time.
      You wake up under a blanket with a number on it. They've had a tenth of the air.`);$.rest(true)}
-  await tell($,`There's a hole in the wall, and a biscuit on the floor.
+  await tell($,`A hole in the wall, and a biscuit on the floor.
    cass: That's fifteen.
    He's writing it down.
    cass: Sixteen, sir. I forgot. I'm counting you.`)}},
@@ -113,7 +113,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
   await tell($,`He stops, and goes back, and hangs his cap on the first hook.
    cass: So that it's not empty, sir.`);
   $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a plant?
-   It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down, and which goat bites. The ship can mind itself for this one.');await $.move('post',7,10)}},
+   It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down. The ship can mind itself for this one.');await $.move('post',7,10)}},
 // ---------- two: nobody in Skerry needs anything ----------
 {f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has a part of the letter.',run:async $=>{
   await tell($,`The cold's got a smell. There are ships here, dozens of them, and they're all frozen in up to the windows, and nobody's dug them out in forty years.
@@ -164,7 +164,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
    ragna: Lamp in the window means food and to spare. You go in. You sit down. You don't say "Oh, I couldn't." That's the only rule we've got.
    cass: She means that, sir. It's from the first winter. If you've got enough, you put your lamp in the window. It's what it's for.`)}},
 {f:'tn-houses',goal:'Skerry\'s houses are lit up like a birthday. A lamp in the window means "plenty here, come in". Try three.',need:3,parts:[
-  {f:'ho-a',at:['skerry',9,7,'A blue hull, with a lamp in the window'],who:[['gudrun',10,6,-1.5]],run:async $=>{await tell($,`There are five of them. They all stand up when you come in, and there are five chairs, so then they all stay standing.
+  {f:'ho-a',at:['skerry',9,7,'A blue hull, with a lamp in the window'],who:[['gudrun',10,6,-1.5]],run:async $=>{await tell($,`All five of them stand up when you come in. They’ve got five chairs, so then they all stay standing.
      gudrun: Sit, sit! You're doing us a kindness. We can't get through it.
      The soup’s very hot, and very clear. You can see the bottom of the bowl.
      gudrun: The children have eaten! They’ve eaten ever so well!
@@ -190,7 +190,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       food:['"How are you managing?"',`birk: We've got too much. We gave some to next door.
       lotte: Birk. They've got eyes.
       birk: We gave some to next door. And next door gave it to Magnus. And Magnus gave it to us. It was a very nice fish. I think it's been round four times.`,{set:'ho-fish'}]});
-    await tell($,`There's a noise like a very old door. It's the baby's stomach, or it's Birk's.`)}},
+    await tell($,`Something makes a noise like a very old door. It's the baby's stomach, or it's Birk's.`)}},
   {f:'ho-c',at:['skerry',20,15,'A purple hull, with a lamp in the window'],who:[['solveig',20,14,2.6]],run:async $=>{await tell($,`It's a kitchen. It's nothing but a kitchen. There's a cross over the stove, a line of twelve small boots, and a big woman in a gray scarf, stirring a pot that you could bathe in.
      solveig: In, in, you're letting the warm out! Sister Solveig. There were four of us once. The others are out in the churchyard, having a rest. Mind the cat. Sit by the cat, she's the best stove we've got.
      solveig: It's stone soup today. Do you know that one?
@@ -202,13 +202,13 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A very formal radio'],goal:'Somebody is 
       solveig: It's as bad as it can be with everybody still being polite. I had nine at my table in the autumn. I've twelve now. Nobody's sent them. They just seem to be passing at dinnertime.
       solveig: They won't say it. They'd die first. I've said to Una, "Una, I'd rather that you didn't."`,{set:'ho-truth'}],
       stone:['"Whose turn is it to have the stone?"',`Twelve hands go up.`]});
-    if(f($,'ho-cheese'))$.pay(-30);await tell($,`cass: She's fed me every Sunday for two years, sir. I never thought. I never once thought about whose it was.`)}}],
+    if(f($,'ho-cheese'))$.pay(-30);await tell($,`cass: She's fed me every Sunday for two years, sir. I never once thought about whose it was.`)}}],
   run:async $=>{await tell($,`There's a lamp in every single window in Skerry. It looks like the friendliest place in the world.
     ledger: May I? I have counted the lamps, and I have counted the chimneys with smoke. I should like to be wrong.
     juno: Every one of them's lying.
     cass: They're not lying, sir. They're being polite.`)}},
 {f:'tn-meet1',id:'una',at:['thing',10,5,'Una Thorsen, who speaks last'],who:[['una',10,3,0],['rask',17,8,-1.6],['ragna',5,6,1.3],['magnus',8,8,2.4],['birk',13,8,-2.4],['gudrun',13,10,3]],goal:'There\'s a meeting tonight, at the Keel. The Speaker will be there. So will the letter.',run:async $=>{
-  await tell($,`It's a ship, upside down, and you're standing on the ceiling. There are three hundred people in here, and they've all brought their own chairs.
+  await tell($,`You're in a ship, upside down, standing on the ceiling. Three hundred people have all brought their own chairs.
    una: It's Tuesday. It's the open meeting. Anybody can speak, and nobody can speak twice, and I speak last, because I'm old, and I like it. Who's got something?
    hall2: The goat —
    una: Not the goat.`);

@@ -205,7 +205,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
     lupe:['"You ought to tell her."',`ana: When it's *on*. I'm not going to say, "Hey, I was wrong, here's a big dark wheel."
      ana: I need a fuse, like a loaf of bread. I need forty feet of belt. And grease. Then I'll tell her. I'll tell the whole goddamn lake.`,{lean:'h1',like:['cass',2]}]})}},
  {f:'bw-2',goal:'A big fuse, forty feet of belt, and grease. Ana says she\'s out of places to steal from.',need:3,text:'You\'ve got a fuse, and a belt, and a drum of something that used to be for pizza.',parts:[
-  {f:'bw-fuse',at:['river',15,2,'A gray steel box that hums'],run:async $=>{await tell($,`CONTINUANCE POWER. DO NOT. There's a fuse in there as big as a loaf. It's running a sign, on the other side of the river. The sign says CONSERVE.`);
+  {f:'bw-fuse',at:['river',15,2,'A gray steel box that hums'],run:async $=>{await tell($,`CONTINUANCE POWER. There's a fuse in there as big as a loaf. It's running a sign, on the other side of the river. The sign says CONSERVE.`);
      await choose($,'You can feel it in your teeth from here.',{pull:['Take it out, with the power on.','',{skill:'systems',dc:19,win:`You get two fingers round it, and you twist, and you *think* about being made of wood.
        Across the river, the sign goes out, one letter at a time. The last one to go is the C.`,lose:`When you can see, you're sitting in the river, and you've got the fuse.
        neve: Your hair's like *mine*.`,won:'bw-neat'}],sign:['"What\'s it say now? CONSERVE? I\'ll conserve it."',`juno: Hold my coat.

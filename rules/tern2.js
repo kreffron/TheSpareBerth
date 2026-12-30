@@ -9,7 +9,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   await tell($,f($,'tn-fork-kettle')&&`She's got the lid back on the hole, and she's sitting on it.
    pip: I went down on my own. You're not meant to. I wanted to count.
    She doesn't say how many.`,`pip: Shh.
-   There's wind, and there's the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
+   Wind, and the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
    pip: Hear that? No. That's right. There used to be whistling. You could hear them from up here. Char, and cod, and the big slow ones that nobody's named. They'd come to the lamp.
    pip: They're cold. That's all. They've gone off to find somewhere that isn't. I'd go too.`);
   const a=await choose($,'She\'s tied a line to her belt. She\'s got five more on a hook, and five suits.',{why:['"Why\'s it cold? It\'s an ice world."',`pip: On top.
@@ -22,15 +22,15 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
      pip: It's like that, but it hates you.`]});
   await tell($,`pip: Three tugs, and I'll bring you up. Two tugs, you're all right. One tug's a fish.
    cass: And no tugs, ma'am?
-   pip: Then I'll have the suit back in the spring.`);$.set('tn-diving');await $.move('seabed',1,3);await tell($,`There's a green light coming down through the ice, and it moves, and there's a forest of weed standing up in it.`)}},
+   pip: Then I'll have the suit back in the spring.`);$.set('tn-diving');await $.move('seabed',1,3);await tell($,`A green light comes down through the ice, moving, with a forest of weed standing up in it.`)}},
 {f:'tn-dive',goal:'Under the ice. Find out where the warm water\'s stopped, and what\'s down here with a light on.',parts:[
   {f:'sb-pipe',at:['seabed',12,9,'The mouth of a great pipe'],run:async $=>tell($,`The vent's as high as a house. It ought to be roaring. There's a trickle, and you put your glove in it, and it's hardly warmer than the rest.
-    tomas: That's a tenth. That's a tenth of what it's for. There's nothing wrong with the pipe. Somebody's not sending anything down it.`)},
+    tomas: That's a tenth of what it's for. There's nothing wrong with the pipe. Somebody's not sending anything down it.`)},
   {f:'sb-net',at:['seabed',22,12,'A net, a mile long'],run:async $=>tell($,`A net, very fine, goes off into the green on both sides. It's full. They hang there, quite still, all the same silver.
     There's a tag on it. RECOVERY OF ASSETS IN LIEU.
     juno: They took the fish. They sent a machine down to take the fish.
     cass: You can't do that. You can't… There's children up there. There's a baby.`)},
-  {f:'sb-bell',at:['seabed',4,12,'Something round, in the weed'],run:async $=>{await tell($,`It's a bell, off a ship. It says GOOD INTENT, and there's a date on it. It's four years ago.
+  {f:'sb-bell',at:['seabed',4,12,'Something round, in the weed'],run:async $=>{await tell($,`A ship's bell. It says GOOD INTENT, and a date, four years ago.
     ${f($,'tn-mile')?`cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.`:`cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);$.set('tn-bell')}}],run:async $=>{
   await tell($,`The light's coming back. It's low, and it's steady, and it's going up and down between the weeds. There's another one behind it.
    cass: It's a trawler, sir. It's an automatic. It thinks we're fish.`);
@@ -51,16 +51,16 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    pip: That's supper in every house by dark. That's the first one this month that isn't pretend.
    pip: It won't last. They'll not stay while it's cold. You've got to go up to the Kettle. Old Tor ran it, and he died in the autumn, and nobody's liked to say they don't know how.`);await $.move('skerry',22,11)}},
 {f:'tn-kettle',goal:'The Kettle warms the town, and the sea under it. Find out why it\'s stopped.',parts:[
-  {f:'kt-a',at:['kettle',7,5,'A valve, tied shut with a scarf'],run:async $=>tell($,`It's a green scarf, tied neatly. There's a note. "PLEASE LEAVE. IT GOES BANG. TOR."
+  {f:'kt-a',at:['kettle',7,5,'A valve, tied shut with a scarf'],run:async $=>tell($,`A green scarf, tied neatly, and a note. "IT GOES BANG. TOR."
     tomas: He'd got every one of these in his head. There isn't a drawing in the place. There's just knitting.
-    There's a blue scarf on the next one. It says SLOWLY.`)},
-  {f:'kt-b',at:['kettle',14,2,'A lemon tree'],run:async $=>{await tell($,`There's a glass wall, and there are five lemon trees in tubs, on the coldest world in the Hyades. There's one lemon.
+    The next one's got a blue scarf. It says SLOWLY.`)},
+  {f:'kt-b',at:['kettle',14,2,'A lemon tree'],run:async $=>{await tell($,`Behind a glass wall, five lemon trees in tubs, on the coldest world in the Hyades. One lemon.
     There's a card. "TERN'S LEMON. NOT RIPE."
     cass: Everyone comes to look at it, sir. On Sundays. Nobody's ever touched it.`);$.set('kt-lemon')}},
   {f:'kt-c',at:['kettle',4,9,'An empty space, with bolts round it'],run:async $=>tell($,`tomas: That's where the core goes. It's the heart. Look at these. Somebody undid them. They used the right spanner, and they put the bolts in a tin, so that they wouldn't get lost.
     neve: That's how we do it. That's how Landfall does it.`)}],run:async $=>{
   await tell($,`tomas: Who's touched the green scarf?
-   There are four men at the top of the stair with cans on their backs. They've got a clipboard.
+   Four men have come to the top of the stair, with cans on their backs, and a clipboard.
    cass: It's the bond men, sir. They've come for the boiler.`);
   await battle($,[['burner',19,12,'Bailiff Boilerman 1'],['burner',22,4,'Bailiff Boilerman 2'],['trooper',24,10,'Bailiff 1'],['mender',24,13,'Bailiff’s Fitter'],['enforcer',20,9,'Bailiff Sergeant']],{way:[{q:'The needle on the wall is well past the red, and it’s singing. They haven’t noticed.',text:'“By all means take it. Tomas, tell them what that needle means.”',skill:'engineering',dc:19,win:'tomas!: It means that in about four minutes, whoever’s holding it will be on the moon.\nThey put down the cans. They put down the clipboard. You’ve got the door to yourselves, and three valves, and four minutes, and you do it in three and a half.',lose:'tomas!: It means… Well, it means a good many things.\nThey’ve stopped listening.'},{text:'Say nothing. Open the steam whistle.',skill:'sleight',dc:18,win:'It’s the loudest thing on Tern. It takes the hat off the sergeant. When you can hear again, there’s nobody on the stairs, and there’s a set of footprints going down to the Strand, with about ten feet between each of them.\nTomas gets the last valve shut with his boot.',lose:'It’s the wrong lever. It’s for the bath.'}],scale:.95,goal:{type:'touch',points:[[8,3,'Blue scarf'],[8,8,'Yellow scarf'],[7,11,'Red scarf']],rounds:9,text:'The pressure\'s climbing. Shut all three valves before it blows.'}},`It went bang. You're lying in the snow outside, and there's a lemon tree next to you, and somebody's put a blanket on it.
     tomas: I've got it down to a hiss. Once more, please. And mind the yellow one.`);
@@ -95,7 +95,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    eskil: Ah. Well. I wasn't using those.
    cass: He went out for a fish, sir. There's been fish since four o'clock. There's one on everybody's table. There wasn't anybody who could tell him.`);if(f($,'tn-fork-sea'))$.set('tn-toes')
   await tell($,`cass: Sir? What's that?
-   There's a wall of ice, and it's blue, and it's as high as a church. And there's a mast coming out of the top of it.
+   A wall of ice, blue, as high as a church. And a mast, coming out of the top of it.
    eskil: That's the *Intent*. Everybody knows that. She came down four years back, in the dark.
    He stops.
    eskil: Ah. No. I wasn't to say that. Una asked us, the four of us that saw. I'm a silly old man, and I'm cold, and you can forget that.`);$.set('eskil-ok');await $.floor()}},
@@ -114,7 +114,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   {f:'hu-hold',at:['hulk',3,10,'The hold'],run:async $=>{await tell($,`EARTH PROTECTORATE. WHEAT. OATS. BEANS. WITH GOOD WISHES.
     ledger: Two hundred and four tons. That is six hundred and eleven people, for… I should like to say this one out loud, please. *Two years and seven months.*
     juno: And there's fresh tracks. Look. Somebody's been taking it. A sledge at a time.`);$.set('hu-food')}}],run:async $=>{
-  await tell($,`There's a light, at the far end of the corridor, and people coming down the ladder with a sledge and a list. They're whistling.
+  await tell($,`A light shows, at the far end of the corridor. People are coming down the ladder with a sledge and a list, whistling.
    recruit: …You're not on nights.`);
   const a=await choose($,'He\'s about seventeen. He\'s got a green armband, and a sack of oats on his shoulder with GOOD WISHES written on it.',{ask:['"Does your mother know where this comes from?"','',{skill:'persuasion',dc:20,win:`recruit: They said it was ours. They said that Landfall bought it.
       He reads it. You can see he hadn't.
@@ -128,7 +128,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    cass: Sir, I'd like to be angry. I don't think I've got the hang of it.
    juno: You're doing fine.`);
   await tell($,crew($,'cass')?`cass: It's six, sir. I do the log at six.
-   There's a radio on the bridge wall, and it's got some battery left. It's a ship's set, made to be heard from orbit.`:`You promised Cass that you'd tell him what you found, so you find the set on the bridge wall, and you call the post, and you tell him. He asks for the seven names.
+   The radio on the bridge wall's got some battery left. It's a ship's set, made to be heard from orbit.`:`You promised Cass that you'd tell him what you found, so you find the set on the bridge wall, and you call the post, and you tell him. He asks for the seven names.
    cass!: Thank you, sir. I'll just do the log.`,
   `cass!: Post Eleven, evening log. Wind north, thirty-one below. All quiet at the post.
    cass!: Relief ship *Good Intent*, out of Secunda, found in the ice on the White Mile. Four years down. Seven aboard, all dead.
@@ -166,7 +166,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   await tell($,!f($,'to-quarry')&&`A boy fired, up on the ridge, and hit Birk in the arm. The boy carried him home, and he's still sitting in the kitchen, and nobody's told him he can go.`,
    !f($,'to-ice')&&`Two of them walked straight past the ship in the dark, and kept going. Eskil found them at midnight. He'd taken Bertha.`)}},
 {f:'tn-una',id:'una',at:['thing',10,5,'Una Thorsen, on her own'],who:[['una',10,3,0]],goal:'Una\'s been ringing the bell for a meeting. Go to the Keel.',run:async $=>{
-  await tell($,!f($,'to-una')&&`There's a heap of things on the step: pans, boots, a cradle, a good coat. They've brought it all back.`,
+  await tell($,!f($,'to-una')&&`Pans, boots, a cradle, a good coat, all in a heap on the step. They've brought it all back.`,
    `The bell rope's still moving.
    una: I rang for a meeting. That was an hour ago.
    In Skerry, everybody brings their own chair. There aren't any chairs.

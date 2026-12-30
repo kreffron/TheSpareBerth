@@ -77,7 +77,7 @@ export async function second($){if(!$.has('row-morn')||$.has('row-two'))return;$
       One man doesn't look pleased. He puts a sheet of paper on the table in front of you, and flattens it out with his hand.
       teague: That came under my door at six. We've all had one. Air's gone up. Double, till your ship's handed over.
       teague: I've got two girls. I was sixteen days off being clear. I'm not asking you what's right. I'm asking what you're going to do about that.`);
-  await choose($,'It’s a bill for forty marks. It’s got his name on it.',{pay:($.S.money||0)>=40&&['Pay it.',`teague: …That's this week's.
+  await choose($,'A bill for forty marks, with his name on it.',{pay:($.S.money||0)>=40&&['Pay it.',`teague: …That's this week's.
       amal: Say thank you, Teague.
       teague: I'll say it if there isn't one next week.`,{set:['teague','teague-paid']}],told:['"Nothing, yet. I can’t promise you anything."',`teague: No. Well. You're the first one who's said so.`,{set:'teague'}],stop:['"Would you rather we stopped?"',`teague: Yes. …No. I'd rather you'd never come. That's not the same.`,{set:'teague'}]});if($.has('teague-paid'))$.pay(-40);
   await tell($,`juno: He isn't wrong.

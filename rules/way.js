@@ -38,7 +38,7 @@ export const WAY=[
   if(a.id==='run'){const o=await fly($,'meter');if(o?.home)await tell($,`hats: That's not *fair!*`);else{$.pay(-Math.min($.S.money||0,120));await tell($,`You end up paying. They're very decent about it. One of them comes over with some tape.`)}}else if(a.id==='pay'||!f($,'way-duck'))$.pay(-Math.min($.S.money||0,120))}],
  // ---------- the lights go ----------
  ['dark',()=>true,async $=>{await tell($,`It isn't a bang. It's a sort of sigh. The lights go down to nothing, and then there isn't a hum anymore.
-   tomas!: Nobody move. It's all right. It's the main relay. It's *only* the main relay.
+   tomas!: Nobody move. It's all right. It's *only* the main relay.
    juno!: How long?
    tomas!: Four hours. I'll want somebody to hold the torch, and not to talk to me.`,`So there you all are, in the dark. Somebody's found the one candle. It says HAPPY 60TH on the side.`);
   await choose($,'Everybody\'s trying not to breathe too much.',{story:['"Somebody tell a story. A true one."',`It goes round. Neve tells one about a sack of buttons. Juno's is four words long. ${aboard($,'caldis')?`Caldis tells one with a duchess in it, and he stops halfway, and he says he's just understood it. `:''}${aboard($,'ledger')?`Ledger says he hasn't got any stories. He's only got everything that ever happened to him, in order. They make him start at the beginning. `:''}${aboard($,'cass')?`Cass does the Post Eleven weather for the third of March. It's surprisingly good. `:''}`,{lean:'p2',like:['neve',2],set:'way-story'}],
@@ -76,7 +76,7 @@ export const WAY=[
  // ---------- everybody’s going the other way ----------
  ['convoy',()=>true,async $=>{await tell($,`Something’s across the lane, as far as you can see. Barges: sixty of them, nose to tail, without a light on any.
    neve!: Who *are* they?
-   There are children in the windows. One of them waves, and then they've all seen you, and it goes all the way down the line.
+   Children, in the windows. One of them waves, and then they've all seen you, and it goes all the way down the line.
    barge: Sorry, *Spare Berth!* We'll be about nine hours! Mind the end one, it hasn't got any brakes!`);
   await choose($,'They can\'t see where they\'re going. They\'re doing it by shouting.',{lamp:['Put every lamp you\'ve got on, and stand in the turning.',`You hang there for nine hours, with every lamp on. They come up out of the dark, one after another. They go round you, and they each ring a bell.
      There's a man on the last barge, with a very small baby, and he's holding it up so that it can see.`,{lean:'m2',like:['juno',2],set:'way-lamp'}],
@@ -86,7 +86,7 @@ export const WAY=[
    through:['"There\'s a gap. Take it."','',{skill:'piloting',dc:17,win:`There's about a yard in it. Somebody throws a hat.`,lose:`It costs you a railing, and you've got somebody's washing. It takes a week to find out whose.`,lean:'w1',set:'way-gap'}]})}],
  // ---------- the same words, and somebody else saying them ----------
  ['snare',$=>f($,'way-tug'),async $=>{await tell($,`bait: …anybody? We're out of air. There are children. Please. We're out of air.
-   It's a yacht, this time. Her lights are going on and off.
+   A yacht, this time. Her lights are going on and off.
    juno!: She's drifting very *straight*.
    neve!: Somebody's reading that. It's written down. I'd know. I've written them.`);
   const a=await choose($,'It\'s the oldest rule there is. You\'d be a different ship, if you didn\'t stop.',{ask:['"*Spare Berth*, coming alongside. How old are the children?"',`bait: …Seven?

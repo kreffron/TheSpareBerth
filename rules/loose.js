@@ -59,7 +59,7 @@ at(T,'tn-done',{first:askTn});
 B.story.unshift({f:'br-taken',id:'taken',at:['ship',14,8,'A light on, in the galley'],who:[['twin',15,7,-1.2],['maska',17,8,-1.4],['maskb',12,6,1]],goal:'It\'s the middle of the night, and there\'s a light on in the galley. You turned it off.',run:async $=>{
   await tell($,`She's sitting at your table, with her gloves folded beside her. She's made herself a cup of tea.
    twin: Please don't shout. They're very young, and it's late, and they've all got their fingers on something.
-   There are twelve of them. They're at every door. They've been underneath you for two days, with their engine off, waiting for you to go to bed.
+   Twelve of them, at every door. They've been underneath you for two days, with their engine off, waiting for you to go to bed.
    twin: The catch on your galley hatch sticks, did you know? I was told about it. It cost me forty marks.
    juno!: What do you want?
    twin: I've got it, thank you.`);
@@ -104,7 +104,7 @@ after(B,'br-call',{f:'br-knife',id:'tomas-hurt',at:['ship',9,7,'Tomas, sitting d
    tomas!: Well, I wasn't sure. And then I was, and it seemed late to bring it up.`);
   await tell($,`Tomas does the stitching, on this ship. He's done all of you. Nobody's ever had to do Tomas.
    Juno's got him on the table. Neve's got the lamp. The bell's four hours off.
-   There's a man on the radio. He's got a stammer.
+   The man on the radio's got a stammer.
    holiday: This is brother who knows. I am holding microphone for him. He has washed his hands, he says, it is habit.
    fintan: H-hello. Who's got steady hands? No. D-don't tell me who's the bravest. Who's *steady?*`);
   let n=0;const did=async(p,o)=>{const a=await choose($,p,o);if(a.ok)n++;return a};

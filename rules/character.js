@@ -254,7 +254,6 @@ h1|“You aren’t wrong about the forms.”
 m1|“Mrs. Lark. You could just go home.”
 m1|Start washing up the cups.
 s1|“Eleven thousand people live in the piece
-m2|“Put it down, Julian. You must be so tired.”
 d1|Look at her. “It’s your house.”
 p2|Take the tank off. Put it down in the road.
 s1|“Juno. The one in the hat.”

@@ -32,19 +32,19 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
      sluice:['Break the ice wall. Let it out into the old tunnel.','',{skill:'engineering',dc:19,win:`Three taps. It goes like a window. The whole lot goes roaring off down the hill, and it's halfway to the sea before it's a slide.
       By morning, every child in Skerry's found it.`,lose:`So does the shelf.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once.
    ragna: That's not ours.
-   There are eight of them, with sledges, and they're at the back of the Keel, taking the stove.`);
+   Eight of them, with sledges, are at the back of the Keel, taking the stove.`);
   await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's just that it's the only thing they couldn't lift, with you holding on to it.
     una: Again, please. We've got a kettle on it.`);
   await tell($,`They go. They leave a sledge, and a hat, and one very small stove that nobody's ever seen before.
    una: We'll say that that's ours.`)}});
 // ---------- the fork: down the hole, or up to the Kettle ----------
-T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out in the snow'],who:[['ragna',17,9,-.6],['pip',14,9,1],['magnus',18,11,-1.6],['birk',15,12,3]],goal:'It\'s the morning after. Skerry\'s having its breakfast in the street. Go and sit down with them.',run:async $=>{await tell($,`There's a table out in the snow, because the roof's off the room that it was in. They're all sitting round it as though that's where it had always been.
+T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out in the snow'],who:[['ragna',17,9,-.6],['pip',14,9,1],['magnus',18,11,-1.6],['birk',15,12,3]],goal:'It\'s the morning after. Skerry\'s having its breakfast in the street. Go and sit down with them.',run:async $=>{await tell($,`The table's out in the snow, because the roof's off the room that it was in. They're all sitting round it as though that's where it had always been.
    pip: I was at the hole before it was light. There's still some of them down there. Fish. I could hear them. And there's something going up and down after them, with a lamp on it.
    pip: You could have a look today, or you could have a look tomorrow.`,`Magnus has got his hand flat on the pipe that runs under the street.
    magnus: It was warm on Sunday. Well. It was less cold. That's the Kettle, up at the back. Nobody's been in since Tor died.
    ragna: Where's Eskil? He's not had his tea.
    birk: He'll have gone fishing.
-   There's a cup at the end of the table, with a saucer on the top to keep it warm.`);
+   At the end of the table there's a cup, with a saucer on the top to keep it warm.`);
   await choose($,'You can go down, or you can go up. You won\'t get both done before dark.',{sea:['"Show me the hole."',`pip: Bring a hat. You won't need it. It's just that I like to see a person bring a hat.
      Magnus takes his hand off the pipe, and puts it back in his pocket.`,{set:'tn-fork-sea'}],
     kettle:['"We\'ll get the heat on first."',`magnus: Oh, good. It's through there. It's got scarves on it. I don't know why.
@@ -239,7 +239,7 @@ T.side('knit','What Tor Knitted',['tn-kettle'],[
  {f:'kn-2',goal:'Three more scarves are still tied to the valves. Read them.',text:'The scarves are a warning. There\'s something under the Kettle that wakes up every thirty years, and it\'s been twenty-nine and a half.',parts:[
   {f:'kn-a',at:['kettle',6,8,'A scarf with a pattern of waves'],run:async $=>tell($,`It goes up a bit more. It's like breathing. It's been getting slowly deeper, for as long as he'd been knitting it.
     There's a note sewn into the end. "SHE SNORES."`)},
-  {f:'kn-b',at:['kettle',11,8,'A scarf with nothing on it but knots'],run:async $=>{await choose($,'It\'s knots all the way along. There\'s a long one, and there are two short.',{read:['Read it with your thumb.','',{skill:'lore',dc:19,win:`It's dots and dashes. It says IF SHE SITS UP, SING.`,lose:`It's knots. You've got your thumb stuck in one.`,won:'kn-sing'}],ledger:['Give it to Ledger.',`ledger: "If she sits up, sing." I have checked it. I have checked it twice. It does say *sing*.`,{if:crew($,'ledger'),set:'kn-sing',like:['ledger',2]}],cut:['Unpick it, carefully.',`In the middle there's a small brass key, with a label. "BIG DOOR. DON'T."`]})}},
+  {f:'kn-b',at:['kettle',11,8,'A scarf with nothing on it but knots'],run:async $=>{await choose($,'It\'s knots all the way along. There\'s a long one, and there are two short.',{read:['Read it with your thumb.','',{skill:'lore',dc:19,win:`It's dots and dashes. It says IF SHE SITS UP, SING.`,lose:`It's knots. You've got your thumb stuck in one.`,won:'kn-sing'}],ledger:['Give it to Ledger.',`ledger: "If she sits up, sing." I have checked it. I have checked it twice. It does say *sing*.`,{if:crew($,'ledger'),set:'kn-sing',like:['ledger',2]}],cut:['Unpick it, carefully.',`In the middle there's a small brass key, with a label. "BIG DOOR."`]})}},
   {f:'kn-c',at:['kettle',20,5,'A very small scarf, half finished'],run:async $=>tell($,`It's green, and still on the needles, and about long enough for a baby.
     There's a pattern pinned to it. "FOR LOTTE'S. BY SPRING."`)}]},
  {f:'kn-3',at:['kettle',22,9,'The big door. (Don\'t.)'],text:$=>f($,'kn-song')?'The old digger under the Kettle sat up. Everybody sang. She lay down again. It’ll be somebody else’s turn in thirty years.':'You put the old digger under the Kettle back to sleep, the hard way. Somebody ought to knit it.',run:async $=>{await tell($,`It's red. It goes down a very long way, and there's a machine at the bottom of it that's as big as the Keel. It's the one that dug the hole. So they'd built the town on top.

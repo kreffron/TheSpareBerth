@@ -34,7 +34,7 @@ async function open($){const l=chart($),ui=$.ui.chart;let k;
 export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot($))return tell($,STAY[was]);
   if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';return Ring.start($)}
   (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
-    `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`It's quiet, between places. You can hear everyone breathing.`,
+    `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`Quiet, between places.`,
     `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
   await $.move('ship',21,7);await $.floor();$.muster(false);await onTheWay($);
   if(first)return BEGIN[k]($);

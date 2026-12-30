@@ -37,7 +37,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     who:['"Who are these people?"',`cass: They're monks, sir. And nuns. They're the ones who take you when nobody else will. We used to send them our… We'd send them the ones that we couldn't mend.
      cass: They never once sent anybody back.`]})}},
 {f:'br-land',id:'colm',at:['stair',12,8,'A man in a very small boat'],who:[['colm',14,8,-1.5]],goal:'Put down at Brendan\'s Rest.',run:async $=>{
-  await tell($,`There are ships all over the water. And there's a stair going up out of the sea, and there are people on it, all the way to the top, in blankets.
+  await tell($,`Ships, all over the water. A stair goes up out of the sea, and people are sitting on it, all the way to the top, in blankets.
    Nobody's pushing. A monk's going up and down with a kettle.
    colm: Are you hungry?`);
   await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
@@ -47,7 +47,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    colm: It's the lanes, d'you see. Four more shut since Sunday. That's four more pots of soup, and it's the same pot.
    caldis: And how many do you turn away?
    colm: How many do we what?`);
-  await tell($,`There are eight men in good gray coats, and they've got a stretcher, and the man on it would rather not be.
+  await tell($,`Eight men in good gray coats are carrying a stretcher, and the man on it would rather not be.
    colm: Oh, now. That's not nice. That's Mr. Lacey, and he's only just got comfortable.
    bailie: He owes fourteen thousand. He can be sick on his own time.
    juno: Hold my bread.`);
@@ -81,7 +81,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     fintan: Mind your f-feet. That's Mrs. Osei. She's asleep. She's n-not dead, we've checked.
     fintan: I'm Fintan. I was a surgeon. In the l-little war, on Pell. I've done everything on that trolley except the brakes.`);
    await choose($,'He\'s got four trays, and there are ten people looking at him.',{trays:['Take three of them.',`fintan: Oh, thank God. I m-mean that. It's a working expression.
-      You learn that you've got to look at the person before you look at the soup. The ninth one's got no hands, and he's very funny about it.`,{like:['moru',1]}],
+      You learn that you've got to look at the person before you look at the soup.`,{like:['moru',1]}],
      hurt:['"Who\'s the worst?"','',{skill:'medicine',dc:20,win:`You look. It isn't the one who's moaning. It's the girl by the window, who's being no trouble at all. She's gone gray, right round the mouth.
        fintan: …I walked past her. I've walked past her t-twice.`,lose:`You look. They all look the worst. You take the nearest, and you hold her cup.
        "You've got awful cold hands," she tells you. She doesn't let go of them.`,won:'fu-girl',like:['tomas',1]}],
