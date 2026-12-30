@@ -1,7 +1,7 @@
 // More of Act 1: the Company Floor before the hearing, the old gallery in Shaft Nine, and four people who need a hand.
 import {closes} from './leave.js';
 import {EXTRA} from './guide.js';
-export const FOLK={holt:['Ms. Holt, Payroll','holt'],osei:['Mr. Osei','clerk'],mabry:['Mabry, who listens','mabry'],quist:['Fenna Quist','quist'],mull:['Stoker Mull','mull'],tilde:['Tilde','tilde'],biscuit:['Biscuit',null],tape:['A voice on the speaker',null],scrap:['Scrapper','thug']};
+export const FOLK={holt:['Ms. Holt, Payroll','holt'],osei:['Mr. Osei','clerk'],mabry:['Mabry, who listens','mabry'],quist:['Fenna Quist','quist'],mull:['Stoker Mull','mull'],tilde:['Tilde','tilde'],biscuit:['Biscuit','biscuit'],tape:['A voice on the speaker',null],scrap:['Scrapper','thug']};
 export const TITLES={dome:'What the Dome Hears',play:'The Common Air, in Three Acts',payday:'Payday',biscuit:'Somebody’s Drone'};closes('act1-done',TITLES);
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 const hurt=($,k)=>{for(const u of $.party)u.hp=Math.max(1,u.hp-Math.ceil(u.hpMax/k))};
@@ -10,7 +10,8 @@ export const people={
   floor($){return[...(!$.has('holt-out')?[{id:'holt',x:12,y:2,turn:0}]:[]),...(onFloor($)?[{id:'osei',x:17,y:3,turn:2}]:[])]},
   town($){return[{id:'mabry',x:24,y:10,turn:1.5}]},
   under($){return $.has('play-done')||$.has('rowcall')&&!$.has('rowdone')?[]:[{id:'quist',x:13,y:11,turn:.8}]},
-  works($){return[...(!$.has('payday-done')?[{id:'mull',x:20,y:8,turn:-1.5}]:[]),...(!$.has('ines-exposed')?[{id:'tilde',x:8,y:9,turn:.6}]:[])]},
+  works($){return[...(!$.has('payday-done')?[{id:'mull',x:20,y:8,turn:-1.5}]:[]),...(!$.has('ines-exposed')?[{id:'tilde',x:8,y:9,turn:.6},...($.S.quests?.biscuit?.d?[{id:'biscuit',x:9,y:9,turn:-.9}]:[])]:[])]},
+  flats($){return $.active('biscuit')&&!$.has('biscuit-found')?[{id:'biscuit',x:23,y:7,turn:.5}]:[]},
   gallery:()=>[],skin:()=>[],
 };
 export const spots={
@@ -164,9 +165,9 @@ async function tilde($){if($.has('biscuit-found')&&$.active('biscuit'))return ti
     const a=await $.ask('She turns the box round, so you can see the needle. It jumps. It does look pleased to be asked.',[{id:'yes',text:'Which way is he?'},{id:'how',text:'What’s he like?'},{id:'busy',text:'We’re a bit busy, saving everyone.'}]);
     if(a.id==='how')await $.say([['tilde','He’s got one light that doesn’t work. He goes round things instead of over them. He’s scared of the big fan.'],['neve','I like him already.']]);if(a.id==='busy')await $.say([['tilde','All right.'],['','She turns the box back round, and pats it. She isn’t cross in the least. It’s unbearable.'],['neve','Captain.'],['you','…Which way is he?']]);
     await $.say([['tilde','Out on the flats. Past the big rock that looks like Mr. Crane.']]);q($,'biscuit','A survey drone called Biscuit is four days late for dinner. Follow the ping out on the Slag Flats.')}}
-async function ping($){await $.say([['','There’s a hollow behind the rocks. (It does look like Mr. Crane.) In the hollow sits a battered yellow survey drone, with one working light, quite still.'],['biscuit','Ping.'],['tomas','He’s not stuck. He’s got a third of a charge. He could’ve come home any time. Why hasn’t he…'],['','There’s another drone under him. It’s older, and it’s crushed on one side, and its number has worn off.'],['tomas','…Oh.'],['juno','He’s keeping it warm.']]);
+async function ping($){await $.say([['','There’s a hollow behind the rocks. (It does look like Mr. Crane.) In the hollow there’s a small brass survey drone. He’s had more polish than most ships. One of his lights is out, and he isn’t moving.'],['biscuit','Ping.'],['tomas','He’s not stuck. He’s got a third of a charge. He could’ve come home any time. Why hasn’t he…'],['','There’s another drone under him. It’s older, and it’s crushed on one side, and its number has worn off.'],['tomas','…Oh.'],['juno','He’s keeping it warm.']]);
   await $.say([['','“That’s scrap, that is,” says somebody, above you. “That’s ours. We’ve been waiting for the little one to run down.”'],['','There’s a sled on the ridge, half full of cut-up machines. There are several people standing beside it, with saws.']]);
-  const a=await $.ask('“You can have the yellow one if you like,” he says. “We only want the one that’s dying.”',[{id:'buy',text:'What’s it worth to you? (30 marks)',if:($.S.money||0)>=30},{id:'warn',text:'Take one step down that slope.',skill:'intimidation',dc:14},{id:'no',text:'No.'}]);
+  const a=await $.ask('“You can have the shiny one if you like,” he says. “We only want the one that’s dying.”',[{id:'buy',text:'What’s it worth to you? (30 marks)',if:($.S.money||0)>=30},{id:'warn',text:'Take one step down that slope.',skill:'intimidation',dc:14},{id:'no',text:'No.'}]);
   if(a.id==='buy'){$.pay(-30);$.set('biscuit-found');await $.say([['','He weighs it in his hand. He gives you ten back.'],['scrap','My lad’s got one of them. A little one. It follows him about.']]);$.pay(10)}
   else if(a.ok){$.set('biscuit-found');await $.say([['','They look at Juno. They look at the size of Juno. It seems that there’s plenty of other scrap about.']])}
   else{await $.say([['scrap','It’s a DRONE.'],['neve','He’s called Biscuit.']]);const won=await $.fight([['thug',26,4,'Scrapper 1'],['thug',27,6,'Scrapper 2'],['raider',25,9,'Scrapper With a Gun'],['thug',18,4,'Scrapper 3'],['thug',26,8,'Scrapper 4'],['raider',19,10,'Scrapper’s Brother']],{scale:.8,goal:{type:'guard',ward:['drone',22,7,'Biscuit','biscuit'],text:'Don’t let them get to Biscuit.'}});
