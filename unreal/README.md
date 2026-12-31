@@ -24,8 +24,8 @@ The story, the rules and the dice stay exactly as they are, in JavaScript. Unrea
 
 ## Setting it up, once
 
-1. Install **Unreal Engine 5.9** from the Epic Games Launcher. On Windows also install **Visual Studio 2022** with “Game development with C++”. On a Mac, **Xcode**. Install **Node.js** and **Git** (with Git LFS), and **Claude Code**.
-2. Get this repository: `git clone https://github.com/kreffron/TheSpareBerth`, then `git lfs install`.
+1. Install **Unreal Engine 5.9** from the Epic Games Launcher, **Node.js** and **Git** (its Windows installer includes Git LFS). On Windows also install **Visual Studio 2026** with “Desktop development with C++” and “Game development with C++”, and under Individual components the **MSVC v14.50** x64/x86 tools, because Unreal 5.9 doesn’t support 14.51. (Visual Studio 2022 17.14 also works.) On a Mac, **Xcode** and **CMake**. Open the folder in **Claude Code**, or the Code tab of the Claude desktop app.
+2. Get this repository: `git clone https://github.com/kreffron/TheSpareBerth`, then `git lfs install`. Claude can do everything from here to step 6: `CLAUDE.md` says how.
 3. Build the story library. From the repository folder:
 
    ```
@@ -35,12 +35,12 @@ The story, the rules and the dice stay exactly as they are, in JavaScript. Unrea
    cmake --install build/core --config Release
    ```
 
-   The third line plays the whole game twice. If it passes, the story works on this computer. (On Windows use the “x64 Native Tools Command Prompt for VS 2022”, which has cmake in it.)
+   The third line plays the whole game twice. If it passes, the story works on this computer. (On Windows use the “x64 Native Tools Command Prompt”, which has cmake in it.)
 4. Get the models ready: `npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp`, then
    `node tools/unrealassets.mjs ship,kestrel,bay --people pilot-f,juno,tomas,marrable,anselm,quill,raider --originals "<your folder of full-size Meshy files>"`
 5. Right-click `unreal/SpareBerth/SpareBerth.uproject` › Generate project files, then open it and let it build.
 6. In the editor: Tools › Execute Python Script › `Content/Python/import_models.py`, then type `import import_models; import_models.run()` in the Python box.
-7. Turn on the **All Toolsets** plugin, open Window › Unreal Assistant (or start Claude Code in the project folder), and check that it can see the editor.
+7. Unreal MCP and All Toolsets are already switched on in the project, and `.mcp.json` in the main folder points Claude at them. With the editor open, ask Claude “What’s selected in Unreal?” If it can’t see the editor, look at Edit › Editor Preferences › Agentic Workflows › Model Context Protocol, and start a new Claude session.
 8. Press Play. You should get the opening of the game as words, with number keys, on a floor with pegs for people.
 
 ## The first chapter, and how we’ll judge it
