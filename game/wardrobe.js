@@ -49,7 +49,7 @@ export const NAMED={
  siv:P('f','woman',1,'long','fair','shirt:d8d0c0:knit jacket:4a5a6a trousers:3c4048 boots:3a2e24'),
  marit:P('f','woman',2,'shortf','sand','shirt:8a9ab0:knit jacket:3a4c44:weave trousers:3a3c40 boots:2c2620',{size:1.02}),
  ane:P('f','woman',3,'buns','brown','shirt:7a8a6a:knit trousers:4c4640 scarf:b85a3a boots:3a2a20',{shape:slim}),
- sten:P('m','man',2,'parted','sand','tee:d8d4c8 trousers:4a4a50 boots:33281e',{beard:true}),
+ sten:P('m','man',2,'parted','sand','tee:d8d4c8 trousers:4a4a50',{beard:true}),
  eskil:P('m','man',1,null,'white','shirt:4a6a5a:knit jacket:5a4a34:weave trousers:44423e boots:2c241c',{beard:true,brow:0xd8d4cc,shape:{...old,sw:.8},size:.95}),
  hanne:P('f','woman',1,'buns','white','headscarf:8a3a3a:dots shirt:4a4a58:knit longskirt:33343e apron:d8d0c0 boots:2a2220',{shape:{fat:.6,head:1.09},size:.9}),
  edda:P('f','woman',2,null,'white','headscarf:4a6a8a:dots shirt:6a7a8a:knit longskirt:4a5058:weave shoes:2a2624',{shape:{fat:.5,head:1.1},size:.88}),

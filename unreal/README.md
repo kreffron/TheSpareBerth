@@ -72,6 +72,6 @@ If 1 or 5 fails, stop. The better use of the time is the browser version.
 
 ## What’s proved, and what isn’t
 
-**Proved here:** the whole game, start to end of Act 3, played through the messages alone, in Node and in the C++ library on Linux, with no faults. The ship rebuilt from the plain model files and the position list, and it matched. The Unreal C++ read by a compiler against a stand-in for Unreal, which catches slips of the pen and nothing more.
+**Proved here:** the whole game, start to end of Act 3, played through the messages alone, in Node, and in the C++ library on Windows, Mac and Linux (GitHub runs that test by itself whenever the library changes, and keeps the built library under Actions › story core), with no faults. The ship rebuilt from the plain model files and the position list alone, with everything where it should be. The Unreal C++ read by a compiler against a stand-in for Unreal, which catches slips of the pen and nothing more.
 
 **Not proved:** that the project builds in a real Unreal 5.9, that the import script’s option names are right, or that any of it looks good.

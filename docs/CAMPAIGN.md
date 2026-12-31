@@ -1,6 +1,6 @@
 # The Spare Berth: setting and campaign
 
-This describes the game as it stands in version 1.52. It has three acts, 82 places, 134 side missions and 99 fights, and it can be played from the first card to the dunes at sunset.
+This describes the game as it stands in version 1.54. It has three acts, 82 places, 134 side missions and 99 fights, and it can be played from the first card to the dunes at sunset.
 
 ## The Hyades, 2847
 
