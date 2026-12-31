@@ -11,11 +11,11 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    pip: I went down on my own. You're not meant to. I wanted to count.
    She doesn't say how many.`,`pip: Shh.
    Wind, and the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
-   pip: Hear that? No. That's right. There used to be whistling. You could hear them from up here. Char, and cod, and the big slow ones that nobody's named. They'd come to the lamp.
-   pip: They're cold. That's all. They've gone off to find somewhere that isn't. I'd go too.`);
+   pip: Hear that? No. That's right. There was whistling, once. You'd hear them from up here. Char, and cod, and the big slow ones that nobody's named. They'd come to the lamp.
+   pip: Cold, that's all. They'll be off looking for somewhere that isn't. I'd go too.`);
   const a=await choose($,'She\'s tied a line to her belt. She\'s got five more on a hook, and five suits.',{why:['"Why\'s it cold? It\'s an ice world."',`pip: On top.
      pip: Underneath, there's the Kettle. There's a hole in the world, up behind the town, and it's hot, and somebody clever put a pump on it. It warms the houses, and then it goes down there and it warms the sea. That's why there is a sea.`],
-    tell:['"Magnus says you won\'t say what you saw."',`pip: I said I'd seen nothing. That's just what I saw. There wasn't one fish. There wasn't one weed that was growing.
+    tell:['"Magnus says you won\'t say what you saw."',`pip: I said I'd seen nothing. That's just what I saw. Not a fish. Not a weed growing.
      pip: And there was something with a light on it, going up and down. It isn't ours.`,{like:['cass',1]}],
     go:['Take a suit off the hook.',`She's got ice in her eyebrows.
      pip: Have you done it before?
@@ -35,7 +35,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
     ${f($,'tn-mile')?`cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.`:`cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);$.set('tn-bell')}}],run:async $=>{
   await tell($,`The light's coming back. It's low, and it's steady, and it's going up and down between the weeds. There's another one behind it.
    cass: It's a trawler, sir. It's an automatic. It thinks we're fish.`);
-  await battle($,[['walker',22,7,'The Trawler'],['drone',14,5,'Net Drone 1'],['drone',26,13,'Net Drone 2'],['stalker',20,15,'Gaff Drone'],['drone',9,14,'Net Drone 3']],{scale:.95,goal:{type:"touch",auto:3,label:"Cut the line",text:"Cut the three net lines, or break it."},way:{q:"It’s stopped. The light’s going over you, one at a time.",text:"“We’re not fish.” Hold up something that isn’t a fish.",skill:"deception",dc:16,win:"You hold up a boot. It considers the boot. There's a click, and a small green light, and it goes round you, politely, and away.",lose:"You hold up a boot. It's got a setting for boots."}},`pip: That was no tugs. I don't like no tugs. Drink that. It's hot, and it's got something in it. Off you go again.`);
+  await battle($,[['walker',22,7,'The Trawler'],['drone',14,5,'Net Drone 1'],['drone',26,13,'Net Drone 2'],['stalker',20,15,'Gaff Drone'],['drone',9,14,'Net Drone 3']],{scale:.95,goal:{type:"touch",auto:3,label:"Cut the line",text:"Cut the three net lines, or break it."},way:{q:"It’s stopped. The light’s going over you, one at a time.",text:"“We’re not fish.” Hold up something that isn’t a fish.",skill:"deception",dc:16,win:"You hold up a boot. It considers the boot. There's a click, and a small green light, and it goes round you, politely, and away.",lose:"You hold up a boot. It's got a setting for boots."}},`pip: That was no tugs. I'll not have no tugs. Drink that. It's hot, and there's something in it. Off you go again.`);
   if(f($,'tn-fork-kettle')){$.set('tn-fewfish');await tell($,`It goes over slowly, the way things do down here. Its light swings round, once, across the whole green forest, and goes out.
    You cut the net. You hold it open, and you wait for them to go.
    They don't. They just come down, one at a time, turning over, like spoons. You count them out. It's fourteen.`,`pip: How many tugs was that?
@@ -50,7 +50,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    pip: …That's one tug.
    She sits down on the ice, and puts her hands over her face, and goes on doing it.
    pip: That's supper in every house by dark. That's the first one this month that isn't pretend.
-   pip: It won't last. They'll not stay while it's cold. You've got to go up to the Kettle. Old Tor ran it, and he died in the autumn, and nobody's liked to say they don't know how.`);await $.move('skerry',22,11)}},
+   pip: It won't last. They'll not stay while it's cold. You'll need to go up to the Kettle. Old Tor ran it, and he died in the autumn, and nobody's liked to say they don't know how.`);await $.move('skerry',22,11)}},
 {f:'tn-kettle',goal:'The Kettle warms the town, and the sea under it. Find out why it\'s stopped.',parts:[
   {f:'kt-a',at:['kettle',7,5,'A valve, tied shut with a scarf'],run:async $=>tell($,`A green scarf, tied neatly, and a note. "IT GOES BANG. TOR."
     tomas: He'd got every one of these in his head. There isn't a drawing in the place. There's just knitting.
@@ -151,8 +151,8 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   await tell($,`Nobody called this, and nobody's in charge of it. Three hundred people have left their suppers and walked out into the dark, at thirty-one below, and they don't know the way.
    cass: It was only the log.
    birk: They've not all come here. Some of them turned off for the quarry. Gudrun's in front. She's got a boat hook.
-   birk: It's our own lads up there. They've got rifles, and it's dark.
-   pip: And there's forty gone round to Una's. I didn't like the look of them. They were being nice.`);
+   birk: It's our own lads up there, with rifles, in the dark.
+   pip: And there's forty gone round to Una's. I'd not care for the look of them. They were being nice.`);
   const a=await choose($,'You can be in one place.',{ice:['Take the front of the line. Rope them together, and walk them in.','',{skill:'survival',dc:18,win:`You count them onto the rope, and at the ship you count them off again. It's three hundred and six, both times.`,lose:`You count three hundred and six onto the rope, and three hundred and four off it. You go back. They're sitting behind the pram, the pair of them, trying not to be a trouble to anybody.`,set:'to-ice',like:['cass',1]}],
     quarry:['Run for the quarry road. Get in front of Gudrun.','',{skill:'acrobatics',dc:20,win:`gudrun: Get out of the way, please.
       you: There's a boy on that ridge who's seventeen, and he can't see your face.
@@ -173,7 +173,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    In Skerry, everybody brings their own chair. There aren't any chairs.
    una: I'd got it ready, you know. I've had it ready for four years. And that boy's read it out between the weather and good night.
 `+(crew($,'cass')?`cass!: I'm sorry, ma'am.
-   una: Whatever for? You're the only one who said it.`:`She isn't angry with him. She seems to be trying it, to see if she could be.`));
+   una: Whatever for? None of the rest of us said it.`:`She isn't angry with him. She seems to be trying it, to see if she could be.`));
   await choose($,'She\'s darning a small sock. It isn\'t hers. She hasn\'t got anybody that small.',{bell:['Put the ship\'s bell on the table.',`una: I've been waiting four years for somebody to do that.`,{if:f($,'tn-bell')}],
     why:['"Why didn\'t you tell them?"',`The needle stops.
      una: I was going to.`],
@@ -197,4 +197,4 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
      But her shoulders have come down. You think she'd have thanked you, if there'd been a word for it.
      cass: Sir. She's had four years of tonight.`,{set:'una-kept',like:['cass',-1]}]});
   await tell($,`una: Your letter's with Aksel. He has it up at the quarry, in his grandmother's sewing box. The Hundred Steps. He has the heart of my Kettle there, too. It's running his heaters.
-   una: He's not a bad boy. I taught him to read. That's what frightens me. He'll have got it all worked out.`)}});
+   una: He's not a bad boy. I taught him to read. That's what frightens me. He'll have it all worked out.`)}});

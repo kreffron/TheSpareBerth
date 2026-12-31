@@ -252,7 +252,7 @@ tomas:[
   await choose($,'He\'s got a letter in his top pocket. This one\'s got a stamp on it.',{miss:['"You could have stayed with him."',`tomas: I did think of it. He said, "Go on. You'll only follow me about, mending things."
      tomas: He's right. It's a wonderful thing, to be known that well. It's *appalling*.`,{like:['tomas',2],lean:'p1'}],line:['"What was the line about integrity?"',`tomas: Oh, it was good. It had a semicolon in it.`,{like:['tomas',2]}]})}},
  {f:'vw-t2',when:$=>f($,'om-choice'),n:'the collar on the tree',run:async $=>{await tell($,f($,'om-off')?`tomas: You took it off. Just like that. Two hundred years of the best engineering in the Hyades, and you put it down in the mud, and it *rained*.
-     tomas: I ought to have been shocked. I found I'd got my hat off.`:f($,'om-farm')?`tomas: You gave Farid the key. My brother. He once lost a cow in a field with one gate.
+     tomas: I ought to have been shocked. I found I'd got my hat off.`:f($,'om-farm')?`tomas: You gave Farid the key. My brother. He once lost a tractor in a field with one gate.
      tomas: He's got it on a string round his neck. He shows people. He says, "I'm not going to use it. I'm just going to *have* it."`:`tomas: Young Hale. You left it with him. I'll be honest, I thought you'd gone mad.
      tomas: Farid says he's out there at five every morning. He's killed nearly everything he's planted. They're all fond of him.`);
   await choose($,'It\'s raining on the recording. He\'s got a recording of it. He plays it when he can\'t sleep.',{own:['"Do you think that anybody ought to own it?"',`tomas: Water? No. But somebody ought to be up at five in the morning. I've been trying to think of a word for the difference.

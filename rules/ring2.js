@@ -245,12 +245,12 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   else await tell($,`He's got fifty of the masked behind him, and Dray's own guards as well. Somebody's carrying the torch for him.
    slade: Nineteen worlds, and a room. And tomorrow there'll be four billion more at the door, and you'll have a vote on that as well. I'd sooner it was done tonight.`,f($,'uc-stop')?`He goes over to the slot in the wall, where the orders come out. He waits. Nothing does.
    "Have we got the slip, sir?" says somebody, at the back. "Only there's always been a slip."
-   You hear a good many boots, going quietly back down the stairs.`:`He's got a slip of paper. He holds it up, so that everybody can see the stamp. It says CUT FINAL LANE.
+   You hear a good many boots, going quietly back down the stairs.`:`He has a slip of paper. He holds it up, so that everybody can see the stamp. It says CUT FINAL LANE.
    maren!: That's my name on it. I never signed that!
    slade: No, Resident. You were on the floor.`);
   await choose($,'The torch is already on the wire. It\'s going from white to red.',{run:['Go straight at them.',`You haven't got a plan. It's quite restful.`,{like:['juno',2]}],
     three:['"I\'m going to count to three."',`You say one.
-     It's got about, you see. It's been to six worlds, and it's got a bit bigger on each of them.
+     It's got about, you see. It's been to six worlds, and it has a bit bigger on each of them.
      You haven't said two yet, and there are four of them sitting on the floor with their hands on their heads.`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'cu-half',like:['juno',2]}],
     talk:['"Look up. Look at what you\'re cutting."','',{skill:'science',dc:23,win:`There's a small blue ball, right out at the end of the wire. It has a light on, on one side of it.
      Three or four of them have put their guns down. They look as though they'd only just woken up.`,lose:`It's pretty. It doesn't make any difference.`,won:'cu-half'}]});

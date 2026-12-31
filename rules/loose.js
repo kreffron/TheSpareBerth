@@ -99,7 +99,7 @@ B.cast({maska:['A boy with a camera','masked'],maskb:['Masked Trooper','maskgun'
 after(B,'br-call',{f:'br-knife',id:'tomas-hurt',at:['ship',9,7,'Tomas, sitting down'],goal:'Tomas has been sitting down for an hour. That isn\'t like him.',run:async $=>{
   await tell($,`He's in the galley, holding the kettle. He's trying to work out if it can be mended.
    tomas!: I didn't like to say while you were on the radio.
-   He opens his coat. He's got a tea towel in there, folded over twice. It used to be a white one.
+   He opens his coat. He has a tea towel in there, folded over twice. It used to be a white one.
    tomas!: It went through the kettle, you see. I'd rather hoped it had stopped there.
    juno!: That was *nine hours ago*.
    tomas!: Well, I wasn't sure. And then I was, and it seemed late to bring it up.`);
@@ -176,9 +176,9 @@ at(S3,'a3-crack',{first:$=>say($,`You've seen him before. He had egg on his cuff
 
 // ---------- good wishes ----------
 at(B,'br-scrub',{last:$=>say($,`juno!: Hang on. Turn that one over.
-   There's a packer's stamp on the bottom of the box, under the ribbon. INARI. AIR WORKS STORES. It's got a neat initial next to it.
+   There's a packer's stamp on the bottom of the box, under the ribbon. INARI. AIR WORKS STORES. It has a neat initial next to it.
    juno!: That's *home*. That's our stores. Who's got the key to our stores?`)});
-S3.cast({crane3:['Mr. Crane, of Pureair','crane'],buyer:['A man with a baby on his arm','walk3'],sandm:['A woman from the queue','walk5']});
+S3.cast({crane3:['Mr. Crane, of Pureair','crane'],buyer:['A man with a baby on his arm','walk3'],sandm:['A woman from the queue','x-sandm']});
 S3.side('sand','With Good Wishes',['a3-soup'],[
  {f:'sa-1',at:['long',26,4,'A shop with a ribbon on the door'],who:[['crane3',26,3,0],['buyer',24,5,1.4]],text:'A shop on the Long Mile is selling air filters, in lovely white boxes. You\'ve seen the boxes before.',run:async $=>{
   await tell($,`PUREAIR. FOR THE ONES YOU LOVE. There's a pyramid of white boxes in the window, each with a bow on it. There's a line out of the door.

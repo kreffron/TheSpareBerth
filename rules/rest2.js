@@ -11,11 +11,11 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
  {f:'tu-stone',at:['stones',18,9,'A new stone, with a joke on it'],who:[['colm',19,8,-.6]],run:async $=>{await tell($,`"MALACHY. HE SAID HE WOULDN'T, AND HE DID."
     Every one of the stones has got a bell on it. When the wind gets up, the whole hill talks.
     colm: He cut that himself. He'd been at it for years. Look round the back.
-    colm: I'd bring him up his egg, of an evening. He'd ring them on the teacups. I thought he was only being annoying.`)}},
+    colm: I'd be bringing him up his egg, of an evening, and he'd be ringing them on the teacups. I thought he was only being annoying.`)}},
  {f:'tu-bees',at:['orchard',7,8,'Three hives, all humming the same thing'],who:[['cuddy',8,8,-1.2]],run:async $=>{await tell($,`They're not flying. If you put your ear on the lid, there's a hum.
     cuddy: Listen. No, listen. Up, up, down. Up. He used to come and hum at them. Every day, for fifty years. And they've got it off by heart, and they've taught the young ones.
-    You write it down. You get stung once, on the ear, by one who thinks you've got it wrong.`);await choose($,'He isn\'t looking at you. He\'s looking up, at nothing.',{air:['"What is it that they don\'t like?"',`cuddy: I don't know. It's thin. It's like when somebody's been in your chair.
-      cuddy: It started when they put the new filters in. From the government. Lovely white boxes. They'd got a bow on.`,{set:'tu-filter'}],leave:['Leave them something sweet.',`You put it on the step.
+    You write it down. You get stung once, on the ear, by one who thinks you've got it wrong.`);await choose($,'He isn\'t looking at you. He\'s looking up, at nothing.',{air:['"What is it that they don\'t like?"',`cuddy: I don't know. It's thin. It's like somebody was after sitting in your chair.
+      cuddy: It started when they put the new filters in. From the government. Lovely white boxes, with a bow on them.`,{set:'tu-filter'}],leave:['Leave them something sweet.',`You put it on the step.
       After a while, one of them comes out. She goes in again. There's a good deal of discussion.`,{like:['moru',1]}]})}}],run:async $=>{await tell($,`You've got sixty-three changes, and there are sixty-four.
    ledger: There is one missing. It is the last one. It is the one that brings it home.`)}},
 {f:'br-hail',id:'ita',at:['library',12,6,'Mother Ita, with a headset on upside down'],who:[['ita',12,8,3.14],['vance',14,6,-1.6],['moru',10,7,1.2],['fintan',17,8,-1.4]],goal:'Something\'s happened. Everybody\'s gone up to the Scriptorium.',run:async $=>{
@@ -23,8 +23,8 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    ros: I'm only asking. Over.
    A small bell goes. It's on Moru's coat.`);
   await tell($,`vance: No.
-   She's neat, and pale, and she's got a Secunda badge, and she hasn't taken her coat off.
-   vance: I'm sorry. I'm Dr. Vance. I came to close you down, actually. I've been here for four days, and I keep on being given soup.
+   She's neat, and pale, and she has a Secunda badge, and she hasn't taken her coat off.
+   vance: I'm sorry. I'm Dr. Vance. I came to close you down, actually. I've been here for four days, and I keep on being given a mop.
    vance: The Gray takes one in five. I had a ward at Secunda with sixty beds in it. I let one ship in, because they asked. I have four beds now.
    vance: There are eleven hundred sick people on this island. If you open that door, you'll kill two hundred of them. That isn't unkind. It's only sums.`);
   const a=await choose($,'Everybody\'s looking at Mother Ita. Mother Ita\'s looking hard at the headset.',{law:['"Nobody\'s refused air, water or a berth. It\'s the oldest law there is."',`vance: I know. I know it is. I have it over my desk.
@@ -36,7 +36,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
      vance: You don't go aboard a plague ship.
      ita: Don't you? How do you know what they've got?`,{set:'ha-look',like:['cass',1]}]});
   await tell($,`ita: They've two days. The tide's out tomorrow night; that's the only time you could land anything that size. So we've till then to be clever.
-   ita: Captain. You've got a ship. You've had whatever's going, I should think. Go up and look. Take them some bread.
+   ita: Captain. You've the ship. You've had whatever's going, I should think. Would you ever go up and look? And bring them bread.
    moru: I am…
    You hadn't seen her do that.
    moru: I am staying with the door.`);await tell($,`Moru's got one hand flat on the wall.`)}},
@@ -161,8 +161,8 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
  {f:'cw-lamps',at:['causeway',8,5,'Lamps, all the way across'],who:[['cuddy',9,4,.6]],run:async $=>tell($,`cuddy: One every ten yards. If you can't see the next one, then stop, and shout. There's a hole out there that had a horse.
    He has two hundred jam jars. By the time it's dark, there's a string of little lights going out over the wet sand until you can't tell which are lights, and which are stars.`)},
  {f:'cw-carts',at:['stair',12,15,'Everything with wheels'],who:[['pilar',14,15,-1.4],['aber',15,15,-1.4]],run:async $=>{await tell($,`They've brought trolleys, and wheelbarrows, and a pram, and a thing that Brother Fintan insists is a bus.
-    pilar: I'm in charge of transport. Nobody else has got wheels.
-    She's got a wheelchair, and she's bolted a rocket to it.
+    pilar: I'm in charge of transport. Nobody else has wheels.
+    She has a wheelchair, and she's bolted a rocket to it.
     pilar: It's mostly a flare.`);await choose($,'Mr. Abernathy\'s sitting in the pram.',{ab:['"Mr. Abernathy. Can you walk?"',`aber: Certainly not. I've been told to avoid excitement.
       You look at him. He gets out of the pram.
       aber: It's a medical miracle. I shall want it written up.`,{set:'ab-walk',like:['moru',1]}],pi:['"Show me how fast it goes."',`It goes fast. It goes in a straight line, until it doesn't. She comes back with seaweed on her head, and she's howling.
@@ -186,5 +186,5 @@ B.chapter({f:'br-cause',meet:['causeway',27,7,`Somebody shouts, down on the sand
    The causeway's gone. There's just a line of jam jars, going out, one after the other. They go *plip*.
    ita: How many?
    ledger!: Three hundred and twelve.
-   ita: How many should there be?
+   ita: How many should there be of us?
    ledger!: Three hundred and twelve. I should like to say it again. I have so seldom been able to.`);await $.floor()}});

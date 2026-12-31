@@ -3,7 +3,7 @@ import {tell,choose,aboard,chat} from './kit.js';
 import {C} from './chicago.js';import './chicago4.js';
 import {after} from './ring3.js';import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-C.cast({foss:['Sir Peregrine Foss, in tickets','foss'],dee:['Dee Gage, aged nine, seat 2,204','kc3'],ty:['Ty, aged ten','kc2'],docn:['Dr. Ross, with one suitcase','nurse2'],hal:['The pilot of Ship One','flora']});
+C.cast({foss:['Sir Peregrine Foss, in tickets','foss'],dee:['Dee Gage, aged nine, seat 2,204','kc3'],ty:['Ty, aged ten','kc2'],docn:['Dr. Ross, with one suitcase','x-docn'],hal:['The pilot of Ship One','x-hal']});
 C.door('tunnel','slips',16,6,'Rosemary\'s boat, to the slips',[2,10],'ci-ni1');C.door('slips','tunnel',0,10,'Rosemary\'s boat',[16,5]);
 after(C,'ci-top2',
 {f:'ci-ni1',id:'gageb',at:['loop',26,3,'Captain Gage, with her cap off'],who:[['gage',26,2,0],['sub',24,4,1.4]],goal:'Captain Gage has followed you out into the street. She wants a word.',run:async $=>{
@@ -24,7 +24,7 @@ after(C,'ci-top2',
 {f:'ci-nine',goal:'Nine thousand people, and nobody\'s told them. Talk to three of them, before the whistle goes.',need:3,parts:[
   {f:'ni-dee',id:'dee',at:['slips',12,9,'A girl on a suitcase'],who:[['dee',13,9,-1.5]],run:async $=>{await tell($,`Everybody's got one small case and a blue card. They're standing on a carpet. Somebody's gone to the trouble of putting down a carpet.
      dee: Are you on Four? I'm on Four. I'm two thousand, two hundred and four.
-     She's got a sticker of a dog on her case. She's sitting on it, so that nobody'll take it for theirs.
+     She has a sticker of a dog on her case. She's sitting on it, so that nobody'll take it for theirs.
      dee: Ty's on Friday's. He's bringing the black ones. I've got the red ones. It's so we *have* to find each other.`);
      await choose($,'She\'s opened the case to show you. It\'s half a set of checkers, a clean shirt, and a sandwich with TY on it.',{true:['"Dee, there isn\'t a Friday boat."',`She doesn't cry. She looks at the sandwich.
        dee: Mom had the voice on. The one for shots.
@@ -56,7 +56,7 @@ after(C,'ci-top2',
      The one next to her in the cockpit's empty. There's a hat on it.`);
      await choose($,'Behind her there\'s a whole ship, all lit up, and as clean as a plate.',{road:['"The road goes both ways, you know. We came in on it."',`hal: Both ways.
        hal: So you could take a load out, and then you could…
-       She's got her hand flat in the air, like a plane. She turns it round. She brings it back.
+       She has her hand flat in the air, like a plane. She turns it round. She brings it back.
        hal: Nobody said it went *back*.`,{set:'ni-both',like:['tomas',3]}],
       screw:['"Rosemary. What was that about a little screw?"',`sub: One in each. Brass. She'd have to notice that they'd gone, and she's not the noticing kind.
        sub: Nine ships. I'm eighty-one. I can do it in twenty minutes, if nobody *talks* to me.
@@ -65,7 +65,7 @@ after(C,'ci-top2',
   run:async $=>{
   await tell($,`Somebody blows a whistle. Nine thousand people pick up nine thousand cases, all together. It sounds like one large animal, turning over.
    foss: Ladies! Gentlemen! Blue cards in the left hand, if you'd be so good! No pianos! Madam, I *did* say about the parrot.
-   He's got a carnation, and a megaphone. He sees you, and he comes over with his arms out.
+   He has a carnation, and a megaphone. He sees you, and he comes over with his arms out.
    foss: Captain! You'll be wanting a good seat. I can do you something near the front.
    foss: Do keep your voice down. They're under the impression that everybody's got one.`);
   const lever=['ni-count','ni-true','ni-bell'].filter(k=>f($,k)).length,b=await choose($,'The first of them have got one foot on the gangway.',{tell:['Take the megaphone. "There isn\'t a second sailing."','',{skill:'persuasion',dc:lever>1?21:23,lever:['ni-count'],win:`It goes round that enormous wet room, and comes back.
@@ -102,7 +102,7 @@ after(C,'ci-top2',
      And then the whole line turns round, starting from the back, so that the last ones are first. It goes up the stairs to Union Station with its cases, and its parrot.`,
    `docn: End bed. There's a woman with a bell. I'm coming, I'm *coming* —
    foss: I do hope that nobody'll be wanting a refund.
-   Ledger's walking up beside them with his notebook out. He's got a new page.
+   Ledger's walking up beside them with his notebook out. He has a new page.
    ledger!: Good evening. I wonder if I might ask what you do?`);
   await tell($,`Dee hasn't moved. She's holding the case on her knees.
    dee: Is he still at Aunt Rhoda's?

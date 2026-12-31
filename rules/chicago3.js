@@ -1,7 +1,7 @@
 // More of Chicago: a dog with somewhere to be, a pass that everybody’s got, a film with no ending, a lady on a train, and the big wheel.
 import {tell,choose,chat,crew,aboard,known} from './kit.js';import {battle} from './tern2.js';import {C} from './chicago.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-C.cast({rudy:['Rudy, with a watering can','teo'],halsted:['A dog called Halsted',null],nowak:['Mr. Nowak, who used to drive the L','oldman4'],eddie:['Eddie Vrba, printing','walk7'],marisol:['Marisol, with a pass','walk6'],morrie:['Morrie Blum, projectionist','reel'],ida:['Ida, who was seven','lady4'],delac:['Mrs. Delacroix, by the window','gran4'],teo:['Teo, from across the hall','bootboy'],ana:['Ana Marchetti, up a ladder','walk4'],medic5:['An ambulance man, asleep standing up','medic4'],pigeon:['A man on a roof, with pigeons','gardn'],bikes:['A girl who mends bicycles','sunniva'],offd:['A Continuance guard, on her break','contg'],sign4:['A man repainting a sign','walk5'],swim:['Two old ladies, in bathing caps','noodle'],nun4:['A young nun','nurseb'],soup5:['A boy, stirring','kc4']});
+C.cast({rudy:['Rudy, with a watering can','teo'],halsted:['A dog called Halsted',null],nowak:['Mr. Nowak, who used to drive the L','oldman4'],eddie:['Eddie Vrba, printing','x-eddie'],marisol:['Marisol, with a pass','walk6'],morrie:['Morrie Blum, projectionist','x-morrie'],ida:['Ida, who was seven','lady4'],delac:['Mrs. Delacroix, by the window','x-delac'],teo:['Teo, from across the hall','bootboy'],ana:['Ana Marchetti, up a ladder','x-ana'],medic5:['An ambulance man, asleep standing up','medic4'],pigeon:['A man on a roof, with pigeons','gardn'],bikes:['A girl who mends bicycles','sunniva'],offd:['A Continuance guard, on her break','contg'],sign4:['A man repainting a sign','walk5'],swim:['Two old ladies, in bathing caps','noodle'],nun4:['A young nun','nurseb'],soup5:['A boy, stirring','kc4']});
 // ---------- a dog with somewhere to be ----------
 C.side('stray','A Dog Called Halsted',['ci-loop'],[
  {f:'dg4-1',id:'halsted',at:['loop',15,11,'A dog, with a ball'],text:'There\'s a dog in the Loop. He\'s got a sandwich in his mouth, and he isn\'t eating it.',run:async $=>{await tell($,`He's sitting in the middle of the street, and people are going round him. He's gray, and tan, and a good deal of him is eyebrows. He has a collar made out of a bit of seat belt, and a tag that says HALSTED ST.
@@ -9,7 +9,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    neve: He's asking.
    juno: He's a dog.
    neve: He's a dog who's *asking*.
-   He walks ten yards. He's got a patient sort of face.`);
+   He walks ten yards. He has a patient sort of face.`);
    await choose($,'He\'s got the sandwich by one corner, so as not to get any on him.',{go:['Follow the dog.',`He'd clearly been expecting to have to explain it.`,{lean:'p1',like:['neve',3]}],
     throw:['Throw the ball first.',`It goes about a block. Then he looks at you, quite kindly.
      He goes and gets it. He's being polite. He puts it down, and he picks up the sandwich again, and he starts from the beginning.`,{like:['tomas',2]}]});$.ui.pet?.(15,11)}},
@@ -20,7 +20,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    moru: Thank you. I will carry it.
    teach: He goes down to the Pier with them. Every day. We're not allowed that far.`)}},
  {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for nine days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backwards, pulling.
-   There's a man in there. He's about eighty. He's got a row of sandwiches, along the keel, all wrapped up in newspaper. There are seven of them.
+   There's a man in there. He's about eighty. He has a row of sandwiches, along the keel, all wrapped up in newspaper. There are seven of them.
    nowak: Is that the inspector?
    nowak: I've been saving them for him. He goes off somewhere, and he comes back without having had a *thing* to eat. He's skin and bone.
    The dog lies down along the side of him. He puts his chin on the old man's chest, where it's rattling.
@@ -122,7 +122,7 @@ C.side('film','How It Ends',['ci-winnie'],[
    Nobody says "Awww." They've all turned round.
    morrie: I left the lamp on. In case you wanted the light.
    caldis: Give me the suitcase.
-   You don't know where he's got the hat from. He goes and stands in front of the screen, just where the man was, and his shadow goes up the wall behind him, twenty feet high.
+   You don't know where he has the hat from. He goes and stands in front of the screen, just where the man was, and his shadow goes up the wall behind him, twenty feet high.
    caldis: Well, somebody has to be the lady.`);
    const l=await choose($,'There\'s a hat. It\'s Ida\'s. She\'s holding it out.',{juno:['Juno.',`juno: No. No! Give me that.
      She walks to the edge of the dock. There isn't a dock. You'd swear that you could hear the water.
@@ -211,7 +211,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
   {f:'bw-belt',at:['union',10,13,'A great many people, holding up their trousers'],who:[['teach',12,13,-1.4]],run:async $=>{await tell($,`Forty feet of belt. You'd asked one man. You'd only asked him if he'd *seen* any.
      He's thought about it. Then he's taken his off. And the man next to him's done it.
      teach: It's fractions! If each belt's three feet, and they've got to overlap by six inches —
-     The children have laid them end to end down the middle of the station. There's one with a silver buckle in the shape of a duck.
+     The children have laid them end to end down the middle of the station. There's one with a silver buckle in the shape of a pretzel.
      caldis: I should like it known that that one was *mine*.`)}},
   {f:'bw-grease',at:['loop',6,10,'The back door of a pizza place'],who:[['dish',5,10,1.5],['tavern',8,10,-1.5]],run:async $=>{await tell($,`dish: Grease? You came to the right guy.
      tavern: He's got a *drum* of it. He's never thrown it out. He's got grease in there from before our mother died.
@@ -230,7 +230,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
    await tell($,`There's a *tick*.
    One bulb comes on. It's at the very bottom. It's yellow, and it's about as bright as a match. It starts to go up.
    And then the one behind it comes on, and the one behind that.
-   The wheel's lit, all the way round. It's red and white and gold, and it's in the lake as well, upside down. It goes on up into the brown sky, and it's got its own little patch of evening round it.
+   The wheel's lit, all the way round. It's red and white and gold, and it's in the lake as well, upside down. It goes on up into the brown sky, and it has its own little patch of evening round it.
    Down at the end of the pier there's a woman, with a lamp in her hand. She's forgotten to put it down.
    lupe: …*Ana?*
    ana: Yeah. So. I was wrong.`);
@@ -243,7 +243,7 @@ C.side('wheel','Left a Light On',['ci-union'],[
 const T=(...a)=>C.talk(...a);
 T('pier','swim',13,9,.4,'Two old ladies, in bathing caps','ci-land',chat('ysw4',`swim: We go in every morning. It's four degrees. It smells of pennies.
    swim: Doris goes in first. If Doris stops shouting, then I don't go in.`,`swim: They say it's not good for you. I say, "What is?"`,`swim: There was a light out on the water, the night before you came. Doris said, "That's a ship." I said, "That's your *eyes*, Doris." I've had to buy her a drink.`));
-T('pier','ana',24,5,-2.6,'Ana Marchetti, under a great many lights',['bw-3'],chat('yan4',`ana: She comes and sits up in the top one, with her lamp. She still does the signal. I said, "Loops, there's *two thousand bulbs*." She said, "I like to be specific."`,`ana: I kept the duck buckle on. I hope he doesn't want it back.`));
+T('pier','ana',24,5,-2.6,'Ana Marchetti, under a great many lights',['bw-3'],chat('yan4',`ana: She comes and sits up in the top one, with her lamp. She still does the signal. I said, "Loops, there's *two thousand bulbs*." She said, "I like to be specific."`,`ana: I kept the pretzel buckle on. I hope he doesn't want it back.`));
 T('loop','bikes',27,9,-1.4,'A girl who mends bicycles',['ci-union'],chat('ybi4',`bikes: They're not mine. They're anybody's. You take one, you leave it someplace, somebody else gets on. I just go round with a pump.`,`bikes: You get about six blocks before you've got to stop and breathe. So I painted a line, every six blocks. There's a chair at every one. I didn't put the chairs there.`,`bikes: That ship of yours. Does it have, like, pedals?`));
 T('loop','sign4',30,8,-1.4,'A man repainting a sign',['ci-land'],$=>tell($,$.next('ysi4',[`sign4: It said, NO LOITERING. I've been meaning to fix it for years. I've done the NO.`,f($,'ci-last')?`sign4: I'm doing one for the door. It's the same as the one on the station. FULL. COME IN ANYWAY. I had to ask how to spell "anyway". I'd never had to write it down.`:`sign4: The Continuance sent me out to do a new one. It says PLEASE BREATHE CONSIDERATELY. I've been at it for three weeks. I keep running out of *C*.`])));
 T('union','medic5',29,18,-1.2,'An ambulance man, asleep standing up',['ci-union'],chat('yme4',`medic5: Hm? Sorry. I can do it with my eyes open, too. It upsets people.`,`medic5: It's got wheels, and it's got a siren. It hasn't had gas since I was in school. We push it. You'd be amazed how fast you can go when there's a kid in the back.`,`medic5: I had a lady tip me, last night. She gave me a radish. I've got it here. I don't want to eat it. I just take it out, and I look at it.`));

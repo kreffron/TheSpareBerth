@@ -1,7 +1,7 @@
 // Two evenings in Cutter's Row: the first, when you've only just landed and nothing can be unlocked till morning, and another once the first lock's open.
 // Nobody shoots at anybody. It's for finding out where you are, and who you're there with.
 import {tell,choose} from './kit.js';import {ROWS} from './canteen.js';
-export const FOLK={teague:['Teague, from upstairs','miner']};
+export const FOLK={teague:['Teague, from upstairs','x-teague']};
 export const eve=$=>$.has('row-eve')&&!$.has('row-morn');
 const OPEN=/^(fn-supper|reyes|dov|amal|voss|pia|imani|store|a1|a3)$|^(cache|cup|box|wire)/,GATE={stairs:'The stairs are shut off for the night, with a chain, and a sign that says BACK AT SIX.',dock:'The dock gate’s shut. There’s nobody on it. There’s a stool, and half a cup of tea.'};
 export const people=($,l)=>eve($)?l.filter(q=>!/^(haskin|orlan|pax|ferris|mabry|a2|bfile)$/.test(q.id)&&!($.has('fn-night')&&/^(dov|amal|bram|a3)$/.test(q.id))):l;

@@ -3,7 +3,7 @@
 import {tell,choose,top,aboard} from './kit.js';import {known,OPP} from './character.js';
 import {L} from './extra1.js';import {O2} from './extra2.js';import {T} from './tern.js';import {B} from './rest.js';import {S3} from './ring.js';import {C} from './chicago.js';
 const f=($,...x)=>$.has(...x);
-L.cast({hetty:['Hetty Pike, of the laundry','walk4'],penh:['Mr. Penhallow, cabin forty','guest1']});
+L.cast({hetty:['Hetty Pike, of the laundry','walk4'],penh:['Mr. Penhallow, cabin forty','x-penh']});
 O2.cast({dell:['Dell Harrow, with wet boots','walk1'],hobb:['Mrs. Hobb','walk2']});
 T.cast({halvard:['Halvard Ness','bram']});
 B.cast({nell:['Nell Osk, a nurse','nurse2'],rourke:['Bed nineteen',null]});
@@ -111,7 +111,7 @@ T.side('case3','The Captain Will Hear You: Signe\'s Share',['tn-rask'],[{f:'pt-3
   await twist($,a.id,`magnus: I'd been told something quite different about you. I shall put them right.`)}}]);
 
 // ---------- Brendan’s Rest: bed nineteen ----------
-B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',at:['wards',16,6,'A nurse, holding a cup of water'],who:[['nell',17,6,-1.4]],text:$=>f($,'p4d')?'Nell Osk nursed bed nineteen until he could stand.':f($,'p4p')?'You sat up with bed nineteen, for three nights.':f($,'p4s')?'Tam Rourke has a court date, and he\'s given fourteen names.':f($,'p4h')?'There was a house with a blue door.':'He asked. She gave him the water. It didn\'t make it all right.',run:async $=>{
+B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',at:['wards',16,6,'A nurse, holding a cup of water'],who:[['nell',17,6,-1.4]],text:$=>f($,'p4d')?'Nell Osk nursed bed nineteen until he could stand.':f($,'p4p')?'You sat up with bed nineteen, for three nights.':f($,'p4s')?'Tam Rourke has a court date, and he\'s told them about every boat.':f($,'p4h')?'There was a house with a blue door.':'He asked. She gave him the water. It didn\'t make it all right.',run:async $=>{
   await tell($,`She's standing in the middle of the ward with a cup of water. People are going round her.`);
   await hello($,{m:`nell: You're the one who forgives people. Don't you dare.`,s:`nell: You're the hard one. Good. I want to talk to somebody hard. They're all so kind here.`,h:`nell: You're the one who says what's so. Say something. I can't tell what's so. I've been stood here for an hour.`,w:`nell: You're the clever one. Tell me how to do it without doing it.`,p:`nell: You're the one who… Somebody said you'd stop. Nobody stops. It isn't their fault. There are nine hundred of them.`,d:`nell: You're the one who does what they're meant to. How do you make your hands do it?`,x:`nell: I don't know who you are. I think that's better.`});
   await tell($,`nell: Bed nineteen wants a drink.
@@ -130,7 +130,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
    s:['"He gets well. And then he answers for it. In a court. By name."',`nell: Properly? With a judge?
      You write it down, there and then, on the back of a chart.
      rourke: Aye. I wondered when. I'd sooner that it was while I could remember them all.
-     He gives you fourteen names. After that she brings him his water herself. She wants him to live.`,{lean:'s2',set:'p4s'}],
+     He starts with the first boat, and he doesn't stop until it's light. After that she brings him his water herself. She wants him to live.`,{lean:'s2',set:'p4s'}],
    h:['"Tell him where you\'re from."',`nell: I'm from Corrie's Landing.
      He doesn't say anything for so long that you think he's gone.
      rourke: There was a house with a blue door. There was a kiddie down the well. I saw her hair. They said, "Anyone in there?" And I said, "No. There's nobody. It's dry."

@@ -118,7 +118,7 @@ export async function drawer($,tell,choose){const S=$.S,f=k=>S.flags.has(k),up=w
      rope:['"I\'ve still got the rope."',`tomas: We've got a great deal of the rope.`,{like:['tomas',1]}]});return}
   if(up('moru')&&!f('debt-moru')){$.set('debt-moru');await tell($,`Moru doesn't fit in here, so she's reading it from the corridor, at arm's length.
    moru: Walter Pascoe. He is owing me a game of cards.
-   It's low down, on the left, and it's got a dent in it.
+   It's low down, on the left, and it has a dent in it.
    moru: He is coming to us six winters ago, on somebody's mail boat. He is asking everyone who docks, "Is there a courier about, with too much rope?" And one day, somebody is saying yes. And he is asking, "Is there anybody in it?"`);
     await choose($,'She\'s holding the bell quite still, so that it won\'t start without you.',{what:['"What did they tell him?"',`moru: They are saying that it is full.
      moru: He is laughing until he has to lie down. It is a good way of going. I am recommending it.`,{like:['moru',3]}],

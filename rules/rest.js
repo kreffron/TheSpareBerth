@@ -8,7 +8,7 @@ B.cast({moru:['Moru Keeps-the-Door','moru'],ita:['Mother Ita','ita'],fintan:['Br
 const D=(...a)=>B.door(...a);
 D('ship','stair',20,2,'Down to Brendan\'s Rest',[1,9],'br-call');D('stair','ship',0,9,'Your ship',[20,2]);
 D('stair','door',13,1,'Up the Stair',[10,15],'br-land',$=>tell($,`There are two hundred steps, and there are people sitting on most of them.
-  colm: You'll want to talk to me first. It's not a rule. It's just that I'm lonely.`));D('door','stair',10,16,'Down the Stair',[13,2]);
+  colm: It's myself you'll want to talk to first. It isn't a rule. It's only that I'm lonely.`));D('door','stair',10,16,'Down the Stair',[13,2]);
 D('door','cloister',19,1,'In through the Door',[12,13],'br-door',$=>tell($,`It's as high as a ship, and it's round at the corners, and it's standing wide open.`));D('cloister','door',12,14,'Out through the Door',[19,2]);
 D('door','stones',29,7,'The Field of Bells',[1,7],'br-door');D('stones','door',0,7,'Back to the Door',[28,7]);
 D('door','orchard',29,11,'The Orchard',[1,6],'br-door');D('orchard','door',0,6,'Back to the Door',[28,11]);
@@ -41,7 +41,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    Nobody's pushing. A monk's going up and down with a kettle.
    colm: Are you hungry?`);
   await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
-     It's still warm. It has a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
+     It's still warm. It has a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Sure, everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
      colm: Thirty years I've had this boat, and there's only been one other who asked me that. You'll meet her.`,{set:'br-colm',like:['moru',1]}]});
   await tell($,`colm: That's all we ask. "Are you hungry?" We don't ask what's wrong with you, and we don't ask what you've done.
    colm: It's the lanes, d'you see. Four more shut since Sunday. That's four more pots of soup, and it's the same pot.
@@ -52,11 +52,11 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    bailie: He owes fourteen thousand. He can be sick on his own time.
    juno: Hold my bread.`);
   const stood=await battle($,[['enforcer',12,4,'Bailiff Chief'],['trooper',9,5,'Bailiff 1'],['trooper',14,6,'Bailiff 2'],['burner',11,7,'Bailiff with a torch'],['mender',20,3,'Bailiff’s Medic'],['spotter',19,5,'Bailiff’s Clerk']],{fall:{set:'lo-lacey',text:`You come round against a wall, two hundred steps up, with somebody's coat folded under your head. The stretcher's gone.
-   colm: They took him. They said "mind the step" to one another, all the way down.
+   colm: They took him, so they did. "Mind the step," they were saying to one another, all the way down.
    juno: Where to?
-   colm: Pell, I'd say. He'll work it off. He's eighty-one.
-   He finds Mr. Lacey's hat. He puts it on the end of the rail, where you'd see it from a boat.`},way:[{q:'They’ve come up two hundred steps with a stretcher, in good coats. They’re the color of beetroot.',text:'“It’s another three hundred to the top. After you.”',skill:'athletics',dc:17,win:'He looks up. He looks at the stairs. He sits down on the nearest one, quite suddenly, and goes on going down.\nThe rest of them stand there with the stretcher. Mr. Lacey gets off it, and holds it steady for them.',lose:'bailie: I do these every morning, sunshine.'},{text:'“Fourteen thousand? Ledger. Have a look at that paper.”',skill:'lore',dc:18,win:'ledger!: It is an excellent paper. It is made out to a Mr. Lacey who died in 2790. He would be two hundred and six.\nThe chief takes it back. He reads it. It takes the wind out of him, and there wasn’t a lot, after the stairs. He has to sit down.',lose:'ledger!: It appears to be in order. I am so sorry.'}],scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. Somebody's given you a cup of tea.
-    colm: They've stopped for a breather. It's a great many stairs.`);
+   colm: Pell, I'd say. He's to work it off. He's eighty-one.
+   He finds Mr. Lacey's hat. He puts it on the end of the rail, where you'd see it from a boat.`},way:[{q:'They’ve come up two hundred steps with a stretcher, in good coats. They’re the color of beetroot.',text:'“It’s another three hundred to the top. After you.”',skill:'athletics',dc:17,win:'He looks up. He looks at the stairs. He sits down on the nearest one, quite suddenly, and goes on going down.\nThe rest of them stand there with the stretcher. Mr. Lacey gets off it, and holds it steady for them.',lose:'bailie: I do these every morning, sunshine.'},{text:'“Fourteen thousand? Ledger. Have a look at that paper.”',skill:'lore',dc:18,win:'ledger!: It is an excellent paper. It is made out to a Mr. Lacey who died in 2790. He would be two hundred and six.\nThe chief takes it back. He reads it. It takes the wind out of him, and there wasn’t a lot, after the stairs. He has to sit down.',lose:'ledger!: It appears to be in order. I am so sorry.'}],scale:.9,goal:{type:'guard',ward:['trooper',10,8,'The man on the stretcher','tovarm'],text:'Don\'t let them take the man on the stretcher.'}},`You wake up on the stretcher. Somebody's put a coat over you, and there's a toffee in the pocket.
+    colm: They're after stopping for a breather. It's a fierce number of stairs.`);
   if(stood)await tell($,`Two of them are putting a blanket on the chief.
    bailie: What are you doing?
    An old woman's looking at his head. "Are you hungry?" she says.`)}},
@@ -100,7 +100,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
      socks:['Give Anselm the socks.',`He's got tears in his eyes.
       holiday: There is a man in bed forty, he has one foot, he has been so patient. One moment. I will be one moment!
       The tap's still running. Sister Oonagh turns it off with her elbow.
-      oonagh: That's the longest he's stood still since he got here.`,{if:f($,'br-socks'),set:'an-socks',like:['tomas',1]}],
+      oonagh: That's the longest he's stood still since he came to us.`,{if:f($,'br-socks'),set:'an-socks',like:['tomas',1]}],
      stop:['"Brother. When did you last sit down?"',`holiday: Ah! That is easy. It was on the shuttle.
       oonagh: That was nine days ago.
       She points at a chair, with the ladle. He sits. She puts a tea towel over him, like a budgerigar.`,{set:'an-sleep',like:['moru',1]}]})}},
@@ -110,31 +110,31 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    await choose($,'There\'s a baby crying in the next one, and its father\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon.`,{like:['moru',1]}],
      goats:['"What do they eat?"',`cuddy: Apples. Honey. Whatever Oonagh's got. There was a man here who only ate the weather. He was holy. He died.
       He gives you an apple. It's small, and it's green, and it's the best one you'll ever have.`],
-     bees:['"You\'re the beekeeper. You\'ve got veils on the hook, and you\'re not wearing one."',`cuddy: They're not flying.
-      cuddy: Nine days. They're sat in there with their arms folded. It's April. I've never known it. They don't like the air.`,{set:'fu-bees'}]})}}],run:async $=>{await tell($,`The big bell goes. You feel it in your feet. Everything stops, all over the island, for about as long as it takes to breathe in.
+     bees:['"You\'re the beekeeper. You\'ve got veils on the hook, and you\'re not wearing one."',`cuddy: They won't fly for me.
+      cuddy: Nine days, and they inside with their arms folded. In April! I never saw the like. It's the air they don't care for.`,{set:'fu-bees'}]})}}],run:async $=>{await tell($,`The big bell goes. You feel it in your feet. Everything stops, all over the island, for about as long as it takes to breathe in.
    moru: That is you. Mother is ready. She is in the books.`)}},
 {f:'br-mother',id:'ita',at:['library',12,6,'Mother Ita, up a ladder'],who:[['ita',12,8,3.14]],goal:'Mother Ita will see you, in the Scriptorium.',run:async $=>{
   await tell($,`ita: Is that the captain? Hold that.
-   She comes down. She's about seventy, and she's built like a tugboat, and she's got a pencil through her hair.
-   ita: Ita. You'll have eaten? Good. You've got four bits of paper that say the same thing as a good many people have been trying not to.`);
+   She comes down. She's about seventy, and she's built like a tugboat, and she has a pencil through her hair.
+   ita: Ita. You'll have eaten? You will, so. You've got four bits of paper that say the same thing as a good many people have been trying not to.`);
   await tell($,`You put them on the table. She doesn't read them. She turns them over, and she holds them up to the lamp.
    ita: There, now. Look at the pinholes. That's us. That's a ringing sheet.
    ita: Somebody on Earth wanted to be sure it'd only be read by people who'd bother. So they wrote it across the changes. It's eight bells, in an order. If you ring it right, then you know which hole's which, and it reads like a shopping list.
    ita: There's a tune that goes with it. "Brendan's Voyage." There are sixty-four changes. I know the first nine.`);
-  await choose($,'It\'s still dripping. You\'ve still got the bucket.',{who:['"Who knows the rest?"',`ita: Brother Malachy. He was a hundred and one. He'd got it all in his head. He wouldn't write it down; he said it was vain.
-     ita: He died last week. He wasn’t ready, and he said so.`],
-    trust:['"Do you know what it says?"',`ita: I can guess. I've been here a while, and I can count ships.
+  await choose($,'It\'s still dripping. You\'ve still got the bucket.',{who:['"Who knows the rest?"',`ita: Brother Malachy. A hundred and one, he was, and the whole of it in his head. He wouldn't write it down. He said it was vanity.
+     ita: He's dead this week past. He wasn’t ready at all, and he said so.`],
+    trust:['"Do you know what it says?"',`ita: I can guess. I'm here a long time, and I can count ships.
      ita: I'll tell you what I tell everyone who comes up that stair with a letter. You'll know a hard thing after you've read it, that you didn't know before. That's all that it can do to you.`,{like:['moru',1]}],
     help:['"What do you need, Mother? Before any of that."',`She stops. She takes the pencil out of her hair.
      ita: Six hundred beds. A dry roof. A fortnight's sleep. And I'd like somebody to tell Fintan that it isn't his fault.`,{set:'ita-ask',like:['moru',2]}]});
-  await tell($,`ita: He left it about, though. There's a bit of it in here, and there's a bit of it on his stone. And he taught a bit of it to the bees.
+  await tell($,`ita: He left it about the place, though. There's a bit of it in here, and a bit of it on his stone, and he'd a bit of it taught to the bees.
    ita: Find those, and I'll find eight people who can stand up. And we'll ring it.`);
   await tell($,`ita: Frankie! Bed nine. Ah, no, love. No. Gone.
    ita: Gone on the boat. In the spring. Mended the roof, drew ducks on every dressing gown in the house, and couldn't stand the porridge.
-   She's got a tin box down from the shelf. There's a rubber stamp in it. It says GONE AWAY.
+   She has a tin box down from the shelf. There's a rubber stamp in it. It says GONE AWAY.
    ita: There were six letters, and they all got here. Frankie'd read them, standing just where you are. And then it'd be, "Mother, can I have a lend of your stamp?"`);
   await choose($,'You\'ve got them inside your coat, all six. You\'d thought nobody had ever opened them.',{say:['"Did Frankie say anything?"',`ita: "It says sorry five times, and it doesn't say what for." I'm only telling you what I was told.`,{set:'fr-sorry'}],
     why:['"You could have written to me yourself."',`ita: I could. It wasn't mine to write.
      ita: I did do the postmark myself, mind. Good and thick.
      You turn one over. BRENDAN'S REST, it says. You'd never once looked at the back.`]});
-  await tell($,`ita: It was the Secunda boat. That's all I know.`);$.set('fr-rest')}}); 
+  await tell($,`ita: It was the Secunda boat, and that's all I have for you.`);$.set('fr-rest')}}); 

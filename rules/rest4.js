@@ -18,7 +18,7 @@ async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set
      `,bob:`colm: Now. *That's* ringing. My father'd have cried. He cried at everything, mind you.
      Your hands hurt. You'd like to do it again.`,two:`Afterward, there's a hum in the wood.
      ita: Who was on three and six?
-     ita: That was Malachy's pair. I'd not thought I'd hear those two talking to each other again.`}[a.id]);if(a.id==='two'){$.set('be-won');$.like('moru',2);$.perk('sp');$.quest('ring',B.titles.ring,'You’ve rung Malachy’s pair. They’ve carved your name on the beam. It’s spelled wrong. It’s an honor: they spell everybody’s wrong.',true)}}
+     ita: That was Malachy's pair. I didn't think to hear those two talking to one another again.`}[a.id]);if(a.id==='two'){$.set('be-won');$.like('moru',2);$.perk('sp');$.quest('ring',B.titles.ring,'You’ve rung Malachy’s pair. They’ve carved your name on the beam. It’s spelled wrong. It’s an honor: they spell everybody’s wrong.',true)}}
   else await tell($,r.good?`kit7: Again! That was lovely! Again!`:$.next('rib',[`kit7: That's twice as high as I went!`,`colm: You were thinking about it. You've to think about your dinner.`]))}
 // ---------- the joke ----------
 B.side('joke','The One About the Priest',['mo-bells'],[
@@ -80,7 +80,7 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
    cuddy: That'd have been nine.`);
    if(f($,'wr-side'))await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
    moru: I am too heavy to float. It is very useful.
-   They come in along the rope, one at a time. She says each of their names back to them as they go past. There are nine.
+   They come in along the rope, one at a time. She puts a hand on each head as it goes past. There are nine, and she doesn't let go of the rope until there are.
    The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`:`Colm's boats are out before you're down the path. There are nine people in the water, and there are nine on the sand.
    The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`);
    else{$.set('wr-lost');await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
@@ -108,7 +108,7 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
      greta: Put down that he said so.
      Ledger puts it down. He rules a line under it.`,{set:'wr-court',lean:'s1',like:['ledger',2]}],job:['"Who knows that coast better than you do?"',`wreck: Nobody.
      wreck: …Oh.
-     colm: I could use a hand. I could use fourteen. I've been hitting that one with the seaweed on it since I was a lad.`,{set:'wr-job',like:['moru',2]}],wash:['"There are fourteen hundred bowls. There\'s the sink."',`wreck: Yes. That's fair.
+     colm: I could do with a hand. I could do with fourteen. That one with the seaweed on it, I'm hitting that since I was a lad.`,{set:'wr-job',like:['moru',2]}],wash:['"There are fourteen hundred bowls. There\'s the sink."',`wreck: Yes. That's fair.
      They nearly run.`,{like:['juno',1]}]});}}]);
 // ---------- the bird man of bed four ----------
 
@@ -125,15 +125,15 @@ B.side('book2','Ninety-One Years Overdue',['br-mother'],[
      You hold the book. He holds your sleeve, all the way down the hill.`,{set:'bk-went',like:['cass',2]}]})}},
  {f:'bk-3',at:['library',4,4,'The returns desk'],who:[['kit7',3,5,1.2],['cuddy',5,5,-1.4]],text:'Volume two\'s back on the shelf. It won\'t open. It doesn\'t matter: he\'s dictating it.',run:async $=>{await tell($,`kit7: But this is sticky.
    cuddy: "Chapter one. A bee doesn't know she's in low gravity. Don't tell her."
-   He's got his eyes shut. He knows every word.
+   He has his eyes shut. He knows every word.
    ledger: I have looked into the fine. It appears that there was a clerical error. The decimal point has got honey on it.`);$.like('ledger',2);$.perk('kits')}}]);
 // ---------- Anselm's holiday ----------
 B.side('hol','Brother Anselm\'s Day Off',['fu-kitchen'],[
- {f:'an-1',at:['refectory',5,6,'Sister Oonagh, with a plan'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],text:'Brother Anselm\'s been on his holidays for nine days, and he hasn\'t had one yet. Sister Oonagh wants him off the premises.',run:async $=>{await tell($,`oonagh: He's got to go. He's washed the cat.
-   oonagh: He'll listen to you. You're a layman. Take him out, and sit him down in front of something that hasn't got a temperature. One afternoon!
+ {f:'an-1',at:['refectory',5,6,'Sister Oonagh, with a plan'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],text:'Brother Anselm\'s been on his holidays for nine days, and he hasn\'t had one yet. Sister Oonagh wants him off the premises.',run:async $=>{await tell($,`oonagh: He'll have to go. He has the cat washed.
+   oonagh: He'll listen to you, you being a layman. Will you take him out, and sit him down in front of something that has no temperature? The one afternoon!
    holiday: I am hearing you. I am not tired! I am only leaning.`)}},
  {f:'an-2',at:['stair',15,15,'A jetty, two rods and a sandwich'],who:[['holiday',14,15,1.4]],text:'Brother Anselm sat still for an afternoon. It took him most of it to find out how.',run:async $=>{await tell($,`He looks at the water.
-   holiday: That man has got no hat.
+   holiday: That man, he has no hat.
    you: You have to stop.
    holiday: Yes. Yes. I stop.
    holiday: Is it… When you are not doing it. How do you know you are good?`);
@@ -174,5 +174,5 @@ B.side('sit','We\'ll Go and Sit Down',['br-under','wi-amity'],[
    And something wakes up. It's a very little machine, and it's got a duster. It's been keeping them tidy, for two hundred years. It's called its friends.`);await battle($,[['drone',19,7,'Steward 1'],['drone',14,3,'Steward 2'],['stalker',17,2,'Bell Hop'],['walker',22,7,'The Old Purser'],['mender',13,6,'First-Aid Box']],{scale:.86},`You've been strapped in. There's a blanket on your knees, and somebody's left you a mint.`)}},
  {f:'si-2',at:['undercroft',20,3,'Nineteen seats'],who:[['ros',19,4,1]],text:'They\'d sat down in rows. They\'d put the children in the middle. Rosalind Tovar read the rest of the log, out loud, to all of them.',run:async $=>{await tell($,`amity: This is Lena Tovar. I've turned the pump off, so that it'll be quiet. They've asked for a story. I'm doing the one about the whale.
    amity: There's a girl on the other side of the glass. I hope somebody's being kind to her. I'd like her to know it was a good whale.
-   Moru's holding the lamp. She's got her other hand over her mouth.
+   Moru's holding the lamp. She has her other hand over her mouth.
    ros: "And he opened his mouth, and it was as big as a door. And he said, 'Come in. There's plenty of room.'"`);await choose($,'Nobody moves for a while.',{sit:['Sit down, in one of the seats. Listen to the rest.',`It takes about ten minutes. It has a happy end.`,{like:['moru',3]}],open:['Cut the weld off. All of it.',`Juno does it. It takes her an hour. There's air going through there, by the end. It smells of apples.`,{like:['juno',2]}]});$.like('moru',1);$.pay(60)}}]);

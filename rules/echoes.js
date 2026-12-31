@@ -83,7 +83,7 @@ at(C,'ci-dunes',{first:async $=>{if($.S.place!=='dunes')await $.move('dunes',4,8
 
 // ---------- the powers, in Act 2: somebody's been sent ----------
 // One visit from each of them. What they've come for depends on what you've done to them.
-T.cast({writ:['Mr. Tolliver, from Dray','clerk'],solheim:['Director Solheim','solheim']});B.cast({solheim:['Director Solheim','solheim'],warrant:['Lieutenant Sharma, of the patrol','cop'],gorse:['Gorse, from Landfall','landfall-f']});
+T.cast({writ:['Mr. Tolliver, from Dray','x-writ'],solheim:['Director Solheim','solheim']});B.cast({solheim:['Director Solheim','solheim'],warrant:['Lieutenant Sharma, of the patrol','x-warrant'],gorse:['Gorse, from Landfall','landfall-f']});
 T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')||cold($,'dray')),[{f:'sn-1',at:['strand',8,12,$=>warm($,'dray')?'A crate, with a man from Dray on it':'A man from Dray, with a tin box on his knees'],who:[['writ',8,13,3]],
  text:$=>f($,'sn-gift')?'Dray Consolidated has sent you a set of shields, and a man to see you signed for them.':f($,'sn-paid')?'Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved.':'Dray sent a man to buy Juno off the ship. He\'s gone home without her.',run:async $=>{
   if(warm($,'dray')){await tell($,`writ: Captain? Compliments of the Overseer. She says you've been reasonable. I've never had to deliver that before. I wasn't sure how to say it.
@@ -92,7 +92,7 @@ T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')|
     juno: What's the catch?
     writ: I looked for one of those as well.`);$.perk('sp');$.set('sn-gift');return}
   await tell($,`writ: Captain? Tolliver, from Dray. I haven't come to see you, as a matter of fact. I've come to see Miss Abara.
-    He's got a tin box on his knees, and he's holding the lid down, because of the wind.
+    He has a tin box on his knees, and he's holding the lid down, because of the wind.
     writ: It's her bond. And the little girl's. They'll let me burn them. I can do it here, if she likes, I've brought some matches.
     writ: She's only got to not get back on the ship.
     Nobody says anything.

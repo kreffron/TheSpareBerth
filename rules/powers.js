@@ -206,7 +206,7 @@ S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:[
     oyel: It doesn't go underneath. It goes on another card.`);$.set('oy-cost')}
   }else{
    await tell($,`Behind him, there's a hospital ship unloading. There are five hundred and ninety-four people coming down the ramp, and they're all complaining about the porridge. You've never heard anything so nice.
-    He's got his back to them. He's on the public intercom, with his cuff pushed up.
+    He has his back to them. He's on the public intercom, with his cuff pushed up.
     oyel: It's seventeen minutes to three, Fola. …No. It's only me.
     He hangs up. He leaves his hand on it.
     oyel: She can't hear. I *know* that she can't. Your patrolman kept it up for seven hundred nights, and he didn't even know who she was.`);

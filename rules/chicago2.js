@@ -116,7 +116,7 @@ after(C,'ci-tower',
        Caldis carries two at a time. He makes the corners beautifully.`,{set:'rd-beds',like:['caldis',3]}]})}}],
   meet:['river',8,6,`There are a great many of them, and they've none of them ever agreed. It takes about four minutes for it to be midnight.`],
   run:async $=>{await tell($,`More people have come up behind you than there were.
-   Benny's got his tank back. It was on the hot dog cart, mended, and filled right up, with a note. It says SORRY, and there are thirty names.
+   Benny's got his tank back. It was on the hot dog cart, mended, and filled right up, with a note. It says SORRY, and there are thirty thumbprints on it, in grease.
    sub: Right. Which one of these bridges do they want?`);$.rest(true)}});
 after(C,'ci-last',{f:'ci-steps',id:'steps',at:['lungs',5,9,'The stairs, and everyone sitting on them'],who:[['juno',4,10,1.2],['tomas',6,8,-1],['neve',3,9,1.4],['caldis',8,9,-1.5],['cass',5,12,2.8],['ledger',9,11,-2],['moru',7,12,-2.8],['augie',7,10,-1],['sub',3,11,.6]],goal:'It\'s over. Everybody\'s sitting on the stairs.',run:async $=>{
   await tell($,`Nobody wants to be the first to stand up. *Hoom*, goes the floor.
@@ -191,7 +191,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
      juno!: Oh my God.
      beef: You stand like this. Elbows on the counter. Feet back. That's the Italian stance. Otherwise it goes on your shoes.
      All of you do the stance. There are nine of you, in a row. People are taking pictures.`);await choose($,'There\'s a jar of little green peppers next to her elbow. They\'re shaped like a dare.',{eat:['Eat one.',`It takes about four seconds.
-       You see your grandmother. You see the beginning of the world. You see, briefly, God, and he's got a glass of milk.
+       You see your grandmother. You see the beginning of the world. You see, briefly, God, and he has a glass of milk.
        beef: That's a sport pepper. Take the jar, honey. You earned it.`,{like:['juno',3]}],buy:['Pay for two.',`beef: Two? You want two? Who eats two?
        hotdog!: It's TWO! It's ALWAYS TWO!
        He's at the other end of the street.`,{like:['tomas',1]}]})}},
@@ -319,7 +319,7 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
    tomas!: They'd put it under *Romance*.`);await choose($,'His hands aren\'t quite steady.',{stamp:['Take it in, and take it out. Properly. With a stamp.',`The lady at the desk goes *thunk*. "Back by the ninth," she says.
      tomas!: I'm overdue.`,{like:['tomas',5]}],shelf:['"Put it back. Somebody\'ll find it."',`He puts it back. Then he stops, and he looks at it for a moment, and he puts it back under Romance.`,{like:['tomas',4]}]})}},
  {f:'dy-neve',at:['nave',21,12,'Neve, with her head right back'],who:[['neve',21,13,.4]],run:async $=>{await tell($,`neve!: Shh. Look up.
-   There's a man in it, in blue, and he's got a fish.
+   There's a man in it, in blue, and he has a fish.
    neve!: It's just glass. I went right up to it. It's all just bits of broken glass, and somebody's stuck it together with lead, and then you turn the light on behind it, and it's *that*.
    neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, towards you.`,{like:['neve',5]}]})}},
  {f:'dy-caldis',at:['loop',4,4,'Caldis, in the window of a hat shop'],who:[['caldis',4,3,.2]],run:async $=>{await tell($,`He's wearing a baseball cap. He's wearing it with enormous dignity.

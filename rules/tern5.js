@@ -42,9 +42,9 @@ T.fork('tn-storm',{f:'tn-fork',id:'breakfast',at:['skerry',16,10,'Breakfast, out
    ragna: Where's Eskil? He's not had his tea.
    birk: He'll have gone fishing.
    At the end of the table there's a cup, with a saucer on the top to keep it warm.`);
-  await choose($,'You can go down, or you can go up. You won\'t get both done before dark.',{sea:['"Show me the hole."',`pip: Bring a hat. You won't need it. It's just that I like to see a person bring a hat.
+  await choose($,'You can go down, or you can go up. You won\'t get both done before dark.',{sea:['"Show me the hole."',`pip: Bring a hat. You'll not need it. I like to see a person bring a hat, is all.
      Magnus takes his hand off the pipe, and puts it back in his pocket.`,{set:'tn-fork-sea'}],
-    kettle:['"We\'ll get the heat on first."',`magnus: Oh, good. It's through there. It's got scarves on it. I don't know why.
+    kettle:['"We\'ll get the heat on first."',`magnus: Oh, good. Through there. It'll have scarves on it. Don't ask me why.
      Pipaluk's already got up.
      pip: I'll go and tell them, then.`,{set:'tn-fork-kettle'}]})}},{sea:['tn-dive0','tn-dive'],kettle:['tn-kettle','tn-mile']});
 // ---------- out on the ice, on the way to the quarry ----------
@@ -69,7 +69,7 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
    sable: You can put that away, Captain. I'm not working.
    She's still got the mask on. There's frost in the corners of it.
    sable: I had orders to take your letter off you while you were mending that. I thought I'd wait until you'd finished.
-   sable: One of my boys has got frostbite. The nun gave him soup. She never asked him what he was for.
+   sable: One of my boys has got frostbite. The nun gave him her gloves. She never asked him what he was for.
    She coughs. It goes on for rather a long time.`,crew($,'caldis')&&`Caldis has stopped, halfway down the stair.`);
   await choose($,'There seems to be a truce. It smells of lemons.',{cough:['"How long have you had that cough?"','',{skill:'medicine',dc:18,win:`sable: Since the spring. We've all got it. It's only the air.
       You listen. It isn't a cold. It keeps time with something, and the something's a small click, inside the mask.`,lose:`sable: Everybody's got a cough, Captain. It's winter.`,won:'sb-cough'}],
@@ -122,7 +122,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
       ensign: You're all right. You've been polished, that's all.`}],bag:['Get round the back, and find the bag.','',{skill:'engineering',dc:20,win:`The bag's full. There are seven caps in it, and a boot.
       She makes a noise like a kettle being taken off, and she sits down.`,lose:`ensign: You're all right. You've been polished, that's all.`,like:['tomas',1]}]});
   await tell($,`ensign: We thought she was haunted. We've had a priest.
-   He shakes your hand. He's got a biscuit in the other one, and he's holding it carefully.
+   He shakes your hand. He has a biscuit in the other one, and he's holding it carefully.
    ensign: The Commander's at the lock. He's not… He's all right. He's just been carrying it for a long time.`)}});
 // ---------- the eastern hulls ----------
 T.side('east','The Eastern Hulls',['tn-storm'],[
@@ -153,7 +153,7 @@ T.side('east','The Eastern Hulls',['tn-storm'],[
 // ---------- the doctor's round ----------
 T.side('round','The Doctor\'s Round',['tn-dive'],[
  {f:'dr2-1',at:['skerry',17,14,'Sister Solveig\'s medicine shelf'],who:[['solveig',18,14,-1.4]],text:'Tern\'s last doctor left in the spring. Sister Solveig has a list of who\'s poorly, and a shelf with one bottle on it.',run:async $=>{await tell($,`solveig: That's iodine. That's all of it. I've been putting it on everything. It's good for morale: it stings.
-   solveig: There's Harald's chest. There's the Dahl girl's ear. There's Magnus, who isn't sleeping. And there's old Hanne, and there's nothing wrong with old Hanne, and it's the one that I'm frightened of.
+   solveig: Harald's chest. The Dahl girl's ear. Magnus, who isn't sleeping. And old Hanne, and there's nothing wrong with old Hanne, and it's the one that I'm frightened of.
    solveig: I don't want you to give me anything, mind. But if you happened to have too much…`)}},
  {f:'dr2-2',wait:'tn-hulk',at:['hulk',22,9,'A locked case, with a red cross on it'],text:'The Good Intent was carrying medicine. Somebody\'d been guarding it.',run:async $=>{await tell($,`Every bottle's in its own little sock. There's a card. "For chests, for ears, for not sleeping. For anything else, sit with them. Dr. L. Chen."
    tomas: She'd labeled it. She didn't know who'd be opening it, and she'd labeled it for them.
@@ -172,13 +172,13 @@ T.side('round','The Doctor\'s Round',['tn-dive'],[
   {f:'dr2-c',at:['larder',16,3,'Magnus Bly, awake'],who:[['magnus',15,3,1.4]],run:async $=>tell($,`magnus: I lie down, and I start counting. Everybody else counts sheep. I count sacks.
      You give him the bottle marked NOT SLEEPING. He reads the label. "Two drops," he reads. "Then tell somebody what it is."
      magnus: …I've done that bit.
-     He's asleep before you've got the lid on. He's got one hand on a cheese.`)},
+     He's asleep before you've got the lid on. He has one hand on a cheese.`)},
   {f:'dr2-d',at:['skerry',27,2,'Hanne Rask\'s door'],who:[['hanne',28,2,-1]],run:async $=>{await tell($,`hanne: There's nothing the matter with me. I'm just a bit slow to get up.
      There are two chairs, and one of them's got a cushion on it that nobody's sat on.`);await choose($,'You look in the bag. "For anything else, sit with them."',{sit:['Sit in the other chair.',`Neither do you. There's a clock.
       hanne: He used to do that. Kick the leg.
       You've been kicking the leg. You stop. "No," she says. "Don't stop."
       At about four, she makes tea. She hadn't meant to.`,{set:'dr2-sat',like:['cass',1]}],pill:['Give her something for it.',`hanne: Thank you. That's kind. I'll have it later.
-      There's a row of them.`]})}}],run:async $=>{await tell($,`solveig: That's the list. That's the whole list. I've never got to the bottom of it before.
+      There's a row of them.`]})}}],run:async $=>{await tell($,`solveig: That's the whole list. I've never seen the bottom of it before.
    solveig: It'll be longer tomorrow. But that's tomorrow's. Sit by the cat.`);$.pay(90)}}]);
 // ---------- hats ----------
 T.side('hats','Eleven Hats',['tn-rask'],[
@@ -191,7 +191,7 @@ T.side('hats','Eleven Hats',['tn-rask'],[
       you: Yes. Probably.`,{set:'ha-mam',like:['juno',1]}]})}},
  {f:'ha-2',at:['redoubt',20,15,'A boy who\'s kept his hat on'],who:[['jonas',19,15,1.4]],text:'Jonas wouldn\'t take his hat off. Four of his friends wouldn\'t either.',run:async $=>{await tell($,`jonas: You think you've won. You haven't. He was right. I've read it. I've read the letter.
    jonas: They'll send another bill. They always do. And who'll stand up then? Magnus?
-   He has a point, and he's got a rifle, and he's seventeen. There are four more of them behind the tent. They're trying to look like twenty.`);
+   He has a point, and he has a rifle, and he's seventeen. There are four more of them behind the tent. They're trying to look like twenty.`);
    const a=await choose($,'His hands are shaking. He\'s seen you see it.',{sit:['Sit down. "Go on, then. What would you do?"','',{skill:'persuasion',dc:20,win:`He has it all ready. It takes him half an hour. Some of it's good.
       you: Say it to them. On Tuesday.
       jonas: They won't let me speak.
@@ -233,15 +233,15 @@ T.side('knit','What Tor Knitted',['tn-kettle'],[
 T.side('wed','Corporal Finch\'s Wedding',['tn-heat'],[
  {f:'we-1a',at:['skerry',24,11,'Birk, with his good shirt on'],who:[['birk',23,10,2.8]],text:'Birk and Lotte never had a wedding. You\'ve got to give everyone a dinner, and neither of them could say why they hadn\'t.',run:async $=>{await tell($,`birk: We're not married. Nobody's said anything. You've got to give a dinner, you see. For everybody. That's how you do it. So we told people we were still thinking about it.
    birk: There's a baby. I think they've guessed that we've finished thinking.
-   birk: I've got a ring. It's off a boiler. It's a good boiler.`)}},
+   birk: I've a ring. It's off a boiler. It's a good boiler.`)}},
  {f:'we-2a',goal:'A wedding on Tern wants four things: something hot, something sweet, something to stand under, and somebody to cry.',text:'You\'ve got something hot, something sweet, something to stand under, and somebody to cry.',need:4,parts:[
   {f:'we-hot',at:['kettle',16,8,'Lund, with a large pot'],who:[['lund2',17,8,-1.2]],run:async $=>tell($,`lund2: Finch? Corporal Finch? And nobody thought to tell her sergeant?
      She's already rolling up her sleeves.
      lund2: I can do you two hundred gallons. It'll taste of pipe.`)},
-  {f:'we-sweet',at:['strand',11,4,'Ragna\'s last secret'],who:[['ragna',12,4,-1.2]],run:async $=>tell($,`ragna: I've no sugar. I haven't had sugar since the *Marie*.
+  {f:'we-sweet',at:['strand',11,4,'Ragna\'s last secret'],who:[['ragna',12,4,-1.2]],run:async $=>tell($,`ragna: I've no sugar. There's been no sugar since the *Marie*.
      She looks over her shoulder. She lifts up a floorboard.
      It's a small tin. It rattles.
-     ragna: It was for my funeral. You've got to have something nice. Well. They can have it plain.`)},
+     ragna: It was for my funeral. You'd want something nice. Well. They can have it plain.`)},
   {f:'we-arch',at:['farlight',16,10,'A great deal of driftwood'],who:[],run:async $=>tell($,`It's the rib of a ship, as tall as a house, and curved like a cat.
      cass: That's… That's her gran. She was the carpenter.`)},
   {f:'we-cry',at:['relief',20,8,'Commander Vane, not doing anything'],if:'tn-relief',who:[['vane',19,7,1.4]],run:async $=>tell($,`vane: A wedding? One of ours? I really don't think… I'd only stand there.
@@ -250,7 +250,7 @@ T.side('wed','Corporal Finch\'s Wedding',['tn-heat'],[
   {f:'we-cry2',at:['thing',18,7,'Magnus Bly, already crying'],if:'!tn-relief',who:[['magnus',17,7,1.4]],run:async $=>tell($,`magnus: I'm not. It's the lamps. Is it Finch? Is it little Finch?
      He'll do.`)}]},
  {f:'we-3a',wait:'tn-lamp',at:['thing',9,5,'A wedding'],who:[['birk',9,3,0],['lotte',11,3,0],['solveig',10,2,0],['cass',12,4,-1],['lund2',13,6,-2.6],['ragna',7,6,2.6],['una',6,5,1.4],['nils',12,8,3]],text:'Corporal Finch and Birk were married under the rib of her grandmother\'s ship. There was a dinner. Everybody had seconds.',run:async $=>{await tell($,`Everybody's brought a chair. You can't see the tables.
-   solveig: Now. I've married a hundred and four of you, and I've buried a good few more, and I'll tell you what I tell everybody. It isn't the big things. It's who gets up.
+   solveig: Now. I've married a hundred and four of you, and I've buried a good few more, and I'll tell you what I tell everybody. It's not the big things. It's who gets up.
    solveig: Birk. When it's thirty below, and it's four in the morning, and he's yelling. Who gets up?
    birk: I do.
    solveig: Lotte?
@@ -261,6 +261,6 @@ T.side('wed','Corporal Finch\'s Wedding',['tn-heat'],[
    lund2: Patrolman.
    cass: Yes, Sergeant?
    lund2: You've got flour on your ear.`);
-   await choose($,'Somebody\'s found the other half of the tuba.',{dance:['Dance.',`You dance with the goat. At some point you're dancing with Commander Vane, and he's got his eyes shut, and he's good.`,{like:['caldis',1]}],
+   await choose($,'Somebody\'s found the other half of the tuba.',{dance:['Dance.',`You dance with everybody. At some point you're dancing with Commander Vane, and he's got his eyes shut, and he's good.`,{like:['caldis',1]}],
      dish:['Do the dishes.',`Four hundred plates, and a queue of people to help you.
       juno: This is the best bit. It's always the best bit.`,{like:['juno',1]}]});$.like('cass',2);$.perk('kits')}}]);

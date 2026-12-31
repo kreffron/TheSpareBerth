@@ -19,7 +19,7 @@ const ABOUT=[
     $=>$.has('imani-known')?`quaye: Imani Abara reads two years ahead, and bites. I've written home about both.`:`quaye: Ask me what they want to be. Go on. Pilot, pilot, pilot, dog.`]],
   ['town',late,'teodor',35,47,3.1,'lean2',[
     `teodor: That's a cabbage. I'm telling you, because people ask.`,
-    `teodor: The company says I'm wasting water. I say, come and have some soup, and tell me again. They always come for the soup.`,
+    `teodor: The company says I'm wasting water. I say, come and pick a cabbage, and tell me again. They always pick the best one.`,
     `teodor: My wife planted that row. I just do what it tells me.`]],
   ['town',late,'ansgar',12,20,1.5,'hands',[
     `ansgar: I weigh what they dig. Then I write down what I'm told to.
@@ -102,12 +102,12 @@ const ABOUT=[
     `runa: I had him up to here, once. He looked at me. I don't think that either of us enjoyed it.`]],
   ['door',any,'nuala',30,45,.4,'hands',[
     `nuala: They're for everybody. If you're hungry, take one. If you're not hungry, pull that weed.`,
-    `nuala: I asked for a quiet life, and they gave me the cabbages. You never heard such complaining as a cabbage does in a wind.`]],
+    `nuala: I asked for a quiet life, and they gave me the cabbages. You never heard complaining like a cabbage in a wind.`]],
   ['door',any,'eamon',62,27,-1.4,'pockets',[
-    `eamon: I've twenty-two sheep, or twenty-three. They move about while I'm at it.`,
-    `eamon: I don't go up to the bells much. They do come down to me, though. You can't be out of earshot, on a small island.`]],
+    `eamon: I've twenty-two sheep, or it could be twenty-three. They do be moving about while I'm at it.`,
+    `eamon: I don't be going up to the bells much. They come down to me, sure. There's no being out of earshot, on a small island.`]],
   ['orchard',any,'brona',22,20,1,'folded',[
-    `brona: There's fifty-two kinds, and I could tell you all of them with my eyes shut. I did it for a bet. I won a pig.`,
+    `brona: Fifty-two kinds, and I'd tell you every one of them with my eyes shut. I did it for a bet once. I won a pig.`,
     `brona: Every one of these came up from a pip in somebody's pocket. Two hundred years ago, that was, and he didn't even like apples.`]],
   ['causeway',any,'diarmid',56,30,3.1,'rail',[
     `diarmid: The tide's got its own mind out here. I leave it a light, so that it knows somebody's in.`,

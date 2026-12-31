@@ -28,7 +28,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
      len: Louise told him he'd want a lamp, and he said, "I have one built in." And then he took hers. So as not to hurt her feelings. He's still got it. He's had it lit since.`:`wick: Is he a what?
      wick: He came down here with that hat on, and I said, "You'll want a lamp, love," and he said, "I have one built in." And then he took mine. So as not to hurt my feelings. You show me the shelf that you buy *that* off.`)}},
   {f:'au-w2',at:['thirteen',15,8,'Nan Orla, about a machine'],if:'om-thirteen',run:async $=>{await tell($,`orla: He asked me how to spell my mother. Nobody's done that. Two hundred years, and they've all just guessed.
-     orla: He's got a mark on his arm for every one of us that he couldn't find. He does it with a nail. I've told him it'll go septic.`)}},
+     orla: Every one of us that he couldn't find, he's a mark on his arm for. He does it with a nail. It'll go septic, I've told him.`)}},
   {f:'au-w3',at:['terrace',14,12,'Farid, about a machine'],run:async $=>{await tell($,`farid: I don't hold with machines. It was a machine that shut the rain off.
      farid: He sits with me on Thursdays. For the Rs. He doesn't say anything. When it gets to Parisa, he turns his light down.
      farid: I'll come. I'm not wearing a tie.`)}},
@@ -104,7 +104,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'cal
    nasrin: That one's a prince, isn't he? They're brought up to it.
    caldis!: Madam. I left home specifically so as not to sit in that chair.
    Somebody's painted a crown on it.
-   nasrin: It's three cases. There's a cake.`);
+   nasrin: Three cases, and then cake.`);
    await choose($,'Caldis is looking at the stool with suspicion.',{dare:['"I bet you can\'t."',`caldis!: That is the oldest trick in the…
      His knees come up to his ears.`,{like:['caldis',2]}],
      help:['"I\'ll sit next to you."',`caldis!: Would you? Well, then. I shall want a hat.
@@ -134,7 +134,7 @@ O2.side('court2','A Very Small Court',$=>f($,'mo-done','la-done')&&aboard($,'cal
      caldis!: The court will take a short recess, so that it can laugh.`,{like:['caldis',1]}]})}},
  {f:'cs-4',at:['moot',18,8,'The third case'],who:[['gosse',18,7,.2],['vera',20,8,-1.5],['nasrin',15,3,.6]],text:$=>f($,'cs-tell')?'Old Gosse stood up at the reading of the names, and he said what he\'d done. Vera Sands held the page for him.':f($,'cs-water')?'Old Gosse carries Vera\'s water. He\'ll do it every day until one of them dies. He asked if he could.':'You sent Old Gosse away from the valley. He went. Vera Sands watched him go, and she didn\'t look any lighter.',run:async $=>{await tell($,`Nobody's knitting.
    gosse: I'd like to be tried, please.
-   He's about seventy. He's got his best coat on.
+   He's about seventy. He has his best coat on.
    gosse: In the dry year. I'd a tank. Under the floor. I never told anybody. It was sixty liters. I thought, "It's only for us." I'd two little ones.
    gosse: Mrs. Sands came to the door. She'd got her boy with her. She asked if we'd any. And I said, "No."
    gosse: He was called Rowan. He was four. That's twenty-six years.

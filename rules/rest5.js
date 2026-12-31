@@ -6,7 +6,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 B.cast({toll:['A toll buoy',null],proctor:['A proctor from Secunda','proctor'],mirela:['Mirela','mirela'],tav:['Tavish, a father','tavish'],clerk9:['Mr. Quillon, bed thirty','quillon'],smith:['Sergeant Dahl, retired','dahl'],voice3:['A voice on the water',null],kidb:['A small boy with a boot','bootboy']});
 const after=(flag,...c)=>{const i=B.story.findIndex(q=>q.f===flag);B.story.splice(i+1,0,...c)};
 after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty boats out in it. Colm wants anybody who can row.',parts:[
- {f:'fg-horn',at:['stair',8,10,'The foghorn, which has got a bird in it'],who:[['colm',7,10,1.2]],run:async $=>{await tell($,`colm: It's nesting. She's got five. I can't sound it, I'd deafen the lot of them.
+ {f:'fg-horn',at:['stair',8,10,'The foghorn, which has got a bird in it'],who:[['colm',7,10,1.2]],run:async $=>{await tell($,`colm: She's nesting in it. She has five. I can't sound it now, I'd deafen the lot of them.
     You can't see the end of your own arm. There are people, though, all calling out, and all in different places.`);await choose($,'A foghorn\'s only a big noise. There are other big noises.',{moru:['Run up the Stair. "Moru! Laugh!"',`moru!: At what?
       Moru's laugh rolls out over the water. And then, one by one, all the little voices start coming from the same direction.`,{set:'fg-loud',like:['moru',2]}],
      clar:['"Cass. Play the slow one."',`He has it with him. He's always got it with him, now.
@@ -48,7 +48,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
       cuddy: She says she was getting tired of me.
       He does it gently, and he says something after every stroke.`,{like:['moru',2]}],prune:['"Take a branch off every one."',`It's four thousand branches. It takes everybody who can hold a pair of clippers. There's a woman of ninety-one, up a ladder, singing.
       cuddy: They wanted doing. I'd been putting it off.`,{like:['tomas',1]}]})}},
- {f:'cl-pew',at:['library',4,11,'The choir stalls, in bits'],who:[['ita',5,11,-1.2]],run:async $=>tell($,`ita: They're four hundred years old. They came from Earth. They came all that way with somebody sitting on them.
+ {f:'cl-pew',at:['library',4,11,'The choir stalls, in bits'],who:[['ita',5,11,-1.2]],run:async $=>tell($,`ita: They're four hundred years old. They came from Earth. All that way, and somebody sitting on them.
     She has a crowbar.
     ita: You can say your prayers standing. I looked it up.
     Every one's got a face carved on the end. She keeps back one. She puts it in her pocket.`)},
@@ -82,7 +82,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
    ros: That's funny. I can't feel that one.
    She picks it up with the other, and looks at it, and she puts it in her pocket.
    ros: It'll come back. I steer with the right.`:`The boy with the boot's asleep on top of it. The hand's pink.
-   ros: I can smell the tea. I didn't know I couldn't.`);$.set(late?'br-hand':'br-pink');
+   ros: I can smell the bread. I didn't know I couldn't.`);$.set(late?'br-hand':'br-pink');
   await choose($,'There\'s one filter over.',{keep:['Leave it with her.',`She writes the date on it.`,{like:['moru',1]}],
     row:['"Who\'s at the end of the row?"',`It's an old man who's been telling everybody that he's fine. You fix it up over his head. He's asleep before you've got the last screw in.
       ros: That's the pilot. He's landing us tonight.

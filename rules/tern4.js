@@ -122,10 +122,10 @@ T.side('batch2','Number Twenty-Two',['tn-strand'],[
      sten: Did yours ever come back? I used to think, if I was very good…
      neve: No. Mine was a ferry pilot. She found me in a cargo lock. She gave me two names.
      sten: I got a postman. He gave me a round.`);$.set('ba-neve');$.like('neve',3)}else await tell($,`sten: No. It doesn't matter. You just reminded me of somebody who's not with you.`);
-   await tell($,`sten: Folk think it's sad. It's not. I've got nine hundred square miles, and I can do them in my socks. There's a woman out at the eastern hulls who cries when she sees me. I bring her seeds.`);$.pay(70)}}]);
+   await tell($,`sten: Folk think it's sad. It's not. I've nine hundred square miles, and I can do them in my socks. There's a woman out at the eastern hulls who cries when she sees me. I bring her seeds.`);$.pay(70)}}]);
 // ---------- the band ----------
 T.side('band2','The Slow One',['co-done'],[
- {f:'bd-1',at:['thing',4,7,'A bandstand, with a gap in it'],who:[['gudrun',5,8,-1.5],['birk',5,6,-1.5]],text:'The Skerry Band has got a drum, a squeezebox and half a tuba. It hasn\'t got a clarinet.'.replace(/'/g,'’'),run:async $=>{await tell($,`birk: We've got a drum, and we've got a squeezebox, and we've got half of a tuba. The other half's a stove.
+ {f:'bd-1',at:['thing',4,7,'A bandstand, with a gap in it'],who:[['gudrun',5,8,-1.5],['birk',5,6,-1.5]],text:'The Skerry Band has got a drum, a squeezebox and half a tuba. It hasn\'t got a clarinet.'.replace(/'/g,'’'),run:async $=>{await tell($,`birk: We've a drum, and a squeezebox, and half of a tuba. The other half's a stove.
    gudrun: We used to have a clarinet. Tor. He was terrible. It isn't the same without him.
    cass!: I don't play in front of people.
    gudrun: No, love. Neither did he.`)}},
@@ -148,7 +148,7 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
      bond: It is, isn't it? It's shocking.`,{set:'pa-burn',like:['juno',2]}],
      cake:['"Come and have some supper."',`bond: I can't. I've got a paper on the table.
      But he comes. It's Ragna who gives him the good plate. She knows just who he is.
-     ragna: He's got nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},
+     ragna: He's nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},
  {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:'Three hundred and eighteen debts went up in a barrel, and the bond clerk plays the piano at the Keel on Saturdays. He hasn\'t paid for it either.'.replace(/'/g,'’'),run:async $=>{await tell($,`Everybody's brought something to toast.
    bond: Sorley, H. One stove. One boat. I don't know what this is. It just says "hope".
    ragna: That's my middle name, you daft lad. Put it in.
@@ -181,13 +181,13 @@ T.side('green','The Green Lamp',['tn-rask'],[
    hanne: I know what he did. They came round, one at a time, to not tell me.`)}},
  {f:'gr-2',at:['redoubt',14,13,'A green lampshade, in a sewing box'],text:$=>f($,'gr-ask')?'You asked Aksel Rask what he was hungry for. It took him most of the afternoon.':'You took Hanne her green lampshade, and she wouldn’t have it. It’s Aksel’s. It’s gone back to him, with a note about washing it.',run:async $=>{await tell($,`He’d taken the lampshade with him. He’s wrapped it in three jumpers. There's a bit of paper pinned to it, with a child's writing. "MUM'S. DO NOT BREAK. A."`);
    if(!f($,'rask-gone')){await choose($,f($,'rask-home')?'He\'s at the sink, at home, with his sleeves up. He\'s got to do all of them. There are three hundred.':'He\'s in the cell at Post Eleven. It smells of thyme.',{ask:['"What are you hungry for, Aksel?"',`rask: I wanted them to ask me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say they needed me.
-     rask: And I knew they wouldn't. I knew it. I'd got one in my own window.`,{set:'gr-ask',like:['neve',1]}],give:['Give it to him, and go.',`There's a crack in it, and it's been mended, badly, by somebody who was about six.`]})}
+     rask: And I knew they wouldn't. I knew it. I'd one in my own window.`,{set:'gr-ask',like:['neve',1]}],give:['Give it to him, and go.',`There's a crack in it, and it's been mended, badly, by somebody who was about six.`]})}
    $.like('cass',1)}},
  {f:'gr-3',at:['skerry',28,3,'Hanne Rask'],who:[['hanne',29,3,-1.2]],text:$=>f($,'gr-ask')?'The green lamp’s out. It’s the first time Hanne’s ever asked anybody for anything. She asked for her son.':'Hanne Rask wouldn’t have her lampshade back. She’d sooner that he had something of hers.',run:async $=>{await tell($,f($,'gr-ask')?`You tell her what he said. She goes on sweeping for a bit.
    hanne: Three winters. He was waiting for me, and I was waiting for him. We're a polite family.
    She lights it. It's green, all over the snow. And then she licks her finger, and puts it out again.
    hanne: There. Now go and tell him his mother needs something.`:`hanne: No. Oh, no. I can't take that.
-   She's got her hands behind her back, like a child in a shop.
+   She has her hands behind her back, like a child in a shop.
    hanne: He took it so that he'd have something of mine. If I have it back, then he hasn't. You give it to him. You tell him that it wants washing.`);$.pay(60)}}]);
 // ---------- the regatta ----------
 Object.assign(COURSES,{

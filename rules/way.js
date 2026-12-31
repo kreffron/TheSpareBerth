@@ -59,7 +59,7 @@ export const WAY=[
  // ---------- have you got a captain? ----------
  ['wed',()=>true,async $=>{await tell($,`There's an ore barge alongside, and it's flashing a lamp at you. It's flashing the same four words, over and over.
    juno!: "Have you got a…" Captain. "Have you got a captain." *They* must have a captain. Who's driving?
-   There are two of them in the airlock. She has a clean collar on. He's got a clean everything.
+   There are two of them in the airlock. She has a clean collar on. He has a clean everything.
    bargel: We'd like to get married, please. Our captain won't do it.
    bargeb: He's her dad.`);
   await choose($,'They\'re holding hands. They\'ve both got grease under their nails. It\'s the same grease.',{witness:['"I can\'t marry you. You do that yourselves. I can stand here while you say it."',`They hadn't thought of that.

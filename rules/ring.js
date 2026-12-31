@@ -92,7 +92,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    moru: It is the shoulder. She will keep it. Somebody is going to hold this, please, and *press*.`);
   const a=await choose($,'One of the big lads has picked up a bin.',{between:['Go and stand in the middle.','',{skill:'athletics',dc:22,win:`You just walk out, and you stop, and you sit down on the ground.
      It's quiet.
-     Then a woman comes and sits down as well. She's got a cello. She thinks about it, and she gets it out.
+     Then a woman comes and sits down as well. She has a cello. She thinks about it, and she gets it out.
      The guard's lip is going. "I know that one," he says.`,lose:`You've got your hands up. You've got as far as "Listen" when somebody throws the bin.`,won:'mi-calm'}],
     air:['"Turn your own air up. You first."','',{skill:'insight',dc:20,win:`You tap your collar. He looks down at his own.
      "It's on three," he says. "They told us you were on five."

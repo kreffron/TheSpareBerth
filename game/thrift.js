@@ -11,14 +11,14 @@ export function sweep(scene){const now=gather(scene);let n=0;for(const x of used
 let list=[],at=new T.Vector3(1e9,0,0),beat=0;const v=new T.Vector3(),FAR=1;
 // Whatever stays put gets a proper outline, so the camera can skip it when it's looking the other way
 const LEAFY=/grass|flower|fern|clover|petal|pebble|_glow|mushroom|beans|plant_7|weed|bush_common/;export function survey(stage,skip,light=false){list=[];beat=0;each(stage,o=>{if(light&&o.isMesh&&LEAFY.test(o.name))o.castShadow=false;if(!o.isMesh||o.isSkinnedMesh||skip.has(o)||o.userData.wallish||o.frustumCulled&&!o.isInstancedMesh&&o.geometry.boundingSphere?.radius>40)return;const m=mats(o)[0];if(!m||m.isShaderMaterial||m.side===T.BackSide&&!o.isInstancedMesh)return;
-  list.push({o,v:o.isInstancedMesh?o.instanceMatrix.version:0,moved:0,r:0,c:new T.Vector3(),off:false})});at.set(1e9,0,0)}
+  list.push({o,mist:m.fog!==false&&!(o.renderOrder>0),leaf:o.isInstancedMesh&&LEAFY.test(o.name)?/beans/.test(o.name)?64:40:0,v:o.isInstancedMesh?o.instanceMatrix.version:0,moved:0,r:0,c:new T.Vector3(),off:false})});at.set(1e9,0,0)}
 function measure(q){const o=q.o;if(o.isInstancedMesh){o.boundingSphere=null;o.computeBoundingSphere();q.c.copy(o.boundingSphere.center);q.r=o.boundingSphere.radius;o.boundingSphere.radius=q.r*1.05+.6}
   else{const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();q.c.copy(g.boundingSphere.center);q.r=g.boundingSphere.radius;if(!g.userData.eased&&isFinite(q.r)){g.userData.eased=1;g.boundingSphere.radius=q.r*1.05+.35}}
   if(!isFinite(q.r)||q.r<=0){o.frustumCulled=false;q.dead=true;return}o.frustumCulled=true}
 // near: how small a thing has to look before it's left out. It goes up as the machine slows down.
-export function look(cam,near){if(!list.length)return;const first=!beat;if(!first&&++beat%10)return;beat||=1;const far=cam.position.distanceToSquared(at)>1;
+export function look(cam,near,mist=1e9){if(!list.length)return;const first=!beat;if(!first&&++beat%10)return;beat||=1;const far=cam.position.distanceToSquared(at)>1;
   for(const q of list){const o=q.o;if(q.dead)continue;if(o.isInstancedMesh){const n=o.instanceMatrix.version;if(first)measure(q);else if(n!==q.v){if(++q.moved>6){o.frustumCulled=false;if(q.off)o.layers.enable(0);q.dead=true;continue}measure(q)}q.v=n}else if(first)measure(q)}
-  if(!first&&!far)return;at.copy(cam.position);for(const q of list){if(q.dead)continue;const o=q.o;v.copy(q.c).applyMatrix4(o.matrixWorld);const s=o.matrixWorld.getMaxScaleOnAxis(),d=v.distanceTo(cam.position)-q.r*s,off=near>0&&q.r*s<4&&d>q.r*s*near;if(off!==q.off){q.off=off;off?o.layers.disable(0):o.layers.enable(0)}}}
+  if(!first&&!far)return;at.copy(cam.position);for(const q of list){if(q.dead)continue;const o=q.o;v.copy(q.c).applyMatrix4(o.matrixWorld);const s=o.matrixWorld.getMaxScaleOnAxis(),d=v.distanceTo(cam.position)-q.r*s,off=near>0&&(q.r*s<4&&d>q.r*s*near||q.leaf>0&&d>q.leaf)||q.mist&&d>mist;if(off!==q.off){q.off=off;off?o.layers.disable(0):o.layers.enable(0)}}}
 export const all=()=>{for(const q of list)if(q.off){q.off=false;q.o.layers.enable(0)}at.set(1e9,0,0)};
 
 // ---------- fewer, bigger pieces ----------

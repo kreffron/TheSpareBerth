@@ -4,7 +4,7 @@ import {tell,choose} from './kit.js';import {battle} from './tern2.js';
 import {L} from './extra1.js';import {O2} from './extra2.js';import {T} from './tern.js';import {B} from './rest.js';import {S3} from './ring.js';import {C} from './chicago.js';
 import {fitted} from './aboard.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x),lv=($,a)=>a+Math.round($.S.level*.55);
-for(const w of[L,O2,T,B,S3,C])w.cast({fairw:['Colonel Augusta Fairweather, retired','edda'],olwen:['Big Olwen','raider-f'],quell:['Professor Quell, who’s in','miner'],hogg:['Captain Merrily Hogg','landfall-f'],pym:['Under-Secretary Pym','inspector'],ninth2:['The Ninth Postman','wilf'],bag:['A mailbag, on a nail',null]});
+for(const w of[L,O2,T,B,S3,C])w.cast({fairw:['Colonel Augusta Fairweather, retired','edda'],olwen:['Big Olwen','raider-f'],quell:['Professor Quell, who’s in','x-quell'],hogg:['Captain Merrily Hogg','landfall-f'],pym:['Under-Secretary Pym','inspector'],ninth2:['The Ninth Postman','x-ninth2'],bag:['A mailbag, on a nail',null]});
 const after=($,n)=>tell($,n===1&&`You cross it off. There are five left.`,n>1&&n<6&&`You cross ${['','','that','that','that','that'][n]} one off. ${['','','Four','Three','Two','One'][n]} left.`);
 const count=$=>['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length+1;
 const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.
@@ -68,7 +68,7 @@ B.side('letters4','Dead Letters: Captain Hogg',['br-full'],[{f:'wl-4',at:['cause
   await tell($,`She's sitting on an anchor, with her boots off. She has a fine hat, and her crew are round the back of the rocks, breathing.
    hogg: I know who you are. You're the Law. You've got that walk.
    hogg: Twenty-two years, you've been after me. Thirty ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
-   It's quite a thin envelope. It's got a window in it.`);
+   It's quite a thin envelope. It has a window in it.`);
   const a=await choose($,'You can see some of it through the window. It says OVERDUE.',{tell:['"It\'s a library book."','',{skill:'persuasion',dc:lv($,14),win:`hogg: …*The Boy's Book of Knots?*
      Behind the rocks, somebody says, "Oh, *Merrily*."`,lose:`hogg: That's exactly what the Law would say.`}],
    creep:['Let Neve have a look at what\'s behind the rocks.','',{skill:'stealth',dc:lv($,13),win:`neve!: There's six. They've got all the guns in one pile, to keep them dry. …They had.

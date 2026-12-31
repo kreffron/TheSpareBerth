@@ -3,7 +3,7 @@ import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {battle} from './tern2.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const L=new World('liner',$=>f($,'pp-in')&&port($.S)==='pp');
-L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','kc5'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','guest1'],larka:['Mrs. Lark, of the Academy','larka'],tilly:['Bosun Tilly Marsden','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','guest3'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
+L.cast({serel:['Advocate Serel, with a folding table','serel'],wren:['Cordelia Wren, aged eight','kc5'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','x-lark'],larka:['Mrs. Lark, of the Academy','larka'],tilly:['Bosun Tilly Marsden','hand2'],ambrose:['Ambrose, a waiter','hand1'],foss:['Sir Peregrine Foss','foss'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
 // ---------- a prince’s debts ----------
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
  {f:'pd-1',at:['suites',9,6,'A Sael lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She has a cloth on it, and an inkwell, and a small bell. There's a queue of nobody.
@@ -50,7 +50,7 @@ L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
 // ---------- the clever child ----------
 L.side('wren','Hide and Seek',['dressed','pp-below'],[
  {f:'ly-1',at:['prom',6,5,'A small girl, counting to a hundred'],who:[['wren',6,6,.4]],text:'Cordelia Wren is eight. She\'s won hide-and-seek forty-one times in a row. She says that the other children are "so loud."',run:async $=>{await tell($,`wren: Ninety-eight. Ninety-nine. A hundred. Pim, you're in the plant. Theo, you're under the lady. HENRIETTA'S GONE IN FOR HER TEA! That's *cheating!* I'm telling!
-   She hasn't turned round. She's got her face in a pillar.
+   She hasn't turned round. She has her face in a pillar.
    neve: How d'you know where they are?
    wren: I can hear them. They're stupid. They think *really hard* about not being in the plant. You're thinking about buns.
    neve: …
@@ -140,7 +140,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    ambrose: That's me. I'm a steward.
    tilly: And the kitchens and the laundry go back to chips, and we all say there was never a strike.
    ambrose: It's my girl's eyes. They can do them, on Halfway. It's four thousand marks. I've *got* four thousand marks.
-   He puts his hand in his pocket. It's blue, and it's got a little gold ship on it.
+   He puts his hand in his pocket. It's blue, and it has a little gold ship on it.
    Six hundred people are being careful not to look at him.`);
    await choose($,'The Bosun\'s holding the letter out to you. She\'d like somebody else to be the one to say it.',{hold:['"Nobody goes back until everybody goes back."',`Ambrose nods. He goes on nodding.
      ambrose: No. That's right. That's what I'd say.

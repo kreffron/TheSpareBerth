@@ -10,12 +10,12 @@ const AGAIN={
    odile: Welcome home. We say that to everybody. It has a good deal easier to mean.
    There's a wall by the door, with names on it, and little arrows.`:`The gangway's been worn shiny. There's a queue going up it, with towels.
    odile: Welcome home, Captain. The baths are through there. You'll need a number.
-   odile: I had a duchess in the queue this morning. She was behind a man with a goat. They'd got on to recipes.`),
+   odile: I had a duchess in the queue this morning. She was behind a man with a mattress. They'd got on to recipes.`),
  om:async $=>tell($,`You can hear it before the ramp's down. It's a sort of long, soft roar.
    farid: You're late! You've missed the mud!
    He has a cow on a string. It looks extremely clean.`,aboard($,'ledger')&&`ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`,f($,'om-hale')&&!any($,'om-off','om-farm')?`farid: Your Mr. Hale's got a blister. He's shown it to everybody.`:`farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
  tn:async $=>tell($,`post: Post Eleven to *Spare Berth*. You're, um. You're welcome. Is that right? It says "State your business," but I don't like to.
-   It isn't Cass. It's a girl's voice, and it's got a baby in the background.
+   It isn't Cass. It's a girl's voice, and it has a baby in the background.
    post: He left us a list. I've done it all. I did number nine twice.`,aboard($,'cass')&&`cass!: That's Lotte. She's put the clamp right. She's put the *clamp* right, sir. I'd been waiting two years for that part.
    post: I used a spoon.`,`There's a smell coming up from the tender. It's somebody's dinner.`),
  br:async $=>tell($,`There's a blanket where the Door was. It's about six blankets, really.
@@ -66,7 +66,7 @@ export function later($,place,list){if(f($,'ac')||place==='ship')return list;con
 export const gone=($,place,l)=>!f($,'ac')&&port($.S)==='pp'&&over($.S,'pp')&&pell($)?l.filter(p=>p.id!=='sione'):l;
 // ---------- one more thing, for anybody who comes back ----------
 const again=(k,...x)=>$=>f($,'bk-'+k)&&over($.S,k)&&x.every(y=>typeof y==='function'?y($):f($,y));
-L.cast({odile:['Odile','odile'],varma:['Madam Varma','varma'],mina:['Mina','mina'],rafael:['Rafael','rafael'],halloran:['Captain Halloran','halloran'],pim2:['A boy with a notebook','teo'],aldous:['Lord Aldous Penhale','lpenh'],nurse2:['A woman with four children','hand2']});
+L.cast({odile:['Odile','odile'],varma:['Madam Varma','varma'],mina:['Mina','mina'],rafael:['Rafael','rafael'],halloran:['Captain Halloran','halloran'],pim2:['A boy with a notebook','teo'],aldous:['Lord Aldous Penhale','x-aldous'],nurse2:['A woman with four children','hand2']});
 L.side('doors9','Two Hundred Locked Doors',again('pp',$=>!round($)),[
  {f:'d9-1',at:['prom',10,8,'Odile, with a long list'],who:[['odile',10,7,.2]],text:'There are families sleeping in the corridors at the end of the dock, and there are two hundred suites on the Perpetua with somebody behind every door, not answering.',run:async $=>{await tell($,`odile: Two hundred and twelve suites. One guest in each. They have sitting rooms, Captain. They have a room for the *hats*.
    odile: And at the other end of the gangway there's a woman with four children, and they're asleep in a lifeboat. In shifts.
@@ -100,7 +100,7 @@ L.side('doors9','Two Hundred Locked Doors',again('pp',$=>!round($)),[
    nurse2: I'm Bel. These are all mine. That one's only half mine.
    aldous: …Aldous. I have a piano.`);
   await choose($,'It\'s started. It\'s only a sort of mumble. It\'s two hundred people, all saying their own names.',{open:['"Take the locks off. All of them. Nobody eats alone."',`odile: I shall need a screwdriver.`,{set:'d9-open',like:['moru',3],lean:'p2'}],lots:['"Put all of the rooms in a hat. Everybody draws."',`Then the Dowager Quill-Hastings puts up her hand, with a crossbow in it.
-     "I'd like it known," she says, "that I *adore* a raffle."`,{set:'d9-swap',like:['juno',3],lean:'s1'}],ask:['"Let them ask each other. Give it an evening."',`It takes four. By the end of it there's a goat in Suite Eighty, and somebody's teaching the piano to a boy of three, and there are only sixteen doors still shut.`,{like:['tomas',2],lean:'m1'}]});$.pay(140);$.like('juno',1)}}]);
+     "I'd like it known," she says, "that I *adore* a raffle."`,{set:'d9-swap',like:['juno',3],lean:'s1'}],ask:['"Let them ask each other. Give it an evening."',`It takes four. By the end of it there's a card game going through three walls, and somebody's teaching the piano to a boy of three, and there are only sixteen doors still shut.`,{like:['tomas',2],lean:'m1'}]});$.pay(140);$.like('juno',1)}}]);
 L.side('round9','A Boy Who Counted the Stars',again('pp',round),[
  {f:'r9-1',at:['prom',7,5,'A boy, writing down the sky'],who:[['pim2',7,6,3]],text:'Pim is ten. He\'s been drawing the stars, out of the big windows, every night for a year. He\'s got a question for the Captain.',run:async $=>{await tell($,`pim2: They're the same.
    He shows you. It's a school notebook. Every page is the sky out of that window, done carefully, in pencil.
@@ -120,7 +120,7 @@ L.side('round9','A Boy Who Counted the Stars',again('pp',round),[
      varma: Arun? It's Ishani. Yes. I rather think that it's *time*, don't you?`,lose:`varma: You were persuasive, the last time.
      She closes the notebook.
      varma: I'll think about it. I promise you that I shall think about nothing else.`,won:'r9-stop',like:['juno',2]}],let:['"Somebody else will see it. It\'ll be somebody louder."',`varma: Yes. That had occurred to me.`,{lean:'w1'}]});if(f($,'r9-stop')){$.S.flags.delete('dest-round');$.set('dest-halfway');$.like('tomas',2);$.like('juno',1)}$.pay(120)}}]);
-O2.cast({farid:['Farid Reyhani','farid'],hobb9:['A farmer from the bottom terrace','hobb'],zahra:['Zahra','zahra'],hale:['Mr. Hale, with a spade','hale'],nasrin:['Nasrin','nasrin'],wood:['The wood',null],orla:['Nan Orla','orla']});
+O2.cast({farid:['Farid Reyhani','farid'],hobb9:['A farmer from the bottom terrace','x-hobb9'],zahra:['Zahra','zahra'],hale:['Mr. Hale, with a spade','hale'],nasrin:['Nasrin','nasrin'],wood:['The wood',null],orla:['Nan Orla','orla']});
 O2.side('toomuch','Rather a Lot of Rain',again('om'),[
  {f:'tm-1',at:['terrace',15,10,'Farid, and a man with wet boots'],who:[['farid',15,9,.6],['hobb9',17,10,-1.4]],text:'It\'s rained for a month. The top terrace is delighted. The bottom terrace is under a foot of it.',run:async $=>{await tell($,`hobb9: I've got fish. In my *kitchen*.
    farid: Fish! I'd have given my arm for a fish.

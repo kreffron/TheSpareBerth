@@ -4,7 +4,7 @@ import {battle} from './tern2.js';
 import {S3} from './ring.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 const after=(w,k,...l)=>w.story.splice(w.story.findIndex(c=>c.f===k)+1,0,...l);export {after};
-S3.cast({mia:['A girl who can count','kc1'],grumm:['Mr. Grumm, shoes','walk5'],celli:['Ottilie, with a cello','walk2']});
+S3.cast({mia:['A girl who can count','kc1'],grumm:['Mr. Grumm, shoes','x-grumm'],celli:['Ottilie, with a cello','walk2']});
 S3.door('residence','dark',25,6,'The dark piece',[1,7],'a3-page',$=>tell($,`At the end of the hall there's a gray door, with a chair against it.`));S3.door('dark','residence',0,7,'Back into the light',[24,6]);
 after(S3,'a3-page',
 {f:'a3-chair',id:'chair',at:['residence',22,7,'A chair, up against a door'],who:[['maren',21,6,1.4]],goal:'Maren\'s stopped in the hall. She\'s looking at a chair.',run:async $=>{
@@ -96,7 +96,7 @@ S3.side('spoken','Is He Spoken For?',['a3-soup'],[
    pruett: I've got forty-one years till my pension. I thought I might take up travel.`);await choose($,'He\'s got a crumb on him. You don\'t know how. He seems to be very proud of it.',{write:['"You could write to each other."',`ledger!: Correspondence.`,{like:['ledger',3]}],go:['Leave them to it.',`When you look back through the window, she's doing up a button on his chest that isn't a button. It's a fuse.`,{like:['ledger',2]}]});$.pay(40)}}]);
 S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
  {f:'so-1',at:['dark',11,9,'A man, taking the shutters off a shoe shop'],who:[['grumm',12,9,-1.5]],text:'Mr. Grumm had the shoe shop in the dark piece. Maren Achterberg turned his lights off. She remembers his name.',run:async $=>{await tell($,`grumm: Eleven weeks! Eleven weeks in a corridor. My wife's sister snores. I'll tell you what I'd say to that woman, if she'd got the nerve to come down here.
-   He's got a list. It's quite long.
+   He has a list. It's quite long.
    grumm: I'd say… She came to see us, you know. The day that it went off. She stood just there. She hadn't got a coat on. She said, "Mr. Grumm, I'm sorry about the brown brogues."
    grumm: I'd had them in the window. She'd been looking at them.`);
    await choose($,'He\'s turned over the list. He\'s looking at the back of it.',{shoes:['"She hasn\'t got any shoes."',`grumm: What? What do you mean, she hasn't got any…
@@ -133,7 +133,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
     shame:['"Which one of you wants to be the last?"',`caldis: I've attended a number of balls. It's always the same. Nobody wants to be first. But I've seen men break their ankles so as not to be last.
      Three ramps come down at once. One of them lands on Voll's foot.`,{set:'gu-shame',like:['caldis',3]}]});
   await tell($,`
-   They go up the Company's ramp, and they go up Landfall's. There's a boy with his father's boots on, and he's got a birdcage in each hand.
+   They go up the Company's ramp, and they go up Landfall's. There's a boy with his father's boots on, and he has a birdcage in each hand.
    drayman: There's children in my cabin. There's jam.
    juno: You all right?
    drayman: Do you know how long it is since anybody asked me for a plate?
@@ -162,7 +162,7 @@ S3.side('standby','Stand By',['a3-lanes'],[
    await tell($,`wilf: …Stand by.`);$.like('cass',2);$.pay(80)}}]);
 S3.thing('lanes','chairc',17,11,'The chair in Secunda Control','by-1',async $=>{const a=await choose($,'The board\'s lit up again. It\'s always lit up.',{sit:['Sit down.',''],no:['Not now.','']});if(a.id==='sit'&&$.ui.play3)await $.ui.play3('standby')});
 after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and everybody in Secunda wants a word. Hear three of them out.',need:3,parts:[
- {f:'lb-una',at:['chamber',6,9,'Una, and a long list of names'],who:[['una',5,9,1.5],['nasrin',5,10,1.4]],run:async $=>{await tell($,`una: I'll tell you what's wrong with mine. Since nobody else will.
+ {f:'lb-una',at:['chamber',6,9,'Una, saving a seat'],who:[['una',5,9,1.5],['nasrin',5,10,1.4]],run:async $=>{await tell($,`una: I'll tell you what's wrong with mine. Since nobody else will.
    una: It's slow. You put nineteen people in a room, and they'll take a week to agree on the biscuits. If there's a fire, you don't want us. You want somebody who shouts.
    nasrin: But we'd all still be there in a week.
    una: Yes. That's the good part.`);await choose($,'There\'s a hat on the seat next to her. She\'s saving it for somebody. You can\'t think who.',{fire:['"And if there is a fire?"',`una: Then somebody'll shout, and we'll all grumble, and we'll pick up a bucket. And afterwards we'll have a meeting about the shouting.`,{like:['tomas',1]}],hat:['"Who\'s that for?"',`una: Whoever's late. There's always one.`,{like:['moru',2]}]})}},

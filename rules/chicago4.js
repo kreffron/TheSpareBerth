@@ -37,7 +37,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
   await tell($,`He turns the card over, so that you can see it. SHIP FOUR. KOWALSKI. PARTY OF FOUR.
    neve!: You're on it. You're on her list.
    mayor: Since February. Me, and Marie, and the girls. I told you I ran unopposed? That's 'cause everybody else knew what the job came with.`);
-  await choose($,'It\'s gone soft at the corners. He\'s had it out to look at a good many times.',{hard:['"There are forty thousand people in here who think you\'re staying."',`mayor: Yeah. They bring me soup.
+  await choose($,'It\'s gone soft at the corners. He\'s had it out to look at a good many times.',{hard:['"There are forty thousand people in here who think you\'re staying."',`mayor: Yeah. They bring me my dry cleaning.
      He holds it out to you.
      mayor: You do it. I can't. I get as far as the trash can, and I think about the girls.
      You put it in your pocket. It doesn't weigh anything.`,{set:'ds-took',like:['juno',3]}],
@@ -114,7 +114,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
     river:['"You\'ve only counted the engines."','',{skill:'engineering',dc:24,lever:['ri-turn'],win:`tomas!: She's not on her own down there, or she shouldn't be. There's warm water, there's things that grow. The river's been running since lunchtime. What's your figure for the lake?
        whit: Nought. It's always been nought.
        tomas!: Go and put your hand in it.`,lose:`whit: I have the lake down as nought. It's been nought for sixty years. I'd love to see your figure.
-       Tomas hasn't got one. He's got a feeling, and he knows what she'd say.`,won:'wh-a2'}],
+       Tomas hasn't got one. He has a feeling, and he knows what she'd say.`,won:'wh-a2'}],
     ships:['"What have you got down for your own ships?"','',{skill:'systems',dc:24,lever:['el-valve'],win:`"Nine thousand," she says. "All safe."
        You tell her about Rosemary, and a hatpin, and a small brass screw.
        whit: …She wouldn't.
