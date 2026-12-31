@@ -1,0 +1,45 @@
+[
+ {
+  "Name": "station",
+  "name": "Stationborn",
+  "text": "You grew up in spin and recycled air. You’re quick on your feet.",
+  "skills": [
+   "piloting"
+  ],
+  "gives": [
+   "+1 movement in every fight"
+  ]
+ },
+ {
+  "Name": "ground",
+  "name": "Groundborn",
+  "text": "You were raised under a real sky, or something sold as one. You’re hard to wear down.",
+  "skills": [
+   "survival"
+  ],
+  "gives": [
+   "+1 hit point at every level"
+  ]
+ },
+ {
+  "Name": "vat",
+  "name": "Vatgrown",
+  "text": "You were designed. Somebody thought about what would happen if you were shot.",
+  "skills": [],
+  "gives": [
+   "The first time you’d drop, you stay up on 1 hit point. It comes back with a full rest"
+  ]
+ },
+ {
+  "Name": "synth",
+  "name": "Synthetic",
+  "text": "You were built, and you’ve got the paperwork. You were built well.",
+  "skills": [
+   "systems"
+  ],
+  "gives": [
+   "+1 armor, always",
+   "You need no air. Now and then, that’s a choice nobody else gets"
+  ]
+ }
+]

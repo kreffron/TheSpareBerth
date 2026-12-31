@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "The Spare Berth, first chapter in Unreal. The story and rules run from Content/Core/spareberth.js.",
+	"Modules": [ { "Name": "SpareBerth", "Type": "Runtime", "LoadingPhase": "Default" } ],
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "IKRig", "Enabled": true }
+	]
+}

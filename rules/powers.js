@@ -4,7 +4,7 @@ import {tell,choose,aboard,crew} from './kit.js';
 import {must} from './perpetua.js';import {home} from './standing.js';
 import {L} from './extra1.js';import {O2} from './extra2.js';import {T} from './tern.js';import {B} from './rest.js';import {S3} from './ring.js';import {C} from './chicago.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-for(const w of[L,O2,T,B,S3,C])w.cast({oyel:['Mr. Oyelaran, of Oyelaran Transit','oyel'],folake:['First Officer Folake Oyelaran','folake'],pat:['A voice, holding',null]});
+for(const w of[L,O2,T,B,S3,C])w.cast({oyel:['Mr. Oyelaran, of Oyelaran Transit','n-oyel'],folake:['First Officer Folake Oyelaran','folake'],pat:['A voice, holding',null]});
 
 // ---------- the liner: forty seconds slow ----------
 L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'An old man, putting the ship\'s clock right'],who:[['oyel',16,6,-1.5]],

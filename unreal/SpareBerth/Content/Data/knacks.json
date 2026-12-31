@@ -1,0 +1,52 @@
+[
+ {
+  "Name": "fingers",
+  "title": "Light Fingers",
+  "tell": "+3 to Sleight of Hand. Locks forgive you more."
+ },
+ {
+  "Name": "soft",
+  "title": "Soft Step",
+  "tell": "+3 to Stealth. It takes people longer to be sure they saw you."
+ },
+ {
+  "Name": "tinker",
+  "title": "Tinkerer",
+  "tell": "+3 to Engineering and Systems."
+ },
+ {
+  "Name": "gab",
+  "title": "Gift of the Gab",
+  "tell": "+3 to Persuasion and Deception."
+ },
+ {
+  "Name": "ear",
+  "title": "Good Listener",
+  "tell": "+3 to Insight and Perception."
+ },
+ {
+  "Name": "back",
+  "title": "Strong Back",
+  "tell": "+3 to Athletics and Acrobatics, and you carry one more medkit."
+ },
+ {
+  "Name": "books",
+  "title": "Read Everything",
+  "tell": "+3 to Lore, Science and Medicine."
+ },
+ {
+  "Name": "haggle",
+  "title": "Haggler",
+  "tell": "Everything’s a quarter cheaper, and every fight you win pays a quarter more."
+ },
+ {
+  "Name": "scrounge",
+  "title": "Scrounger",
+  "tell": "One fight in three that you win, you find something: a medkit, or a charge to throw."
+ },
+ {
+  "Name": "cook",
+  "title": "Good Cook",
+  "tell": "A breather gives everybody back three quarters of what they’ve lost, instead of half."
+ }
+]

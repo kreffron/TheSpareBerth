@@ -1,0 +1,2948 @@
+[
+ {
+  "Name": "you",
+  "title": "You",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "juno",
+  "title": "Juno",
+  "look": "juno",
+  "role": "your passenger, going home to Inari"
+ },
+ {
+  "Name": "tomas",
+  "title": "Tomas",
+  "look": "tomas",
+  "role": "your engineer"
+ },
+ {
+  "Name": "neve",
+  "title": "Neve",
+  "look": "neve",
+  "role": "called for help on the radio"
+ },
+ {
+  "Name": "rusk",
+  "title": "Overseer Rusk",
+  "look": "rusk",
+  "role": "runs the dock for Dray"
+ },
+ {
+  "Name": "orr",
+  "title": "Orr",
+  "look": "raider",
+  "role": null
+ },
+ {
+  "Name": "box",
+  "title": "",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hall",
+  "title": "",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "wen",
+  "title": "Wen",
+  "look": "wen",
+  "role": "shut in the container"
+ },
+ {
+  "Name": "reyes",
+  "title": "Corporal Reyes",
+  "look": "reyes",
+  "role": null
+ },
+ {
+  "Name": "bram",
+  "title": "Old Bram Tully",
+  "look": "bram",
+  "role": "an old miner, who knows the tunnels"
+ },
+ {
+  "Name": "dov",
+  "title": "Dov",
+  "look": "dov",
+  "role": "runs the canteen"
+ },
+ {
+  "Name": "voss",
+  "title": "Dr. Halima Voss",
+  "look": "voss",
+  "role": "the town’s doctor"
+ },
+ {
+  "Name": "haskin",
+  "title": "Director Haskin",
+  "look": "haskin",
+  "role": "runs Inari for Dray"
+ },
+ {
+  "Name": "orlan",
+  "title": "Delegate Adisa Orlan",
+  "look": "orlan",
+  "role": "the town’s delegate"
+ },
+ {
+  "Name": "pia",
+  "title": "Pia",
+  "look": "pia",
+  "role": "does the parcels"
+ },
+ {
+  "Name": "m1",
+  "title": "Miner",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "m2",
+  "title": "Miner",
+  "look": "miner-f",
+  "role": null
+ },
+ {
+  "Name": "m3",
+  "title": "Miner",
+  "look": "orun-m",
+  "role": null
+ },
+ {
+  "Name": "m4",
+  "title": "Miner",
+  "look": "clerk",
+  "role": null
+ },
+ {
+  "Name": "m5",
+  "title": "Miner",
+  "look": "miner-f",
+  "role": null
+ },
+ {
+  "Name": "imani",
+  "title": "Imani",
+  "look": "imani",
+  "role": "Juno’s daughter"
+ },
+ {
+  "Name": "sable",
+  "title": "Commander Sable",
+  "look": "sable",
+  "role": null
+ },
+ {
+  "Name": "radio",
+  "title": "Emergency band",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "customs",
+  "title": "Customs cutter",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hadda",
+  "title": "Hadda Lifts-the-Roof",
+  "look": "hadda",
+  "role": "an Orun, from the Lower Row"
+ },
+ {
+  "Name": "tikk",
+  "title": "Tikk",
+  "look": "tikk",
+  "role": "a Sael, with a stall"
+ },
+ {
+  "Name": "oriel",
+  "title": "Advocate Oriel",
+  "look": "oriel",
+  "role": "a lawyer"
+ },
+ {
+  "Name": "sefa",
+  "title": "Sefa",
+  "look": "sefa",
+  "role": null
+ },
+ {
+  "Name": "hollis",
+  "title": "Private Hollis",
+  "look": "hollis",
+  "role": null
+ },
+ {
+  "Name": "bett",
+  "title": "Bett",
+  "look": "bett",
+  "role": null
+ },
+ {
+  "Name": "ines",
+  "title": "Ivo",
+  "look": "ines",
+  "role": "the night engineer"
+ },
+ {
+  "Name": "crane",
+  "title": "Deputy Crane",
+  "look": "crane",
+  "role": "Dray’s deputy, down here"
+ },
+ {
+  "Name": "jory",
+  "title": "Jory",
+  "look": "jory",
+  "role": null
+ },
+ {
+  "Name": "lund",
+  "title": "Surveyor Lund",
+  "look": "lund",
+  "role": null
+ },
+ {
+  "Name": "echo",
+  "title": "The knocking",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "a1",
+  "title": "Miner",
+  "look": "miner-f",
+  "role": null
+ },
+ {
+  "Name": "a2",
+  "title": "Bond clerk",
+  "look": "clerk",
+  "role": null
+ },
+ {
+  "Name": "a3",
+  "title": "Cook",
+  "look": "cook",
+  "role": null
+ },
+ {
+  "Name": "a4",
+  "title": "Night-shift miner",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "a5",
+  "title": "Seamstress",
+  "look": "sael-f",
+  "role": null
+ },
+ {
+  "Name": "a6",
+  "title": "Stoker",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "a7",
+  "title": "Dockhand",
+  "look": "orun-m",
+  "role": null
+ },
+ {
+  "Name": "mask",
+  "title": "Masked intruder",
+  "look": "maskgun",
+  "role": null
+ },
+ {
+  "Name": "marrable",
+  "title": "Stationmaster Marrable",
+  "look": "marrable",
+  "role": "runs Kestrel Station"
+ },
+ {
+  "Name": "quill",
+  "title": "Quill",
+  "look": "quill",
+  "role": "sells fuel on Kestrel"
+ },
+ {
+  "Name": "anselm",
+  "title": "Brother Anselm",
+  "look": "anselm",
+  "role": "a brother from Brendan’s Rest, a long way from home"
+ },
+ {
+  "Name": "varo",
+  "title": "Varo",
+  "look": "raider",
+  "role": "hunts people for their bonds"
+ },
+ {
+  "Name": "dutch",
+  "title": "Dutch",
+  "look": "dutch",
+  "role": null
+ },
+ {
+  "Name": "k1",
+  "title": "Stranded pilot",
+  "look": "gpilot",
+  "role": null
+ },
+ {
+  "Name": "k2",
+  "title": "Mother with a suitcase",
+  "look": "cook",
+  "role": null
+ },
+ {
+  "Name": "tam",
+  "title": "Tam",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "oda",
+  "title": "Shift boss Oda",
+  "look": "oda",
+  "role": null
+ },
+ {
+  "Name": "pell",
+  "title": "Young Jem",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "guard",
+  "title": "Cutter guard",
+  "look": "masked",
+  "role": null
+ },
+ {
+  "Name": "twin",
+  "title": "Commander Sable",
+  "look": "sable",
+  "role": null
+ },
+ {
+  "Name": "thorne",
+  "title": "Counsel Thorne",
+  "look": "thorne",
+  "role": null
+ },
+ {
+  "Name": "c1",
+  "title": "Someone from Inari",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "c2",
+  "title": "Someone from Inari",
+  "look": "cook",
+  "role": null
+ },
+ {
+  "Name": "c3",
+  "title": "Someone from Inari",
+  "look": "miner-f",
+  "role": null
+ },
+ {
+  "Name": "c4",
+  "title": "Someone from Inari",
+  "look": "orun-m",
+  "role": null
+ },
+ {
+  "Name": "c5",
+  "title": "Someone from Inari",
+  "look": "bett",
+  "role": null
+ },
+ {
+  "Name": "c6",
+  "title": "Someone from Inari",
+  "look": "clerk",
+  "role": null
+ },
+ {
+  "Name": "c7",
+  "title": "Someone from Inari",
+  "look": "sael-f",
+  "role": null
+ },
+ {
+  "Name": "c8",
+  "title": "Someone from Inari",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "c9",
+  "title": "Someone from Inari",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "pax",
+  "title": "Pax",
+  "look": "pax",
+  "role": null
+ },
+ {
+  "Name": "ferris",
+  "title": "Ferris",
+  "look": "ferris",
+  "role": null
+ },
+ {
+  "Name": "rikk",
+  "title": "Rikk",
+  "look": "rikk",
+  "role": null
+ },
+ {
+  "Name": "pim",
+  "title": "Mrs. Pim",
+  "look": "cook",
+  "role": null
+ },
+ {
+  "Name": "nib",
+  "title": "Nib",
+  "look": "thug",
+  "role": null
+ },
+ {
+  "Name": "echoes",
+  "title": "The crew log",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "gerald",
+  "title": "Gerald",
+  "look": "gerald",
+  "role": null
+ },
+ {
+  "Name": "serge",
+  "title": "Desk sergeant",
+  "look": "serge",
+  "role": null
+ },
+ {
+  "Name": "odds",
+  "title": "Prisoner",
+  "look": "clerk",
+  "role": null
+ },
+ {
+  "Name": "moll",
+  "title": "Moll Abney",
+  "look": "miner-f",
+  "role": null
+ },
+ {
+  "Name": "kit6",
+  "title": "A small girl",
+  "look": "kc5",
+  "role": null
+ },
+ {
+  "Name": "s6",
+  "title": "Row Six",
+  "look": "miner",
+  "role": null
+ },
+ {
+  "Name": "holt",
+  "title": "Ms. Holt, Payroll",
+  "look": "holt",
+  "role": null
+ },
+ {
+  "Name": "osei",
+  "title": "Mr. Osei",
+  "look": "clerk",
+  "role": null
+ },
+ {
+  "Name": "mabry",
+  "title": "Mabry, who listens",
+  "look": "mabry",
+  "role": null
+ },
+ {
+  "Name": "quist",
+  "title": "Fenna Quist",
+  "look": "quist",
+  "role": null
+ },
+ {
+  "Name": "mull",
+  "title": "Stoker Mull",
+  "look": "mull",
+  "role": null
+ },
+ {
+  "Name": "tilde",
+  "title": "Tilde",
+  "look": "tilde",
+  "role": null
+ },
+ {
+  "Name": "biscuit",
+  "title": "Biscuit",
+  "look": "biscuit",
+  "role": null
+ },
+ {
+  "Name": "tape",
+  "title": "A voice on the speaker",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "scrap",
+  "title": "Scrapper",
+  "look": "thug",
+  "role": null
+ },
+ {
+  "Name": "takk",
+  "title": "Takk",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "tokk",
+  "title": "Tokk",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "tekk",
+  "title": "Tekk",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "tukk",
+  "title": "Tukk",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "tykk",
+  "title": "Tykk",
+  "look": "vash-m",
+  "role": null
+ },
+ {
+  "Name": "mj",
+  "title": "Juno",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "mt",
+  "title": "Tomas",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "mn",
+  "title": "Neve",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "my",
+  "title": "You",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "mc",
+  "title": "Eleven voices",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "twelve",
+  "title": "The twelfth",
+  "look": "echo",
+  "role": null
+ },
+ {
+  "Name": "dead1",
+  "title": "Crew of the Candlemas",
+  "look": "frozen1",
+  "role": null
+ },
+ {
+  "Name": "dead2",
+  "title": "Crew of the Candlemas",
+  "look": "frozen2",
+  "role": null
+ },
+ {
+  "Name": "dead3",
+  "title": "Crew of the Candlemas",
+  "look": "frozen3",
+  "role": null
+ },
+ {
+  "Name": "dead4",
+  "title": "Crew of the Candlemas",
+  "look": "frozen1",
+  "role": null
+ },
+ {
+  "Name": "dead5",
+  "title": "Crew of the Candlemas",
+  "look": "frozen4",
+  "role": null
+ },
+ {
+  "Name": "dead6",
+  "title": "Crew of the Candlemas",
+  "look": "frozen2",
+  "role": null
+ },
+ {
+  "Name": "dead7",
+  "title": "Crew of the Candlemas",
+  "look": "frozen1",
+  "role": null
+ },
+ {
+  "Name": "dead8",
+  "title": "Crew of the Candlemas",
+  "look": "frozen3",
+  "role": null
+ },
+ {
+  "Name": "dead9",
+  "title": "Crew of the Candlemas",
+  "look": "frozen2",
+  "role": null
+ },
+ {
+  "Name": "dead10",
+  "title": "Crew of the Candlemas",
+  "look": "frozen1",
+  "role": null
+ },
+ {
+  "Name": "dead11",
+  "title": "Crew of the Candlemas",
+  "look": "frozen4",
+  "role": null
+ },
+ {
+  "Name": "amal",
+  "title": "Amal",
+  "look": "amal",
+  "role": "runs the other half of the canteen"
+ },
+ {
+  "Name": "teague",
+  "title": "Teague, from upstairs",
+  "look": "x-teague",
+  "role": null
+ },
+ {
+  "Name": "rory",
+  "title": "Somebody in a sheepskin",
+  "look": "isle2",
+  "role": null
+ },
+ {
+  "Name": "corley",
+  "title": "Corley, who mends bicycles",
+  "look": "town2",
+  "role": null
+ },
+ {
+  "Name": "berit",
+  "title": "Berit, at the wash house",
+  "look": "berit",
+  "role": null
+ },
+ {
+  "Name": "quaye",
+  "title": "Miss Quaye, the schoolteacher",
+  "look": "town7",
+  "role": null
+ },
+ {
+  "Name": "teodor",
+  "title": "Teodor, and his cabbages",
+  "look": "town4",
+  "role": null
+ },
+ {
+  "Name": "ansgar",
+  "title": "Ansgar, the weigh clerk",
+  "look": "ansgar",
+  "role": null
+ },
+ {
+  "Name": "stig",
+  "title": "Stig, in the stockroom",
+  "look": "town4",
+  "role": null
+ },
+ {
+  "Name": "roza",
+  "title": "Roza, hanging out washing",
+  "look": "town5",
+  "role": null
+ },
+ {
+  "Name": "ferd",
+  "title": "Ferd, with half a drill",
+  "look": "ferd",
+  "role": null
+ },
+ {
+  "Name": "lim",
+  "title": "Private Lim",
+  "look": "trooper",
+  "role": null
+ },
+ {
+  "Name": "nadja",
+  "title": "Nadja, waiting for the shuttle",
+  "look": "town3",
+  "role": null
+ },
+ {
+  "Name": "maire",
+  "title": "Maire, at the long tables",
+  "look": "town9",
+  "role": null
+ },
+ {
+  "Name": "kemal",
+  "title": "Kemal, who keeps the score",
+  "look": "town8",
+  "role": null
+ },
+ {
+  "Name": "ilka",
+  "title": "Ilka, with a candle",
+  "look": "town5",
+  "role": null
+ },
+ {
+  "Name": "gorm",
+  "title": "Gorm, who minds the pumps",
+  "look": "town6",
+  "role": null
+ },
+ {
+  "Name": "maude",
+  "title": "Maude, at the wash",
+  "look": "town7",
+  "role": null
+ },
+ {
+  "Name": "bas",
+  "title": "Bas, on his break",
+  "look": "town2",
+  "role": null
+ },
+ {
+  "Name": "signe",
+  "title": "Signe, who minds the turbines",
+  "look": "town1",
+  "role": null
+ },
+ {
+  "Name": "ozan",
+  "title": "Ozan, who does noodles",
+  "look": "town4",
+  "role": null
+ },
+ {
+  "Name": "ingeborg",
+  "title": "Ingeborg, and her lawn",
+  "look": "town9",
+  "role": null
+ },
+ {
+  "Name": "tobiah",
+  "title": "Tobiah, at the capsules",
+  "look": "town6",
+  "role": null
+ },
+ {
+  "Name": "saskia",
+  "title": "Saskia, meeting somebody",
+  "look": "town3",
+  "role": null
+ },
+ {
+  "Name": "rahma",
+  "title": "Rahma, in the beans",
+  "look": "town9",
+  "role": null
+ },
+ {
+  "Name": "faruq",
+  "title": "Faruq, and his goats",
+  "look": "town6",
+  "role": null
+ },
+ {
+  "Name": "samir",
+  "title": "Samir, by the tractor",
+  "look": "town8",
+  "role": null
+ },
+ {
+  "Name": "torvald",
+  "title": "Torvald, mending a wall",
+  "look": "ice4",
+  "role": null
+ },
+ {
+  "Name": "inga",
+  "title": "Inga, who sells fish",
+  "look": "ice5",
+  "role": null
+ },
+ {
+  "Name": "jens",
+  "title": "Jens, counting",
+  "look": "ice2",
+  "role": null
+ },
+ {
+  "Name": "gudmund",
+  "title": "Old Gudmund",
+  "look": "ice8",
+  "role": null
+ },
+ {
+  "Name": "runa",
+  "title": "Runa, at a hole in the ice",
+  "look": "ice3",
+  "role": null
+ },
+ {
+  "Name": "nuala",
+  "title": "Nuala, in the cabbages",
+  "look": "isle5",
+  "role": null
+ },
+ {
+  "Name": "eamon",
+  "title": "Eamon, who has the sheep",
+  "look": "isle4",
+  "role": null
+ },
+ {
+  "Name": "brona",
+  "title": "Brona, under the trees",
+  "look": "isle7",
+  "role": null
+ },
+ {
+  "Name": "diarmid",
+  "title": "Diarmid, who sees to the lamps",
+  "look": "isle6",
+  "role": null
+ },
+ {
+  "Name": "cosima",
+  "title": "Cosima, on her third lap",
+  "look": "lin3",
+  "role": null
+ },
+ {
+  "Name": "basil",
+  "title": "Basil, with a tray",
+  "look": "lin4",
+  "role": null
+ },
+ {
+  "Name": "osman",
+  "title": "Osman, who does the soup",
+  "look": "ring4",
+  "role": null
+ },
+ {
+  "Name": "ludmila",
+  "title": "Ludmila, on a cot",
+  "look": "ring5",
+  "role": null
+ },
+ {
+  "Name": "celso",
+  "title": "Celso, with a guitar",
+  "look": "ring2",
+  "role": null
+ },
+ {
+  "Name": "minna",
+  "title": "Minna, who does hats",
+  "look": "ring7",
+  "role": null
+ },
+ {
+  "Name": "wendeline",
+  "title": "Wendeline, on the grass",
+  "look": "ring9",
+  "role": null
+ },
+ {
+  "Name": "delphine",
+  "title": "Delphine, by a cot",
+  "look": "coat5",
+  "role": null
+ },
+ {
+  "Name": "horace",
+  "title": "Horace, the ticket clerk",
+  "look": "coat6",
+  "role": null
+ },
+ {
+  "Name": "rosalba",
+  "title": "Rosalba, at the counter",
+  "look": "coat9",
+  "role": null
+ },
+ {
+  "Name": "desmond",
+  "title": "Desmond, and a dog",
+  "look": "coat8",
+  "role": null
+ },
+ {
+  "Name": "ottoline",
+  "title": "Ottoline, with a paper bag",
+  "look": "coat3",
+  "role": null
+ },
+ {
+  "Name": "postbag",
+  "title": "A letter",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bookie",
+  "title": "Wick, holding the money",
+  "look": "wick",
+  "role": null
+ },
+ {
+  "Name": "odile",
+  "title": "Odile",
+  "look": "odile",
+  "role": "chief steward of the Perpetua"
+ },
+ {
+  "Name": "rafael",
+  "title": "Rafael",
+  "look": "rafael",
+  "role": null
+ },
+ {
+  "Name": "sione",
+  "title": "Sione, floor security",
+  "look": "sione",
+  "role": null
+ },
+ {
+  "Name": "varma",
+  "title": "Madam Varma",
+  "look": "varma",
+  "role": "owns the Perpetua"
+ },
+ {
+  "Name": "kiran",
+  "title": "Kiran Varma",
+  "look": "kiran",
+  "role": null
+ },
+ {
+  "Name": "auberon",
+  "title": "Auberon Sallow",
+  "look": "auberon",
+  "role": null
+ },
+ {
+  "Name": "ilya",
+  "title": "Ilya Marsh",
+  "look": "ilya",
+  "role": null
+ },
+ {
+  "Name": "caldis",
+  "title": "Caldis Vo Annath",
+  "look": "caldis",
+  "role": "the last prince of somewhere small"
+ },
+ {
+  "Name": "tamsin",
+  "title": "Tamsin Reed, Second Engineer",
+  "look": "tamsin",
+  "role": null
+ },
+ {
+  "Name": "grigor",
+  "title": "Chief Petrosyan",
+  "look": "grigor",
+  "role": null
+ },
+ {
+  "Name": "pereira",
+  "title": "Captain Arun Pereira",
+  "look": "pereira",
+  "role": null
+ },
+ {
+  "Name": "luca",
+  "title": "Father Luca",
+  "look": "luca",
+  "role": null
+ },
+ {
+  "Name": "harcourt",
+  "title": "Mrs. Harcourt",
+  "look": "harcourt",
+  "role": null
+ },
+ {
+  "Name": "celeste",
+  "title": "Celestine Duval",
+  "look": "celeste",
+  "role": null
+ },
+ {
+  "Name": "mina",
+  "title": "Mina",
+  "look": "mina",
+  "role": null
+ },
+ {
+  "Name": "yusuf",
+  "title": "Yusuf",
+  "look": "yusuf",
+  "role": null
+ },
+ {
+  "Name": "lale",
+  "title": "Lale",
+  "look": "kc3",
+  "role": null
+ },
+ {
+  "Name": "chime",
+  "title": "The ship’s voice",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "masked",
+  "title": "Masked sergeant",
+  "look": "maskgun",
+  "role": null
+ },
+ {
+  "Name": "prm",
+  "title": "",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "dirk",
+  "title": "Bootmaker",
+  "look": "n-dirk",
+  "role": null
+ },
+ {
+  "Name": "percy",
+  "title": "Percival, a tray",
+  "look": "biscuit",
+  "role": null
+ },
+ {
+  "Name": "g1",
+  "title": "A guest",
+  "look": "guest1",
+  "role": null
+ },
+ {
+  "Name": "g2",
+  "title": "A guest",
+  "look": "guest2",
+  "role": null
+ },
+ {
+  "Name": "harpo",
+  "title": "The orchestra",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lisle",
+  "title": "Lieutenant Lisle",
+  "look": "lisle",
+  "role": null
+ },
+ {
+  "Name": "halloran",
+  "title": "Captain Halloran",
+  "look": "halloran",
+  "role": null
+ },
+ {
+  "Name": "sablev",
+  "title": "Commander Sable, on every speaker",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "row4",
+  "title": "A woman from the fourth row",
+  "look": "n-row4",
+  "role": null
+ },
+ {
+  "Name": "doyle",
+  "title": "Doyle, a guard",
+  "look": "hand1",
+  "role": null
+ },
+ {
+  "Name": "duke1",
+  "title": "The Duke of Upper Reach",
+  "look": "x-duke1",
+  "role": null
+ },
+ {
+  "Name": "duke2",
+  "title": "The Duke of Lower Reach",
+  "look": "guest3",
+  "role": null
+ },
+ {
+  "Name": "nadia",
+  "title": "Nadia, a passenger",
+  "look": "n-nadia",
+  "role": null
+ },
+ {
+  "Name": "bartok",
+  "title": "Mr. Bartok, a piano tuner",
+  "look": "n-bartok",
+  "role": null
+ },
+ {
+  "Name": "wife",
+  "title": "Mrs. Pereira",
+  "look": "n-wife",
+  "role": null
+ },
+ {
+  "Name": "colonel",
+  "title": "Colonel Ashdown",
+  "look": "n-colonel",
+  "role": null
+ },
+ {
+  "Name": "knife",
+  "title": "A guest with a knife",
+  "look": "guest3",
+  "role": null
+ },
+ {
+  "Name": "quill2",
+  "title": "A boy with a list",
+  "look": "teo",
+  "role": null
+ },
+ {
+  "Name": "arr1",
+  "title": "A man with a blanket",
+  "look": "hand1",
+  "role": null
+ },
+ {
+  "Name": "arr2",
+  "title": "A woman with a kettle",
+  "look": "hand2",
+  "role": null
+ },
+ {
+  "Name": "swan",
+  "title": "The swan",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "farid",
+  "title": "Farid Reyhani",
+  "look": "farid",
+  "role": null
+ },
+ {
+  "Name": "zahra",
+  "title": "Zahra",
+  "look": "zahra",
+  "role": null
+ },
+ {
+  "Name": "hale",
+  "title": "Mr. Hale, with a spade",
+  "look": "hale",
+  "role": "Meliora’s man on Ombra"
+ },
+ {
+  "Name": "wick",
+  "title": "Wick, who keeps the lamps",
+  "look": "wick",
+  "role": null
+ },
+ {
+  "Name": "len",
+  "title": "Len Ashe",
+  "look": "len",
+  "role": null
+ },
+ {
+  "Name": "ledger",
+  "title": "Ledger",
+  "look": "ledger",
+  "role": "an audit machine, in a hat"
+ },
+ {
+  "Name": "brandt",
+  "title": "Warden Brandt",
+  "look": "brandt",
+  "role": null
+ },
+ {
+  "Name": "orla",
+  "title": "Nan Orla",
+  "look": "orla",
+  "role": "a farmer, on Ombra"
+ },
+ {
+  "Name": "teo",
+  "title": "Teo, from across the hall",
+  "look": "bootboy",
+  "role": null
+ },
+ {
+  "Name": "wood",
+  "title": "The wood",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "band",
+  "title": "The farmers’ band",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "solheim",
+  "title": "Director Solheim",
+  "look": "solheim",
+  "role": null
+ },
+ {
+  "Name": "dacre",
+  "title": "Dacre, the sixth man",
+  "look": "dacre",
+  "role": null
+ },
+ {
+  "Name": "hana",
+  "title": "Dr. Hana Osei, two hundred years ago",
+  "look": "hana",
+  "role": null
+ },
+ {
+  "Name": "nasrin",
+  "title": "Nasrin",
+  "look": "nasrin",
+  "role": null
+ },
+ {
+  "Name": "jude",
+  "title": "Jude, who’d sign",
+  "look": "jude",
+  "role": null
+ },
+ {
+  "Name": "mags",
+  "title": "Mags Tully, net-mender",
+  "look": "mags",
+  "role": null
+ },
+ {
+  "Name": "kip",
+  "title": "Kip, a Clearance hand",
+  "look": "kip",
+  "role": null
+ },
+ {
+  "Name": "harker",
+  "title": "Chief Harker, of Clearance",
+  "look": "harker",
+  "role": null
+ },
+ {
+  "Name": "thirtyone",
+  "title": "Thirty-One, a clerk",
+  "look": "thirtyone",
+  "role": null
+ },
+ {
+  "Name": "mags2",
+  "title": "Mags Tully, net-mender",
+  "look": "mags",
+  "role": null
+ },
+ {
+  "Name": "adeyo",
+  "title": "Father Adeyo",
+  "look": "adeyo",
+  "role": null
+ },
+ {
+  "Name": "ibra",
+  "title": "Ibrahim, with a veil on",
+  "look": "ibra",
+  "role": null
+ },
+ {
+  "Name": "sunniva",
+  "title": "Sunniva, of Terrace Eleven",
+  "look": "sunniva",
+  "role": null
+ },
+ {
+  "Name": "five",
+  "title": "Five men in a cupboard",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "ama",
+  "title": "Ama",
+  "look": "ama",
+  "role": null
+ },
+ {
+  "Name": "keeper",
+  "title": "Number Zero",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "office",
+  "title": "A voice from head office",
+  "look": "hart",
+  "role": null
+ },
+ {
+  "Name": "bailiff",
+  "title": "Mr. Strand, of Meliora",
+  "look": "bailiff",
+  "role": null
+ },
+ {
+  "Name": "idris",
+  "title": "Idris, aged nine, headmaster",
+  "look": "idris",
+  "role": null
+ },
+ {
+  "Name": "lostg",
+  "title": "A lost gardener",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "then",
+  "title": "Somebody, a long time ago",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bondc",
+  "title": "Mr. Purdy, of Dray",
+  "look": "purdy",
+  "role": null
+ },
+ {
+  "Name": "frankie",
+  "title": "Frankie",
+  "look": "frankie",
+  "role": null
+ },
+ {
+  "Name": "frankm",
+  "title": "Frankie",
+  "look": "frankm",
+  "role": null
+ },
+ {
+  "Name": "hart",
+  "title": "Clemency Hart, of Meliora",
+  "look": "hart",
+  "role": null
+ },
+ {
+  "Name": "honor",
+  "title": "A voice on a long line",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "cass",
+  "title": "Cass",
+  "look": "cass",
+  "role": "patrolman, Post Eleven"
+ },
+ {
+  "Name": "post",
+  "title": "Patrol Post Eleven",
+  "look": "cass",
+  "role": null
+ },
+ {
+  "Name": "una",
+  "title": "Una Thorsen",
+  "look": "una",
+  "role": "speaks last, on Tern"
+ },
+ {
+  "Name": "ragna",
+  "title": "Ragna, harbormistress",
+  "look": "ragna",
+  "role": null
+ },
+ {
+  "Name": "magnus",
+  "title": "Magnus Bly, storekeeper",
+  "look": "magnus",
+  "role": null
+ },
+ {
+  "Name": "pip",
+  "title": "Pipaluk, who dives",
+  "look": "pip",
+  "role": null
+ },
+ {
+  "Name": "eskil",
+  "title": "Old Eskil",
+  "look": "eskil",
+  "role": null
+ },
+ {
+  "Name": "rask",
+  "title": "Aksel Rask of Landfall",
+  "look": "rask",
+  "role": "Landfall’s man on Tern"
+ },
+ {
+  "Name": "ilse",
+  "title": "Ilse, Rask’s second",
+  "look": "ilse",
+  "role": null
+ },
+ {
+  "Name": "vane",
+  "title": "Commander Vane",
+  "look": "vane",
+  "role": null
+ },
+ {
+  "Name": "ensign",
+  "title": "An ensign",
+  "look": "ensign",
+  "role": null
+ },
+ {
+  "Name": "nils",
+  "title": "Nils, aged nine",
+  "look": "nils",
+  "role": null
+ },
+ {
+  "Name": "gudrun",
+  "title": "Gudrun",
+  "look": "gudrun",
+  "role": null
+ },
+ {
+  "Name": "birk",
+  "title": "Birk",
+  "look": "birk",
+  "role": null
+ },
+ {
+  "Name": "lotte",
+  "title": "Lotte",
+  "look": "lotte",
+  "role": null
+ },
+ {
+  "Name": "solveig",
+  "title": "Sister Solveig",
+  "look": "solveig",
+  "role": null
+ },
+ {
+  "Name": "recruit",
+  "title": "A boy with a rifle",
+  "look": "recruit",
+  "role": null
+ },
+ {
+  "Name": "hall2",
+  "title": "Somebody at the back",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "freight",
+  "title": "A man with a cutting torch",
+  "look": "raider",
+  "role": null
+ },
+ {
+  "Name": "intent",
+  "title": "The Good Intent’s log",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "finch9",
+  "title": "A man with a kitbag",
+  "look": "hand1",
+  "role": null
+ },
+ {
+  "Name": "donal",
+  "title": "Donal, on the left",
+  "look": "donal",
+  "role": null
+ },
+ {
+  "Name": "fitz",
+  "title": "Fitz, on the right",
+  "look": "fitz",
+  "role": null
+ },
+ {
+  "Name": "sten",
+  "title": "Sten, with no shoes on",
+  "look": "sten",
+  "role": null
+ },
+ {
+  "Name": "pack1",
+  "title": "An ice hunter, asleep",
+  "look": "icehunter",
+  "role": null
+ },
+ {
+  "Name": "pack2",
+  "title": "Another ice hunter",
+  "look": "icehunter",
+  "role": null
+ },
+ {
+  "Name": "pack3",
+  "title": "A smaller ice hunter",
+  "look": "icehunter",
+  "role": null
+ },
+ {
+  "Name": "goat",
+  "title": "The goat",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bear",
+  "title": "The bear",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hanne",
+  "title": "Hanne Rask",
+  "look": "hanne",
+  "role": null
+ },
+ {
+  "Name": "lund2",
+  "title": "Sergeant Lund",
+  "look": "lund2",
+  "role": null
+ },
+ {
+  "Name": "tor",
+  "title": "Tor’s knitting",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bond",
+  "title": "A bond clerk, on his own",
+  "look": "bond",
+  "role": null
+ },
+ {
+  "Name": "ane",
+  "title": "Ane, from the eastern hulls",
+  "look": "ane",
+  "role": null
+ },
+ {
+  "Name": "otto",
+  "title": "Otto, from the eastern hulls",
+  "look": "otto",
+  "role": null
+ },
+ {
+  "Name": "berth",
+  "title": "Bertha",
+  "look": "plow",
+  "role": null
+ },
+ {
+  "Name": "siv",
+  "title": "Siv, who left a hat",
+  "look": "siv",
+  "role": null
+ },
+ {
+  "Name": "jonas",
+  "title": "Jonas, who kept his",
+  "look": "jonas",
+  "role": null
+ },
+ {
+  "Name": "pell2",
+  "title": "Quartermaster Dunn",
+  "look": "dunn",
+  "role": null
+ },
+ {
+  "Name": "kid",
+  "title": "A child",
+  "look": "kc2",
+  "role": null
+ },
+ {
+  "Name": "machine",
+  "title": "The machine",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "marit",
+  "title": "Marit Holm",
+  "look": "marit",
+  "role": null
+ },
+ {
+  "Name": "pris1",
+  "title": "A marine, tied to a stove",
+  "look": "ensign",
+  "role": null
+ },
+ {
+  "Name": "pris2",
+  "title": "Another marine",
+  "look": "recruit",
+  "role": null
+ },
+ {
+  "Name": "dora",
+  "title": "Dora, who says it’s a sponge",
+  "look": "ane",
+  "role": null
+ },
+ {
+  "Name": "lotte2",
+  "title": "Lotte",
+  "look": "lotte",
+  "role": null
+ },
+ {
+  "Name": "smoke",
+  "title": "Captain Pike, of the Smoke",
+  "look": "pike",
+  "role": null
+ },
+ {
+  "Name": "smith2",
+  "title": "A boy with a lantern",
+  "look": "nils",
+  "role": null
+ },
+ {
+  "Name": "fitch",
+  "title": "Fitch Merriweather, balladeer",
+  "look": "fitch",
+  "role": null
+ },
+ {
+  "Name": "halvard",
+  "title": "Halvard Ness",
+  "look": "bram",
+  "role": null
+ },
+ {
+  "Name": "oyel",
+  "title": "Mr. Oyelaran, of Oyelaran Transit",
+  "look": "n-oyel",
+  "role": null
+ },
+ {
+  "Name": "folake",
+  "title": "First Officer Folake Oyelaran",
+  "look": "folake",
+  "role": null
+ },
+ {
+  "Name": "pat",
+  "title": "A voice, holding",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "writ",
+  "title": "Mr. Tolliver, from Dray",
+  "look": "n-writ",
+  "role": null
+ },
+ {
+  "Name": "fairw",
+  "title": "Colonel Augusta Fairweather, retired",
+  "look": "edda",
+  "role": null
+ },
+ {
+  "Name": "olwen",
+  "title": "Big Olwen",
+  "look": "raider-f",
+  "role": null
+ },
+ {
+  "Name": "quell",
+  "title": "Professor Quell, who’s in",
+  "look": "n-quell",
+  "role": null
+ },
+ {
+  "Name": "hogg",
+  "title": "Captain Merrily Hogg",
+  "look": "landfall-f",
+  "role": null
+ },
+ {
+  "Name": "pym",
+  "title": "Under-Secretary Pym",
+  "look": "inspector",
+  "role": null
+ },
+ {
+  "Name": "ninth2",
+  "title": "The Ninth Postman",
+  "look": "n-ninth2",
+  "role": null
+ },
+ {
+  "Name": "bag",
+  "title": "A mailbag, on a nail",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "moru",
+  "title": "Moru Keeps-the-Door",
+  "look": "moru",
+  "role": "keeps the door at Brendan’s Rest"
+ },
+ {
+  "Name": "ita",
+  "title": "Mother Ita",
+  "look": "ita",
+  "role": "runs Brendan’s Rest"
+ },
+ {
+  "Name": "fintan",
+  "title": "Brother Fintan",
+  "look": "fintan",
+  "role": null
+ },
+ {
+  "Name": "oonagh",
+  "title": "Sister Oonagh",
+  "look": "oonagh",
+  "role": null
+ },
+ {
+  "Name": "cuddy",
+  "title": "Brother Cuddy",
+  "look": "cuddy",
+  "role": null
+ },
+ {
+  "Name": "vance",
+  "title": "Dr. Vance, Secunda Health",
+  "look": "vance",
+  "role": null
+ },
+ {
+  "Name": "colm",
+  "title": "Colm, who has the boat",
+  "look": "colm",
+  "role": null
+ },
+ {
+  "Name": "ros",
+  "title": "Captain Rosalind Tovar",
+  "look": "ros",
+  "role": "captain of the plague ship"
+ },
+ {
+  "Name": "aber",
+  "title": "Mr. Abernathy",
+  "look": "aber",
+  "role": null
+ },
+ {
+  "Name": "pilar",
+  "title": "Pilar",
+  "look": "pilar",
+  "role": null
+ },
+ {
+  "Name": "bo",
+  "title": "Bo, aged six",
+  "look": "bo",
+  "role": null
+ },
+ {
+  "Name": "ilune",
+  "title": "Ilune",
+  "look": "ilune",
+  "role": null
+ },
+ {
+  "Name": "masked2",
+  "title": "One of the masked",
+  "look": "masked",
+  "role": null
+ },
+ {
+  "Name": "holiday",
+  "title": "Brother Anselm",
+  "look": "anselm",
+  "role": null
+ },
+ {
+  "Name": "amity",
+  "title": "The log of the Amity",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "cordon",
+  "title": "The cordon",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bell",
+  "title": "A bell",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "tovarm",
+  "title": "A man on a stretcher",
+  "look": "tovarm",
+  "role": null
+ },
+ {
+  "Name": "nurse",
+  "title": "A nurse in blue",
+  "look": "nurse2",
+  "role": null
+ },
+ {
+  "Name": "bailie",
+  "title": "A man with a writ",
+  "look": "n-bailie",
+  "role": null
+ },
+ {
+  "Name": "danny9",
+  "title": "A boy from the Second Wind",
+  "look": "teo",
+  "role": null
+ },
+ {
+  "Name": "osei2",
+  "title": "Mrs. Osei",
+  "look": "osei2",
+  "role": null
+ },
+ {
+  "Name": "pyrrhus",
+  "title": "A man in bed twenty-two",
+  "look": "osric",
+  "role": null
+ },
+ {
+  "Name": "wreck",
+  "title": "A wrecker",
+  "look": "raider-f",
+  "role": null
+ },
+ {
+  "Name": "greta",
+  "title": "Greta Vesey, who steers the Sandpiper",
+  "look": "sefa",
+  "role": null
+ },
+ {
+  "Name": "kit7",
+  "title": "A novice",
+  "look": "novice",
+  "role": null
+ },
+ {
+  "Name": "crab",
+  "title": "The crab",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lena",
+  "title": "Lena Tovar’s letter",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "arch",
+  "title": "A visiting inspector",
+  "look": "inspector",
+  "role": null
+ },
+ {
+  "Name": "toll",
+  "title": "A toll buoy",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "proctor",
+  "title": "A proctor from Secunda",
+  "look": "proctor",
+  "role": null
+ },
+ {
+  "Name": "mirela",
+  "title": "Mirela",
+  "look": "x-mirela",
+  "role": null
+ },
+ {
+  "Name": "tav",
+  "title": "Tavish, a father",
+  "look": "tavish",
+  "role": null
+ },
+ {
+  "Name": "clerk9",
+  "title": "Mr. Quillon, bed thirty",
+  "look": "quillon",
+  "role": null
+ },
+ {
+  "Name": "smith",
+  "title": "Sergeant Dahl, retired",
+  "look": "dahl",
+  "role": null
+ },
+ {
+  "Name": "voice3",
+  "title": "A voice on the water",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "kidb",
+  "title": "A small boy with a boot",
+  "look": "bootboy",
+  "role": null
+ },
+ {
+  "Name": "statue",
+  "title": "Saint Brendan, in stone",
+  "look": "statue",
+  "role": null
+ },
+ {
+  "Name": "nov",
+  "title": "Brother Leo, a novice",
+  "look": "nov",
+  "role": null
+ },
+ {
+  "Name": "k11",
+  "title": "Kit Eleven",
+  "look": "k11",
+  "role": null
+ },
+ {
+  "Name": "k30",
+  "title": "Kit Thirty",
+  "look": "k30",
+  "role": null
+ },
+ {
+  "Name": "hunt",
+  "title": "A woman with a leash",
+  "look": "maskgun",
+  "role": null
+ },
+ {
+  "Name": "envoy",
+  "title": "Lord Vessin of Annath",
+  "look": "walk7",
+  "role": null
+ },
+ {
+  "Name": "oren",
+  "title": "Oren, with a clean shirt",
+  "look": "walk7",
+  "role": null
+ },
+ {
+  "Name": "pilg",
+  "title": "A pilgrim with a bad knee",
+  "look": "hand2",
+  "role": null
+ },
+ {
+  "Name": "pilg2",
+  "title": "A pilgrim with a camera",
+  "look": "hand1",
+  "role": null
+ },
+ {
+  "Name": "nell",
+  "title": "Nell Osk, a nurse",
+  "look": "nurse2",
+  "role": null
+ },
+ {
+  "Name": "rourke",
+  "title": "Bed nineteen",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "warrant",
+  "title": "Lieutenant Sharma, of the patrol",
+  "look": "n-warrant",
+  "role": null
+ },
+ {
+  "Name": "gorse",
+  "title": "Gorse, from Landfall",
+  "look": "landfall-f",
+  "role": null
+ },
+ {
+  "Name": "masky",
+  "title": "Private Sunniva, without her mask",
+  "look": "masked",
+  "role": null
+ },
+ {
+  "Name": "hanab",
+  "title": "Hana, eight months gone",
+  "look": "hanab",
+  "role": null
+ },
+ {
+  "Name": "aksel",
+  "title": "Einar, seventeen",
+  "look": "jonas",
+  "role": null
+ },
+ {
+  "Name": "maska",
+  "title": "A boy with a camera",
+  "look": "masked",
+  "role": null
+ },
+ {
+  "Name": "maskb",
+  "title": "Masked Trooper",
+  "look": "maskgun",
+  "role": null
+ },
+ {
+  "Name": "maren",
+  "title": "Maren Achterberg, Resident",
+  "look": "maren",
+  "role": "the Resident: she runs Secunda, for Earth"
+ },
+ {
+  "Name": "wilf",
+  "title": "Wilf, who is Control",
+  "look": "wilf",
+  "role": null
+ },
+ {
+  "Name": "pruett",
+  "title": "Mrs. Pruett, of Customs",
+  "look": "pruett",
+  "role": null
+ },
+ {
+  "Name": "slade",
+  "title": "Secretary Slade",
+  "look": "slade",
+  "role": null
+ },
+ {
+  "Name": "guardr",
+  "title": "An order guard",
+  "look": "trooper",
+  "role": null
+ },
+ {
+  "Name": "queue",
+  "title": "A man who’s been in this queue for three days",
+  "look": "n-queue",
+  "role": null
+ },
+ {
+  "Name": "queue2",
+  "title": "A woman with a cello",
+  "look": "walk2",
+  "role": null
+ },
+ {
+  "Name": "kidr",
+  "title": "A girl on a pony",
+  "look": "redg",
+  "role": null
+ },
+ {
+  "Name": "kidr2",
+  "title": "A boy with a clipboard",
+  "look": "redb",
+  "role": null
+ },
+ {
+  "Name": "voll",
+  "title": "Captain Voll of Landfall",
+  "look": "landboss",
+  "role": null
+ },
+ {
+  "Name": "drayman",
+  "title": "Overseer Rusk",
+  "look": "rusk",
+  "role": null
+ },
+ {
+  "Name": "speaker",
+  "title": "The Speaker, who has lost her bell",
+  "look": "quist",
+  "role": null
+ },
+ {
+  "Name": "pup1",
+  "title": "A boy with a kite",
+  "look": "bootboy",
+  "role": null
+ },
+ {
+  "Name": "pup2",
+  "title": "A girl up a tree",
+  "look": "lindy",
+  "role": null
+ },
+ {
+  "Name": "pup3",
+  "title": "A boy who bites",
+  "look": "redb",
+  "role": null
+ },
+ {
+  "Name": "pup4",
+  "title": "A girl with a frog",
+  "look": "redg",
+  "role": null
+ },
+ {
+  "Name": "earth",
+  "title": "The second page",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "crowdr",
+  "title": "Everybody",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "halb",
+  "title": "Captain Halloran",
+  "look": "halloran",
+  "role": null
+ },
+ {
+  "Name": "flora",
+  "title": "Flora Bly, a pilot",
+  "look": "walk4",
+  "role": null
+ },
+ {
+  "Name": "mia",
+  "title": "A girl who can count",
+  "look": "kc1",
+  "role": null
+ },
+ {
+  "Name": "grumm",
+  "title": "Mr. Grumm, shoes",
+  "look": "n-grumm",
+  "role": null
+ },
+ {
+  "Name": "celli",
+  "title": "Ottilie, with a cello",
+  "look": "n-celli",
+  "role": null
+ },
+ {
+  "Name": "billy",
+  "title": "Billy, off the Ninepence",
+  "look": "kc2",
+  "role": null
+ },
+ {
+  "Name": "eight",
+  "title": "Corporal Toft, number eight",
+  "look": "ensign",
+  "role": null
+ },
+ {
+  "Name": "ordcap",
+  "title": "An officer of the order guard",
+  "look": "trooper",
+  "role": null
+ },
+ {
+  "Name": "mrsk",
+  "title": "Mrs. Kettridge, whose boy got hurt",
+  "look": "n-mrsk",
+  "role": null
+ },
+ {
+  "Name": "joss",
+  "title": "Joss Kettridge, aged eleven",
+  "look": "bootboy",
+  "role": null
+ },
+ {
+  "Name": "soon",
+  "title": "Auntie Soon, noodles",
+  "look": "n-soon",
+  "role": null
+ },
+ {
+  "Name": "bosun",
+  "title": "A bosun with a fiddle case",
+  "look": "x-bosun",
+  "role": null
+ },
+ {
+  "Name": "keir",
+  "title": "Keir, of Landfall",
+  "look": "jonas",
+  "role": null
+ },
+ {
+  "Name": "petra",
+  "title": "Petra Dunn, of Accounts",
+  "look": "n-petra",
+  "role": null
+ },
+ {
+  "Name": "josune",
+  "title": "Big Josune, hiding",
+  "look": "n-josune",
+  "role": null
+ },
+ {
+  "Name": "sched",
+  "title": "The Scheduler",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "stampb",
+  "title": "A boy who used to do the stamps",
+  "look": "teo",
+  "role": null
+ },
+ {
+  "Name": "sweep",
+  "title": "The Exterminator",
+  "look": "guest3",
+  "role": null
+ },
+ {
+  "Name": "gran4",
+  "title": "A small old lady",
+  "look": "gran4",
+  "role": null
+ },
+ {
+  "Name": "soldl",
+  "title": "A Landfall girl in somebody else’s boots",
+  "look": "sunniva",
+  "role": null
+ },
+ {
+  "Name": "nurse4",
+  "title": "A nurse, asleep on her feet",
+  "look": "walk6",
+  "role": null
+ },
+ {
+  "Name": "garden",
+  "title": "The gardener, and a donkey",
+  "look": "gardn",
+  "role": null
+ },
+ {
+  "Name": "sprott",
+  "title": "Edwin Sprott, of Filing",
+  "look": "n-sprott",
+  "role": null
+ },
+ {
+  "Name": "crane3",
+  "title": "Mr. Crane, of Pureair",
+  "look": "crane",
+  "role": null
+ },
+ {
+  "Name": "buyer",
+  "title": "A man with a baby on his arm",
+  "look": "buyer4",
+  "role": null
+ },
+ {
+  "Name": "sandm",
+  "title": "A woman from the queue",
+  "look": "x-sandm",
+  "role": null
+ },
+ {
+  "Name": "lisle3",
+  "title": "Mr. Lisle, on a bench",
+  "look": "lisle",
+  "role": null
+ },
+ {
+  "Name": "yusuf3",
+  "title": "Yusuf, from the liner",
+  "look": "yusuf",
+  "role": null
+ },
+ {
+  "Name": "guardc",
+  "title": "A Continuance guard",
+  "look": "contg",
+  "role": null
+ },
+ {
+  "Name": "lupe",
+  "title": "Lupe Marchetti, harbormaster",
+  "look": "lupe",
+  "role": "harbormaster of Chicago"
+ },
+ {
+  "Name": "winnie",
+  "title": "Miss Winifred Okafor",
+  "look": "winnie",
+  "role": "one of the six who typed the letter"
+ },
+ {
+  "Name": "mayor",
+  "title": "Mayor Desmond Kowalski",
+  "look": "mayor",
+  "role": null
+ },
+ {
+  "Name": "card",
+  "title": "Cardinal Wieczorek",
+  "look": "card",
+  "role": null
+ },
+ {
+  "Name": "whit",
+  "title": "Honor Whitcombe, of the Continuance",
+  "look": "whit",
+  "role": "runs the Continuance"
+ },
+ {
+  "Name": "gage",
+  "title": "Captain Gage",
+  "look": "gage",
+  "role": null
+ },
+ {
+  "Name": "benny",
+  "title": "Benny, who sells air",
+  "look": "benny",
+  "role": null
+ },
+ {
+  "Name": "motor",
+  "title": "Darnell, who drives the L",
+  "look": "motor",
+  "role": null
+ },
+ {
+  "Name": "augie",
+  "title": "Augie, of the Lungs",
+  "look": "augie",
+  "role": "looks after the Lungs, under the lake"
+ },
+ {
+  "Name": "teach",
+  "title": "A teacher with thirty kids",
+  "look": "teach",
+  "role": null
+ },
+ {
+  "Name": "cop",
+  "title": "A cop with no gun",
+  "look": "cop",
+  "role": null
+ },
+ {
+  "Name": "pa",
+  "title": "The station loudspeaker",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hotdog",
+  "title": "Mr. Papadakis, hot dogs",
+  "look": "hotdog",
+  "role": null
+ },
+ {
+  "Name": "nurseb",
+  "title": "Sister Bernadette",
+  "look": "nurseb",
+  "role": null
+ },
+ {
+  "Name": "kidc",
+  "title": "A kid in a Cubs hat",
+  "look": "kidc",
+  "role": null
+ },
+ {
+  "Name": "lake",
+  "title": "The lake",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "ferry",
+  "title": "A radio, full of people",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "rudy",
+  "title": "Rudy, with a watering can",
+  "look": "teo",
+  "role": null
+ },
+ {
+  "Name": "halsted",
+  "title": "A dog called Halsted",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "nowak",
+  "title": "Mr. Nowak, who used to drive the L",
+  "look": "nowak4",
+  "role": null
+ },
+ {
+  "Name": "eddie",
+  "title": "Eddie Vrba, printing",
+  "look": "x-eddie",
+  "role": null
+ },
+ {
+  "Name": "marisol",
+  "title": "Marisol, with a pass",
+  "look": "marisol4",
+  "role": null
+ },
+ {
+  "Name": "morrie",
+  "title": "Morrie Blum, projectionist",
+  "look": "n-morrie",
+  "role": null
+ },
+ {
+  "Name": "ida",
+  "title": "Ida, who was seven",
+  "look": "n-ida",
+  "role": null
+ },
+ {
+  "Name": "delac",
+  "title": "Mrs. Delacroix, by the window",
+  "look": "n-delac",
+  "role": null
+ },
+ {
+  "Name": "ana",
+  "title": "Ana Marchetti, up a ladder",
+  "look": "n-ana",
+  "role": null
+ },
+ {
+  "Name": "medic5",
+  "title": "An ambulance man, asleep standing up",
+  "look": "medic5",
+  "role": null
+ },
+ {
+  "Name": "pigeon",
+  "title": "A man on a roof, with pigeons",
+  "look": "gardn",
+  "role": null
+ },
+ {
+  "Name": "bikes",
+  "title": "A girl who mends bicycles",
+  "look": "sunniva",
+  "role": null
+ },
+ {
+  "Name": "offd",
+  "title": "A Continuance guard, on her break",
+  "look": "contg",
+  "role": null
+ },
+ {
+  "Name": "sign4",
+  "title": "A man repainting a sign",
+  "look": "walk5",
+  "role": null
+ },
+ {
+  "Name": "swim",
+  "title": "Two old ladies, in bathing caps",
+  "look": "noodle",
+  "role": null
+ },
+ {
+  "Name": "nun4",
+  "title": "A young nun",
+  "look": "nurseb",
+  "role": null
+ },
+ {
+  "Name": "soup5",
+  "title": "A boy, stirring",
+  "look": "kc4",
+  "role": null
+ },
+ {
+  "Name": "sub",
+  "title": "Rosemary, who built submarines",
+  "look": "sub4",
+  "role": null
+ },
+ {
+  "Name": "tib",
+  "title": "Mr. Tibbets, Lane Office",
+  "look": "tib",
+  "role": null
+ },
+ {
+  "Name": "dish",
+  "title": "Big Lou, deep dish",
+  "look": "dish",
+  "role": null
+ },
+ {
+  "Name": "tavern",
+  "title": "Little Lou, tavern style",
+  "look": "tavern",
+  "role": null
+ },
+ {
+  "Name": "beef",
+  "title": "Tina, Italian beef",
+  "look": "beef",
+  "role": null
+ },
+ {
+  "Name": "ketch",
+  "title": "A man in a long coat",
+  "look": "ketch",
+  "role": null
+ },
+ {
+  "Name": "judge",
+  "title": "Mrs. Stavros, aged ninety-one",
+  "look": "judge",
+  "role": null
+ },
+ {
+  "Name": "picklec",
+  "title": "Dolores, pickles",
+  "look": "picklec",
+  "role": null
+ },
+ {
+  "Name": "ump",
+  "title": "The umpire, aged ten",
+  "look": "ump",
+  "role": null
+ },
+ {
+  "Name": "gladh",
+  "title": "Harold, who was married to Gladys",
+  "look": "gladh",
+  "role": null
+ },
+ {
+  "Name": "bern",
+  "title": "Bernice, a typist",
+  "look": "bern",
+  "role": null
+ },
+ {
+  "Name": "foss",
+  "title": "Sir Peregrine Foss",
+  "look": "n-foss",
+  "role": null
+ },
+ {
+  "Name": "dee",
+  "title": "Dee Gage, aged nine, seat 2,204",
+  "look": "kc3",
+  "role": null
+ },
+ {
+  "Name": "ty",
+  "title": "Ty, aged ten",
+  "look": "kc2",
+  "role": null
+ },
+ {
+  "Name": "docn",
+  "title": "Dr. Ross, with one suitcase",
+  "look": "n-docn",
+  "role": null
+ },
+ {
+  "Name": "hal",
+  "title": "The pilot of Ship One",
+  "look": "n-hal",
+  "role": null
+ },
+ {
+  "Name": "dolores",
+  "title": "Dolores Reyes, of the mail",
+  "look": "n-dolores",
+  "role": null
+ },
+ {
+  "Name": "lhetty",
+  "title": "Hetty Pike, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lpenh",
+  "title": "Mr. Penhallow, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "ldell",
+  "title": "Dell Harrow, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lhobb",
+  "title": "Mrs. Hobb, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lhalvard",
+  "title": "Halvard Ness, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lnell",
+  "title": "Nell Osk, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "lsprott",
+  "title": "Edwin Sprott, by post",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "serel",
+  "title": "Advocate Serel, with a folding table",
+  "look": "x-serel",
+  "role": null
+ },
+ {
+  "Name": "wren",
+  "title": "Cordelia Wren, aged eight",
+  "look": "kc5",
+  "role": null
+ },
+ {
+  "Name": "wrenm",
+  "title": "Mrs. Wren",
+  "look": "guest6",
+  "role": null
+ },
+ {
+  "Name": "lark",
+  "title": "Mr. Lark, of the Academy",
+  "look": "x-lark",
+  "role": null
+ },
+ {
+  "Name": "larka",
+  "title": "Mrs. Lark, of the Academy",
+  "look": "larka",
+  "role": null
+ },
+ {
+  "Name": "tilly",
+  "title": "Bosun Tilly Marsden",
+  "look": "n-tilly",
+  "role": null
+ },
+ {
+  "Name": "ambrose",
+  "title": "Ambrose, a waiter",
+  "look": "n-ambrose",
+  "role": null
+ },
+ {
+  "Name": "bibi",
+  "title": "Contessa Bibi",
+  "look": "guest2",
+  "role": null
+ },
+ {
+  "Name": "edda",
+  "title": "Mrs. Edda Lyle, aged ninety",
+  "look": "edda",
+  "role": null
+ },
+ {
+  "Name": "tray",
+  "title": "A tray",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "trays",
+  "title": "Forty trays",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "pim2",
+  "title": "A boy with a notebook",
+  "look": "teo",
+  "role": null
+ },
+ {
+  "Name": "aldous",
+  "title": "Lord Aldous Penhale",
+  "look": "x-aldous",
+  "role": null
+ },
+ {
+  "Name": "nurse2",
+  "title": "A woman with four children",
+  "look": "hand2",
+  "role": null
+ },
+ {
+  "Name": "skip",
+  "title": "The skipper of the Ninepence",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hats",
+  "title": "A man in a hat",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bargel",
+  "title": "A girl off the ore barge",
+  "look": "hand2",
+  "role": null
+ },
+ {
+  "Name": "barge",
+  "title": "The radio, and sixty barges",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bait",
+  "title": "Somebody on a yacht",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "bargeb",
+  "title": "A boy off the ore barge",
+  "look": "jonas",
+  "role": null
+ },
+ {
+  "Name": "hetty",
+  "title": "Hetty Pike, of the laundry",
+  "look": "n-hetty",
+  "role": null
+ },
+ {
+  "Name": "penh",
+  "title": "Mr. Penhallow, cabin forty",
+  "look": "n-penh",
+  "role": null
+ },
+ {
+  "Name": "invoice",
+  "title": "Invoice, an audit machine",
+  "look": "invoice",
+  "role": null
+ },
+ {
+  "Name": "tully",
+  "title": "Tully Bright, of the top wall",
+  "look": "walk5",
+  "role": null
+ },
+ {
+  "Name": "perrin",
+  "title": "Perrin Bright, of the bottom wall",
+  "look": "walk4",
+  "role": null
+ },
+ {
+  "Name": "gosse",
+  "title": "Old Gosse",
+  "look": "gosse",
+  "role": null
+ },
+ {
+  "Name": "lindy",
+  "title": "Lindy, whose rabbit it was",
+  "look": "lindy",
+  "role": null
+ },
+ {
+  "Name": "vera",
+  "title": "Vera Sands",
+  "look": "vera",
+  "role": null
+ },
+ {
+  "Name": "eel",
+  "title": "Unit Three",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "kidh",
+  "title": "A child, in a cupboard",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "hobb9",
+  "title": "A farmer from the bottom terrace",
+  "look": "x-hobb9",
+  "role": null
+ },
+ {
+  "Name": "dell",
+  "title": "Dell Harrow, with wet boots",
+  "look": "n-dell",
+  "role": null
+ },
+ {
+  "Name": "hobb",
+  "title": "Mrs. Hobb",
+  "look": "walk2",
+  "role": null
+ }
+]

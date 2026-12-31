@@ -1,0 +1,56 @@
+[
+ {
+  "Name": "soldier",
+  "name": "Soldier",
+  "skills": [
+   "athletics",
+   "intimidation"
+  ],
+  "text": "Soldiers still answer when you use the right voice."
+ },
+ {
+  "Name": "smuggler",
+  "name": "Smuggler",
+  "skills": [
+   "deception",
+   "piloting"
+  ],
+  "text": "You know what a guard is paid, and what he’d rather be paid."
+ },
+ {
+  "Name": "dockhand",
+  "name": "Dockhand",
+  "skills": [
+   "engineering",
+   "survival"
+  ],
+  "text": "Working people tell you things."
+ },
+ {
+  "Name": "envoy",
+  "name": "Envoy",
+  "skills": [
+   "insight",
+   "persuasion"
+  ],
+  "text": "You can hear what a room wants before it asks."
+ },
+ {
+  "Name": "scholar",
+  "name": "Scholar",
+  "skills": [
+   "lore",
+   "science"
+  ],
+  "text": "You have read the old law, not just the poster of it."
+ },
+ {
+  "Name": "medic",
+  "name": "Medic",
+  "skills": [
+   "medicine",
+   "perception"
+  ],
+  "text": "You see who is ill before they say so."
+ }
+]

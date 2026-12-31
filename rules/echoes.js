@@ -83,7 +83,7 @@ at(C,'ci-dunes',{first:async $=>{if($.S.place!=='dunes')await $.move('dunes',4,8
 
 // ---------- the powers, in Act 2: somebody's been sent ----------
 // One visit from each of them. What they've come for depends on what you've done to them.
-T.cast({writ:['Mr. Tolliver, from Dray','x-writ'],solheim:['Director Solheim','solheim']});B.cast({solheim:['Director Solheim','solheim'],warrant:['Lieutenant Sharma, of the patrol','x-warrant'],gorse:['Gorse, from Landfall','landfall-f']});
+T.cast({writ:['Mr. Tolliver, from Dray','n-writ'],solheim:['Director Solheim','solheim']});B.cast({solheim:['Director Solheim','solheim'],warrant:['Lieutenant Sharma, of the patrol','n-warrant'],gorse:['Gorse, from Landfall','landfall-f']});
 T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')||cold($,'dray')),[{f:'sn-1',at:['strand',8,12,$=>warm($,'dray')?'A crate, with a man from Dray on it':'A man from Dray, with a tin box on his knees'],who:[['writ',8,13,3]],
  text:$=>f($,'sn-gift')?'Dray Consolidated has sent you a set of shields, and a man to see you signed for them.':f($,'sn-paid')?'Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved.':'Dray sent a man to buy Juno off the ship. He\'s gone home without her.',run:async $=>{
   if(warm($,'dray')){await tell($,`writ: Captain? Compliments of the Overseer. She says you've been reasonable. I've never had to deliver that before. I wasn't sure how to say it.

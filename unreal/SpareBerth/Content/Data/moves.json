@@ -1,0 +1,92 @@
+[
+ {
+  "Name": "cleave",
+  "title": "Follow Through",
+  "tell": "When you hit somebody up close, somebody else who’s beside both of you takes three quarters as much."
+ },
+ {
+  "Name": "opener",
+  "title": "First Word",
+  "tell": "Your first hit each turn does extra damage equal to your level, if they haven’t been hurt yet."
+ },
+ {
+  "Name": "closer",
+  "title": "Last Word",
+  "tell": "+2 to hit, and extra damage equal to half your level, against anybody below half their hit points."
+ },
+ {
+  "Name": "chain",
+  "title": "Arc Jump",
+  "tell": "Shock, thermal and force shots, and your Pulse or Arc Bolt, jump to one more enemy within 3 tiles, for just as much."
+ },
+ {
+  "Name": "press",
+  "title": "Press On",
+  "tell": "Once a turn, when you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack."
+ },
+ {
+  "Name": "trip",
+  "title": "Low Blow",
+  "tell": "Your first hit each turn can knock them flat."
+ },
+ {
+  "Name": "nail",
+  "title": "Heads Down",
+  "tell": "Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again."
+ },
+ {
+  "Name": "breath",
+  "title": "Breathe Out",
+  "tell": "If you haven’t moved this turn, your guns have +2 to hit, and extra damage equal to half your level."
+ },
+ {
+  "Name": "running",
+  "title": "Running Start",
+  "tell": "If you’ve moved 4 tiles or more, your first hit does extra damage equal to your level."
+ },
+ {
+  "Name": "dig",
+  "title": "Dig In",
+  "tell": "+2 more armor whenever something’s covering you."
+ },
+ {
+  "Name": "riposte",
+  "title": "Give and Take",
+  "tell": "Once a round, when somebody beside you hits you, you hit them back."
+ },
+ {
+  "Name": "notoday",
+  "title": "Not Today",
+  "tell": "Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points."
+ },
+ {
+  "Name": "shoulder",
+  "title": "Shoulder to Shoulder",
+  "tell": "+1 to hit for each friend beside you, up to 2."
+ },
+ {
+  "Name": "mendself",
+  "title": "Walk It Off",
+  "tell": "If nobody’s hurt you since your last turn, you get back hit points equal to twice your level."
+ },
+ {
+  "Name": "cell",
+  "title": "Spare Cell",
+  "tell": "You get 2 Charge back whenever you roll a critical, or put somebody down."
+ },
+ {
+  "Name": "shields",
+  "title": "Shields Up",
+  "tell": "Your whole crew starts every fight with extra shields equal to half your level."
+ },
+ {
+  "Name": "vanish",
+  "title": "Out of Sight",
+  "tell": "You start every fight hidden."
+ },
+ {
+  "Name": "hands",
+  "title": "Field Hands",
+  "tell": "Your medkits, and anything else you heal with, put back shields equal to your level as well."
+ }
+]

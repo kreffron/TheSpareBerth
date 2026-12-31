@@ -1,0 +1,1010 @@
+[
+ {
+  "0": "shield",
+  "1": "Tuned emitter",
+  "2": "+4 shield",
+  "3": 0,
+  "4": 140,
+  "5": {
+   "sp": 4
+  },
+  "Name": "tuned"
+ },
+ {
+  "0": "shield",
+  "1": "Quick-set emitter",
+  "2": "+3 shield, and it comes back 2 faster",
+  "3": 0,
+  "4": 170,
+  "5": {
+   "sp": 3,
+   "rec": 2
+  },
+  "Name": "quickset"
+ },
+ {
+  "0": "shield",
+  "1": "Patched emitter",
+  "2": "+2 shield, +4 hit points",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "sp": 2,
+   "hp": 4
+  },
+  "Name": "patched"
+ },
+ {
+  "0": "shield",
+  "1": "Deep emitter",
+  "2": "+9 shield",
+  "3": 1,
+  "4": 340,
+  "5": {
+   "sp": 9
+  },
+  "Name": "deep"
+ },
+ {
+  "0": "shield",
+  "1": "Courier’s emitter",
+  "2": "+5 shield, +1 movement",
+  "3": 1,
+  "4": 400,
+  "5": {
+   "sp": 5,
+   "speed": 1
+  },
+  "Name": "courier"
+ },
+ {
+  "0": "shield",
+  "1": "Reef emitter",
+  "2": "+6 shield, and it comes back 4 faster",
+  "3": 1,
+  "4": 390,
+  "5": {
+   "sp": 6,
+   "rec": 4
+  },
+  "Name": "reef"
+ },
+ {
+  "0": "shield",
+  "1": "Choir box",
+  "2": "+5 shield, +4 Charge",
+  "3": 1,
+  "4": 380,
+  "5": {
+   "sp": 5,
+   "charge": 4
+  },
+  "Name": "choirbox"
+ },
+ {
+  "0": "shield",
+  "1": "Prickly emitter",
+  "2": "+4 shield, +1 on every save",
+  "3": 0,
+  "4": 150,
+  "5": {
+   "sp": 4,
+   "save": 1
+  },
+  "Name": "spark"
+ },
+ {
+  "0": "shield",
+  "1": "Wind-up emitter",
+  "2": "+3 shield, +3 to act first",
+  "3": 0,
+  "4": 140,
+  "5": {
+   "sp": 3,
+   "first": 3
+  },
+  "Name": "metro"
+ },
+ {
+  "0": "shield",
+  "1": "Tidal emitter",
+  "2": "+4 shield, and you mend a little every turn",
+  "3": 1,
+  "4": 400,
+  "5": {
+   "sp": 4,
+   "regen": 0.02
+  },
+  "Name": "tidal"
+ },
+ {
+  "0": "shield",
+  "1": "A borrowed emitter",
+  "2": "+7 shield, +1 damage. You do mean to give it back",
+  "3": 1,
+  "4": 390,
+  "5": {
+   "sp": 7,
+   "dmg": 1
+  },
+  "Name": "spite"
+ },
+ {
+  "0": "shield",
+  "1": "Sunday emitter",
+  "2": "+10 shield, +14 hit points",
+  "3": 2,
+  "4": 690,
+  "5": {
+   "sp": 10,
+   "hp": 14
+  },
+  "Name": "sunday"
+ },
+ {
+  "0": "shield",
+  "1": "Bulwark emitter",
+  "2": "+12 shield, +1 armor",
+  "3": 2,
+  "4": 680,
+  "5": {
+   "sp": 12,
+   "ac": 1
+  },
+  "Name": "ward"
+ },
+ {
+  "0": "shield",
+  "1": "Lodestone",
+  "2": "+14 shield, +1 on every save",
+  "3": 2,
+  "4": 700,
+  "5": {
+   "sp": 14,
+   "save": 1
+  },
+  "Name": "lodestone"
+ },
+ {
+  "0": "shield",
+  "1": "Lane emitter",
+  "2": "+20 shield, and it comes back 4 faster",
+  "3": 3,
+  "4": 980,
+  "5": {
+   "sp": 20,
+   "rec": 4
+  },
+  "Name": "chapel"
+ },
+ {
+  "0": "shield",
+  "1": "The Silvering",
+  "2": "+15 shield, +2 armor",
+  "3": 3,
+  "4": 1040,
+  "5": {
+   "sp": 15,
+   "ac": 2
+  },
+  "Name": "mirrorbox"
+ },
+ {
+  "0": "head",
+  "1": "Spotter’s goggles",
+  "2": "+3 Perception, +2 to act first",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "skill": {
+    "perception": 3
+   },
+   "first": 2
+  },
+  "Name": "goggles"
+ },
+ {
+  "0": "head",
+  "1": "Miner’s hard hat",
+  "2": "+6 hit points",
+  "3": 0,
+  "4": 110,
+  "5": {
+   "hp": 6
+  },
+  "Name": "hardhat"
+ },
+ {
+  "0": "head",
+  "1": "Interpreter’s earpiece",
+  "2": "+2 Persuasion, Insight and Lore",
+  "3": 0,
+  "4": 160,
+  "5": {
+   "skill": {
+    "persuasion": 2,
+    "insight": 2,
+    "lore": 2
+   }
+  },
+  "Name": "earpiece"
+ },
+ {
+  "0": "head",
+  "1": "Dockhand’s cap",
+  "2": "+2 Engineering, Survival and Athletics",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "skill": {
+    "engineering": 2,
+    "survival": 2,
+    "athletics": 2
+   }
+  },
+  "Name": "cap"
+ },
+ {
+  "0": "head",
+  "1": "Jeweler’s loupe",
+  "2": "+3 Sleight of Hand, +2 Science",
+  "3": 0,
+  "4": 130,
+  "5": {
+   "skill": {
+    "sleight": 3,
+    "science": 2
+   }
+  },
+  "Name": "loupe"
+ },
+ {
+  "0": "head",
+  "1": "A bowler hat",
+  "2": "+2 Persuasion and Deception, +2 shield",
+  "3": 0,
+  "4": 130,
+  "5": {
+   "sp": 2,
+   "skill": {
+    "persuasion": 2,
+    "deception": 2
+   }
+  },
+  "Name": "bowler"
+ },
+ {
+  "0": "head",
+  "1": "A beret",
+  "2": "+2 Lore and Insight, +4 hit points",
+  "3": 0,
+  "4": 110,
+  "5": {
+   "hp": 4,
+   "skill": {
+    "lore": 2,
+    "insight": 2
+   }
+  },
+  "Name": "beret"
+ },
+ {
+  "0": "head",
+  "1": "Paper crown",
+  "2": "+1 on every save. It came out of a cracker",
+  "3": 0,
+  "4": 90,
+  "5": {
+   "save": 1
+  },
+  "Name": "paper"
+ },
+ {
+  "0": "head",
+  "1": "Caver’s lamp",
+  "2": "+3 Survival, +1 Perception, +4 hit points",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "hp": 4,
+   "skill": {
+    "survival": 3,
+    "perception": 1
+   }
+  },
+  "Name": "headlamp"
+ },
+ {
+  "0": "head",
+  "1": "Bat ears",
+  "2": "+4 Perception, +4 to act first",
+  "3": 1,
+  "4": 340,
+  "5": {
+   "first": 4,
+   "skill": {
+    "perception": 4
+   }
+  },
+  "Name": "sonar"
+ },
+ {
+  "0": "head",
+  "1": "Choir circlet",
+  "2": "+2 Charge, +1 on every save",
+  "3": 1,
+  "4": 370,
+  "5": {
+   "charge": 2,
+   "save": 1
+  },
+  "Name": "circlet"
+ },
+ {
+  "0": "head",
+  "1": "Targeting visor",
+  "2": "+1 to hit",
+  "3": 1,
+  "4": 380,
+  "5": {
+   "hit": 1
+  },
+  "Name": "visor"
+ },
+ {
+  "0": "head",
+  "1": "Breacher’s helmet",
+  "2": "+16 hit points",
+  "3": 1,
+  "4": 360,
+  "5": {
+   "hp": 16
+  },
+  "Name": "breach"
+ },
+ {
+  "0": "head",
+  "1": "Tern fur hat",
+  "2": "+10 hit points, +3 Survival",
+  "3": 1,
+  "4": 300,
+  "5": {
+   "hp": 10,
+   "skill": {
+    "survival": 3
+   }
+  },
+  "Name": "furhat"
+ },
+ {
+  "0": "head",
+  "1": "Quarantine mask",
+  "2": "+2 on every save",
+  "3": 1,
+  "4": 370,
+  "5": {
+   "save": 2
+  },
+  "Name": "mask"
+ },
+ {
+  "0": "head",
+  "1": "Burglar’s hood",
+  "2": "+3 Stealth, +4 to act first",
+  "3": 1,
+  "4": 340,
+  "5": {
+   "skill": {
+    "stealth": 3
+   },
+   "first": 4
+  },
+  "Name": "hood"
+ },
+ {
+  "0": "head",
+  "1": "Welding mask",
+  "2": "You can’t be set alight, and +8 hit points",
+  "3": 1,
+  "4": 300,
+  "5": {
+   "cool": true,
+   "hp": 8
+  },
+  "Name": "welding"
+ },
+ {
+  "0": "head",
+  "1": "Neural band",
+  "2": "+3 Charge, +2 Science and Systems",
+  "3": 2,
+  "4": 620,
+  "5": {
+   "charge": 3,
+   "skill": {
+    "science": 2,
+    "systems": 2
+   }
+  },
+  "Name": "crown"
+ },
+ {
+  "0": "head",
+  "1": "Marine helmet",
+  "2": "+1 armor, +16 hit points",
+  "3": 2,
+  "4": 660,
+  "5": {
+   "ac": 1,
+   "hp": 16
+  },
+  "Name": "marinehelm"
+ },
+ {
+  "0": "head",
+  "1": "An admiral’s hat",
+  "2": "+4 Persuasion and Intimidation, +1 on every save",
+  "3": 2,
+  "4": 580,
+  "5": {
+   "save": 1,
+   "skill": {
+    "persuasion": 4,
+    "intimidation": 4
+   }
+  },
+  "Name": "tricorne"
+ },
+ {
+  "0": "head",
+  "1": "The Owl",
+  "2": "+1 to hit, +5 Insight and Perception",
+  "3": 2,
+  "4": 640,
+  "5": {
+   "hit": 1,
+   "skill": {
+    "insight": 5,
+    "perception": 5
+   }
+  },
+  "Name": "owl"
+ },
+ {
+  "0": "head",
+  "1": "Marksman’s visor",
+  "2": "+1 to hit, and criticals on one number lower",
+  "3": 3,
+  "4": 980,
+  "5": {
+   "hit": 1,
+   "crit": 1
+  },
+  "Name": "halo"
+ },
+ {
+  "0": "head",
+  "1": "Lamplighter’s crown",
+  "2": "+2 to hit, +5 Perception",
+  "3": 3,
+  "4": 1000,
+  "5": {
+   "hit": 2,
+   "skill": {
+    "perception": 5
+   }
+  },
+  "Name": "lampcrown"
+ },
+ {
+  "0": "hands",
+  "1": "Safecracker’s gloves",
+  "2": "+3 Sleight of Hand",
+  "3": 0,
+  "4": 130,
+  "5": {
+   "skill": {
+    "sleight": 3
+   }
+  },
+  "Name": "picks"
+ },
+ {
+  "0": "hands",
+  "1": "Medic’s gloves",
+  "2": "+3 Medicine, and one more medkit",
+  "3": 0,
+  "4": 170,
+  "5": {
+   "skill": {
+    "medicine": 3
+   },
+   "kits": 1
+  },
+  "Name": "medic"
+ },
+ {
+  "0": "hands",
+  "1": "Welding gauntlets",
+  "2": "+1 damage, +2 Engineering",
+  "3": 0,
+  "4": 180,
+  "5": {
+   "dmg": 1,
+   "skill": {
+    "engineering": 2
+   }
+  },
+  "Name": "welder"
+ },
+ {
+  "0": "hands",
+  "1": "Knitted mittens",
+  "2": "+3 hit points, +2 Survival and Persuasion",
+  "3": 0,
+  "4": 60,
+  "5": {
+   "hp": 3,
+   "skill": {
+    "survival": 2,
+    "persuasion": 2
+   }
+  },
+  "Name": "mittens"
+ },
+ {
+  "0": "hands",
+  "1": "Climbing gloves",
+  "2": "+3 Athletics and Acrobatics",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "skill": {
+    "athletics": 3,
+    "acrobatics": 3
+   }
+  },
+  "Name": "climbing"
+ },
+ {
+  "0": "hands",
+  "1": "Oven gloves",
+  "2": "You can’t be set alight, and +4 hit points",
+  "3": 0,
+  "4": 110,
+  "5": {
+   "cool": true,
+   "hp": 4
+  },
+  "Name": "oven"
+ },
+ {
+  "0": "hands",
+  "1": "Typist’s gloves",
+  "2": "+2 Systems, +2 Lore, +1 to act first",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "first": 1,
+   "skill": {
+    "systems": 2,
+    "lore": 2
+   }
+  },
+  "Name": "typist"
+ },
+ {
+  "0": "hands",
+  "1": "Boarding hooks",
+  "2": "+1 damage, +1 movement",
+  "3": 1,
+  "4": 380,
+  "5": {
+   "dmg": 1,
+   "speed": 1
+  },
+  "Name": "hooks"
+ },
+ {
+  "0": "hands",
+  "1": "Too many rings",
+  "2": "+3 Charge, +1 damage",
+  "3": 1,
+  "4": 370,
+  "5": {
+   "charge": 3,
+   "dmg": 1
+  },
+  "Name": "ringed"
+ },
+ {
+  "0": "hands",
+  "1": "Steady gloves",
+  "2": "+1 to hit",
+  "3": 1,
+  "4": 380,
+  "5": {
+   "hit": 1
+  },
+  "Name": "steady"
+ },
+ {
+  "0": "hands",
+  "1": "Keyman’s gloves",
+  "2": "+4 Systems",
+  "3": 1,
+  "4": 320,
+  "5": {
+   "skill": {
+    "systems": 4
+   }
+  },
+  "Name": "keys"
+ },
+ {
+  "0": "hands",
+  "1": "Weighted knuckles",
+  "2": "+2 damage",
+  "3": 1,
+  "4": 360,
+  "5": {
+   "dmg": 2
+  },
+  "Name": "knuckles"
+ },
+ {
+  "0": "hands",
+  "1": "Static gloves",
+  "2": "+4 Charge, +2 Science",
+  "3": 1,
+  "4": 360,
+  "5": {
+   "charge": 4,
+   "skill": {
+    "science": 2
+   }
+  },
+  "Name": "static"
+ },
+ {
+  "0": "hands",
+  "1": "Surgeon’s gloves",
+  "2": "+5 Medicine, and two more medkits",
+  "3": 1,
+  "4": 400,
+  "5": {
+   "skill": {
+    "medicine": 5
+   },
+   "kits": 2
+  },
+  "Name": "surgeon"
+ },
+ {
+  "0": "hands",
+  "1": "Servo gauntlets",
+  "2": "+3 damage, +3 Athletics",
+  "3": 2,
+  "4": 680,
+  "5": {
+   "dmg": 3,
+   "skill": {
+    "athletics": 3
+   }
+  },
+  "Name": "servo"
+ },
+ {
+  "0": "hands",
+  "1": "Dueling gloves",
+  "2": "+1 to hit, +1 damage, +1 armor",
+  "3": 2,
+  "4": 720,
+  "5": {
+   "hit": 1,
+   "dmg": 1,
+   "ac": 1
+  },
+  "Name": "duel"
+ },
+ {
+  "0": "hands",
+  "1": "Velvet gloves",
+  "2": "+6 Sleight of Hand, +1 to hit",
+  "3": 2,
+  "4": 620,
+  "5": {
+   "hit": 1,
+   "skill": {
+    "sleight": 6
+   }
+  },
+  "Name": "velvet"
+ },
+ {
+  "0": "hands",
+  "1": "Clockmaker’s gloves",
+  "2": "+1 to hit, +3 damage",
+  "3": 3,
+  "4": 980,
+  "5": {
+   "hit": 1,
+   "dmg": 3
+  },
+  "Name": "maker"
+ },
+ {
+  "0": "hands",
+  "1": "Loader’s fists",
+  "2": "+5 damage",
+  "3": 3,
+  "4": 1000,
+  "5": {
+   "dmg": 5
+  },
+  "Name": "giant"
+ },
+ {
+  "0": "hands",
+  "1": "The other captain’s gloves",
+  "2": "+1 to hit, +1 damage, +3 to act first. They’re already the shape of your hands",
+  "3": 9,
+  "4": 900,
+  "5": {
+   "hit": 1,
+   "dmg": 1,
+   "first": 3
+  },
+  "Name": "other"
+ },
+ {
+  "0": "belt",
+  "1": "The ninth postman’s satchel",
+  "2": "+4 Persuasion, +4 Perception, and two more medkits. It’s got a whistle in it",
+  "3": 9,
+  "4": 900,
+  "5": {
+   "kits": 2,
+   "skill": {
+    "persuasion": 4,
+    "perception": 4
+   }
+  },
+  "Name": "satchel"
+ },
+ {
+  "0": "belt",
+  "1": "Tool belt",
+  "2": "+3 Engineering",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "skill": {
+    "engineering": 3
+   }
+  },
+  "Name": "tools"
+ },
+ {
+  "0": "belt",
+  "1": "Medic’s pouch",
+  "2": "One more medkit",
+  "3": 0,
+  "4": 150,
+  "5": {
+   "kits": 1
+  },
+  "Name": "pouch"
+ },
+ {
+  "0": "belt",
+  "1": "Soft-soled harness",
+  "2": "+3 Stealth",
+  "3": 0,
+  "4": 150,
+  "5": {
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "Name": "soft"
+ },
+ {
+  "0": "belt",
+  "1": "A good canteen",
+  "2": "+5 hit points, +2 Survival",
+  "3": 0,
+  "4": 100,
+  "5": {
+   "hp": 5,
+   "skill": {
+    "survival": 2
+   }
+  },
+  "Name": "canteen"
+ },
+ {
+  "0": "belt",
+  "1": "A pair of braces",
+  "2": "+1 on every save, +3 hit points. They hold up more than your trousers",
+  "3": 0,
+  "4": 120,
+  "5": {
+   "save": 1,
+   "hp": 3
+  },
+  "Name": "braces"
+ },
+ {
+  "0": "belt",
+  "1": "A ball of string",
+  "2": "+2 Survival and Engineering, +2 to act first",
+  "3": 0,
+  "4": 90,
+  "5": {
+   "first": 2,
+   "skill": {
+    "survival": 2,
+    "engineering": 2
+   }
+  },
+  "Name": "string"
+ },
+ {
+  "0": "belt",
+  "1": "Magnet belt",
+  "2": "+6 shield, +1 on every save",
+  "3": 1,
+  "4": 390,
+  "5": {
+   "sp": 6,
+   "save": 1
+  },
+  "Name": "magnet"
+ },
+ {
+  "0": "belt",
+  "1": "Snuff pouch",
+  "2": "+3 to act first, one more medkit",
+  "3": 1,
+  "4": 360,
+  "5": {
+   "first": 3,
+   "kits": 1
+  },
+  "Name": "snuff"
+ },
+ {
+  "0": "belt",
+  "1": "Runner’s sash",
+  "2": "+1 movement, +2 to act first",
+  "3": 1,
+  "4": 360,
+  "5": {
+   "speed": 1,
+   "first": 2
+  },
+  "Name": "sash"
+ },
+ {
+  "0": "belt",
+  "1": "Kidney plate",
+  "2": "+1 armor",
+  "3": 1,
+  "4": 420,
+  "5": {
+   "ac": 1
+  },
+  "Name": "plate"
+ },
+ {
+  "0": "belt",
+  "1": "Cell belt",
+  "2": "+4 Charge, +4 shield",
+  "3": 1,
+  "4": 400,
+  "5": {
+   "charge": 4,
+   "sp": 4
+  },
+  "Name": "cells"
+ },
+ {
+  "0": "belt",
+  "1": "Bandolier",
+  "2": "+5 to act first, +1 damage",
+  "3": 1,
+  "4": 370,
+  "5": {
+   "first": 5,
+   "dmg": 1
+  },
+  "Name": "bandolier"
+ },
+ {
+  "0": "belt",
+  "1": "Slow drip",
+  "2": "You get back a few hit points at the start of every turn",
+  "3": 1,
+  "4": 430,
+  "5": {
+   "regen": 0.02
+  },
+  "Name": "drip"
+ },
+ {
+  "0": "belt",
+  "1": "Grav belt",
+  "2": "+2 movement, +3 Acrobatics",
+  "3": 2,
+  "4": 640,
+  "5": {
+   "speed": 2,
+   "skill": {
+    "acrobatics": 3
+   }
+  },
+  "Name": "grav"
+ },
+ {
+  "0": "belt",
+  "1": "Bulkhead brace",
+  "2": "+22 hit points",
+  "3": 2,
+  "4": 640,
+  "5": {
+   "hp": 22
+  },
+  "Name": "bulk"
+ },
+ {
+  "0": "belt",
+  "1": "Mrs. Teng’s apron",
+  "2": "+1 armor, two more medkits",
+  "3": 2,
+  "4": 660,
+  "5": {
+   "ac": 1,
+   "kits": 2
+  },
+  "Name": "sampler"
+ },
+ {
+  "0": "belt",
+  "1": "Drop harness",
+  "2": "+2 movement, +6 to act first",
+  "3": 2,
+  "4": 640,
+  "5": {
+   "speed": 2,
+   "first": 6
+  },
+  "Name": "wings"
+ },
+ {
+  "0": "belt",
+  "1": "Reactor belt",
+  "2": "+8 shield, +6 Charge, +1 armor",
+  "3": 3,
+  "4": 980,
+  "5": {
+   "sp": 8,
+   "charge": 6,
+   "ac": 1
+  },
+  "Name": "reactor"
+ },
+ {
+  "0": "belt",
+  "1": "The Lifeline",
+  "2": "+1 armor, +2 on every save, and you mend every turn",
+  "3": 3,
+  "4": 1060,
+  "5": {
+   "ac": 1,
+   "save": 2,
+   "regen": 0.03
+  },
+  "Name": "lifeline"
+ }
+]

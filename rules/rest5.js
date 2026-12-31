@@ -3,7 +3,7 @@ import {tell,choose,chat,crew,aboard} from './kit.js';
 import {B} from './rest.js';import './rest2.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-B.cast({toll:['A toll buoy',null],proctor:['A proctor from Secunda','proctor'],mirela:['Mirela','mirela'],tav:['Tavish, a father','tavish'],clerk9:['Mr. Quillon, bed thirty','quillon'],smith:['Sergeant Dahl, retired','dahl'],voice3:['A voice on the water',null],kidb:['A small boy with a boot','bootboy']});
+B.cast({toll:['A toll buoy',null],proctor:['A proctor from Secunda','proctor'],mirela:['Mirela','x-mirela'],tav:['Tavish, a father','tavish'],clerk9:['Mr. Quillon, bed thirty','quillon'],smith:['Sergeant Dahl, retired','dahl'],voice3:['A voice on the water',null],kidb:['A small boy with a boot','bootboy']});
 const after=(flag,...c)=>{const i=B.story.findIndex(q=>q.f===flag);B.story.splice(i+1,0,...c)};
 after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty boats out in it. Colm wants anybody who can row.',parts:[
  {f:'fg-horn',at:['stair',8,10,'The foghorn, which has got a bird in it'],who:[['colm',7,10,1.2]],run:async $=>{await tell($,`colm: She's nesting in it. She has five. I can't sound it now, I'd deafen the lot of them.

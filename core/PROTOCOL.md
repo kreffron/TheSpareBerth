@@ -1,0 +1,63 @@
+# How the story talks to whatever is drawing it
+
+The whole game (story, choices, dice, fights, levels, saves) runs in `core/host.js` and draws nothing. It sends messages out as JSON and gets answers back as JSON. The browser game is one face for it. Unreal is another.
+
+- `node tools/core.mjs` bundles it into one file, `unreal/SpareBerth/Content/Core/spareberth.js`. That file needs no browser and no Node.
+- `tests/core.test.js` plays the whole game through these messages.
+- `unreal/CoreLib` does the same from C++, with the small engine Unreal will use.
+
+## The one rule
+
+A message with a number in `reply` is waiting. Nothing else happens until you send `{"t":"answer","reply":<that number>,"value":{…}}`. A message without `reply` is news: show it and carry on. An answer that makes no sense gets `refused`, and the question is asked again (in fights) or falls to the last option (in talk).
+
+## In
+
+| Message | What it does |
+| --- | --- |
+| `{"t":"begin","seed":1,"hero":{"name","look","origin","background","cls","path"}}` | A new game |
+| `{"t":"load","data":"…"}` | Carry on from a save |
+| `{"t":"answer","reply":n,"value":{…}}` | Answer whatever is waiting |
+
+## Out, and waiting for an answer
+
+| `t` | What’s in it | Answer |
+| --- | --- | --- |
+| `line` | `who` (an id, or null for the narrator), `name`, `text`, `radio` (they’re aboard, not here), `came` (they’ve just walked up). `*Stars*` mean italics | `{}` when the player moves on |
+| `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1) | `{"index":n}` or `{"id":"…"}` |
+| `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}` or `{"do":"save"}` |
+| `turn` | Somebody’s turn in a fight. See below | See below |
+| `effect` | `kind` and `with`: something to see, such as a door blowing in or rain starting. game/explore.js, `show_`, says what each one looks like | `{}` when it’s been seen |
+| `levelup` | `level`, `hero` | `{}` (choices are filled in for you until the screen is built) |
+| `chart` | `worlds[]`: `id`, `name`, `shut`, `here`, `state` | `{"id":"…"}` or `{"id":null}` |
+| `shop` | `name`, `text`, `money`, `stock` | `{"buy":"<id>"}`, asked again each time, then `{}` to leave |
+| `loot`, `bench` | What was found; the workbench | `{}` |
+
+## Out, just so you know
+
+`party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, total, dc, ok), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
+
+## Fights
+
+`fight` opens one: `place`, `opening` (did your clever start work), `intro`, `state`. Then for each hero:
+
+`turn` has `unit` (whose), `ready[]` (who else could go now), `strikes` (attacks left in this action), and
+
+- `moves[]`: every square they can reach. `d` steps, `seenBy`, `coveredFrom`, `threat` (damage to expect there), `red` (something’s about to land on it).
+- `actions[]`: `id`, `name`, `on` (greyed out if false), `cost` (action, bonus, attack, free), `aim`:
+  - `unit`: pick one of `targets[]`. A weapon’s targets carry `chance`, `damage` and `because` (the reasons for the number, for the tooltip).
+  - `tile`: pick one of `tiles[]`. `radius` is how far it spreads.
+  - `group`, `none`: nothing to pick.
+- `plans[]`: what each enemy means to do, to draw over its head.
+- `state`: everybody and everything, after whatever just happened.
+
+Answers: `{"do":"move","to":[x,y]}`, `{"do":"<action id>","target":"<unit>"}`, `{"do":"<action id>","tile":[x,y]}`, `{"do":"swap","unit":"<ready one>"}`, `{"do":"auto"}` (let them play it themselves) or `{"do":"end"}`.
+
+`events` is what happened, in order, to be played as animation: `step`, `attack`, `hurt`, `heal`, `shield`, `drop`, `round`, `power`, `stunt`, `strike`, `warn`, `slide`, `boom`, `quit` and so on. game/battle.js, `act`, shows how the browser plays each one. `state` in the same message is how things stand once they’ve all been played. `fight-over` closes it with `won`.
+
+## Space
+
+Squares are 1.5 m. `x` goes right, `y` goes towards the camera, and 0,0 is the back left corner. `height` in a unit is meters above the floor.
+
+## Not in here yet
+
+The hands-on games (sneaking, locks, hacking, flying, cards, bells) are played as dice rolls through this door, the way they are in the browser with “hands-on” switched off. The level-up, shop and workbench screens need their own messages when somebody builds them. Difficulty is Normal.

@@ -1,0 +1,3444 @@
+[
+ {
+  "Name": "Enemy_EyeDrone",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "clips": [
+   "Attack",
+   "BackFlip",
+   "Charging",
+   "Hit",
+   "Idle",
+   "Look"
+  ]
+ },
+ {
+  "Name": "Enemy_QuadShell",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "clips": [
+   "Attack",
+   "Charge",
+   "Hit",
+   "Idle",
+   "Look",
+   "Run",
+   "TurnOff",
+   "Walk"
+  ]
+ },
+ {
+  "Name": "armory",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Modular Sci-Fi Guns, Sci-Fi Essentials Kit; and Meshy",
+  "pieces": [
+   "w_ar_1",
+   "w_ar_2",
+   "w_ar_3",
+   "w_ar_4",
+   "w_ar_5",
+   "w_ar_6",
+   "w_crossbow_1",
+   "w_crossbow_2",
+   "w_grenade_1",
+   "w_grenade_2",
+   "w_grenade_3",
+   "w_pistol_1",
+   "w_pistol_2",
+   "w_pistol_3",
+   "w_smg_1",
+   "w_smg_2",
+   "w_sniper_1",
+   "w_sniper_2",
+   "w_sniper_3"
+  ]
+ },
+ {
+  "Name": "art",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "j_vase",
+   "j_vase2",
+   "j_brass",
+   "j_brass2",
+   "j_brass3",
+   "j_ray",
+   "j_bull",
+   "j_mare",
+   "j_lion",
+   "j_horse",
+   "j_bust",
+   "j_cat",
+   "j_frame",
+   "j_frame2",
+   "j_hang",
+   "j_stand",
+   "j_stand2",
+   "j_mirror"
+  ]
+ },
+ {
+  "Name": "battle-cruiser",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Hull",
+   "Hangar_Door_L",
+   "Hangar_Door_R",
+   "Radar",
+   "Turret_1",
+   "Turret_1_Guns",
+   "Turret_1_Flash_1",
+   "Turret_1_Flash_2",
+   "Turret_1_Flash_3",
+   "Turret_2",
+   "Turret_2_Guns",
+   "Turret_2_Flash_1",
+   "Turret_2_Flash_2",
+   "Turret_2_Flash_3",
+   "Turret_3",
+   "Turret_3_Guns",
+   "Turret_3_Flash_1",
+   "Turret_3_Flash_2",
+   "Turret_3_Flash_3",
+   "Turret_4",
+   "Turret_4_Guns",
+   "Turret_4_Flash_1",
+   "Turret_4_Flash_2",
+   "Turret_4_Flash_3",
+   "Belly_Turret_1",
+   "Belly_Turret_1_Guns",
+   "Belly_Turret_1_Flash_1",
+   "Belly_Turret_1_Flash_2",
+   "Belly_Turret_2",
+   "Belly_Turret_2_Guns",
+   "Belly_Turret_2_Flash_1",
+   "Belly_Turret_2_Flash_2",
+   "Missile_Hatch_1",
+   "Missile_1",
+   "Missile_Flame_1",
+   "Missile_Hatch_2",
+   "Missile_2",
+   "Missile_Flame_2",
+   "Missile_Hatch_3",
+   "Missile_3",
+   "Missile_Flame_3",
+   "Missile_Hatch_4",
+   "Missile_4",
+   "Missile_Flame_4",
+   "Missile_Hatch_5",
+   "Missile_5",
+   "Missile_Flame_5",
+   "Missile_Hatch_6",
+   "Missile_6",
+   "Missile_Flame_6",
+   "Missile_Hatch_7",
+   "Missile_7",
+   "Missile_Flame_7",
+   "Missile_Hatch_8",
+   "Missile_8",
+   "Missile_Flame_8",
+   "Engine_Flame_1",
+   "Engine_Flame_2",
+   "Engine_Flame_3",
+   "Engine_Flame_4",
+   "Engine_Flame_5",
+   "Leg_Front_L",
+   "Leg_Front_R",
+   "Leg_Middle_L",
+   "Leg_Middle_R",
+   "Leg_Back_L",
+   "Leg_Back_R"
+  ]
+ },
+ {
+  "Name": "beasts",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Ultimate Animated Animals",
+  "clips": [
+   "Alpaca_Eating",
+   "Alpaca_Idle",
+   "Alpaca_Walk",
+   "Cow_Eating",
+   "Cow_Idle",
+   "Cow_Walk",
+   "Deer_Eating",
+   "Deer_Idle",
+   "Deer_Walk",
+   "Donkey_Eating",
+   "Donkey_Idle",
+   "Donkey_Walk",
+   "Fox_Eating",
+   "Fox_Idle",
+   "Fox_Walk",
+   "Horse_Eating",
+   "Horse_Idle",
+   "Horse_Walk",
+   "Husky_Eating",
+   "Husky_Idle",
+   "Husky_Walk",
+   "ShibaInu_Eating",
+   "ShibaInu_Idle",
+   "ShibaInu_Walk",
+   "Stag_Eating",
+   "Stag_Idle",
+   "Stag_Walk",
+   "Cat_Idle",
+   "Cat_Walk"
+  ],
+  "pieces": [
+   "b_Alpaca",
+   "b_Cow",
+   "b_Deer",
+   "b_Donkey",
+   "b_Fox",
+   "b_Horse",
+   "b_Husky",
+   "b_ShibaInu",
+   "b_Stag",
+   "b_Cat"
+  ]
+ },
+ {
+  "Name": "bot-cannon",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0, Cyberpunk Game Kit"
+ },
+ {
+  "Name": "bot-fly",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0, Cyberpunk Game Kit",
+  "clips": [
+   "Attack",
+   "Death",
+   "Idle",
+   "Run",
+   "Shoot",
+   "Walk"
+  ]
+ },
+ {
+  "Name": "bot-large",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0, Cyberpunk Game Kit",
+  "clips": [
+   "Attack",
+   "Slam",
+   "Death",
+   "Idle",
+   "Jump",
+   "Run",
+   "Shoot",
+   "Walk"
+  ]
+ },
+ {
+  "Name": "bot-legs",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0, Cyberpunk Game Kit",
+  "clips": [
+   "Attack",
+   "Death",
+   "Idle",
+   "Jump",
+   "Run",
+   "Shoot",
+   "Walk"
+  ]
+ },
+ {
+  "Name": "bot-turret",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0, Cyberpunk Game Kit"
+ },
+ {
+  "Name": "business-man",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "business-woman",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "cabin",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Modular SciFi MegaKit",
+  "pieces": [
+   "z_clock",
+   "z_laptop",
+   "z_desk",
+   "z_rack",
+   "z_binder",
+   "z_crate",
+   "z_oil",
+   "z_cart",
+   "z_torch",
+   "o_comp",
+   "o_wide",
+   "o_sys",
+   "o_wall",
+   "o_wall1",
+   "o_planet",
+   "o_tall",
+   "o_target",
+   "o_case",
+   "o_gun1",
+   "o_gun3",
+   "o_scope",
+   "o_barrel",
+   "u_box1",
+   "u_box2",
+   "u_box3",
+   "u_pot",
+   "u_can",
+   "u_bag1",
+   "u_tv",
+   "u_dart",
+   "u_lamp",
+   "u_chest",
+   "u_power",
+   "u_carton",
+   "n_clip",
+   "n_hat",
+   "n_stool",
+   "n_tool",
+   "n_comp",
+   "n_box",
+   "n_box2",
+   "n_boots",
+   "n_boots2",
+   "n_bino",
+   "n_radio",
+   "n_mil",
+   "v_caged",
+   "v_cart",
+   "v_tube",
+   "v_mil",
+   "v_mil2",
+   "q_bag",
+   "q_bench",
+   "q_bookgroup_medium_1",
+   "q_bookgroup_medium_2",
+   "q_bookgroup_small_1",
+   "q_bookstand",
+   "q_book_stack_1",
+   "q_book_stack_2",
+   "q_bookcase_2",
+   "q_candlestick_triple",
+   "q_candle_2",
+   "q_cauldron",
+   "q_lantern_wall",
+   "q_mug",
+   "q_peg_rack",
+   "q_pot_1",
+   "q_rope_1",
+   "q_rope_2",
+   "q_shelf_small_bottles",
+   "q_vase_4",
+   "e_bowl-cereal",
+   "e_loaf-round",
+   "e_bread",
+   "e_cheese-cut",
+   "e_soda-can",
+   "e_cup-tea",
+   "e_plate-dinner",
+   "e_glass-wine",
+   "e_honey",
+   "e_pot-stew",
+   "h_lounge",
+   "h_coffee",
+   "h_arm",
+   "h_mirror",
+   "h_curtain",
+   "h_umbrella",
+   "k_range",
+   "k_hood",
+   "k_prep",
+   "k_sink",
+   "k_fridge",
+   "y_pachira1",
+   "y_pachira2",
+   "y_calathea",
+   "y_anthurium",
+   "fm_tomato",
+   "x_fan",
+   "x_wrench",
+   "l_uke",
+   "l_flat",
+   "l_baseball",
+   "l_chess",
+   "j_ray",
+   "j_cat",
+   "j_frame",
+   "j_hang",
+   "j_stand"
+  ]
+ },
+ {
+  "Name": "cargo-hauler",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Hull",
+   "Radar",
+   "Engine_Flame_L1",
+   "Engine_Flame_L2",
+   "Engine_Flame_R1",
+   "Engine_Flame_R2",
+   "Container_1",
+   "Cables_1",
+   "Clamp_1_Front",
+   "Clamp_1_Back",
+   "Container_2",
+   "Cables_2",
+   "Clamp_2_Front",
+   "Clamp_2_Back",
+   "Container_3",
+   "Cables_3",
+   "Clamp_3_Front",
+   "Clamp_3_Back",
+   "Container_4",
+   "Cables_4",
+   "Clamp_4_Front",
+   "Clamp_4_Back",
+   "Container_5",
+   "Cables_5",
+   "Clamp_5_Front",
+   "Clamp_5_Back",
+   "Container_6",
+   "Cables_6",
+   "Clamp_6_Front",
+   "Clamp_6_Back",
+   "Container_7",
+   "Cables_7",
+   "Clamp_7_Front",
+   "Clamp_7_Back",
+   "Container_8",
+   "Cables_8",
+   "Clamp_8_Front",
+   "Clamp_8_Back",
+   "Leg_Front_L",
+   "Leg_Front_R",
+   "Leg_Back_L",
+   "Leg_Back_R"
+  ]
+ },
+ {
+  "Name": "casual-man",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "casual-woman",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "city",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Downtown City MegaKit",
+  "pieces": [
+   "Metal_Window",
+   "Brick_Inset_Window_Curved",
+   "Brick_RedWhite_DoubleWindow",
+   "Brick_Window_CurvedDouble",
+   "Brick_Window_Trim",
+   "Brick_Window_Trim_Single",
+   "Trim_Window",
+   "Metal_FullWindow",
+   "Brick_Window_Square_Single",
+   "Metal_FirstFloor_Window",
+   "Trim_FirstFloor_Window_001",
+   "DoorFrame_Wooden",
+   "DoorFrame_Metal_Single",
+   "DoorFrame_Trim",
+   "Door_1",
+   "Door_3",
+   "Trim_FirstFloor_Wall",
+   "Metal_FirstFloor_Wall",
+   "Brick_Plain_3",
+   "Cornice_Trim_Center",
+   "Cornice_Metal_Center",
+   "Cornice_Brick_Center",
+   "Brick_HalfColumn_Center",
+   "Prop_ACUnit",
+   "Prop_Planter_Single",
+   "Prop_Bollard",
+   "Prop_ManholeCover",
+   "Prop_Drain",
+   "Sidewalk_Straight_3m",
+   "Roof_Slate_Window_1",
+   "Roof_Slate_Center"
+  ]
+ },
+ {
+  "Name": "coast",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "f_rock_face_01",
+   "f_rock_face_02",
+   "f_coast_rocks_05",
+   "f_coastal_cliff_02",
+   "f_mountainside",
+   "f_sand_rocks_small_01"
+  ]
+ },
+ {
+  "Name": "construction-worker",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "d-biscuit",
+  "kind": "creature or machine",
+  "original": "Biscuit_Survey_Drone.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Run",
+   "Look",
+   "Attack",
+   "Shoot",
+   "Hit",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "d-guard",
+  "kind": "creature or machine",
+  "original": "Guard_Drone.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Run",
+   "Look",
+   "Attack",
+   "Shoot",
+   "Hit",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "d-pruner",
+  "kind": "creature or machine",
+  "original": "garden_pruner_drone.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Run",
+   "Look",
+   "Attack",
+   "Shoot",
+   "Hit",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "desert-legionnaire",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "doctor",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "dress",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "d_pipeh",
+   "d_pipev",
+   "d_valve",
+   "d_tee",
+   "d_duct",
+   "d_tube",
+   "d_ventfan",
+   "d_thinh",
+   "d_cagelamp",
+   "d_hanglamp",
+   "d_seclight",
+   "d_flood",
+   "d_toolchest",
+   "d_toolbox",
+   "d_shelf2",
+   "d_shelf3",
+   "d_rack",
+   "d_drum2",
+   "d_drum3",
+   "d_keg",
+   "d_torch",
+   "d_ladder",
+   "d_steps",
+   "d_drill",
+   "d_spanner",
+   "d_driver",
+   "d_pliers",
+   "d_bookshelf",
+   "d_display",
+   "d_shelf0",
+   "d_desklamp",
+   "d_acunit",
+   "d_drain",
+   "d_manhole",
+   "d_bollard"
+  ]
+ },
+ {
+  "Name": "dropship-pilot",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "exo-suit-soldier",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "explorer-ship",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Hull",
+   "Ramp",
+   "Engine_L",
+   "Engine_L_Flame",
+   "Engine_R",
+   "Engine_R_Flame",
+   "Dish_Base",
+   "Dish",
+   "Leg_Front_L",
+   "Leg_Front_R",
+   "Leg_Back_L",
+   "Leg_Back_R"
+  ]
+ },
+ {
+  "Name": "extra",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Housekeeping_Cart",
+   "Reading_Armchair",
+   "Writing_Desk_And_Chair",
+   "Luggage_Rack",
+   "Hospital_Bed",
+   "Drip_Stand",
+   "Bedside_Locker",
+   "Wheelchair"
+  ]
+ },
+ {
+  "Name": "farm",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (farm)",
+  "pieces": [
+   "fm_barn",
+   "fm_silo",
+   "fm_bin_s",
+   "fm_bin",
+   "fm_shed",
+   "fm_hay",
+   "fm_house",
+   "fm_tractor",
+   "fm_bale",
+   "fm_round",
+   "fm_shelter",
+   "fm_trough",
+   "fm_cow",
+   "fm_pig",
+   "fm_sheep",
+   "fm_duck",
+   "fm_rail",
+   "fm_picket",
+   "fm_oak",
+   "fm_tree",
+   "fm_shrub",
+   "fm_goat",
+   "fm_hens",
+   "fm_cabbage",
+   "fm_pump",
+   "fm_scare",
+   "fm_corn",
+   "fm_tomato",
+   "fm_pumpkin",
+   "fm_lettuce",
+   "fm_beet",
+   "fm_wheat",
+   "fm_carrots",
+   "fm_horse",
+   "fm_llama",
+   "fm_pug"
+  ]
+ },
+ {
+  "Name": "fish",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Animated Fish",
+  "pieces": [
+   "f_one",
+   "f_two",
+   "f_three",
+   "f_manta",
+   "f_dolphin",
+   "f_whale",
+   "f_shark"
+  ]
+ },
+ {
+  "Name": "fleet",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Ultimate Spaceships",
+  "pieces": [
+   "fl_Bob",
+   "fl_Imperial",
+   "fl_Insurgent",
+   "fl_Pancake",
+   "fl_Challenger",
+   "fl_Zenith"
+  ]
+ },
+ {
+  "Name": "food",
+  "kind": "kit",
+  "original": null,
+  "from": "Kenney, Food Kit, CC0",
+  "pieces": [
+   "e_bowl-soup",
+   "e_bowl-broth",
+   "e_bowl-cereal",
+   "e_loaf-round",
+   "e_loaf-baguette",
+   "e_bread",
+   "e_cheese",
+   "e_cheese-cut",
+   "e_pie",
+   "e_cake",
+   "e_cake-birthday",
+   "e_croissant",
+   "e_hot-dog",
+   "e_corn-dog",
+   "e_burger",
+   "e_fries",
+   "e_pizza",
+   "e_taco",
+   "e_soda-can",
+   "e_cup-tea",
+   "e_cup-coffee",
+   "e_plate-dinner",
+   "e_plate-sauerkraut",
+   "e_wine-red",
+   "e_glass-wine",
+   "e_cocktail",
+   "e_apple",
+   "e_pear",
+   "e_grapes",
+   "e_banana",
+   "e_watermelon",
+   "e_corn",
+   "e_carrot",
+   "e_pumpkin",
+   "e_cabbage",
+   "e_tomato",
+   "e_eggplant",
+   "e_fish",
+   "e_turkey",
+   "e_whole-ham",
+   "e_rice-ball",
+   "e_sushi-salmon",
+   "e_dim-sum",
+   "e_chinese",
+   "e_pancakes",
+   "e_muffin",
+   "e_donut-sprinkles",
+   "e_cookie-chocolate",
+   "e_honey",
+   "e_pot-stew",
+   "e_pan-stew",
+   "e_salad",
+   "e_sundae",
+   "e_ice-cream",
+   "e_bottle-ketchup",
+   "e_bottle-musterd",
+   "e_cello",
+   "e_cello_bow",
+   "e_violin",
+   "e_violin_bow",
+   "e_drum",
+   "e_harp",
+   "e_whistle"
+  ]
+ },
+ {
+  "Name": "forest",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0; Quaternius, CC0",
+  "pieces": [
+   "f_tree_stump_01",
+   "f_tree_stump_02",
+   "f_dead_tree_trunk",
+   "f_dead_tree_trunk_02",
+   "f_pine_roots_a",
+   "f_pine_roots_b",
+   "f_root_cluster_01",
+   "f_root_cluster_02_a",
+   "f_single_root",
+   "f_branch_c",
+   "f_branch_b",
+   "f_branch_a",
+   "f_rock01",
+   "f_rock02",
+   "f_rock03",
+   "f_rock04",
+   "f_rock05",
+   "f_rock06"
+  ]
+ },
+ {
+  "Name": "furn",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (furniture)",
+  "pieces": [
+   "capsule_bunk_beds",
+   "control_console",
+   "crate_stack",
+   "cryo_pod",
+   "curved_sci_fi_sofa",
+   "energy_cell",
+   "fuel_canister",
+   "hard_case",
+   "hexagon_coffee_table",
+   "holo_table",
+   "honeycomb_wall_shelf",
+   "loot_chest",
+   "power_generator",
+   "ring_floor_lamp",
+   "sci_fi_bar_stool",
+   "sci_fi_barrel",
+   "sci_fi_cargo_crate",
+   "sci_fi_command_chair",
+   "sci_fi_dining_table",
+   "sci_fi_pilot_seat",
+   "sci_fi_sleep_pod_bed",
+   "sci_fi_storage_cabinet",
+   "sci_fi_workstation_desk",
+   "server_rack"
+  ]
+ },
+ {
+  "Name": "harbor",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (ferry terminal, yacht)",
+  "pieces": [
+   "h_ferry",
+   "h_yacht",
+   "h_terminal",
+   "h_hull1",
+   "h_hull2",
+   "h_hull3",
+   "h_dock",
+   "h_fishes",
+   "h_anchor",
+   "h_barrel",
+   "h_tug",
+   "h_fishing",
+   "h_row",
+   "h_buoy",
+   "h_truck",
+   "h_trailer",
+   "h_turbine",
+   "h_lander",
+   "h_depot",
+   "h_drill",
+   "h_solar",
+   "h_arch",
+   "h_column",
+   "h_door",
+   "h_books",
+   "h_candles",
+   "h_stag",
+   "h_well",
+   "h_boat",
+   "h_cart",
+   "h_lamp"
+  ]
+ },
+ {
+  "Name": "heights",
+  "kind": "kit",
+  "original": "Meshy_AI_Industrial_Watchtower_20261130_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "ht_watch",
+   "ht_scaf",
+   "ht_frame",
+   "ht_gantry",
+   "ht_lift",
+   "ht_shaft",
+   "ht_cage",
+   "ht_leaf"
+  ]
+ },
+ {
+  "Name": "held",
+  "kind": "kit",
+  "original": "Meshy_AI_Battered_Acoustic_Guitar_20261226_image-to-3d-texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "q_held_guitar",
+   "q_held_concertina",
+   "q_held_broom",
+   "q_held_oars",
+   "q_held_crutch",
+   "q_held_mug",
+   "o_pack1",
+   "o_pack2",
+   "o_sack",
+   "o_pouch",
+   "o_aid1",
+   "o_aid2",
+   "o_chest",
+   "o_coin",
+   "o_key",
+   "o_neck",
+   "o_ring",
+   "o_glove",
+   "o_lock",
+   "o_book",
+   "o_cup",
+   "o_roll",
+   "o_batt",
+   "o_cell",
+   "o_radio",
+   "o_phone",
+   "o_gas",
+   "o_tin1",
+   "o_tin2",
+   "o_tin3",
+   "o_water1",
+   "o_water2",
+   "o_match",
+   "o_compass",
+   "o_pot",
+   "o_pan",
+   "o_tank",
+   "o_log",
+   "o_fire",
+   "o_tent",
+   "o_bin",
+   "o_torch",
+   "o_shovel",
+   "o_paddle"
+  ]
+ },
+ {
+  "Name": "hotel",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (hotel)",
+  "pieces": [
+   "hotel_king_bed",
+   "hotel_nightstand",
+   "hotel_room_door",
+   "hotel_wardrobe",
+   "housekeeping_cart",
+   "luggage_rack",
+   "minibar_cabinet",
+   "reading_armchair",
+   "room_service_cart",
+   "tea_and_coffee_tray",
+   "tv_console",
+   "writing_desk_and_chair"
+  ]
+ },
+ {
+  "Name": "kit",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Modular SciFi MegaKit and Sci-Fi Essentials Kit",
+  "pieces": [
+   "Platform_Metal",
+   "Platform_DarkPlates",
+   "Platform_Squares",
+   "Platform_CenterPlate",
+   "WallAstra_Straight",
+   "WallAstra_Straight_Window",
+   "WallBand_Straight",
+   "ShortWall_AccentStrip_Straight",
+   "Column_Pipes",
+   "Door_Frame_Square",
+   "Door_Metal",
+   "Prop_Computer",
+   "Prop_Crate3",
+   "Prop_Crate4",
+   "Prop_Barrel_Large",
+   "Prop_Chest",
+   "Gun_Pistol",
+   "Gun_Rifle",
+   "Prop_Crate_Tarp",
+   "Prop_Crate",
+   "Prop_Crate_Large",
+   "Prop_Locker"
+  ]
+ },
+ {
+  "Name": "kitchen",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (restaurant)",
+  "pieces": [
+   "k_range",
+   "k_griddle",
+   "k_stock",
+   "k_hood",
+   "k_prep",
+   "k_sink",
+   "k_fridge",
+   "k_pass",
+   "k_dish",
+   "k_oven",
+   "k_store",
+   "k_booth",
+   "k_table",
+   "k_chair",
+   "k_round",
+   "k_host",
+   "k_wine",
+   "k_waiter",
+   "k_rubber",
+   "k_snake"
+  ]
+ },
+ {
+  "Name": "lobby",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (hotel lobby)",
+  "pieces": [
+   "h_front",
+   "h_keys",
+   "h_lounge",
+   "h_sofa",
+   "h_coffee",
+   "h_ottoman",
+   "h_planter",
+   "h_cart",
+   "h_bed",
+   "h_night",
+   "h_tv",
+   "h_desk",
+   "h_minibar",
+   "h_arm",
+   "h_bath",
+   "h_basin",
+   "h_toilet",
+   "h_mirror",
+   "h_towel",
+   "h_sconce",
+   "h_curtain",
+   "h_service",
+   "h_umbrella",
+   "h_fig"
+  ]
+ },
+ {
+  "Name": "markc",
+  "kind": "kit",
+  "original": "Meshy_AI_Victorian_Street_Clock_20261203_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "lmc_clock",
+   "lmc_char",
+   "lmc_spire",
+   "lmc_brick",
+   "lmc_el",
+   "lmc_church",
+   "lmc_harbor"
+  ]
+ },
+ {
+  "Name": "market",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0 (town square)",
+  "pieces": [
+   "m_stall",
+   "m_cheese",
+   "m_spice",
+   "m_popup",
+   "m_cafe",
+   "m_planter",
+   "m_bench",
+   "m_well",
+   "m_bin",
+   "m_lamp",
+   "m_fountain"
+  ]
+ },
+ {
+  "Name": "marki",
+  "kind": "model",
+  "original": "Meshy_AI_Orthographic_turnaround_sheet_showing_20261130_texture.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "marko",
+  "kind": "model",
+  "original": "Meshy_AI_Rusty_Water_Tower_20261120_texture.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "markp",
+  "kind": "model",
+  "original": "Meshy_AI_grandfather_clock_3d_20261208_image-to-3d-texture.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "markr",
+  "kind": "model",
+  "original": "Meshy_AI_Roadside_Stone_Cross_20260729_texture.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "marks",
+  "kind": "model",
+  "original": "Meshy_AI_Segmented_Ring_Of_Steel_20261204_texture_1.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "markt",
+  "kind": "model",
+  "original": "Meshy_AI_lighthouse_game_asset_20260902_image-to-3d-texture.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "mech-george",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "clips": [
+   "Idle",
+   "Kick",
+   "Death",
+   "Look",
+   "Jump",
+   "Slam",
+   "Shoot",
+   "Run",
+   "Attack",
+   "Walk",
+   "Hit"
+  ]
+ },
+ {
+  "Name": "mech-green",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Green_Armored_Mech_20261229_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Run",
+   "Walk",
+   "Idle",
+   "Look",
+   "Attack",
+   "Slam",
+   "Shoot",
+   "Hit",
+   "Kick",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "mech-mike",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "clips": [
+   "Slam",
+   "Kick",
+   "Look",
+   "Jump",
+   "Idle",
+   "Run",
+   "Walk",
+   "Attack",
+   "Death",
+   "Shoot",
+   "Hit"
+  ]
+ },
+ {
+  "Name": "mech-reaper",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Voidclaw_Reaper_20261229_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Idle",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Shoot",
+   "Hit",
+   "Look",
+   "Death"
+  ]
+ },
+ {
+  "Name": "mech-sentinel",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Titanium_Sentinel_20261229_animated_mixamo_All_animation.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Run",
+   "Walk",
+   "Idle",
+   "Look",
+   "Attack",
+   "Slam",
+   "Shoot",
+   "Hit",
+   "Kick",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "mech-stan",
+  "kind": "creature or machine",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "clips": [
+   "Idle",
+   "Kick",
+   "Death",
+   "Look",
+   "Jump",
+   "Slam",
+   "Shoot",
+   "Run",
+   "Attack",
+   "Walk",
+   "Hit"
+  ]
+ },
+ {
+  "Name": "mill",
+  "kind": "kit",
+  "original": "Meshy_AI_Industrial_Robot_Arm_20261126_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "ml_arm",
+   "ml_reactor",
+   "ml_press",
+   "ml_crusher",
+   "ml_lathe"
+  ]
+ },
+ {
+  "Name": "minekit",
+  "kind": "kit",
+  "original": null,
+  "from": "loafbrr, Mines and Caves, CC0",
+  "pieces": [
+   "Mine_Cart_AA",
+   "Mine_Cart_AB_grp",
+   "Mine_Cart_CB_grp",
+   "Rail_A",
+   "Rail_End",
+   "Ground_Cave_A",
+   "Cave_Rocks_D",
+   "Cave_Rocks_C",
+   "Cave_Rocks_A",
+   "Cave_Pillar_B",
+   "Cave_Rocks_B",
+   "Cave_Pillar_A",
+   "Wall_Mines_A",
+   "Wall_Mines_C",
+   "Wall_Mines_B",
+   "Wall_Mines_Entrance_A",
+   "Ground_Mines_A",
+   "Ground_Mines_B",
+   "Panel_Wood_B",
+   "Panel_Wood_A",
+   "Post_Reinforced_B",
+   "Post_Reinforced_C",
+   "Beam_C",
+   "Ground_Mound_A",
+   "Ground_Mound_C",
+   "Wood_Platform_A"
+  ]
+ },
+ {
+  "Name": "mining-ship",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Hull",
+   "Engine_Flame_L",
+   "Engine_Flame_R",
+   "Beacon",
+   "Arm_L",
+   "Forearm_L",
+   "Elbow_Ram_L_Rod",
+   "Drill_L",
+   "Elbow_Ram_L_Cylinder",
+   "Shoulder_Ram_L_Rod",
+   "Shoulder_Ram_L_Cylinder",
+   "Arm_R",
+   "Forearm_R",
+   "Elbow_Ram_R_Rod",
+   "Drill_R",
+   "Elbow_Ram_R_Cylinder",
+   "Shoulder_Ram_R_Rod",
+   "Shoulder_Ram_R_Cylinder",
+   "Claw",
+   "Claw_Finger_1",
+   "Claw_Finger_2",
+   "Claw_Finger_3",
+   "Leg_Front_L",
+   "Leg_Front_R",
+   "Leg_Back_L",
+   "Leg_Back_R"
+  ]
+ },
+ {
+  "Name": "orbit",
+  "kind": "kit",
+  "original": null,
+  "from": "Kenney, Space Station Kit, CC0",
+  "pieces": [
+   "o_comp",
+   "o_wide",
+   "o_sys",
+   "o_wall",
+   "o_wall1",
+   "o_planet",
+   "o_small",
+   "o_tall",
+   "o_chair",
+   "o_target",
+   "o_case",
+   "o_gun1",
+   "o_gun2",
+   "o_gun3",
+   "o_gun4",
+   "o_scope",
+   "o_scope2",
+   "o_barrel",
+   "o_mag",
+   "o_grip"
+  ]
+ },
+ {
+  "Name": "p-achterberg",
+  "kind": "person",
+  "original": "DutchGovernorRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-amal",
+  "kind": "person",
+  "original": "palestinian_cook_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-anselm",
+  "kind": "person",
+  "original": "Swiss_Monk_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ansgar",
+  "kind": "person",
+  "original": "Ansgar_Rigged_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-armor-f",
+  "kind": "person",
+  "original": "Female_Ship_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-armor-f2",
+  "kind": "person",
+  "original": "Female_Casual_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-armor-m",
+  "kind": "person",
+  "original": "Male_Ship_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-armor-m2",
+  "kind": "person",
+  "original": "Male_Casual_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-auberon",
+  "kind": "person",
+  "original": "large_soft_man_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-augie",
+  "kind": "person",
+  "original": "RiggedPolishMechanic.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-berit",
+  "kind": "person",
+  "original": "Berit_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-bernadette",
+  "kind": "person",
+  "original": "Sr_Bernadette_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-bett",
+  "kind": "person",
+  "original": "FinnishMechanicRigged_1.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-birk",
+  "kind": "person",
+  "original": "Birk_Rigged_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-bomber",
+  "kind": "person",
+  "original": "Rigged_Sci-Fi_Grenadier.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-boy",
+  "kind": "person",
+  "original": "Rigged_Ten_Year_Old_Boy.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-bram",
+  "kind": "person",
+  "original": "Rigged_Dutch_Miner.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-caldis",
+  "kind": "person",
+  "original": "Rigged_Alien_Warrior.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-caldis2",
+  "kind": "person",
+  "original": "Rigged_Alien_Waistcoat.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-cass",
+  "kind": "person",
+  "original": "MilitaryScoutRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-cass2",
+  "kind": "person",
+  "original": "CasualCharacterRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-clear-f",
+  "kind": "person",
+  "original": "Female_Hazard_Soldier_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-clear-m",
+  "kind": "person",
+  "original": "Male_Hazard_Soldier_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-colm",
+  "kind": "person",
+  "original": "Rigged_Irish_Fisherman.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-crane",
+  "kind": "person",
+  "original": "Heavyset_Man_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-cuddy",
+  "kind": "person",
+  "original": "Elderly_Monk_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-dacre",
+  "kind": "person",
+  "original": "dacre_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-darnell",
+  "kind": "person",
+  "original": "Darnell_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-dov",
+  "kind": "person",
+  "original": "Rigged_Israeli_Cook.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-dredger",
+  "kind": "person",
+  "original": "Rigged_River_Dredging_Robot.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-duel",
+  "kind": "person",
+  "original": "scifi_duelist_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-dutch",
+  "kind": "person",
+  "original": "Rigged_Lanky_Older_Man.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-echo",
+  "kind": "person",
+  "original": "Pale_Eyeless_Creature_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-farid",
+  "kind": "person",
+  "original": "iranian_elder_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ferd",
+  "kind": "person",
+  "original": "Ferd_Miner_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ferris",
+  "kind": "person",
+  "original": "Rigged_Frail_Man.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-fintan",
+  "kind": "person",
+  "original": "Nigerian_Irish_Monk_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-fitch",
+  "kind": "person",
+  "original": "RiggedCheerfulMan_1.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-flame",
+  "kind": "person",
+  "original": "SciFiFlameTrooperRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-folake",
+  "kind": "person",
+  "original": "First_Officer_Folake_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-frankie",
+  "kind": "person",
+  "original": "realistic_woman_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gage",
+  "kind": "person",
+  "original": "police_captain_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gardener",
+  "kind": "person",
+  "original": "Gardening_Robot_Biped_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gerald",
+  "kind": "person",
+  "original": "StylizedEngineerRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-girl",
+  "kind": "person",
+  "original": "Rigged_Realistic_Girl.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gpilot",
+  "kind": "person",
+  "original": "GreekFreightPilotRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-guard",
+  "kind": "person",
+  "original": "winter_soldier_rigged_1.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gudrun",
+  "kind": "person",
+  "original": "gudrun_character_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-gunner",
+  "kind": "person",
+  "original": "Heavy_Weapons_Soldier_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hadda",
+  "kind": "person",
+  "original": "alien_worker_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hale",
+  "kind": "person",
+  "original": "RiggedNervousEnglishMan.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-halloran",
+  "kind": "person",
+  "original": "IrishSecurityWomanRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hana2",
+  "kind": "person",
+  "original": "Hana_Rigged_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-handler",
+  "kind": "person",
+  "original": "Rigged_SciFi_Animal_Handler.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-harcourt",
+  "kind": "person",
+  "original": "Mrs_Harcourt_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hart",
+  "kind": "person",
+  "original": "Clemency_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-haskin",
+  "kind": "person",
+  "original": "TiredThinManRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hollis",
+  "kind": "person",
+  "original": "skinny_military_man_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-holt",
+  "kind": "person",
+  "original": "korean_woman_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-hotdog",
+  "kind": "person",
+  "original": "Rigged_Greek_American_Diner_Chef.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ilune",
+  "kind": "person",
+  "original": "Alien_Officer_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ilya",
+  "kind": "person",
+  "original": "GentleTransitWorkerRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-imani",
+  "kind": "person",
+  "original": "black_girl_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-invoice",
+  "kind": "person",
+  "original": "InvoiceRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ita",
+  "kind": "person",
+  "original": "Sturdy_Pilot_Woman_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ivo",
+  "kind": "person",
+  "original": "HungarianEngineerRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-jory",
+  "kind": "person",
+  "original": "Ukrainian_Miner_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-juno",
+  "kind": "person",
+  "original": "Meshy_AI_RiggedMineRescueCharacter_20261225_animate.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "p-juno2",
+  "kind": "person",
+  "original": "RiggedCasualCharacter.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kid1",
+  "kind": "person",
+  "original": "Child_1_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kid2",
+  "kind": "person",
+  "original": "Child_2_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kid3",
+  "kind": "person",
+  "original": "Child_3_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kid4",
+  "kind": "person",
+  "original": "Child_4_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kid5",
+  "kind": "person",
+  "original": "Child_5_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kiran",
+  "kind": "person",
+  "original": "Kiran_Rigged_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-knifer",
+  "kind": "person",
+  "original": "scifi_street_fighter_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-kowalski",
+  "kind": "person",
+  "original": "Mayor_Kowalski_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-lark",
+  "kind": "person",
+  "original": "Mrs_Lark_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ledger",
+  "kind": "person",
+  "original": null,
+  "from": "made for this game with Meshy; the original isn’t among the uploads I have"
+ },
+ {
+  "Name": "p-ledger2",
+  "kind": "person",
+  "original": "Rigged_Casual_Ledger.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-len",
+  "kind": "person",
+  "original": "Len_Fisherman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-lund",
+  "kind": "person",
+  "original": "Rigged_Norwegian_Surveyor.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-lupe",
+  "kind": "person",
+  "original": "Meshy_AI_SeaCaptainWomanRigged_20261226_animated_mixamo_All_animation.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "p-mabry",
+  "kind": "person",
+  "original": "Mabry_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-magnus",
+  "kind": "person",
+  "original": "Faroese_Storeman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-marit",
+  "kind": "person",
+  "original": "marit_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-marrable",
+  "kind": "person",
+  "original": "WelshStationmasterRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-masked",
+  "kind": "person",
+  "original": "Covert_Soldier_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-maskgun",
+  "kind": "person",
+  "original": "covert_soldier_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-medic",
+  "kind": "person",
+  "original": "scifi_combat_medic_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-mina",
+  "kind": "person",
+  "original": "Mina_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-miner-f",
+  "kind": "person",
+  "original": "Polish_Miner_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-miner-m",
+  "kind": "person",
+  "original": "Andean_Miner_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-moru",
+  "kind": "person",
+  "original": "Elderly_Alien_Woman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-moru2",
+  "kind": "person",
+  "original": "Elderly_Alien_Woman_Casual_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-mull",
+  "kind": "person",
+  "original": "Scottish_Blacksmith_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-nasrin",
+  "kind": "person",
+  "original": "somali_elderly_woman_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-nell",
+  "kind": "person",
+  "original": "Nurse_Nell_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-neve",
+  "kind": "person",
+  "original": "Neve_Rigged_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-neve2",
+  "kind": "person",
+  "original": "Neve_Casual_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-nurse",
+  "kind": "person",
+  "original": "hospital_robot_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-oda",
+  "kind": "person",
+  "original": "Rigged_Miner_Woman.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-odile",
+  "kind": "person",
+  "original": "Rigged_Liner_Officer.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-oonagh",
+  "kind": "person",
+  "original": "Sr_Oonagh_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-oriel",
+  "kind": "person",
+  "original": "alien_woman_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-orla",
+  "kind": "person",
+  "original": "OldIrishWomanBipedRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-orlan",
+  "kind": "person",
+  "original": "Dignified_Nigerian_Man_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-orun-m",
+  "kind": "person",
+  "original": "male_alien_worker_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pereira",
+  "kind": "person",
+  "original": "Goan_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-petrosyan",
+  "kind": "person",
+  "original": "Security_Chief_Petrosyan_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pia",
+  "kind": "person",
+  "original": "Brazilian_Courier_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pilot-f",
+  "kind": "person",
+  "original": "Female_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pilot-f2",
+  "kind": "person",
+  "original": "Casual_Female_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pilot-m",
+  "kind": "person",
+  "original": "Male_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pilot-m2",
+  "kind": "person",
+  "original": "Casual_Male_Captain_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pip",
+  "kind": "person",
+  "original": "Inuit_Diver_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-pruett",
+  "kind": "person",
+  "original": "mrs_pruett_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-purser",
+  "kind": "person",
+  "original": "brass_purser_robot_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-quill",
+  "kind": "person",
+  "original": "Rigged_Anxious_Alien_Mechanic.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-quist",
+  "kind": "person",
+  "original": "dutch_theatrical_woman_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-rafael",
+  "kind": "person",
+  "original": "Rafael_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ragna",
+  "kind": "person",
+  "original": "Icelandic_Woman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-raider-f",
+  "kind": "person",
+  "original": "Rigged_Female_Mercenary.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-raider-m",
+  "kind": "person",
+  "original": "Rigged_Male_Mercenary.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-rask",
+  "kind": "person",
+  "original": "norwegian_man_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-reyes",
+  "kind": "person",
+  "original": "Rigged_Filipino_Naval_Officer.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-rikk",
+  "kind": "person",
+  "original": "alien_gambler_rikk_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-riot",
+  "kind": "person",
+  "original": "Heavy_Riot_Trooper_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-ros",
+  "kind": "person",
+  "original": "Colombian_Mechanic_Biped_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-rusk",
+  "kind": "person",
+  "original": "Armored_Warrior_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-sable",
+  "kind": "person",
+  "original": "Alien_Woman_NPC_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-sael-f",
+  "kind": "person",
+  "original": "alien_trader_female_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-scout-f",
+  "kind": "person",
+  "original": "Rigged_Female_Ship_Captain.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-scout-f2",
+  "kind": "person",
+  "original": "Rigged_Casual_Female_Captain.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-scout-m",
+  "kind": "person",
+  "original": "Rigged_Male_Ship_Captain.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-scout-m2",
+  "kind": "person",
+  "original": "Rigged_Casual_Male_Captain.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-sefa",
+  "kind": "person",
+  "original": "Samoan_Woman_Character_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-serge",
+  "kind": "person",
+  "original": "JamaicanGuardRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-sione",
+  "kind": "person",
+  "original": "Sione_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-slade",
+  "kind": "person",
+  "original": "Rigged_Mediterranean_Man.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-solheim",
+  "kind": "person",
+  "original": "Rigged_Norwegian_Executive.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-solveig",
+  "kind": "person",
+  "original": "norwegian_nun_rigged_1.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-spotter",
+  "kind": "person",
+  "original": "Rigged_Sci-Fi_Scout.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-tamsin",
+  "kind": "person",
+  "original": "FemaleEngineerRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-thorne",
+  "kind": "person",
+  "original": "woman_tailored_suit_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-tibbets",
+  "kind": "person",
+  "original": "Rigged_Mr_Tibbets.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-tikk",
+  "kind": "person",
+  "original": "alien_trader_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-tomas",
+  "kind": "person",
+  "original": "TomasBipedRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-tomas2",
+  "kind": "person",
+  "original": "TomasCasualRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-town-f",
+  "kind": "person",
+  "original": "Ghanaian_Woman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-town-m",
+  "kind": "person",
+  "original": "South_Asian_Man_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-trooper",
+  "kind": "person",
+  "original": "rigged_security_soldier.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-una",
+  "kind": "person",
+  "original": "DanishElderlyWomanRigged_1.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-vance",
+  "kind": "person",
+  "original": "Government_Official_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-vane",
+  "kind": "person",
+  "original": "English_Naval_Officer_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-varma",
+  "kind": "person",
+  "original": "glamorous_indian_woman_65_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-vash-m",
+  "kind": "person",
+  "original": "alien_man_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-voss",
+  "kind": "person",
+  "original": "Somali_Doctor_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-warden",
+  "kind": "person",
+  "original": "Heavy_Security_Robot_Rig.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-wen",
+  "kind": "person",
+  "original": "vietnamese_miner_rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-whit",
+  "kind": "person",
+  "original": "Officer_Character_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-wick",
+  "kind": "person",
+  "original": "AlienWomanRigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-wieczorek",
+  "kind": "person",
+  "original": "Cardinal_Wieczorek_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-wilf",
+  "kind": "person",
+  "original": "Nervous_Teenager_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-winnie",
+  "kind": "person",
+  "original": "Elderly_Woman_Rigged.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-yusuf",
+  "kind": "person",
+  "original": "Rigged_Yusyf_Character.glb",
+  "from": "made for this game with Meshy"
+ },
+ {
+  "Name": "p-zahra",
+  "kind": "person",
+  "original": "Meshy_AI_Athletic_Iranian_Woman_Rigged_20261226_animated_mixamo_All_animation.glb",
+  "from": "Meshy, or its community"
+ },
+ {
+  "Name": "planets",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0",
+  "pieces": [
+   "Planet_1",
+   "Planet_3",
+   "Planet_5",
+   "Planet_7",
+   "Planet_9",
+   "Planet_11"
+  ]
+ },
+ {
+  "Name": "props",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0; Quaternius, CC0",
+  "pieces": [
+   "q_anvil",
+   "q_anvil_log",
+   "q_bag",
+   "q_banner_1",
+   "q_banner_1_cloth",
+   "q_banner_2",
+   "q_banner_2_cloth",
+   "q_barrel",
+   "q_barrel_apples",
+   "q_barrel_holder",
+   "q_bed_twin1",
+   "q_bed_twin2",
+   "q_bench",
+   "q_bookgroup_medium_1",
+   "q_bookgroup_medium_2",
+   "q_bookgroup_medium_3",
+   "q_bookgroup_small_1",
+   "q_bookgroup_small_2",
+   "q_bookgroup_small_3",
+   "q_bookstand",
+   "q_book_5",
+   "q_book_7",
+   "q_book_simplified_single",
+   "q_book_stack_1",
+   "q_book_stack_2",
+   "q_bookcase_2",
+   "q_bottle_1",
+   "q_bucket_metal",
+   "q_bucket_wooden_1",
+   "q_cabinet",
+   "q_cage_small",
+   "q_candlestick",
+   "q_candlestick_stand",
+   "q_candlestick_triple",
+   "q_candle_1",
+   "q_candle_2",
+   "q_carrot",
+   "q_cauldron",
+   "q_chain_coil",
+   "q_chair_1",
+   "q_chalice",
+   "q_chandelier",
+   "q_chest_wood",
+   "q_crate_metal",
+   "q_crate_wooden",
+   "q_farmcrate_apple",
+   "q_farmcrate_carrot",
+   "q_farmcrate_empty",
+   "q_lantern_wall",
+   "q_mug",
+   "q_nightstand_shelf",
+   "q_peg_rack",
+   "q_pickaxe_bronze",
+   "q_pot_1",
+   "q_pot_1_lid",
+   "q_pouch_large",
+   "q_rope_1",
+   "q_rope_2",
+   "q_rope_3",
+   "q_scroll_1",
+   "q_scroll_2",
+   "q_shelf_arch",
+   "q_shelf_simple",
+   "q_shelf_small_bottles",
+   "q_smallbottle",
+   "q_smallbottles_1",
+   "q_stall_cart_empty",
+   "q_stall_empty",
+   "q_stool",
+   "q_table_fork",
+   "q_table_knife",
+   "q_table_large",
+   "q_table_plate",
+   "q_table_spoon",
+   "q_vase_2",
+   "q_vase_4",
+   "q_vase_rubble_medium",
+   "q_whetstone",
+   "q_workbench",
+   "q_workbench_drawers"
+  ]
+ },
+ {
+  "Name": "q-alpaca",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Alpaca3D_20261230_character.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-bear",
+  "kind": "creature or machine",
+  "original": "Rusty_Survey_Robot_Rigged.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Hit",
+   "Jump",
+   "Death",
+   "Shoot"
+  ]
+ },
+ {
+  "Name": "q-cat1",
+  "kind": "creature or machine",
+  "original": "Calico_Cat_Quadruped_Rig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-cat2",
+  "kind": "creature or machine",
+  "original": "Siamese_Cat_Quadruped_Rig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-cat3",
+  "kind": "creature or machine",
+  "original": "Ginger_Maine_Coon_Quadruped_Rig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-cat4",
+  "kind": "creature or machine",
+  "original": "Sleek_Black_Cat_Quadruped_Rig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-cat5",
+  "kind": "creature or machine",
+  "original": "Thin_Tabby_Cat_Quadruped_Rig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-cow",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Brown_and_White_Cow_20261230_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-crane",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_crane_walker_smart_rig_20261230_character.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Hit",
+   "Jump",
+   "Death",
+   "Shoot"
+  ]
+ },
+ {
+  "Name": "q-crawler",
+  "kind": "creature or machine",
+  "original": "Rigged_Utility_Work_Crawler.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Hit",
+   "Jump",
+   "Death",
+   "Shoot"
+  ]
+ },
+ {
+  "Name": "q-dane",
+  "kind": "creature or machine",
+  "original": "Rigged_Great_Dane.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-dober",
+  "kind": "creature or machine",
+  "original": "Rigged_Doberman.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-doe",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Fawn_Doe_20261230_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-donkey",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_GreyDonkey3D_20261230_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-fox",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Fuchs_20261230_character.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-goat",
+  "kind": "creature or machine",
+  "original": "Rigged_Billy_Goat.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-gun",
+  "kind": "creature or machine",
+  "original": "military_gun_platform_rigged.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Hit",
+   "Jump",
+   "Death",
+   "Shoot"
+  ]
+ },
+ {
+  "Name": "q-hound",
+  "kind": "creature or machine",
+  "original": "GuardRobotQuadrupedRig.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Attack",
+   "Prowl",
+   "Eat",
+   "Sit",
+   "Lie",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "q-hunter",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Rigged_Frozen_Moon_Predator_20261230_animate.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Attack",
+   "Whip",
+   "Prowl",
+   "Eat",
+   "Sit",
+   "Lie",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "q-husky",
+  "kind": "creature or machine",
+  "original": "Rigged_Siberian_Husky.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-mongrel",
+  "kind": "creature or machine",
+  "original": "Rigged_Shaggy_Mongrel.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-plow",
+  "kind": "creature or machine",
+  "original": "Meshy_AI_Smart_Rigged_Snowplow_Robot_20261230_character.glb",
+  "from": "Meshy, or its community",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Walk",
+   "Run",
+   "Attack",
+   "Slam",
+   "Hit",
+   "Jump",
+   "Death",
+   "Shoot"
+  ]
+ },
+ {
+  "Name": "q-pony",
+  "kind": "creature or machine",
+  "original": "stout_pony_rigged.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-sheep",
+  "kind": "creature or machine",
+  "original": "Rigged_Stocky_Hill_Sheep.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-shep",
+  "kind": "creature or machine",
+  "original": "Rigged_German_Shepherd.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Eat",
+   "Sit",
+   "Lie"
+  ]
+ },
+ {
+  "Name": "q-swamp",
+  "kind": "creature or machine",
+  "original": "Swamp_Predator_Rigged.glb",
+  "from": "made for this game with Meshy",
+  "clips": [
+   "Idle",
+   "Rest",
+   "Alert",
+   "Walk",
+   "Run",
+   "Attack",
+   "Whip",
+   "Prowl",
+   "Eat",
+   "Sit",
+   "Lie",
+   "Jump",
+   "Death"
+  ]
+ },
+ {
+  "Name": "quay",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "y_barrels",
+   "y_crate1",
+   "y_crate2",
+   "y_bucket1",
+   "y_bucket2",
+   "y_lantern",
+   "y_chest",
+   "y_ship",
+   "y_door",
+   "y_pachira1",
+   "y_pachira2",
+   "y_calathea",
+   "y_anthurium"
+  ]
+ },
+ {
+  "Name": "radio",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "l_uke",
+   "l_gridiron",
+   "l_ball",
+   "l_flat",
+   "l_baseball",
+   "l_chess",
+   "l_sungka",
+   "l_circuit",
+   "l_film",
+   "l_screen",
+   "l_ladder",
+   "l_wire",
+   "l_wire2",
+   "l_wire3"
+  ]
+ },
+ {
+  "Name": "recon-scout",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "rides",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Cars; vinish.dev, CC BY 4.0",
+  "pieces": [
+   "coal",
+   "container",
+   "wagon",
+   "fast",
+   "fastcar",
+   "loco",
+   "coach",
+   "rail",
+   "car1",
+   "car2",
+   "cop",
+   "suv",
+   "sport1",
+   "taxi"
+  ]
+ },
+ {
+  "Name": "rigs",
+  "kind": "kit",
+  "original": "Meshy_AI_Exc_05_Heavy_Excavator_Arm_20261130_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "rg_digger",
+   "rg_crane",
+   "rg_borer",
+   "rg_hauler",
+   "rg_roller"
+  ]
+ },
+ {
+  "Name": "rooms",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "z_clock",
+   "z_watch",
+   "z_laptop",
+   "z_desk",
+   "z_rack",
+   "z_tv",
+   "z_binder",
+   "z_binder2",
+   "z_milk",
+   "z_toms",
+   "z_beans",
+   "z_fish",
+   "z_bananas",
+   "z_bag",
+   "z_crate",
+   "z_oil",
+   "z_statue",
+   "z_cart",
+   "z_table",
+   "z_torch",
+   "z_daybed",
+   "z_bed",
+   "z_gen",
+   "z_flood",
+   "z_flood1"
+  ]
+ },
+ {
+  "Name": "round",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0; vinish.dev, CC BY 4.0",
+  "pieces": [
+   "t_bike",
+   "t_bike2",
+   "t_cone",
+   "t_ambulance",
+   "t_schoolbus",
+   "t_bus",
+   "r_steamer",
+   "r_crate",
+   "r_fridge",
+   "r_lantern",
+   "r_fish",
+   "r_cherry",
+   "r_bamboo",
+   "r_lamp",
+   "r_counter",
+   "r_board",
+   "r_knives",
+   "r_pot",
+   "r_oven",
+   "r_stool",
+   "r_ramen",
+   "r_udon",
+   "r_gyoza",
+   "r_bun",
+   "r_dango",
+   "r_onigiri",
+   "r_nigiri",
+   "d_couchL",
+   "d_couch",
+   "d_armchair",
+   "d_bed",
+   "d_bunk",
+   "d_fire",
+   "d_plant2",
+   "d_plant5",
+   "d_plant6",
+   "d_plant7",
+   "d_plant8",
+   "d_lamp3",
+   "d_lampd",
+   "d_night",
+   "d_table",
+   "d_drawer",
+   "d_rug",
+   "d_curtain"
+  ]
+ },
+ {
+  "Name": "rovers",
+  "kind": "kit",
+  "original": "Meshy_AI_Exploration_Rover_20260918_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "rv_dust",
+   "rv_army",
+   "rv_truck",
+   "rv_blue"
+  ]
+ },
+ {
+  "Name": "runner-woman",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "sci-fi-engineer",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "sci-fi-heavy-trooper",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "sci-fi-trooper",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "scifi-soldier",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "shed",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "v_whale",
+   "v_shark",
+   "v_caged",
+   "v_chem",
+   "v_lamp",
+   "v_cart",
+   "v_tube",
+   "v_mil",
+   "v_mil2",
+   "v_search",
+   "v_gas",
+   "v_pens",
+   "v_ladder"
+  ]
+ },
+ {
+  "Name": "shipkit",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Modular SciFi MegaKit",
+  "pieces": [
+   "Cont_Barrel_static",
+   "Cont_Box_Static",
+   "Cont_Chest_Static",
+   "Cont_LockerGroup_Static",
+   "Furn_Chair",
+   "Furn_Stool",
+   "Furn_Table_1",
+   "Furn_Table_2",
+   "Furn_Couch",
+   "Tool_ToolBox",
+   "Tool_Tray"
+  ]
+ },
+ {
+  "Name": "shock-trooper",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "stalls",
+  "kind": "kit",
+  "original": "Meshy_AI_medieval_market_stall_single_wooden_20251229_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "st_blue",
+   "st_red",
+   "st_striped",
+   "st_fish"
+  ]
+ },
+ {
+  "Name": "statues",
+  "kind": "kit",
+  "original": "Meshy_AI_Three_Tier_Marble_Fountain_20260608_texture_remesh_tri.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "sc_marble",
+   "sc_green",
+   "sc_plain",
+   "sc_ceres",
+   "sc_angel",
+   "sc_monk",
+   "sc_urns"
+  ]
+ },
+ {
+  "Name": "stealth-operative",
+  "kind": "model",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0"
+ },
+ {
+  "Name": "steps",
+  "kind": "kit",
+  "original": "Meshy_AI_Rusty_Staircase_20261204_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "st_rust",
+   "st_stone",
+   "st_conc",
+   "st_wood"
+  ]
+ },
+ {
+  "Name": "store",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "n_pot",
+   "n_clip",
+   "n_hat",
+   "n_sconce",
+   "n_scope",
+   "n_jacket",
+   "n_stool",
+   "n_tool",
+   "n_buoy",
+   "n_comp",
+   "n_crane",
+   "n_broom2",
+   "n_pan",
+   "n_broom",
+   "n_box",
+   "n_box2",
+   "n_boots",
+   "n_boots2",
+   "n_bino",
+   "n_radio",
+   "n_mil"
+  ]
+ },
+ {
+  "Name": "street",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Downtown City MegaKit; Poly Haven, CC0",
+  "pieces": [
+   "s_lamp1",
+   "s_lamp2",
+   "s_trash",
+   "s_trash2",
+   "s_aircon",
+   "s_aircon2",
+   "s_util1",
+   "s_util2",
+   "s_shutter",
+   "s_stove",
+   "s_boombox",
+   "s_camera",
+   "s_tyre",
+   "s_barrier",
+   "s_car",
+   "s_escape",
+   "s_pole",
+   "s_rat"
+  ]
+ },
+ {
+  "Name": "troop-dropship",
+  "kind": "kit",
+  "original": null,
+  "from": "vinish.dev, CC BY 4.0",
+  "pieces": [
+   "Hull",
+   "Side_Door_L",
+   "Side_Door_R",
+   "Rear_Ramp",
+   "Engine_Front_L",
+   "Engine_Front_L_Flame",
+   "Engine_Back_L",
+   "Engine_Back_L_Flame",
+   "Engine_Front_R",
+   "Engine_Front_R_Flame",
+   "Engine_Back_R",
+   "Engine_Back_R_Flame",
+   "Chin_Gun",
+   "Chin_Gun_Guns",
+   "Chin_Gun_Flash_1",
+   "Chin_Gun_Flash_2",
+   "Chin_Gun_Flash_3",
+   "Leg_Front_L",
+   "Leg_Front_R",
+   "Leg_Back_L",
+   "Leg_Back_R"
+  ]
+ },
+ {
+  "Name": "village",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Medieval Village MegaKit",
+  "pieces": [
+   "v_Wall_UnevenBrick_Straight",
+   "v_Wall_UnevenBrick_Door_Round",
+   "v_Wall_UnevenBrick_Window_Wide_Round",
+   "v_Wall_UnevenBrick_Window_Thin_Round",
+   "v_Wall_Plaster_Straight",
+   "v_Wall_Plaster_WoodGrid",
+   "v_Wall_Plaster_Window_Wide_Flat",
+   "v_Wall_Plaster_Door_Flat",
+   "v_Corner_Exterior_Brick",
+   "v_Corner_Exterior_Wood",
+   "v_Roof_RoundTiles_4x4",
+   "v_Roof_RoundTiles_4x6",
+   "v_Roof_RoundTiles_6x6",
+   "v_Roof_RoundTiles_6x8",
+   "v_Roof_Front_Brick4",
+   "v_Roof_Front_Brick6",
+   "v_Door_1_Round",
+   "v_Door_2_Flat",
+   "v_Window_Wide_Round1",
+   "v_Window_Thin_Round1",
+   "v_Window_Wide_Flat1",
+   "v_WindowShutters_Wide_Flat_Open",
+   "v_WindowShutters_Wide_Round_Open",
+   "v_Prop_Chimney",
+   "v_Prop_Chimney2",
+   "v_Prop_Wagon",
+   "v_Prop_WoodenFence_Single",
+   "v_Prop_WoodenFence_Extension1",
+   "v_Prop_Vine1",
+   "v_Prop_Vine4",
+   "v_Prop_Vine6",
+   "v_DoorFrame_Round_WoodDark",
+   "v_DoorFrame_Flat_WoodDark",
+   "v_Overhang_Plaster_Long",
+   "v_Roof_Dormer_RoundTile",
+   "v_Stairs_Exterior_Straight",
+   "v_Roof_Tower_RoundTiles",
+   "v_Wall_Arch",
+   "v_Prop_Support"
+  ]
+ },
+ {
+  "Name": "ways",
+  "kind": "kit",
+  "original": "Meshy_AI_Rusty_Industrial_Walkway_20260514_texture.glb",
+  "from": "Meshy, or its community",
+  "pieces": [
+   "wy_rust",
+   "wy_rust2",
+   "wy_wood",
+   "wy_arch"
+  ]
+ },
+ {
+  "Name": "wild",
+  "kind": "kit",
+  "original": null,
+  "from": "Quaternius, CC0, Stylized Nature MegaKit",
+  "pieces": [
+   "fern_1",
+   "mushroom_common",
+   "mushroom_laetiporus",
+   "plant_1_big",
+   "plant_7_big",
+   "grass_wispy_tall",
+   "grass_common_tall",
+   "bush_common",
+   "rock_medium_1",
+   "rock_medium_3",
+   "twistedtree_2",
+   "deadtree_2",
+   "commontree_3",
+   "flower_3_group",
+   "bayou_shack_on_stilts",
+   "cypress_knees_cluster",
+   "pitcher_plant_bog",
+   "rickety_swamp_dock",
+   "root_arch_tangle",
+   "stepping_stumps",
+   "sunken_rowboat_wreck",
+   "swamp_iris_island",
+   "swamp_lantern_post",
+   "swamp_pirogue"
+  ]
+ },
+ {
+  "Name": "works",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "x_window",
+   "x_garage",
+   "x_doorway",
+   "x_duct",
+   "x_fan",
+   "x_vent",
+   "x_pipe",
+   "x_funnel",
+   "x_manhole",
+   "x_gate",
+   "x_roll",
+   "x_roll2",
+   "x_shut2",
+   "x_shut2g",
+   "x_shut3",
+   "x_shut3g",
+   "x_camera",
+   "x_wrench",
+   "x_bat",
+   "x_socket",
+   "x_barrier"
+  ]
+ },
+ {
+  "Name": "yard",
+  "kind": "kit",
+  "original": null,
+  "from": "Poly Haven, CC0",
+  "pieces": [
+   "u_box1",
+   "u_box2",
+   "u_box3",
+   "u_pot",
+   "u_gnome",
+   "u_hose",
+   "u_can",
+   "u_spade",
+   "u_pick",
+   "u_saw",
+   "u_trowel",
+   "u_bags",
+   "u_bag1",
+   "u_bag2",
+   "u_stool",
+   "u_table",
+   "u_tv",
+   "u_shelf",
+   "u_shelf3",
+   "u_dart",
+   "u_lamp",
+   "u_chest",
+   "u_power",
+   "u_carton"
+  ]
+ }
+]

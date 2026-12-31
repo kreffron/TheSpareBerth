@@ -3,7 +3,7 @@ import {tell,choose,aboard,chat} from './kit.js';
 import {C} from './chicago.js';import './chicago4.js';
 import {after} from './ring3.js';import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-C.cast({foss:['Sir Peregrine Foss, in tickets','foss'],dee:['Dee Gage, aged nine, seat 2,204','kc3'],ty:['Ty, aged ten','kc2'],docn:['Dr. Ross, with one suitcase','x-docn'],hal:['The pilot of Ship One','x-hal']});
+C.cast({foss:['Sir Peregrine Foss, in tickets','n-foss'],dee:['Dee Gage, aged nine, seat 2,204','kc3'],ty:['Ty, aged ten','kc2'],docn:['Dr. Ross, with one suitcase','n-docn'],hal:['The pilot of Ship One','n-hal']});
 C.door('tunnel','slips',16,6,'Rosemary\'s boat, to the slips',[2,10],'ci-ni1');C.door('slips','tunnel',0,10,'Rosemary\'s boat',[16,5]);
 after(C,'ci-top2',
 {f:'ci-ni1',id:'gageb',at:['loop',26,3,'Captain Gage, with her cap off'],who:[['gage',26,2,0],['sub',24,4,1.4]],goal:'Captain Gage has followed you out into the street. She wants a word.',run:async $=>{

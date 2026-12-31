@@ -1,0 +1,24 @@
+# The Spare Berth in Unreal: notes for Claude
+
+Read `unreal/README.md` and `core/PROTOCOL.md` first. Kevin directs; you build. He isn’t a programmer, so tell him what to press and what he should see, in plain words.
+
+## Rules
+
+- The story, rules and numbers live in `/rules` (JavaScript). Never copy one into C++ or a Blueprint. If Unreal needs to know something, add a message in `/core`, write it into `core/PROTOCOL.md`, and add it to `tests/core.test.js`.
+- After any change in `/rules` or `/core`: `node --test tests/core.test.js`, then `node tools/core.mjs` (needs `npm i esbuild`), then `node tools/export.mjs`. Commit the file they make.
+- The browser game must go on working. Its tests are in `/tests`, and `README.md` in the root says how to run them.
+- Assets: CC0, CC BY, Apache, MIT or OFL only, plus what Kevin made with Meshy. Anything new goes in `game/credits.js`. Fab assets need the Standard License and a note of it; don’t commit their source files to this public repository.
+- T rating. No voices until Kevin says the script is final. Nobody is credited by name except the people whose work is used.
+- `.uasset` and `.umap` go through Git LFS. Commit small, with the editor closed or everything saved.
+- Say what you’ve seen working, and what you haven’t.
+
+## Where things are
+
+- `USpareStory` (SpareStory.h): messages in and out, on its own thread. Everything on screen listens to `OnMessageNative`.
+- `ASparePlace` (SparePlace.h): builds a place from `Data/places.json` and `Data/placements.json`. `Square(x, y)` is where somebody on the grid stands.
+- `ASpareHUD` (SpareGameMode.h): the plain test screen. Keep it, behind a key, when the real screens exist: it’s how you check the story when the picture’s wrong.
+- `Data/looks.json`: person id → model, size, tint. `Data/models.json`: model → Kevin’s original file.
+
+## The look
+
+Third person, over the shoulder; cover and chances in clear type; warm lamps in cold places. Tone: The Expanse and Star Trek, with some Aliens and a little soap opera. Rooms shouldn’t be boxes. Fonts: Chakra Petch for headings, Saira Semi Condensed for the rest (both SIL OFL). Colors are at the top of `game/style.css`.

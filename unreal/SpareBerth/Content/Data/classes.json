@@ -1,0 +1,306 @@
+[
+ {
+  "Name": "vanguard",
+  "name": "Vanguard",
+  "text": "Heavy armor, heavy guns. Stands where the others can’t.",
+  "main": "str",
+  "scores": {
+   "str": 17,
+   "dex": 12,
+   "con": 15,
+   "int": 8,
+   "wis": 13,
+   "cha": 10
+  },
+  "grow": [
+   "con",
+   "dex"
+  ],
+  "weapons": [
+   "autocannon",
+   "maul"
+  ],
+  "style": "marksman",
+  "skills": [
+   "athletics",
+   "intimidation"
+  ],
+  "paths": {
+   "gunner": [
+    "Gunner",
+    "Suppress with any two-handed gun, and pinned foes have a harder time resisting."
+   ],
+   "shock": [
+    "Shock",
+    "Rush: as a bonus action, run at a foe."
+   ]
+  }
+ },
+ {
+  "Name": "infiltrator",
+  "name": "Infiltrator",
+  "text": "Precise shots, quiet feet. Deadly when the target has no cover.",
+  "main": "dex",
+  "scores": {
+   "str": 8,
+   "dex": 17,
+   "con": 14,
+   "int": 13,
+   "wis": 12,
+   "cha": 11
+  },
+  "grow": [
+   "wis",
+   "con"
+  ],
+  "weapons": [
+   "smg",
+   "monoblade",
+   "longrifle"
+  ],
+  "skills": [
+   "stealth",
+   "sleight",
+   "perception",
+   "deception"
+  ],
+  "expertise": [
+   "stealth",
+   "sleight"
+  ],
+  "paths": {
+   "ghost": [
+    "Ghost",
+    "Stay hidden while moving up to half your speed."
+   ],
+   "saboteur": [
+    "Saboteur",
+    "Plant a mine: 3d6 thermal to the first foe that steps on it."
+   ]
+  }
+ },
+ {
+  "Name": "fieldtech",
+  "name": "Fieldtech",
+  "text": "Heals, repairs, breaks machines. Always has a tool for it.",
+  "main": "int",
+  "scores": {
+   "str": 8,
+   "dex": 14,
+   "con": 14,
+   "int": 17,
+   "wis": 12,
+   "cha": 10
+  },
+  "grow": [
+   "wis",
+   "con"
+  ],
+  "weapons": [
+   "laspistol",
+   "baton"
+  ],
+  "skills": [
+   "systems",
+   "engineering",
+   "medicine"
+  ],
+  "paths": {
+   "medic": [
+    "Medic",
+    "Your healing restores extra hit points equal to your level."
+   ],
+   "droneop": [
+    "Drone Operator",
+    "Your Sentry Drone no longer needs to be sustained."
+   ]
+  }
+ },
+ {
+  "Name": "adept",
+  "name": "Adept",
+  "text": "Has a gift nobody can explain. Moves things, and people, without touching them.",
+  "main": "wis",
+  "scores": {
+   "str": 10,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 17,
+   "cha": 12
+  },
+  "grow": [
+   "cha",
+   "con"
+  ],
+  "weapons": [
+   "monoblade",
+   "laspistol"
+  ],
+  "skills": [
+   "insight",
+   "persuasion",
+   "perception"
+  ],
+  "paths": {
+   "warden": [
+    "Warden",
+    "Use Ward to protect an ally within 2 tiles."
+   ],
+   "reader": [
+    "Reader",
+    "Advantage on every Insight roll, and you see it coming: +1 armor in a fight."
+   ]
+  }
+ },
+ {
+  "Name": "pathfinder",
+  "name": "Pathfinder",
+  "text": "A patient shot from a long way off. Marks one foe so that everyone’s hits on it hurt more.",
+  "main": "dex",
+  "scores": {
+   "str": 12,
+   "dex": 17,
+   "con": 14,
+   "int": 8,
+   "wis": 14,
+   "cha": 10
+  },
+  "grow": [
+   "wis",
+   "con"
+  ],
+  "weapons": [
+   "longrifle",
+   "carbine",
+   "monoblade"
+  ],
+  "style": "marksman",
+  "skills": [
+   "perception",
+   "survival",
+   "stealth"
+  ],
+  "paths": {
+   "longshot": [
+    "Longshot",
+    "+2 to hit with guns if you moved no more than half your speed."
+   ],
+   "spotter": [
+    "Spotter",
+    "Everyone gets +2 to hit your marked foe."
+   ]
+  }
+ },
+ {
+  "Name": "keeper",
+  "name": "Keeper",
+  "text": "A shelter that walks. Allies who stand close are harder to hurt, and your touch heals.",
+  "main": "wis",
+  "scores": {
+   "str": 15,
+   "dex": 8,
+   "con": 14,
+   "int": 10,
+   "wis": 16,
+   "cha": 12
+  },
+  "grow": [
+   "con",
+   "cha"
+  ],
+  "weapons": [
+   "maul",
+   "pistol"
+  ],
+  "skills": [
+   "medicine",
+   "insight",
+   "athletics"
+  ],
+  "paths": {
+   "hearth": [
+    "Hearth",
+    "Heal half as much again, and your touch restores shields too."
+   ],
+   "bastion": [
+    "Bastion",
+    "Your shelter reaches 3 tiles instead of 2."
+   ]
+  }
+ },
+ {
+  "Name": "marshal",
+  "name": "Marshal",
+  "text": "Wins through other people. Your orders let an ally attack at once, and you can rally broken shields.",
+  "main": "cha",
+  "scores": {
+   "str": 8,
+   "dex": 14,
+   "con": 14,
+   "int": 12,
+   "wis": 10,
+   "cha": 17
+  },
+  "grow": [
+   "dex",
+   "con"
+  ],
+  "weapons": [
+   "carbine",
+   "monoblade"
+  ],
+  "skills": [
+   "persuasion",
+   "intimidation",
+   "lore"
+  ],
+  "paths": {
+   "tactician": [
+    "Tactician",
+    "Attacks you order have advantage."
+   ],
+   "duelist": [
+    "Duelist",
+    "Once a round, turn aside a hit that only just landed, and strike back if they are close."
+   ]
+  }
+ },
+ {
+  "Name": "riftblade",
+  "name": "Riftblade",
+  "text": "A blade and a gift. Steps through space to reach a foe, and hits hard on arrival. Nobody taught you this.",
+  "main": "wis",
+  "scores": {
+   "str": 10,
+   "dex": 14,
+   "con": 14,
+   "int": 8,
+   "wis": 17,
+   "cha": 12
+  },
+  "grow": [
+   "dex",
+   "con"
+  ],
+  "weapons": [
+   "riftblade",
+   "laspistol"
+  ],
+  "skills": [
+   "acrobatics",
+   "insight",
+   "perception"
+  ],
+  "paths": {
+   "edge": [
+    "Edge",
+    "Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends."
+   ],
+   "mirror": [
+    "Mirror",
+    "Once a round, spend 1 Charge to send a shot back at whoever fired it."
+   ]
+  }
+ }
+]

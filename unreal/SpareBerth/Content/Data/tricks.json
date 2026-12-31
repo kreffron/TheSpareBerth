@@ -1,0 +1,52 @@
+[
+ {
+  "Name": "sapper",
+  "title": "Sapper",
+  "tell": "Throws charges. The red squares go off on its next turn."
+ },
+ {
+  "Name": "leader",
+  "title": "Leader",
+  "tell": "The others shoot straighter while this one’s standing, and lose their nerve when it isn’t."
+ },
+ {
+  "Name": "volatile",
+  "title": "Volatile",
+  "tell": "Blows up when it goes down. Don’t be next to it."
+ },
+ {
+  "Name": "pinner",
+  "title": "Pinner",
+  "tell": "Keeps your heads down: a burst that pins everybody in three squares."
+ },
+ {
+  "Name": "stubborn",
+  "title": "Stubborn",
+  "tell": "The first thing that ought to put it down doesn’t."
+ },
+ {
+  "Name": "caller",
+  "title": "Caller",
+  "tell": "If it’s still standing in the third round, it calls somebody else in."
+ },
+ {
+  "Name": "deadeye",
+  "title": "Dead shot",
+  "tell": "Criticals on 18 or better."
+ },
+ {
+  "Name": "shelter",
+  "title": "Guard",
+  "tell": "Anybody right beside it is harder to hit, and so is it: +2 armor."
+ },
+ {
+  "Name": "thief",
+  "title": "Light-fingered",
+  "tell": "If it hits you, it takes something out of your bag. Put it down, and you get it back."
+ },
+ {
+  "Name": "pounce",
+  "title": "Pouncer",
+  "tell": "If it gets a run at you, it’ll knock you flat."
+ }
+]

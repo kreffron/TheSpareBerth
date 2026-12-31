@@ -3,12 +3,12 @@
 import {tell,choose,top,aboard} from './kit.js';import {known,OPP} from './character.js';
 import {L} from './extra1.js';import {O2} from './extra2.js';import {T} from './tern.js';import {B} from './rest.js';import {S3} from './ring.js';import {C} from './chicago.js';
 const f=($,...x)=>$.has(...x);
-L.cast({hetty:['Hetty Pike, of the laundry','walk4'],penh:['Mr. Penhallow, cabin forty','x-penh']});
-O2.cast({dell:['Dell Harrow, with wet boots','walk1'],hobb:['Mrs. Hobb','walk2']});
+L.cast({hetty:['Hetty Pike, of the laundry','n-hetty'],penh:['Mr. Penhallow, cabin forty','n-penh']});
+O2.cast({dell:['Dell Harrow, with wet boots','n-dell'],hobb:['Mrs. Hobb','walk2']});
 T.cast({halvard:['Halvard Ness','bram']});
 B.cast({nell:['Nell Osk, a nurse','nurse2'],rourke:['Bed nineteen',null]});
-S3.cast({sprott:['Edwin Sprott, of Filing','clerk']});
-C.cast({dolores:['Dolores Reyes, of the mail','hand2'],lhetty:['Hetty Pike, by post',null],lpenh:['Mr. Penhallow, by post',null],ldell:['Dell Harrow, by post',null],lhobb:['Mrs. Hobb, by post',null],lhalvard:['Halvard Ness, by post',null],lnell:['Nell Osk, by post',null],lsprott:['Edwin Sprott, by post',null]});
+S3.cast({sprott:['Edwin Sprott, of Filing','n-sprott']});
+C.cast({dolores:['Dolores Reyes, of the mail','n-dolores'],lhetty:['Hetty Pike, by post',null],lpenh:['Mr. Penhallow, by post',null],ldell:['Dell Harrow, by post',null],lhobb:['Mrs. Hobb, by post',null],lhalvard:['Halvard Ness, by post',null],lnell:['Nell Osk, by post',null],lsprott:['Edwin Sprott, by post',null]});
 // How they’ve been told to talk to you
 const hello=($,o)=>tell($,o[top($)||'x']||o.x);
 // You’ve done the thing that nobody expected of you

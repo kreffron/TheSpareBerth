@@ -1,0 +1,28 @@
+# Plays the whole game through the story library on Windows, Mac and Linux, and keeps the built library for the Unreal project.
+name: story core
+on:
+  workflow_dispatch:
+  push:
+    paths: ['unreal/CoreLib/**', 'unreal/SpareBerth/Content/Core/**', '.github/workflows/story-core.yml']
+permissions:
+  contents: read
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: unreal
+      - run: cmake -S unreal/CoreLib -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: cmake --install build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpareCore-${{ runner.os }}
+          path: unreal/SpareBerth/ThirdParty/SpareCore

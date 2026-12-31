@@ -1,7 +1,7 @@
 import {house} from './play.js';
 // Aboard the Perpetua: the tables, and everybody else's troubles.
 const f=($,...x)=>$.has(...x);
-export const FOLK={dirk:['Bootmaker','x-dirk'],percy:['Percival, a tray','biscuit'],g1:['A guest','guest1'],g2:['A guest','guest2'],harpo:['The orchestra',null]};
+export const FOLK={dirk:['Bootmaker','n-dirk'],percy:['Percival, a tray','biscuit'],g1:['A guest','guest1'],g2:['A guest','guest2'],harpo:['The orchestra',null]};
 export const TITLES={widow:'The Man in 212',letters:'A Father’s Letter',stow:'Behind the Wall',under:'The Understudy',table19:'Nineteen',below:'Six Hundred Spoons',percy:'A Tray With Ideas'};
 const q=($,id,text,done)=>$.quest(id,TITLES[id],text,done);
 export const NEXT={widow:$=>!f($,'har-asked')?['suites','harcourt']:!f($,'har-chief')?['crew','percybook']:['suites','harcourt'],letters:$=>f($,'sio-post')?['casino','sione']:['prom','purser'],stow:$=>!f($,'stow-luca')?['prom','luca']:!f($,'stow-end')?['baggage','yusuf']:null,under:$=>!f($,'und-mina')?['crew','mina']:['opera','celeste'],table19:$=>['casino','rafael'],below:$=>!f($,'bel-count')?['crew','spoons']:['prom','odile2'],percy:$=>!f($,'per-found')?['suites','percy']:['crew','percyfix']};

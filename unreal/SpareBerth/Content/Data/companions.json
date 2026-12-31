@@ -1,0 +1,51 @@
+[
+ {
+  "Name": "juno",
+  "name": "Juno",
+  "cls": "vanguard",
+  "path": "shock",
+  "look": "juno"
+ },
+ {
+  "Name": "neve",
+  "name": "Neve",
+  "cls": "infiltrator",
+  "path": "ghost",
+  "look": "neve"
+ },
+ {
+  "Name": "tomas",
+  "name": "Tomas",
+  "cls": "fieldtech",
+  "path": "medic",
+  "look": "tomas"
+ },
+ {
+  "Name": "caldis",
+  "name": "Caldis",
+  "cls": "marshal",
+  "path": "duelist",
+  "look": "caldis"
+ },
+ {
+  "Name": "ledger",
+  "name": "Ledger",
+  "cls": "adept",
+  "path": "reader",
+  "look": "ledger"
+ },
+ {
+  "Name": "cass",
+  "name": "Cass",
+  "cls": "pathfinder",
+  "path": "spotter",
+  "look": "cass"
+ },
+ {
+  "Name": "moru",
+  "name": "Moru",
+  "cls": "keeper",
+  "path": "hearth",
+  "look": "moru"
+ }
+]

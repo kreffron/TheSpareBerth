@@ -1,0 +1,172 @@
+[
+ {
+  "Name": "bay",
+  "intro": "There’s a container on the crane. The lever’s on the wall behind you.",
+  "levers": [
+   {
+    "x": 0,
+    "y": 8,
+    "label": "Let the crane go",
+    "kind": "load",
+    "tiles": [
+     {
+      "x": 9,
+      "y": 7
+     },
+     {
+      "x": 10,
+      "y": 7
+     },
+     {
+      "x": 11,
+      "y": 7
+     },
+     {
+      "x": 9,
+      "y": 8
+     },
+     {
+      "x": 10,
+      "y": 8
+     },
+     {
+      "x": 11,
+      "y": 8
+     },
+     {
+      "x": 9,
+      "y": 9
+     },
+     {
+      "x": 10,
+      "y": 9
+     },
+     {
+      "x": 11,
+      "y": 9
+     }
+    ],
+    "big": 1.6,
+    "word": "the container comes down on the red"
+   }
+  ]
+ },
+ {
+  "Name": "town",
+  "intro": "The rails are humming. That’ll be the tram.",
+  "warn": "The tram’s coming through",
+  "first": 0,
+  "every": 3,
+  "kind": "tram",
+  "big": 2,
+  "side": true
+ },
+ {
+  "Name": "under",
+  "intro": "The pipes under the floor are knocking. Watch for the steam.",
+  "warn": "The steam’s building",
+  "first": 0,
+  "every": 2,
+  "kind": "steam",
+  "big": 0.8,
+  "levers": [
+   {
+    "x": 18,
+    "y": 22,
+    "label": "Vent the line",
+    "kind": "steam",
+    "big": 1.1,
+    "uses": 2,
+    "word": "steam, all along the floor in front of Crane"
+   }
+  ]
+ },
+ {
+  "Name": "drive",
+  "intro": "The hair’s standing up on your arms. It’s the coils.",
+  "warn": "The coils are charging",
+  "first": 0,
+  "every": 2,
+  "kind": "arc",
+  "big": 0.9,
+  "levers": [
+   {
+    "x": 14,
+    "y": 10,
+    "label": "Trip the coils",
+    "kind": "arc",
+    "uses": 2,
+    "word": "everything between the middle coils"
+   }
+  ]
+ },
+ {
+  "Name": "deep",
+  "intro": "Every time anybody fires, a bit more of the roof comes down.",
+  "warn": "The roof’s going",
+  "first": 0,
+  "every": 2,
+  "kind": "rocks"
+ },
+ {
+  "Name": "mile",
+  "intro": "The ice is talking. Try not to stand still.",
+  "warn": "The ice is cracking",
+  "first": 1,
+  "every": 2,
+  "kind": "ice",
+  "big": 0.7
+ },
+ {
+  "Name": "strand",
+  "intro": "The ice is talking. Try not to stand still.",
+  "warn": "The ice is cracking",
+  "first": 1,
+  "every": 3,
+  "kind": "ice",
+  "big": 0.7
+ },
+ {
+  "Name": "causeway",
+  "intro": "The tide’s on the turn, and it doesn’t come in slowly.",
+  "warn": "There’s a wave coming over the sand",
+  "first": 1,
+  "every": 3,
+  "kind": "wave",
+  "big": 0.6
+ },
+ {
+  "Name": "el",
+  "intro": "It’s going much too fast, and there’s a bend coming.",
+  "warn": "He’s going to brake! Get next to something and hold on",
+  "first": 0,
+  "every": 2,
+  "kind": "jolt"
+ },
+ {
+  "Name": "lungs",
+  "intro": "There are two valves on the pipes, and what’s behind them is the lake.",
+  "levers": [
+   {
+    "x": 21,
+    "y": 6,
+    "label": "Open the valve",
+    "kind": "wave",
+    "big": 1.3,
+    "uses": 2,
+    "shove": 3,
+    "word": "a jet of lake, straight down the row"
+   },
+   {
+    "x": 21,
+    "y": 12,
+    "label": "Open the valve",
+    "kind": "wave",
+    "big": 1.3,
+    "uses": 2,
+    "shove": 3,
+    "word": "a jet of lake, straight down the row"
+   }
+  ]
+ }
+]

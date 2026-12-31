@@ -1,0 +1,4490 @@
+[
+ {
+  "Name": "x-serel",
+  "model": "p-oriel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#f4ecff"
+ },
+ {
+  "Name": "x-mirela",
+  "model": "p-oriel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": "#ffe8ee"
+ },
+ {
+  "Name": "x-colonel",
+  "model": "p-reyes",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": "#ffe4e4"
+ },
+ {
+  "Name": "x-warrant",
+  "model": "p-thorne",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": "#c8d8ff"
+ },
+ {
+  "Name": "x-aldous",
+  "model": "p-kowalski",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "x-hobb9",
+  "model": "p-farid",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffe0c8"
+ },
+ {
+  "Name": "x-hal",
+  "model": "p-zahra",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e8f0ff"
+ },
+ {
+  "Name": "foss",
+  "model": "p-rafael",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": "#f4e8ff"
+ },
+ {
+  "Name": "x-duke1",
+  "model": "p-birk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": "#ffe6f0"
+ },
+ {
+  "Name": "x-eddie",
+  "model": "p-ferris",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#fff0dc"
+ },
+ {
+  "Name": "x-delac",
+  "model": "p-mabry",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": "#e8e0ff"
+ },
+ {
+  "Name": "x-morrie",
+  "model": "p-dov",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#ffe8d0"
+ },
+ {
+  "Name": "x-ana",
+  "model": "p-tamsin",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#fff0e0"
+ },
+ {
+  "Name": "x-mrsk",
+  "model": "p-berit",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#e8ecff"
+ },
+ {
+  "Name": "x-petra",
+  "model": "p-mina",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e6f0ff"
+ },
+ {
+  "Name": "x-grumm",
+  "model": "p-birk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#e8e8f0"
+ },
+ {
+  "Name": "x-sandm",
+  "model": "p-amal",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#f0f0ff"
+ },
+ {
+  "Name": "x-bosun",
+  "model": "p-petrosyan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#f0f4ff"
+ },
+ {
+  "Name": "x-quell",
+  "model": "p-gerald",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e0dcd8"
+ },
+ {
+  "Name": "x-wife",
+  "model": "p-pruett",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": "#f0e8ff"
+ },
+ {
+  "Name": "x-bartok",
+  "model": "p-colm",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#e8e8ff"
+ },
+ {
+  "Name": "x-penh",
+  "model": "p-dov",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#eef0ff"
+ },
+ {
+  "Name": "x-lark",
+  "model": "p-ferris",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e8eeff"
+ },
+ {
+  "Name": "x-dirk",
+  "model": "p-farid",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffeee0"
+ },
+ {
+  "Name": "x-ninth2",
+  "model": "p-petrosyan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": "#ffe8d8"
+ },
+ {
+  "Name": "x-writ",
+  "model": "p-hale",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffeedd"
+ },
+ {
+  "Name": "x-docn",
+  "model": "p-wen",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffeef4"
+ },
+ {
+  "Name": "x-teague",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffe8c8"
+ },
+ {
+  "Name": "juno",
+  "model": "p-juno",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tomas",
+  "model": "p-tomas",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "neve",
+  "model": "p-neve",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "rusk",
+  "model": "p-rusk",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.06,
+  "reach": 1.1,
+  "tint": null
+ },
+ {
+  "Name": "sable",
+  "model": "p-sable",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1,
+  "reach": 1.05,
+  "tint": null
+ },
+ {
+  "Name": "pilot-f",
+  "model": "p-pilot-f",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pilot-m",
+  "model": "p-pilot-m",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "scout-f",
+  "model": "p-scout-f",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "scout-m",
+  "model": "p-scout-m",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "armor-f",
+  "model": "p-armor-f",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "armor-m",
+  "model": "p-armor-m",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "vanguard",
+  "model": "exo-suit-soldier",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 1.25,
+  "tint": null
+ },
+ {
+  "Name": "infiltrator",
+  "model": "stealth-operative",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1.1,
+  "tint": null
+ },
+ {
+  "Name": "fieldtech",
+  "model": "sci-fi-engineer",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "adept",
+  "model": "scifi-soldier",
+  "skeleton": "vinish.dev person, 20 bones",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "raider",
+  "model": "p-raider-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.8,
+  "tint": null
+ },
+ {
+  "Name": "raider-f",
+  "model": "p-raider-f",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.8,
+  "tint": null
+ },
+ {
+  "Name": "trooper",
+  "model": "p-trooper",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.9,
+  "tint": null
+ },
+ {
+  "Name": "enforcer",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": null
+ },
+ {
+  "Name": "gunner",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1.25,
+  "tint": null
+ },
+ {
+  "Name": "thug",
+  "model": "p-raider-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "thug-f",
+  "model": "p-raider-f",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "masked",
+  "model": "p-masked",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 0.9,
+  "tint": null
+ },
+ {
+  "Name": "maskgun",
+  "model": "p-maskgun",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1.25,
+  "tint": null
+ },
+ {
+  "Name": "maskboss",
+  "model": "p-maskgun",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": null
+ },
+ {
+  "Name": "drone",
+  "model": "d-guard",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walker",
+  "model": "q-gun",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "stalker",
+  "model": "p-echo",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "echo",
+  "model": "p-echo",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frozen1",
+  "model": "p-miner-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frozen2",
+  "model": "p-miner-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frozen3",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frozen4",
+  "model": "p-town-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "rogue",
+  "model": "stealth-operative",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "Gun_Pistol",
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pilot",
+  "model": "dropship-pilot",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "scout",
+  "model": "recon-scout",
+  "skeleton": "vinish.dev person, 17 bones",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "helm",
+  "model": "scifi-soldier",
+  "skeleton": "vinish.dev person, 20 bones",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "reyes",
+  "model": "p-reyes",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dov",
+  "model": "p-dov",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bram",
+  "model": "p-bram",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "wen",
+  "model": "p-wen",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "voss",
+  "model": "p-voss",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "haskin",
+  "model": "p-haskin",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "orlan",
+  "model": "p-orlan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pia",
+  "model": "p-pia",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hadda",
+  "model": "p-hadda",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tikk",
+  "model": "p-tikk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.86,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "oriel",
+  "model": "p-oriel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "amal",
+  "model": "p-amal",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sefa",
+  "model": "p-sefa",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hollis",
+  "model": "p-hollis",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bett",
+  "model": "p-bett",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ines",
+  "model": "p-ivo",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.99,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crane",
+  "model": "p-crane",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.02,
+  "reach": 1.1,
+  "tint": null
+ },
+ {
+  "Name": "jory",
+  "model": "p-jory",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mull",
+  "model": "p-mull",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "quist",
+  "model": "p-quist",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lund",
+  "model": "p-lund",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "miner",
+  "model": "p-miner-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "miner-f",
+  "model": "p-miner-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "clerk",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "cook",
+  "model": "p-town-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "orun-m",
+  "model": "p-orun-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "vash-m",
+  "model": "p-vash-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sael-f",
+  "model": "p-sael-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "marrable",
+  "model": "p-marrable",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "quill",
+  "model": "p-quill",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "anselm",
+  "model": "p-anselm",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dutch",
+  "model": "p-dutch",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "oda",
+  "model": "p-oda",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "thorne",
+  "model": "p-thorne",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "holt",
+  "model": "p-holt",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "serge",
+  "model": "p-serge",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk1",
+  "model": "p-miner-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk2",
+  "model": "p-town-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk3",
+  "model": "p-orun-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk4",
+  "model": "p-miner-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk5",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk6",
+  "model": "p-sael-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "walk7",
+  "model": "p-vash-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "halloran",
+  "model": "p-halloran",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "city1",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": "#b8c4dc"
+ },
+ {
+  "Name": "city2",
+  "model": "p-town-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e8c4b0"
+ },
+ {
+  "Name": "city3",
+  "model": "p-ivo",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#d8c8a8"
+ },
+ {
+  "Name": "city4",
+  "model": "p-sefa",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.99,
+  "reach": 1,
+  "tint": "#c8b8e0"
+ },
+ {
+  "Name": "city5",
+  "model": "p-miner-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#c0c0c8"
+ },
+ {
+  "Name": "city6",
+  "model": "p-lund",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.99,
+  "reach": 1,
+  "tint": "#b8d4c0"
+ },
+ {
+  "Name": "city7",
+  "model": "p-ferris",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#d0b8a0"
+ },
+ {
+  "Name": "city8",
+  "model": "p-miner-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#d8c0c8"
+ },
+ {
+  "Name": "city9",
+  "model": "p-holt",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#e0c8a0"
+ },
+ {
+  "Name": "oyel",
+  "model": "p-orlan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffe6cc"
+ },
+ {
+  "Name": "folake",
+  "model": "p-folake",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hanab",
+  "model": "p-hana2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ita",
+  "model": "p-ita",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "fintan",
+  "model": "p-fintan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.07,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "cuddy",
+  "model": "p-cuddy",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "vance",
+  "model": "p-vance",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "colm",
+  "model": "p-colm",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ros",
+  "model": "p-ros",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.99,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ilune",
+  "model": "p-ilune",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tovarm",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#d8d8d0"
+ },
+ {
+  "Name": "moru2",
+  "model": "p-moru",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.12,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "cordonman",
+  "model": "p-masked",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 0.9,
+  "tint": "#f0f4f8"
+ },
+ {
+  "Name": "cleanser",
+  "model": "p-maskgun",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.05,
+  "reach": 1.3,
+  "tint": "#f8e8d0"
+ },
+ {
+  "Name": "annath",
+  "model": "p-vash-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 0.9,
+  "tint": "#f0d8e8"
+ },
+ {
+  "Name": "cass",
+  "model": "p-cass",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "moru",
+  "model": "p-moru",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.12,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "una",
+  "model": "p-una",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ragna",
+  "model": "p-ragna",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "magnus",
+  "model": "p-magnus",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pip",
+  "model": "p-pip",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "rask",
+  "model": "p-rask",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 0.9,
+  "tint": null
+ },
+ {
+  "Name": "ilse",
+  "model": "p-oda",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.95,
+  "tint": "#e7eee4"
+ },
+ {
+  "Name": "vane",
+  "model": "p-vane",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ensign",
+  "model": "p-hollis",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e1e7ff"
+ },
+ {
+  "Name": "solveig",
+  "model": "p-solveig",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "recruit",
+  "model": "p-scout-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 0.97,
+  "reach": 0.8,
+  "tint": "#ebf5e4"
+ },
+ {
+  "Name": "jonas",
+  "model": "p-jory",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 0.98,
+  "reach": 0.8,
+  "tint": "#e7f5e4"
+ },
+ {
+  "Name": "plow",
+  "model": "q-plow",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "marine",
+  "model": "p-trooper",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.9,
+  "tint": "#a8c0ff"
+ },
+ {
+  "Name": "landfall",
+  "model": "p-raider-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.8,
+  "tint": "#c8e8b8"
+ },
+ {
+  "Name": "landfall-f",
+  "model": "p-raider-f",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.8,
+  "tint": "#e7f5e1"
+ },
+ {
+  "Name": "landgun",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1.2,
+  "tint": "#c8e0b0"
+ },
+ {
+  "Name": "landboss",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": "#c8e0b0"
+ },
+ {
+  "Name": "plowlet",
+  "model": "q-plow",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.55,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crawler",
+  "model": "q-crawler",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "trawler",
+  "model": "p-dredger",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.75,
+  "reach": 1,
+  "tint": "#a8dcec"
+ },
+ {
+  "Name": "netdrone",
+  "model": "d-guard",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#6ad0b8"
+ },
+ {
+  "Name": "hana",
+  "model": "p-voss",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dryman",
+  "model": "p-raider-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.8,
+  "tint": "#e8c8a0"
+ },
+ {
+  "Name": "bailiff",
+  "model": "p-dutch",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e7f8eb"
+ },
+ {
+  "Name": "thirtyone",
+  "model": "p-neve",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#e1f8e4"
+ },
+ {
+  "Name": "sunniva",
+  "model": "p-scout-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffe0c0"
+ },
+ {
+  "Name": "solheim",
+  "model": "p-solheim",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lisle",
+  "model": "p-armor-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.94,
+  "tint": "#7a8096"
+ },
+ {
+  "Name": "harker",
+  "model": "p-reyes",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.04,
+  "reach": 1.04,
+  "tint": "#d4ecd8"
+ },
+ {
+  "Name": "nasrin",
+  "model": "p-nasrin",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "warden",
+  "model": "p-warden",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.36,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dredger",
+  "model": "p-dredger",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ilya",
+  "model": "p-ilya",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "caldis",
+  "model": "p-caldis",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "odile",
+  "model": "p-odile",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sione",
+  "model": "p-sione",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "varma",
+  "model": "p-varma",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tamsin",
+  "model": "p-tamsin",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pereira",
+  "model": "p-pereira",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "luca",
+  "model": "fk-luca",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.93,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "celeste",
+  "model": "p-quist",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#ffe9ed"
+ },
+ {
+  "Name": "guest1",
+  "model": "p-orlan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ebedff"
+ },
+ {
+  "Name": "guest2",
+  "model": "p-sefa",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffedf4"
+ },
+ {
+  "Name": "guest3",
+  "model": "p-vash-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "guest4",
+  "model": "p-oriel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": "#fff4f4"
+ },
+ {
+  "Name": "guest5",
+  "model": "p-thorne",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#f2edff"
+ },
+ {
+  "Name": "guest6",
+  "model": "p-holt",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ebf6ff"
+ },
+ {
+  "Name": "hand1",
+  "model": "p-town-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "hand2",
+  "model": "p-town-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "hand3",
+  "model": "p-miner-m",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "hand4",
+  "model": "p-miner-f",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "ledger",
+  "model": "p-ledger",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "farid",
+  "model": "p-farid",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "zahra",
+  "model": "p-zahra",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hale",
+  "model": "p-hale",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "wick",
+  "model": "p-wick",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.86,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "brandt",
+  "model": "p-oda",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1.1,
+  "tint": "#e1f5e4"
+ },
+ {
+  "Name": "orla",
+  "model": "p-orla",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pruner",
+  "model": "d-pruner",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gardener",
+  "model": "p-gardener",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.22,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "reaper",
+  "model": "mech-reaper",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.86,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "marshal",
+  "model": "p-warden",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.45,
+  "reach": 1,
+  "tint": "#cfe0ff"
+ },
+ {
+  "Name": "nursebot",
+  "model": "p-nurse",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.5,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "digger",
+  "model": "p-dredger",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.4,
+  "reach": 1,
+  "tint": "#ffc890"
+ },
+ {
+  "Name": "breacher",
+  "model": "p-warden",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.42,
+  "reach": 1,
+  "tint": "#8a86a8"
+ },
+ {
+  "Name": "purserbot",
+  "model": "p-purser",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "clear",
+  "model": "p-clear-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 0.9,
+  "tint": null
+ },
+ {
+  "Name": "bail",
+  "model": "p-trooper",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.9,
+  "tint": "#c8b098"
+ },
+ {
+  "Name": "bailboss",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": "#c8b098"
+ },
+ {
+  "Name": "clear2",
+  "model": "p-clear-f",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1,
+  "reach": 0.9,
+  "tint": null
+ },
+ {
+  "Name": "clearboss",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": "#9adcaa"
+ },
+ {
+  "Name": "hound",
+  "model": "q-hound",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "roller",
+  "model": "q-crawler",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.8,
+  "reach": 1,
+  "tint": "#ff9a78"
+ },
+ {
+  "Name": "gnats",
+  "model": "Enemy_EyeDrone",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.3,
+  "reach": 1,
+  "tint": "#9ab04a"
+ },
+ {
+  "Name": "tender",
+  "model": "bot-fly",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": "#a8dcc4"
+ },
+ {
+  "Name": "pylon",
+  "model": "bot-cannon",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#8ab4e8"
+ },
+ {
+  "Name": "loader",
+  "model": "bot-large",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.92,
+  "reach": 1,
+  "tint": "#e0a83a"
+ },
+ {
+  "Name": "biscuit",
+  "model": "d-biscuit",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "flybot",
+  "model": "bot-fly",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#b8aa94"
+ },
+ {
+  "Name": "legbot",
+  "model": "bot-legs",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#a8b0b4"
+ },
+ {
+  "Name": "bruiser",
+  "model": "q-bear",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "turret",
+  "model": "bot-turret",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#9aa0a8"
+ },
+ {
+  "Name": "cannon",
+  "model": "bot-cannon",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#9a9088"
+ },
+ {
+  "Name": "fitch",
+  "model": "p-fitch",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sub",
+  "model": "p-una",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": "#e8c8d8"
+ },
+ {
+  "Name": "maren",
+  "model": "p-achterberg",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lupe",
+  "model": "p-lupe",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "winnie",
+  "model": "p-winnie",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.88,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mayor",
+  "model": "p-kowalski",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "card",
+  "model": "p-wieczorek",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "whit",
+  "model": "p-whit",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "augie",
+  "model": "p-augie",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "cop",
+  "model": "p-reyes",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": "#d8e2ff"
+ },
+ {
+  "Name": "hotdog",
+  "model": "p-hotdog",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "contg",
+  "model": "p-guard",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 0.95,
+  "tint": null
+ },
+ {
+  "Name": "contgun",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1.25,
+  "tint": {
+   "c": "#b8c4d8",
+   "swap": 1
+  }
+ },
+ {
+  "Name": "contboss",
+  "model": "p-gunner",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.08,
+  "reach": 1.2,
+  "tint": {
+   "c": "#d8d4c0",
+   "swap": 1
+  }
+ },
+ {
+  "Name": "lifter",
+  "model": "q-crane",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "meterm",
+  "model": "p-raider-m",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": "#d8c890"
+ },
+ {
+  "Name": "statue",
+  "model": "p-anselm",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.7,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pike",
+  "model": "p-rusk",
+  "skeleton": "Meshy person",
+  "holds": "maul",
+  "size": 1.04,
+  "reach": 1.1,
+  "tint": "#b8c4d0"
+ },
+ {
+  "Name": "k11",
+  "model": "p-neve",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": "#ffe0b8"
+ },
+ {
+  "Name": "k30",
+  "model": "p-neve",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": "#c8d0ff"
+ },
+ {
+  "Name": "invoice",
+  "model": "p-invoice",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "oldman4",
+  "model": "p-cuddy",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": "#c8d0e0"
+ },
+ {
+  "Name": "noodle",
+  "model": "p-varma",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.92,
+  "reach": 1,
+  "tint": "#ffd8c0"
+ },
+ {
+  "Name": "gran4",
+  "model": "p-winnie",
+  "skeleton": "Meshy person",
+  "holds": "their own weapon",
+  "size": 0.82,
+  "reach": 1,
+  "tint": "#d8c8f0"
+ },
+ {
+  "Name": "gardn",
+  "model": "p-bram",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": "#e7f1e1"
+ },
+ {
+  "Name": "reel",
+  "model": "p-orlan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": "#e8d8ff"
+ },
+ {
+  "Name": "lady4",
+  "model": "p-oda",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": "#f0d8e0"
+ },
+ {
+  "Name": "medic4",
+  "model": "p-voss",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": "#ffffff"
+ },
+ {
+  "Name": "ferris",
+  "model": "p-ferris",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "rikk",
+  "model": "p-rikk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gpilot",
+  "model": "p-gpilot",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gerald",
+  "model": "p-gerald",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "imani",
+  "model": "p-imani",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bo",
+  "model": "p-kid1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.92,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kid",
+  "model": "p-girl.3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kidc",
+  "model": "p-girl.3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kidb",
+  "model": "fk-kidb",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bootboy",
+  "model": "p-boy.3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "nils",
+  "model": "p-boy",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "idris",
+  "model": "p-kid4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "teo",
+  "model": "p-boy.2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.99,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ump",
+  "model": "p-kid1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.07,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "benny",
+  "model": "p-kid4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pax",
+  "model": "p-kid2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "otto",
+  "model": "fk-otto",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mabry",
+  "model": "p-mabry",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mina",
+  "model": "p-mina",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mags",
+  "model": "fk-mags",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dacre",
+  "model": "p-dacre",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mirela",
+  "model": "fk-mirela",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kiran",
+  "model": "p-kiran",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "rafael",
+  "model": "p-rafael",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.01,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "auberon",
+  "model": "p-auberon",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "harcourt",
+  "model": "p-harcourt",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "grigor",
+  "model": "p-petrosyan",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "adeyo",
+  "model": "fk-adeyo",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ama",
+  "model": "fk-ama",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ibra",
+  "model": "fk-ibra",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gladh",
+  "model": "fk-gladh",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "yusuf",
+  "model": "p-yusuf",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "jude",
+  "model": "fk-jude",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "serel",
+  "model": "fk-serel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "purdy",
+  "model": "fk-purdy",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "slade",
+  "model": "p-slade",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "teach",
+  "model": "fk-teach",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gudrun",
+  "model": "p-gudrun",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "birk",
+  "model": "p-birk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lotte",
+  "model": "fk-lotte",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "siv",
+  "model": "fk-siv",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "marit",
+  "model": "p-marit",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ane",
+  "model": "fk-ane",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sten",
+  "model": "fk-sten",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "eskil",
+  "model": "fk-eskil",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hanne",
+  "model": "fk-hanne",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "edda",
+  "model": "fk-edda",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.88,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "osric",
+  "model": "fk-osric",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lund2",
+  "model": "fk-lund2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-oyel",
+  "model": "fk-n-oyel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-ana",
+  "model": "fk-n-ana",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-colonel",
+  "model": "fk-n-colonel",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-soon",
+  "model": "fk-n-soon",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.92,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-bartok",
+  "model": "fk-n-bartok",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-quell",
+  "model": "fk-n-quell",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-ninth2",
+  "model": "fk-n-ninth2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-ida",
+  "model": "fk-n-ida",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-morrie",
+  "model": "fk-n-morrie",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-grumm",
+  "model": "fk-n-grumm",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-delac",
+  "model": "fk-n-delac",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.91,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-docn",
+  "model": "fk-n-docn",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.07,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-mrsk",
+  "model": "fk-n-mrsk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-dirk",
+  "model": "fk-n-dirk",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-writ",
+  "model": "fk-n-writ",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-hetty",
+  "model": "fk-n-hetty",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-petra",
+  "model": "fk-n-petra",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-row4",
+  "model": "fk-n-row4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-celli",
+  "model": "fk-n-celli",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-hal",
+  "model": "fk-n-hal",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-foss",
+  "model": "fk-n-foss",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-warrant",
+  "model": "fk-n-warrant",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-nadia",
+  "model": "fk-n-nadia",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-wife",
+  "model": "fk-n-wife",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-penh",
+  "model": "fk-n-penh",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-josune",
+  "model": "fk-n-josune",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.12,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-dolores",
+  "model": "fk-n-dolores",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-tilly",
+  "model": "fk-n-tilly",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-sprott",
+  "model": "fk-n-sprott",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-ambrose",
+  "model": "fk-n-ambrose",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-dell",
+  "model": "fk-n-dell",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-queue",
+  "model": "fk-n-queue",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "n-bailie",
+  "model": "fk-n-bailie",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "sub4",
+  "model": "fk-sub4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "nowak4",
+  "model": "fk-nowak4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "marisol4",
+  "model": "fk-marisol4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "buyer4",
+  "model": "fk-buyer4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "medic5",
+  "model": "fk-medic5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "oonagh",
+  "model": "p-oonagh",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "nurseb",
+  "model": "p-bernadette",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "novice",
+  "model": "fk-novice",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "nov",
+  "model": "fk-nov",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "donal",
+  "model": "fk-donal",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "fitz",
+  "model": "fk-fitz",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pilar",
+  "model": "fk-pilar",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "osei2",
+  "model": "fk-osei2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.95,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dahl",
+  "model": "fk-dahl",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "quillon",
+  "model": "fk-quillon",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "nurse2",
+  "model": "p-nell",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "inspector",
+  "model": "fk-inspector",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tavish",
+  "model": "fk-tavish",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dunn",
+  "model": "fk-dunn",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "proctor",
+  "model": "fk-proctor",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gosse",
+  "model": "fk-gosse",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.94,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frankie",
+  "model": "p-frankie",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "frankm",
+  "model": "fk-frankm",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "hart",
+  "model": "p-hart",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "vera",
+  "model": "fk-vera",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bond",
+  "model": "fk-bond",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tib",
+  "model": "p-tibbets",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "aber",
+  "model": "fk-aber",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "motor",
+  "model": "p-darnell",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kip",
+  "model": "fk-kip",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "wilf",
+  "model": "p-wilf",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "gage",
+  "model": "p-gage",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pruett",
+  "model": "p-pruett",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "len",
+  "model": "p-len",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "dish",
+  "model": "fk-dish",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.04,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tavern",
+  "model": "fk-tavern",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "beef",
+  "model": "fk-beef",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "picklec",
+  "model": "fk-picklec",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "judge",
+  "model": "fk-judge",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bern",
+  "model": "fk-bern",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.94,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ketch",
+  "model": "fk-ketch",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town1",
+  "model": "fk-town1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9650909458124501,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town2",
+  "model": "fk-town2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0214951688337583,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town3",
+  "model": "fk-town3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9679005557707979,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town4",
+  "model": "fk-town4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.980287494631618,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town5",
+  "model": "fk-town5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0395086625588632,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town6",
+  "model": "fk-town6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0275456305535258,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town7",
+  "model": "fk-town7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9932776056757557,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town8",
+  "model": "fk-town8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9997003492897844,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town9",
+  "model": "fk-town9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9975619395624669,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town10",
+  "model": "fk-town10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.010531138130711,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town11",
+  "model": "fk-town11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9907820614943197,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "town12",
+  "model": "fk-town12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.017049249772471,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin1",
+  "model": "fk-lin1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.995874864997284,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin2",
+  "model": "fk-lin2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9783647294428035,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin3",
+  "model": "fk-lin3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0060532704582685,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin4",
+  "model": "fk-lin4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9798799233976192,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin5",
+  "model": "fk-lin5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9600044138357063,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin6",
+  "model": "fk-lin6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9733058052199454,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin7",
+  "model": "fk-lin7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9947411190507659,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin8",
+  "model": "fk-lin8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0360660141688147,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin9",
+  "model": "fk-lin9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0014867240383694,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin10",
+  "model": "fk-lin10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9747046049752759,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin11",
+  "model": "fk-lin11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.026420535401637,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lin12",
+  "model": "fk-lin12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0029232545769415,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew1",
+  "model": "fk-crew1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9874042067059335,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew2",
+  "model": "fk-crew2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0250754859601499,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew3",
+  "model": "fk-crew3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0105002785709223,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew4",
+  "model": "fk-crew4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9872056124858584,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew5",
+  "model": "fk-crew5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9717934469933591,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew6",
+  "model": "fk-crew6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0367379699259707,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew7",
+  "model": "fk-crew7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9688858157437694,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "crew8",
+  "model": "fk-crew8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0227899864980905,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice1",
+  "model": "fk-ice1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0049621733487408,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice2",
+  "model": "fk-ice2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0275095391960394,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice3",
+  "model": "fk-ice3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0119043191391528,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice4",
+  "model": "fk-ice4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.975529985472341,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice5",
+  "model": "fk-ice5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9985544692159418,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice6",
+  "model": "fk-ice6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.031582357357993,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice7",
+  "model": "fk-ice7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9774339614517213,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice8",
+  "model": "fk-ice8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9862337969365687,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice9",
+  "model": "fk-ice9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.039401100240369,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice10",
+  "model": "fk-ice10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0223831336118203,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice11",
+  "model": "fk-ice11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9739013103832962,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ice12",
+  "model": "fk-ice12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0209715965301598,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle1",
+  "model": "fk-isle1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9676985848730889,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle2",
+  "model": "fk-isle2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.014189952823422,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle3",
+  "model": "fk-isle3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0258868719944203,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle4",
+  "model": "fk-isle4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9657387837794323,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle5",
+  "model": "fk-isle5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9982178389459,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle6",
+  "model": "fk-isle6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9613893214992197,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle7",
+  "model": "fk-isle7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0048131984680952,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle8",
+  "model": "fk-isle8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9937505257286832,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle9",
+  "model": "fk-isle9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.031208985406537,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle10",
+  "model": "fk-isle10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9922744459064092,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle11",
+  "model": "fk-isle11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0178443046183532,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "isle12",
+  "model": "fk-isle12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9619859817633339,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring1",
+  "model": "fk-ring1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9736527646024026,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring2",
+  "model": "fk-ring2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0304926207989886,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring3",
+  "model": "fk-ring3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9937755317770762,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring4",
+  "model": "fk-ring4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0354381915533162,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring5",
+  "model": "fk-ring5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0092695733761738,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring6",
+  "model": "fk-ring6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9768299082372477,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring7",
+  "model": "fk-ring7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.998088586795185,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring8",
+  "model": "fk-ring8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9826643577696124,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring9",
+  "model": "fk-ring9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9827028899373034,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring10",
+  "model": "fk-ring10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9750373546849178,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring11",
+  "model": "fk-ring11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0023566317010468,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ring12",
+  "model": "fk-ring12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.017112088639807,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat1",
+  "model": "fk-coat1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9725350702984887,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat2",
+  "model": "fk-coat2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0013989281847135,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat3",
+  "model": "fk-coat3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0126059144607773,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat4",
+  "model": "fk-coat4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9666328076676618,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat5",
+  "model": "fk-coat5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.035505583097928,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat6",
+  "model": "fk-coat6",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9676098715921909,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat7",
+  "model": "fk-coat7",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0127382346860776,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat8",
+  "model": "fk-coat8",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0087386930960875,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat9",
+  "model": "fk-coat9",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0071804109435436,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat10",
+  "model": "fk-coat10",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9712198848329576,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat11",
+  "model": "fk-coat11",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.969384459969301,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat12",
+  "model": "fk-coat12",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9752939461615374,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat13",
+  "model": "fk-coat13",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9782531834106208,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat14",
+  "model": "fk-coat14",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0355760398486518,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat15",
+  "model": "fk-coat15",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.0146411686272552,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "coat16",
+  "model": "fk-coat16",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.9985989137173625,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bulwark",
+  "model": "p-riot",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "bulwark-k",
+  "model": "p-riot",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "lobber",
+  "model": "p-bomber",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lobber-k",
+  "model": "p-bomber",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.03,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "fencer",
+  "model": "p-duel",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.06,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "fencer-k",
+  "model": "p-duel",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.06,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "cutthroat",
+  "model": "p-knifer",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "cutthroat-k",
+  "model": "p-knifer",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "handler",
+  "model": "p-handler",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "handler-k",
+  "model": "p-handler",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.02,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "mender",
+  "model": "p-medic",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.05,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "mender-k",
+  "model": "p-medic",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.05,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "burner",
+  "model": "p-flame",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "burner-k",
+  "model": "p-flame",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Rifle",
+  "size": 1.03,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "spotter",
+  "model": "p-spotter",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.06,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "spotter-k",
+  "model": "p-spotter",
+  "skeleton": "Meshy person",
+  "holds": "Gun_Pistol",
+  "size": 1.06,
+  "reach": 1,
+  "tint": "#dfe8f6"
+ },
+ {
+  "Name": "icehunter",
+  "model": "q-hunter",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "swamphunter",
+  "model": "q-swamp",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1.3,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "swamppup",
+  "model": "q-swamp",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 0.5,
+  "reach": 1,
+  "tint": "#d8ecc0"
+ },
+ {
+  "Name": "pet-cat1",
+  "model": "q-cat1",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-cat2",
+  "model": "q-cat2",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-cat3",
+  "model": "q-cat3",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-cat4",
+  "model": "q-cat4",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-cat5",
+  "model": "q-cat5",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-goat",
+  "model": "q-goat",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-sheep",
+  "model": "q-sheep",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-pony",
+  "model": "q-pony",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-dane",
+  "model": "q-dane",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-dober",
+  "model": "q-dober",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-husky",
+  "model": "q-husky",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-shep",
+  "model": "q-shep",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "pet-mongrel",
+  "model": "q-mongrel",
+  "skeleton": "its own",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "tilde",
+  "model": "p-girl",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "lindy",
+  "model": "p-girl.2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.97,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "redg",
+  "model": "p-girl.4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.98,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "redb",
+  "model": "p-boy.4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.96,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kc1",
+  "model": "p-kid1",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kc2",
+  "model": "p-kid2",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kc3",
+  "model": "p-kid3",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kc4",
+  "model": "p-kid4",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "kc5",
+  "model": "p-kid5",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1.06,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ansgar",
+  "model": "p-ansgar",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "berit",
+  "model": "p-berit",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "ferd",
+  "model": "p-ferd",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ },
+ {
+  "Name": "larka",
+  "model": "p-lark",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 1,
+  "reach": 1,
+  "tint": null
+ }
+]

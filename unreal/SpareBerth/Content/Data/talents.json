@@ -1,0 +1,77 @@
+[
+ {
+  "Name": "tough",
+  "title": "Tough",
+  "tell": "+2 hit points per level"
+ },
+ {
+  "Name": "critical",
+  "title": "Killer Instinct",
+  "tell": "Critical hits on 19 and 20"
+ },
+ {
+  "Name": "marksman",
+  "title": "Sharpshooter",
+  "tell": "Ignore low cover, and no penalty at long range"
+ },
+ {
+  "Name": "tuner",
+  "title": "Shield Tuner",
+  "tell": "Extra shield points equal to your level"
+ },
+ {
+  "Name": "reserves",
+  "title": "Deep Reserves",
+  "tell": "Extra Charge equal to half your level"
+ },
+ {
+  "Name": "swift",
+  "title": "Swift",
+  "tell": "+2 movement"
+ },
+ {
+  "Name": "grit",
+  "title": "Backs to the Wall",
+  "tell": "+2 to hit and damage while below half your hit points"
+ },
+ {
+  "Name": "breaker",
+  "title": "Shield Breaker",
+  "tell": "Your hits on a shielded foe do extra damage equal to your level"
+ },
+ {
+  "Name": "guard",
+  "title": "Bodyguard",
+  "tell": "You, and anyone right beside you, have +1 armor"
+ },
+ {
+  "Name": "quick",
+  "title": "Quick Draw",
+  "tell": "You act much sooner in a fight, and have +2 movement in the first round"
+ },
+ {
+  "Name": "arm",
+  "title": "Good Arm",
+  "tell": "Your grenades throw two more dice, and are harder to dodge"
+ },
+ {
+  "Name": "medic",
+  "title": "Field Medic",
+  "tell": "Your medkits restore extra hit points equal to twice your level"
+ },
+ {
+  "Name": "wind",
+  "title": "Second Wind",
+  "tell": "Once a fight, get back a third of your hit points as a bonus action"
+ },
+ {
+  "Name": "silver",
+  "title": "Silver Tongue",
+  "tell": "+2 to Persuasion, Deception, Insight and Intimidation"
+ },
+ {
+  "Name": "study",
+  "title": "Quick Study",
+  "tell": "+2 to Engineering, Systems, Science, Medicine and Lore"
+ }
+]

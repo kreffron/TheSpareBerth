@@ -1,0 +1,5871 @@
+[
+ {
+  "Name": "flightsuit",
+  "name": "Flight suit",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light"
+ },
+ {
+  "Name": "weave",
+  "name": "Weave vest",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light"
+ },
+ {
+  "Name": "composite",
+  "name": "Composite",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium"
+ },
+ {
+  "Name": "assault",
+  "name": "Assault plate",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true
+ },
+ {
+  "Name": "scoutshell",
+  "name": "Scout shell",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 movement, +1 Stealth."
+ },
+ {
+  "Name": "voidsuit",
+  "name": "Vacuum suit",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium"
+ },
+ {
+  "Name": "marineplate",
+  "name": "Marine plate",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13
+ },
+ {
+  "Name": "exoframe",
+  "name": "Exo frame",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 movement. It does some of the walking."
+ },
+ {
+  "Name": "quilted",
+  "name": "Quilted jacket",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5
+  },
+  "note": "+5 hit points."
+ },
+ {
+  "Name": "mirrorweave",
+  "name": "Mirror weave",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6
+  },
+  "note": "+6 shield."
+ },
+ {
+  "Name": "saltsuit",
+  "name": "Salt suit",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1
+  },
+  "note": "+1 on every save. Made for people who work beside the sea."
+ },
+ {
+  "Name": "siege",
+  "name": "Siege plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true
+ },
+ {
+  "Name": "coat",
+  "name": "Smuggler’s Coat",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "plus": 1,
+  "quiet": 2,
+  "note": "+1 armor, +2 Stealth. Eleven pockets. One of them is a secret."
+ },
+ {
+  "Name": "runner",
+  "name": "Parcel Runner’s Vest",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "fast": 1,
+  "note": "+1 movement. Pia swears by hers."
+ },
+ {
+  "Name": "polecoat",
+  "name": "Harry’s Good Jacket",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "plus": 1,
+  "fast": 1,
+  "note": "+1 armor, +1 movement. There’s a crust in the pocket."
+ },
+ {
+  "Name": "veil",
+  "name": "Beekeeper’s Coat",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "plus": 2,
+  "note": "+2 armor. It’s white, and it hums a little."
+ },
+ {
+  "Name": "lampcoat",
+  "name": "Lamplighter’s Oilskin",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "plus": 2,
+  "quiet": 1,
+  "note": "+2 armor, +1 Stealth. It smells of the mere."
+ },
+ {
+  "Name": "harness",
+  "name": "Rescue Harness",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "plus": 1,
+  "note": "+1 armor. Rated to hold two people."
+ },
+ {
+  "Name": "survey",
+  "name": "Survey Shell",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "fast": 1,
+  "note": "+1 movement. Light, and nearly airtight."
+ },
+ {
+  "Name": "bulkhead",
+  "name": "Bulkhead Plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "plus": 1,
+  "note": "+1 armor. It used to be a door."
+ },
+ {
+  "Name": "parka",
+  "name": "Tern Parka",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "plus": 2,
+  "fast": 1,
+  "note": "+2 armor, +1 movement. Somebody’s sewn a name in it."
+ },
+ {
+  "Name": "habit",
+  "name": "Gardener’s Habit",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "plus": 3,
+  "quiet": 2,
+  "note": "+3 armor, +2 Stealth. It was brown to begin with."
+ },
+ {
+  "Name": "tailcoat",
+  "name": "Second-Best Tailcoat",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "plus": 2,
+  "note": "+2 armor. Woven steel, and good lapels."
+ },
+ {
+  "Name": "shadow",
+  "name": "Nobody’s Coat",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 4,
+  "note": "+2 armor, +1 movement, +4 Stealth. You keep forgetting that you’re wearing it.",
+  "like": "scoutshell",
+  "plus": 2
+ },
+ {
+  "Name": "diver",
+  "name": "Salvage Diver’s Suit",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "plus": 2,
+  "note": "+2 armor. Somebody’s painted a fish on the helmet."
+ },
+ {
+  "Name": "parade",
+  "name": "Parade Dress",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "plus": 2,
+  "note": "+2 armor. Polished by somebody who was told to."
+ },
+ {
+  "Name": "walker",
+  "name": "The Long Walk Home",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 2,
+  "note": "+2 armor, +2 movement. It knows the way.",
+  "like": "exoframe",
+  "plus": 2
+ },
+ {
+  "Name": "patchwork",
+  "name": "Everybody’s Quilt",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 14,
+   "save": 1
+  },
+  "note": "+2 armor, +14 hit points, +1 on every save. Eleven people had a hand in it.",
+  "like": "quilted",
+  "plus": 2
+ },
+ {
+  "Name": "chandelier",
+  "name": "Chandelier Coat",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 14
+  },
+  "note": "+2 armor, +14 shield. You can’t sneak in it. You can’t do anything quietly in it.",
+  "like": "mirrorweave",
+  "plus": 2
+ },
+ {
+  "Name": "tidewater",
+  "name": "High Water",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 2,
+   "sp": 6
+  },
+  "note": "+2 armor, +6 shield, +2 on every save.",
+  "like": "saltsuit",
+  "plus": 2
+ },
+ {
+  "Name": "oven",
+  "name": "The Oven Door",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "plus": 2,
+  "x": {
+   "cool": true,
+   "hp": 10
+  },
+  "note": "+2 armor, +10 hit points, and you can’t be set alight."
+ },
+ {
+  "Name": "overalls",
+  "name": "Doris’s Overalls",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "plus": 2,
+  "x": {
+   "kits": 1,
+   "skill": {
+    "engineering": 4
+   }
+  },
+  "note": "+2 armor, one more medkit, +4 Engineering. Her name’s on the pocket."
+ },
+ {
+  "Name": "greatcoat",
+  "name": "Admiral’s Greatcoat",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "plus": 3,
+  "x": {
+   "skill": {
+    "persuasion": 3,
+    "intimidation": 3
+   }
+  },
+  "note": "+3 armor, +3 Persuasion and Intimidation. The admiral’s not using it."
+ },
+ {
+  "Name": "icebreaker",
+  "name": "Hull Plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "plus": 2,
+  "fast": 1,
+  "note": "+2 armor, +1 movement. Off a ship that didn’t need it any more."
+ },
+ {
+  "Name": "weave.1",
+  "name": "Fine weave vest",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "weave.2",
+  "name": "Superior weave vest",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "weave.3",
+  "name": "Masterwork weave vest",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "composite.1",
+  "name": "Fine composite",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "composite.2",
+  "name": "Superior composite",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "composite.3",
+  "name": "Masterwork composite",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "assault.1",
+  "name": "Fine assault plate",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "assault.2",
+  "name": "Superior assault plate",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "assault.3",
+  "name": "Masterwork assault plate",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "siege.1",
+  "name": "Fine siege plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "siege.2",
+  "name": "Superior siege plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "siege.3",
+  "name": "Masterwork siege plate",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "scoutshell.1",
+  "name": "Fine scout shell",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1
+ },
+ {
+  "Name": "scoutshell.2",
+  "name": "Superior scout shell",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2
+ },
+ {
+  "Name": "scoutshell.3",
+  "name": "Masterwork scout shell",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3
+ },
+ {
+  "Name": "voidsuit.1",
+  "name": "Fine vacuum suit",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "voidsuit.2",
+  "name": "Superior vacuum suit",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "voidsuit.3",
+  "name": "Masterwork vacuum suit",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "marineplate.1",
+  "name": "Fine marine plate",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor."
+ },
+ {
+  "Name": "marineplate.2",
+  "name": "Superior marine plate",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor."
+ },
+ {
+  "Name": "marineplate.3",
+  "name": "Masterwork marine plate",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor."
+ },
+ {
+  "Name": "exoframe.1",
+  "name": "Fine exo frame",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1
+ },
+ {
+  "Name": "exoframe.2",
+  "name": "Superior exo frame",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2
+ },
+ {
+  "Name": "exoframe.3",
+  "name": "Masterwork exo frame",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3
+ },
+ {
+  "Name": "quilted.1",
+  "name": "Fine quilted jacket",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5
+  },
+  "note": "+1 armor. +5 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1
+ },
+ {
+  "Name": "quilted.2",
+  "name": "Superior quilted jacket",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5
+  },
+  "note": "+2 armor. +5 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2
+ },
+ {
+  "Name": "quilted.3",
+  "name": "Masterwork quilted jacket",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5
+  },
+  "note": "+3 armor. +5 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3
+ },
+ {
+  "Name": "mirrorweave.1",
+  "name": "Fine mirror weave",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6
+  },
+  "note": "+1 armor. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1
+ },
+ {
+  "Name": "mirrorweave.2",
+  "name": "Superior mirror weave",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6
+  },
+  "note": "+2 armor. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2
+ },
+ {
+  "Name": "mirrorweave.3",
+  "name": "Masterwork mirror weave",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6
+  },
+  "note": "+3 armor. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3
+ },
+ {
+  "Name": "saltsuit.1",
+  "name": "Fine salt suit",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1
+ },
+ {
+  "Name": "saltsuit.2",
+  "name": "Superior salt suit",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2
+ },
+ {
+  "Name": "saltsuit.3",
+  "name": "Masterwork salt suit",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3
+ },
+ {
+  "Name": "weave.1~pad",
+  "name": "Fine weave vest, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "weave.1~lined",
+  "name": "Fine weave vest, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "weave.1~hush",
+  "name": "Fine weave vest, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "weave.1~trim",
+  "name": "Fine weave vest, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "weave.1~proof",
+  "name": "Fine weave vest, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "weave.1~pocket",
+  "name": "Fine weave vest, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "weave.1~stout",
+  "name": "Fine weave vest, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "weave.1~coil",
+  "name": "Fine weave vest, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "weave.1~read",
+  "name": "Fine weave vest, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "weave.2~pad",
+  "name": "Superior weave vest, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "weave.2~lined",
+  "name": "Superior weave vest, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "weave.2~hush",
+  "name": "Superior weave vest, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "weave.2~trim",
+  "name": "Superior weave vest, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "weave.2~proof",
+  "name": "Superior weave vest, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "weave.2~pocket",
+  "name": "Superior weave vest, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "weave.2~stout",
+  "name": "Superior weave vest, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "weave.2~coil",
+  "name": "Superior weave vest, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "weave.2~read",
+  "name": "Superior weave vest, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "weave.3~pad",
+  "name": "Masterwork weave vest, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "weave.3~lined",
+  "name": "Masterwork weave vest, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "weave.3~hush",
+  "name": "Masterwork weave vest, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "weave.3~trim",
+  "name": "Masterwork weave vest, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "weave.3~proof",
+  "name": "Masterwork weave vest, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "weave.3~pocket",
+  "name": "Masterwork weave vest, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "weave.3~stout",
+  "name": "Masterwork weave vest, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "weave.3~coil",
+  "name": "Masterwork weave vest, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "weave.3~read",
+  "name": "Masterwork weave vest, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "like": "weave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "composite.1~pad",
+  "name": "Fine composite, quilted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "composite.1~lined",
+  "name": "Fine composite, lined",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "composite.1~hush",
+  "name": "Fine composite, felted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "composite.1~trim",
+  "name": "Fine composite, taken in",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "composite.1~proof",
+  "name": "Fine composite, fireproofed",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "composite.1~pocket",
+  "name": "Fine composite, with more pockets",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "composite.1~stout",
+  "name": "Fine composite, stitched twice",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "composite.1~coil",
+  "name": "Fine composite, with a coil in it",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "composite.1~read",
+  "name": "Fine composite, read to, nightly",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "composite.2~pad",
+  "name": "Superior composite, quilted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "composite.2~lined",
+  "name": "Superior composite, lined",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "composite.2~hush",
+  "name": "Superior composite, felted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "composite.2~trim",
+  "name": "Superior composite, taken in",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "composite.2~proof",
+  "name": "Superior composite, fireproofed",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "composite.2~pocket",
+  "name": "Superior composite, with more pockets",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "composite.2~stout",
+  "name": "Superior composite, stitched twice",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "composite.2~coil",
+  "name": "Superior composite, with a coil in it",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "composite.2~read",
+  "name": "Superior composite, read to, nightly",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "composite.3~pad",
+  "name": "Masterwork composite, quilted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "composite.3~lined",
+  "name": "Masterwork composite, lined",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "composite.3~hush",
+  "name": "Masterwork composite, felted",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "composite.3~trim",
+  "name": "Masterwork composite, taken in",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "composite.3~proof",
+  "name": "Masterwork composite, fireproofed",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "composite.3~pocket",
+  "name": "Masterwork composite, with more pockets",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "composite.3~stout",
+  "name": "Masterwork composite, stitched twice",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "composite.3~coil",
+  "name": "Masterwork composite, with a coil in it",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "composite.3~read",
+  "name": "Masterwork composite, read to, nightly",
+  "base": 14,
+  "dexMax": 2,
+  "tier": "medium",
+  "like": "composite",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "assault.1~pad",
+  "name": "Fine assault plate, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "assault.1~lined",
+  "name": "Fine assault plate, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "assault.1~hush",
+  "name": "Fine assault plate, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "assault.1~trim",
+  "name": "Fine assault plate, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "assault.1~proof",
+  "name": "Fine assault plate, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "assault.1~pocket",
+  "name": "Fine assault plate, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "assault.1~stout",
+  "name": "Fine assault plate, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "assault.1~read",
+  "name": "Fine assault plate, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "assault.2~pad",
+  "name": "Superior assault plate, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "assault.2~lined",
+  "name": "Superior assault plate, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "assault.2~hush",
+  "name": "Superior assault plate, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "assault.2~trim",
+  "name": "Superior assault plate, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "assault.2~proof",
+  "name": "Superior assault plate, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "assault.2~pocket",
+  "name": "Superior assault plate, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "assault.2~stout",
+  "name": "Superior assault plate, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "assault.2~read",
+  "name": "Superior assault plate, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "assault.3~pad",
+  "name": "Masterwork assault plate, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "assault.3~lined",
+  "name": "Masterwork assault plate, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "assault.3~hush",
+  "name": "Masterwork assault plate, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "assault.3~trim",
+  "name": "Masterwork assault plate, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "assault.3~proof",
+  "name": "Masterwork assault plate, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "assault.3~pocket",
+  "name": "Masterwork assault plate, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "assault.3~stout",
+  "name": "Masterwork assault plate, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "assault.3~read",
+  "name": "Masterwork assault plate, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 13,
+  "loud": true,
+  "like": "assault",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "siege.1~pad",
+  "name": "Fine siege plate, quilted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "siege.1~lined",
+  "name": "Fine siege plate, lined",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "siege.1~hush",
+  "name": "Fine siege plate, felted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "siege.1~trim",
+  "name": "Fine siege plate, taken in",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "siege.1~proof",
+  "name": "Fine siege plate, fireproofed",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "siege.1~pocket",
+  "name": "Fine siege plate, with more pockets",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "siege.1~stout",
+  "name": "Fine siege plate, stitched twice",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "siege.1~read",
+  "name": "Fine siege plate, read to, nightly",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "siege.2~pad",
+  "name": "Superior siege plate, quilted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "siege.2~lined",
+  "name": "Superior siege plate, lined",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "siege.2~hush",
+  "name": "Superior siege plate, felted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "siege.2~trim",
+  "name": "Superior siege plate, taken in",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "siege.2~proof",
+  "name": "Superior siege plate, fireproofed",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "siege.2~pocket",
+  "name": "Superior siege plate, with more pockets",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "siege.2~stout",
+  "name": "Superior siege plate, stitched twice",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "siege.2~read",
+  "name": "Superior siege plate, read to, nightly",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "siege.3~pad",
+  "name": "Masterwork siege plate, quilted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "siege.3~lined",
+  "name": "Masterwork siege plate, lined",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "siege.3~hush",
+  "name": "Masterwork siege plate, felted",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "siege.3~trim",
+  "name": "Masterwork siege plate, taken in",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "siege.3~proof",
+  "name": "Masterwork siege plate, fireproofed",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "siege.3~pocket",
+  "name": "Masterwork siege plate, with more pockets",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "siege.3~stout",
+  "name": "Masterwork siege plate, stitched twice",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "siege.3~read",
+  "name": "Masterwork siege plate, read to, nightly",
+  "base": 17,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "like": "siege",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.1~pad",
+  "name": "Fine scout shell, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +8 hit points.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "scoutshell.1~lined",
+  "name": "Fine scout shell, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +6 shield.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "scoutshell.1~hush",
+  "name": "Fine scout shell, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +3 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.1~trim",
+  "name": "Fine scout shell, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +1 movement.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "scoutshell.1~proof",
+  "name": "Fine scout shell, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. You can’t be set alight.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "scoutshell.1~pocket",
+  "name": "Fine scout shell, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. One more medkit.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "scoutshell.1~stout",
+  "name": "Fine scout shell, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +1 on every save.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "scoutshell.1~coil",
+  "name": "Fine scout shell, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +3 Charge, if you use Charge.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "scoutshell.1~read",
+  "name": "Fine scout shell, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+1 armor. +1 movement, +1 Stealth. +2 to act first, +2 Perception.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.2~pad",
+  "name": "Superior scout shell, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +8 hit points.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "scoutshell.2~lined",
+  "name": "Superior scout shell, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +6 shield.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "scoutshell.2~hush",
+  "name": "Superior scout shell, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +3 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.2~trim",
+  "name": "Superior scout shell, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +1 movement.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "scoutshell.2~proof",
+  "name": "Superior scout shell, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. You can’t be set alight.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "scoutshell.2~pocket",
+  "name": "Superior scout shell, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. One more medkit.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "scoutshell.2~stout",
+  "name": "Superior scout shell, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +1 on every save.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "scoutshell.2~coil",
+  "name": "Superior scout shell, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +3 Charge, if you use Charge.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "scoutshell.2~read",
+  "name": "Superior scout shell, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+2 armor. +1 movement, +1 Stealth. +2 to act first, +2 Perception.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.3~pad",
+  "name": "Masterwork scout shell, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +8 hit points.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "scoutshell.3~lined",
+  "name": "Masterwork scout shell, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +6 shield.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "scoutshell.3~hush",
+  "name": "Masterwork scout shell, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +3 Stealth.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "scoutshell.3~trim",
+  "name": "Masterwork scout shell, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +1 movement.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "scoutshell.3~proof",
+  "name": "Masterwork scout shell, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. You can’t be set alight.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "scoutshell.3~pocket",
+  "name": "Masterwork scout shell, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. One more medkit.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "scoutshell.3~stout",
+  "name": "Masterwork scout shell, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +1 on every save.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "scoutshell.3~coil",
+  "name": "Masterwork scout shell, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +3 Charge, if you use Charge.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "scoutshell.3~read",
+  "name": "Masterwork scout shell, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "fast": 1,
+  "quiet": 1,
+  "note": "+3 armor. +1 movement, +1 Stealth. +2 to act first, +2 Perception.",
+  "like": "scoutshell",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.1~pad",
+  "name": "Fine vacuum suit, quilted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "voidsuit.1~lined",
+  "name": "Fine vacuum suit, lined",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "voidsuit.1~hush",
+  "name": "Fine vacuum suit, felted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.1~trim",
+  "name": "Fine vacuum suit, taken in",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "voidsuit.1~proof",
+  "name": "Fine vacuum suit, fireproofed",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "voidsuit.1~pocket",
+  "name": "Fine vacuum suit, with more pockets",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "voidsuit.1~stout",
+  "name": "Fine vacuum suit, stitched twice",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "voidsuit.1~coil",
+  "name": "Fine vacuum suit, with a coil in it",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "voidsuit.1~read",
+  "name": "Fine vacuum suit, read to, nightly",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.2~pad",
+  "name": "Superior vacuum suit, quilted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "voidsuit.2~lined",
+  "name": "Superior vacuum suit, lined",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "voidsuit.2~hush",
+  "name": "Superior vacuum suit, felted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.2~trim",
+  "name": "Superior vacuum suit, taken in",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "voidsuit.2~proof",
+  "name": "Superior vacuum suit, fireproofed",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "voidsuit.2~pocket",
+  "name": "Superior vacuum suit, with more pockets",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "voidsuit.2~stout",
+  "name": "Superior vacuum suit, stitched twice",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "voidsuit.2~coil",
+  "name": "Superior vacuum suit, with a coil in it",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "voidsuit.2~read",
+  "name": "Superior vacuum suit, read to, nightly",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.3~pad",
+  "name": "Masterwork vacuum suit, quilted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "voidsuit.3~lined",
+  "name": "Masterwork vacuum suit, lined",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "voidsuit.3~hush",
+  "name": "Masterwork vacuum suit, felted",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "voidsuit.3~trim",
+  "name": "Masterwork vacuum suit, taken in",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "voidsuit.3~proof",
+  "name": "Masterwork vacuum suit, fireproofed",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "voidsuit.3~pocket",
+  "name": "Masterwork vacuum suit, with more pockets",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "voidsuit.3~stout",
+  "name": "Masterwork vacuum suit, stitched twice",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "voidsuit.3~coil",
+  "name": "Masterwork vacuum suit, with a coil in it",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Charge, if you use Charge.",
+  "trait": "coil",
+  "x": {
+   "charge": 3
+  }
+ },
+ {
+  "Name": "voidsuit.3~read",
+  "name": "Masterwork vacuum suit, read to, nightly",
+  "base": 13,
+  "dexMax": 4,
+  "tier": "medium",
+  "like": "voidsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "marineplate.1~pad",
+  "name": "Fine marine plate, quilted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "marineplate.1~lined",
+  "name": "Fine marine plate, lined",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "marineplate.1~hush",
+  "name": "Fine marine plate, felted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "marineplate.1~trim",
+  "name": "Fine marine plate, taken in",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "marineplate.1~proof",
+  "name": "Fine marine plate, fireproofed",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "marineplate.1~pocket",
+  "name": "Fine marine plate, with more pockets",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "marineplate.1~stout",
+  "name": "Fine marine plate, stitched twice",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "marineplate.1~read",
+  "name": "Fine marine plate, read to, nightly",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "note": "+1 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "marineplate.2~pad",
+  "name": "Superior marine plate, quilted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "marineplate.2~lined",
+  "name": "Superior marine plate, lined",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "marineplate.2~hush",
+  "name": "Superior marine plate, felted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "marineplate.2~trim",
+  "name": "Superior marine plate, taken in",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "marineplate.2~proof",
+  "name": "Superior marine plate, fireproofed",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "marineplate.2~pocket",
+  "name": "Superior marine plate, with more pockets",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "marineplate.2~stout",
+  "name": "Superior marine plate, stitched twice",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "marineplate.2~read",
+  "name": "Superior marine plate, read to, nightly",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "note": "+2 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "marineplate.3~pad",
+  "name": "Masterwork marine plate, quilted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +8 hit points.",
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "marineplate.3~lined",
+  "name": "Masterwork marine plate, lined",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +6 shield.",
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "marineplate.3~hush",
+  "name": "Masterwork marine plate, felted",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +3 Stealth.",
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "marineplate.3~trim",
+  "name": "Masterwork marine plate, taken in",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 movement.",
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "marineplate.3~proof",
+  "name": "Masterwork marine plate, fireproofed",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. You can’t be set alight.",
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "marineplate.3~pocket",
+  "name": "Masterwork marine plate, with more pockets",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. One more medkit.",
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "marineplate.3~stout",
+  "name": "Masterwork marine plate, stitched twice",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +1 on every save.",
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "marineplate.3~read",
+  "name": "Masterwork marine plate, read to, nightly",
+  "base": 15,
+  "dexMax": 1,
+  "tier": "heavy",
+  "str": 13,
+  "like": "marineplate",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "note": "+3 armor. +2 to act first, +2 Perception.",
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "exoframe.1~pad",
+  "name": "Fine exo frame, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +8 hit points.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "exoframe.1~lined",
+  "name": "Fine exo frame, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +6 shield.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "exoframe.1~hush",
+  "name": "Fine exo frame, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +3 Stealth.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "exoframe.1~trim",
+  "name": "Fine exo frame, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +1 movement.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "exoframe.1~proof",
+  "name": "Fine exo frame, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. You can’t be set alight.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "exoframe.1~pocket",
+  "name": "Fine exo frame, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. One more medkit.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "exoframe.1~stout",
+  "name": "Fine exo frame, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +1 on every save.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "exoframe.1~read",
+  "name": "Fine exo frame, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+1 armor. +1 movement. It does some of the walking. +2 to act first, +2 Perception.",
+  "like": "exoframe",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "exoframe.2~pad",
+  "name": "Superior exo frame, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +8 hit points.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "exoframe.2~lined",
+  "name": "Superior exo frame, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +6 shield.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "exoframe.2~hush",
+  "name": "Superior exo frame, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +3 Stealth.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "exoframe.2~trim",
+  "name": "Superior exo frame, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +1 movement.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "exoframe.2~proof",
+  "name": "Superior exo frame, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. You can’t be set alight.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "exoframe.2~pocket",
+  "name": "Superior exo frame, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. One more medkit.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "exoframe.2~stout",
+  "name": "Superior exo frame, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +1 on every save.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "exoframe.2~read",
+  "name": "Superior exo frame, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+2 armor. +1 movement. It does some of the walking. +2 to act first, +2 Perception.",
+  "like": "exoframe",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "exoframe.3~pad",
+  "name": "Masterwork exo frame, quilted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +8 hit points.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pad",
+  "x": {
+   "hp": 8
+  }
+ },
+ {
+  "Name": "exoframe.3~lined",
+  "name": "Masterwork exo frame, lined",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +6 shield.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "lined",
+  "x": {
+   "sp": 6
+  }
+ },
+ {
+  "Name": "exoframe.3~hush",
+  "name": "Masterwork exo frame, felted",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +3 Stealth.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "hush",
+  "x": {
+   "skill": {
+    "stealth": 3
+   }
+  }
+ },
+ {
+  "Name": "exoframe.3~trim",
+  "name": "Masterwork exo frame, taken in",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +1 movement.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "trim",
+  "x": {
+   "speed": 1
+  }
+ },
+ {
+  "Name": "exoframe.3~proof",
+  "name": "Masterwork exo frame, fireproofed",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. You can’t be set alight.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "proof",
+  "x": {
+   "cool": true
+  }
+ },
+ {
+  "Name": "exoframe.3~pocket",
+  "name": "Masterwork exo frame, with more pockets",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. One more medkit.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pocket",
+  "x": {
+   "kits": 1
+  }
+ },
+ {
+  "Name": "exoframe.3~stout",
+  "name": "Masterwork exo frame, stitched twice",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +1 on every save.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "stout",
+  "x": {
+   "save": 1
+  }
+ },
+ {
+  "Name": "exoframe.3~read",
+  "name": "Masterwork exo frame, read to, nightly",
+  "base": 16,
+  "dexMax": 0,
+  "tier": "heavy",
+  "str": 15,
+  "loud": true,
+  "fast": 1,
+  "note": "+3 armor. +1 movement. It does some of the walking. +2 to act first, +2 Perception.",
+  "like": "exoframe",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "read",
+  "x": {
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  }
+ },
+ {
+  "Name": "quilted.1~pad",
+  "name": "Fine quilted jacket, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 13
+  },
+  "note": "+1 armor. +5 hit points. +8 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pad"
+ },
+ {
+  "Name": "quilted.1~lined",
+  "name": "Fine quilted jacket, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "sp": 6
+  },
+  "note": "+1 armor. +5 hit points. +6 shield.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "lined"
+ },
+ {
+  "Name": "quilted.1~hush",
+  "name": "Fine quilted jacket, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+1 armor. +5 hit points. +3 Stealth.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "hush"
+ },
+ {
+  "Name": "quilted.1~trim",
+  "name": "Fine quilted jacket, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "speed": 1
+  },
+  "note": "+1 armor. +5 hit points. +1 movement.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "trim"
+ },
+ {
+  "Name": "quilted.1~proof",
+  "name": "Fine quilted jacket, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "cool": true
+  },
+  "note": "+1 armor. +5 hit points. You can’t be set alight.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "proof"
+ },
+ {
+  "Name": "quilted.1~pocket",
+  "name": "Fine quilted jacket, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "kits": 1
+  },
+  "note": "+1 armor. +5 hit points. One more medkit.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pocket"
+ },
+ {
+  "Name": "quilted.1~stout",
+  "name": "Fine quilted jacket, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "save": 1
+  },
+  "note": "+1 armor. +5 hit points. +1 on every save.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "stout"
+ },
+ {
+  "Name": "quilted.1~coil",
+  "name": "Fine quilted jacket, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "charge": 3
+  },
+  "note": "+1 armor. +5 hit points. +3 Charge, if you use Charge.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "coil"
+ },
+ {
+  "Name": "quilted.1~read",
+  "name": "Fine quilted jacket, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+1 armor. +5 hit points. +2 to act first, +2 Perception.",
+  "like": "quilted",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "read"
+ },
+ {
+  "Name": "quilted.2~pad",
+  "name": "Superior quilted jacket, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 13
+  },
+  "note": "+2 armor. +5 hit points. +8 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pad"
+ },
+ {
+  "Name": "quilted.2~lined",
+  "name": "Superior quilted jacket, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "sp": 6
+  },
+  "note": "+2 armor. +5 hit points. +6 shield.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "lined"
+ },
+ {
+  "Name": "quilted.2~hush",
+  "name": "Superior quilted jacket, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+2 armor. +5 hit points. +3 Stealth.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "hush"
+ },
+ {
+  "Name": "quilted.2~trim",
+  "name": "Superior quilted jacket, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "speed": 1
+  },
+  "note": "+2 armor. +5 hit points. +1 movement.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "trim"
+ },
+ {
+  "Name": "quilted.2~proof",
+  "name": "Superior quilted jacket, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "cool": true
+  },
+  "note": "+2 armor. +5 hit points. You can’t be set alight.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "proof"
+ },
+ {
+  "Name": "quilted.2~pocket",
+  "name": "Superior quilted jacket, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "kits": 1
+  },
+  "note": "+2 armor. +5 hit points. One more medkit.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pocket"
+ },
+ {
+  "Name": "quilted.2~stout",
+  "name": "Superior quilted jacket, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "save": 1
+  },
+  "note": "+2 armor. +5 hit points. +1 on every save.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "stout"
+ },
+ {
+  "Name": "quilted.2~coil",
+  "name": "Superior quilted jacket, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "charge": 3
+  },
+  "note": "+2 armor. +5 hit points. +3 Charge, if you use Charge.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "coil"
+ },
+ {
+  "Name": "quilted.2~read",
+  "name": "Superior quilted jacket, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+2 armor. +5 hit points. +2 to act first, +2 Perception.",
+  "like": "quilted",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "read"
+ },
+ {
+  "Name": "quilted.3~pad",
+  "name": "Masterwork quilted jacket, quilted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 13
+  },
+  "note": "+3 armor. +5 hit points. +8 hit points.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pad"
+ },
+ {
+  "Name": "quilted.3~lined",
+  "name": "Masterwork quilted jacket, lined",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "sp": 6
+  },
+  "note": "+3 armor. +5 hit points. +6 shield.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "lined"
+ },
+ {
+  "Name": "quilted.3~hush",
+  "name": "Masterwork quilted jacket, felted",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+3 armor. +5 hit points. +3 Stealth.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "hush"
+ },
+ {
+  "Name": "quilted.3~trim",
+  "name": "Masterwork quilted jacket, taken in",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "speed": 1
+  },
+  "note": "+3 armor. +5 hit points. +1 movement.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "trim"
+ },
+ {
+  "Name": "quilted.3~proof",
+  "name": "Masterwork quilted jacket, fireproofed",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "cool": true
+  },
+  "note": "+3 armor. +5 hit points. You can’t be set alight.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "proof"
+ },
+ {
+  "Name": "quilted.3~pocket",
+  "name": "Masterwork quilted jacket, with more pockets",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "kits": 1
+  },
+  "note": "+3 armor. +5 hit points. One more medkit.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pocket"
+ },
+ {
+  "Name": "quilted.3~stout",
+  "name": "Masterwork quilted jacket, stitched twice",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "save": 1
+  },
+  "note": "+3 armor. +5 hit points. +1 on every save.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "stout"
+ },
+ {
+  "Name": "quilted.3~coil",
+  "name": "Masterwork quilted jacket, with a coil in it",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "charge": 3
+  },
+  "note": "+3 armor. +5 hit points. +3 Charge, if you use Charge.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "coil"
+ },
+ {
+  "Name": "quilted.3~read",
+  "name": "Masterwork quilted jacket, read to, nightly",
+  "base": 12,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "hp": 5,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+3 armor. +5 hit points. +2 to act first, +2 Perception.",
+  "like": "quilted",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "read"
+ },
+ {
+  "Name": "mirrorweave.1~pad",
+  "name": "Fine mirror weave, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "hp": 8
+  },
+  "note": "+1 armor. +6 shield. +8 hit points.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pad"
+ },
+ {
+  "Name": "mirrorweave.1~lined",
+  "name": "Fine mirror weave, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 12
+  },
+  "note": "+1 armor. +6 shield. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "lined"
+ },
+ {
+  "Name": "mirrorweave.1~hush",
+  "name": "Fine mirror weave, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+1 armor. +6 shield. +3 Stealth.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "hush"
+ },
+ {
+  "Name": "mirrorweave.1~trim",
+  "name": "Fine mirror weave, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "speed": 1
+  },
+  "note": "+1 armor. +6 shield. +1 movement.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "trim"
+ },
+ {
+  "Name": "mirrorweave.1~proof",
+  "name": "Fine mirror weave, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "cool": true
+  },
+  "note": "+1 armor. +6 shield. You can’t be set alight.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "proof"
+ },
+ {
+  "Name": "mirrorweave.1~pocket",
+  "name": "Fine mirror weave, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "kits": 1
+  },
+  "note": "+1 armor. +6 shield. One more medkit.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pocket"
+ },
+ {
+  "Name": "mirrorweave.1~stout",
+  "name": "Fine mirror weave, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "save": 1
+  },
+  "note": "+1 armor. +6 shield. +1 on every save.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "stout"
+ },
+ {
+  "Name": "mirrorweave.1~coil",
+  "name": "Fine mirror weave, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "charge": 3
+  },
+  "note": "+1 armor. +6 shield. +3 Charge, if you use Charge.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "coil"
+ },
+ {
+  "Name": "mirrorweave.1~read",
+  "name": "Fine mirror weave, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+1 armor. +6 shield. +2 to act first, +2 Perception.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "read"
+ },
+ {
+  "Name": "mirrorweave.2~pad",
+  "name": "Superior mirror weave, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "hp": 8
+  },
+  "note": "+2 armor. +6 shield. +8 hit points.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pad"
+ },
+ {
+  "Name": "mirrorweave.2~lined",
+  "name": "Superior mirror weave, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 12
+  },
+  "note": "+2 armor. +6 shield. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "lined"
+ },
+ {
+  "Name": "mirrorweave.2~hush",
+  "name": "Superior mirror weave, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+2 armor. +6 shield. +3 Stealth.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "hush"
+ },
+ {
+  "Name": "mirrorweave.2~trim",
+  "name": "Superior mirror weave, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "speed": 1
+  },
+  "note": "+2 armor. +6 shield. +1 movement.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "trim"
+ },
+ {
+  "Name": "mirrorweave.2~proof",
+  "name": "Superior mirror weave, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "cool": true
+  },
+  "note": "+2 armor. +6 shield. You can’t be set alight.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "proof"
+ },
+ {
+  "Name": "mirrorweave.2~pocket",
+  "name": "Superior mirror weave, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "kits": 1
+  },
+  "note": "+2 armor. +6 shield. One more medkit.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pocket"
+ },
+ {
+  "Name": "mirrorweave.2~stout",
+  "name": "Superior mirror weave, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "save": 1
+  },
+  "note": "+2 armor. +6 shield. +1 on every save.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "stout"
+ },
+ {
+  "Name": "mirrorweave.2~coil",
+  "name": "Superior mirror weave, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "charge": 3
+  },
+  "note": "+2 armor. +6 shield. +3 Charge, if you use Charge.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "coil"
+ },
+ {
+  "Name": "mirrorweave.2~read",
+  "name": "Superior mirror weave, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+2 armor. +6 shield. +2 to act first, +2 Perception.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "read"
+ },
+ {
+  "Name": "mirrorweave.3~pad",
+  "name": "Masterwork mirror weave, quilted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "hp": 8
+  },
+  "note": "+3 armor. +6 shield. +8 hit points.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pad"
+ },
+ {
+  "Name": "mirrorweave.3~lined",
+  "name": "Masterwork mirror weave, lined",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 12
+  },
+  "note": "+3 armor. +6 shield. +6 shield.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "lined"
+ },
+ {
+  "Name": "mirrorweave.3~hush",
+  "name": "Masterwork mirror weave, felted",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+3 armor. +6 shield. +3 Stealth.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "hush"
+ },
+ {
+  "Name": "mirrorweave.3~trim",
+  "name": "Masterwork mirror weave, taken in",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "speed": 1
+  },
+  "note": "+3 armor. +6 shield. +1 movement.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "trim"
+ },
+ {
+  "Name": "mirrorweave.3~proof",
+  "name": "Masterwork mirror weave, fireproofed",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "cool": true
+  },
+  "note": "+3 armor. +6 shield. You can’t be set alight.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "proof"
+ },
+ {
+  "Name": "mirrorweave.3~pocket",
+  "name": "Masterwork mirror weave, with more pockets",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "kits": 1
+  },
+  "note": "+3 armor. +6 shield. One more medkit.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pocket"
+ },
+ {
+  "Name": "mirrorweave.3~stout",
+  "name": "Masterwork mirror weave, stitched twice",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "save": 1
+  },
+  "note": "+3 armor. +6 shield. +1 on every save.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "stout"
+ },
+ {
+  "Name": "mirrorweave.3~coil",
+  "name": "Masterwork mirror weave, with a coil in it",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "charge": 3
+  },
+  "note": "+3 armor. +6 shield. +3 Charge, if you use Charge.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "coil"
+ },
+ {
+  "Name": "mirrorweave.3~read",
+  "name": "Masterwork mirror weave, read to, nightly",
+  "base": 11,
+  "dexMax": 9,
+  "tier": "light",
+  "x": {
+   "sp": 6,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+3 armor. +6 shield. +2 to act first, +2 Perception.",
+  "like": "mirrorweave",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "read"
+ },
+ {
+  "Name": "saltsuit.1~pad",
+  "name": "Fine salt suit, quilted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "hp": 8
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +8 hit points.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pad"
+ },
+ {
+  "Name": "saltsuit.1~lined",
+  "name": "Fine salt suit, lined",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "sp": 6
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +6 shield.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "lined"
+ },
+ {
+  "Name": "saltsuit.1~hush",
+  "name": "Fine salt suit, felted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +3 Stealth.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "hush"
+ },
+ {
+  "Name": "saltsuit.1~trim",
+  "name": "Fine salt suit, taken in",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "speed": 1
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +1 movement.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "trim"
+ },
+ {
+  "Name": "saltsuit.1~proof",
+  "name": "Fine salt suit, fireproofed",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "cool": true
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. You can’t be set alight.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "proof"
+ },
+ {
+  "Name": "saltsuit.1~pocket",
+  "name": "Fine salt suit, with more pockets",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "kits": 1
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. One more medkit.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "pocket"
+ },
+ {
+  "Name": "saltsuit.1~stout",
+  "name": "Fine salt suit, stitched twice",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 2
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +1 on every save.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "stout"
+ },
+ {
+  "Name": "saltsuit.1~coil",
+  "name": "Fine salt suit, with a coil in it",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "charge": 3
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +3 Charge, if you use Charge.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "coil"
+ },
+ {
+  "Name": "saltsuit.1~read",
+  "name": "Fine salt suit, read to, nightly",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+1 armor. +1 on every save. Made for people who work beside the sea. +2 to act first, +2 Perception.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 1,
+  "plus": 1,
+  "trait": "read"
+ },
+ {
+  "Name": "saltsuit.2~pad",
+  "name": "Superior salt suit, quilted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "hp": 8
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +8 hit points.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pad"
+ },
+ {
+  "Name": "saltsuit.2~lined",
+  "name": "Superior salt suit, lined",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "sp": 6
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +6 shield.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "lined"
+ },
+ {
+  "Name": "saltsuit.2~hush",
+  "name": "Superior salt suit, felted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +3 Stealth.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "hush"
+ },
+ {
+  "Name": "saltsuit.2~trim",
+  "name": "Superior salt suit, taken in",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "speed": 1
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +1 movement.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "trim"
+ },
+ {
+  "Name": "saltsuit.2~proof",
+  "name": "Superior salt suit, fireproofed",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "cool": true
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. You can’t be set alight.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "proof"
+ },
+ {
+  "Name": "saltsuit.2~pocket",
+  "name": "Superior salt suit, with more pockets",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "kits": 1
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. One more medkit.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "pocket"
+ },
+ {
+  "Name": "saltsuit.2~stout",
+  "name": "Superior salt suit, stitched twice",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 2
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +1 on every save.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "stout"
+ },
+ {
+  "Name": "saltsuit.2~coil",
+  "name": "Superior salt suit, with a coil in it",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "charge": 3
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +3 Charge, if you use Charge.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "coil"
+ },
+ {
+  "Name": "saltsuit.2~read",
+  "name": "Superior salt suit, read to, nightly",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+2 armor. +1 on every save. Made for people who work beside the sea. +2 to act first, +2 Perception.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 2,
+  "plus": 2,
+  "trait": "read"
+ },
+ {
+  "Name": "saltsuit.3~pad",
+  "name": "Masterwork salt suit, quilted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "hp": 8
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +8 hit points.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pad"
+ },
+ {
+  "Name": "saltsuit.3~lined",
+  "name": "Masterwork salt suit, lined",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "sp": 6
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +6 shield.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "lined"
+ },
+ {
+  "Name": "saltsuit.3~hush",
+  "name": "Masterwork salt suit, felted",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "skill": {
+    "stealth": 3
+   }
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +3 Stealth.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "hush"
+ },
+ {
+  "Name": "saltsuit.3~trim",
+  "name": "Masterwork salt suit, taken in",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "speed": 1
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +1 movement.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "trim"
+ },
+ {
+  "Name": "saltsuit.3~proof",
+  "name": "Masterwork salt suit, fireproofed",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "cool": true
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. You can’t be set alight.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "proof"
+ },
+ {
+  "Name": "saltsuit.3~pocket",
+  "name": "Masterwork salt suit, with more pockets",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "kits": 1
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. One more medkit.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "pocket"
+ },
+ {
+  "Name": "saltsuit.3~stout",
+  "name": "Masterwork salt suit, stitched twice",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 2
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +1 on every save.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "stout"
+ },
+ {
+  "Name": "saltsuit.3~coil",
+  "name": "Masterwork salt suit, with a coil in it",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "charge": 3
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +3 Charge, if you use Charge.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "coil"
+ },
+ {
+  "Name": "saltsuit.3~read",
+  "name": "Masterwork salt suit, read to, nightly",
+  "base": 13,
+  "dexMax": 2,
+  "tier": "medium",
+  "x": {
+   "save": 1,
+   "first": 2,
+   "skill": {
+    "perception": 2
+   }
+  },
+  "note": "+3 armor. +1 on every save. Made for people who work beside the sea. +2 to act first, +2 Perception.",
+  "like": "saltsuit",
+  "common": true,
+  "q": 3,
+  "plus": 3,
+  "trait": "read"
+ }
+]

@@ -1,0 +1,290 @@
+[
+ {
+  "0": "sight",
+  "1": "Red-dot sight",
+  "2": "+1 to hit with guns",
+  "3": "+2 to hit with guns",
+  "4": 180,
+  "Name": "dot"
+ },
+ {
+  "0": "sight",
+  "1": "Long glass",
+  "2": "Guns reach half as far again",
+  "3": "Guns reach twice as far, and +1 to hit with guns",
+  "4": 160,
+  "Name": "glass"
+ },
+ {
+  "0": "sight",
+  "1": "Heat sight",
+  "2": "Low cover doesn’t help them",
+  "3": "Low cover doesn’t help them, and +1 to hit with guns",
+  "4": 210,
+  "Name": "heat"
+ },
+ {
+  "0": "sight",
+  "1": "Surveyor’s lens",
+  "2": "Gun criticals on one number lower",
+  "3": "Gun criticals on two numbers lower",
+  "4": 280,
+  "Name": "keen"
+ },
+ {
+  "0": "sight",
+  "1": "Ranging sight",
+  "2": "No trouble at the far end of your range",
+  "3": "No trouble at the far end of your range, and +1 to hit with guns",
+  "4": 150,
+  "Name": "range"
+ },
+ {
+  "0": "sight",
+  "1": "Breath sight",
+  "2": "+2 to hit with guns if you haven’t moved this turn",
+  "3": "+4 to hit with guns if you haven’t moved this turn",
+  "4": 200,
+  "Name": "calm"
+ },
+ {
+  "0": "sight",
+  "1": "Marker lamp",
+  "2": "Your guns light up whoever they hit: +2 to hit them for two turns",
+  "3": "Your guns light up whoever they hit, and +1 to hit with guns",
+  "4": 230,
+  "Name": "marker"
+ },
+ {
+  "0": "barrel",
+  "1": "Cold barrel",
+  "2": "Whoever your guns hit has 2 less movement next turn",
+  "3": "Whoever your guns hit has 4 less movement next turn",
+  "4": 180,
+  "Name": "cold"
+ },
+ {
+  "0": "barrel",
+  "1": "Hot barrel",
+  "2": "Gun criticals set people alight",
+  "3": "Every hit from your guns sets people alight",
+  "4": 260,
+  "Name": "hotb"
+ },
+ {
+  "0": "barrel",
+  "1": "Splitter",
+  "2": "Somebody beside your target takes half as much, once a turn",
+  "3": "Somebody beside your target takes half as much, every time",
+  "4": 320,
+  "Name": "split"
+ },
+ {
+  "0": "grip",
+  "1": "Recoil pad",
+  "2": "Heavy guns don’t mind if you’ve moved",
+  "3": "Heavy guns don’t mind if you’ve moved, and +2 gun damage",
+  "4": 160,
+  "Name": "recoil"
+ },
+ {
+  "0": "grip",
+  "1": "Cell grip",
+  "2": "+3 Charge. +4 shield instead, if you don’t use Charge",
+  "3": "+7 Charge. +10 shield instead, if you don’t use Charge",
+  "4": 200,
+  "Name": "cellgrip"
+ },
+ {
+  "0": "grip",
+  "1": "Lucky ribbon",
+  "2": "+1 on every save",
+  "3": "+2 on every save",
+  "4": 210,
+  "Name": "lucky"
+ },
+ {
+  "0": "edge",
+  "1": "Barbs",
+  "2": "Your blade leaves a cut: 3 damage at the start of its next two turns",
+  "3": "Your blade leaves a cut: 7 damage at the start of its next two turns",
+  "4": 190,
+  "Name": "barbed"
+ },
+ {
+  "0": "edge",
+  "1": "A heavy flat",
+  "2": "Your blade knocks its target back a tile",
+  "3": "Your blade knocks its target back two tiles",
+  "4": 170,
+  "Name": "flat"
+ },
+ {
+  "0": "edge",
+  "1": "Pilot light",
+  "2": "Blade criticals set people alight",
+  "3": "Every hit with your blade sets people alight",
+  "4": 230,
+  "Name": "pilot"
+ },
+ {
+  "0": "edge",
+  "1": "Thirsty edge",
+  "2": "You get 2 hit points back each time your blade hits",
+  "3": "You get 5 hit points back each time your blade hits",
+  "4": 260,
+  "Name": "leech"
+ },
+ {
+  "0": "edge",
+  "1": "Etched edge",
+  "2": "Each hit with your blade takes 1 off its armor, up to 4",
+  "3": "Each hit with your blade takes 1 off its armor, up to 4, and +2 blade damage",
+  "4": 280,
+  "Name": "acid"
+ },
+ {
+  "0": "barrel",
+  "1": "Long barrel",
+  "2": "+2 gun damage",
+  "3": "+4 gun damage",
+  "4": 220,
+  "Name": "long"
+ },
+ {
+  "0": "barrel",
+  "1": "Ion choke",
+  "2": "+4 gun damage to shields and machines",
+  "3": "+9 gun damage to shields and machines",
+  "4": 200,
+  "Name": "ion"
+ },
+ {
+  "0": "barrel",
+  "1": "Baffled barrel",
+  "2": "+2 Stealth",
+  "3": "+4 Stealth, and start fights hidden",
+  "4": 170,
+  "Name": "hush"
+ },
+ {
+  "0": "barrel",
+  "1": "Kicker",
+  "2": "Guns knock their target back a tile",
+  "3": "Guns knock their target back two tiles",
+  "4": 240,
+  "Name": "kick"
+ },
+ {
+  "0": "grip",
+  "1": "Close grip",
+  "2": "No trouble shooting somebody beside you",
+  "3": "No trouble shooting somebody beside you, and +1 armor",
+  "4": 150,
+  "Name": "steady"
+ },
+ {
+  "0": "grip",
+  "1": "Drum magazine",
+  "2": "You can Suppress with your gun",
+  "3": "You can Suppress with your gun, over 5×5",
+  "4": 230,
+  "Name": "drum"
+ },
+ {
+  "0": "grip",
+  "1": "Quick sling",
+  "2": "+3 to act first",
+  "3": "+6 to act first, and +1 movement",
+  "4": 140,
+  "Name": "sling"
+ },
+ {
+  "0": "edge",
+  "1": "Weighted hilt",
+  "2": "+2 blade damage",
+  "3": "+4 blade damage",
+  "4": 180,
+  "Name": "weight"
+ },
+ {
+  "0": "edge",
+  "1": "Whetstone, and patience",
+  "2": "Blade criticals on one number lower",
+  "3": "Blade criticals on two numbers lower",
+  "4": 240,
+  "Name": "hone"
+ },
+ {
+  "0": "edge",
+  "1": "Live edge",
+  "2": "+4 blade damage to shields and machines",
+  "3": "+9 blade damage to shields and machines",
+  "4": 200,
+  "Name": "live"
+ },
+ {
+  "0": "lining",
+  "1": "Plate lining",
+  "2": "+1 armor",
+  "3": "+2 armor",
+  "4": 260,
+  "Name": "plate"
+ },
+ {
+  "0": "lining",
+  "1": "Spare shield cell",
+  "2": "+5 shield",
+  "3": "+12 shield",
+  "4": 240,
+  "Name": "cell"
+ },
+ {
+  "0": "lining",
+  "1": "Padding",
+  "2": "+1 hit point a level",
+  "3": "+2 hit points a level",
+  "4": 220,
+  "Name": "pad"
+ },
+ {
+  "0": "lining",
+  "1": "Woven lining",
+  "2": "+1 on every save",
+  "3": "+2 on every save",
+  "4": 230,
+  "Name": "woven"
+ },
+ {
+  "0": "lining",
+  "1": "Felt lining",
+  "2": "+3 Stealth",
+  "3": "+5 Stealth, and +3 to act first",
+  "4": 170,
+  "Name": "felt"
+ },
+ {
+  "0": "lining",
+  "1": "Oven lining",
+  "2": "You can’t be set alight, and +6 hit points",
+  "3": "You can’t be set alight, and +16 hit points",
+  "4": 190,
+  "Name": "fireproof"
+ },
+ {
+  "0": "lining",
+  "1": "Sprung soles",
+  "2": "+1 movement",
+  "3": "+2 movement",
+  "4": 250,
+  "Name": "spring"
+ },
+ {
+  "0": "lining",
+  "1": "Medic’s mesh",
+  "2": "One more medkit",
+  "3": "Two more medkits",
+  "4": 160,
+  "Name": "mesh"
+ }
+]

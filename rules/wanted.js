@@ -4,7 +4,7 @@ import {tell,choose} from './kit.js';import {battle} from './tern2.js';
 import {L} from './extra1.js';import {O2} from './extra2.js';import {T} from './tern.js';import {B} from './rest.js';import {S3} from './ring.js';import {C} from './chicago.js';
 import {fitted} from './aboard.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x),lv=($,a)=>a+Math.round($.S.level*.55);
-for(const w of[L,O2,T,B,S3,C])w.cast({fairw:['Colonel Augusta Fairweather, retired','edda'],olwen:['Big Olwen','raider-f'],quell:['Professor Quell, who’s in','x-quell'],hogg:['Captain Merrily Hogg','landfall-f'],pym:['Under-Secretary Pym','inspector'],ninth2:['The Ninth Postman','x-ninth2'],bag:['A mailbag, on a nail',null]});
+for(const w of[L,O2,T,B,S3,C])w.cast({fairw:['Colonel Augusta Fairweather, retired','edda'],olwen:['Big Olwen','raider-f'],quell:['Professor Quell, who’s in','n-quell'],hogg:['Captain Merrily Hogg','landfall-f'],pym:['Under-Secretary Pym','inspector'],ninth2:['The Ninth Postman','n-ninth2'],bag:['A mailbag, on a nail',null]});
 const after=($,n)=>tell($,n===1&&`You cross it off. There are five left.`,n>1&&n<6&&`You cross ${['','','that','that','that','that'][n]} one off. ${['','','Four','Three','Two','One'][n]} left.`);
 const count=$=>['wl-1','wl-2','wl-3','wl-4','wl-5'].filter(k=>f($,k)).length+1;
 const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.

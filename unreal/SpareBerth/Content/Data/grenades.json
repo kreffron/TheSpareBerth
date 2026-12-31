@@ -1,0 +1,120 @@
+[
+ {
+  "Name": "frag",
+  "name": "Blast charge",
+  "type": "thermal",
+  "save": "dex",
+  "radius": 1,
+  "range": 8,
+  "knock": true,
+  "note": "Thermal damage, and throws people a tile"
+ },
+ {
+  "Name": "cryo",
+  "name": "Cold charge",
+  "type": "force",
+  "save": "con",
+  "radius": 1,
+  "range": 8,
+  "half": true,
+  "pin": true,
+  "note": "Half damage, and freezes them in place"
+ },
+ {
+  "Name": "flash",
+  "name": "Flash charge",
+  "type": "force",
+  "save": "con",
+  "radius": 2,
+  "range": 8,
+  "none": true,
+  "daze": true,
+  "note": "No damage. Everybody caught in it has trouble hitting anything for two turns"
+ },
+ {
+  "Name": "fire",
+  "name": "Burner charge",
+  "type": "thermal",
+  "save": "dex",
+  "radius": 1,
+  "range": 8,
+  "half": true,
+  "burn": true,
+  "note": "Half damage, and sets them alight"
+ },
+ {
+  "Name": "pull",
+  "name": "Rift charge",
+  "type": "force",
+  "save": "str",
+  "radius": 2,
+  "range": 8,
+  "half": true,
+  "pull": true,
+  "note": "Half damage, and drags everybody into the middle"
+ },
+ {
+  "Name": "breach",
+  "name": "Breaching charge",
+  "type": "thermal",
+  "save": "dex",
+  "radius": 1,
+  "range": 4,
+  "heavy": true,
+  "knock": true,
+  "note": "Twice the dice of a blast charge. You can’t throw it far"
+ },
+ {
+  "Name": "dust",
+  "name": "Dust charge",
+  "type": "force",
+  "save": "con",
+  "radius": 2,
+  "range": 10,
+  "none": true,
+  "lit": true,
+  "note": "No damage. Lights up everybody it lands on: +2 to hit them for three turns, and they can’t hide"
+ },
+ {
+  "Name": "haze",
+  "name": "Smoke canister",
+  "type": "force",
+  "save": "con",
+  "radius": 2,
+  "range": 8,
+  "none": true,
+  "haze": true,
+  "note": "No damage. Everybody on your side who’s standing in it is hidden"
+ },
+ {
+  "Name": "jacks",
+  "name": "Bag of jacks",
+  "type": "kinetic",
+  "save": "dex",
+  "radius": 1,
+  "range": 8,
+  "none": true,
+  "jacks": true,
+  "note": "Small mines, on up to four free tiles: 2d6 to whoever treads on one"
+ },
+ {
+  "Name": "stick",
+  "name": "Paste charge",
+  "type": "force",
+  "save": "str",
+  "radius": 2,
+  "range": 8,
+  "none": true,
+  "pin": true,
+  "note": "No damage. Glues everybody it lands on to the spot"
+ },
+ {
+  "Name": "spike",
+  "name": "Spike charge",
+  "type": "shock",
+  "save": "dex",
+  "radius": 2,
+  "range": 8,
+  "note": "Shock. Strips shields and breaks machines"
+ }
+]

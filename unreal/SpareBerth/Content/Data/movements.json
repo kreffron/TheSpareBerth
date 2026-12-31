@@ -1,0 +1,1215 @@
+[
+ {
+  "Name": "idle",
+  "seconds": 6.1,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "ready",
+  "seconds": 1.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "run",
+  "seconds": 0.933,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "walk",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "aim",
+  "seconds": 0.167,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "shoot",
+  "seconds": 0.633,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "swordIdle",
+  "seconds": 1.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "slash",
+  "seconds": 1.533,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "punch",
+  "seconds": 1,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "hit",
+  "seconds": 0.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "die",
+  "seconds": 2.4,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "castIn",
+  "seconds": 0.533,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "cast",
+  "seconds": 0.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "castOut",
+  "seconds": 0.433,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "crouch",
+  "seconds": 2.933,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "use",
+  "seconds": 2,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "getup",
+  "seconds": 1.533,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "throw",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "heavy",
+  "seconds": 0.433,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "talk",
+  "seconds": 2.933,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "yes",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "dance",
+  "seconds": 1,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sit",
+  "seconds": 1.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sitTalk",
+  "seconds": 2.933,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "fix",
+  "seconds": 5.2,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "pickup",
+  "seconds": 0.833,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "reload",
+  "seconds": 1.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "roll",
+  "seconds": 1.467,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sprint",
+  "seconds": 0.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sneak",
+  "seconds": 2,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "push",
+  "seconds": 2.667,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "air",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "land",
+  "seconds": 1.267,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "punch2",
+  "seconds": 0.867,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "hitHead",
+  "seconds": 0.433,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "knock",
+  "seconds": 0.833,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "fold",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "lantern",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "rail",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "phone",
+  "seconds": 2.933,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "no",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "guard",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "block",
+  "seconds": 1.233,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "dash",
+  "seconds": 1.567,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "slashB",
+  "seconds": 0.533,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "eat",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "mine",
+  "seconds": 0.967,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "stalk",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "claw",
+  "seconds": 1.8,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "harvest",
+  "seconds": 2.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "plant",
+  "seconds": 2.767,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "water",
+  "seconds": 3.8,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "carry",
+  "seconds": 2,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "stroll",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "swim",
+  "seconds": 1.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "float",
+  "seconds": 3.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "table",
+  "seconds": 11.3,
+  "source": "Chair_Sit_Idle_F",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 11.3
+ },
+ {
+  "Name": "heft",
+  "seconds": 2.05,
+  "source": "Carry_Heavy_Object_Walk",
+  "set": "moves1",
+  "from": 1.55,
+  "to": 3.6
+ },
+ {
+  "Name": "kneel",
+  "seconds": 3.2,
+  "source": "Kneel_on_One_Knee_and_Stand",
+  "set": "moves1",
+  "to": 0.35
+ },
+ {
+  "Name": "kneelup",
+  "seconds": 1.75,
+  "source": "Kneel_on_One_Knee_and_Stand",
+  "set": "moves1",
+  "from": 0.35,
+  "to": 2.1
+ },
+ {
+  "Name": "low",
+  "seconds": 4,
+  "source": "mage_soell_cast_2",
+  "set": "moves1",
+  "from": 1.42,
+  "to": 1.5
+ },
+ {
+  "Name": "swing",
+  "seconds": 4.2,
+  "source": "Indoor_Swing",
+  "set": "moves1",
+  "from": 0.55,
+  "to": 4.75
+ },
+ {
+  "Name": "dig",
+  "seconds": 4.6,
+  "source": "Pull_Radish",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 4.65
+ },
+ {
+  "Name": "heart",
+  "seconds": 6.2,
+  "source": "Big_Heart_Gesture",
+  "set": "moves1"
+ },
+ {
+  "Name": "wave",
+  "seconds": 3.533,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.1,
+  "to": 3.6
+ },
+ {
+  "Name": "pray",
+  "seconds": 5,
+  "source": "Pull_Radish",
+  "set": "moves1",
+  "from": 0.02,
+  "to": 0.2
+ },
+ {
+  "Name": "salute",
+  "seconds": 2.2,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "clap",
+  "seconds": 1.7,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.25
+ },
+ {
+  "Name": "cheer",
+  "seconds": 1.85,
+  "source": "Cheer_with_Both_Hands_Up",
+  "set": "zahra"
+ },
+ {
+  "Name": "bow",
+  "seconds": 2.856,
+  "source": "Formal_Bow",
+  "set": "zahra",
+  "from": 0.9,
+  "to": 5.1
+ },
+ {
+  "Name": "grieve",
+  "seconds": 4,
+  "source": "Chair_Sit_Idle_F",
+  "set": "moves1",
+  "from": 6,
+  "to": 6.4
+ },
+ {
+  "Name": "row",
+  "seconds": 2.6,
+  "source": "Chair_Sit_Idle_F",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "hug",
+  "seconds": 3.2,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "shake",
+  "seconds": 3.667,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "point",
+  "seconds": 2.333,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "comfort",
+  "seconds": 3,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "waltz",
+  "seconds": 1.05,
+  "source": "Walking",
+  "set": "moves1"
+ },
+ {
+  "Name": "waltz2",
+  "seconds": 1.05,
+  "source": "Walking",
+  "set": "moves1"
+ },
+ {
+  "Name": "weep",
+  "seconds": 6.667,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.25
+ },
+ {
+  "Name": "shrug",
+  "seconds": 2,
+  "source": "Shrug",
+  "set": "zahra"
+ },
+ {
+  "Name": "give",
+  "seconds": 2.133,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "think",
+  "seconds": 3.4,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "laugh",
+  "seconds": 2.3,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.06
+ },
+ {
+  "Name": "read",
+  "seconds": 5,
+  "source": "Wave_One_Hand",
+  "set": "moves1",
+  "from": 0.05,
+  "to": 0.25
+ },
+ {
+  "Name": "sleep",
+  "seconds": 2.75,
+  "source": "Sleep_Normally",
+  "set": "zahra",
+  "from": 0.35
+ },
+ {
+  "Name": "floor",
+  "seconds": 4,
+  "source": "Sit_Cross_Legged_on_Floor",
+  "set": "zahra",
+  "to": 2.45
+ },
+ {
+  "Name": "joy",
+  "seconds": 7.167,
+  "source": "Happy_jump_f",
+  "set": "zahra",
+  "from": 2.2,
+  "to": 9.4
+ },
+ {
+  "Name": "pain",
+  "seconds": 3.667,
+  "source": "Head_Hold_in_Pain",
+  "set": "zahra"
+ },
+ {
+  "Name": "hello",
+  "seconds": 5.357,
+  "source": "Big_Wave_Hello",
+  "set": "zahra"
+ },
+ {
+  "Name": "look",
+  "seconds": 7.75,
+  "source": "Short_Breathe_and_Look_Around",
+  "set": "zahra",
+  "from": 0.05,
+  "to": 7.8
+ },
+ {
+  "Name": "hip",
+  "seconds": 4.9,
+  "source": "Hand_on_Hip_Gesture",
+  "set": "zahra",
+  "from": 0.05,
+  "to": 4.95
+ },
+ {
+  "Name": "hands",
+  "seconds": 3.833,
+  "source": "Talk_with_Hands_Open",
+  "set": "zahra",
+  "from": 0.05,
+  "to": 3.9
+ },
+ {
+  "Name": "agree",
+  "seconds": 12.7,
+  "source": "Agree_Gesture",
+  "set": "zahra",
+  "from": 0.1,
+  "to": 12.8
+ },
+ {
+  "Name": "stand",
+  "seconds": 2.66,
+  "source": "Idle_9",
+  "set": "zahra",
+  "from": 0.05,
+  "to": 1.95
+ },
+ {
+  "Name": "text",
+  "seconds": 1,
+  "source": "Texting_Walk",
+  "set": "zahra",
+  "from": 0.6,
+  "to": 1.6
+ },
+ {
+  "Name": "chop",
+  "seconds": 2.8,
+  "source": "Attack",
+  "set": "zahra"
+ },
+ {
+  "Name": "fall",
+  "seconds": 2.944,
+  "source": "Dead",
+  "set": "zahra"
+ },
+ {
+  "Name": "climb",
+  "seconds": 1.611,
+  "source": "Ladder_Climb_Loop",
+  "set": "zahra"
+ },
+ {
+  "Name": "abed",
+  "seconds": 4,
+  "source": "Sleep_Normally",
+  "set": "zahra",
+  "from": 0.6,
+  "to": 0.8
+ },
+ {
+  "Name": "doze",
+  "seconds": 4.5,
+  "source": "Sleep_Normally",
+  "set": "zahra",
+  "from": 0.6,
+  "to": 1.1
+ },
+ {
+  "Name": "limp",
+  "seconds": 1.467,
+  "source": "Injured_Walk",
+  "set": "magnusm",
+  "from": 2.75,
+  "to": 4.2
+ },
+ {
+  "Name": "sip",
+  "seconds": 10.6,
+  "source": "Sit_and_Drink",
+  "set": "magnusm",
+  "from": 0.4,
+  "to": 11
+ },
+ {
+  "Name": "drink",
+  "seconds": 8.8,
+  "source": "Stand_and_Drink",
+  "set": "magnusm",
+  "from": 0.05,
+  "to": 8.8
+ },
+ {
+  "Name": "sclap",
+  "seconds": 2.1,
+  "source": "Sitting_Clap",
+  "set": "magnusm",
+  "from": 0.35,
+  "to": 2.45
+ },
+ {
+  "Name": "rant",
+  "seconds": 10.833,
+  "source": "Stand_Talking_Angry",
+  "set": "magnusm",
+  "from": 5.7,
+  "to": 16.5
+ },
+ {
+  "Name": "rise",
+  "seconds": 1.917,
+  "source": "Sit_to_Stand_Transition_F",
+  "set": "magnusm",
+  "from": 0.9,
+  "to": 2.8
+ },
+ {
+  "Name": "down",
+  "seconds": 2.667,
+  "source": "Stand_to_Sit_Transition_M",
+  "set": "magnusm",
+  "from": 1,
+  "to": 3.7
+ },
+ {
+  "Name": "door",
+  "seconds": 3.083,
+  "source": "open_door",
+  "set": "magnusm",
+  "from": 0.5,
+  "to": 3.6
+ },
+ {
+  "Name": "type",
+  "seconds": 2.267,
+  "source": "mix/Typing",
+  "set": "Mixamo",
+  "from": 5.25,
+  "to": 7.5
+ },
+ {
+  "Name": "piano",
+  "seconds": 9.333,
+  "source": "mix/Piano_Playing",
+  "set": "Mixamo",
+  "from": 0.1,
+  "to": 9.4
+ },
+ {
+  "Name": "shake2",
+  "seconds": 3.667,
+  "source": "mix/Shaking_Hands_2",
+  "set": "Mixamo",
+  "from": 0.2,
+  "to": 3.9
+ },
+ {
+  "Name": "paddle",
+  "seconds": 7.167,
+  "source": "mix/Paddling",
+  "set": "Mixamo",
+  "from": 0.05,
+  "to": 7.2
+ },
+ {
+  "Name": "squeeze",
+  "seconds": 4.833,
+  "source": "moves1",
+  "set": "Mixamo",
+  "from": 0.05,
+  "to": 0.25
+ },
+ {
+  "Name": "strum",
+  "seconds": 6,
+  "source": "mix/Guitar_Playing",
+  "set": "Mixamo",
+  "from": 0.1,
+  "to": 6.1
+ },
+ {
+  "Name": "sweep",
+  "seconds": 2.583,
+  "source": "moves1",
+  "set": "Mixamo",
+  "from": 0.05,
+  "to": 0.25
+ },
+ {
+  "Name": "sing",
+  "seconds": 12.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "violin",
+  "seconds": 12,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "drums",
+  "seconds": 4.7,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "bar",
+  "seconds": 13.583,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "fish",
+  "seconds": 3.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "lean2",
+  "seconds": 3.3,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "lean3",
+  "seconds": 3.3,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sulk",
+  "seconds": 3,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sad",
+  "seconds": 2.833,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sadwalk",
+  "seconds": 1.444,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "oldwalk",
+  "seconds": 1.278,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "old",
+  "seconds": 12.125,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sitlaugh",
+  "seconds": 8.333,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sitchat",
+  "seconds": 14,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "sitchat2",
+  "seconds": 13,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "hurt",
+  "seconds": 9.3,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "hurt2",
+  "seconds": 6,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "batidle",
+  "seconds": 1.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "bat",
+  "seconds": 1.917,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "pitch",
+  "seconds": 4,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "catch",
+  "seconds": 2.4,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "strike",
+  "seconds": 5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "rejected",
+  "seconds": 4.8,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "seed",
+  "seconds": 7.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "pick",
+  "seconds": 8,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "creep",
+  "seconds": 1.05,
+  "source": "mix/sneakW",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "creepL",
+  "seconds": 1.267,
+  "source": "mix/crouchL",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "creepR",
+  "seconds": 1.133,
+  "source": "mix/crouchR",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "coverL",
+  "seconds": 1.133,
+  "source": "mix/coverL",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "coverR",
+  "seconds": 1.133,
+  "source": "mix/coverR",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "stab",
+  "seconds": 5,
+  "source": "mix/stab",
+  "set": "Mixamo",
+  "from": 0.6,
+  "to": 5.6
+ },
+ {
+  "Name": "stabbed",
+  "seconds": 5,
+  "source": "mix/stabbed",
+  "set": "Mixamo",
+  "from": 0.6,
+  "to": 5.6
+ },
+ {
+  "Name": "button",
+  "seconds": 3.133,
+  "source": "mix/button",
+  "set": "Mixamo",
+  "from": 0.05,
+  "to": 3.2
+ },
+ {
+  "Name": "cry",
+  "seconds": 2.8,
+  "source": "mix/cry",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "thump",
+  "seconds": 2.8,
+  "source": "mix/thump",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "jeer",
+  "seconds": 1.6,
+  "source": "mix/taunt",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "roar",
+  "seconds": 4.417,
+  "source": "mix/roar",
+  "set": "Mixamo",
+  "from": 0.5,
+  "to": 4.9
+ },
+ {
+  "Name": "smash",
+  "seconds": 3,
+  "source": "mix/bash",
+  "set": "Mixamo",
+  "from": 0.6,
+  "to": 3.6
+ },
+ {
+  "Name": "yell",
+  "seconds": 4.333,
+  "source": "mix/yell",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "fixing",
+  "seconds": 6.4,
+  "source": "mix/device1",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "tablet",
+  "seconds": 20,
+  "source": "mix/tablet",
+  "set": "Mixamo",
+  "from": 1,
+  "to": 11
+ },
+ {
+  "Name": "lidopen",
+  "seconds": 3.833,
+  "source": "mix/lidopen",
+  "set": "Mixamo",
+  "from": 0.6,
+  "to": 4.4
+ },
+ {
+  "Name": "leap",
+  "seconds": 3.133,
+  "source": "mix/jumpatk",
+  "set": "Mixamo",
+  "from": 0.1,
+  "to": 3.2
+ },
+ {
+  "Name": "lunge",
+  "seconds": 2.2,
+  "source": "mix/runjump",
+  "set": "Mixamo",
+  "from": 0.2,
+  "to": 2.4
+ },
+ {
+  "Name": "overhead",
+  "seconds": 2.333,
+  "source": "mix/swordhit",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "collect",
+  "seconds": 3.833,
+  "source": "mix/pickup",
+  "set": "Mixamo",
+  "from": 0.6,
+  "to": 4.4
+ },
+ {
+  "Name": "dizzy",
+  "seconds": 4.25,
+  "source": "mix/dizzy",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "order",
+  "seconds": 2.417,
+  "source": "mix/angrypoint",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "situp",
+  "seconds": 2.2,
+  "source": "mix/situps",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "pushup",
+  "seconds": 1.5,
+  "source": "mix/pushup",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "boot",
+  "seconds": 2,
+  "source": "mix/sidekick",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "lowfire",
+  "seconds": 0.733,
+  "source": "mix/crouchfire",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "speedbag",
+  "seconds": 4,
+  "source": "mix/speedbag",
+  "set": "Mixamo",
+  "from": 0,
+  "to": 4
+ },
+ {
+  "Name": "hook",
+  "seconds": 1.733,
+  "source": "mix/hook",
+  "set": "Mixamo",
+  "from": 0.5,
+  "to": 2.2
+ },
+ {
+  "Name": "dodge",
+  "seconds": 1.4,
+  "source": "mix/dodging",
+  "set": "Mixamo",
+  "from": 0.1,
+  "to": 1.5
+ },
+ {
+  "Name": "warmup",
+  "seconds": 6.3,
+  "source": "mix/warmup",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "box",
+  "seconds": 2.167,
+  "source": "mix/box2",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "cards",
+  "seconds": 9.125,
+  "source": "mix/cards",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "stretch",
+  "seconds": 8.875,
+  "source": "mix/armstretch",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "shakedice",
+  "seconds": 9.1,
+  "source": "mix/shakedice",
+  "set": "Mixamo"
+ },
+ {
+  "Name": "pockets",
+  "seconds": 5.8,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "behind",
+  "seconds": 5.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "akimbo",
+  "seconds": 5.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "folded",
+  "seconds": 5.9,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "oncall",
+  "seconds": 5.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "downcast",
+  "seconds": 5.6,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ },
+ {
+  "Name": "proud",
+  "seconds": 5.5,
+  "source": null,
+  "set": "Universal Animation Library (Quaternius, CC0), or the model it came with"
+ }
+]

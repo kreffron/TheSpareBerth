@@ -1,0 +1,38 @@
+[
+ {
+  "Name": "none",
+  "name": "None",
+  "max": 0,
+  "rec": 0
+ },
+ {
+  "Name": "light",
+  "name": "Light emitter",
+  "max": 4,
+  "rec": 2
+ },
+ {
+  "Name": "standard",
+  "name": "Standard emitter",
+  "max": 8,
+  "rec": 4
+ },
+ {
+  "Name": "heavy",
+  "name": "Heavy emitter",
+  "max": 12,
+  "rec": 4
+ },
+ {
+  "Name": "fleet",
+  "name": "Fleet emitter",
+  "max": 24,
+  "rec": 8
+ },
+ {
+  "Name": "aegis",
+  "name": "Aegis emitter",
+  "max": 40,
+  "rec": 12
+ }
+]

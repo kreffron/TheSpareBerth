@@ -1,0 +1,122 @@
+[
+ {
+  "Name": "hair",
+  "title": "with a hair trigger",
+  "tell": "+4 to act first"
+ },
+ {
+  "Name": "true",
+  "title": "trued up",
+  "tell": "+1 to hit"
+ },
+ {
+  "Name": "hot",
+  "title": "running hot",
+  "tell": "+2 damage"
+ },
+ {
+  "Name": "far",
+  "title": "with a long throw",
+  "tell": "Reaches half as far again"
+ },
+ {
+  "Name": "close",
+  "title": "cut down short",
+  "tell": "No trouble shooting somebody beside you"
+ },
+ {
+  "Name": "lit",
+  "title": "with a marker lamp",
+  "tell": "Lights up whoever it hits: +2 to hit them for two turns"
+ },
+ {
+  "Name": "keen",
+  "title": "honed",
+  "tell": "Criticals on one number lower"
+ },
+ {
+  "Name": "ion",
+  "title": "wired up",
+  "tell": "+3 damage to shields and machines"
+ },
+ {
+  "Name": "cold",
+  "title": "with a frosted barrel",
+  "tell": "Its target has 2 less movement next turn"
+ },
+ {
+  "Name": "barb",
+  "title": "with a barb",
+  "tell": "Leaves a cut: 2 damage at the start of its next two turns"
+ },
+ {
+  "Name": "kick",
+  "title": "that kicks",
+  "tell": "Knocks its target back a tile"
+ },
+ {
+  "Name": "ember",
+  "title": "with a pilot light",
+  "tell": "A critical sets its target alight"
+ },
+ {
+  "Name": "kind",
+  "title": "with a good grip",
+  "tell": "+1 armor"
+ },
+ {
+  "Name": "cell",
+  "title": "with a spare cell",
+  "tell": "+4 shield"
+ },
+ {
+  "Name": "sip",
+  "title": "that hums",
+  "tell": "You get 1 hit point back each time it hits"
+ },
+ {
+  "Name": "pad",
+  "title": "quilted",
+  "tell": "+8 hit points"
+ },
+ {
+  "Name": "lined",
+  "title": "lined",
+  "tell": "+6 shield"
+ },
+ {
+  "Name": "hush",
+  "title": "felted",
+  "tell": "+3 Stealth"
+ },
+ {
+  "Name": "trim",
+  "title": "taken in",
+  "tell": "+1 movement"
+ },
+ {
+  "Name": "proof",
+  "title": "fireproofed",
+  "tell": "You can’t be set alight"
+ },
+ {
+  "Name": "pocket",
+  "title": "with more pockets",
+  "tell": "One more medkit"
+ },
+ {
+  "Name": "stout",
+  "title": "stitched twice",
+  "tell": "+1 on every save"
+ },
+ {
+  "Name": "coil",
+  "title": "with a coil in it",
+  "tell": "+3 Charge, if you use Charge"
+ },
+ {
+  "Name": "read",
+  "title": "read to, nightly",
+  "tell": "+2 to act first, +2 Perception"
+ }
+]

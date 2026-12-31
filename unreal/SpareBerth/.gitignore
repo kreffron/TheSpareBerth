@@ -1,0 +1,12 @@
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Import/
+ThirdParty/SpareCore/
+*.sln
+*.vcxproj*
+.vs/
+*.xcworkspace
+*.xcodeproj

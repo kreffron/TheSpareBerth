@@ -1,0 +1,261 @@
+[
+ {
+  "Name": "booster",
+  "title": "Shield booster",
+  "tell": "Your shield goes back to full",
+  "price": 55,
+  "use": "shield"
+ },
+ {
+  "Name": "spare",
+  "title": "Emergency emitter",
+  "tell": "Your shield goes back to full, and then half as much again on top",
+  "price": 130,
+  "use": "shield"
+ },
+ {
+  "Name": "antidote",
+  "title": "Clear-head",
+  "tell": "Takes off anything wrong with you: held, pinned, jammed, burning, bleeding, slowed, lit up, knocked flat",
+  "price": 45,
+  "use": "cure"
+ },
+ {
+  "Name": "gel",
+  "title": "Burn gel",
+  "tell": "Puts out a fire, heals a little, and you can’t be set alight again this fight",
+  "price": 30,
+  "use": "cure"
+ },
+ {
+  "Name": "quick",
+  "title": "Quickstep",
+  "tell": "+4 movement now, and +1 for the rest of the fight",
+  "price": 40,
+  "use": "brew"
+ },
+ {
+  "Name": "steadyhand",
+  "title": "Steady hand",
+  "tell": "+2 to hit for the rest of the fight",
+  "price": 60,
+  "use": "brew"
+ },
+ {
+  "Name": "red",
+  "title": "Red stim",
+  "tell": "+4 damage with everything for the rest of the fight, and −1 armor",
+  "price": 60,
+  "use": "brew"
+ },
+ {
+  "Name": "shellpatch",
+  "title": "Hardshell patch",
+  "tell": "+2 armor for the rest of the fight",
+  "price": 65,
+  "use": "brew"
+ },
+ {
+  "Name": "iron",
+  "title": "Iron lung",
+  "tell": "+3 on every save for the rest of the fight",
+  "price": 55,
+  "use": "brew"
+ },
+ {
+  "Name": "eagle",
+  "title": "Drops",
+  "tell": "You get criticals on one number lower for the rest of the fight",
+  "price": 90,
+  "use": "brew"
+ },
+ {
+  "Name": "charge",
+  "title": "Charge cell",
+  "tell": "Gives you back Charge: 3, and one more for every three levels",
+  "price": 70,
+  "use": "charge"
+ },
+ {
+  "Name": "shot",
+  "title": "Overdrive shot",
+  "tell": "You get another action this turn. It costs you a tenth of your hit points",
+  "price": 160,
+  "use": "now"
+ },
+ {
+  "Name": "smoke",
+  "title": "Smoke pellet",
+  "tell": "You’re hidden, right now, wherever you’re standing",
+  "price": 75,
+  "use": "now"
+ },
+ {
+  "Name": "arcrounds",
+  "title": "Arc rounds",
+  "tell": "Your guns do shock damage for the rest of the fight: twice as much to shields and machines, half to people",
+  "price": 50,
+  "use": "load"
+ },
+ {
+  "Name": "burnrounds",
+  "title": "Burner rounds",
+  "tell": "Your guns do thermal damage for the rest of the fight, and +2",
+  "price": 50,
+  "use": "load"
+ },
+ {
+  "Name": "slugs",
+  "title": "Heavy rounds",
+  "tell": "Your guns do +3 damage, and shoot through low cover, for the rest of the fight",
+  "price": 80,
+  "use": "load"
+ },
+ {
+  "Name": "tracer",
+  "title": "Tracer rounds",
+  "tell": "Your guns get +3 to hit for the rest of the fight",
+  "price": 70,
+  "use": "load"
+ },
+ {
+  "Name": "riftrounds",
+  "title": "Rift rounds",
+  "tell": "Your guns do force damage, and knock people back a tile, for the rest of the fight",
+  "price": 140,
+  "use": "load"
+ },
+ {
+  "Name": "whetoil",
+  "title": "Edge oil",
+  "tell": "Your blade does +4 damage for the rest of the fight",
+  "price": 50,
+  "use": "load"
+ },
+ {
+  "Name": "glassrounds",
+  "title": "Glass rounds",
+  "tell": "Your guns leave a cut for the rest of the fight: 3 damage at the start of its next two turns",
+  "price": 70,
+  "use": "load"
+ },
+ {
+  "Name": "coldrounds",
+  "title": "Cold rounds",
+  "tell": "Whoever your guns hit has 2 less movement next turn, for the rest of the fight",
+  "price": 55,
+  "use": "load"
+ },
+ {
+  "Name": "flarerounds",
+  "title": "Flare rounds",
+  "tell": "Your guns light up whoever they hit, for the rest of the fight: +2 to hit them",
+  "price": 60,
+  "use": "load"
+ },
+ {
+  "Name": "acidoil",
+  "title": "Etching oil",
+  "tell": "Each hit with your blade takes 1 off its armor, up to 4, for the rest of the fight",
+  "price": 85,
+  "use": "load2"
+ },
+ {
+  "Name": "salts",
+  "title": "Smelling salts",
+  "tell": "You get back a technique that you’ve used",
+  "price": 95,
+  "use": "now"
+ },
+ {
+  "Name": "nerve",
+  "title": "Nerve tonic",
+  "tell": "Until the end of the fight, hits against you can’t be criticals",
+  "price": 80,
+  "use": "brew"
+ },
+ {
+  "Name": "mirrordust",
+  "title": "Mirror dust",
+  "tell": "The next two hits on you do half",
+  "price": 95,
+  "use": "brew"
+ },
+ {
+  "Name": "anchor",
+  "title": "Boot paste",
+  "tell": "Nobody can throw you, drag you or knock you down for the rest of the fight",
+  "price": 45,
+  "use": "brew"
+ },
+ {
+  "Name": "bun",
+  "title": "A Mrs. Teng bun",
+  "tell": "Heals a quarter of your hit points",
+  "price": 35,
+  "use": "heal"
+ },
+ {
+  "Name": "broth",
+  "title": "A flask of broth",
+  "tell": "Heals a quarter of your hit points, and +1 to hit for the rest of the fight",
+  "price": 50,
+  "use": "heal"
+ },
+ {
+  "Name": "ration9",
+  "title": "Ration Nine",
+  "tell": "Heals a tenth of your hit points. It’s beige",
+  "price": 12,
+  "use": "heal"
+ },
+ {
+  "Name": "peppermint",
+  "title": "Peppermint tin",
+  "tell": "Heals a tenth of your hit points, and takes off anything wrong with you",
+  "price": 35,
+  "use": "heal"
+ },
+ {
+  "Name": "tea",
+  "title": "Proper tea",
+  "tell": "Heals a tenth of your hit points, and +1 to hit and on every save for the rest of the fight",
+  "price": 45,
+  "use": "heal"
+ },
+ {
+  "Name": "pickle",
+  "title": "Skerry pickle",
+  "tell": "Heals a tenth of your hit points, and +1 armor for the rest of the fight",
+  "price": 45,
+  "use": "heal"
+ },
+ {
+  "Name": "honey",
+  "title": "A jar of honey",
+  "tell": "Heals half your hit points",
+  "price": 90,
+  "use": "heal"
+ },
+ {
+  "Name": "cake",
+  "title": "A slice of wedding cake",
+  "tell": "Heals a third of your hit points, and +2 damage for the rest of the fight",
+  "price": 85,
+  "use": "heal"
+ },
+ {
+  "Name": "chocolate",
+  "title": "Real chocolate",
+  "tell": "Heals a fifth of your hit points, and gives you back 3 Charge if you use it",
+  "price": 70,
+  "use": "heal"
+ },
+ {
+  "Name": "brandy",
+  "title": "Purser’s brandy",
+  "tell": "Heals a third of your hit points. −1 to hit for the rest of the fight",
+  "price": 45,
+  "use": "heal"
+ }
+]

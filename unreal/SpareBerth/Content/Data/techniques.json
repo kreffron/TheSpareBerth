@@ -1,0 +1,156 @@
+[
+ {
+  "Name": "sweep",
+  "title": "Swing Wide",
+  "tell": "Hit everybody beside you with your blade.",
+  "cost": "action",
+  "aim": "self"
+ },
+ {
+  "Name": "triple",
+  "title": "Three for the Price",
+  "tell": "Shoot up to three different people in range, once each.",
+  "cost": "action",
+  "aim": "self"
+ },
+ {
+  "Name": "bash",
+  "title": "Door Knock",
+  "tell": "A hit that throws them two tiles, and puts them flat.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "disarm",
+  "title": "Loose Grip",
+  "tell": "A hit, and they can’t aim for two turns.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "opener",
+  "title": "Can Opener",
+  "tell": "A hit that takes the whole shield off, and 2 armor for the rest of the fight.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "finish",
+  "title": "Finish It",
+  "tell": "Double damage, against anybody below a third of their hit points.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "aim",
+  "title": "Long Breath",
+  "tell": "Your next attack has advantage, and it’s a critical on 15 or better.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "taunt",
+  "title": "Look at Me",
+  "tell": "Until your next turn, everybody within 6 has trouble hitting anybody but you.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "bolster",
+  "title": "On Your Feet",
+  "tell": "You and everybody within 4 get back hit points equal to your level, and as much shield.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "vanish",
+  "title": "Not Here",
+  "tell": "Hide, wherever you’re standing, and nobody gets to hit you as you leave.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "snare",
+  "title": "Trip Line",
+  "tell": "Leave a line beside you. Whoever crosses it goes flat and stays put.",
+  "cost": "bonus",
+  "aim": "place"
+ },
+ {
+  "Name": "cover",
+  "title": "Cover Me",
+  "tell": "An ally within 8 has +4 armor until your next turn.",
+  "cost": "bonus",
+  "aim": "friend"
+ },
+ {
+  "Name": "through",
+  "title": "Straight Through",
+  "tell": "Get to somebody up to 6 tiles away, straight past everybody else, and make all your attacks on them.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "watch",
+  "title": "Eyes Up",
+  "tell": "You, and every ally with a gun, go on Overwatch.",
+  "cost": "action",
+  "aim": "self"
+ },
+ {
+  "Name": "guard",
+  "title": "En Garde",
+  "tell": "Until your next turn, everybody who swings at you and misses gets one back.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "bleed",
+  "title": "Paper Cut",
+  "tell": "A hit that keeps bleeding: your level in damage at the start of its next three turns.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "burst",
+  "title": "Empty It",
+  "tell": "Fire everything at one target: three more attacks, each at −3.",
+  "cost": "action",
+  "aim": "foe"
+ },
+ {
+  "Name": "second",
+  "title": "Get Up",
+  "tell": "An ally within 6 who’s down gets up, with a quarter of their hit points.",
+  "cost": "bonus",
+  "aim": "fallen"
+ },
+ {
+  "Name": "mark",
+  "title": "Dead Reckoning",
+  "tell": "Your next attack has advantage, ignores cover, distance and hiding, and does twice your level in extra damage if it hits.",
+  "cost": "bonus",
+  "aim": "self"
+ },
+ {
+  "Name": "blink",
+  "title": "Two Places",
+  "tell": "Step to any free tile you can see within 8, and hit everybody you land beside.",
+  "cost": "action",
+  "aim": "place"
+ },
+ {
+  "Name": "pact",
+  "title": "Hold the Line",
+  "tell": "You and one ally beside you can’t go below 1 hit point until your next turn.",
+  "cost": "bonus",
+  "aim": "friend"
+ },
+ {
+  "Name": "shout",
+  "title": "Everybody, Now!",
+  "tell": "Every ally within 8 attacks once, right now.",
+  "cost": "bonus",
+  "aim": "self"
+ }
+]

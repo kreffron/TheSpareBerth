@@ -1,0 +1,35 @@
+[
+ {
+  "Name": "slam",
+  "text": "Winds up, and comes down on the red squares. When it’s missed, it’s wide open.",
+  "r": 1
+ },
+ {
+  "Name": "crush",
+  "text": "Winds up, and brings the roof down over a wide patch.",
+  "r": 2
+ },
+ {
+  "Name": "beam",
+  "text": "Cuts a line right across the room.",
+  "line": true
+ },
+ {
+  "Name": "charge",
+  "text": "Puts its head down, and goes straight through.",
+  "line": true,
+  "go": true
+ },
+ {
+  "Name": "spin",
+  "text": "Swings all the way round. Everything within two squares of it.",
+  "r": 2,
+  "self": true
+ },
+ {
+  "Name": "volley",
+  "text": "Three red patches at once, wherever three of you are standing.",
+  "r": 1,
+  "many": 3
+ }
+]
