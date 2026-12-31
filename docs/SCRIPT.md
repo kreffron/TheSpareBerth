@@ -1,6 +1,6 @@
 # The Spare Berth: the script
 
-Every scene that turned up in six test games of version 1.51, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
+Every scene that turned up in six test games of version 1.52, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
 
 
 ## Kestrel and Inari
@@ -273,7 +273,7 @@ _A bell goes somewhere, and all the way down the street the lamps drop to half._
 
 _Juno crosses the room in two steps, and gets down on her knees by the bench._
 
-**IMANI** You were gone two hundred and six days. I made marks.
+**IMANI** You were gone two hundred and fourteen days. I made marks.
 
 **JUNO** I know. I made them too.
 
@@ -317,7 +317,7 @@ _Imani’s under the table already, with a bowl. She says it’s quicker._
 
 _Somebody’s scratched lines into the wall by the door, low down, in fives._
 
-**JUNO** Two hundred and six. She wasn’t making it up.
+**JUNO** Two hundred and fourteen. She wasn’t making it up.
 
 **JUNO** I’ve been talking to her in my head, all that time. Only it was the one I left. This one’s taller. She’s got opinions about soup.
 
@@ -851,6 +851,8 @@ _Across the town you can hear it: four heavy clamps, letting go._
 
 **ORLAN** Dray has called the Assembly to sit. They say the thirty-one stole a container, and you’re the smugglers who carried it. If the hall believes that, every guard on Inari can walk into the Lower Row with a warrant.
 
+**ORLAN** You signed a paper for Director Haskin. It sends them back to work on Monday. It doesn’t say they can’t be arrested on Sunday.
+
 **ORLAN** Somebody told Rusk where that container was. If I can show the hall how they were found, I can show them it was a hunt and not a theft.
 
 **NEVE** Four people knew. I was one of them. I’d like to meet the other three.
@@ -1181,7 +1183,7 @@ _For a little while it’s only supper._
 
 _Eighty people put down eighty bowls. In the storeroom, the smallest one starts to sing under her breath, and is not hushed._
 
-_They stop at the top. One of them says, "Aunt Sefa?" Three pairs of boots go back the way they came._
+_They stop at the top. One of them says, “Aunt Sefa?” Three pairs of boots go back the way they came._
 
 _Then the far doors boom. And boom. And hold. You hear swearing on the other side, and it is music._
 
@@ -3619,7 +3621,7 @@ _He takes your hand, and puts it flat on the wall beside his bed, and puts his o
 
 **CASS** But you didn’t *know*, sir.
 
-**TOMAS** I knew by the Thursday. I’d got a wife, and a pension.
+**TOMAS** I knew by the Thursday. I’d got a husband, and a pension.
 
 **You choose.** Neither of them’s looking at the other one. [“If it stinks, don’t do it. Come and tell me, and we’ll both not do it.” | “You can’t run a watch if nobody’ll do as they’re told.”]
 
@@ -4499,7 +4501,7 @@ _They’ve all come down to the tender. You hadn’t asked them to._
 
 **SIONE** If you’re ever by Pell. Meh-leh-*ah*-neh. Tell her the hat’s coming.
 
-**TAMSIN** I’ve put you in the manual. It’s page four hundred and six. It says, “If in doubt, ask them.”
+**TAMSIN** I’ve put you in the manual. It’s page three hundred and twelve. It says, “If in doubt, ask them.”
 
 **ODILE** Thank you for traveling with… No. That isn’t it.
 
@@ -7315,7 +7317,7 @@ _In the pear drawer: green, and heavy, and wrapped up in a bit of paper. Left-ha
 
 _You say it twice._
 
-_And then it starts, from a long way off, and it comes in from all sides. It isn’t a word. It’s a tune. It’s a silly, tired, wandering sort of a tune, the kind that you’d hum if you’d got eleven thousand things to water, and you thought you were on your own._
+_And then it starts, from a long way off, and it comes in from all sides. It isn’t a word. It’s a tune. It’s a silly, tired, wandering sort of a tune, the kind that you’d hum if you’d got a whole world to water, and you thought you were on your own._
 
 _They just never knew whose it was._
 
@@ -7359,7 +7361,7 @@ _Old wood, painted every spring._
 
 _He waits until the roof’s caught._
 
-**ORLA** That was the Lamberts’. They’re out, all of them. I’ve counted.
+**ORLA** That was old Lambert’s. He’s out. They’re all out. I’ve counted.
 
 **ORLA** He’ll go the long way round, by the water. It’s the old one that he’s come for. Have you got that key?
 
@@ -8527,7 +8529,7 @@ _He’s about eighteen. There’s a good ten feet between them._
 
 **HOBB** And my bottom field’s in the river. That’s beans for a year. I want his name off the terrace. He’s had his share. I had mine.
 
-**DELL** They’re both all right. The baby’s called Hope. — I’d do it again. That’s what I can’t… I’d do it again.
+**DELL** They’re both all right. The baby’s called Hope. I’d do it again. That’s what I can’t… I’d do it again.
 
 **You choose.** It’s stopped raining. Everybody’s come out to do something quietly, nearby. [“You had the watch. You send somebody else for the midwife, and you stay.” | “Mrs. Hobb. What would you have done?” | “How many terraces are there? Everybody gives her a row.” | “Dell. Say that again. To her. Look at her when you do it.”]
 
@@ -9087,7 +9089,7 @@ _He sees who it is. He goes the color of milk._
 
 **FITCH** Verse one.
 
-**FITCH** “*’It’s raining fire!’ cried the crew. The Captain said, ’I see. / That parcel’s due by noon, I think. It’s only ten to three.’*”
+**FITCH** “*’It’s raining fire!’ cried the crew. The Captain said, ‘I see. / That parcel’s due by noon, I think. It’s only ten to three.’*”
 
 **FITCH** I know. I’ve got the clock wrong. It’s the spirit of it.
 
@@ -9909,7 +9911,7 @@ _He’s been leaning on the wall. He’s fifty or so, and handsome, and he looks
 
 **RASK** Earth isn’t coming, and the Protectorate isn’t, unless it’s to take something. If we stood together, nobody’d ever send us a bond man again. I’m not asking for much. I’m asking for a hundred and fifty hands.
 
-**You choose.** He’s looked at every face in the room, one after another. He’s got to yours. [“What happens to the hundred and fifty who say no?” | “What does it say after ’nobody’s coming’?” | Look at Una. | “Who’s planned the walk home?”]
+**You choose.** He’s looked at every face in the room, one after another. He’s got to yours. [“What happens to the hundred and fifty who say no?” | “What does it say after ‘nobody’s coming’?” | Look at Una. | “Who’s planned the walk home?”]
 
 > “Who’s planned the walk home?”
 
@@ -11821,7 +11823,7 @@ _Nobody moves._
 
 **RASK** You did it for us before. You were quick about it.
 
-**RASK** Corrigan. She never told you? It was the best thing we ever –
+**RASK** Corrigan. She never told you? It was the best thing we ever…
 
 **CASS** What did he say?
 
@@ -12741,7 +12743,7 @@ _You’ve got sixty-three changes, and there are sixty-four._
 
 _He’s been here for three days. He won’t come in. Moru has brought him three dinners, and he’s eaten the last one._
 
-**MORU** He says he is not ill. I said it is not a rule.
+**MORU** He says he is not ill. I am telling him it is not a rule.
 
 **OYEL** There was a fault in the Taygeta gate. It was running back down the lane towards Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I’d got the night desk. It was one lever.
 
@@ -13717,7 +13719,7 @@ _She’s got hold of his hand._
 
 > “What do you want, Mr. Abernathy?”
 
-**ABER** Eleven years I’ve been lying here, working out my last words. I’d a good one. It’d got a bit of Latin in it.
+**ABER** Twelve years I’ve been lying here, working out my last words. I’d a good one. It’d got a bit of Latin in it.
 
 **ABER** I think I’d just like the window open.
 
@@ -14493,7 +14495,7 @@ _And something wakes up. It’s a very little machine, and it’s got a duster. 
 
 _Moru’s holding the lamp. She has her other hand over her mouth._
 
-**ROS** “And he opened his mouth, and it was as big as a door. And he said, ’Come in. There’s plenty of room.’”
+**ROS** “And he opened his mouth, and it was as big as a door. And he said, ‘Come in. There’s plenty of room.’”
 
 **You choose.** Nobody moves for a while. [Sit down, in one of the seats. Listen to the rest. | Cut the weld off. All of it.]
 
@@ -14847,7 +14849,7 @@ _It’s a lane ring, off a ship that never got any further than this. It weighs 
 
 > Roll it.
 
-_It rolls very well. It rolls the wrong way. Somebody on the stair catches it with their foot. He’d come about his foot._
+_You run behind it, with a stick. You’ve not had so much fun since you were six._
 
 ### The impossible one
 
@@ -14945,7 +14947,7 @@ _“ADA MALLORY. STOP ME IF YOU’VE HEARD IT.”_
 
 ### A family who’ve only just got here
 
-_“Oh! Granny used to tell that,” says the smallest. “The one with the goose. He says, ’Father, is that your bicycle?’”_
+_“Oh! Granny used to tell that,” says the smallest. “The one with the goose. He says, ‘Father, is that your bicycle?’”_
 
 _“And then what?”_
 
@@ -14983,7 +14985,7 @@ _You write it down, there and then, on the back of a chart._
 
 _He starts with the first boat, and he doesn’t stop until it’s light. After that she brings him his water herself. She wants him to live._
 
-**ANSELM** Forgive me. I had been told about you, and I believed it. It’s a bad habit.
+**ANSELM** Forgive me. I had been told about you, and I believed it. It is a bad habit.
 
 ### A stair, behind a bookcase
 
@@ -15621,7 +15623,13 @@ _A man’s coming down the stairs. He has a tidy beard, and a pistol, and he’s
 
 > “How many did you decide about, Julian?”
 
-**SLADE** I don’t keep that. It isn’t useful.
+**SLADE** Six. On the first night. It’s meant to be six hundred, for a section that size. I was rather proud of it.
+
+_Behind him, on the stairs, two of the masks have looked at one another._
+
+_“He told us it was empty, sir,” says one of them. And they go back up, quite quietly, and you hear the street door._
+
+**SLADE** I’ll want their names.
 
 **SLADE** Colonel. The Resident’s to be kept comfortable. The others aren’t.
 
@@ -15685,7 +15693,7 @@ _Una gets up, and turns the tap off._
 
 **MAREN** There’s a Miss Whitcombe, who rings me up. From that end. She only ever wants to know how wide the lane is.
 
-**You choose.** Every one of them’s looking at the letter. Nobody’s looking at one another. [“’We don’t really know how they work.’ But we do.” | “It’s the oldest law. It doesn’t say *who*.” | “It could finish us as well.”]
+**You choose.** Every one of them’s looking at the letter. Nobody’s looking at one another. [“‘We don’t really know how they work.’ But we do.” | “It’s the oldest law. It doesn’t say *who*.” | “It could finish us as well.”]
 
 > “It could finish us as well.”
 
@@ -15919,7 +15927,9 @@ _He hasn’t come by himself. Voll’s next to him, with twenty of Landfall, and
 
 > “Look up. Look at what you’re cutting.”
 
-_It’s pretty. It doesn’t make any difference._
+_There’s a small blue ball, right out at the end of the wire. It has a light on, on one side of it._
+
+_Three or four of them have put their guns down. They look as though they’d only just woken up._
 
 _Voll’s sitting against the wall. Rask has come in. He sits down next to him._
 
@@ -16085,6 +16095,8 @@ _After a while, she moves her feet, so that there’s room for somebody else’s
 
 > “How many did you decide about, Julian?”
 
+**SLADE** I don’t keep that. It isn’t useful.
+
 ### Supper
 
 **CALDIS** The Bosun’s never forgiven us for that lunch. She sends me a bowl of soup, on the day. She has it sent *cold*.
@@ -16155,7 +16167,11 @@ _All of the hands go up._
 
 > “Read out the numbers. Go on. And they’ll tell you their names.”
 
-_He reads them out. They all say “present.” They’ve had a lot of practice._
+_“Fourteen,” says the handler._
+
+**KIDR2** It’s going to be *Ptolemy*.
+
+_The handler gets to nine before he stops. He looks at the box in his hand. He’s got one at home, he says. She’s called Nell. He doesn’t know why he’s telling you._
 
 ### A model of everywhere
 
@@ -16177,7 +16193,11 @@ _She puts half of her own coat round him. It’s enough for three._
 
 > “Control says stand by. Didn’t you hear Control?”
 
-_The captain looks at Wilf. He looks at the teaspoon._
+_They’ve been obeying that voice for eleven weeks. They’ve never seen who it belongs to._
+
+**WILF** S-stand by?
+
+_They stand by. They stand by all the way back to the lift, in step. When the doors shut, one of them’s waving._
 
 **CASS** Mrs. Pruett’s got a cushion on that counter now, sir. For standing on.
 
@@ -16222,6 +16242,8 @@ _He has his hand halfway up._
 **You choose.** Wilf’s teaspoon is shaking so hard that it’s ringing. [“Control says stand by. Didn’t you hear Control?” | Cut the lamps over the model, and leave them in the dark with nineteen worlds. | There’s nothing else for it.]
 
 > “Control says stand by. Didn’t you hear Control?”
+
+_The captain looks at Wilf. He looks at the teaspoon._
 
 **NEVE** Odds has sent me the rest of the goose one. There are nine verses. You can’t sing it with Cass in the room.
 
@@ -17315,7 +17337,7 @@ _He has a trestle table, and a cash box, and a list. He’s wearing the scarf th
 
 **MAGNUS** I’ve had four hundred and six marks, and a button. It’s a good button.
 
-**You choose.** You have 11751 marks. What’ll you pay for? [New filters for the *Curlew* (400 marks) | Mattresses for the *Good Intent*. All six hundred (900 marks) | A drive coupling, for a ship with no name (1800 marks) | A doctor, a proper one, for the hospital ship. For a year (3000 marks) | Not today.]
+**You choose.** You have 11733 marks. What’ll you pay for? [New filters for the *Curlew* (400 marks) | Mattresses for the *Good Intent*. All six hundred (900 marks) | A drive coupling, for a ship with no name (1800 marks) | A doctor, a proper one, for the hospital ship. For a year (3000 marks) | Not today.]
 
 **MAGNUS** No. No, of course. It’s a lot.
 
@@ -17951,9 +17973,9 @@ _She’s about eighty-five. She’s got a hat on, with a pin in it. She types wi
 
 **WINNIE** Oh, honey. Not for years. There’s just whoever turns up.
 
-**You choose.** Cass has sat down on the floor of Union Station. He’s taken off his badge. He’s looking at the back of it. [Sit down with him. | “Is Gladys here?” | “’Whoever’s out there, you let them in.’ Who thought of that?”]
+**You choose.** Cass has sat down on the floor of Union Station. He’s taken off his badge. He’s looking at the back of it. [Sit down with him. | “Is Gladys here?” | “‘Whoever’s out there, you let them in.’ Who thought of that?”]
 
-> “’Whoever’s out there, you let them in.’ Who thought of that?”
+> “‘Whoever’s out there, you let them in.’ Who thought of that?”
 
 **WINNIE** Oh, that’s old. That’s from right here. There was a storm, on the lake, and there was a boat. My great-great-somebody was on the door.
 
@@ -18367,7 +18389,7 @@ _She folds the cardigan. She takes it out, and she folds it again._
 
 **WHIT** I’d got the list. I knew how many it would hold. So they put me at the top of the stairs, to count.
 
-**WHIT** It took about an hour. It was eleven thousand people. There was plenty of air, Captain. There was air for *weeks*. It wasn’t that. It was knowing.
+**WHIT** It took about an hour. It was six thousand people. There was plenty of air, Captain. There was air for *weeks*. It wasn’t that. It was knowing.
 
 _Captain Gage is in the doorway. She’s heard all of it._
 
@@ -18385,7 +18407,7 @@ _She shuts the case. She looks you right in the eye._
 
 **WHIT** But I won’t be *charmed*, Captain. You’ll have to show me.
 
-**You choose.** First: that people can’t be told. “Forty thousand in one room,” she says. “And you’d stand up, and say it.” [“We told three thousand, on Secunda.” | “It wasn’t the telling. It was the door.” | “’Whoever’s out there, you let them in.’ Somebody said that here first.”]
+**You choose.** First: that people can’t be told. “Forty thousand in one room,” she says. “And you’d stand up, and say it.” [“We told three thousand, on Secunda.” | “It wasn’t the telling. It was the door.” | “‘Whoever’s out there, you let them in.’ Somebody said that here first.”]
 
 > “We told three thousand, on Secunda.”
 
@@ -18521,15 +18543,21 @@ _He has a carnation, and a megaphone. He sees you, and he comes over with his ar
 
 > Give it back to him. “You tell them, Sir Peregrine.”
 
-**FOSS** *I?* My dear fellow, I’m not — I’ve never — I’m in *tickets.*
+**FOSS** Tell them what?
 
-_He’s looking at the front of the line. There’s a girl there, on a suitcase, with her scarf done up._
+_He really doesn’t know. You can see it. It’s never once come up._
 
-_He takes the carnation out. He doesn’t seem to know what to do with it._
+**FOSS** Is one of you unwell? Guard! I think that somebody’s unwell!
 
-**FOSS** Ladies and gentlemen. I’ve sold you all something. I’m rather afraid that it was the whole city.
+_It’s the pushing that does it. They’ve been such a very good line. Nobody’d laid a hand on any of them until then._
 
-_He tells them. He does it extremely well. It’s the voice._
+_One of the guards has got hold of a girl by her scarf. She bites him._
+
+**DEE** He’s MY cousin! I’m not GOING!
+
+**DOCN** What does she mean? What does she mean, she’s not going?
+
+_It goes back along the line, from one to the next. You can watch it go. Nine thousand heads turn round._
 
 _They don’t shout. They ask one another things. “Did you know?” “No. Did you?”_
 
@@ -18633,7 +18661,7 @@ _Benny’s got his tank back. It was on the hot dog cart, mended, and filled rig
 
 ### The last bridge, with a great many brass buttons on it
 
-**MORU** She is standing on the sidewalk for twenty minutes, not going. I am knowing that kind of standing. It is hard on the knees.
+**MORU** Captain Gage is standing on that sidewalk for twenty minutes, not going. I am knowing that kind of standing. It is hard on the knees.
 
 **JUNO** They were shouting it again last night. All down the shore. I shouted it back. I’ve got no voice.
 
@@ -18763,7 +18791,7 @@ _They wrote to you, because somebody ought to know. They told you not to come. T
 
 _And there’s a law, that’s older than anybody. Whoever’s out there, you let them in. It’s only that nobody’d ever thought which side of the door they’d be on._
 
-_They’ve left a gap, at the front. They’ve saved you a seat._
+_Somebody’s holding up a sheet, at the back. It’s got WE HEARD YOU DON’T STAY MAD on it, in house paint._
 
 **You choose.** What does the Hyades say? [“Open the road. Both ways. What we’ve got is yours, and there’s a berth for whoever wants one.” | “You don’t need saving. You need to know how. We’ll send everybody who does.” | “Come home with us. As many as there’s room for. And then we’ll come back for more.” | “We can’t. I’m sorry. There isn’t enough. I had to come and say it to you myself.”]
 
@@ -18929,27 +18957,29 @@ _He puts it down so carefully. He goes home._
 
 > “Ask me how many doors.”
 
-**WHIT** …How many doors?
+**WHIT** I don’t want to know about the doors.
 
-**MORU** There are not any. I am taking them all off. They are by the ticket office. They are in order of size.
+_She has her hands over her ears. She doesn’t seem to know that she has._
 
-_It’s a long time before she says anything. You can see her going down some stairs._
+_She puts the cap back on her pen._
 
-**WHIT** You could just take off the *door*.
+**WHIT** No. I’m sorry. You’ve stopped me, Captain. It isn’t the same as being right.
 
-_Honor Whitcombe sits down, on a step. She has her list. She can’t seem to find where it goes._
+**WHIT** It’s seven years. And then one day it’ll be nine days again. And there’ll be a room, somewhere, with one door, because somebody forgot. There’s always one.
 
-**WHIT** Thirty-five years. I could have asked somebody.
+**YOU** Then we’ll go round and check the doors.
 
-**You choose.** She isn’t crying. She’s just crossing things out. [Sit down next to her. | “You’ll have to tell them. Upstairs.”]
+_She holds out her wrists to Captain Gage. She’s taken her watch off, so that it won’t get scratched._
 
-> Sit down next to her.
+**WINNIE** I’ll bring you a scarf, Honor. It’s cold, in the Tombs.
 
-**WHIT** What do I do now?
+**WHIT** Thank you, Win. That’s kind.
 
-_There are thirty-one million people upstairs, and somebody’s got to find out which of them can weld._
+**You choose.** She’s left the list on the step. Nine thousand names, in small handwriting. [Give it to Miss Okafor. | Turn it over, and give it to Ledger. | “Will you check our sums? Every year?”]
 
-_She turns over the page._
+> Give it to Miss Okafor.
+
+**WINNIE** I’ll keep it. Somebody ought to have to look at it, now and then.
 
 ### A fire, on the sand
 
@@ -19037,11 +19067,11 @@ _He has a go at three clever things. You can see him put them back._
 
 > “Is your sister at Union Station?”
 
-_She’s looking past you._
+**GAGE** Don’t.
 
-_She takes her cap off. She drops it in the river._
+**GAGE** Fire. God forgive me. Over their heads.
 
-**GAGE** Half of them’ll come with me. I can’t speak for the other half. They’ve got boats.
+_Some of them aren’t good shots._
 
 _One of the guards who’s put his gun down is singing, under his breath, to keep his teeth from chattering._
 
@@ -19141,11 +19171,11 @@ _She folds the new one in half, and she puts it under the short leg of the table
 
 > “Is your sister at Union Station?”
 
-**GAGE** Don’t.
+_She’s looking past you._
 
-**GAGE** Fire. God forgive me. Over their heads.
+_She takes her cap off. She drops it in the river._
 
-_Some of them aren’t good shots._
+**GAGE** Half of them’ll come with me. I can’t speak for the other half. They’ve got boats.
 
 ### Miss Okafor, still typing
 
@@ -19231,7 +19261,7 @@ _“You’ll bring me half?” she says._
 
 _He’s sitting in front of a lady on a cot, with his head on one side. She has a sandwich. She tears it in half._
 
-**TEACH** Oh, that’s Halsted. He does the rounds. It’s a different person every day, and he never comes to the same one twice in a week. We thought he’d got puppies.
+**TEACH** Oh, that’s Halsted. He does the rounds. It’s a different person every day, and he never comes to the same one twice in a week. We thought he had puppies.
 
 **TEACH** But he’s a boy. We checked. We did it as a project.
 
@@ -19253,7 +19283,7 @@ _Thirty jars, and thirty children, watching you._
 
 _It takes ten minutes, and there’s a show of hands._
 
-_You get two hundred and thirty seeds, and a note that says that Gerald likes to be near the top._
+_You get two hundred and thirty seeds, and a note that says that Melvin likes to be near the top._
 
 ### The deep dish side of the street
 
@@ -19495,7 +19525,7 @@ _You tell him._
 
 _He turns the photograph round, so that it’s facing you._
 
-**GLADH** Say it again. She was a bit deaf.
+**GLADH** Say it again. She was a little deaf.
 
 ### A window in the lock-house, and it’s glowing
 
@@ -19697,7 +19727,7 @@ _He thinks._
 
 ### Miss Okafor, who’s heard you asking
 
-**WINNIE** Oh, that old thing. Gladys and I snuck in. We hadn’t got a nickel.
+**WINNIE** Oh, that old thing. Gladys and I snuck in. We didn’t have a nickel.
 
 **WINNIE** She says, “I’ve been writing to you. I’ve been writing to you for years, and I never put a stamp on it.”
 
@@ -19865,7 +19895,7 @@ _You go round the corner. He gets the ring out before you’ve asked. He has it 
 
 **EDDIE** I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that’s free.
 
-**EDDIE** Come and see the shop. It’s under the station. I’d sooner that you heard it down there.
+**EDDIE** Come and see the shop. It’s under the station. I’d rather you heard it down there.
 
 ### A printing press, still warm
 
@@ -19921,13 +19951,13 @@ _She has her best coat on, and a hat, and a string bag with an orange in it._
 
 **DELAC** Is it still going round, dear?
 
-**DELAC** I only came out for a dollar. The meter’d gone, you see. It was Christmas Eve. I said to Ray, “I’ll be ten minutes.” And it was a different man on the corner, and he hadn’t any change.
+**DELAC** I only came out for a dollar. The meter ran out, you see. It was Christmas Eve. I said to Ray, “I’ll be ten minutes.” And it was a different man on the corner, and he didn’t have any change.
 
 **DELAC** I was forty minutes.
 
 _There’s a building, with a lot of dark windows. She turns her head as it goes by. She must do it every time._
 
-**DELAC** That’s us. Third floor. I have the key. I just haven’t liked to.
+**DELAC** That’s us. Third floor. I have the key. I just haven’t been able to.
 
 **You choose.** The orange has gone quite hard. You don’t think she’s noticed. [Sit down next to her. | “Would you like somebody to go up with you?”]
 
@@ -20035,7 +20065,7 @@ _ONE HOUR: ONE DOLLAR. You can see there’s something underneath, where the dam
 
 _PUBLIC AIR, it says. FREE. CITY OF CHICAGO, 2311._
 
-### A phone box
+### A phone booth
 
 _It doesn’t work. Somebody’s written a number on the glass anyway, and under it: Try it. You never know._
 
@@ -20055,7 +20085,7 @@ _“That’s ’cause it’s over.”_
 
 ### A woman, looking at her watch
 
-**DOCN** Is it always this slow? I only ask because I’ve got nineteen people on drips at Union Station.
+**DOCN** Is it always this slow? I only ask because I’ve got nineteen people on IVs at Union Station.
 
 **DOCN** The other doctor comes on at ten. It’s all been arranged. I’ve got a receipt.
 
@@ -20129,27 +20159,25 @@ _Honor Whitcombe hasn’t moved. She’s still got her hand up, to give the orde
 
 > “Listen to it. That’s what it sounds like when you’re wrong.”
 
-**WHIT** It sounds like a cough.
+**AUGIE** Fifty-one years, lady. I never heard her do that. I didn’t know she *could*.
 
-_She puts the cap back on her pen._
+_She puts her hand flat on Huron’s side. She takes it away, and she looks at it, and she puts it back._
 
-**WHIT** No. I’m sorry. You’ve stopped me, Captain. It isn’t the same as being right.
+**WHIT** She’s warm.
 
-**WHIT** It’s seven years. And then one day it’ll be nine days again. And there’ll be a room, somewhere, with one door, because somebody forgot. There’s always one.
+_Honor Whitcombe sits down, on a step. She has her list. She can’t seem to find where it goes._
 
-**YOU** Then we’ll go round and check the doors.
+**WHIT** Thirty-five years. I could have asked somebody.
 
-_She holds out her wrists to Captain Gage. She’s taken her watch off, so that it won’t get scratched._
+**You choose.** She isn’t crying. She’s just crossing things out. [Sit down next to her. | “You’ll have to tell them. Upstairs.”]
 
-**WINNIE** I’ll bring you a scarf, Honor. It’s cold, in the Tombs.
+> Sit down next to her.
 
-**WHIT** Thank you, Win. That’s kind.
+**WHIT** What do I do now?
 
-**You choose.** She’s left the list on the step. Nine thousand names, in small handwriting. [Give it to Miss Okafor. | Turn it over, and give it to Ledger. | “Will you check our sums? Every year?”]
+_There are thirty-one million people upstairs, and somebody’s got to find out which of them can weld._
 
-> Give it to Miss Okafor.
-
-**WINNIE** I’ll keep it. Somebody ought to have to look at it, now and then.
+_She turns over the page._
 
 _Rosemary coughs. She’s holding a small brass screw, between finger and thumb._
 
@@ -20161,23 +20189,23 @@ _Rosemary coughs. She’s holding a small brass screw, between finger and thumb.
 
 ### Four old ladies, and an empty chair
 
-_Captain Gage has brought her. She’s standing a little way off, with her hands in front of her._
+_She’s standing a little way off, with her coat buttoned up wrong, looking at the typewriter._
 
-**WHIT** I haven’t changed my mind, Win.
+**WHIT** I shouldn’t have come.
 
-**WINNIE** No, dear. You’re late.
+**WINNIE** You’re late.
 
 _She hasn’t looked round._
 
-**WHIT** It’s seven years. I’ve been over it again.
+**WINNIE** We’re doing the second paragraph.
 
-**WINNIE** Then you’ve got time to do our second paragraph. Sit down, Honor. Bernice can’t add.
+**WHIT** Win, I took the engines. I nearly —
 
-_There’s one chair. It was Gladys’s. She looks at it for a long time, and then she sits on the very edge._
+**WINNIE** Yes. You did. That was wrong, and we’re going to talk about it for a long time. Sit down, Honor. Bernice can’t add.
+
+_There’s one chair. It was Gladys’s. Nobody says anything about it. Somebody just turns it round, so that it’s facing her._
 
 **WHIT** “Thank you for yours of the fourteenth.”
-
-**WHIT** You always start with “thank you for yours.” You’ve spelled “yours” wrong.
 
 ### Dee and Ty, playing checkers
 
@@ -20201,7 +20229,7 @@ _It has twenty-three verses. One of them’s for Juno, who’s left the room. Yo
 
 _It has a bear in it, after all: a small one, in a cradle, on Tern._
 
-**FITCH** “*So if there’s one too many of you, and always one too few, / there is a ship. It’s full. It’s small. They’ve laid a place for you.*”
+**FITCH** “*So if you’ve done a dreadful thing, and can’t think where to go, / there is a ship. There is a bunk. They’ll ask you if you’re cold. They’ll know.*”
 
 _Nobody claps. There’s a man in a boiler suit who’s blowing his nose, and it goes on for some time._
 
@@ -20265,19 +20293,19 @@ _He holds it out in front of him. All his lights have gone down low._
 
 ### Four old ladies, and an empty chair
 
-_She’s standing a little way off, with her coat buttoned up wrong, looking at the typewriter._
+_Captain Gage has brought her. She’s standing a little way off, with her hands in front of her._
 
-**WHIT** I shouldn’t have come.
+**WHIT** I haven’t changed my mind, Win.
 
-**WINNIE** You’re late.
+**WINNIE** No, dear. You’re late.
 
-**WINNIE** We’re doing the second paragraph.
+**WHIT** It’s seven years. I’ve been over it again.
 
-**WHIT** Win, I took the engines. I nearly —
+**WINNIE** Then you’ve got time to do our second paragraph. Sit down, Honor. Bernice can’t add.
 
-**WINNIE** Yes. You did. That was wrong, and we’re going to talk about it for a long time. Sit down, Honor. Bernice can’t add.
+_There’s one chair. It was Gladys’s. She looks at it for a long time, and then she sits on the very edge._
 
-_There’s one chair. It was Gladys’s. Nobody says anything about it. Somebody just turns it round, so that it’s facing her._
+**WHIT** You always start with “thank you for yours.” You’ve spelled “yours” wrong.
 
 ### Dee and Ty, playing checkers
 
@@ -20401,7 +20429,7 @@ _There are boots in the corridor. The noise, it turns out, did carry._
 
 _There’s a gasp. The chair is dragged away at once, over a good deal of whispered protest._
 
-**KIT6** That’s Gladys. She’s meant to be on guard.
+**KIT6** That’s Prudence. She’s meant to be on guard.
 
 ### Moll Abney
 
@@ -20411,7 +20439,7 @@ _There’s a gasp. The chair is dragged away at once, over a good deal of whispe
 
 **MOLL** Dead people are very good at keeping things.
 
-**KIT6** Gladys’ll do nights.
+**KIT6** Prudence’ll do nights.
 
 ### A lever at the end, painted over
 

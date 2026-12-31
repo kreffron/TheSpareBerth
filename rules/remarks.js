@@ -1,10 +1,10 @@
 // What your crew remember. One line for each small thing you did; they turn up at the table, a few at a time, or when you sit down with somebody.
 export const REM=[
  // the last of the things you did that nobody had ever mentioned
- ['ni-pass',`cass!: You kept that dock pass, sir. Dee's asked for it. She wants to cut the picture out, and leave the DOCK STAFF.`],
- ['ni-come',`moru!: She is standing on the sidewalk for twenty minutes, not going. I am knowing that kind of standing. It is hard on the knees.`],
- ['ni-scarf',`tomas!: She did have her scarf on. Dee. I looked. I told her mother, and she said, "Good," and then she couldn't find her keys.`],
- ['ni-both',`juno!: Hal's drawn me her route. Out full, back full, no nights. She's kept the hat on the other seat. She says that it's a good listener.`],
+ ['ni-pass',`cass!: You took that pass off Captain Gage, sir. She's smiling in the picture. I don't think I've seen her do it in person.`],
+ ['ni-come',`moru!: Captain Gage is standing on that sidewalk for twenty minutes, not going. I am knowing that kind of standing. It is hard on the knees.`],
+ ['ni-scarf',`tomas!: She did have her scarf on. Dee. I looked twice, so as to be quite sure, in case anybody asks us.`],
+ ['ni-both',`juno!: That pilot, Hal, kept on doing it with her hand. Out, and back. By the time we left, she'd got five of the others at it.`],
  ['dg4-fast',`caldis!: You carried that old man through the whole of the Loop, and somebody took their hat off to him. I hope that somebody has told him. I should want to be told.`],
  ['bw-neat',`neve!: I'd have cut the power first. I'm not saying anything. I'm saying that I'd have cut the power first.`],
  ['el-cars',`juno!: Forty welders, and they *sat down* round him. I've been in fights with one welder that made more noise.`],

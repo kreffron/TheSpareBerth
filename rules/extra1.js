@@ -85,7 +85,7 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
    wren: Neve? I don't like this game.
    neve!: No.
    It's all she says. The lights go down, all along the corridor, one after another.`);
-   await battle($,[['enforcer',22,5,'Academy Porter'],['trooper',20,6,'Academy Boy 1'],['trooper',24,5,'Academy Boy 2'],['raider',18,5,'Academy Boy 3'],['spotter',26,6,'Mr. Lark'],['mender',27,5,'Mrs. Lark']],{scale:.84,goal:{type:'reach',zone:[[24,6],[25,6],[26,6],[25,5],[26,5]],text:'Get to the hamper before they get it to the lift.'}},`You wake up in the hamper. Down the corridor, somebody's shouting, "Not on *my* floor!" and there's the crunch of a tray.`);
+   await battle($,[['enforcer',16,5,'Academy Porter'],['trooper',19,6,'Academy Boy 1'],['trooper',21,5,'Academy Boy 2'],['raider',17,6,'Academy Boy 3'],['spotter',26,6,'Mr. Lark'],['mender',27,5,'Mrs. Lark']],{scale:.84,goal:{type:'reach',zone:[[11,5],[12,5],[13,5],[11,6],[12,6],[13,6]],text:'Get to the hamper before they get it to the lift.'}},`You wake up in the hamper. Down the corridor, somebody's shouting, "Not on *my* floor!" and there's the crunch of a tray.`);
    await tell($,`larka: You've no idea what you're doing. Do you know what she'd be worth?
    wrenm: I do, actually.
    And she picks up an ottoman.`);$.like('neve',2)}},

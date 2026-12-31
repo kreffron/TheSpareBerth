@@ -55,7 +55,7 @@ export const kin=$=>$.has('fr-b')?'brother':$.has('fr-f')?'friend':'sister';
 export const frankie=($,id)=>id==='frankie'&&$.has('fr-b')?'frankm':id;
 // Conversation written the way it’s spoken. Each line is “name: words”, and a line without a name is what you see.
 // “name!: words” is said even if that person stayed aboard: they’ve come down for it.
-export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’').replace(/\.\.\./g,'…')}
+export function curl(t){return t.replace(/(^…?|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s“(—])'(?=[A-Z][a-z]|I |nobody)(?!Cause|Til|Eighteen)/g,'$1‘').replace(/'/g,'’').replace(/\.\.\./g,'…')}
 export const script=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^([a-z][a-z0-9]*|@)(!?): (.*)$/);return m?[m[1],curl(m[3]),m[2]]:['',curl(l)]});
 // Companions only speak if they came. Aboard the ship, everybody’s in earshot.
 const BAND=['juno','tomas','neve','caldis','ledger','cass','moru'];

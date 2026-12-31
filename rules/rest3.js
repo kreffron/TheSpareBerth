@@ -27,7 +27,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
       Two of the masked ones have taken a step back. They're feeling at their throats.`,lose:`twin: I haven't the time to be clever with you. I did so like it, before.`,won:'sb-filter'}],
     stand:['Stand up.',`You stand up. So does Moru.
      twin: Yes. I rather thought so.`]});
-  await battle($,[['rogue',14,12,'Masked Adept'],['trooper',9,11,'Masked Trooper 1'],['trooper',18,11,'Masked Trooper 2'],['gunner',21,12,'Masked Gunner'],['mender',12,13,'Masked Medic'],...(f($,'sb-filter')?[]:[['enforcer',15,11,'Masked Breaker'],['raider',7,9,'Masked Climber']])],{scale:f($,'sb-filter')?.78:.92,goal:{type:'guard',ward:['enforcer',14,7,'The Doorway','moru2'],text:'Eleven hundred people are asleep behind you. Nobody gets past the Door.'}},`moru!: You are sleeping on duty. It is all right. I am doing it all the time.
+  await battle($,[['rogue',14,12,'Masked Adept'],['trooper',9,11,'Masked Trooper 1'],['trooper',18,11,'Masked Trooper 2'],['gunner',21,12,'Masked Gunner'],['mender',12,13,'Masked Medic'],...(f($,'sb-filter')?[]:[['enforcer',15,11,'Masked Breaker'],['raider',7,9,'Masked Climber']])],{scale:f($,'sb-filter')?1.05:1.2,goal:{type:'guard',ward:['enforcer',14,7,'The Doorway','moru2'],text:'Eleven hundred people are asleep behind you. Nobody gets past the Door.'}},`moru!: You are sleeping on duty. It is all right. I am doing it all the time.
     They haven't come in. Not one of them wants to be the first.`);
   await tell($,`They're sitting down, wherever they happened to be. And the tall one hasn't moved at all. She hasn't even got her sword out.
    twin: Would you… I'm so sorry. I seem to have…
@@ -98,7 +98,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      `aber: I did have a murmur, you know. I'd rather given up on it. It's been so good about waiting.
      He's gray. It isn't that sort of gray.
      pilar: It's his stupid heart. Fintan says it's just… He says it's tired.`);
-    await choose($,'He\'s quite calm. He looks like a man on a platform, who\'s heard the train.',{ask:['"What do you want, Mr. Abernathy?"',`aber: Eleven years I've been lying here, working out my last words. I'd a good one. It'd got a bit of Latin in it.
+    await choose($,'He\'s quite calm. He looks like a man on a platform, who\'s heard the train.',{ask:['"What do you want, Mr. Abernathy?"',`aber: Twelve years I've been lying here, working out my last words. I'd a good one. It'd got a bit of Latin in it.
       aber: I think I'd just like the window open.`,{like:['moru',2]}],
      moru:['"I\'ll get Moru."',`aber: Must you? She'll only make a fuss.
       You get Moru. She takes his other hand, and it disappears.
@@ -185,7 +185,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    She takes the Door off. She carries it four paces, out into the open, and she plants it in the ground, on its edge, in front of the forty people on the stair.
    moru!: There. Now it is a wall.
    moru!: I am always thinking that I am the one who shuts it. And I could have been doing *this*.`);$.set('mo-door');await $.ui.fx?.('unhinge');
-  await battle($,[['burner',10,14,'Cordon Cleanser 1'],['drone',14,14,'Cordon Drone 1'],['burner',18,13,'Cordon Cleanser 2'],['drone',22,12,'Cordon Drone 2']],{scale:.39,goal:{type:'hold',rounds:6,ward:['mender',14,9,'Dr. Vance','vance'],text:'Dr. Vance is talking to the cordon. She needs six rounds, and she needs to be standing up.',waves:[{at:2,foes:[['walker',12,15,'Cordon Marshal'],['drone',6,12,'Cordon Drone 3']]},{at:4,foes:[['burner',25,11,'Cordon Cleanser 3'],['stalker',24,7,'Mule 1']]},{at:6,foes:[['walker',10,15,'Cordon Marshal 2']]}]}},`There are about sixty of you behind it. Somebody's doing bandages, and somebody's doing sandwiches.
+  await battle($,[['burner',10,14,'Cordon Cleanser 1'],['drone',14,14,'Cordon Drone 1'],['burner',18,13,'Cordon Cleanser 2'],['drone',22,12,'Cordon Drone 2']],{scale:.55,goal:{type:'hold',rounds:6,ward:['mender',14,9,'Dr. Vance','vance'],text:'Dr. Vance is talking to the cordon. She needs six rounds, and she needs to be standing up.',waves:[{at:2,foes:[['walker',12,15,'Cordon Marshal'],['drone',6,12,'Cordon Drone 3']]},{at:4,foes:[['burner',25,11,'Cordon Cleanser 3'],['stalker',24,7,'Mule 1']]},{at:6,foes:[['walker',10,15,'Cordon Marshal 2']]}]}},`There are about sixty of you behind it. Somebody's doing bandages, and somebody's doing sandwiches.
     vance: I've got through to the menu. Keep going!`);
   await tell($,`vance: This is Dr. Adaeze Vance, Secunda Health. I'm the one who wrote you.
    vance: There isn't any plague. It's a box. I put it in. I was wrong. I'm revising the instruction.

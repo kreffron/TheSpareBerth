@@ -29,7 +29,7 @@ const HOUR={
       tomas: You heard it too. So the third one's off. I wonder if anybody's told them.`,lose:`It sounds like pumps.
       tomas: There ought to be three. I'm sure it's nothing. That's what I said about the nine percent.`}],bed:['"Tomas. You’re off duty."',`tomas: I've heard of that. Is it nice?`]});if(a.id==='bed'||a.ok)$.like('tomas',1)}],
   juno:['Sit on the schoolhouse step with Juno.',async $=>{await tell($,`Somebody's scratched lines into the wall by the door, low down, in fives.
-      juno: Two hundred and six. She wasn't making it up.
+      juno: Two hundred and fourteen. She wasn't making it up.
       juno: I've been talking to her in my head, all that time. Only it was the one I left. This one's taller. She's got opinions about soup.`);
     await choose($,'She’s got her thumb on the last line.',{knew:['"She knew you straight away."',`juno: She did, didn't she.`,{like:['juno',1]}],say:['Sit there with her for a bit.',`After a while she shifts up, so that there's more step.`,{like:['juno',1]}]})}],
   room:['Stay where it’s warm, and listen to Dov and Amal.',async $=>{await $.say(ROWS[$.next('amalrow',ROWS.map((_,i)=>i))]);await $.say(ROWS[$.next('amalrow',ROWS.map((_,i)=>i))])}]};

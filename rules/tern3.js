@@ -56,7 +56,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
    rask: There's a ship due at Post Eleven tomorrow. The *Constancy*. Two hundred and forty people in blue. I'd like the codes for the post's air, Neve. I'd like the lights to go out on something that they'll notice.`);
   await tell($,`Nobody moves.
    rask: You did it for us before. You were quick about it.
-   rask: Corrigan. She never told you? It was the best thing we ever –
+   rask: Corrigan. She never told you? It was the best thing we ever…
    cass: What did he say?`);
   const b=await choose($,'It\'s warm in here. Neve\'s looking at you. It isn\'t a plea. She\'s just waiting to see which way it\'s going to come from.',{her:['"Neve. You tell him. I\'m right here."',`neve: It was me. It was my codes.
      neve: They said it'd be empty. They said they'd just put the lights out. I gave them the numbers over a cup of tea. It was two hundred and six people, Cass. I've got a list.

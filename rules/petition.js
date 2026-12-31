@@ -51,7 +51,7 @@ O2.side('case2','The Captain Will Hear You: The Top Sluice',['om-thirteen'],[{f:
    hobb: And the bell went. And there was nobody there.
    dell: My sister was having her baby. It was coming the wrong way round. I went for the midwife. I ran.
    hobb: And my bottom field's in the river. That's beans for a year. I want his name off the terrace. He's had his share. I had mine.
-   dell: They're both all right. The baby's called Hope. — I'd do it again. That's what I can't… I'd do it again.`);
+   dell: They're both all right. The baby's called Hope. I'd do it again. That's what I can't… I'd do it again.`);
   const a=await choose($,'It\'s stopped raining. Everybody\'s come out to do something quietly, nearby.',{
    d:['"You had the watch. You send somebody else for the midwife, and you stay."',`dell: There wasn't anybody.
      you: There's always a bell.
@@ -142,7 +142,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
      She hasn't. She has a face like a shut door. She sits down.
      It takes him all night. In the morning, she holds the cup for him.
      nell: It isn't all right. It's never going to be all right. Drink your water.`,{if:known($,'m'),tag:'Known for mercy',lean:'m2',set:'p4m'}]});
-  await twist($,a.id,`anselm: Forgive me. I had been told about you, and I believed it. It's a bad habit.`)}}]);
+  await twist($,a.id,`anselm: Forgive me. I had been told about you, and I believed it. It is a bad habit.`)}}]);
 
 // ---------- Secunda: the drawer ----------
 S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{

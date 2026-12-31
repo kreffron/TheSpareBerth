@@ -14,7 +14,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
     throw:['Throw the ball first.',`It goes about a block. Then he looks at you, quite kindly.
      He goes and gets it. He's being polite. He puts it down, and he picks up the sandwich again, and he starts from the beginning.`,{like:['tomas',2]}]});$.ui.pet?.(15,11)}},
  {f:'dg4-2',id:'halsted',at:['union',27,11,'The dog, sitting nicely'],who:[['teach',29,13,-1.5]],text:'He goes round the station every day. He takes one sandwich from somebody different, and he carries it all the way to the Pier.',run:async $=>{await tell($,`He's sitting in front of a lady on a cot, with his head on one side. She has a sandwich. She tears it in half.
-   teach: Oh, that's Halsted. He does the rounds. It's a different person every day, and he never comes to the same one twice in a week. We thought he'd got puppies.
+   teach: Oh, that's Halsted. He does the rounds. It's a different person every day, and he never comes to the same one twice in a week. We thought he had puppies.
    teach: But he's a boy. We checked. We did it as a project.
    He has two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
    moru: Thank you. I will carry it.
@@ -58,7 +58,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
     quiet:['"Walk with me, Eddie."',`eddie: Sure. Sure! I love a walk.
      You go round the corner. He gets the ring out before you've asked. He has it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`,{lean:'w2',set:'ps-quiet',like:['neve',2]}]});
-   await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd sooner that you heard it down there.`)}},
+   await tell($,f($,'ps-told')?`marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.`:`eddie: Come and see the shop. It's under the station. I'd rather you heard it down there.`)}},
  {f:'ps-2',id:'eddie',at:['union',8,18,'A printing press, still warm'],who:[['eddie',8,17,0]],text:'Eddie\'s an engraver. He was picked. The only real pass in that shop is his own.',run:async $=>{await tell($,`An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like small washing.
    eddie: I'm an engraver. I did the dollar bill. I did the lady's hair. So then I get a letter. "The bearer is expected." They'll need money, see, where they're going. They'll need somebody to draw it.
    He takes one down that isn't on the line. It's in a frame, on its own.
@@ -114,7 +114,7 @@ C.side('film','How It Ends',['ci-winnie'],[
   {f:'lr-cop',at:['loop',18,9,'A cop who knows a guy'],who:[['cop',18,10,3]],run:async $=>{await tell($,`cop: It's a murder. It's *obviously* a murder. It's foggy.
      cop: My uncle ran the candy counter. He saw it fourteen times. She says, "I've got something to tell you," and there's a splash. And the last thing you see is the hat.
      juno: Whose hat?`)}},
-  {f:'lr-win',at:['union',22,7,'Miss Okafor, who\'s heard you asking'],who:[['winnie',22,6,0]],run:async $=>{await tell($,`winnie: Oh, that old thing. Gladys and I snuck in. We hadn't got a nickel.
+  {f:'lr-win',at:['union',22,7,'Miss Okafor, who\'s heard you asking'],who:[['winnie',22,6,0]],run:async $=>{await tell($,`winnie: Oh, that old thing. Gladys and I snuck in. We didn't have a nickel.
      winnie: She says, "I've been writing to you. I've been writing to you for years, and I never put a stamp on it."
      She does a line, and she stops.
      winnie: It might not have been that. Gladys was holding my hand. I may have been listening to something else.`)}}]},
@@ -155,10 +155,10 @@ C.side('film','How It Ends',['ci-winnie'],[
 C.side('xmas','Since Christmas',['ci-el'],[
  {f:'xm-1',id:'delac',at:['el',10,4,'A small old lady, by the window'],who:[['delac',9,4,1.4]],text:'Mrs. Delacroix has been going round on the Brown Line since Christmas. She\'s got her key in her glove.',run:async $=>{await tell($,`She has her best coat on, and a hat, and a string bag with an orange in it.
    delac: Is it still going round, dear?
-   delac: I only came out for a dollar. The meter'd gone, you see. It was Christmas Eve. I said to Ray, "I'll be ten minutes." And it was a different man on the corner, and he hadn't any change.
+   delac: I only came out for a dollar. The meter ran out, you see. It was Christmas Eve. I said to Ray, "I'll be ten minutes." And it was a different man on the corner, and he didn't have any change.
    delac: I was forty minutes.
    There's a building, with a lot of dark windows. She turns her head as it goes by. She must do it every time.
-   delac: That's us. Third floor. I have the key. I just haven't liked to.`);
+   delac: That's us. Third floor. I have the key. I just haven't been able to.`);
    await choose($,'The orange has gone quite hard. You don\'t think she\'s noticed.',{sit:['Sit down next to her.',`You go round again. She tells you about him. He couldn't whistle. He *thought* that he could.
      On the third time, when the dark windows are coming up, she takes hold of your sleeve.
      delac: Would you come? You wouldn't have to do anything.`,{lean:'p2',set:'xm-sat',like:['moru',3]}],

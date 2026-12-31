@@ -36,7 +36,7 @@ after(C,'ci-top2',
       where:['"Where will you meet him?"',`dee: At the door. There's got to be a door, and he's got to come in it.
        She's obviously thought about it a good deal.
        juno!: …I need to go and stand over there for a minute.`,{like:['juno',2]}]})}},
-  {f:'ni-doc',id:'docn',at:['slips',20,9,'A woman, looking at her watch'],who:[['docn',21,9,-1.5]],run:async $=>{await tell($,`docn: Is it always this slow? I only ask because I've got nineteen people on drips at Union Station.
+  {f:'ni-doc',id:'docn',at:['slips',20,9,'A woman, looking at her watch'],who:[['docn',21,9,-1.5]],run:async $=>{await tell($,`docn: Is it always this slow? I only ask because I've got nineteen people on IVs at Union Station.
      docn: The other doctor comes on at ten. It's all been arranged. I've got a receipt.
      tomas!: What's his name?
      docn: It doesn't say. It just says "relief."`);

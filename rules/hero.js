@@ -20,7 +20,7 @@ export const PLAYS={
   fieldtech:{ease:'Takes some care',now:['Arc Bolt: ruins shields and machines','Tech powers: heal, jam a gun, send up a drone'],soon:['Every few levels: bigger powers','Level 8: your drone shoots twice']},
   adept:{ease:'For when you know the rules',now:['Pulse: a blast that never runs out','Gifts: throw people, hold them still, turn a shot aside'],soon:['Every few levels: bigger gifts','Level 8: turning a shot aside costs nothing']},
   pathfinder:{ease:'Easy to play',now:['Mark: pick a foe, and hit it for 1d6 more each time','+2 to hit with guns, and the longest reach there is'],soon:['Level 2: a free mark when the last one falls','Level 5: attack twice']},
-  keeper:{ease:'Easy to play',now:['Smite: 1d8 more damage, once a turn, close up','A touch that heals, and +1 armor for whoever stands near you'],soon:['Level 5: attack twice','Level 7: +2 armor for them instead']},
+  keeper:{ease:'Easy to play',now:['Heavy blow: 1d8 more damage, once a turn, close up','A touch that heals, and +1 armor for whoever stands near you'],soon:['Level 5: attack twice','Level 7: +2 armor for them instead']},
   marshal:{ease:'For when you know the rules',now:['Order: one of your crew attacks at once, for 1d6 more','Rally: give everybody’s shields back'],soon:['Level 11: attack twice, and give two orders at a time']},
   riftblade:{ease:'Takes some care',now:['Rift step: be somewhere else, up to 6 tiles away','1d8 more damage, once a turn, with a blade'],soon:['Level 5: attack twice','Level 14: rift steps cost nothing']}};
 export const TYPES={kinetic:'half as good against shields',shock:'ruins shields and machines, but does half to people',thermal:'good against everybody',force:'good against everybody'};

@@ -97,7 +97,7 @@ export const ROW={
 'tomas cass':[`cass: They gave me an order, sir. I know it was a bad one. But if everybody only did the good ones, it wouldn't be an army.
    tomas: My dear boy. I followed a bad order once, for two years. It was beautifully typed. I've been trying to put it right ever since.
    cass: But you didn't *know*, sir.
-   tomas: I knew by the Thursday. I'd got a wife, and a pension.`,'Neither of them\'s looking at the other one.',{
+   tomas: I knew by the Thursday. I'd got a husband, and a pension.`,'Neither of them\'s looking at the other one.',{
   a:['"If it stinks, don\'t do it. Come and tell me, and we\'ll both not do it."',`cass: Is that an order, sir?
      tomas: That's the best one I ever heard.`,{like:['tomas',2],lean:'m1'}],
   b:['"You can\'t run a watch if nobody\'ll do as they\'re told."',`cass: No, sir. That's what I mean.

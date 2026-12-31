@@ -82,7 +82,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    whit: They told people. That's what happened.
    whit: He was a good man, their mayor. He was rather like yours. He read it out on the radio, with the real numbers in, and he said, "We'll face it together." And there was a shelter. And it had one door, and it opened inwards.
    whit: I'd got the list. I knew how many it would hold. So they put me at the top of the stairs, to count.`);
-  await tell($,`whit: It took about an hour. It was eleven thousand people. There was plenty of air, Captain. There was air for *weeks*. It wasn't that. It was knowing.
+  await tell($,`whit: It took about an hour. It was six thousand people. There was plenty of air, Captain. There was air for *weeks*. It wasn't that. It was knowing.
    Captain Gage is in the doorway. She's heard all of it.
    gage: You told us that was a gas main.
    whit: Yes. I tell everybody that.

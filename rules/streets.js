@@ -191,7 +191,7 @@ const LOOK=[
   ['union',any,'st-wall4',59,34,'A wall of photographs',`About one in five has got a big red FOUND across it, and somebody's drawn a face on every one of those.`],
   ['union',any,'st-shoe',18,3,'Children\'s shoes, in a row',`TAKE A PAIR. LEAVE A PAIR IF YOU CAN.`],
   ['loop',any,'st-mural',28,43,'A mural',`It's a lake, with a sun coming up out of it, three stories high. They ran out of yellow about two thirds of the way across. It looks better.`],
-  ['loop',any,'st-hydrant',80,7,'A phone box',`It doesn't work. Somebody's written a number on the glass anyway, and under it: *Try it. You never know.*
+  ['loop',any,'st-hydrant',80,7,'A phone booth',`It doesn't work. Somebody's written a number on the glass anyway, and under it: *Try it. You never know.*
    You try it. You do know, really.`],
   ['river',any,'st-loveboat',40,4,'Padlocks, on a railing',`There's one that's been cut off, thrown down, and then, by the look of it, put back on again with a bigger lock.`],
 ];

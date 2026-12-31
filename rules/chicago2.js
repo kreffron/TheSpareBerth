@@ -155,7 +155,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
   {f:'dg-bun',at:['union',28,13,'A teacher, and an old lunchbox'],who:[['teach',29,13,-1.5]],run:async $=>{await tell($,`teach: Poppy seeds? We grew them for science. They've each got a jar. They've each got a name.
      Thirty jars, and thirty children, watching you.
      teach: You'd need about two hundred for one bun. Ask nicely.`);await choose($,'The one on the end is called Gerald. He\'s got a face drawn on him.',{ask:['"Would Gerald like to be famous?"',`It takes ten minutes, and there's a show of hands.
-       You get two hundred and thirty seeds, and a note that says that Gerald likes to be near the top.`,{like:['tomas',1]}]})}},
+       You get two hundred and thirty seeds, and a note that says that Melvin likes to be near the top.`,{like:['tomas',1]}]})}},
   {f:'dg-must',at:['loop',6,10,'The deep dish side of the street'],who:[['dish',5,10,1.5],['tavern',8,10,-1.5]],run:async $=>{await tell($,`Somebody's painted a white line down the middle of the sidewalk, and there's a man on each side of it. They've got the same nose.
      dish: Pizza has got walls! You need a fork! It's a commitment!
      tavern: It's a casserole! You cut it in squares, it's thin, you hold it in one hand, you hold a beer in the other. That's how God intended!
@@ -265,7 +265,7 @@ C.side('six6','There Were Six of Us',['ci-winnie'],[
   {f:'sx-a',at:['nave',5,13,'An old man, talking to a photograph'],who:[['gladh',4,14,.6]],run:async $=>{await tell($,`gladh: She said, "Harold, they'll write back." I said, "Glad, it's a hundred and fifty years." She said, "Well, then I'll wait up."
      You tell him.
      He turns the photograph round, so that it's facing you.
-     gladh: Say it again. She was a bit deaf.`);$.like('moru',2)}},
+     gladh: Say it again. She was a little deaf.`);$.like('moru',2)}},
   {f:'sx-b',at:['pier',5,8,'A lady, feeding a seagull her own sandwich'],who:[['bern',4,8,1.4]],run:async $=>{await tell($,`bern: The letter? The one with "Look to your own defense"? I said, there's an S. Win said, there's a C. We didn't speak for a month.
      bern: They answered?
      bern: We only did it 'cause it was raining. We couldn't go out.`);$.like('ledger',2)}}]},
