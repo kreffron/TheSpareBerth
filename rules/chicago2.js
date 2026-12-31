@@ -5,7 +5,7 @@ import {battle} from './tern2.js';
 import {C} from './chicago.js';
 import {after} from './ring3.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
-C.cast({sub:['Rosemary, who built submarines','sub'],tib:['Mr. Tibbets, Lane Office','tib'],guardc:['A Continuance guard','contg'],dish:['Big Lou, deep dish','dish'],tavern:['Little Lou, tavern style','tavern'],beef:['Tina, Italian beef','beef'],ketch:['A man in a long coat','ketch'],judge:['Mrs. Stavros, aged ninety-one','judge'],picklec:['Dolores, pickles','picklec'],ump:['The umpire, aged ten','ump'],gladh:['Harold, who was married to Gladys','gladh'],bern:['Bernice, a typist','bern']});
+C.cast({sub:['Rosemary, who built submarines','sub4'],tib:['Mr. Tibbets, Lane Office','tib'],guardc:['A Continuance guard','contg'],dish:['Big Lou, deep dish','dish'],tavern:['Little Lou, tavern style','tavern'],beef:['Tina, Italian beef','beef'],ketch:['A man in a long coat','ketch'],judge:['Mrs. Stavros, aged ninety-one','judge'],picklec:['Dolores, pickles','picklec'],ump:['The umpire, aged ten','ump'],gladh:['Harold, who was married to Gladys','gladh'],bern:['Bernice, a typist','bern']});
 C.door('loop','el',31,10,'Up to the L',[2,3],'ci-tower',$=>0);C.door('el','loop',0,3,'Down to Wabash',[30,9]);
 C.door('river','tunnel',3,3,'A manhole, with a ladder',[1,6],'ci-el',$=>tell($,`It's a manhole. It says DEEP TUNNEL, 1975. Somebody's chalked underneath, *You don't want to*.`));C.door('tunnel','river',0,6,'Up the ladder',[4,3]);
 after(C,'ci-tower',

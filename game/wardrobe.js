@@ -56,6 +56,12 @@ export const NAMED={
  osric:P('m','man',2,'parted','red','shirt:d8d0c0 vest:4a6a5a trousers:5a4a3a boots:3a2a1e',{shape:slim}),
  lund2:P('f','woman',2,'buns','gray','shirt:5a6a52:button trousers:44483c apron:6a5a48 boots:2a241e',{shape:stout,size:1.02}),
  // ---- Brendan’s Rest
+ sub4:P('f','woman',2,'shortf','white','shirt:e4dccb:button jacket:3d5268:weave trousers:4a4640 scarf:c8a040 boots:2c241e',{shape:{fat:.4,head:1.08},size:.9}),
+ nowak4:P('m','man',2,'short','white','shirt:6a86a8:button vest:3c4250 trousers:3a3e48 belt:2a2018 boots:1e1a18',{beard:true,brow:0xe4e0d8,shape:{...old,fat:.35},size:.96}),
+ marisol4:P('f','woman',4,'long','dark','shirt:c86a4a:knit jacket:4a4038:weave trousers:3a3c48 boots:2c2018',{shape:slim}),
+ buyer4:P('m','man',4,'short','black','shirt:d8ccb0:button jacket:5a5048:weave trousers:44464e boots:2a2220'),
+ medic5:P('m','man',5,'short','black','shirt:e8ecee:button trousers:2c3a4c belt:1c1c20 boots:1c1a1a',{shape:{sw:1.04}}),
+ luca:P('m','man',2,'parted','gray','shirt:22222a:knit trousers:26262c shoes:161414',{shape:{fat:.9,sw:.95},size:.93}),
  oonagh:P('f','woman',2,null,'red','headscarf:33405c shirt:6a5a48 longskirt:6a5a48:weave apron:e8e0d0 belt:3a2a1c shoes:2c2018',{shape:{fat:.85,sw:1.02},size:1.03}),
  nurseb:P('f','woman',5,null,'black','headscarf:f0ece4 shirt:5a7488 longskirt:5a7488 apron:f0ece4 shoes:2a2624'),
  novice:P('f','woman',4,null,'dark','headscarf:5a4a34 shirt:7a6a50 longskirt:7a6a50:weave belt:4a3a28 shoes:2c2018',{shape:slim,size:.97}),

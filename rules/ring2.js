@@ -62,7 +62,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`You'd thought it would be grand. It's a hall, with a bicycle in it.
    Cups on the stairs, and on the piano, each with an inch of cold tea in it.
    maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
-  await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. She's about seventy. She's got a good suit on, and no shoes.
+  await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. Her hair's white, and nobody's brushed it. She has a good coat on, and no shoes.
    maren: You'll be the courier. You're late.
    maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew nobody was, they'd fight. And then I couldn't think how to come out and say I'd… One leaves it a day. And then it's eleven weeks.`);
   const a=await choose($,'There\'s a letter on the table. It\'s been folded and unfolded so many times that it\'s coming apart.',{sit:['Sit down on the floor.',`You sit. It *is* warm.

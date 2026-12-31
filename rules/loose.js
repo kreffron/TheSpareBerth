@@ -178,7 +178,7 @@ at(S3,'a3-crack',{first:$=>say($,`You've seen him before. He had egg on his cuff
 at(B,'br-scrub',{last:$=>say($,`juno!: Hang on. Turn that one over.
    There's a packer's stamp on the bottom of the box, under the ribbon. INARI. AIR WORKS STORES. It has a neat initial next to it.
    juno!: That's *home*. That's our stores. Who's got the key to our stores?`)});
-S3.cast({crane3:['Mr. Crane, of Pureair','crane'],buyer:['A man with a baby on his arm','walk3'],sandm:['A woman from the queue','x-sandm']});
+S3.cast({crane3:['Mr. Crane, of Pureair','crane'],buyer:['A man with a baby on his arm','buyer4'],sandm:['A woman from the queue','x-sandm']});
 S3.side('sand','With Good Wishes',['a3-soup'],[
  {f:'sa-1',at:['long',26,4,'A shop with a ribbon on the door'],who:[['crane3',26,3,0],['buyer',24,5,1.4]],text:'A shop on the Long Mile is selling air filters, in lovely white boxes. You\'ve seen the boxes before.',run:async $=>{
   await tell($,`PUREAIR. FOR THE ONES YOU LOVE. There's a pyramid of white boxes in the window, each with a bow on it. There's a line out of the door.
