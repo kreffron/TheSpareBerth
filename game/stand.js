@@ -19,4 +19,4 @@ export const STAND=[
  L_(/made out of trunks/,'baggage',['@trunks',-.5,-.2,.3,1],['@trunks',.6,-.4,-.4,1]),L_(/hat, on the snow/,'redoubt',['n_hat',0,0,.4,1]),L_(/gap in it/,'thing',['e_drum',-.6,-.2,0,.4],['e_cello',.6,-.3,.4,.4]),
  L_(/^Something pinging/,'flats',['q_crate_metal',0,0,.3,.7],['n_radio',0,0,.2,1,.62]),L_(/^A button, and/,'plague',['control_console',0,-.3,0,1]),L_(/gate, to the motors/,'gallery',['x_gate',0,-.2,0,1]),
 ];
-export const wants=(place,label)=>STAND.find(q=>(!q.at||q.at===place)&&q.re.test(label));
+export const wants=(place,label,id)=>STAND.find(q=>q.id?q.id===id:(!q.at||q.at===place)&&q.re.test(label));

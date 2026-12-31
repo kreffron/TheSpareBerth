@@ -11,7 +11,7 @@ export const GIFTS={
   mile:[["rv_blue",89,26.5,0,1],["rv_army",71.5,35.5,4.71,1]],
   pier:[["rg_crane",2.5,4.5,3.14,1],["st_red",29.5,2.5,0,1]],
   kestrel:[["rg_crane",7.5,16.5,1.57,1]],
-  mine:[["rg_borer",14.5,8.5,4.71,1],["ml_crusher",56,21.5,3.14,1]],
+  mine:[["rg_borer",10.4,10.2,4.5,1],["ml_crusher",56,21.5,3.14,1]],
   laststep:[["rv_truck",9.5,9.5,4.71,1]],
   terrace:[["rg_roller",72.5,19.5,0,1],["st_blue",41.5,39.5,0,1]],
   works:[["ml_arm",27.5,30.5,1.57,1],["ml_reactor",28,8.5,1.57,1],["ml_press",54.5,20.5,-1.57,1],["ml_crusher",36,26.5,-1.57,1]],

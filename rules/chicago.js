@@ -198,7 +198,9 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
 {f:'ci-river',id:'bridge',at:['river',25,7,'The last bridge, with a great many brass buttons on it'],who:[['gage',30,7,-1.5]],goal:'Midnight. Get to the Lungs, before she takes them.',run:async $=>{
   await tell($,`The bridges are going up. They're going up one after another, all along the river.
    There's one left. It's got the Continuance on it.
-   gage: That's far enough, Captain. Please. I really mean please.`);
+   gage: That's far enough, Captain. Please. I really mean please.`,f($,'ni-done')&&`She isn't looking at you. She's looking past you, at all the people.
+   gage: Did she have her scarf on?
+     you: ${f($,'ni-tied')?'I did it up. She says you do it too tight.':'She did.'}`);
   const a=await choose($,'People have come up behind you. You hadn\'t noticed. A man in an apron. A boy with a tank on his back. An old lady, with a hat, and a typewriter.',{gage:['"Is your sister at Union Station?"','',{skill:'insight',dc:f($,'gage-doubt2')?20:23,win:`gage: Row nine.
      She's looking past you.
      She takes her cap off. She drops it in the river.
@@ -209,6 +211,11 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      The bridge is a long one, and the far end of it's full of people.
      gage: I took an oath. It had the word "people" in it. It was right near the beginning.
      She takes her cap off. She turns round, so that she's facing the other way.`,{if:known($,'d'),tag:'Known for doing your duty',lean:'d2',set:'gage-turn',like:['cass',3]}],
+    dee:['"She didn\'t go, Captain. She\'s at Union Station. She\'s waiting for Ty."',`gage: She got out of the *line?*
+     you: ${f($,'ni-true')?'She sat on her suitcase. She told us to tell you that she wasn\'t going.':'She bit a man.'}
+     It isn't a laugh, quite. She has to put the back of her glove against her mouth.
+     gage: I was going to be so brave about it.
+     She takes her cap off, and she drops it in the river.`,{if:f($,'ni-done'),set:'gage-turn',like:['moru',4]}],
     winnie:['Let Miss Okafor go first.',`She walks right up to the front. She looks at the nearest one.
      winnie: I know you. You're Dolores's boy. Does she know you're out here?
      "…No, ma'am."
@@ -244,7 +251,8 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    whit: Captain. She isn't running, is she?`)}},
 {f:'ci-last',id:'huron',at:['lungs',16,8,'Between the engines and everybody else'],who:[['augie',14,9,1.2],['whit',27,8,-1.5]],goal:'Hold the Lungs.',run:async $=>{
   await tell($,`She's come herself, with a lamp, and a long blue coat, buttoned right up to the neck. She has a hundred men, and a machine that was built for lifting ships. It's got Erie's heart in it. You know the sound by now.
-   whit: Four hours. I did say. Michigan next, please.
+   ${f($,'ni-gone')?`whit: Two of them got away. That's two thousand. I shan't pretend that I'm not glad.
+   whit: Michigan next, please.`:f($,'ni-stuck')?`whit: Somebody's had the screws out of my ships. I've sent for some more. Michigan next, please.`:f($,'ni-told')?`whit: I have nine empty ships, and I find that I've come anyway. One gets into the way of a thing. Michigan next, please.`:`whit: Four hours. I did say. Michigan next, please.`}
      you: No.
    moru: No, thank you.
    You hadn't told anybody to line up. They've done it anyway, on either side of you. Juno's cracking her knuckles. Tomas has given Augie his good wrench, and kept the bad one.
@@ -254,7 +262,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    juno!: Say it after.
    ledger!: A hundred and four, and one machine. I make it thirteen each. I have allowed for the Captain to have fourteen.
    cass!: Very fair.`);
-  const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),any($,'gage-turn'),any($,'ri-winnie'),any($,'lu-call'),!!top($,22),['pt-1','pt-2','pt-3','pt-4','pt-5'].filter(k=>f($,k)).length>2,f($,'oy-fleet'),friends($).length>=2].filter(Boolean).length;
+  const n=[any($,'d1-open'),any($,'d2-open'),any($,'d3-open'),any($,'gage-turn'),any($,'ri-winnie'),any($,'lu-call'),any($,'ni-told','ni-stuck'),!!top($,22),['pt-1','pt-2','pt-3','pt-4','pt-5'].filter(k=>f($,k)).length>2,f($,'oy-fleet'),friends($).length>=2].filter(Boolean).length;
   const hd=top($,8);await tell($,hd==='m'&&`One of her guards has stopped.
      guardc: They said that if you put it down, you'd let us go home. Is that… is that so?
      He puts it down so carefully. He goes home.`,
@@ -328,12 +336,12 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`It's six in the morning.
    mayor: I told them seven years. Last night I said nine days, and this morning I said seven years. You know what they did? They asked what time was breakfast.
    mayor: So now they want to hear from you. It goes out to the whole city. And Wilf's got it going out the other end, on your side.
-   He taps it. It goes *thunk* on nineteen worlds.`);
+   He taps it. It goes *thunk* on nineteen worlds.`,f($,'ni-done')&&`Two children are under the table, playing checkers on a suitcase. Somebody's black ones have turned out to be buttons.`);
   await tell($,`winnie: You don't have to be fancy. I'd just say it.
    They wrote to you, because somebody ought to know. They told you not to come. They said they were sorry.
    And there's a law, that's older than anybody. Whoever's out there, you let them in. It's only that nobody'd ever thought which *side* of the door they'd be on.`);
   const hd=top($,8);await tell($,hd==='m'&&`Somebody's holding up a sheet, at the back. It's got WE HEARD YOU DON'T STAY MAD on it, in house paint.`,hd==='s'&&`They've all stood up.`,hd==='h'&&`Nobody's asking if it'll be good news. They've heard about you. They've just got hold of each other's hands.`,hd==='w'&&`"What's the angle?" somebody shouts. There's a laugh. It's a friendly one. They'd quite like there to *be* an angle.`,hd==='p'&&`They've left a gap, at the front. They've saved you a seat.`,hd==='d'&&`Somebody's got the letter. It's the first page, and the second. They've put them up on the big board, where the trains go. ARRIVED, it says.`);
-  const ships=any($,'sw-fleet','nm-claim','end-reform','d1-open','oy-fleet'),many=['d1-open','d2-open','d3-open','me-land'].filter(k=>f($,k)).length+(top($,22)?1:0)+(f($,'mail-in')?1:0)>=3;
+  const ships=any($,'sw-fleet','nm-claim','end-reform','d1-open','oy-fleet','ni-told','ni-stuck'),many=['d1-open','d2-open','d3-open','me-land'].filter(k=>f($,k)).length+(top($,22)?1:0)+(f($,'mail-in')?1:0)>=3;
   const a=await choose($,'What does the Hyades say?',{both:['"Open the road. Both ways. What we\'ve got is yours, and there\'s a berth for whoever wants one."',`Nobody cheers. It isn't like that. It's just that forty thousand people have all breathed out.
      And then the speaker on the wall goes *pop*.
      ferry: Tern here. We've been talking. We've got a hundred and twelve spare beds. — Terrace Nine. There's a barn. — This is the *Perpetua*. We have six hundred cabins, and I'm told that the ice sculpture will have to go. — Inari. It's Dov. We're putting up more plates.

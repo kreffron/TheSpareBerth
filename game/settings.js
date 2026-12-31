@@ -1,6 +1,6 @@
 // Choices that belong to the player, not to one saved game
 const KEY='spare-berth-settings',got=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}})();
-export const set={follow:true,speed:1,music:.7,fx:.8,voice:0,auto:false,big:false,look:-1,sway:true,hands:true,size:0,eyes:'',calm:false,caps:false,easy:false,film:true,mouse:true,minds:true,rising:true,words:false,hum:.5,keys:null,...got};
+export const set={follow:true,speed:1,music:.7,fx:.8,voice:0,auto:false,big:false,look:-1,sway:true,hands:true,size:0,eyes:'',calm:false,caps:false,easy:false,film:true,mouse:true,turn:1,minds:true,rising:true,words:false,hum:.5,keys:null,...got};
 // The voices are stand-ins, and a good many lines have changed since they were made. They've been taken out until they're redone, and wait in old-voices/ on GitHub
 if(!set.hush2){set.voice=0;set.hush2=true;try{localStorage.setItem(KEY,JSON.stringify(set))}catch{}}
 if(set.big&&!set.size)set.size=1;
