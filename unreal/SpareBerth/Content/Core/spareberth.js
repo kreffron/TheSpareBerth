@@ -9834,14 +9834,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return o.sway ? o.d + Math.sin(this.t * 0.8 + o.o) * o.sway : o.d;
         }
         // steer −1..1, push: lean on the pole. dt in seconds.
-        move(b, steer, push2, dt) {
+        move(b, steer, push3, dt) {
           if (b.done) {
             b.v *= Math.exp(-dt * 0.8);
             b.s += b.v * dt;
             return;
           }
           b.bump = Math.max(0, b.bump - dt);
-          const pole = push2 && b.wind > 0.02 && !b.bump;
+          const pole = push3 && b.wind > 0.02 && !b.bump;
           b.wind = clamp2(b.wind + (pole ? -0.3 : 0.085) * dt, 0, 1);
           b.pole = pole;
           let top2 = (pole ? 13.4 : 9.6) * b.skill * (b.you ? 1 : this.C.pace);
@@ -9916,11 +9916,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           const e = best5.d - b.d;
           return [clamp2(e * 0.55, -1, 1), b.wind > 0.55 && Math.abs(e) < 1.5 || b.pole && b.wind > 0.12];
         }
-        step(dt, steer, push2) {
+        step(dt, steer, push3) {
           if (this.state === "ready") return;
           this.t += dt;
           for (const b of this.boats) {
-            if (b.you) this.move(b, steer, push2, dt);
+            if (b.you) this.move(b, steer, push3, dt);
             else {
               const [s, p] = this.think(b, b.nerve);
               const lag = clamp2((this.boats[0].s - b.s) / 90, -0.05, 0.06);
@@ -20249,11 +20249,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     [/^casino$/, /^A Guest With a Violin Case/, 3, [["raider", "A Guest With a Knife 7"], ["trooper", "A Guest With a Pistol"]], "Two of the people at the next table haven’t run away."],
     [/^laststep$/, /^Pruner/, 3, [["drone", "Pruner 7"], ["drone", "Pruner 8"]], "There’s more snipping, further down the steps."]
   ];
-  function more(place, foes3, goal3, lead3, level2) {
+  function more(place, foes3, goal3, lead4, level2) {
     if (level2 < 8) return goal3;
     const m2 = MORE.find((q14) => q14[0].test(place) && foes3.some((f51) => q14[1].test(f51[3] || "")));
     if (!m2 || goal3?.waves?.length > 1) return goal3;
-    const d = (f51) => Math.hypot(f51[1] - (lead3?.x || 0), f51[2] - (lead3?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
+    const d = (f51) => Math.hypot(f51[1] - (lead4?.x || 0), f51[2] - (lead4?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
     return { type: "rout", ...goal3, text: ((goal3?.text || "") + " " + m2[4]).trim(), waves: [...goal3?.waves || [], { at: m2[2], foes: m2[3].map(([k, n, was2], i) => [k, q13[1] + (i % 2 ? 2 : -1) * (i ? 1 : 0), q13[2] + i % 3 - 1, n, ...was2 ? [was2] : []]) }] };
   }
   function cover(list, place = "") {
@@ -20588,7 +20588,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var all = (map2, u, n) => [...reach({ map: map2, units: [] }, u, n).values()];
   function lay(g, map2, party, list) {
     if (!g) return g;
-    const lead3 = party[0], who = list.find((u) => g.who_ && u.name === g.who_) || list[0];
+    const lead4 = party[0], who = list.find((u) => g.who_ && u.name === g.who_) || list[0];
     if (g.type === "leader") {
       who.chief = true;
       if (!who.boss) who.hp = who.hpMax = Math.round(who.hpMax * 1.45);
@@ -20598,14 +20598,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (L2 > 3) who.hp = who.hpMax = Math.max(who.hpMax, Math.round(Math.min(20 * (L2 + 2), who.hpMax * 2.6)));
       return g;
     }
-    const home4 = reach({ map: map2, units: [] }, lead3, 90), far2 = (p) => home4.get(p.y * 100 + p.x)?.d ?? 99, patch = (c) => {
+    const home4 = reach({ map: map2, units: [] }, lead4, 90), far2 = (p) => home4.get(p.y * 100 + p.x)?.d ?? 99, patch = (c) => {
       const o = [];
       for (let y = c.y - 1; y <= c.y + 1; y++) for (let x = c.x - 1; x <= c.x + 1; x++) if (home4.has(y * 100 + x)) o.push({ x, y });
       return o;
     };
     if (g.type === "seize") {
       if (!g.zone?.length) {
-        const C2 = { x: list.reduce((t, u) => t + u.x, 0) / list.length, y: list.reduce((t, u) => t + u.y, 0) / list.length }, m2 = { x: (C2.x + lead3.x) / 2, y: (C2.y + lead3.y) / 2 };
+        const C2 = { x: list.reduce((t, u) => t + u.x, 0) / list.length, y: list.reduce((t, u) => t + u.y, 0) / list.length }, m2 = { x: (C2.x + lead4.x) / 2, y: (C2.y + lead4.y) / 2 };
         let b = null;
         for (const p of home4.values()) {
           if (p.d < 3 || p.d > 14 || patch(p).length < 7) continue;
@@ -20627,11 +20627,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return g;
     }
     if (g.type === "reach" && !g.zone?.length) {
-      const C2 = { x: list.reduce((t, u) => t + u.x, 0) / list.length - lead3.x, y: list.reduce((t, u) => t + u.y, 0) / list.length - lead3.y }, n = Math.hypot(C2.x, C2.y) || 1;
+      const C2 = { x: list.reduce((t, u) => t + u.x, 0) / list.length - lead4.x, y: list.reduce((t, u) => t + u.y, 0) / list.length - lead4.y }, n = Math.hypot(C2.x, C2.y) || 1;
       let b = null;
       for (const p of home4.values()) {
         if (p.d < 9 || p.d > 20 || patch(p).length < 5) continue;
-        const v = ((p.x - lead3.x) * C2.x + (p.y - lead3.y) * C2.y) / n - Math.abs(p.d - 16) * 0.4;
+        const v = ((p.x - lead4.x) * C2.x + (p.y - lead4.y) * C2.y) / n - Math.abs(p.d - 16) * 0.4;
         if (!b || v > b.v) b = { v, p };
       }
       if (!b) return null;
@@ -20908,6 +20908,185 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/story.js
   init_engine();
   init_leave();
+
+  // rules/edge.js
+  init_engine();
+
+  // rules/edges.js
+  var EDGE2 = {
+    "arrivals|Masked Order Captain": [1, -0.5],
+    "baggage|House Blade Oren": [1, -1],
+    "baggage|Masked Corporal": [3.5, 0.5],
+    "baggage|Porter, paid in jam": [6, -0.5],
+    "bay|Commander Sable": [1.5, 2],
+    "bay|Overseer Rusk": [4.5, 3.5],
+    "casino|A Guest With a Knife": [4, 3],
+    "causeway|Captain Merrily Hogg": [11, 8.5],
+    "causeway|Cordon Cleanser": [0, -2.5],
+    "causeway|The Street Sweeper": [13, 13],
+    "causeway|Wrecker Chief": [5, -1],
+    "cells|Wrecker Mate": [0.5, -2],
+    "choir|Chief Harker": [0.5, -1.5],
+    "cloister|House Blade Captain": [5.5, 6],
+    "crew|Guard Captain Halloran": [1, -1],
+    "cutter|Cutter Sergeant": [0, -0.5],
+    "dark|The Twelfth": [3.5, -1],
+    "deep|Shaft Stalker": [6.5, 4],
+    "door|Cordon Cleanser": [8.5, 6],
+    "door|Masked Adept": [8.5, 3],
+    "drive|Hull Mender": [-0.5, -2],
+    "drive|Masked Rearguard": [-1, 0],
+    "el|Continuance Sergeant": [3, 6],
+    "floor|Sock Guard": [5.5, 4],
+    "gallery|Gallery Stalker": [13, 12],
+    "glass|Lieutenant Lisle": [-3, -5],
+    "guard|Guard": [6.5, 4],
+    "helm|Lieutenant Lisle": [2, -3],
+    "hollow|Old Gardener, the Deaf One": [10, 5.5],
+    "hulk|Landfall Sergeant": [-1.5, -3.5],
+    "hulk|The Night Nurse": [5, 1.5],
+    "intake|The Sweeper": [2, -2],
+    "kestrel|Desperate Pilot": [0.5, -3],
+    "kestrel|Varo": [1, -3],
+    "kettle|Bailiff Boilerman": [2.5, 1.5],
+    "kettle|Landfall Welder": [5, 1],
+    "kettle|The Digger’s Left Hand": [4.5, 4],
+    "lanes|Landfall Captain Voll": [0, -2.5],
+    "lanes|Masked Adept": [2.5, -3.5],
+    "lanes|Masked Colonel": [2, -2],
+    "lanes|Masked Sergeant": [2, -3],
+    "lantern|Big Olwen": [3.5, 4.5],
+    "lantern|Old Gardener": [6.5, 1.5],
+    "laststep|Pruner": [6, 2],
+    "long|Masked Order Captain": [4, -4],
+    "long|Office Guard with a filing cabinet": [4, -3],
+    "loop|Meter Man Doyle": [13, 12.5],
+    "lungs|The Ship-Lifter": [-2, -5.5],
+    "meadow|Masked Handler": [-0.5, -1.5],
+    "mere|Lily Skimmer": [5, 2],
+    "mere|The Dredger": [1, -3.5],
+    "mere|Warden Brandt": [6.5, 1.5],
+    "mile|Bailiff Collector": [1.5, -1.5],
+    "mile|Ice Hunter": [0.5, -2],
+    "mile|Landfall Outrider": [-3.5, -5.5],
+    "mile|The Bear": [13, 8.5],
+    "mile|The Digger": [6.5, 2],
+    "mile|The Old Plow": [2.5, -5],
+    "mine|Shaft Gunner": [9.5, 4.5],
+    "ninth|House Captain": [2.5, 0.5],
+    "pier|Meter Captain": [1, -2.5],
+    "plague|Cordon Cleanser": [12, 9],
+    "post|Freight Cutter": [1, -2],
+    "post|Marine Sergeant": [-1.5, -4.5],
+    "prom|House Butler, assisting": [3, 0],
+    "prom|Masked Breaker": [4, 3],
+    "redoubt|Landfall Captain Voll": [-2, -3.5],
+    "redoubt|Landfall Jonas": [-1.5, -3],
+    "refectory|Cordon Proctor Chief": [8, 5],
+    "residence|Masked Colonel": [4, 0.5],
+    "river|Continuance Sergeant": [9.5, 5],
+    "river|Sorting Machine": [-3.5, -2],
+    "seabed|Pipe Claw": [3, -1],
+    "seabed|The Trawler": [4.5, 0],
+    "ship|Boarding Sergeant": [1.5, -1],
+    "ship|Stowaway Drone": [-0.5, -1.5],
+    "ship|Wrecker": [5.5, 3.5],
+    "skerry|Bailiff Rifle": [-1, -2],
+    "skerry|Bailiff Sergeant": [4, -0.5],
+    "skerry|Landfall Rifle": [1.5, -2],
+    "slips|Continuance Dockmaster": [2.5, -4],
+    "spine|Masked Breacher": [4, -3],
+    "stair|Bailiff Chief": [-2, -4],
+    "stair|Man with the Matches": [6.5, 1.5],
+    "stones|Masked Handler": [8.5, 8],
+    "strand|Bailiff Sergeant": [6, 0],
+    "strand|Mr. Stubbs, from Dray": [5.5, 0],
+    "strand|Professor Quell": [1.5, 2.5],
+    "suites|Academy Porter": [3.5, 7.5],
+    "suites|House Butler": [1.5, 2.5],
+    "suites|House Valet": [0, -0.5],
+    "terrace|Clearance Sergeant": [5, 1],
+    "thirteen|Chief Harker": [3, -2],
+    "tunnel|Scrubber, off its lead": [8, 1],
+    "undercroft|Steward": [13, 10],
+    "undercroft|The Lung": [9.5, 2],
+    "under|Deputy Crane": [3, 3]
+  };
+
+  // rules/edge.js
+  var WIT = [0, 1, 3, 2];
+  var dist4 = (a, b) => dist(a, b);
+  var plain3 = (n) => String(n || "").replace(/ \d+$/, "");
+  function edgeFor(place, name, diff) {
+    if (!diff) return 0;
+    const t = EDGE2[place + "|" + plain3(name)];
+    if (!t) return diff === 1 ? 1 : 0;
+    return diff === 1 ? t[0] : diff === 2 ? t[1] : (t[0] + t[1]) / 2;
+  }
+  function push2(list, e) {
+    if (!e) return;
+    for (const u of list) {
+      u.hp = u.hpMax = Math.max(1, Math.round(u.hpMax * Math.max(0.45, 1 + 0.035 * e)));
+      for (const w2 of u.weapons || []) {
+        const n = avg(w2.dice) + w2.bonus;
+        w2.bonus += Math.round(n * 0.065 * e);
+        w2.atk += Math.round(e * 0.22);
+      }
+    }
+  }
+  var GRIT = {
+    rally: ["Rallies the others", "When it’s half beaten, it gets everybody’s shields back up."],
+    dig: ["Digs in", "When it’s half beaten, its own shield comes back, and it’s harder to hit from then on."],
+    fury: ["Loses its temper", "When it’s half beaten, it gets faster, and has another attack every turn."]
+  };
+  function lead2(list, level2, wit) {
+    if (!wit || level2 < 4) return;
+    const u = list.find((u2) => !u2.boss && !/\d$/.test(u2.name) && u2.hpMax >= Math.max(...list.map((v) => v.hpMax)) * 0.5 && u2.kind !== "turret" && u2.kind !== "pylon");
+    if (!u || u.grit) return;
+    const h2 = [...u.name].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), k = Object.keys(GRIT);
+    u.grit = k[list.length < 4 && h2 % 3 === 0 ? 1 : h2 % 3];
+  }
+  function rouse(s, u) {
+    if (!u.grit || u.roused || u.hp > u.hpMax / 2 || u.cond.held) return;
+    u.roused = true;
+    const say8 = (t, x) => s.on && s.on({ t, ...x }), R = u.rank || 1;
+    say8("roar", { u, person: !u.machine && u.kind !== "stalker" });
+    if (u.grit === "rally") {
+      say8("note", { u, text: "On your feet!" });
+      for (const a of [u, ...friends(s, u).filter((a2) => a2 !== u && !a2.ward && !a2.down && dist4(a2, u) <= 8)]) {
+        a.spMax = Math.max(a.spMax, 4 + 4 * R);
+        a.sp = Math.min(a.spMax, a.sp + 4 + 3 * R);
+        say8("shield", { u: a, sp: a.sp });
+      }
+    } else if (u.grit === "dig") {
+      say8("note", { u, text: "Digs in" });
+      u.spMax = Math.max(u.spMax, Math.round(u.hpMax * 0.3));
+      u.sp = u.spMax;
+      u.ac += 2;
+      say8("shield", { u, sp: u.sp });
+    } else {
+      say8("note", { u, text: "Loses its temper" });
+      u.attacks = (u.attacks || 1) + 1;
+      u.speed += 2;
+      u.move = (u.move ?? u.speed) + 2;
+    }
+  }
+  function cunning(s, u, p, w2, t, e) {
+    const k = u.wit;
+    let v = e * 0.28 * k * (1 - (t.hp + t.sp) / Math.max(1, t.hpMax + t.spMax));
+    if (s.prey?.t === t.id && s.prey.r === s.round) v += e * 0.14 * k;
+    if (k > 1) {
+      if (/^(fieldtech|adept|keeper)$/.test(t.cls || "")) v += e * 0.1 * (k - 1);
+      if (!w2.melee) v -= 0.6 * (k - 1) * friends(s, u).filter((a) => a !== u && !a.dead && dist4(a, p) <= 1).length;
+    }
+    return v;
+  }
+  var nervous = (u) => u.wit > 1 && u.hp < u.hpMax * 0.35 ? 0.25 : 0;
+  var marked = (s, u, t) => {
+    if (u.wit && t) s.prey = { t: t.id, r: s.round };
+  };
+
+  // rules/story.js
   init_data();
   init_places();
 
@@ -20930,17 +21109,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const [x, y] = at3(place, o.x, o.y);
     return { ...o, x, y };
   }) : l;
-  var step2 = (place, x, y, lead3) => {
+  var step2 = (place, x, y, lead4) => {
     const p = at3(place, x, y);
-    if (!lead3) return p;
-    const o = was(place, lead3.x, lead3.y), d0 = Math.hypot(x - o[0], y - o[1]), map2 = PLACES[place].map, d1 = lit(map2, lead3).get(p.map(Math.round) + "") ?? 99;
+    if (!lead4) return p;
+    const o = was(place, lead4.x, lead4.y), d0 = Math.hypot(x - o[0], y - o[1]), map2 = PLACES[place].map, d1 = lit(map2, lead4).get(p.map(Math.round) + "") ?? 99;
     if (d1 <= d0 * 1.35 + 4) return p;
-    const open4 = (a, b) => map2[b]?.[a] === ".", seen4 = lit(map2, lead3);
+    const open4 = (a, b) => map2[b]?.[a] === ".", seen4 = lit(map2, lead4);
     let best5 = p, k = 1e9;
     for (let b = 0; b < map2.length; b++) for (let a = 0; a < map2[b].length; a++) {
       const w2 = seen4.get(a + "," + b);
       if (w2 === void 0 || !open4(a, b)) continue;
-      const e = Math.abs(w2 - d0 * 1.15) * 1.5 + Math.hypot(a - p[0], b - p[1]) * 0.35 + Math.hypot(a - lead3.x - (x - o[0]), b - lead3.y - (y - o[1])) * 0.6;
+      const e = Math.abs(w2 - d0 * 1.15) * 1.5 + Math.hypot(a - p[0], b - p[1]) * 0.35 + Math.hypot(a - lead4.x - (x - o[0]), b - lead4.y - (y - o[1])) * 0.6;
       if (e < k) {
         k = e;
         best5 = [a, b];
@@ -20966,8 +21145,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     memo4 = { map: map2, id, d };
     return d;
   }
-  var foes2 = (place, l, lead3) => PLACES[place]?.moved ? l.map(([k, x, y, ...r]) => [k, ...step2(place, x, y, lead3), ...r]) : l;
-  var goal = (place, g, lead3) => !g || !PLACES[place]?.moved ? g : { ...g, zone: g.zone?.map(([x, y]) => at3(place, x, y)), points: g.points?.map(([x, y, ...r]) => [...step2(place, x, y, lead3), ...r]), waves: g.waves?.map((w2) => ({ ...w2, foes: foes2(place, w2.foes, lead3) })), ward: g.ward && foes2(place, [g.ward], lead3)[0] };
+  var foes2 = (place, l, lead4) => PLACES[place]?.moved ? l.map(([k, x, y, ...r]) => [k, ...step2(place, x, y, lead4), ...r]) : l;
+  var goal = (place, g, lead4) => !g || !PLACES[place]?.moved ? g : { ...g, zone: g.zone?.map(([x, y]) => at3(place, x, y)), points: g.points?.map(([x, y, ...r]) => [...step2(place, x, y, lead4), ...r]), waves: g.waves?.map((w2) => ({ ...w2, foes: foes2(place, w2.foes, lead4) })), ward: g.ward && foes2(place, [g.ward], lead4)[0] };
   function clear(map2, from, zone, far2 = 17) {
     if (!zone?.length) return zone;
     const open4 = (x, y) => {
@@ -21049,7 +21228,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   var FACTIONS = { protectorate: "Earth Protectorate", dray: "Dray Consolidated", oyelaran: "Oyelaran Transit", meliora: "Meliora", landfall: "Landfall" };
   var SPOILS = { "Overseer Rusk": "overseer", "Varo": "goodbye", "Works Guard 1": "burner", "The Sweeper": "coil", "Guard 1": "notice", "Old Grinder": "tooth", "Cutter Sergeant": "marrow", "Void Stalker 1": "surveyor" };
-  var DIFFICULTY = [[0.75, 0.8, -1], [1.1, 1.15, 0], [1.3, 1.4, 2]];
+  var DIFFICULTY = [[0.75, 0.8, -1], [1.1, 1.15, 0], [1.3, 1.4, 2], [1.2, 1.27, 1]];
   var TAG = { ...Object.fromEntries(Object.entries(ORIGINS).map(([k, v]) => [k, v.name])), ...Object.fromEntries(Object.entries(BACKGROUNDS).map(([k, v]) => [k, "Once a " + v.name.toLowerCase()])), ...Object.fromEntries(Object.entries(CLASS).flatMap(([k, v]) => [[k, v.name], ...Object.entries(v.paths).map(([q13, w2]) => [q13, w2[0]])])) };
   TAG.envoy = "Once an envoy";
   var METAL = /warden|pruner|dredger|dryman|gardener|crawler|cleanser|bot|drone/;
@@ -21513,14 +21692,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       if (goal3?.type === "alarm") goal3 = { ...goal3, waves: [...goal3.waves || [], { at: 99, call: true, foes: goal3.call || foes3.slice(-2).map(([k, x, y, n2], i) => [k === "walker" || k === "enforcer" ? "trooper" : k, x + i, y, (n2 || "").replace(/ ?\d*$/, "") + " " + (i + 8)]) }] };
       if (!exact) {
-        const lead3 = this.party[0];
-        foes3 = foes2(this.S.place, foes3, lead3);
-        goal3 = goal(this.S.place, goal3, lead3);
+        const lead4 = this.party[0];
+        foes3 = foes2(this.S.place, foes3, lead4);
+        goal3 = goal(this.S.place, goal3, lead4);
       }
       if (!exact) goal3 = more(this.S.place, foes3, goal3, this.party[0], LV);
       this.t = null;
       const size = foes3.length, steep = STEEP(this.S), late5 = !this.S.flags.has("act2") && LV >= 4, over3 = late5 ? Math.max(0, this.S.level - LV) : 0, d0 = DIFFICULTY[this.S.diff ?? 1], D5 = late5 && d0[0] > 1 ? LV < 5 ? [d0[0] * 1.2, d0[1] * 1.06, d0[2]] : [d0[0] * (1.3 + 0.05 * over3), d0[1] * (1.2 + 0.12 * over3), d0[2] + 1 + Math.ceil(over3 / 2)] : d0[0] > 1 && this.S.flags.has("ac") ? [d0[0] * 1.3, d0[1] * 1.18, d0[2] + 1] : this.S.flags.has("om") && !this.S.flags.has("om-done") && /^(terrace|rain|moot|laststep|hollow|lantern|mere|thirteen|seedhouse|choir|eleven)$/.test(this.S.place || "") ? [d0[0] * 0.93, d0[1] * 0.92, d0[2]] : d0;
-      if ((this.S.diff ?? 1) < 2) scale *= 0.88 ** Math.min(2, this.S.lost || 0);
+      if ((this.S.diff ?? 1) !== 2) scale *= 0.88 ** Math.min(2, this.S.lost || 0);
       scale *= tougher(this.S);
       {
         const want = LV >= 4 ? BUDGET[LV][0] * scale * D5[0] : 0;
@@ -21530,7 +21709,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         if (!few && LV >= 5 && foes3.length >= 9) this.stout = Math.min(1.35, Math.max(this.stout, want / foes3.reduce((t, f51) => t + THREAT[f51[0]], 0)));
       }
       const stout = this.stout;
-      const again2 = (this.S.diff ?? 1) < 2 ? this.S.lost || 0 : Math.max(0, (this.S.lost || 0) - 2), ease = 0.9 ** Math.min(6, again2);
+      const again2 = (this.S.diff ?? 1) !== 2 ? this.S.lost || 0 : Math.max(0, (this.S.lost || 0) - 2), ease = 0.9 ** Math.min(6, again2);
       if (again2 > 2 && foes3.length > 2) foes3 = foes3.slice(0, Math.ceil(foes3.length * (again2 > 4 ? 0.5 : 0.75)));
       const lv3 = LV, thin = lv3 < 5 ? 1 : Math.min(1, Math.max(0.62, BUDGET[lv3][0] * scale * D5[0] / foes3.reduce((t, f51) => t + THREAT[f51[0]], 0)));
       if ((this.S.diff ?? 1) === 0 && foes3.length > 4) foes3 = foes3.slice(0, Math.ceil(foes3.length * 0.85));
@@ -21583,8 +21762,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       arm(list, LV, this.r);
       wary([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], LV, this.r);
-      match([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], this.party.reduce((t, u) => t + turnout(this.S.arms?.[u.id], this.S.fit?.[u.id]), 0) / this.party.length, [0.5, 1, 1.2][this.S.diff ?? 1]);
+      match([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], this.party.reduce((t, u) => t + turnout(this.S.arms?.[u.id], this.S.fit?.[u.id]), 0) / this.party.length, [0.5, 1, 1.2, 1.1][this.S.diff ?? 1]);
       assign([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], this.r);
+      {
+        const df = this.S.diff ?? 1, W2 = [...list, ...(g?.waves || []).flatMap((w2) => w2.units)];
+        for (const u of W2) if (WIT[df]) u.wit = WIT[df];
+        lead2(list, LV, WIT[df]);
+        if (!globalThis.NOEDGE) push2(W2, edgeFor(this.S.place, list[0].name, df) - (df === 2 ? 0 : 1.2 * Math.min(3, this.S.lost || 0)));
+      }
       if (g) g = lay(g, PLACES[this.S.place].map, this.party, list);
       if (this.peek) return this.peek({ list, g, place: this.S.place, raw });
       if (this.expect) {
@@ -25056,7 +25241,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["orlan", "There’s a lift between the canteen and the clinic. Nobody on this moon has ever been up it."]]);
     $.goal("Before the hearing: find out who told Rusk about the container (Haskin’s office, the Air Works, the Lower Row), and what Dray is hiding on the Company Floor.");
   }
-  var lead2 = async ($, f51) => {
+  var lead3 = async ($, f51) => {
     $.set(f51);
     const n = leads($);
     $.goal(n < 3 ? `Find out who told Rusk about the container. Leads found: ${n}. Try Haskin’s office, the Air Works and the Lower Row.` : $.has("accused") ? "You know who told Rusk. Open the hearing in the Assembly hall." : $.has("floor-done") ? "It all points to the night engineer. Talk to Ivo at the Air Works, or go straight to the hearing." : "It all points to the night engineer, Ivo, at the Air Works. And there’s still whatever Dray is hiding, up on the Company Floor.");
@@ -25069,19 +25254,19 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", "A pad of company tip slips, with the top one torn off. INFORMATION RECEIVED. REWARD CLAIMED: Y / N."], ["", "But whoever wrote it pressed hard."]]);
     const a = await $.ask("You can almost read it.", [{ id: "rub", text: "Shade it with a pencil." }, { id: "form", text: "Look at the form itself.", skill: "perception", dc: 12 }]);
     await $.say(a.id === "form" && a.ok ? [["@", "It’s been torn off the wrong pad. See the hole at the corner? That’s from a clipboard. The only clipboards on this moon are at the Air Works."]] : [["", "CONTAINER 6. DOCK. RECYCLER DRAWING POWER 02:10. SOMEONE IS IN IT. And under that, one word, crossed out so hard that it’s torn: SORRY."], ["juno", "Drawing power. Who watches power at two in the morning?"]]);
-    await lead2($, "lead-slip");
+    await lead3($, "lead-slip");
   }
   async function bondfile($) {
     await $.say([["", "STRUCK OFF THIS QUARTER. One line."], ["", "VARGA, TILDE. AGE 6. BOND CLEARED IN FULL. AUTHORITY: OVERSEER. The date is the night you landed."], ["juno", "Eleven thousand, that’ll have been. That’s what they’re born with. Nobody clears eleven thousand."], ["tomas", "Somebody bought a little girl her life."]]);
-    await lead2($, "lead-bond");
+    await lead3($, "lead-bond");
   }
   async function shift3($) {
     await $.say([["", "A log, in tidy handwriting that gets less tidy toward the end of every night. Three names on for the night you landed: Stoker Mull. Deputy Crane. I. Varga."], ["", "02:10, dock circuit, small unexplained draw. Then nothing for forty minutes. Then the same tidy hand: 02:50. Resolved."], ["neve", "Resolved."]]);
-    await lead2($, "lead-shift");
+    await lead3($, "lead-shift");
   }
   async function knew($) {
     await $.say([["wen", "Who knew? Neve. She found us the ship that didn’t come. Bram, because he’s Bram. The stoker, because he looked the other way when we took the container."], ["wen", "And the engineer at the Air Works. We needed a recycler. He gave us his spare. He wouldn’t take anything for it."], ["wen", "Why? No. No, he gave it to us. Why would he give it to us?"]]);
-    await lead2($, "lead-knew");
+    await lead3($, "lead-knew");
   }
   async function confront($) {
     $.set("accused");
@@ -30351,28 +30536,28 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
 
   // rules/ai.js
-  var { dist: dist4 } = engine_exports;
+  var { dist: dist5 } = engine_exports;
   function best4(s, u) {
     let b = null;
     const enemies = foes(s, u);
     const base3 = u.move - u.moved, far2 = u.rush && u.bonus ? u.speed : 0;
-    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f51) => dist4(f51, p))) : null;
+    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f51) => dist5(f51, p))) : null;
     for (const p of reach(s, u, base3 + far2).values()) {
-      if (T7 === "guard" && u.post && dist4(p, u.post) > 3) continue;
-      if (p.d > base3 && !enemies.some((f51) => dist4(f51, p) <= 1)) continue;
+      if (T7 === "guard" && u.post && dist5(p, u.post) > 3) continue;
+      if (p.d > base3 && !enemies.some((f51) => dist5(f51, p) <= 1)) continue;
       let risk = 0;
       for (const f51 of enemies) {
         if (f51.cond.held) continue;
         let r = 0;
         for (const w2 of f51.weapons) {
-          const e = w2.melee ? dist4(f51, p) <= f51.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist4(f51, p) <= w2.range[1] && sees(s, f51, p) ? hitChance(s, f51, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
+          const e = w2.melee ? dist5(f51, p) <= f51.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist5(f51, p) <= w2.range[1] && sees(s, f51, p) ? hitChance(s, f51, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
           if (e * f51.attacks > r) r = e * f51.attacks;
         }
         risk += r;
       }
       if (s.danger?.length && inDanger(s, p.x, p.y, u)) risk += u.hpMax * (u.side === "enemy" && s.danger.every((d) => d.place || d.side === u.side) ? 0.1 : 0.6);
       if (!u.disengaged) {
-        for (const f51 of enemies) if (dist4(f51, u) <= 1 && dist4(f51, p) > 1 && f51.react && f51.weapons.some((w2) => w2.melee)) risk += 6;
+        for (const f51 of enemies) if (dist5(f51, u) <= 1 && dist5(f51, p) > 1 && f51.react && f51.weapons.some((w2) => w2.melee)) risk += 6;
       }
       const w02 = u.moved;
       u.moved = w02 + p.d;
@@ -30383,7 +30568,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         if ((u.smite || u.rift) && w2.melee) d += 4.5 * (u.smite || u.rift) / u.attacks;
         if (u.precision && (cover2(s, p, t) === 0 || u.cond.hidden)) d += 3.5 * u.precision;
         const e = hitChance(s, u, t, w2, p) * Math.min(d, t.hp + t.sp) * u.attacks, kill = d >= t.hp + t.sp ? 2 : 0;
-        const v = e * (t.linked && minders(s, t).length ? 0.4 : 1) * (foes(s, u).some((x) => x.linked?.includes(t.id)) ? 1.9 : 1) * (t.ward && s.round < 3 ? 0.4 : t.ward ? 0.7 : 1) * (t.chief && /leader|stop|alarm/.test(s.goal?.type) ? 1.8 : 1) + kill + 2 * (1 - t.hp / t.hpMax) - risk * (u.rush || u.brave || T7 === "rush" ? 0.1 : T7 === "flank" ? 0.2 : 0.3) - p.d * 0.01 - (close2 ? close2(p) * 0.3 : 0) + (T7 === "flank" && !w2.melee && cover2(s, p, t) === 0 ? e * 0.3 : 0) - (T7 === "flank" && friends(s, u).some((a) => a !== u && dist4(a, p) < 3) ? 1 : 0) + (T7 === "sharp" ? 2.5 * up2(s, p.x, p.y) + (dist4(p, t) >= 6 ? 2 : -2) : 0) + (s.goal?.type === "seize" && inZone(s, p) ? 5 : 0);
+        const v = e * (t.linked && minders(s, t).length ? 0.4 : 1) * (foes(s, u).some((x) => x.linked?.includes(t.id)) ? 1.9 : 1) * (t.ward && s.round < 3 ? 0.4 : t.ward ? 0.7 : 1) * (t.chief && /leader|stop|alarm/.test(s.goal?.type) ? 1.8 : 1) + kill + 2 * (1 - t.hp / t.hpMax) - risk * (u.rush || u.brave || T7 === "rush" ? 0.1 : T7 === "flank" ? 0.2 : 0.3 + (u.wit ? nervous(u) : 0)) - p.d * 0.01 + (u.wit && u.side === "enemy" ? cunning(s, u, p, w2, t, e) : 0) - (close2 ? close2(p) * 0.3 : 0) + (T7 === "flank" && !w2.melee && cover2(s, p, t) === 0 ? e * 0.3 : 0) - (T7 === "flank" && friends(s, u).some((a) => a !== u && dist5(a, p) < 3) ? 1 : 0) + (T7 === "sharp" ? 2.5 * up2(s, p.x, p.y) + (dist5(p, t) >= 6 ? 2 : -2) : 0) + (s.goal?.type === "seize" && inZone(s, p) ? 5 : 0);
         if (!b || v > b.v) b = { v, p, w: w2, t };
       }
       u.moved = w02;
@@ -30398,10 +30583,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (u.errand === "stop") return { say: "Getting away" };
     const v = { ...u, moved: 0, move: u.cond.prone ? Math.floor(u.speed / 2) : u.speed, bonus: 1, action: 1, cond: { ...u.cond } }, units = s.units.map((x) => x === u ? v : x), b = best4({ ...s, units }, v);
     if (!b) {
-      const f51 = foes(s, u).sort((a, c) => dist4(a, u) - dist4(c, u))[0];
+      const f51 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
       return f51 ? { say: "Moving up" } : null;
     }
-    if (u.role === "mend" && friends(s, u).some((a) => a !== u && !a.ward && dist4(a, u) <= 7 && a.hp < a.hpMax * 0.7)) return { say: "Patching somebody up" };
+    if (u.role === "mend" && friends(s, u).some((a) => a !== u && !a.ward && dist5(a, u) <= 7 && a.hp < a.hpMax * 0.7)) return { say: "Patching somebody up" };
     const p = hitChance(s, v, b.t, b.w, b.p);
     return { t: b.t, melee: !!b.w.melee, w: b.w, p: Math.round(p * 100), n: Math.round((avg(b.w.dice) + b.w.bonus) * u.attacks), sure: p > 0.5 };
   }
@@ -30414,6 +30599,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     return o;
   };
   function strike3(s, u, b) {
+    if (u.side === "enemy") marked(s, u, b.t);
     for (let i = 0; i < u.attacks; i++) {
       let t = b.t;
       if (t.dead || t.down) {
@@ -30433,11 +30619,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const p = POWERS[id];
     let b = null;
     for (const f51 of foes(s, u)) {
-      if (dist4(u, f51) > p.range || !sees(s, u, f51)) continue;
+      if (dist5(u, f51) > p.range || !sees(s, u, f51)) continue;
       for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
         const c = { x: f51.x + dx, y: f51.y + dy };
-        if (friends(s, u).some((a) => dist4(a, c) <= p.radius)) continue;
-        const hit = foes(s, u).filter((e) => dist4(e, c) <= p.radius);
+        if (friends(s, u).some((a) => dist5(a, c) <= p.radius)) continue;
+        const hit = foes(s, u).filter((e) => dist5(e, c) <= p.radius);
         const n = id === "emp" ? hit.filter((e) => e.sp > 3 || e.machine).length : hit.length;
         if (!b || n > b.n) b = { n, c };
       }
@@ -30516,6 +30702,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     if (u.side !== "hero") {
       if (waver(s, u)) return;
+      if (u.grit) rouse(s, u);
       if (u.errand && errand(s, u)) return endTurn(s, u);
     }
     const hero = u.side === "hero", allies = friends(s, u);
@@ -30539,7 +30726,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     if (hero) {
       const hurt2 = allies.filter((a) => a.down && a.succ < 3 || a.hp < a.hpMax * 0.35).sort((a, b2) => b2.down - a.down || a.hp - b2.hp)[0];
-      if (u.cls === "fieldtech" && hurt2 && knows(u, "patch") && u.charge >= 1 && dist4(u, hurt2) <= 6) {
+      if (u.cls === "fieldtech" && hurt2 && knows(u, "patch") && u.charge >= 1 && dist5(u, hurt2) <= 6) {
         power(s, u, "patch", hurt2);
         u.bonus = 0;
       } else if (u.surge && u.hp < u.hpMax * 0.5) adrenal(s, u);
@@ -30558,8 +30745,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           clever(s, u, blast);
           if (over2(s)) return;
         }
-        if (T7 >= 4 && knows(u, "swarm") && u.cls === "fieldtech" && u.charge >= 4 && allies.filter((a) => dist4(a, u) <= 6 && (a.down || a.hp < a.hpMax * 0.45)).length >= 2) {
-          power(s, u, "swarm", allies.filter((a) => dist4(a, u) <= 6).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax).slice(0, 4));
+        if (T7 >= 4 && knows(u, "swarm") && u.cls === "fieldtech" && u.charge >= 4 && allies.filter((a) => dist5(a, u) <= 6 && (a.down || a.hp < a.hpMax * 0.45)).length >= 2) {
+          power(s, u, "swarm", allies.filter((a) => dist5(a, u) <= 6).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax).slice(0, 4));
           u.action = 0;
         }
         if (u.action && T7 >= 5 && u.charge >= 5 && u.cls === "fieldtech" && knows(u, "lance")) {
@@ -30577,7 +30764,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
         }
         if (u.action && T7 >= 4 && u.charge >= 8 && u.cls === "adept" && knows(u, "sunder")) {
-          const t = foes(s, u).filter((f51) => f51.hp + f51.sp >= 60 && dist4(u, f51) <= 12 && sees(s, u, f51)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f51) => f51.hp + f51.sp >= 60 && dist5(u, f51) <= 12 && sees(s, u, f51)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "sunder", t);
             u.action = 0;
@@ -30592,14 +30779,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           power(s, u, "emp", emp.c);
           u.action = 0;
         } else if (u.action && u.cls === "adept" && u.level >= 3 && u.charge >= 2 && !u.sustain && knows(u, "hold")) {
-          const t = foes(s, u).filter((f51) => !f51.machine && f51.hp >= 20 && dist4(u, f51) <= 10 && sees(s, u, f51)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f51) => !f51.machine && f51.hp >= 20 && dist5(u, f51) <= 10 && sees(s, u, f51)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "hold", t);
             u.action = 0;
           }
         }
         if (u.action && u.cls === "adept" && !u.sustain && u.charge >= 1 && knows(u, "steady") && foes(s, u).length > 1 && s.round < 3) {
-          const g2 = allies.filter((a) => !a.down && dist4(a, u) <= 6).slice(0, 3);
+          const g2 = allies.filter((a) => !a.down && dist5(a, u) <= 6).slice(0, 3);
           if (g2.length > 1) {
             power(s, u, "steady", g2);
             u.action = 0;
@@ -30607,7 +30794,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
       }
       if (u.cls === "keeper" && u.pool > 0 && u.bonus) {
-        const t = allies.filter((a) => dist4(a, u) <= 2 && (a.down || a.hp < a.hpMax * 0.5)).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
+        const t = allies.filter((a) => dist5(a, u) <= 2 && (a.down || a.hp < a.hpMax * 0.5)).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
         if (t) touch(s, u, t);
       }
       if (u.cls === "riftblade" && u.bonus && u.charge >= stepCost(u)) {
@@ -30617,7 +30804,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           for (const f51 of foes(s, u)) for (let x = f51.x - 1; x <= f51.x + 1; x++) for (let y = f51.y - 1; y <= f51.y + 1; y++) {
             const p = { x, y };
             if (!canStep(s, u, p)) continue;
-            const v = (f51.sp + f51.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist4(e, p) <= 1).length;
+            const v = (f51.sp + f51.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist5(e, p) <= 1).length;
             if (!g2 || v < g2.v) g2 = { v, p };
           }
           if (g2) step(s, u, g2.p);
@@ -30633,7 +30820,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (u.wind && u.bonus && u.hp < u.hpMax * 0.5) second(s, u);
     if (over2(s)) return;
     if (u.role === "mend") {
-      const t = allies.filter((a) => a !== u && !a.ward && dist4(a, u) <= 7 && (a.hp < a.hpMax * 0.7 || a.sp < a.spMax * 0.5)).sort((a, b2) => a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
+      const t = allies.filter((a) => a !== u && !a.ward && dist5(a, u) <= 7 && (a.hp < a.hpMax * 0.7 || a.sp < a.spMax * 0.5)).sort((a, b2) => a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
       if (t) mend(s, u, t);
     }
     if (u.role === "spot" && u.bonus) {
@@ -30643,13 +30830,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (u.role === "burn") {
       let b2 = null;
       for (const p of reach(s, u, u.move - u.moved).values()) for (const f51 of foes(s, u)) {
-        if (dist4(p, f51) > 4 || !sees(s, p, f51)) continue;
-        const n = foes(s, u).filter((q13) => dist4(q13, f51) <= 1).length;
+        if (dist5(p, f51) > 4 || !sees(s, p, f51)) continue;
+        const n = foes(s, u).filter((q13) => dist5(q13, f51) <= 1).length;
         if (!b2 || n * 10 - p.d > b2.v) b2 = { v: n * 10 - p.d, n, p, f: f51 };
       }
       if (b2 && b2.n > 1) {
         if (!move(s, u, path(b2.p)) || over2(s)) return;
-        if (sees(s, u, b2.f) && dist4(u, b2.f) <= 4) spray(s, u, { x: b2.f.x, y: b2.f.y });
+        if (sees(s, u, b2.f) && dist5(u, b2.f) <= 4) spray(s, u, { x: b2.f.x, y: b2.f.y });
         if (over2(s)) return endTurn(s, u);
         u.move = u.moved;
       }
@@ -30662,7 +30849,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return;
         }
       }
-      const want = g.type === "seize" ? inZone(s, u) ? [] : g.zone : g.type === "reach" ? s.round >= (g.from || 1) - 1 ? g.zone : [] : g.left.slice(0, 2), mine = want.filter((p) => g.type !== "touch" || friends(s, u).filter((a) => a !== u && !a.down && !a.ward && dist4(a, p) < dist4(u, p)).length < 2);
+      const want = g.type === "seize" ? inZone(s, u) ? [] : g.zone : g.type === "reach" ? s.round >= (g.from || 1) - 1 ? g.zone : [] : g.left.slice(0, 2), mine = want.filter((p) => g.type !== "touch" || friends(s, u).filter((a) => a !== u && !a.down && !a.ward && dist5(a, p) < dist5(u, p)).length < 2);
       if (mine.length && !canWork(s, u)) {
         const F2 = field(s, mine);
         const go4 = () => {
@@ -30674,7 +30861,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (b2 && b2.p.d) move(s, u, path(b2.p));
         };
         const near3 = () => F2.get(u.y * 100 + u.x) ?? 999;
-        if (near3() > u.move && u.action && !foes(s, u).some((f51) => dist4(f51, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
+        if (near3() > u.move && u.action && !foes(s, u).some((f51) => dist5(f51, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
           u.action = 0;
           u.move += u.speed;
         }
@@ -30688,7 +30875,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (u.action && s.barrels?.length) {
-      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist4(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f51) => dist4(f51, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
+      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f51) => dist5(f51, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
       if (z && z.n >= 2) {
         shootBarrel(s, u, z.q);
         u.action = 0;
@@ -30709,12 +30896,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
       }
     } else if (!b) {
-      const f51 = foes(s, u).sort((a, c) => dist4(a, u) - dist4(c, u))[0];
+      const f51 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
       if (f51) {
         let g2 = null;
         const way = trail(s, foes(s, u));
         for (const p of reach(s, u, u.move - u.moved).values()) {
-          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist4(p, f51)) * 10 - cover2(s, f51, p);
+          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist5(p, f51)) * 10 - cover2(s, f51, p);
           if (!g2 || v < g2.v) g2 = { v, p };
         }
         if (move(s, u, path(g2.p)) && u.action && u.weapons.some((w2) => !w2.melee)) {
@@ -30725,7 +30912,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (hero && u.cls === "marshal" && u.bonus && !u.down && !over2(s)) {
-      const low2 = friends(s, u).filter((a) => !a.down && dist4(a, u) <= 6 && a.spMax - a.sp >= Math.min(a.spMax, 4 + u.level * 0.6)).length;
+      const low2 = friends(s, u).filter((a) => !a.down && dist5(a, u) <= 6 && a.spMax - a.sp >= Math.min(a.spMax, 4 + u.level * 0.6)).length;
       let g2 = null;
       for (const t of foes(s, u)) {
         const l = answer(s, u, t), v = l.reduce((x, o) => x + o.v, 0);
@@ -30745,7 +30932,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_arts();
   init_stims();
   init_tricks();
-  var dist5 = dist;
+  var dist6 = dist;
   var isUnit = (o) => o && typeof o === "object" && "hpMax" in o && "side" in o;
   var weapon = (w2) => w2 && { id: w2.id, name: w2.name, dice: w2.dice, bonus: w2.bonus, atk: w2.atk, type: w2.type, melee: !!w2.melee, range: w2.range || null, reach: w2.reach || 1, power: !!w2.power, twoHanded: !!w2.twoHanded };
   var Fight = class {
@@ -30855,7 +31042,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return o;
     }
     onTargets(id) {
-      const s = this.s, me = this.me, p = POWERS[id], by = p.on, R = (t) => dist5(t, me) <= p.range, A = () => friends(s, me).filter((a) => !a.ward && R(a));
+      const s = this.s, me = this.me, p = POWERS[id], by = p.on, R = (t) => dist6(t, me) <= p.range, A = () => friends(s, me).filter((a) => !a.ward && R(a));
       if (by === "friend") return A().filter((a) => !a.down);
       if (by === "other") return A().filter((a) => !a.down && a !== me && !a.cond.held);
       if (by === "fallen") return A().filter((a) => a.down);
@@ -30866,8 +31053,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return foes(s, me).filter((t) => R(t) && sees(s, me, t) && !(p.livingOnly && t.machine));
     }
     groupFor(id) {
-      const s = this.s, me = this.me, A = friends(s, me).filter((a) => !a.down && !a.ward && dist5(a, me) <= 6);
-      if (id === "swarm") return friends(s, me).filter((a) => !a.ward && dist5(a, me) <= 6 && (a.down || a.hp < a.hpMax)).sort((a, b) => b.down - a.down || a.hp / a.hpMax - b.hp / b.hpMax).slice(0, 4);
+      const s = this.s, me = this.me, A = friends(s, me).filter((a) => !a.down && !a.ward && dist6(a, me) <= 6);
+      if (id === "swarm") return friends(s, me).filter((a) => !a.ward && dist6(a, me) <= 6 && (a.down || a.hp < a.hpMax)).sort((a, b) => b.down - a.down || a.hp / a.hpMax - b.hp / b.hpMax).slice(0, 4);
       return A.slice(0, 3);
     }
     actions() {
@@ -30880,7 +31067,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const cost2 = me.level >= 14 && p.tier === 1 ? 0 : p.cost, slot = p.cast === "bonus" ? "bonus" : "action", on2 = !!me[slot] && me.charge >= cost2 && !(id === "drone" && me.sustain === "drone"), base3 = { kind: "power", cost: slot, charge: cost2, on: on2, tell: p.tell || "", long: p.long || "" };
         if (id === "drone" || p.on === "self") B2("power:" + id, p.name, base3);
         else if (id === "steady" || id === "swarm" || p.on === "mates") {
-          const g = p.on === "mates" ? friends(s, me).filter((a) => !a.ward && !a.down && dist5(a, me) <= p.range) : this.groupFor(id);
+          const g = p.on === "mates" ? friends(s, me).filter((a) => !a.ward && !a.down && dist6(a, me) <= p.range) : this.groupFor(id);
           B2("power:" + id, p.name, { ...base3, aim: "group", on: on2 && g.length > 0, group: g.map((u) => this.ref(u)) });
         } else if (p.radius || p.on === "place" || id === "mines") B2("power:" + id, p.name, { ...base3, aim: "tile", radius: p.radius || 1, range: p.range, tiles: this.tilesIn(p.range, (c) => sees(s, me, c)) });
         else {
@@ -30897,8 +31084,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         } else B2("stunt:" + id, q13[0], { ...b, aim: "unit", targets: (Array.isArray(a) ? a : []).map((u) => ({ unit: this.ref(u) })) });
       }
       const pick3 = (id, name, l, o) => B2(id, name, { aim: "unit", cost: "bonus", ...o, on: (o.on ?? !!me.bonus) && l.length > 0, targets: l.map((u) => ({ unit: this.ref(u) })) });
-      if (me.markDice) pick3("mark", "Mark", foes(s, me).filter((t) => dist5(t, me) <= 24 && sees(s, me, t) && t.cond.marked !== me), { on: !!(me.bonus || me.freeMark), tell: `+${me.markDice}d6 a hit` });
-      if (me.poolMax) pick3("touch", "Healing touch", friends(s, me).filter((a) => dist5(a, me) <= 2 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.pool > 0, tell: `${touchSize(me)} of ${me.pool} hit points` });
+      if (me.markDice) pick3("mark", "Mark", foes(s, me).filter((t) => dist6(t, me) <= 24 && sees(s, me, t) && t.cond.marked !== me), { on: !!(me.bonus || me.freeMark), tell: `+${me.markDice}d6 a hit` });
+      if (me.poolMax) pick3("touch", "Healing touch", friends(s, me).filter((a) => dist6(a, me) <= 2 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.pool > 0, tell: `${touchSize(me)} of ${me.pool} hit points` });
       if (me.command) {
         pick3("order", "Order", foes(s, me).filter((t) => answer(s, me, t).length), { tell: "An ally attacks" });
         B2("rally", "Rally", { cost: "bonus", on: !!me.bonus && me.rallies > 0, tell: "Shields back, 6 tiles" });
@@ -30907,7 +31094,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (me.weapons.some((g) => g.suppress || me.path === "gunner" && g.twoHanded)) B2("suppress", "Suppress", { aim: "tile", radius: me.supR || 1, range: 14, on: !!me.action, tiles: this.tilesIn(14, (c) => sees(s, me, c)) });
       if (me.weapons.some((g) => !g.melee && !g.power)) B2("overwatch", "Overwatch", { on: !!me.action, tell: "Waits, then fires" });
       B2("dash", "Dash", { on: !!(me.action || quick), cost: quick ? "bonus" : "action" });
-      if (foes(s, me).some((f51) => dist5(f51, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
+      if (foes(s, me).some((f51) => dist6(f51, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
       B2("hide", "Hide", { on: !!(me.action || quick) && canHide(s, me) && !me.cond.hidden, cost: quick ? "bonus" : "action" });
       if (me.path === "shock") B2("rush", "Rush", { cost: "bonus", on: !!me.bonus });
       if (me.path === "saboteur") B2("plant", "Plant mine", { cost: "bonus", aim: "tile", radius: 0, range: 1, on: !!me.bonus, tiles: this.tilesIn(1, (c) => open(at2(s, c.x, c.y)) && !occupied(s, c.x, c.y)) });
@@ -30926,12 +31113,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       for (const k of Object.keys(GRENADES)) if (s.bag[k]) B2("throw:" + k, GRENADES[k].name, { kind: "bag", aim: "tile", radius: GRENADES[k].radius, range: GRENADES[k].range, on: !!me.action, left: s.bag[k], tell: GRENADES[k].note, tiles: this.tilesIn(GRENADES[k].range, (c) => sees(s, me, c)) });
       for (const k of Object.keys(STIM)) if (s.bag[k]) {
-        const l = friends(s, me).filter((a) => !a.ward && (a === me || k !== "shot" && k !== "smoke" && k !== "quick" && dist5(a, me) <= 1) && useful(k, a));
+        const l = friends(s, me).filter((a) => !a.ward && (a === me || k !== "shot" && k !== "smoke" && k !== "quick" && dist6(a, me) <= 1) && useful(k, a));
         pick3("use:" + k, stimName(k), l, { kind: "bag", left: s.bag[k], tell: bagNote(k) });
       }
       if (canAsk(s, me)) B2("ask", "“Give it up”", { on: !!me.action, chance: askPct(s, me) });
       if (me.windMax) B2("second", "Second Wind", { cost: "bonus", on: !!(me.wind && me.bonus && me.hp < me.hpMax) });
-      pick3("medkit", "Medkit", friends(s, me).filter((a) => dist5(a, me) <= 1 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.kits > 0, left: me.kits || 0 });
+      pick3("medkit", "Medkit", friends(s, me).filter((a) => dist6(a, me) <= 1 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.kits > 0, left: me.kits || 0 });
       out.push({ id: "end", name: "End turn", on: true, cost: "free", aim: "none" });
       return out;
     }

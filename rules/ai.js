@@ -1,6 +1,6 @@
 // Plays either side with one heuristic: good shot from the safest tile. Used for testing and as a first enemy AI.
 import * as E from './engine.js';
-import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';import {waver} from './temper.js';import {lever,pull,reachOf} from './stage.js';
+import {POWERS,maxTier} from './data.js';import {before,after,inDanger,lift} from './tricks.js';import {knows,clever,wise} from './arts.js';import {waver} from './temper.js';import {lever,pull,reachOf} from './stage.js';import {cunning,nervous,marked,rouse} from './edge.js';
 const {dist}=E;
 function best(s,u){let b=null;const enemies=E.foes(s,u);
   const base=u.move-u.moved,far=u.rush&&u.bonus?u.speed:0;
@@ -15,7 +15,7 @@ function best(s,u){let b=null;const enemies=E.foes(s,u);
       if(t.cond.marked&&t.cond.marked.side===u.side)d+=t.cond.marked===u?3.5*u.markDice:t.cond.marked.pb;if((u.smite||u.rift)&&w.melee)d+=4.5*(u.smite||u.rift)/u.attacks;
       if(u.precision&&(E.cover(s,p,t)===0||u.cond.hidden))d+=3.5*u.precision;
       const e=E.hitChance(s,u,t,w,p)*Math.min(d,t.hp+t.sp)*u.attacks,kill=d>=t.hp+t.sp?2:0;
-      const v=e*(t.linked&&E.minders(s,t).length?.4:1)*(E.foes(s,u).some(x=>x.linked?.includes(t.id))?1.9:1)*(t.ward&&s.round<3?.4:t.ward?.7:1)*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3)-p.d*.01-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
+      const v=e*(t.linked&&E.minders(s,t).length?.4:1)*(E.foes(s,u).some(x=>x.linked?.includes(t.id))?1.9:1)*(t.ward&&s.round<3?.4:t.ward?.7:1)*(t.chief&&/leader|stop|alarm/.test(s.goal?.type)?1.8:1)+kill+2*(1-t.hp/t.hpMax)-risk*(u.rush||u.brave||T==='rush'?.1:T==='flank'?.2:.3+(u.wit?nervous(u):0))-p.d*.01+(u.wit&&u.side==='enemy'?cunning(s,u,p,w,t,e):0)-(close?close(p)*.3:0)+(T==='flank'&&!w.melee&&E.cover(s,p,t)===0?e*.3:0)-(T==='flank'&&E.friends(s,u).some(a=>a!==u&&dist(a,p)<3)?1:0)+(T==='sharp'?2.5*E.up(s,p.x,p.y)+(dist(p,t)>=6?2:-2):0)+(s.goal?.type==='seize'&&E.inZone(s,p)?5:0);if(!b||v>b.v)b={v,p,w,t}}
     u.moved=w0}
   return b}
 // A guess at what one of them’s going to do next, for the player to look at. It asks the same question they will, from where everybody’s standing now
@@ -24,7 +24,7 @@ export function foresee(s,u){if(u.cond.held)return{say:'Can’t move'};if(s.dang
   if(u.role==='mend'&&E.friends(s,u).some(a=>a!==u&&!a.ward&&dist(a,u)<=7&&a.hp<a.hpMax*.7))return{say:'Patching somebody up'};
   const p=E.hitChance(s,v,b.t,b.w,b.p);return{t:b.t,melee:!!b.w.melee,w:b.w,p:Math.round(p*100),n:Math.round((E.avg(b.w.dice)+b.w.bonus)*u.attacks),sure:p>.5}}
 const path=p=>{const o=[];while(p.prev){o.unshift({x:p.x,y:p.y});p=p.prev}return o};
-function strike(s,u,b){for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;const got=E.attack(s,u,t,b.w);if(got.hit&&u.trick==='thief')lift(s,u,t);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){E.flat(t);s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
+function strike(s,u,b){if(u.side==='enemy')marked(s,u,b.t);for(let i=0;i<u.attacks;i++){let t=b.t;if(t.dead||t.down){t=E.foes(s,u).filter(f=>E.canHit(s,u,f,b.w)).sort((x,y)=>x.hp-y.hp)[0];if(!t)return}const was=t.hp+t.sp;const got=E.attack(s,u,t,b.w);if(got.hit&&u.trick==='thief')lift(s,u,t);if(!i&&u.trick==='pounce'&&u.moved>1&&b.w.melee&&t.hp+t.sp<was&&!t.down&&!t.dead&&!E.save(s,t,'str',10+2*(u.rank||1))){E.flat(t);s.on&&s.on({t:'note',u:t,text:'Knocked flat'})}}}
 function blast(s,u,id){const p=POWERS[id];let b=null;for(const f of E.foes(s,u)){if(dist(u,f)>p.range||!E.sees(s,u,f))continue;for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++){const c={x:f.x+dx,y:f.y+dy};
   if(E.friends(s,u).some(a=>dist(a,c)<=p.radius))continue;const hit=E.foes(s,u).filter(e=>dist(e,c)<=p.radius);const n=id==='emp'?hit.filter(e=>e.sp>3||e.machine).length:hit.length;if(!b||n>b.n)b={n,c}}}return b}
 // Steps to the nearest of these tiles from everywhere, ignoring people
@@ -37,7 +37,7 @@ function errand(s,u){const g=s.goal;if(!g)return false;const to=u.errand==='stop
   if(b.d>1)return true;return u.errand==='stop'}
 export function takeTurn(s,u,begun=false){
   if(!begun&&!E.startTurn(s,u)){E.endTurn(s,u);return}
-  if(u.side!=='hero'){if(waver(s,u))return;if(u.errand&&errand(s,u))return E.endTurn(s,u)}
+  if(u.side!=='hero'){if(waver(s,u))return;if(u.grit)rouse(s,u);if(u.errand&&errand(s,u))return E.endTurn(s,u)}
   const hero=u.side==='hero',allies=E.friends(s,u);
   if(!hero&&(u.boss||u.trick||u.role||u.pack)&&before(s,u)){if(!E.over(s)){after(s,u);E.endTurn(s,u)}return}if(E.over(s))return;
   if(hero&&u.action){const l=lever(s,u);if(l){const T=reachOf(s,l),c=s.units.filter(v=>!v.dead&&T.some(q=>q.x===v.x&&q.y===v.y));if(c.length>1&&c.every(v=>v.side==='enemy')){pull(s,u,l);if(E.over(s))return}}}

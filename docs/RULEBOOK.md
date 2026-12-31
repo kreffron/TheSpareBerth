@@ -1,5 +1,5 @@
 # The Spare Berth: rulebook
-These are the rules as they stand in version 1.54.0. Every table comes straight out of the game’s own numbers.
+These are the rules as they stand in version 1.55.0. Every table comes straight out of the game’s own numbers.
 
 ## The game in a minute
 You play a ship’s captain, with up to three of your crew beside you. You walk about, you talk, and now and then you fight, one turn at a time, on a grid of squares, called tiles. The rules underneath are fifth edition, with four big changes:
@@ -495,7 +495,19 @@ A breather gives everybody back half of what they’ve lost. You get two between
 | --- | --- | --- | --- |
 | Story | 75% | 80% | −1 |
 | Normal | 110% | 115% | As written |
+| Tough | 120% | 127% | +1 |
 | Hard | 130% | 140% | +2 |
+
+On every setting above Story, the other side thinks. On Normal they go for whoever’s already hurt, and shoot at the same person when they can. On Tough they look for whoever’s keeping the rest of you alive, they spread out, and the hurt ones pull back. On Hard they do all of that better. The numbers are then set fight by fight, so the computer playing your crew wins about nine in ten on Normal, eight in ten on Tough and seven in ten on Hard.
+
+### Leaders
+From level 4, somebody in charge does one of these when they’re half beaten and it’s their turn. Tap them to see which. Finish them quickly, and it never happens.
+
+|  | What happens |
+| --- | --- |
+| Rallies the others | When it’s half beaten, it gets everybody’s shields back up. |
+| Digs in | When it’s half beaten, its own shield comes back, and it’s harder to hit from then on. |
+| Loses its temper | When it’s half beaten, it gets faster, and has another attack every turn. |
 
 ## Enemies
 Threat is how much of a fight one of them is worth. These are the level 1 to 5 numbers.
