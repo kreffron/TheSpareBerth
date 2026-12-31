@@ -37,7 +37,7 @@ The story, the rules and the dice stay exactly as they are, in JavaScript. Unrea
 
    The third line plays the whole game twice. If it passes, the story works on this computer. (On Windows use the “x64 Native Tools Command Prompt for VS 2022”, which has cmake in it.)
 4. Get the models ready: `npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp`, then
-   `node tools/unrealassets.mjs ship,kestrel,bay --people pilot-f,juno,tomas,neve,marrable,dutch,anselm --originals "<your folder of full-size Meshy files>"`
+   `node tools/unrealassets.mjs ship,kestrel,bay --people pilot-f,juno,tomas,marrable,anselm,quill,raider --originals "<your folder of full-size Meshy files>"`
 5. Right-click `unreal/SpareBerth/SpareBerth.uproject` › Generate project files, then open it and let it build.
 6. In the editor: Tools › Execute Python Script › `Content/Python/import_models.py`, then type `import import_models; import_models.run()` in the Python box.
 7. Turn on the **All Toolsets** plugin, open Window › Unreal Assistant (or start Claude Code in the project folder), and check that it can see the editor.
