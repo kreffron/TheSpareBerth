@@ -1,7 +1,7 @@
 // Act 1: The Spare Berth. Everything that is said and everything that can happen.
 import * as Boxes from './boxes.js';import {title} from './character.js';
 import {DOCK,STAGE} from './dock.js';
-import {PLACES} from './places.js';import {shift} from './where.js';import * as Streets from './streets.js';
+import {PLACES} from './places.js';import {shift} from './where.js';import * as Streets from './streets.js';import * as Bands from './bands.js';
 import * as I from './inari.js';
 import * as R from './road.js';
 import * as H from './hearing.js';
@@ -64,7 +64,7 @@ const ALL=Object.keys(PLACES),late=$=>$.has('dockdone');
 const MODS=[I,H,F,M,D,K,C,P,O];
 const more=($,id,l,k=[])=>{const e=[...EXTRAS.flatMap(w=>w.people($,id)),...k];return e.length?[...l.filter(q=>!e.some(z=>z.id===q.id)),...e]:l};
 export const people=Object.fromEntries(ALL.map(id=>[id,$=>[...shift(id,id==='town'?Eve.people($,people_[id]($)):people_[id]($)),...Streets.people($,id)]]));
-export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{const l=shift(id,id==='town'?Eve.spots($,spots_[id]($)):spots_[id]($));Streets.spots($,id,q=>{if(!l.some(o=>o.id===q.id))l.push(q)});return l}]));
+export const spots=Object.fromEntries(ALL.map(id=>[id,$=>{const l=shift(id,id==='town'?Eve.spots($,spots_[id]($)):spots_[id]($));Streets.spots($,id,q=>{if(!l.some(o=>o.id===q.id))l.push(q)});Bands.spots($,id,q=>l.push(q));return l}]));
 const people_=Object.fromEntries(ALL.map(id=>[id,$=>{if($.has('act2'))return Back.gone($,id,more($,id,P.people[id]?.($)||O.people[id]?.($)||(id!=='ship'&&WORLDS.find(w=>w.open($)&&w.doors.some(d=>d.a===id))?.people($,id))||(id==='ship'?[...($.has('imani-aboard')?[{id:'imani',x:12,y:3,turn:0}]:[]),...A.people($)]:[]),K.late.people[id]?.($)));const o=[...(folk[id]?.($)||[]),...(R.people[id]?.($)||[])];if(late($))for(const m of MODS)for(const p of m.people[id]?.($)||[])if(!o.some(q=>q.id===p.id))o.push(p);return o}]));
 const spots_=Object.fromEntries(ALL.map(id=>[id,$=>{wire($);if($.has('act2')){const l=act2Spots($,id);if(l.length)Boxes.add($,id,(id,x,y,label,run)=>l.push({id,x,y,label,run}));return l}const o=baseSpots[id]?.($)||[],p=(id,x,y,label,run,exit)=>{if(!o.some(q=>q.id===id))o.push({id,x,y,label,run,exit})};R.spots[id]?.($,p);if(late($)){for(const m of MODS)m.spots[id]?.($,p);I.spots.add($,id,p);Boxes.add($,id,p)}if(id==='ship')A.spots.ship($,p);else loot($,id,o,p);return o}]));
 function loot($,id,o,p){Wires.spots($,id,(k,x,y,...r)=>{if(!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)});Loot.spots($,id,(k,x,y,...r)=>{if(!/^cup/.test(k)||!o.some(q=>Math.abs(q.x-x)<2&&Math.abs(q.y-y)<2))p(k,x,y,...r)})}

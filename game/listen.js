@@ -12,7 +12,7 @@ const rough=/\b(no|never|can’t|won’t|nobody|nothing)\b/i,pick=a=>a[Math.floo
 let on=new Map(),beat=0;
 const hash=s=>{let n=5;for(const c of s)n=(n*31+c.charCodeAt(0))>>>0;return n};
 const free=f=>f.root?.parent&&f.root.visible&&f.calm&&f.rig!=='bot'&&!f.ghost&&!f.still&&!f.lying&&!f.abed&&!f.sat&&!f.posed&&!f.moving&&!f.near&&!f.daze&&!/^(pass|pair|sat|dead)/.test(f.u?.id||'');
-const known=f=>{let q=on.get(f);if(!q){const id=f.u.id==='you'?'':f.u.id;q={turn:f.turn,rest:f.rest,ways:MANNER[id]||ANY[hash(f.u.id+(f.u.look||''))%ANY.length],shift:performance.now()+400+Math.random()*2600,busy:0,n:hash(f.u.id)%3};on.set(f,q)}return q};
+const known=f=>{let q=on.get(f);if(!q){const id=f.u.id==='you'?'':f.u.id;q={turn:f.turn,rest:f.rest,ways:MANNER[id]||ANY[hash(f.u.id+(f.u.look||''))%ANY.length],shift:performance.now()+400+Math.random()*2600,busy:0,n:hash(String(f.u.id))%3};on.set(f,q)}return q};
 // Everyone near enough to be part of it
 export function company(s,r=5.2){const p=s.root.position;return [...V.viewsOf()].filter(f=>f!==s&&free(f)&&(f.u.side==='hero'||EASY.test(f.rest||'idle')||on.has(f))&&Math.hypot(f.root.position.x-p.x,f.root.position.z-p.z)<r&&Math.abs(f.root.position.y-p.y)<1.4)}
 // Round they come, on their feet, not like something on a turntable
