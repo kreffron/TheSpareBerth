@@ -1572,7 +1572,35 @@
   "holds": null,
   "size": 0.93,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#22222a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26262c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#161414",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.9
+  }
  },
  {
   "Name": "celeste",
@@ -2298,7 +2326,35 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "small",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#6a8a5a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "shorts",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "bootboy",
@@ -2370,7 +2426,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "parted",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9aa8",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a4034",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c3a36",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#33261c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.2
+  }
  },
  {
   "Name": "mabry",
@@ -2397,7 +2486,35 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "shortf",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8b068",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a281c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.75
+  }
  },
  {
   "Name": "dacre",
@@ -2415,7 +2532,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a2438",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#7a2438",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#c8a050",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1416",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "kiran",
@@ -2469,7 +2619,50 @@
   "holds": null,
   "size": 1.04,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#20242c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#1c2028",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#1c2028",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#1c2028",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#141418",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#8a6a3a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "ama",
@@ -2478,7 +2671,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#8a6750",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d0a048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#5a3a5a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "scarf",
+     "color": "#5a3a5a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a24",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "ibra",
@@ -2487,7 +2713,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8d0b8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#8a6a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a5040",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2c20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "gladh",
@@ -2496,7 +2755,40 @@
   "holds": null,
   "size": 0.96,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c0c8c0",
+     "pattern": "pin"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a5a4a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a5650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2824",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "yusuf",
@@ -2514,7 +2806,35 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#6a7a5a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4a4c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#33281e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "serel",
@@ -2523,7 +2843,45 @@
   "holds": null,
   "size": 1.05,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#8a6750",
+   "hair": "long",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a3a7a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a3a7a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#d8c070",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#d8c070",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#241c30",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "purdy",
@@ -2532,7 +2890,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "short",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a5a44",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4036",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8c84a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.85
+  }
  },
  {
   "Name": "slade",
@@ -2550,7 +2946,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8a048",
+     "pattern": "knit"
+    },
+    {
+     "piece": "skirt",
+     "color": "#5a4a3a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "leggings",
+     "color": "#2c2830",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3224",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "gudrun",
@@ -2577,7 +3006,40 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "long",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a8483c",
+     "pattern": "knit"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a4a56",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8dcc8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a24",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "siv",
@@ -2586,7 +3048,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "long",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8d0c0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a5a6a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2e24",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "marit",
@@ -2604,7 +3099,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a8a6a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4c4640",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#b85a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "sten",
@@ -2613,7 +3141,30 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#d8d4c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4a50",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "eskil",
@@ -2622,7 +3173,40 @@
   "holds": null,
   "size": 0.95,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": null,
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a6a5a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#5a4a34",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#44423e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c241c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "hanne",
@@ -2631,7 +3215,45 @@
   "holds": null,
   "size": 0.9,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#8a3a3a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "shirt",
+     "color": "#4a4a58",
+     "pattern": "knit"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#33343e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#d8d0c0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a2220",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.6
+  }
  },
  {
   "Name": "edda",
@@ -2640,7 +3262,40 @@
   "holds": null,
   "size": 0.88,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": null,
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#4a6a8a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "shirt",
+     "color": "#6a7a8a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a5058",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a2624",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.5
+  }
  },
  {
   "Name": "osric",
@@ -2649,7 +3304,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8d0c0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a6a5a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a1e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "lund2",
@@ -2658,7 +3346,40 @@
   "holds": null,
   "size": 1.02,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "buns",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a6a52",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#44483c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a241e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.75
+  }
  },
  {
   "Name": "n-oyel",
@@ -2667,7 +3388,50 @@
   "holds": null,
   "size": 0.98,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8e4da",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#3a4a5e",
+     "pattern": "pin"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26344a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3644",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#c8a050",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1a1614",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-ana",
@@ -2676,7 +3440,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#d8cfc0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a5478",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#6a4a2a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#b8402e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2e241c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-colonel",
@@ -2685,7 +3487,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8e0d0",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#7a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2a2e3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#d0b060",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1a1816",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-soon",
@@ -2694,7 +3534,40 @@
   "holds": null,
   "size": 0.92,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a83a34",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2e2c34",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#e8dcc4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#241e1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.4
+  }
  },
  {
   "Name": "n-bartok",
@@ -2703,7 +3576,45 @@
   "holds": null,
   "size": 1.03,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "parted",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#ece6da",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a4634",
+     "pattern": "weave"
+    },
+    {
+     "piece": "coattail",
+     "color": "#33302e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33302e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1816",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-quell",
@@ -2712,7 +3623,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8b890",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4e5a44",
+     "pattern": "weave"
+    },
+    {
+     "piece": "scarf",
+     "color": "#d07a30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4438",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#33281c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-ninth2",
@@ -2721,7 +3670,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8aa0c0",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a4e70",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2e3a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#7a5a34",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#221c18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.45
+  }
  },
  {
   "Name": "n-ida",
@@ -2730,7 +3717,40 @@
   "holds": null,
   "size": 0.9,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "buns",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0c8d0",
+     "pattern": "dots"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4e6a8a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8e0d4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2e34",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.4
+  }
  },
  {
   "Name": "n-morrie",
@@ -2739,7 +3759,45 @@
   "holds": null,
   "size": 0.95,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8e4d4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#7a5a30",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4238",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#2e241c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#221c18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.6
+  }
  },
  {
   "Name": "n-grumm",
@@ -2748,7 +3806,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "parted",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8dcc8",
+     "pattern": "pin"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a3a2a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#8a6a44",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#5a2e1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-delac",
@@ -2757,7 +3853,45 @@
   "holds": null,
   "size": 0.91,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8d0dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a4254",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a5470",
+     "pattern": "weave"
+    },
+    {
+     "piece": "scarf",
+     "color": "#d8c8a0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a2228",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.3
+  }
  },
  {
   "Name": "n-docn",
@@ -2766,7 +3900,40 @@
   "holds": null,
   "size": 1.07,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#70503f",
+   "hair": "shortf",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8eef0",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#e4e8ea",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33465a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#22242a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-mrsk",
@@ -2775,7 +3942,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "buns",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a6a5a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "skirt",
+     "color": "#4a4440",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#c8bca4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#33302e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a2420",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-dirk",
@@ -2784,7 +3989,40 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8b89a",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3e3630",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#6a4024",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a2c18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.75
+  }
  },
  {
   "Name": "n-writ",
@@ -2793,7 +4031,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "short",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8e8e4",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#7a7468",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5e5a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#4a5a6a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a241e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-hetty",
@@ -2802,7 +4078,40 @@
   "holds": null,
   "size": 0.96,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "long",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#9ab0bc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4c5a64",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#e8e4dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2622",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-petra",
@@ -2811,7 +4120,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e4e4ec",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a3a5e",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33303e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-row4",
@@ -2820,7 +4162,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a7a74",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#2e4a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e0b050",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#201e20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-celli",
@@ -2829,7 +4204,40 @@
   "holds": null,
   "size": 1.02,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#8a6750",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#22222a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#c8a050",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#18161a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-hal",
@@ -2838,7 +4246,45 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#e0dccc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#7a5230",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a5a46",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8e4d8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#33241a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-foss",
@@ -2847,7 +4293,50 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f4f0e8",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#b08a3a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "coattail",
+     "color": "#6a2236",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a2236",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3440",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#16141a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "n-warrant",
@@ -2856,7 +4345,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3a5a8a",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#24385c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#24385c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#c8ccd4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#16181e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-nadia",
@@ -2865,7 +4392,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#8a3a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33303a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e0c890",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a2226",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-wife",
@@ -2874,7 +4439,40 @@
   "holds": null,
   "size": 0.95,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a7a8a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#3a4a56",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8dcc0",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a2628",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.45
+  }
  },
  {
   "Name": "n-penh",
@@ -2883,7 +4481,45 @@
   "holds": null,
   "size": 0.95,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a5a78",
+     "pattern": "pin"
+    },
+    {
+     "piece": "jacket",
+     "color": "#33344a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33344a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#16161c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "n-josune",
@@ -2892,7 +4528,35 @@
   "holds": null,
   "size": 1.12,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "long",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a8a4a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a1e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-dolores",
@@ -2901,7 +4565,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "shortf",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a8c0d8",
+     "pattern": "button"
+    },
+    {
+     "piece": "shorts",
+     "color": "#33466a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#e4e0d4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#6a4a2a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a2220",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.3
+  }
  },
  {
   "Name": "n-tilly",
@@ -2910,7 +4612,40 @@
   "holds": null,
   "size": 1.02,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8d0d4",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2e3a4c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#e8e4d8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#221e1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.75
+  }
  },
  {
   "Name": "n-sprott",
@@ -2919,7 +4654,40 @@
   "holds": null,
   "size": 0.96,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#dcdcd0",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a7058",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4a44",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#241f1a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-ambrose",
@@ -2928,7 +4696,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f4f0e8",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#1e1e26",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#1e1e26",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#121216",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-dell",
@@ -2937,7 +4738,40 @@
   "holds": null,
   "size": 0.98,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#b8a878",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a5444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#3a2a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-queue",
@@ -2946,7 +4780,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a94a0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a5c4c",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3e3e46",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2620",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "n-bailie",
@@ -2955,7 +4822,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8d4cc",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a3a34",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33332e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#8a7440",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#201c18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.4
+  }
  },
  {
   "Name": "sub4",
@@ -2964,7 +4869,45 @@
   "holds": null,
   "size": 0.9,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e4dccb",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3d5268",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4640",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c8a040",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c241e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.4
+  }
  },
  {
   "Name": "nowak4",
@@ -2973,7 +4916,45 @@
   "holds": null,
   "size": 0.96,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#6a86a8",
+     "pattern": "button"
+    },
+    {
+     "piece": "vest",
+     "color": "#3c4250",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3e48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#2a2018",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1e1a18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "marisol4",
@@ -2982,7 +4963,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c86a4a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a4038",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3c48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "buyer4",
@@ -2991,7 +5005,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8ccb0",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#5a5048",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#44464e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a2220",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "medic5",
@@ -3000,7 +5047,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8ecee",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3a4c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#1c1c20",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "oonagh",
@@ -3027,7 +5107,45 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": null,
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#5a4a34",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shirt",
+     "color": "#7a6a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#7a6a50",
+     "pattern": "weave"
+    },
+    {
+     "piece": "belt",
+     "color": "#4a3a28",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "nov",
@@ -3036,7 +5154,45 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a6a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "tunictail",
+     "color": "#7a6a50",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#3a2c1e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "donal",
@@ -3045,7 +5201,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c8",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#384858",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#26221e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "fitz",
@@ -3054,7 +5243,35 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#384858",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4438",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#26221e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.3
+  }
  },
  {
   "Name": "pilar",
@@ -3063,7 +5280,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#6a8a8a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a5a52",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#3a2a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#33261c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "osei2",
@@ -3072,7 +5322,40 @@
   "holds": null,
   "size": 0.95,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#70503f",
+   "hair": null,
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#b86a2c",
+     "pattern": "dots"
+    },
+    {
+     "piece": "shirt",
+     "color": "#3a5a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#3a5a4a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a201a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "dahl",
@@ -3081,7 +5364,40 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8c0a8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a5a48",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#6a5e4c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2a241e",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "quillon",
@@ -3090,7 +5406,35 @@
   "holds": null,
   "size": 0.96,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": null,
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8ecec",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#c8ccd0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#8a7a68",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "nurse2",
@@ -3108,7 +5452,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0f0ec",
+     "pattern": "button"
+    },
+    {
+     "piece": "jacket",
+     "color": "#8a8a80",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#8a8a80",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a2624",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "tavish",
@@ -3117,7 +5494,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a7a5a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a4a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a443a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c241c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "dunn",
@@ -3126,7 +5536,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "shortf",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a5e88",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33405c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "belt",
+     "color": "#181818",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#181a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "proctor",
@@ -3135,7 +5578,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#e4ded0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1c22",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "gosse",
@@ -3144,7 +5625,40 @@
   "holds": null,
   "size": 0.94,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": null,
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b0a888",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a5a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4c4638",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c241c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "frankie",
@@ -3162,7 +5676,45 @@
   "holds": null,
   "size": 0.98,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#c8a048",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a5a48",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c3e4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#a84a38",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "hart",
@@ -3180,7 +5732,45 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#8a6750",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8dcc8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#8a3a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "skirt",
+     "color": "#3a3440",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#201c24",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c1c1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "bond",
@@ -3189,7 +5779,50 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece4",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a3430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#3a3430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c2a2c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#161414",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#8a3a34",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "tib",
@@ -3207,7 +5840,45 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a4a34",
+     "pattern": "weave"
+    },
+    {
+     "piece": "jacket",
+     "color": "#5a4a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4238",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2a1e18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "motor",
@@ -3225,7 +5896,35 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "teen",
+   "skin": "#e4c2a6",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b8bcc0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a6068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2c30",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "wilf",
@@ -3270,7 +5969,40 @@
   "holds": null,
   "size": 1.04,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#e8e4dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3a40",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#c83c30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 1.1
+  }
  },
  {
   "Name": "tavern",
@@ -3279,7 +6011,40 @@
   "holds": null,
   "size": 0.97,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#e8e4dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3a40",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#2f7a4c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.5
+  }
  },
  {
   "Name": "beef",
@@ -3288,7 +6053,40 @@
   "holds": null,
   "size": 1,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b83a30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33343a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#f0ece0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#201c1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.75
+  }
  },
  {
   "Name": "picklec",
@@ -3297,7 +6095,40 @@
   "holds": null,
   "size": 1.02,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#6a9a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4a5a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#e0dcc8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2420",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.4
+  }
  },
  {
   "Name": "judge",
@@ -3306,7 +6137,40 @@
   "holds": null,
   "size": 0.9,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a3a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#33303a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c8a85a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#201a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "bern",
@@ -3315,7 +6179,45 @@
   "holds": null,
   "size": 0.94,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "long",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8c8cc",
+     "pattern": "dots"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a5a78",
+     "pattern": "knit"
+    },
+    {
+     "piece": "skirt",
+     "color": "#4a4458",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#b89880",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2430",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.45
+  }
  },
  {
   "Name": "ketch",
@@ -3324,7 +6226,50 @@
   "holds": null,
   "size": 1.05,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "parted",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a5c44",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#6a5c44",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c2c30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#161414",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#4a4a4c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "town1",
@@ -3333,7 +6278,35 @@
   "holds": null,
   "size": 0.9650909458124501,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "shortf",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#6a7a8a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#6a7a8a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.08
+  }
  },
  {
   "Name": "town2",
@@ -3342,7 +6315,35 @@
   "holds": null,
   "size": 1.0214951688337583,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9a8a",
+     "pattern": "button"
+    },
+    {
+     "piece": "shorts",
+     "color": "#3e4654",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": "flat",
+   "stout": 0.36
+  }
  },
  {
   "Name": "town3",
@@ -3351,7 +6352,40 @@
   "holds": null,
   "size": 0.9679005557707979,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "long",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#b8a888",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#6a5a40",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a4a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.04
+  }
  },
  {
   "Name": "town4",
@@ -3360,7 +6394,35 @@
   "holds": null,
   "size": 0.980287494631618,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#6a7a8a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shorts",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.15
+  }
  },
  {
   "Name": "town5",
@@ -3369,7 +6431,35 @@
   "holds": null,
   "size": 1.0395086625588632,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "buns",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8c8a0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3e4654",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.06
+  }
  },
  {
   "Name": "town6",
@@ -3378,7 +6468,40 @@
   "holds": null,
   "size": 1.0275456305535258,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9a8a",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a4a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.52
+  }
  },
  {
   "Name": "town7",
@@ -3387,7 +6510,35 @@
   "holds": null,
   "size": 0.9932776056757557,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#6a7a8a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#6a7a8a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.11
+  }
  },
  {
   "Name": "town8",
@@ -3396,7 +6547,40 @@
   "holds": null,
   "size": 0.9997003492897844,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#a84a38",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#3e4654",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.74
+  }
  },
  {
   "Name": "town9",
@@ -3405,7 +6589,35 @@
   "holds": null,
   "size": 0.9975619395624669,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "shortf",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#a84a38",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.16
+  }
  },
  {
   "Name": "town10",
@@ -3414,7 +6626,40 @@
   "holds": null,
   "size": 1.010531138130711,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "child",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a84a38",
+     "pattern": "button"
+    },
+    {
+     "piece": "shorts",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a5a40",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.33
+  }
  },
  {
   "Name": "town11",
@@ -3423,7 +6668,40 @@
   "holds": null,
   "size": 0.9907820614943197,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "child",
+   "skin": "#70503f",
+   "hair": "shortf",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#a84a38",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3e4654",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a4a38",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.03
+  }
  },
  {
   "Name": "town12",
@@ -3432,7 +6710,40 @@
   "holds": null,
   "size": 1.017049249772471,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "small",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#c8a040",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "shorts",
+     "color": "#4a4a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#3e4654",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.37
+  }
  },
  {
   "Name": "lin1",
@@ -3441,7 +6752,35 @@
   "holds": null,
   "size": 0.995874864997284,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0b8a8",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.06
+  }
  },
  {
   "Name": "lin2",
@@ -3450,7 +6789,40 @@
   "holds": null,
   "size": 0.9783647294428035,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#fff2ea",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3a5a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33302c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#33302c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.16
+  }
  },
  {
   "Name": "lin3",
@@ -3459,7 +6831,35 @@
   "holds": null,
   "size": 1.0060532704582685,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "shortf",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0b8a8",
+     "pattern": "dots"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#e0b8a8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.95
+  }
  },
  {
   "Name": "lin4",
@@ -3468,7 +6868,40 @@
   "holds": null,
   "size": 0.9798799233976192,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "parted",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3a5a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26283a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.58
+  }
  },
  {
   "Name": "lin5",
@@ -3477,7 +6910,40 @@
   "holds": null,
   "size": 0.9600044138357063,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#2f5a6a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33302c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#33302c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.79
+  }
  },
  {
   "Name": "lin6",
@@ -3486,7 +6952,40 @@
   "holds": null,
   "size": 0.9733058052199454,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "parted",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0e8dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26283a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#33302c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.01
+  }
  },
  {
   "Name": "lin7",
@@ -3495,7 +6994,40 @@
   "holds": null,
   "size": 0.9947411190507659,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0e8dc",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26283a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#33302c",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.03
+  }
  },
  {
   "Name": "lin8",
@@ -3504,7 +7036,40 @@
   "holds": null,
   "size": 1.0360660141688147,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0e8dc",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26283a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#33302c",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "lin9",
@@ -3513,7 +7078,35 @@
   "holds": null,
   "size": 1.0014867240383694,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#33405c",
+     "pattern": "button"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.53
+  }
  },
  {
   "Name": "lin10",
@@ -3522,7 +7115,45 @@
   "holds": null,
   "size": 0.9747046049752759,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "parted",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a3a6a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#2c3a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e8dcc8",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.34
+  }
  },
  {
   "Name": "lin11",
@@ -3531,7 +7162,40 @@
   "holds": null,
   "size": 1.026420535401637,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#70503f",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#33405c",
+     "pattern": "dots"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a2430",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26283a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.73
+  }
  },
  {
   "Name": "lin12",
@@ -3540,7 +7204,40 @@
   "holds": null,
   "size": 1.0029232545769415,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a3a6a",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#2c3a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.29
+  }
  },
  {
   "Name": "crew1",
@@ -3549,7 +7246,40 @@
   "holds": null,
   "size": 0.9874042067059335,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3f6068",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3840",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#33424a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.29
+  }
  },
  {
   "Name": "crew2",
@@ -3558,7 +7288,35 @@
   "holds": null,
   "size": 1.0250754859601499,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c88a3a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33424a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.44
+  }
  },
  {
   "Name": "crew3",
@@ -3567,7 +7325,40 @@
   "holds": null,
   "size": 1.0105002785709223,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c88a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3840",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#2c3840",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.24
+  }
  },
  {
   "Name": "crew4",
@@ -3576,7 +7367,35 @@
   "holds": null,
   "size": 0.9872056124858584,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3f6068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33424a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.05
+  }
  },
  {
   "Name": "crew5",
@@ -3585,7 +7404,35 @@
   "holds": null,
   "size": 0.9717934469933591,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "shortf",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#5a6a72",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3840",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.46
+  }
  },
  {
   "Name": "crew6",
@@ -3594,7 +7441,35 @@
   "holds": null,
   "size": 1.0367379699259707,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a7a80",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33424a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.71
+  }
  },
  {
   "Name": "crew7",
@@ -3603,7 +7478,40 @@
   "holds": null,
   "size": 0.9688858157437694,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "shortf",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c88a3a",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33424a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#3c3c40",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.53
+  }
  },
  {
   "Name": "crew8",
@@ -3612,7 +7520,35 @@
   "holds": null,
   "size": 1.0227899864980905,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "parted",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3f6068",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3840",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.16
+  }
  },
  {
   "Name": "ice1",
@@ -3621,7 +7557,35 @@
   "holds": null,
   "size": 1.0049621733487408,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c4",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33383c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.49
+  }
  },
  {
   "Name": "ice2",
@@ -3630,7 +7594,40 @@
   "holds": null,
   "size": 1.0275095391960394,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b84a38",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4034",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#3a5a7a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "ice3",
@@ -3639,7 +7636,45 @@
   "holds": null,
   "size": 1.0119043191391528,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": null,
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#8a3a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shirt",
+     "color": "#8a9ab0",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#33383c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.14
+  }
  },
  {
   "Name": "ice4",
@@ -3648,7 +7683,45 @@
   "holds": null,
   "size": 0.975529985472341,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "parted",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a6a8a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#3a5a7a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.18
+  }
  },
  {
   "Name": "ice5",
@@ -3657,7 +7730,45 @@
   "holds": null,
   "size": 0.9985544692159418,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "long",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9ab0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a4650",
+     "pattern": "dots"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#3a5a7a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.02
+  }
  },
  {
   "Name": "ice6",
@@ -3666,7 +7777,45 @@
   "holds": null,
   "size": 1.031582357357993,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9ab0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e0d0a8",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0.73
+  }
  },
  {
   "Name": "ice7",
@@ -3675,7 +7824,35 @@
   "holds": null,
   "size": 0.9774339614517213,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a7a5a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#33383c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.42
+  }
  },
  {
   "Name": "ice8",
@@ -3684,7 +7861,45 @@
   "holds": null,
   "size": 0.9862337969365687,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a4a5a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#3a5a7a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": "knit",
+   "stout": 0.76
+  }
  },
  {
   "Name": "ice9",
@@ -3693,7 +7908,45 @@
   "holds": null,
   "size": 1.039401100240369,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": null,
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#a85a7a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shirt",
+     "color": "#8a9ab0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c85a3a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.04
+  }
  },
  {
   "Name": "ice10",
@@ -3702,7 +7955,45 @@
   "holds": null,
   "size": 1.0223831336118203,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "child",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c4",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a4034",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#e0d0a8",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0
+  }
  },
  {
   "Name": "ice11",
@@ -3711,7 +8002,35 @@
   "holds": null,
   "size": 0.9739013103832962,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "child",
+   "skin": "#70503f",
+   "hair": "shortf",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a9ab0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3c4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0.12
+  }
  },
  {
   "Name": "ice12",
@@ -3720,7 +8039,40 @@
   "holds": null,
   "size": 1.0209715965301598,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "small",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b84a38",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a4650",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#33383c",
+     "pattern": "weave"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0.16
+  }
  },
  {
   "Name": "isle1",
@@ -3729,7 +8081,40 @@
   "holds": null,
   "size": 0.9676985848730889,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b0a080",
+     "pattern": "plain"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.78
+  }
  },
  {
   "Name": "isle2",
@@ -3738,7 +8123,40 @@
   "holds": null,
   "size": 1.014189952823422,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a6a48",
+     "pattern": "weave"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.21
+  }
  },
  {
   "Name": "isle3",
@@ -3747,7 +8165,35 @@
   "holds": null,
   "size": 1.0258868719944203,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a8a90",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.01
+  }
  },
  {
   "Name": "isle4",
@@ -3756,7 +8202,40 @@
   "holds": null,
   "size": 0.9657387837794323,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b0a080",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#44483e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.3
+  }
  },
  {
   "Name": "isle5",
@@ -3765,7 +8244,50 @@
   "holds": null,
   "size": 0.9982178389459,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": null,
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#c08a30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shirt",
+     "color": "#4a6070",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#4a6070",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "jacket",
+     "color": "#44483e",
+     "pattern": "weave"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#8a6a48",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.49
+  }
  },
  {
   "Name": "isle6",
@@ -3774,7 +8296,35 @@
   "holds": null,
   "size": 0.9613893214992197,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a8a90",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.2
+  }
  },
  {
   "Name": "isle7",
@@ -3783,7 +8333,35 @@
   "holds": null,
   "size": 1.0048131984680952,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "shortf",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#8a6a48",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.21
+  }
  },
  {
   "Name": "isle8",
@@ -3792,7 +8370,45 @@
   "holds": null,
   "size": 0.9937505257286832,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c4",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#3a4048",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c8b890",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.29
+  }
  },
  {
   "Name": "isle9",
@@ -3801,7 +8417,40 @@
   "holds": null,
   "size": 1.031208985406537,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c4",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#44483e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#8a6a48",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.24
+  }
  },
  {
   "Name": "isle10",
@@ -3810,7 +8459,40 @@
   "holds": null,
   "size": 0.9922744459064092,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a87a4a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    },
+    {
+     "piece": "apron",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.64
+  }
  },
  {
   "Name": "isle11",
@@ -3819,7 +8501,35 @@
   "holds": null,
   "size": 1.0178443046183532,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "child",
+   "skin": "#70503f",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b0a080",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "longskirt",
+     "color": "#44483e",
+     "pattern": "dots"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.15
+  }
  },
  {
   "Name": "isle12",
@@ -3828,7 +8538,45 @@
   "holds": null,
   "size": 0.9619859817633339,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "small",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#b0a080",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4e3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a5a48",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#8a6a48",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.27
+  }
  },
  {
   "Name": "ring1",
@@ -3837,7 +8585,40 @@
   "holds": null,
   "size": 0.9736527646024026,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece0",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a5868",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a5868",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "ring2",
@@ -3846,7 +8627,40 @@
   "holds": null,
   "size": 1.0304926207989886,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "parted",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d88a6a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "ring3",
@@ -3855,7 +8669,40 @@
   "holds": null,
   "size": 0.9937755317770762,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "shortf",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c8a878",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "leggings",
+     "color": "#6a7068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.59
+  }
  },
  {
   "Name": "ring4",
@@ -3864,7 +8711,35 @@
   "holds": null,
   "size": 1.0354381915533162,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "parted",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "ring5",
@@ -3873,7 +8748,40 @@
   "holds": null,
   "size": 1.0092695733761738,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#e4c2a6",
+   "hair": "shortf",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#26344e",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "skirt",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#2c2a32",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.43
+  }
  },
  {
   "Name": "ring6",
@@ -3882,7 +8790,35 @@
   "holds": null,
   "size": 0.9768299082372477,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "parted",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#c8a878",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a5868",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0
+  }
  },
  {
   "Name": "ring7",
@@ -3891,7 +8827,40 @@
   "holds": null,
   "size": 0.998088586795185,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "buns",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#a8b8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#4a5868",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26344e",
+     "pattern": "weave"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.93
+  }
  },
  {
   "Name": "ring8",
@@ -3900,7 +8869,40 @@
   "holds": null,
   "size": 0.9826643577696124,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "parted",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#f0ece0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#6a7068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a5868",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.53
+  }
  },
  {
   "Name": "ring9",
@@ -3909,7 +8911,40 @@
   "holds": null,
   "size": 0.9827028899373034,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#70503f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d88a6a",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#26344e",
+     "pattern": "weave"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.01
+  }
  },
  {
   "Name": "ring10",
@@ -3918,7 +8953,40 @@
   "holds": null,
   "size": 0.9750373546849178,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "child",
+   "skin": "#e4c2a6",
+   "hair": "parted",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#26344e",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.14
+  }
  },
  {
   "Name": "ring11",
@@ -3927,7 +8995,40 @@
   "holds": null,
   "size": 1.0023566317010468,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "child",
+   "skin": "#70503f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#e0d8c8",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#6a7068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.03
+  }
  },
  {
   "Name": "ring12",
@@ -3936,7 +9037,40 @@
   "holds": null,
   "size": 1.017112088639807,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "small",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#26344e",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#6a7068",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.1
+  }
  },
  {
   "Name": "coat1",
@@ -3945,7 +9079,35 @@
   "holds": null,
   "size": 0.9725350702984887,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": "buns",
+   "hair_color": "#5a3820",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#e8e0d0",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.32
+  }
  },
  {
   "Name": "coat2",
@@ -3954,7 +9116,40 @@
   "holds": null,
   "size": 1.0013989281847135,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#70503f",
+   "hair": "parted",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a4a6a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "shorts",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.17
+  }
  },
  {
   "Name": "coat3",
@@ -3963,7 +9158,55 @@
   "holds": null,
   "size": 1.0126059144607773,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#c8a080",
+   "hair": null,
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#3a6a5a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shirt",
+     "color": "#4a6a4a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "skirt",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a3a3c",
+     "pattern": "weave"
+    },
+    {
+     "piece": "leggings",
+     "color": "#2c2a32",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c83c30",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "coat4",
@@ -3972,7 +9215,40 @@
   "holds": null,
   "size": 0.9666328076676618,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#8a6750",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#5a5a60",
+     "pattern": "dots"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0.22
+  }
  },
  {
   "Name": "coat5",
@@ -3981,7 +9257,50 @@
   "holds": null,
   "size": 1.035505583097928,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": null,
+   "hair_color": "#b08850",
+   "wear": [
+    {
+     "piece": "headscarf",
+     "color": "#ece4d4",
+     "pattern": "dots"
+    },
+    {
+     "piece": "tee",
+     "color": "#d8903a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c83c30",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.55
+  }
  },
  {
   "Name": "coat6",
@@ -3990,7 +9309,50 @@
   "holds": null,
   "size": 0.9676098715921909,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#a8805f",
+   "hair": "short",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#e8e0d0",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#2c2018",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#d8b050",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "base",
+   "stout": 0.01
+  }
  },
  {
   "Name": "coat7",
@@ -3999,7 +9361,40 @@
   "holds": null,
   "size": 1.0127382346860776,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#f6dccb",
+   "hair": "buns",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a4a6a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#2c3444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.38
+  }
  },
  {
   "Name": "coat8",
@@ -4008,7 +9403,35 @@
   "holds": null,
   "size": 1.0087386930960875,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#3a7a8a",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": "base",
+   "stout": 0.15
+  }
  },
  {
   "Name": "coat9",
@@ -4017,7 +9440,40 @@
   "holds": null,
   "size": 1.0071804109435436,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#fff2ea",
+   "hair": "shortf",
+   "hair_color": "#d8b878",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#7a4a6a",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "skirt",
+     "color": "#4a6088",
+     "pattern": "dots"
+    },
+    {
+     "piece": "leggings",
+     "color": "#2c2a32",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.01
+  }
  },
  {
   "Name": "coat10",
@@ -4026,7 +9482,45 @@
   "holds": null,
   "size": 0.9712198848329576,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#c8a080",
+   "hair": "parted",
+   "hair_color": "#9a4a22",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#4a6a4a",
+     "pattern": "plaid"
+    },
+    {
+     "piece": "leggings",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#2c3444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#1c1a1c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#2a4a8a",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.05
+  }
  },
  {
   "Name": "coat11",
@@ -4035,7 +9529,45 @@
   "holds": null,
   "size": 0.969384459969301,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-f",
+  "sewn": {
+   "sex": "f",
+   "build": "woman",
+   "skin": "#70503f",
+   "hair": "shortf",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#2a4a8a",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "shorts",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#2c2018",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "knit",
+   "stout": 0.55
+  }
  },
  {
   "Name": "coat12",
@@ -4044,7 +9576,40 @@
   "holds": null,
   "size": 0.9752939461615374,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#e4c2a6",
+   "hair": "short",
+   "hair_color": "#d8d4cc",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#7a4a6a",
+     "pattern": "stripe"
+    },
+    {
+     "piece": "trousers",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "vest",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#3a2a20",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0.17
+  }
  },
  {
   "Name": "coat13",
@@ -4053,7 +9618,35 @@
   "holds": null,
   "size": 0.9782531834106208,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "child",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#d8903a",
+     "pattern": "dots"
+    },
+    {
+     "piece": "leggings",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.35
+  }
  },
  {
   "Name": "coat14",
@@ -4062,7 +9655,45 @@
   "holds": null,
   "size": 1.0355760398486518,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "child",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#2a4a8a",
+     "pattern": "knit"
+    },
+    {
+     "piece": "trousers",
+     "color": "#3a3a3c",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "coattail",
+     "color": "#4a6088",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "base",
+   "stout": 0.17
+  }
  },
  {
   "Name": "coat15",
@@ -4071,7 +9702,45 @@
   "holds": null,
   "size": 1.0146411686272552,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-girl",
+  "sewn": {
+   "sex": "f",
+   "build": "small",
+   "skin": "#a8805f",
+   "hair": "long",
+   "hair_color": "#17110f",
+   "wear": [
+    {
+     "piece": "tee",
+     "color": "#c83c30",
+     "pattern": "plain"
+    },
+    {
+     "piece": "leggings",
+     "color": "#5a4a3a",
+     "pattern": "plain"
+    },
+    {
+     "piece": "jacket",
+     "color": "#2c3444",
+     "pattern": "weave"
+    },
+    {
+     "piece": "boots",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#d8b050",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": null,
+   "stout": 0.17
+  }
  },
  {
   "Name": "coat16",
@@ -4080,7 +9749,40 @@
   "holds": null,
   "size": 0.9985989137173625,
   "reach": 1,
-  "tint": null
+  "tint": null,
+  "stand_in": "p-boy",
+  "sewn": {
+   "sex": "m",
+   "build": "child",
+   "skin": "#70503f",
+   "hair": "short",
+   "hair_color": "#2c1c12",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#c83c30",
+     "pattern": "pin"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c3444",
+     "pattern": "plain"
+    },
+    {
+     "piece": "shoes",
+     "color": "#4a3426",
+     "pattern": "plain"
+    },
+    {
+     "piece": "scarf",
+     "color": "#c83c30",
+     "pattern": "plain"
+    }
+   ],
+   "beard": false,
+   "hat": "flat",
+   "stout": 0.18
+  }
  },
  {
   "Name": "bulwark",

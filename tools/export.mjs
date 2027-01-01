@@ -14,3 +14,10 @@ put('people',Object.entries(PEOPLE).map(([k,v])=>({Name:k,title:v[0],look:v[1]||
 P.hull(false);const places=[...Object.values(P.PLACES),P.hull(true)].map(p=>{const m=p.map,h=m.length,w=m[0].length,walk=[],height=[];for(let y=0;y<h;y++){let a='',b=[];for(let x=0;x<w;x++){const c=m[y][x];a+=E.open(c)?'0':/[#PX]/.test(c)?'2':'1';b.push(+(E.up({map:m},x,y)||0).toFixed(3))}walk.push(a);height.push(b)}const flat=height.every(r=>r.every(v=>!v));
   return{Name:p.hull||p.id,title:p.name,style:p.style,bend:p.bend||0,width:w,depth:h,square:1.5,rows:[...m].map(r=>Array.isArray(r)?r.join(''):r),walk,height:flat?null:height,barrels:p.barrels||[],cover:(p.props||[]).map(q=>({piece:q.n,x:q.x,y:q.y,turn:q.r,scale:q.s})),doors:(P.WAYS[p.id]||[]).map(d=>({x:d[0],y:d[1],side:d[2],width:d[3],kind:d[4]||'rust'}))}});
 P.hull(false);put('places',places);console.log(JSON.stringify(L));
+
+// The people with no model of their own. In the browser they are sewn together from a recipe (game/wardrobe.js); Unreal gets the recipe, and the plain figure to dress or tint until each has a model.
+{const{NAMED,HATS}=await import(new URL('../game/wardrobe.js',import.meta.url).href),hex=n=>n==null?null:'#'+n.toString(16).padStart(6,'0'),f=out+'looks.json',looks=JSON.parse(fs.readFileSync(f));let n=0;
+ for(const l of looks){if(!/^fk-/.test(l.model||''))continue;const r=NAMED[l.model.slice(3)];if(!r)continue;n++;const kid=/child|small/.test(r.build||'');
+  l.stand_in=kid?(r.sex==='f'?'p-girl':'p-boy'):r.sex==='f'?'p-town-f':'p-town-m';l.sewn={sex:r.sex,build:r.build,skin:hex(r.skin),hair:r.hair,hair_color:hex(r.dye),wear:r.wear.map(([g,c,p])=>({piece:g,color:hex(c),pattern:p})),beard:!!r.beard,hat:HATS[l.model.slice(3)]||null,stout:+(r.shape?.fat??r.fat??0).toFixed(2)}}
+ fs.writeFileSync(f,JSON.stringify(looks,null,1));L.sewn_people=n}
+console.log(JSON.stringify(L).slice(-60));

@@ -64,7 +64,7 @@ export async function caught($){if(!$.S.crew.includes('neve')||f($,'nv-caught')|
   await tell($,f($,'dock-end-give')?`neve: I wanted to see if she'd paid you. For Wen. I've been through everything, and she didn't.
       neve: I thought I'd feel better.`:`neve: Somebody I trusted told Maddox where that box was. I've always done it that way round. I trust them, and then I find out. So this time I thought I'd look first.
       you: And?
-      neve: You've got four pairs of socks and a library book that's eleven years late. That's all I've got on you.`,
+      neve: You've got four pairs of socks and a library book that's fourteen years late. That's all I've got on you.`,
     `neve: Your lock's rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.`);
   await back($,place,x,y)}
 

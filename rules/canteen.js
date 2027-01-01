@@ -1,7 +1,7 @@
 // The Second Shift, and the two people who run it. They have been having the same argument for thirty-one years, and neither would know what to do if it ended.
 export const FOLK={amal:['Amal','amal']};
 export const ROWS=[
-  [['amal','Too much salt.'],['dov','It’s the same salt.'],['amal','Then it’s been too much for thirty-one years.'],['dov','And yet your bowl is empty.'],['amal','Somebody had to hide the evidence.']],
+  [['amal','Too much salt.'],['dov','It’s the same salt.'],['amal','Then it’s been too much for twenty-eight years.'],['dov','And yet your bowl is empty.'],['amal','Somebody had to hide the evidence.']],
   [['dov','She’ll tell you it’s her mother’s recipe.'],['amal','It is my mother’s recipe.'],['dov','My mother made it too.'],['amal','Your mother made it after she ate at my mother’s.'],['','He opens his mouth, and finds nothing in it.']],
   [['amal','Fourteen bowls on credit today.'],['dov','Twelve.'],['amal','Fourteen. I count. He feels.'],['dov','She put an egg in Bram’s and thought nobody saw.'],['amal','That was a mistake. I was aiming for yours.']],
   [['','She takes the cloth off his shoulder, folds it properly, and puts it back.'],['dov','It was fine.'],['amal','It was a disgrace.'],['','He leaves it exactly the way she folded it.']],

@@ -9259,7 +9259,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         works: [30, 25, "A toolbox, chained to the rail", "u_chest", `From here you can see which of the turbines are going round and which are only making the noise.
    The chain isn't locked. It's just been hung there, so that people will think it is.`],
         flats: [44, 31, "A survey box", "u_box1", `The slag goes on as far as you can see. There's a line of flags across it, and none of them says what it's marking.`],
-        kestrel: [33, 25, "A bag, with a boarding pass on it", "q_bag", `You can see the departures board. Three of the nine flights have been boarding for a week.
+        kestrel: [33, 25, "A bag, with a boarding pass on it", "q_bag", `You can see the departures board. Three of the eight flights have been boarding for a week.
    The pass is for one of them.`],
         gallery: [30, 19, "A shot-firer's box", "u_box2", `They built this so that the shift boss could count heads. There are chalk marks on the rail, in tens.
    The last ten's only got eight.`],
@@ -10645,7 +10645,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       You've got her fare in your coat. You've had it there since the day she came aboard. You hadn't got around to feeling all right about it.
       juno: You're no good at business. You know that?
       She puts it in the tin where you keep the money for soup.`, { like: ["juno", 2], set: "ju-fare" }],
-      wrong: ['"I need somebody who’ll tell me when I’m wrong."', `juno: I can do that. I can start now. You've been making that tea wrong for eleven days.`, { like: ["juno", 2], set: "ju-wrong" }]
+      wrong: ['"I need somebody who’ll tell me when I’m wrong."', `juno: I can do that. I can start now. You've been making that tea wrong for a fortnight.`, { like: ["juno", 2], set: "ju-wrong" }]
     });
     await tell($, `tomas: So who's in the spare berth?
       juno: Nobody. It's spare.`);
@@ -12202,7 +12202,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       f14($, "dock-end-give") ? `neve: I wanted to see if she'd paid you. For Wen. I've been through everything, and she didn't.
       neve: I thought I'd feel better.` : `neve: Somebody I trusted told Maddox where that box was. I've always done it that way round. I trust them, and then I find out. So this time I thought I'd look first.
       you: And?
-      neve: You've got four pairs of socks and a library book that's eleven years late. That's all I've got on you.`,
+      neve: You've got four pairs of socks and a library book that's fourteen years late. That's all I've got on you.`,
       `neve: Your lock's rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.`
     );
     await back($, place, x, y);
@@ -22119,8 +22119,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     "baggage|House Blade Oren": [1.5, -3.5],
     "baggage|Masked Corporal": [2, -2],
     "baggage|Porter, paid in jam": [-1, 1.5],
-    "bay|Commander Sable": [5, 2],
-    "bay|Overseer Maddox": [9.5, 3],
+    "bay|Commander Sable": [8, 3],
+    "bay|Overseer Maddox": [9, 6],
     "casino|A Guest With a Knife": [-1, -1],
     "causeway|Captain Merrily Hogg": [5.5, 2],
     "causeway|Cordon Cleanser": [11, 10],
@@ -22130,25 +22130,25 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     "choir|Chief Harker": [2, 3.5],
     "cloister|House Blade Captain": [6.5, 5],
     "crew|Guard Captain Halloran": [4, -1],
-    "cutter|Cutter Sergeant": [3, 3],
+    "cutter|Cutter Sergeant": [6.5, 2.5],
     "dark|The Twelfth": [7.5, 2.5],
-    "deep|Shaft Stalker": [11, 2],
+    "deep|Shaft Stalker": [10.5, 1.5, 2],
     "door|Cordon Cleanser": [7, 5.5],
     "door|Masked Adept": [8.5, 4],
     "drive|Hull Mender": [0.5, -2],
     "drive|Masked Rearguard": [3.5, -3.5],
     "el|Continuance Sergeant": [-0.5, 8],
-    "floor|Sock Guard": [2.5, 4],
-    "gallery|Gallery Stalker": [6.5, 4],
+    "floor|Sock Guard": [7.5, 2],
+    "gallery|Gallery Stalker": [11, 2],
     "glass|Lieutenant Lisle": [0.5, -4.5],
-    "guard|Guard": [9, 4],
+    "guard|Guard": [8.5, 7.5],
     "helm|Lieutenant Lisle": [3, 2],
     "hollow|Old Gardener, the Deaf One": [11, 10.5],
     "hulk|Landfall Sergeant": [3, 1.5],
     "hulk|The Night Nurse": [8.5, 5.5],
-    "intake|The Sweeper": [5, 1.5],
-    "kestrel|Desperate Pilot": [4.5, 0],
-    "kestrel|Varo": [-0.5, -4],
+    "intake|The Sweeper": [5, 3],
+    "kestrel|Desperate Pilot": [3, 2.5],
+    "kestrel|Varo": [1, -1],
     "kettle|Bailiff Boilerman": [5, 2],
     "kettle|Landfall Welder": [-1.5, -4],
     "kettle|The Digger’s Left Hand": [9, 5.5],
@@ -22173,7 +22173,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     "mile|The Bear": [11, 10],
     "mile|The Digger": [9.5, 5],
     "mile|The Old Plow": [4, -1],
-    "mine|Shaft Gunner": [11, 7.5],
+    "mine|Shaft Gunner": [13, 9.5],
     "ninth|House Captain": [9.5, 0.5],
     "pier|Meter Captain": [-4.5, -1.5],
     "plague|Cordon Cleanser": [9, 11],
@@ -22189,8 +22189,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     "river|Sorting Machine": [0.5, -3],
     "seabed|Pipe Claw": [11, 2],
     "seabed|The Trawler": [5, -2],
-    "ship|Boarding Sergeant": [1, -1.5],
-    "ship|Stowaway Drone": [2.5, 2.5],
+    "ship|Boarding Sergeant": [3.5, 0],
+    "ship|Stowaway Drone": [4, -1.5],
     "ship|Wrecker": [6.5, 4],
     "skerry|Bailiff Rifle": [0, -3],
     "skerry|Bailiff Sergeant": [2.5, 1],
@@ -22212,7 +22212,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     "tunnel|Scrubber, off its lead": [11, 2.5],
     "undercroft|Steward": [11, 12],
     "undercroft|The Lung": [8, 7],
-    "under|Deputy Crane": [5.5, 3]
+    "under|Deputy Crane": [4.5, 3]
   };
 
   // rules/edge.js
@@ -22223,7 +22223,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (!diff) return 0;
     const t = EDGE2[place + "|" + plain3(name)];
     if (!t) return diff === 1 ? 1 : 0;
-    return diff === 1 ? t[0] : diff === 2 ? t[1] : (t[0] + t[1]) / 2;
+    return diff === 1 ? t[0] : diff === 2 ? t[1] : t[2] ?? (t[0] + t[1]) / 2;
   }
   function push2(list, e) {
     if (!e) return;
@@ -25907,7 +25907,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("br-" + id);
     if (n < 2) return $.say([["", id === "blue" ? "Blue goes over with a clunk you feel in your teeth." : "White goes over. Somewhere above, something begins to hum."]]);
     $.set("lock-power");
-    await $.say([["", "Amber goes over. Far off, on the dock, forty lamps come on in a row."], ["ines", "It just came on. Ticket closed. That’s what I’ll put."]]);
+    await $.say([["", "Amber goes over. Far off, on the dock, thirty lamps come on in a row."], ["ines", "It just came on. Ticket closed. That’s what I’ll put."]]);
     if (!$.has("crane-gone")) {
       await $.say([["crane", "Who touched my lights?"]]);
       const a = await $.ask("Crane has come out of his store, and he hasn’t come alone.", [{ id: "tech", text: "Inspection. Your main was about to blow. You’re welcome.", skill: "deception", dc: 14 }, { id: "eng", text: "Blow the amber main’s fuse. Take the lights out.", skill: "systems", dc: 14 }, { id: "own", text: "“I did.”" }]);
@@ -26164,8 +26164,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
   };
   async function mailroom($) {
-    await $.say([["", "Pigeonholes to the ceiling, every one labeled with a place that Dray used to be. PELL. TERN. SECUNDA. HEAD OFFICE. They’re all empty but two."], ["", "In the tray marked HOLD are nine letters from Director Haskin. Not one of them has been sent."]]);
-    const a = await $.ask("Under the ninth, somebody has left the stamp.", [{ id: "read", text: "Read the last one he wrote." }, { id: "who", text: "Who held them back?", skill: "systems", dc: 13 }, { id: "out", text: "What did go out?", skill: "perception", dc: 14 }]);
+    await $.say([["", "Pigeonholes to the ceiling, every one labeled with a place that Dray used to be. PELL. TERN. SECUNDA. HEAD OFFICE. They’re all empty but two."], ["", "In the tray marked HOLD are eight letters from Director Haskin. Not one of them has been sent."]]);
+    const a = await $.ask("Under the eighth, somebody has left the stamp.", [{ id: "read", text: "Read the last one he wrote." }, { id: "who", text: "Who held them back?", skill: "systems", dc: 13 }, { id: "out", text: "What did go out?", skill: "perception", dc: 14 }]);
     if (a.id === "read") await $.say([["", "“I would take it as a kindness if somebody could confirm that these are being received. I don’t need instructions. I should just like to know there’s somebody there.”"], ["juno", "I don’t want to feel sorry for him. I’ve got a whole list of reasons not to."], ["tomas", "You can do both. It’s just heavier."]]);
     if (a.id === "who") await $.say(a.ok ? [["@", "There’s a rule on the outbound queue. Anything from Haskin waits for a second signature. J. Crane’s. He put it there himself, the day the closing notice came in."], ["neve", "He didn’t just read the man’s post. He let him go on writing to nobody. For five weeks. You’d have to see him every day, and say good morning."]] : [["@", "The log’s been tidied. But who tidies one page?"], ["neve", "Somebody who’s on it."]]);
     if (a.id === "out") {
@@ -26916,7 +26916,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/canteen.js
   var FOLK23 = { amal: ["Amal", "amal"] };
   var ROWS = [
-    [["amal", "Too much salt."], ["dov", "It’s the same salt."], ["amal", "Then it’s been too much for thirty-one years."], ["dov", "And yet your bowl is empty."], ["amal", "Somebody had to hide the evidence."]],
+    [["amal", "Too much salt."], ["dov", "It’s the same salt."], ["amal", "Then it’s been too much for twenty-eight years."], ["dov", "And yet your bowl is empty."], ["amal", "Somebody had to hide the evidence."]],
     [["dov", "She’ll tell you it’s her mother’s recipe."], ["amal", "It is my mother’s recipe."], ["dov", "My mother made it too."], ["amal", "Your mother made it after she ate at my mother’s."], ["", "He opens his mouth, and finds nothing in it."]],
     [["amal", "Fourteen bowls on credit today."], ["dov", "Twelve."], ["amal", "Fourteen. I count. He feels."], ["dov", "She put an egg in Bram’s and thought nobody saw."], ["amal", "That was a mistake. I was aiming for yours."]],
     [["", "She takes the cloth off his shoulder, folds it properly, and puts it back."], ["dov", "It was fine."], ["amal", "It was a disgrace."], ["", "He leaves it exactly the way she folded it."]],
@@ -31695,7 +31695,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const a = await $.ask("His tea is still steaming. His hands are not quite steady.", [{ id: "deal", text: "What would you take to lift the order?" }, { id: "read", text: "What is he afraid of?", skill: "insight", dc: 14, if: !$.has("haskin-read") }, { id: "air", text: "You’re running the dome two points thin.", if: $.has("charts") && !$.has("haskin-air") }, { id: "bye", text: "We’re done here." }]);
     if (a.id === "read") {
       $.set("haskin-read");
-      return $.say(a.ok ? [["@", "You haven’t heard from your own head office."], ["haskin", "Five weeks. I’ve sent nine messages. I’m running a moon on a guess, Captain. If I let go of one thing, I let go of all of it."]] : [["haskin", "You’re staring. Is there something on my collar?"]]);
+      return $.say(a.ok ? [["@", "You haven’t heard from your own head office."], ["haskin", "Five weeks. I’ve sent eight messages. I’m running a moon on a guess, Captain. If I let go of one thing, I let go of all of it."]] : [["haskin", "You’re staring. Is there something on my collar?"]]);
     }
     if (a.id === "air") {
       $.set("haskin-air");

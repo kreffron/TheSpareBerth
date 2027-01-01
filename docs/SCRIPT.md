@@ -1,6 +1,6 @@
 # The Spare Berth: the script
 
-Every scene that turned up in six test games of version 1.63, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
+Every scene that turned up in six test games of version 1.64, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
 
 
 ## Kestrel and Inari
@@ -365,7 +365,7 @@ _She gives you the bowl back. It’s been wiped round with the bread._
 
 **DOV** It’s the same salt.
 
-**AMAL** Then it’s been too much for thirty-one years.
+**AMAL** Then it’s been too much for twenty-eight years.
 
 **DOV** And yet your bowl is empty.
 
@@ -485,7 +485,7 @@ _The wind in the pipe changes note, from a moan to something almost like a chord
 
 ### Amber breaker
 
-_Amber goes over. Far off, on the dock, forty lamps come on in a row._
+_Amber goes over. Far off, on the dock, thirty lamps come on in a row._
 
 **INES** It just came on. Ticket closed. That’s what I’ll put.
 
@@ -549,7 +549,7 @@ _The bell goes. They’re opening the gates._
 
 **JUNO** You haven’t heard from your own head office.
 
-**HASKIN** Five weeks. I’ve sent nine messages. I’m running a moon on a guess, Captain. If I let go of one thing, I let go of all of it.
+**HASKIN** Five weeks. I’ve sent eight messages. I’m running a moon on a guess, Captain. If I let go of one thing, I let go of all of it.
 
 ### Director Haskin
 
@@ -825,7 +825,7 @@ _Neve’s in there. Your mattress is up against the wall, and the letter’s on 
 
 **YOU** And?
 
-**NEVE** You’ve got four pairs of socks and a library book that’s eleven years late. That’s all I’ve got on you.
+**NEVE** You’ve got four pairs of socks and a library book that’s fourteen years late. That’s all I’ve got on you.
 
 **NEVE** Your lock’s rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.
 
@@ -921,9 +921,9 @@ _CONTAINER 6. DOCK. RECYCLER DRAWING POWER 02:10. SOMEONE IS IN IT. And under th
 
 _Pigeonholes to the ceiling, every one labeled with a place that Dray used to be. PELL. TERN. SECUNDA. HEAD OFFICE. They’re all empty but two._
 
-_In the tray marked HOLD are nine letters from Director Haskin. Not one of them has been sent._
+_In the tray marked HOLD are eight letters from Director Haskin. Not one of them has been sent._
 
-**You choose.** Under the ninth, somebody has left the stamp. [Read the last one he wrote. | Who held them back? | What did go out?]
+**You choose.** Under the eighth, somebody has left the stamp. [Read the last one he wrote. | Who held them back? | What did go out?]
 
 > What did go out?
 
@@ -1627,7 +1627,7 @@ _You all agree out loud that it’ll hold. Nobody leans on it._
 
 > “I need somebody who’ll tell me when I’m wrong.”
 
-**JUNO** I can do that. I can start now. You’ve been making that tea wrong for eleven days.
+**JUNO** I can do that. I can start now. You’ve been making that tea wrong for a fortnight.
 
 **You choose.** She’s got the money out already. It’s in a sock. [“Nobody pays. There’s a cabin. It’s got a pump in it.” | “You can pay by looking out of the back window.” | “And after Halfway?”]
 
@@ -3391,7 +3391,7 @@ _That’s the old debt. You’ve been paying it off ever since. It never seems t
 
 ### A bag, with a boarding pass on it
 
-_You can see the departures board. Three of the nine flights have been boarding for a week._
+_You can see the departures board. Three of the eight flights have been boarding for a week._
 
 _The pass is for one of them._
 

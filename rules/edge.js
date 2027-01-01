@@ -1,10 +1,10 @@
 // How sharp the other side is. wit: how well they work together (none on Story, more on each setting after it). edge: a small push on their numbers, fight by fight,
-// so that a hard fight isn’t twice as hard as the one before it. tools/edge.mjs plays every fight many times over and works out EDGE: [Normal, Hard]. Tough is halfway.
+// so that a hard fight isn’t twice as hard as the one before it. tools/edge.mjs plays every fight many times over and works out EDGE: [Normal, Hard]. Tough is halfway, unless a third number says otherwise (for a fight where halfway came out harder than Hard).
 import * as E from './engine.js';import {EDGE} from './edges.js';
 export const NAMES=['Story','Normal','Hard','Tough'],ORDER=[0,1,3,2],WIT=[0,1,3,2];
 const dist=(a,b)=>E.dist(a,b);
 export const plain=n=>String(n||'').replace(/ \d+$/,'');
-export function edgeFor(place,name,diff){if(!diff)return 0;const t=EDGE[place+'|'+plain(name)];if(!t)return diff===1?1:0;return diff===1?t[0]:diff===2?t[1]:(t[0]+t[1])/2}
+export function edgeFor(place,name,diff){if(!diff)return 0;const t=EDGE[place+'|'+plain(name)];if(!t)return diff===1?1:0;return diff===1?t[0]:diff===2?t[1]:t[2]??(t[0]+t[1])/2}
 // Mostly it’s how long they last, and only a little how hard they hit: the other way round, people drop before they’ve done anything
 export function push(list,e){if(!e)return;for(const u of list){u.hp=u.hpMax=Math.max(1,Math.round(u.hpMax*Math.max(.45,1+.06*e)));for(const w of u.weapons||[]){const n=(E.avg(w.dice)+w.bonus);w.bonus+=Math.round(n*.03*e);w.atk+=Math.round(e*.16)}}}
 // What a leader does once, when they’re half beaten and it’s their turn

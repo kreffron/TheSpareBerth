@@ -6,6 +6,7 @@ Read `unreal/README.md` and `core/PROTOCOL.md` first. Kevin directs; you build. 
 
 - The story, rules and numbers live in `/rules` (JavaScript). Never copy one into C++ or a Blueprint. If Unreal needs to know something, add a message in `/core`, write it into `core/PROTOCOL.md`, and add it to `tests/core.test.js`.
 - After any change in `/rules` or `/core`: `node --test tests/core.test.js`, then `node tools/core.mjs` (needs `npm i esbuild`), then `node tools/export.mjs`. Commit the file they make.
+- **Build Act 1 first.** `unreal/ACT1.md` is the whole list for it: every place, every person who speaks and the model for each, every film, fight and effect, and what has been confirmed. It is made by `node tools/act1.mjs`, so run that again if Act 1 ever changes.
 - The films between scenes, shot by shot, and the rooms that are drawn round a curve: `unreal/FILMS.md`. Reference pictures of the *Perpetua* and Secunda's ring are in `unreal/Reference/exteriors/`, and the two models themselves are in `unreal/Models/` (read the README there).
 - After any change to how a fight is set up or shown: `node --test tests/floors.test.js`, then `node tools/fightcheck.mjs 2 2`. The second plays every fight in two whole games and prints anything that broke a rule (somebody in a wall, somebody cut off from the other side, a fight that never ends). The last line should be an empty list: `{}`.
 - The browser game must go on working. Its tests are in `/tests`, and `README.md` in the root says how to run them.

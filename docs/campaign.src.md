@@ -68,7 +68,7 @@ The captain is looking for Frankie: a sister, a brother or an old friend, as you
 
 | Part | Levels | Places | Side missions |
 | --- | --- | --- | --- |
-| Act 1: Kestrel and Inari | 1 to 6 | 17 | {{NACT1}} |
+| Act 1: Kestrel and Inari | 1 to about 7 | 17 | {{NACT1}} |
 | Act 2: the *Perpetua*, Ombra and Tern, in any order | 6 to 15 | 34 | {{NPP}}, {{NOM}} and {{NTN}} |
 | Act 2: Brendan’s Rest | About 15 to 17 | 12 | {{NBR}} |
 | Act 3: Secunda | About 17 to 18 | 8 | {{NAC}} |

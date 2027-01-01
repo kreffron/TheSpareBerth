@@ -21,7 +21,7 @@ export async function junoStop($){if(!up($,'juno')||f($,'ju-stays'))return;$.set
       You've got her fare in your coat. You've had it there since the day she came aboard. You hadn't got around to feeling all right about it.
       juno: You're no good at business. You know that?
       She puts it in the tin where you keep the money for soup.`,{like:['juno',2],set:'ju-fare'}],
-    wrong:['"I need somebody who’ll tell me when I’m wrong."',`juno: I can do that. I can start now. You've been making that tea wrong for eleven days.`,{like:['juno',2],set:'ju-wrong'}]});
+    wrong:['"I need somebody who’ll tell me when I’m wrong."',`juno: I can do that. I can start now. You've been making that tea wrong for a fortnight.`,{like:['juno',2],set:'ju-wrong'}]});
   await tell($,`tomas: So who's in the spare berth?
       juno: Nobody. It's spare.`)}
 
