@@ -39,15 +39,15 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    Wires of light go from one to the next. There ought to be forty-one. You can count nineteen.
    While you're looking, one of them goes out.
    wilf: You came! I'm Wilf! I brought you some tea. It's cold. It was hot when I set off.`);
-  await tell($,`tomas: It isn't us. I thought she was closing them. It's all coming from the other end.
-   ledger: Earth is closing the lanes. We knew this. It was on page one.
-   tomas: Look where the power's going. It's all of it, it's the whole city, it's going down one wire. She's holding one of them open.
+  await tell($,`tomas!: It isn't us. I thought she was closing them. It's all coming from the other end.
+   ledger!: Earth is closing the lanes. We knew this. It was on page one.
+   tomas!: Look where the power's going. It's all of it, it's the whole city, it's going down one wire. She's holding one of them open.
    One wire's brighter than all of the rest. It goes from the middle, straight out past the edge of the model, and through a hole that's been cut in the wall.
    cass: That's the road to Earth, sir.`);
   await choose($,'It\'s shaking. It\'s like a rope with something heavy on the end of it.',{why:['"She\'s starving a city to keep a door open?"',`ilune!: That's Maren. She never did do things by halves.
      ilune!: And she won't have told anyone. She'll have thought it'd frighten them.`,{set:'la-why',like:['caldis',2]}],
     long:['"How long can it hold?"',`tomas: At this rate? Till the ring comes apart. About three hours.
-     tomas: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be asked.
+     tomas!: I could help it. I could move the load about. There's a trick, with the coupling… I'd need to be asked.
      wilf: Um. I'm Control. I could ask you?`,{set:'la-tomas',like:['tomas',3]}]});
   await tell($,`Every speaker on the ring clicks, all at once.
    slade: *The Resident has ordered the last lane to be cut, for the good of all. Lane Hall staff will stand aside.*
@@ -120,14 +120,14 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren: I've been holding it ever since. I don't know what I'm holding it for.
      you: Does anybody ever call?
    maren: There's a Miss Whitcombe, who rings me up. From that end. She only ever wants to know how wide the lane is.`);
-  await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas: We do. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't make.
+  await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas!: We do. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't make.
      farid!: There are thirty sorts of leaf…
      una: We have the warm water.
      tomas: They don't need a fleet. They need a plumber.`,{set:'pg-know',like:['tomas',4]}],
     law:['"It\'s the oldest law. It doesn\'t say *who*."',`moru!: No. It does not say.
      moru!: It is only ever one question. *Are they hungry?*
      anselm!: Four billion bowls.`,{set:'pg-law',like:['moru',4]}],
-    risk:['"It could finish us as well."',`caldis: It could. I'd like it to be said. If we send what we've got, then there are people here who'll go without it.
+    risk:['"It could finish us as well."',`caldis!: It could. I'd like it to be said. If we send what we've got, then there are people here who'll go without it.
      maren: Thank you. I've been waiting for eleven weeks for somebody else to say that out loud.`,{set:'pg-risk',like:['caldis',2]}]});
   await tell($,`maren: They'll have to be told. All of them. In there.
    She's looking at the door.

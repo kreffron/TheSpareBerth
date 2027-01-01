@@ -44,7 +44,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    lupe: Hi. Hi! I'm Lupe. I'm the harbormaster. There isn't a harbor. It was my dad's job, and his mom's. We do the light.
    lupe: Nobody's come down that ramp in my life. I had a speech. It's gone.`);
   await tell($,`kidc: Are they aliens?
-   juno: I'm from Inari.
+   juno!: I'm from Inari.
    kidc: Is that near Milwaukee?
    moru: Yes.`);
   await choose($,'She\'s got hold of your sleeve. She doesn\'t seem to know it.',{hug:['Hug her.',`She's holding on so hard that it hurts.
@@ -96,7 +96,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      He puts down the mug. He puts it down extremely carefully.
      mayor: Say it again. Say it slow.`,{like:['tomas',3]}],
     honest:['"Tell them that it\'s a year."',`mayor: You know what'd happen?
-     juno: Yeah. We did it. Three thousand people. Nobody screamed.
+     juno?: Yeah. We did it. Three thousand people. Nobody screamed.
      mayor: Huh.`,{set:'un-honest',like:['juno',2]}],
     sleep:['"When did you last lie down?"',`mayor: I'm the mayor.
      A lady on the next bench moves over. She pats it.`,{like:['moru',2]}]});
@@ -110,11 +110,11 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    winnie: We wrote "The Earth Protectorate" on the top, so you'd open it.
    cass: It wasn't… There isn't a Protectorate?
    winnie: Oh, honey. Not for years. There's just whoever turns up.`);
-  await choose($,'Cass has sat down on the floor of Union Station. He\'s taken off his badge. He\'s looking at the back of it.',{cass:['Sit down with him.',`cass: I swore an oath to them, sir. There wasn't anybody there.
+  await choose($,'Cass has sat down on the floor of Union Station. He\'s taken off his badge. He\'s looking at the back of it.',{cass:['Sit down with him.',`cass!: I swore an oath to them, sir. There wasn't anybody there.
      winnie: What did it say, sugar? Your oath?
-     cass: …"To keep the light on. To answer when I'm called."
+     cass!: …"To keep the light on. To answer when I'm called."
      winnie: And did you?
-     cass: Yes, ma'am.
+     cass!: Yes, ma'am.
      winnie: Then I'd say there was somebody there.
      It takes him two goes.`,{if:aboard($,'cass'),set:'wn-cass',like:['cass',5]}],
     gladys:['"Is Gladys here?"',`winnie: She went in the spring. It was her chest.
@@ -132,7 +132,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      card: I'm only Tomasz. I'm the one who's tall enough. I'm not, but I've got the ladder.`);
      await tell($,`card: You've come a long way to be asked for something. I'm sorry. I'd have liked to give you lunch first.
      card: It's plants. We had them on every roof. The seeds are tired. They come up, and they look around, and they lie down again. If you had something that was used to the dark…
-     neve: There's a wood. It's all dark. It sings.
+     neve?: There's a wood. It's all dark. It sings.
      card: Does it? I'd so like to have seen that.`);
      await choose($,'He\'s got a hole in his shoe. He\'s standing on one leg, so that you won\'t see.',{both:['"Who do you let in?"',`card: Well, whoever's cold.
        nurseb: There were two of the Continuance in here on Friday. Brass buttons and all. One of them had been hitting people. He'd got pneumonia.
@@ -237,7 +237,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    He's been crying. He's got grease on it.`);
   await tell($,`tomas: May I?
    He puts his hand flat on the side of it. You've seen him do that to a kettle.
-   tomas: She isn't broken. She's lonely. They were never meant to work on their own, poor things. There ought to be a wood, to feed her. There ought to be warm water going past. Somebody built a lung, and they forgot to build the rest of the body.
+   tomas!: She isn't broken. She's lonely. They were never meant to work on their own, poor things. There ought to be a wood, to feed her. There ought to be warm water going past. Somebody built a lung, and they forgot to build the rest of the body.
    ledger!: This part, here. It is a scrubber. It is a number six.
    juno: …You're joking.`);
   await choose($,'Every one of them is looking at it. It\'s all in there. It\'s everywhere that you\'ve been.',{call:['Get on the radio. "Everybody? We need you to talk us through it."',`A crackle; eleven days of nothing.
@@ -245,7 +245,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
      augie: Who *are* all these people?
      neve: That's just home.`,{set:'lu-call',like:['tomas',4]}],
     augie:['"Augie. What does she sound like, when she\'s happy?"',`Nobody's ever asked him before. He does it with his whole face, a sort of *hoom*.
-     tomas: That's sixty cycles. She's been on fifty! Oh, you poor old girl.
+     tomas!: That's sixty cycles. She's been on fifty! Oh, you poor old girl.
      augie: I knew it. I knew she wasn't lazy.`,{set:'lu-augie',like:['ledger',2]}]});
   await tell($,`Something moves, at the far end. Then there's a light. It's a bright one, and it's got a lot of boots behind it.
    whit: Captain. She isn't running, is she?`)}},

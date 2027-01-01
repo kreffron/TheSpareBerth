@@ -67,7 +67,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    It's colder already. Tomas has got his hat over the hole.`},way:[{q:'The needle on the wall is well past the red, and it’s singing. They haven’t noticed.',text:'“By all means take it. Tomas, tell them what that needle means.”',skill:'engineering',dc:19,win:'tomas!: It means that in about four minutes, whoever’s holding it will be on the moon.\nThey put down the cans. You’ve got the door to yourselves, and three valves, and four minutes, and you do it in three and a half.',lose:'tomas!: It means… Well, it means a good many things.\nThey’ve stopped listening.'},{text:'Say nothing. Open the steam whistle.',skill:'sleight',dc:18,win:'It’s the loudest thing on Tern. It takes the hat off the sergeant. When you can hear again, there’s nobody on the stairs, and there’s a set of footprints going down to the Strand, with about ten feet between each of them.\nTomas gets the last valve shut with his boot.',lose:'It’s the wrong lever. It’s for the bath.'}],scale:.95,goal:{type:'touch',points:[[8,3,'Blue scarf'],[8,8,'Yellow scarf'],[7,11,'Red scarf']],rounds:9,text:'The pressure\'s climbing. Shut all three valves before it blows.'}},`It went bang. You're lying in the snow outside, and there's a lemon tree next to you, and somebody's put a blanket on it.
     tomas: I've got it down to a hiss. Once more, please. And mind the yellow one.`);
   await tell($,`It ticks. There's one little pipe left working, and it's got a sock drying on it.
-   tomas: I can keep it at this. I can't do better, not without the core. It's a big thing to lose. It'd want a sledge.
+   tomas!: I can keep it at this. I can't do better, not without the core. It's a big thing to lose. It'd want a sledge.
    cass: There's tracks, sir. Out on the Mile. I saw them from upstairs. I put them in the log as “unexplained”.`)}},
 {f:'tn-mile',goal:'Follow the sledge tracks out over the White Mile.',parts:[
   {f:'mi-a',at:['mile',8,8,'Sledge tracks, deep ones'],run:async $=>tell($,`Two runners, a hand deep, going east. And there's another set beside them, going the same way. They're small, and they drag a bit on the left.
@@ -127,7 +127,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
   await battle($,[['enforcer',5,7,'Landfall Sergeant'],['raider',3,6,'Landfall Hauler 1'],['trooper',6,6,'Landfall Rifle 1'],['spotter',4,7,'Landfall Lookout'],...(f($,'hu-boys')?[]:[['raider',2,7,'Landfall Hauler 2'],['burner',7,7,'Landfall Welder']])],{scale:f($,'hu-boys')||f($,'hu-dark')?.8:.92,goal:{type:"alarm",who_:"Landfall Rifle 1",text:"One of them’s off up the ladder, to fetch the others. Stop him."}},`The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
   await tell($,`They've gone up the ladder, faster than they came down. They've left the sledge.
    cass: They mined the food. And then they let everyone go hungry next to it.
-   cass: Sir, I'd like to be angry. I don't think I've got the hang of it.
+   cass!: Sir, I'd like to be angry. I don't think I've got the hang of it.
    juno: You're doing fine.`);
   await tell($,crew($,'cass')?`cass: It's six, sir. I do the log at six.
    The radio on the bridge wall's got some battery left. It's a ship's set, made to be heard from orbit.`:`You promised Cass that you'd tell him what you found, so you find the set on the bridge wall, and you call the post, and you tell him. He asks for the seven names.
@@ -154,7 +154,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
    birk: It's our own lads up there, with rifles, in the dark.
    pip: And there's forty gone round to Una's. I'd not care for the look of them. They were being nice.`);
   const a=await choose($,'You can be in one place.',{ice:['Take the front of the line. Rope them together, and walk them in.','',{skill:'survival',dc:18,win:`You count them onto the rope, and at the ship you count them off again. It's three hundred and six, both times.`,lose:`You count three hundred and six onto the rope, and three hundred and four off it. You go back. They're sitting behind the pram, the pair of them, trying not to be a trouble to anybody.`,set:'to-ice',like:['cass',1]}],
-    quarry:['Run for the quarry road. Get in front of Gudrun.','',{skill:'acrobatics',dc:20,win:`gudrun: Get out of the way, please.
+    quarry:['Run for the quarry road. Get in front of Gudrun.','',{skill:'acrobatics',dc:18,win:`gudrun: Get out of the way, please.
       you: There's a boy on that ridge who's seventeen, and he can't see your face.
       gudrun: I know he's seventeen. He had my soup on Sunday. He sat there and said it was lovely, and he knew.
       She doesn't put the boat hook down. But she stops walking, and so does everybody behind her.`,lose:`gudrun: Get out of the way, please.

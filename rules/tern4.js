@@ -44,7 +44,7 @@ T.talk('farlight','donal',11,5,.6,'Donal','li-3',chat('tdon',`donal: He moved hi
 // ---------- the bear ----------
 T.side('bear','The Bear',['tn-houses'],[
  {f:'be-1',at:['skerry',4,14,'Nils, with a big net'],who:[['nils',5,14,-1.5]],text:'Nils says there\'s a bear on the Mile. It\'s white, it\'s as big as a house, and it hums.'.replace(/'/g,'’'),run:async $=>{await tell($,`nils: There's a bear.
-   cass: There aren't any bears, Nils.
+   cass?: There aren't any bears, Nils.
    nils: There's one. It's out on the Mile. It's white, and it's as big as a house, and it hums. I'm going to catch it. It'd do for everybody.
    He has the net on backward. He's got a jam sandwich, for the bear. There isn't any jam in it. There isn't very much sandwich.`);await choose($,'He\'s nine, and he\'s worked it out: how many people, and how much bear.',{help:['"You\'ll want somebody to hold the other end of that."',`nils: You can hold the sandwich.`],tell:['"I\'ll go and look. You guard the town."',`nils: Is that a real job?
      cass: It's the main one.
@@ -72,8 +72,8 @@ T.side('bear','The Bear',['tn-houses'],[
 // ---------- eleven hooks ----------
 T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
  {f:'hk-1',at:['post',2,4,'Eleven hooks, with names over them'],text:'Eleven people left Post Eleven. Cass has kept their hooks. He\'d like to know they\'re all right, and he\'d never ask.'.replace(/'/g,'’'),run:async $=>{await tell($,`LUND. FINCH. OCHOA. BRISK. DAHL, twice. PEARSON. TOKAREV. WU. SMALL. ANKER.
-   cass: I know where Lotte is. I don't like to ask about the rest of them, sir. In case they think I'm counting.
-   ledger: I am always counting. People get used to it. May I help?`)}},
+   cass!: I know where Lotte is. I don't like to ask about the rest of them, sir. In case they think I'm counting.
+   ledger!: I am always counting. People get used to it. May I help?`)}},
  {f:'hk-2',goal:'Find what happened to three of them.',text:'You\'ve found three of the eleven. One\'s a wreck, one\'s a grave, and one\'s been sending him his oil.'.replace(/'/g,'’'),parts:[
   {f:'hk-a',at:['strand',26,14,'A hull, with PEARSON on the mailbox'],run:async $=>tell($,`There's a man asleep in there with his boots on. They've all been washed.
     The patrol jacket on the back of the door's been brushed.
@@ -85,13 +85,13 @@ T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
     cass: She *left*. She was the first one who left.`)}]},
  {f:'hk-3',at:['kettle',17,11,'A woman, filling a drum'],who:[['lund2',18,11,-1.2]],text:'Sergeant Lund left first because she knew that if she stayed, she\'d have to order him to go. She\'s sent the oil every month. She\'d like her hook back.'.replace(/'/g,'’'),run:async $=>{await tell($,`She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she stands up.
    lund2: Patrolman. You've got flour on your ear.
-   cass: Yes, Sergeant.
+   cass!: Yes, Sergeant.
    lund2: I went because I'd have had to order you down. And you'd have come. And it'd have gone out. I thought, if I'm not there, then he can't be told.
    lund2: It was a rotten thing to do. I've looked up at that light every single night, and I've thought, "Good lad." And I've thought, "You cow."`);
    await choose($,'Cass hasn\'t said anything. He\'s looking at the drum. There are twenty-four empty ones behind it.',{hook:['"He\'s kept your hook, Sergeant."',`lund2: He never has.
      cass!: I dust it on Sundays.
      lund2: What time d'you want me?`,{set:'hk-back',like:['cass',2]}],
-     cass:['Say nothing. It\'s his.',`cass: The left-hand clamp's gone, Sergeant. I wrote to you about it. I didn't know where to send it.
+     cass:['Say nothing. It\'s his.',`cass!: The left-hand clamp's gone, Sergeant. I wrote to you about it. I didn't know where to send it.
      lund2: I've got one here. I've had it since the spring. I didn't know how to…`,{set:'hk-back',like:['cass',3]}]});$.find()}}]);
 // ---------- batch forty ----------
 T.side('batch2','Number Twenty-Two',['tn-strand'],[
@@ -158,7 +158,7 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
 // ---------- names ----------
 T.side('seven','Seven Places Laid',['tn-hulk'],[
  {f:'se7-1',at:['hulk',22,11,'Seven tags, on seven hooks'],text:'The seven who brought the grain ought to be somewhere that somebody can visit.',run:async $=>{await tell($,`AMARI, J. BOYLE. CHEN, L. CHEN, R. FOX. IDRISSI. VANE, T.
-   cass: Vane. Sir, there's a Commander Vane on *Constancy*. He's on all of the lists.
+   cass!: Vane. Sir, there's a Commander Vane on *Constancy*. He's on all of the lists.
    caldis: One does so hope that it's a common name.`)}},
  {f:'se7-2',wait:'tn-relief',at:['relief',20,4,'Commander Vane\'s desk'],who:[['vane',19,4,1.5]],text:'Theodora Vane was the commander\'s daughter. He\'d been told that it was a training accident.'.replace(/'/g,'’'),run:async $=>{await tell($,`vane: They told me it was a training accident. I had a nice letter.
    vane: She was twenty-six. She rang me up. She said, "Dad, I'm going to do something good, and you're not to be cross."`);

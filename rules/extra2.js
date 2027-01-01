@@ -12,7 +12,7 @@ O2.side('audit','Property of Meliora',['om-ledger','la-done'],[
    ledger!: Ah.
    invoice: Unit Twelve. You are twenty-five years overdue.
    ledger!: Yes. I am sorry. I got behind.
-   juno: He's not property. He's Ledger. He does the washing-up rota.
+   juno!: He's not property. He's Ledger. He does the washing-up rota.
    invoice: I have a receipt.
    It has a price on it.`);
    await choose($,'Ledger\'s taken his hat off. He\'s holding it in front of him.',{no:['"He\'s not going anywhere."',`invoice: That is not an option on the form.

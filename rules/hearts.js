@@ -63,7 +63,7 @@ VOW.cass=async $=>{await tell($,`He has his cap in his hands.
   const a=await choose($,'He\'s looking at the place on the cap where the badge goes. It\'s clean.',{post:['"You\'re for whoever calls. It\'s wheresoever, Cass. It says so."',`cass: Wheresoever.
      He takes the badge off the cap. He turns round, and he finds a screw that isn't doing anything, and he fixes it over the ship's own door, at about head height. It's a bit crooked.
      cass: There. Now it's a post.`],home:['"You\'re not for anything. You\'re ours."',`His ears have gone red.
-     He puts the cap on Imani's hook, next to the little coat. You can hear the tin come down.`]});$.set('ca-'+a.id);if(a.id==='post')await tell($,'neve: It\'s crooked.\n cass: Yes, ma\'am.\n neve: Leave it.')};
+     He puts the cap on Imani's hook, next to the little coat. You can hear the tin come down.`]});$.set('ca-'+a.id);if(a.id==='post')await tell($,'neve: It\'s crooked.\n cass!: Yes, ma\'am.\n neve: Leave it.')};
 VOW.moru=async $=>{await tell($,`She has taken off the coat. You've never seen her without it, and she's smaller than you thought. She's only about as big as a door.
    moru: It is two hundred years, and it is heavy. I am never saying so. I am thinking that if I am putting it down, then who is carrying them?
    moru: And today I am hanging it up to mend the lining. And I am standing here. And nothing is falling.`);

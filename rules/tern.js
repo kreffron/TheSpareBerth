@@ -38,7 +38,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      post: Nobody's asked that. That's not in the book. I'd have to look it up.
      post: Over.`,{set:'cass-kind',like:['cass',1]}]});
   await tell($,`post: You're cleared to dock. Mind the left-hand clamp. We're waiting on a part.
-   ledger: The part was discontinued thirty years ago. Would you like me to say so?
+   ledger?: The part was discontinued thirty years ago. Would you like me to say so?
    juno: No.`)}},
 {f:'tn-post1',id:'cass',at:['post',9,8,'A patrolman, saluting'],who:[['cass',9,7,0]],goal:'Dock at Patrol Post Eleven, above the ice world Tern. Be nice to whoever\'s there.',run:async $=>{
   await tell($,`He's about twenty-three, and he's still growing into it. He's at attention, and he's got flour on his ear.
@@ -59,7 +59,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    cass: I've had fourteen, this year. Fourteen people, I mean. That I got to in time.`);
   await tell($,`neve: What happened to the others?
    cass: What others, ma'am?
-   neve: The ones who weren't in time.
+   neve?: The ones who weren't in time.
    cass: They're in the log. I write those down first.`,`He turns the book round, and goes back a year, to show you a full page.
    "NO. 9. OFF A RAFT, WITH THREE OTHERS. COLD, AND VERY CROSS. ATE EVERYTHING. WOULD NOT GIVE A NEXT OF KIN."
    There's a duck in the margin. It has a hat on.
@@ -121,7 +121,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
 {f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has a part of the letter.',run:async $=>{
   await tell($,`The cold's got a smell. There are ships here, dozens of them, and they're all frozen in up to the windows, and nobody's dug them out in forty years.
    ragna: That's far enough! Who's that? Is that Cass? Have you got fat?
-   cass: It's a borrowed coat, Mrs. Sorley.
+   cass!: It's a borrowed coat, Mrs. Sorley.
    ragna: You're never eating. Come here. Who are these? Are they government?`);
   await choose($,'She\'s got the gun in one hand. In the other there\'s a cake, on a good plate, with a cloth on.',{no:['"We\'re nobody\'s. We\'re a courier."',`ragna: Then you'll have cake.`],
     yes:['"Would it matter?"',`ragna: It'd matter which hand you got.
@@ -132,12 +132,12 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      cass: Nobody asks here, sir. You just say you've got too much. And then the other person helps you out with it.`,{set:'tn-rude'}]});
   await tell($,`It's a small slice. She cuts it with enormous care. It tastes of seaweed, and salt, and an old kitchen.
    ragna: Good?
-   juno: I've never had anything like it.
+   juno?: I've never had anything like it.
    ragna: There you are. Plenty more. Harald's sick of it.
    There isn't any more. There's just the plate.`);
   await tell($,`Four people in good coats are walking up between the hulls with a clipboard.
    ragna: Oh, for… It's Tuesday. It's the bond men.
-   juno: Dray.
+   juno?: Dray.
    ragna: They buy up what people owe. They come for a stove, or a boat. Last week it was Birk's front door. He'd had it from his dad.`);
   await tell($,`He's a big, pink, cheerful man. He has a child's sledge under his arm, with a name painted on it.
    bondc: Morning, Ragna! Isn't it bracing? I'm on commission, you know. I do so look forward to a Tuesday.
@@ -162,7 +162,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      He takes it off, and he drops it, and he puts his boot on it, and turns. Then he goes.
      Ragna's got it into hot water before he's off the dock.`,{like:['juno',1],set:'bond-bl'}],
     name:['"What\'s your name?"',`bondc: Purdy! Two d's? No, one! Why?
-     ledger!: I am writing it down.
+     ledger?: I am writing it down.
      bondc: Oh, lovely. Put that I'm *thorough*.
      you: He will.`,{set:'bond-name',lean:'s1'}]});
   await tell($,`ragna: I'd too many visitors anyway. Go on up, you're letting the heat out. The Speaker's at the Keel, and she'll not see you hungry, so you've supper to get through first. Don't argue.
@@ -252,7 +252,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
     You lift a lid. It's full of ice, with one herring on the top, looking up.
     tomas: He's put a face on it.`)},
   {f:'st-b',at:['larder',3,5,'Flour, in sacks'],run:async $=>tell($,`The top barrel's flour. The rest are heavy, and they don't give. You put your knife in.
-    juno: Sand.
+    juno?: Sand.
     cass: There isn't any sand on Tern, sir. He'd have had to import it.`)},
   {f:'st-c',at:['larder',18,6,'A shelf of cheeses'],run:async $=>tell($,`The cheeses are round, and yellow, and waxed. They're wood. Even the little holes have been carved.
     ledger: This one is signed.

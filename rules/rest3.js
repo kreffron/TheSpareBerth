@@ -7,12 +7,12 @@ import {B} from './rest.js';import './rest2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door that won\'t shut'],goal:'Three hundred and twelve people have had their supper. Somebody ought to mind the Door tonight.',run:async $=>{await must($,'caldis','Caldis can\'t sleep. He\'s brought a blanket, and one glove, and a pack of cards. "I thought you might like to lose," he says.');await must($,'moru','Moru\'s come out to look at the stool. She\'s walked all the way round it.');
   await tell($,`At the small end of the night, it stops raining.
-   caldis: I've always admired a door that has made up its mind.
+   caldis!: I've always admired a door that has made up its mind.
    moru!: You are holding your cards where I can see them.
    caldis: Madam, I'm being hospitable.`);
   await tell($,`The bells go. It's the ones on the coat.
    moru!: There is somebody on the stair. There are nine. They are walking quietly, and one of them is ill.
-   caldis: How can you possibly…
+   caldis!: How can you possibly…
    moru!: I am a doorkeeper.
    They come up out of the dark in gray masks, and the door's wide open. They don't know what to do about it.`);
   await tell($,`twin: Captain. I said I'd only ask once more. I seem to be bad at that.
@@ -152,7 +152,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ledger!: "There will be no fleet. There will be no money. We are closing the lanes ourselves, from this end, one at a time, and we have told you it was the weather. That was a lie, and we are sorry for it.
    ledger!: Look to one another. You have been the best of us, for two hundred years. You kept a law that we made up on a bad afternoon, and you kept it better than we did.
    ledger!: "Everyone who has had this letter has found it useful to say nothing. Please don't."`);
-  await tell($,`tomas: "From this end." They're closing it. They're shutting themselves in.
+  await tell($,`tomas?: "From this end." They're closing it. They're shutting themselves in.
    cass: What are they keeping out, though?
    ledger!: There is a page number, at the foot.
    ledger!: It says, "One of two."`);$.set('letter-key','letter-whole');

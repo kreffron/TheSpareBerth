@@ -7,7 +7,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
  {f:'dg4-1',id:'halsted',at:['loop',15,11,'A dog, with a ball'],text:'There\'s a dog in the Loop. He\'s got a sandwich in his mouth, and he isn\'t eating it.',run:async $=>{await tell($,`He's sitting in the middle of the street, and people are going round him. He's gray, and tan, and a good deal of him is eyebrows. He has a collar made out of a bit of seat belt, and a tag that says HALSTED ST.
    He puts something down on your boot. It's a ball, and it used to be for tennis. Then he picks up a sandwich, that he'd left by the curb. He looks at you, and he looks down the street.
    neve: He's asking.
-   juno: He's a dog.
+   juno?: He's a dog.
    neve: He's a dog who's *asking*.
    He walks ten yards. He has a patient sort of face.`);
    await choose($,'He\'s got the sandwich by one corner, so as not to get any on him.',{go:['Follow the dog.',`He'd clearly been expecting to have to explain it.`,{lean:'p1',like:['neve',3]}],

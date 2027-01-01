@@ -40,7 +40,7 @@ after(C,'ci-tower',
 {f:'ci-tunnel',id:'boatt',at:['tunnel',4,6,'A boat, in the dark, with a name on it'],who:[['sub',5,5,1]],goal:'The lane\'s being shut from this end. There\'s an office, at the bottom of the Deep Tunnel. Rosemary knows the way.',run:async $=>{
   await tell($,`sub: Lane Office. It's all the way down. My brother-in-law had the milk route.
    Thirty feet across, and a hundred miles long. They dug it so that the city wouldn't drown. The rowing boat's called *The Taxpayer*.
-   ledger: Every lane that has gone out was closed by hand. I have the times. It is always at nine in the morning. It is always a weekday.
+   ledger!: Every lane that has gone out was closed by hand. I have the times. It is always at nine in the morning. It is always a weekday.
    juno: Somebody's got a job.`);
   await tell($,`The oars go *clop*. The dark gives it back to you: *clop*. *Clop*.
    *Clop.*`);
@@ -206,7 +206,7 @@ C.side('dog','Dragged Through the Garden',['ci-loop'],[
    let good=0;const step=async(q,o,right)=>{const a=await choose($,q,o);if(a.id===right)good++};
    await step('The dog\'s in the bun. It\'s all-beef, and it snaps. What goes on first?',{must:['Yellow mustard. In a zigzag.',`judge: Mm-hm.`],onion:['The onions.',`There's an intake of breath. The tuba goes flat.
      judge: …Go on.`],ketch:['The man in the long coat leans over. He opens his coat. There\'s a little red bottle. "Psst," he says.',`ketch: Nobody's looking. Just a drop. Kids like it.
-     juno: Walk away.
+     juno?: Walk away.
      ketch: It's sweet —
      juno: Walk. Away.
      He goes. You put the mustard on.`]},'must');

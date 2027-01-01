@@ -10,7 +10,8 @@ export const parse=s=>{const m=/^(\d+)d(\d+)$/.exec(s);return[+m[1],+m[2]]};
 export const avg=s=>{const[n,d]=parse(s);return n*(d+1)/2};
 export function rollDice(r,s,mult=1){const[n,d]=parse(s);let t=0;for(let i=0;i<n*mult;i++)t+=die(r,d);return t}
 // adv: >0 advantage, <0 disadvantage, 0 straight. Callers pass 1/-1/0 after cancelling.
-export function d20(r,adv=0){const a=die(r,20);if(!adv)return a;const b=die(r,20);return adv>0?Math.max(a,b):Math.min(a,b)}
+export function dice20(r,adv=0){const a=die(r,20);if(!adv)return{roll:a,dice:[a]};const b=die(r,20);return{roll:adv>0?Math.max(a,b):Math.min(a,b),dice:[a,b]}}
+export const d20=(r,adv=0)=>dice20(r,adv).roll;
 export function check(r,{bonus=0,dc,adv=0}){const roll=d20(r,adv),total=roll+bonus;return{roll,total,success:total>=dc,margin:total-dc}}
 export const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
 
@@ -31,7 +32,7 @@ export function makeHero({name,cls,level,scores,armor,shield='light',weapons,mk=
   if(cls==='adept')arms.push({id:'pulse',name:'Pulse',dice:atWill+'d10',type:'force',range:[12,12],close:true,atk:pb+pw,bonus:pw,power:true});
   if(cls==='fieldtech')arms.push({id:'arcbolt',name:'Arc Bolt',dice:atWill+'d10',type:'shock',range:[12,12],atk:pb+pw,bonus:0,power:true});
   const skill=Object.fromEntries(Object.entries(SKILLS).map(([s,ab])=>[s,(s==='stealth'?a.quiet||0:0)+m[ab]+(expertise.includes(s)?2*pb:skills.includes(s)?pb:0)+(T('silver')&&/persuasion|deception|insight|intimidation/.test(s)||T('study')&&/engineering|systems|science|medicine|lore/.test(s)?2:0)]));
-  return base({name,cls,level,side:'hero',hp,ac:a.base+(a.plus||0)+Math.min(m.dex,a.dexMax)+(style==='bulwark'?1:0)+amk,sp:SHIELDS[shield].max+(T('tuner')?level:0),rec:SHIELDS[shield].rec,
+  return base({name,cls,level,side:'hero',hp,ac:a.base+(a.plus||0)+Math.min(m.dex,a.dexMax)+(style==='bulwark'?1:0)+(cls==='adept'&&level>=11?2:0)+amk,sp:SHIELDS[shield].max+(T('tuner')?level:0),rec:SHIELDS[shield].rec,
     speed:(T('swift')?8:6)+(a.fast||0),armor,mods:m,talents,path,critOn:T('critical')?19:20,sharp:T('marksman'),saves:Object.fromEntries(Object.keys(m).map(k=>[k,m[k]+(c.saves.includes(k)?pb:0)])),weapons:arms,pb,skill,
     attacks:cls==='vanguard'?(level>=20?4:level>=11?3:level>=5?2:1):cls==='infiltrator'||cls==='marshal'?(level>=11?2:1):['pathfinder','keeper','riftblade'].includes(cls)?(level>=5?2:1):1,chargeMax:c.power?1+2*level+(T('reserves')?Math.ceil(level/2):0):c.charge?3+Math.floor(level/2)+(T('reserves')?Math.ceil(level/2):0):0,
     ...extras(cls,level,path),...(T('guard')&&cls!=='keeper'?{aura:1,auraR:1}:{}),grit:T('grit'),breaker:T('breaker'),quick:T('quick'),arm:T('arm'),fmed:T('medic'),windMax:T('wind')?1:0,wind:T('wind')?1:0,
@@ -269,7 +270,7 @@ export function order(s,u,t){u.bonus=0;const g=answer(s,u,t);say(s,'note',{u,tex
 export function rally(s,u){u.bonus=0;u.rallies--;say(s,'note',{u,text:'Rally!'});for(const a of friends(s,u))if(!a.down&&dist(a,u)<=6){a.sp=Math.min(a.spMax,a.sp+rollDice(s.r,'1d8')+u.level);say(s,'shield',{u:a,sp:a.sp})}}
 export const stepCost=u=>u.level>=14?0:1;
 export const canStep=(s,u,p)=>dist(u,p)<=6&&dist(u,p)>0&&open(at(s,p.x,p.y))&&!occupied(s,p.x,p.y,u)&&sees(s,u,p);
-export function step(s,u,p){u.bonus=0;u.charge-=stepCost(u);u.x=p.x;u.y=p.y;say(s,'blink',{u,x:p.x,y:p.y});if(u.path==='edge'){u.edge=true;(u.brew||={hit:0,dmg:0,edge:0,ac:0,save:0,crit:0}).slip=s.round}}
+export function step(s,u,p){u.bonus=0;u.charge-=stepCost(u);u.x=p.x;u.y=p.y;say(s,'blink',{u,x:p.x,y:p.y});if(u.cls==='riftblade'&&u.level>=11)u.sp=Math.max(u.sp,Math.min(u.spMax,u.sp+u.level));if(u.path==='edge'){u.edge=true;(u.brew||={hit:0,dmg:0,edge:0,ac:0,save:0,crit:0}).slip=s.round}}
 export function canHide(s,u){return foes(s,u).every(f=>dist(f,u)>1&&(!sees(s,f,u)||cover(s,f,u)>0))}
 export function hide(s,u){const need=Math.max(...foes(s,u).map(f=>10+f.mods.wis)),ok=Math.max(d20(s.r),u.level>=8?10:1)+u.skill.stealth>=need;if(ok)u.cond.hidden=true;say(s,'note',{u,text:ok?'Hidden':'Spotted'})}
 export const hasDrone=u=>!u.down&&(u.sustain==='drone'||!!u.droneOn);

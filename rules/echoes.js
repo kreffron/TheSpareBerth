@@ -106,11 +106,11 @@ T.side('send1','Somebody from the Company',$=>f($,'tn-houses')&&(warm($,'dray')|
      He has the lid open, and it's blowing about all over the beach, and he isn't trying to stop it.
      writ: They'd have let me *burn* it. In front of her.`,lose:`writ: It looks all right to me, sir.
      He has two large friends on the jetty. They've started to walk this way.`,won:'sn-torn',like:['juno',2]}],
-   juno:['Look at Juno.',`juno: Tolliver. You were on the bond desk. On Three.
+   juno:['Look at Juno.',`juno!: Tolliver. You were on the bond desk. On Three.
      writ: Yes, miss.
      juno: You gave my Imani a boiled sweet. When I was signing hers. You couldn't look at me.
      She holds her hand out for the box. She takes the matches out of it, and she gives him the rest back.
-     juno: I'll burn it myself. When I've beaten it. Go home, Tolliver.
+     juno!: I'll burn it myself. When I've beaten it. Go home, Tolliver.
      writ: I'd only got the one sweet. I'd been saving it.`,{if:aboard($,'juno'),set:'sn-torn',like:['juno',4]}]});
   if(f($,'sn-paid'))$.pay(-150);else if(!f($,'sn-torn')){await battle($,[['enforcer',10,12,'Mr. Stubbs, from Dray'],['trooper',12,11,'Recovery Agent 1'],['trooper',9,9,'Recovery Agent 2'],['gunner',14,12,'Recovery Agent 3'],['drone',12,8,'Company Drone']],{fall:{set:'sn-robbed',pay:120,text:`You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."
    His friends have taken a hundred and twenty marks. Somebody's left you a boiled sweet.`},scale:.7,goal:{type:"leader",text:"Stubbs is the only one on commission. Put him down."}},`You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."`)}

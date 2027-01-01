@@ -105,7 +105,7 @@ T.side('marit','Number Seventy-Two',['co-done'],[
    marit: You're her. You're the one with the hood.
    neve!: Yes.
    And she hits her. Neve goes down, and she doesn't put her hands out.
-   juno: Oi!
+   juno?: Oi!
    neve!: Don't. Don't, it's all right. It's fine.
    marit: Get up! Get up, so I can do it again!`);
    await choose($,'Neve\'s getting up. She\'s wiping her mouth. She\'s putting her hands behind her back.',{stop:['Stand between them.',`marit: She was eleven!

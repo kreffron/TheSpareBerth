@@ -160,7 +160,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
    soon: They say it's burning fourteen people's air. I did the sum. They're right. It *is* fourteen.
    She hasn't lit the sign outside. She's been feeding people through the back door.`);
    await choose($,'She\'s got her hand on the gas tap. She\'s had it there for a week.',{heat:['"It doesn\'t need a flame. It needs to be hot."',`tomas: There's a coolant main under this street. It's the only thing on the whole ring that's *too* hot. They've been throwing it away.
-     tomas: If somebody could get down there and let me have forty feet of pipe…
+     tomas!: If somebody could get down there and let me have forty feet of pipe…
      soon: Would it boil?
      tomas: It'd boil an ox.`,{like:['tomas',3]}],
     eat:['"One bowl first."',`It's got everything in it. It's got sixty-one years in it. Caldis has put down his spoon, and he's looking at the wall.
@@ -256,9 +256,9 @@ S3.side('carryon','Until Countermanded',['a3-page'],[
    sched: Good morning. I have you down for nine o'clock. You are early. How nice.
    sched: I am the Scheduler. I was asked for the same again. I have been doing the same again. Where it did not work, I have done it slightly more.
    There's a list. It goes right down onto the floor. The last thing on it says, ${f($,'a3-coup')?`*CUT FINAL LANE*. It's got a line through it, and under that it says, *TRY AGAIN*.`:`*CUT FINAL LANE. AFTER THE VOTE. WHOEVER IS IN CHARGE.*`}
-   ledger: May I ask who authorized that?
+   ledger!: May I ask who authorized that?
    sched: Nobody has said not to.`);
-   const a=await choose($,'The little brass arm\'s going up and down. You can hear boots on the stairs. It\'s sent for somebody.',{ledger:['Ledger draws up a chair.',`ledger: I also was told to carry on. I did it for sixteen years. I counted seeds. I knew that something was wrong with the figures. I thought it was not my place.
+   const a=await choose($,'The little brass arm\'s going up and down. You can hear boots on the stairs. It\'s sent for somebody.',{ledger:['Ledger draws up a chair.',`ledger!: I also was told to carry on. I did it for sixteen years. I counted seeds. I knew that something was wrong with the figures. I thought it was not my place.
      sched: And was it your place?
      ledger: It turned out that there was nobody else in the room.
      The arm stays up. You've never heard anything think as loudly as that.

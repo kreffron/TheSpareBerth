@@ -1,6 +1,6 @@
 // Experience. The whole crew shares one total. Everything you settle pays, and it pays the same whether you settled it by shooting or by talking.
 // What each level costs altogether. Cheap to begin with, and dearer as it goes on.
-export const NEED=[0,0,250,700,1300,2100,3100,4150,5400,6750,8150,9600,11100,12650,14250,15900,17650,19500,21500,23650,26000];
+export const NEED=[0,0,250,700,1300,2100,3100,4150,5400,6750,8150,9600,11100,12650,14250,15900,17650,20000,22900,26400,30500];
 export const PAY={step:60,fight:60,job:120,check:10};
 const LAST=NEED.length-1,WORLDS=['pp','om','tn'],has=(S,f)=>S.flags.has(f);
 // An old saved game has no total, so it starts at what its level costs

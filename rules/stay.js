@@ -45,15 +45,15 @@ async function junoForm($){$.set('ju-form');
 
 // ---------- Caldis: nobody believes him, and he thinks that’s very sensible ----------
 export async function sword($){if(f($,'cal-sword')||!up($,'caldis')||!up($,'neve'))return;$.set('cal-sword');
-  await tell($,`neve: No. Hang on. He *works* for her.
-      caldis: Worked. It's been almost an hour.
-      juno: You lose to people for a living. So that they'll stay and lose to her.
-      caldis: Yes. I've tried looking at it from the other side. It isn't any better from there.
-      neve: So how would we know if you'd stopped?
+  await tell($,`neve!: No. Hang on. He *works* for her.
+      caldis!: Worked. It's been almost an hour.
+      juno!: You lose to people for a living. So that they'll stay and lose to her.
+      caldis!: Yes. I've tried looking at it from the other side. It isn't any better from there.
+      neve!: So how would we know if you'd stopped?
       caldis: You wouldn't. I shouldn't believe me either, in your place.
       He undoes his belt, and holds the sword out to her, handle first.
-      caldis: It's thirteen generations old. It's the only thing I have that isn't hired. I'd want you to have something that I'd come back for.
-      neve: I don't *want* your sword.
+      caldis!: It's thirteen generations old. It's the only thing I have that isn't hired. I'd want you to have something that I'd come back for.
+      neve!: I don't *want* your sword.
       She's taken it, though. She's working out how it does up.
       neve: You can have it when people are shooting at us. And then I want it back.`)}
 async function wages($){$.set('cal-note');

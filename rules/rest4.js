@@ -92,7 +92,7 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
    They look until it gets light. Colm finds him. He did the cooking.`)}}},
  {f:'wr-2',at:['causeway',31,3,'A shed full of other people\'s luggage'],wait:'br-under',text:'They were wreckers. They\'d been taking luggage from people on their way to a hospital. Half of them had been patients.',run:async $=>{await tell($,`There are suitcases, stacked up to the roof. They've been opened. Somebody's sorted out the toys, and put them on a shelf.
    wreck: That's far enough. We don't hurt anyone. We pull them out. We always pull them out.
-   juno: You put them in.
+   juno?: You put them in.
    wreck: There's fourteen of us. They'd have us, up there. They'd feed us. And they'd look at us, all kind…`,f($,'wr-lost')&&`"There was a man on that boat," you say.
    wreck: We went in after. We looked. We always look.
    There's a trunk by the door, and it's still wet. VESEY, it says, on the lid.`);
@@ -168,7 +168,7 @@ B.side('bellsq','Two Hundred and Eleven',['mo-shut','br-under'],[
 // ---------- the other ship ----------
 B.side('sit','We\'ll Go and Sit Down',['br-under','wi-amity'],[
  {f:'si-1',at:['undercroft',21,3,'A hatch that\'s been welded'],text:'The *Amity* was towed in after the first ship. She\'s down there. Nobody\'s been aboard for two hundred years.',run:async $=>{await tell($,`It's behind the reactor. It's been welded from the outside, carefully, by somebody who was crying: you can see where the line wobbles.
-   moru: She is in there. I am bringing her home, and I am putting her where it is warm. I am not going in. I have been meaning to.
+   moru!: She is in there. I am bringing her home, and I am putting her where it is warm. I am not going in. I have been meaning to.
    ros: Could I?
    moru: Yes. I would like to hold the light.`);await tell($,`It's like getting into a wardrobe. There are nineteen seats, in rows, and there's dust on all of them.
    And something wakes up. It's a very little machine, and it's got a duster. It's been keeping them tidy, for two hundred years. It's called its friends.`);await battle($,[['drone',19,7,'Steward 1'],['drone',14,3,'Steward 2'],['stalker',17,2,'Bell Hop'],['walker',22,7,'The Old Purser'],['mender',13,6,'First-Aid Box']],{scale:.86},`You've been strapped in. There's a blanket on your knees, and somebody's left you a mint.`)}},

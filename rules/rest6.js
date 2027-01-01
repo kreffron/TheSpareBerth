@@ -90,7 +90,7 @@ B.side('name','What They Called Him',['br-sable'],[
  {f:'nm-1',at:['cloister',15,2,'A great many trunks, and a lord'],who:[['envoy',15,1,0],['oren',17,2,-.6]],text:'The House of Annath has sent for its prince. It would like him back. It would like his sister to have died at sea.',run:async $=>{await tell($,`envoy: Prince Caldis. The House sends its relief.
    caldis!: Vessin. I didn't know they'd let you out without a grown-up.
    envoy: Your father's ill. The seat's empty. You'll be forgiven the cards. You'll be forgiven the, ah. The company.${$.any('nc-dry','nc-write','nc-here')?`
-   caldis: I was told that I was dead.
+   caldis!: I was told that I was dead.
    envoy: Yes. That can be put right.`:''}
    envoy: There's only one difficulty. The Lady Ilune has been… There's a great deal of blood on her gloves. It would be so much simpler if she'd been lost at sea. There's a paper. It only needs one name.
    caldis!: Mine.

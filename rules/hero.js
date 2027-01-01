@@ -87,9 +87,9 @@ export function build(p,level,extra={}){const c=CLASS[p.cls],sc={...(p.scores||c
 const KNOWS={fieldtech:'tech',adept:'gift'};
 const NEWS={vanguard:{2:'Overdrive: one extra action, back after a breather',5:'Attack twice with each action',8:'Unbreakable: the first time you would drop, you stay at 1 hit point',11:'Attack three times',14:'Adrenal Surge twice between breathers',17:'Overdrive twice',20:'Attack four times'},
   infiltrator:{2:'Dash, Disengage or Hide as a bonus action',5:'Evade: halve one hit each round',8:'You never roll below 10 on Stealth in a fight',11:'Attack twice with each action',20:'One attack each fight is a sure critical'},
-  fieldtech:{8:'Your Sentry Drone shoots twice',14:'First-tier powers are free'},adept:{8:'Ward costs nothing',14:'First-tier powers are free'},
+  fieldtech:{8:'Your Sentry Drone shoots twice',14:'First-tier powers are free'},adept:{8:'Ward costs nothing',11:'The air’s a little thicker round you: +2 armor',14:'First-tier powers are free'},
   pathfinder:{2:'When your marked foe falls, your next mark is free',5:'Attack twice with each action'},keeper:{5:'Attack twice with each action',7:'Your shelter gives +2 armor',13:'Your shelter gives +3 armor'},
-  marshal:{11:'Attack twice, and orders move two allies at once',14:'Rally twice between breathers'},riftblade:{5:'Attack twice with each action',14:'Rift steps are free'}};
+  marshal:{11:'Attack twice, and orders move two allies at once',14:'Rally twice between breathers'},riftblade:{5:'Attack twice with each action',11:'Each rift step puts back shields equal to your level',14:'Rift steps are free'}};
 // A found weapon takes the place of the first of its kind that the class carries: a gun for a gun, a blade for a blade.
 function arm(list,arms=[]){const o=[...list];for(const id of arms||[]){if(!WEAPONS[id])continue;const i=o.findIndex(w=>!!WEAPONS[w].melee===!!WEAPONS[id].melee);if(i>=0)o[i]=id}return o}
 // Which weapons each class can handle

@@ -75,7 +75,7 @@ B.story.unshift({f:'br-taken',id:'taken',at:['ship',14,8,'A light on, in the gal
    He takes his finger off it. So does the one next to him.
    twin: Private. I wrote to your mother.
    masky: I know, ma'am. I'd like it if you wrote again.`);
-  const a=await choose($,'She\'s left her pistol next to the sugar. She\'s a long way from it. She hasn\'t looked at it once.',{gun:['Go for it.','',{skill:'acrobatics',dc:24,lever:'bt-su',win:`You've got it. It's in your hand, and it's pointing at her, and twelve safety catches go off like a zip.
+  const a=await choose($,'She\'s left her pistol next to the sugar. She\'s a long way from it. She hasn\'t looked at it once.',{gun:['Go for it.','',{skill:'acrobatics',dc:21,lever:'bt-su',win:`You've got it. It's in your hand, and it's pointing at her, and twelve safety catches go off like a zip.
       twin: Well, that *was* quick. And now what?
       You put it down. There isn't anything else to do with it.`,lose:`You get as far as the sugar.
       twin: Everybody does. I leave it there to see who's tired.`,won:'tk-gun'}],

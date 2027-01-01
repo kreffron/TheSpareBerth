@@ -17,13 +17,15 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `{"t":"begin","seed":1,"hero":{"name","look","origin","background","cls","path"}}` | A new game |
 | `{"t":"load","data":"…"}` | Carry on from a save |
 | `{"t":"answer","reply":n,"value":{…}}` | Answer whatever is waiting |
+| `{"t":"stamps","on":true}` | “I’ve got the button for stamps.” Send it once, before `begin` or `load`. Until you do, `again` is never asked |
 
 ## Out, and waiting for an answer
 
 | `t` | What’s in it | Answer |
 | --- | --- | --- |
 | `line` | `who` (an id, or null for the narrator), `name`, `text`, `radio` (they’re aboard, not here), `came` (they’ve just walked up). `*Stars*` mean italics | `{}` when the player moves on |
-| `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1) | `{"index":n}` or `{"id":"…"}` |
+| `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1), `chance` (0 to 1), `help` (who’s lending a hand, or null) | `{"index":n}` or `{"id":"…"}` |
+| `again` | A throw’s come back, and they’ve got `stamps` to spend. It follows the `rolled` that failed | `{"yes":true}` to put a stamp on it and throw again, or `{}` |
 | `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}` or `{"do":"save"}` |
 | `turn` | Somebody’s turn in a fight. See below | See below |
 | `effect` | `kind` and `with`: something to see, such as a door blowing in or rain starting. game/explore.js, `show_`, says what each one looks like | `{}` when it’s been seen |
@@ -42,7 +44,7 @@ Until the end of Act 1 the ship is the place called `ship`. After the theft it's
 
 ## Out, just so you know
 
-`party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, total, dc, ok), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
+`party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, dice, bonus, total, dc, ok; `dice` holds two when there’s an edge, and `roll` is the one that counted; `sure` means it couldn’t have gone wrong, so don’t show a throw; `again` means it’s the second try; `stamps` is how many they could still spend on this one), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
 
 ## Fights
 

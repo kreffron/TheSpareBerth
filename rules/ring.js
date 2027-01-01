@@ -124,7 +124,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
        voll: I had a daughter on Corrigan Station.`,{set:'vo-heard',like:['neve',2]}]})}},
   {f:'po-dray',at:['long',20,12,'The Company, buying lunch'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: Captain. Abara. Don't stand about, it looks like a queue.
      It's Overseer Rusk. She's bought the last twelve sandwiches on Secunda, and she's got them all in front of her, and she hasn't started one.
-     juno: You've gone up in the world.
+     juno?: You've gone up in the world.
      drayman: There wasn't anybody else in it. Head office shut its doors, and there were nine worlds of us with no wages, and I'd got the only key to the safe. So I'm the Company. I'd have sooner had a cold.
      drayman: I'll tell you what I've found out. Somebody's got to pay for the air. Governments don't, any more. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It'd work by Monday.
      juno: What's the price?
@@ -166,7 +166,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    tomas: Everybody off it.
    On the other side there's a man in a good gray suit, with a tidy beard, four of the masked, and a hand on a lever.
    slade: Captain. Do stay there. This section's to be closed.
-   cass: There are people on it! Sir! There are eleven thousand people on this side of it!
+   cass!: There are people on it! Sir! There are eleven thousand people on this side of it!
    slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.
    He looks at his watch. He waits for it to come round to the minute.
    He pulls it.`);

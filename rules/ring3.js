@@ -10,12 +10,12 @@ after(S3,'a3-page',
 {f:'a3-chair',id:'chair',at:['residence',22,7,'A chair, up against a door'],who:[['maren',21,6,1.4]],goal:'Maren\'s stopped in the hall. She\'s looking at a chair.',run:async $=>{
   await tell($,`maren: Before we go anywhere, there's something that I haven't told you. I haven't told anybody.
    maren: When I turned that part off, we got them all out. We counted. Eleven thousand, two hundred and six went in, and eleven thousand and two hundred came out.
-   juno: Six short.
+   juno?: Six short.
    maren: We looked for a week. And then, one night, there was somebody on the intercom. From inside.
    maren: It said, "Maren, dear, let me in. It's cold." It was polite. It was *my voice*.`);
   await tell($,`You can see Juno's hand go to her belt.
    neve!: Captain. It was on that ship. The *Candlemas*. It was on that ship, and we welded it shut.
-   tomas: They go where the air's running out. They don't want us. They want what we're breathing.
+   tomas!: They go where the air's running out. They don't want us. They want what we're breathing.
    maren: There are six people in there. I've sat in the kitchen for eleven weeks, and I've listened to it ask.`);
   await choose($,'It\'s quite a small chair.',{nay:['"No. You put it there. You move it."',`She looks at it for a long time. It takes her both hands. It's only a kitchen chair.
      It leaves four marks on the floor. She stands on one of them.`,{set:'ch-hers',like:['juno',2],lean:'s1'}],move:['Move the chair.',`maren: I should come. I ought to come.
@@ -42,7 +42,7 @@ after(S3,'a3-page',
        It isn't anyone's voice, that one. You don't think it's used it before.`,{set:'dk-talk',like:['moru',3]}]})}},
   {f:'dk-c',at:['dark',26,4,'The third breaker, at the bottom of some stairs'],run:async $=>{await tell($,`Little coats, on little pegs. There's chalk on the wall, too: a long row of lines, in fives.
      There are children singing, down there. It's quiet, and a bit flat.
-     juno: That's them. That isn't us. That's not anybody that we know. That's really —
+     juno!: That's them. That isn't us. That's not anybody that we know. That's really —
      neve: How do you know?
      juno: They've got the words wrong. It never gets the words wrong.`);
      await tell($,`Behind a mattress, behind a door, there's one teacher, and five kids, and a tank with a sock tied round the valve.

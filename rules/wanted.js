@@ -11,7 +11,7 @@ const bag=async $=>{if(f($,'wl-bag'))return;$.set('wl-bag');await tell($,`There'
    There are six letters in it, and a card. It's been typed by somebody with a missing e.
    "D*ad L*tt*r Offic*, K*str*l. To th* Spar* B*rth. Th*s* six won't op*n th* door. W*'v* s*nt nin* postm*n. W*'d lik* th*m all back. Th* lett*rs, w* m*an. Th* postm*n hav* r*sign*d."`);
   await tell($,`tomas: Nine. What did they do to nine postmen?
-   juno: They shot at them. It says so on the back.
+   juno?: They shot at them. It says so on the back.
    neve: Oh, can we? Please? I've never been a postman.`)};
 L.side('letters1','Dead Letters: The Colonel',['pp-table'],[{f:'wl-1',at:['baggage',28,4,'A fort, made out of trunks'],who:[['fairw',31,4,-1.5]],text:'Six people have stopped answering the door. The first was a colonel, who\'d built a fort. It was from her sister.',run:async $=>{await bag($);
   await tell($,`The first one's for a Colonel A. She's in the corner of the Baggage Hold. She's built a wall out of hatboxes, and she's got a rifle through the gap where the handle goes.

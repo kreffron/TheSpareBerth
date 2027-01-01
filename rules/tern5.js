@@ -70,6 +70,9 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
    She's still got the mask on. There's frost in the corners of it.
    sable: I had orders to take your letter off you while you were mending that. I thought I'd wait until you'd finished.
    sable: One of my boys has got frostbite. The nun gave him her gloves. She never asked him what he was for.
+   sable: How is she? The ship. She pulls to the left, when she's cold.
+   you: We'd noticed.
+   sable: You have to talk to her. I never told anybody that.
    She coughs. It goes on for rather a long time.`,crew($,'caldis')&&`Caldis has stopped, halfway down the stair.`);
   await choose($,'There seems to be a truce. It smells of lemons.',{cough:['"How long have you had that cough?"','',{skill:'medicine',dc:18,win:`sable: Since the spring. We've all got it. It's only the air.
       You listen. It isn't a cold. It keeps time with something, and the something's a small click, inside the mask.`,lose:`sable: Everybody's got a cough, Captain. It's winter.`,won:'sb-cough'}],
@@ -88,7 +91,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
  {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`Two beds, nine people. They're not hurt, only thin. One of them's asleep with a spoon in his hand.
    ensign: They fainted. On watch. It isn't catching. It's… We're on a third.
    ensign: We haven't been paid since the spring.
-   cass: We've got biscuits.
+   cass?: We've got biscuits.
    ensign: You've got what?`);$.set('co-thin')}},
  {f:'co-orders',at:['relief',19,2,'A desk, with a lamp flashing on it'],run:async $=>{await tell($,`The lamp on it's marked LANE, and it's flashing.
    honor: Resident? …No. You breathe differently. Who's that?

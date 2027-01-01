@@ -19,7 +19,7 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
   await tell($,f($,'pp-tell')?`oyel: I heard you tell them, from the back stairs. It was very well said. Four thousand people, and nobody ran. But they've all got cousins, Captain, and I've shut the radio room. It opens again at eight.
    oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.`:f($,'pp-cover')?`oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.`:`oyel: Mr. Marsh will have told you. The lanes aren't failing. They're being shut. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
    `oyel: There are thirty-one ships in the lanes tonight. I know them all to speak to. In nine days there'll be none, and nobody will have run. But if everybody hears it tomorrow, then everybody will go tomorrow.
-   neve: So you want us to lie for you.
+   neve?: So you want us to lie for you.
    oyel: I want you to be late. It isn't the same. I've built a company on the difference.`);
   const a=await choose($,'He hasn\'t raised his voice. He doesn\'t look as if he\'s been to bed.',{
    nine:['"Nine days. And then they hear it from you."',`He takes out a pencil, and writes down the date, the hour, and your name.
@@ -132,17 +132,17 @@ B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:[
   await choose($,'It\'s warm, and it weighs almost nothing. He\'s holding it as if it were full to the brim.',{who:['"Does your sister know that you\'ve got it?"',`oyel: She asked me what was the matter. She's never once been able to leave a thing alone.`,{like:['caldis',1]}],
     nine:['"Nine days?"',`oyel: I kept thinking that something would happen. It's how I've done most things.`,{like:['juno',1]}],
     quiet:['Don\'t say anything.',`The wind gets up. He puts his other hand over it, like a man with a match.`,{like:['ledger',1]}]});
-  await tell($,`juno: Six hundred. I'm sorry. But it's six hundred. That's not even —
-   cass: She asks the time, ma'am.
+  await tell($,`juno!: Six hundred. I'm sorry. But it's six hundred. That's not even —
+   cass!: She asks the time, ma'am.
    juno!: And she can ask it tomorrow! She's got all the time there is! There's people on that ship going to be dead by the weekend, and she's got an apple!
    neve: You don't know that. You don't know she's got tomorrow. What happens to a shut lane, when they've finished shutting them?
    Nobody answers. They've all looked round at Tomas.
    tomas: It stops. I think it'd just stop.`);
-  await tell($,`caldis: May I be vulgar? Why does it take a key?
+  await tell($,`caldis!: May I be vulgar? Why does it take a key?
    oyel: Because nobody can thread a half-shut lane without the tables.
-   caldis: And who's got the tables?
+   caldis!: And who's got the tables?
    oyel: I have. That's what the company is.
-   caldis: Quite so. I merely mention it. If one were to give them away, one supposes that there'd be thirty rather shabby little ships on their way to Merope by teatime. By the back stairs. And one's key would be going spare.
+   caldis!: Quite so. I merely mention it. If one were to give them away, one supposes that there'd be thirty rather shabby little ships on their way to Merope by teatime. By the back stairs. And one's key would be going spare.
    oyel: There'd be no queue. There'd be nobody to keep it. They'd all be in there at once. One of them would go in last.
    caldis: Yes. I expect that one would.`,!aboard($,'caldis')&&`tomas: You could give the tables away, sir. The lane tables. Every rust bucket in the Hyades could creep round to Merope without a key at all. It'd finish the company. And there'd be nobody keeping the queue. Somebody'd go in last.`);
   const a=await choose($,'He\'s holding it out to you. He isn\'t asking for advice. He\'d like somebody else to have said it.',{
@@ -185,7 +185,7 @@ S3.side('oyel5','Due In at Three',$=>f($,'a3-land')&&f($,'oy-4'),[{f:'oy-5',at:[
       folake: It's you! I could never make it out. I could only tell there was somebody saying something. I thought, well, someone's up.
       cass: Every night, ma'am.
       folake: It was only forty minutes.
-      cass: Yes, ma'am.
+      cass!: Yes, ma'am.
       She keeps hold of his hand. She's still got hold of it when the old man gets to the barrier.
       oyel: You're late, Fola.`,{if:crew($,'cass'),set:'oy-cass',like:['cass',5]}]});
    await tell($,`It takes her a long way to get there. You can see her set off from the hat, and go by way of the ears.

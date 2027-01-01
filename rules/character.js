@@ -101,7 +101,8 @@ m2|Let him go. Tell your boss
 w2|Hand her a sealed envelope. A different one.
 s1|Count again. You’re outnumbered.
 s2|Seal the hold and vent it with them inside.
-m1|Roll the ship and scrape them off.
+m1|Full burn. Roll her, and tear us loose.
+m2|“Finish your soup first.”
 h2|“The gate to Earth is shut. I don’t think
 h1|“I don’t know when it’ll open.
 d1|Let Marrable tell them. They’re hers.

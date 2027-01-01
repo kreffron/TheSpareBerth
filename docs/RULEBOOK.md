@@ -1,5 +1,5 @@
 # The Spare Berth: rulebook
-These are the rules as they stand in version 1.55.0. Every table comes straight out of the game’s own numbers.
+These are the rules as they stand in version 1.59. Every table comes straight out of the game’s own numbers.
 
 ## The game in a minute
 You play a ship’s captain, with up to three of your crew beside you. You walk about, you talk, and now and then you fight, one turn at a time, on a grid of squares, called tiles. The rules underneath are fifth edition, with four big changes:
@@ -14,6 +14,10 @@ When something might go wrong, the game rolls a d20 and adds an ability and any 
 
 - **Training** adds +2 at level 1, +3 from level 5, +4 from 9, +5 from 13 and +6 from 17. Some classes count it twice for a couple of skills.
 - **Advantage** means rolling twice and keeping the better one. Disadvantage keeps the worse. One of each cancels out.
+- **Help.** When you’re talking, and it’s a long shot (under 60%), somebody else with you who’s good at the same thing will help. That’s advantage. So it’s worth bringing two people who can do the same job.
+- **Stamps.** When a throw comes back, you can put a postage stamp on it and send it again, once. The second answer stands. You start with one, and can hold three. You get one for answering as the person you are (the choices with a label, such as *Once a medic*), for a natural 20, and whenever somebody aboard gets to trust you more.
+- **Sure things.** If you can’t get it wrong, there’s no throw.
+- **A natural 20 or a 1** is only a number when you’re talking. In a fight, a 20 is a critical hit.
 - **Leverage.** Something you know, or did, takes 5 off the target.
 - **Failing** never ends the story. It goes round the other way.
 - **In conversation, whoever’s best at it does the talking.** The button shows the chance.
@@ -66,7 +70,7 @@ Choose where you’re from, what you used to do, and a class. Then spend 27 poin
 Each companion has a class of their own: Juno is a Vanguard (Shock), Neve is an Infiltrator (Ghost), Tomas is a Fieldtech (Medic), Caldis is a Marshal (Duelist), Ledger is an Adept (Reader), Cass is a Pathfinder (Spotter), and Moru is a Keeper (Hearth). Only the captain can be a Riftblade.
 
 ## Experience and levels
-The whole crew shares one total, and nobody falls behind by staying aboard. Talking your way out of a fight pays the same as winning it.
+The whole crew shares one total, and nobody falls behind by staying aboard. Talking your way out of a fight pays the same as winning it. The first level comes after the first fight, however much you’ve done by then.
 
 | What you do | XP |
 | --- | --- |
@@ -83,13 +87,13 @@ The whole crew shares one total, and nobody falls behind by staying aboard. Talk
 | 4 | 1,300 | 14 | 14,250 |
 | 5 | 2,100 | 15 | 15,900 |
 | 6 | 3,100 | 16 | 17,650 |
-| 7 | 4,150 | 17 | 19,500 |
-| 8 | 5,400 | 18 | 21,500 |
-| 9 | 6,750 | 19 | 23,650 |
-| 10 | 8,150 | 20 | 26,000 |
+| 7 | 4,150 | 17 | 20,000 |
+| 8 | 5,400 | 18 | 22,900 |
+| 9 | 6,750 | 19 | 26,400 |
+| 10 | 8,150 | 20 | 30,500 |
 
 - Each world has a lowest level, so you’re never too weak to carry on.
-- Somebody who only follows the main story ends a few levels short of 20.
+- Somebody who only follows the main story ends at about 16. Somebody who does nearly everything gets to 20 partway through the last act.
 - Enemies keep to a range on each world. Come back late, and you’ll notice.
 
 ### What a level gives you
@@ -244,6 +248,7 @@ Has a gift nobody can explain. Moves things, and people, without touching them. 
 | Level | What comes by itself |
 | --- | --- |
 | 8 | Ward costs nothing |
+| 11 | The air’s a little thicker round you: +2 armor |
 | 14 | First-tier powers are free |
 
 ### Pathfinder
@@ -317,6 +322,7 @@ A blade and a gift. Steps through space to reach a foe, and hits hard on arrival
 | 5 | Attack twice with each action |
 | 7 | Rift damage 3d8 |
 | 10 | Rift damage 4d8 |
+| 11 | Each rift step puts back shields equal to your level |
 | 13 | Rift damage 5d8 |
 | 14 | Rift steps are free |
 | 16 | Rift damage 6d8 |

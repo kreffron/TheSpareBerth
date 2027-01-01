@@ -139,7 +139,7 @@ async function fire($){const S=$.S;await $.say([['juno','I’ve got the hose. It
 const DRONES=[[15,6],[14,9],[17,7],[13,7],[16,9],[18,6]];
 async function radio($){await $.say([['radio','Any ship. Any ship. Cutter’s Dock, Inari. Thirty-one people sealed in a container, and the air is going. I can’t open it alone.'],['juno','That knock. That’s a shaft signal. I taught it to half that moon.']]);
   for(;;){const a=await $.ask('The channel is open.',[{id:'come',text:'We’re coming.'},{id:'who',text:'Who sealed them in?',if:!$.has('asked')},{id:'no',text:'We’re a courier. We’re not a rescue.',if:!$.has('refused')}]);
-    if(a.id==='who'){$.set('asked');await $.say([['radio','The company that owns the container.'],['juno','Dray.']]);continue}
+    if(a.id==='who'){$.set('asked');await $.say([['radio','The company that owns the container.'],['juno?','Dray.']]);continue}
     if(a.id==='no'){$.set('refused');await $.say([['tomas','Nobody’s refused air, water or a berth. That’s not a poster, Captain. That’s the only reason any of us are alive out here.'],['juno','I’ll walk there from orbit if I have to.']]);$.like('juno',-1);continue}
     break}
   $.set('answered');await $.say([['radio','Thank you. Hurry. My name’s Neve.']]);await $.ui.fx?.('space','inari');await $.say([['','Inari hangs in front of Amateru like a coal in front of a furnace.'],['juno','That’s it. I’d hoped it’d got smaller.'],['tomas','She’ll be in Cutter’s Dock, whoever she is. I’m putting us down next to it.']]);await reel($,'landing');await $.move('ship',18,7);$.goal('You’ve landed at Inari. Thirty-one people are shut in a container on the dock, and Neve can’t open it alone. Go out by the airlock.')}

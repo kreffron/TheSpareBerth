@@ -15,3 +15,8 @@ if(process.env.NODE_TEST_CONTEXT){const clean=l=>{assert.deepEqual([...new Set(l
  // Somebody pressing everything they’re offered loses a lot, so it isn’t asked to reach the end
  test('every kind of button in a fight does something',async()=>{const l=await player(2,{fight:'random',max:9000});clean(l);assert.ok(l.actions.size>14,[...l.actions].join(' '))});
  test('a save made this way opens again',async()=>{const l=await player(3,{max:2500}),text=l.host.save();const m=await new Promise((ok,no)=>{const h=create(t=>{const q=JSON.parse(t);if(q.t==='walk')ok(q);if(q.t==='fault')no(new Error(q.why))});h.receive(JSON.stringify({t:'load',data:text}))});assert.equal(m.place,l.host.story().S.place)})}
+
+test('stamps are only offered to a screen that’s asked for them',async()=>{
+  const run=on=>new Promise(done=>{let again=0,rolled=0,n=0;const host=create(t=>{const m=JSON.parse(t);if(m.t==='rolled')rolled++;if(m.t==='again'){again++;assert.ok(m.stamps>0)}if(m.reply===undefined)return;if(++n>900)return done({again,rolled});queueMicrotask(()=>{let v={};if(m.t==='choice'){const i=m.options.findIndex(o=>o.skill&&o.chance<1);v={index:i<0?Math.floor(n*7)%m.options.length:i}}else if(m.t==='walk'){const s=m.spots;v={go:s[(n*5)%s.length]?.id}}else if(m.t==='again')v={yes:true};else if(m.t==='turn')v={do:'auto'};host.receive(JSON.stringify({t:'answer',reply:m.reply,value:v}))})});
+    if(on)host.receive('{"t":"stamps","on":true}');host.receive(JSON.stringify({t:'begin',seed:4,hero:{name:'A',look:'pilot-f',origin:'station',background:'medic',cls:'marshal',path:null}}))});
+  const a=await run(false);assert.equal(a.again,0);assert.ok(a.rolled>0);const b=await run(true);assert.ok(b.again>0,'nobody was offered a stamp')});

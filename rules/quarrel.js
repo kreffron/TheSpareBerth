@@ -218,7 +218,7 @@ export const ROW={
 'cass moru':[`moru: You are standing at the door again.
    cass: It's my watch, ma'am.
    moru: It is *my* door.
-   cass: Yes, ma'am. But I'm watching it. In case somebody comes in who oughtn't.
+   cass!: Yes, ma'am. But I'm watching it. In case somebody comes in who oughtn't.
    moru: There is nobody who ought not. That is what the door is for!
    cass: What if he's got a gun, ma'am?
    moru: Then he is having a gun, and he is cold.`,'They\'ve got one stool between them. Neither of them\'s using it.',{
