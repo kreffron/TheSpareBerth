@@ -6,7 +6,7 @@ Read `unreal/README.md` and `core/PROTOCOL.md` first. Kevin directs; you build. 
 
 - The story, rules and numbers live in `/rules` (JavaScript). Never copy one into C++ or a Blueprint. If Unreal needs to know something, add a message in `/core`, write it into `core/PROTOCOL.md`, and add it to `tests/core.test.js`.
 - After any change in `/rules` or `/core`: `node --test tests/core.test.js`, then `node tools/core.mjs` (needs `npm i esbuild`), then `node tools/export.mjs`. Commit the file they make.
-- After any change to how a fight is set up or shown: `node --test tests/floors.test.js`, then `node tools/fightcheck.mjs 2 2`. The second plays every fight in two whole games and prints anything that broke a rule (somebody in a wall, somebody cut off from the other side, a fight that never ends). It should print nothing but `odd result enemy`, which only means the other side won.
+- After any change to how a fight is set up or shown: `node --test tests/floors.test.js`, then `node tools/fightcheck.mjs 2 2`. The second plays every fight in two whole games and prints anything that broke a rule (somebody in a wall, somebody cut off from the other side, a fight that never ends). The last line should be an empty list: `{}`.
 - The browser game must go on working. Its tests are in `/tests`, and `README.md` in the root says how to run them.
 - Assets: CC0, CC BY, Apache, MIT or OFL only, plus what Kevin made with Meshy. Anything new goes in `game/credits.js`. Fab assets need the Standard License and a note of it; don’t commit their source files to this public repository.
 - T rating. No voices until Kevin says the script is final. Nobody is credited by name except the people whose work is used.
