@@ -1,0 +1,13 @@
+// The black ship, for the game and for Unreal, from Kevin's Meshy model and the top piece. Both share one origin; nose along +z
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import * as F from '@gltf-transform/functions';import {MeshoptEncoder,MeshoptDecoder,MeshoptSimplifier} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
+await MeshoptEncoder.ready;await MeshoptDecoder.ready;await MeshoptSimplifier.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const K=15.35,place=d=>{const s=d.getRoot().listScenes()[0],n=d.createNode('hull').setScale([K,K,K]).setRotation([0,Math.SQRT1_2,0,Math.SQRT1_2]).setTranslation([0,.3,3.35]);for(const c of s.listChildren()){s.removeChild(c);n.addChild(c)}s.addChild(n)};
+const tris=d=>d.getRoot().listMeshes().flatMap(m=>m.listPrimitives()).reduce((t,p)=>t+(p.getIndices()?p.getIndices().getCount():p.getAttribute('POSITION').getCount())/3,0);
+const U='/home/claude/repo/unreal/Models/';fs.mkdirSync(U,{recursive:true});
+{const d=await io.read('/home/claude/meshy/hi.glb');place(d);await io.write(U+'anchor-hull.glb',d);console.log('unreal hull',tris(d),fs.statSync(U+'anchor-hull.glb').size>>20,'MB')}
+const a=await io.read('/home/claude/meshy/k100.glb'),t=await io.read('/home/claude/meshy/top.glb');
+await t.transform(F.prune(),F.dedup(),F.weld(),F.flatten(),F.join());await io.write(U+'anchor-top.glb',t);console.log('top',tris(t),t.getRoot().listMaterials().length,'materials',fs.statSync(U+'anchor-top.glb').size>>10,'KB');
+place(a);await a.transform(F.weld(),F.simplify({simplifier:MeshoptSimplifier,ratio:.24,error:.004}),F.textureCompress({encoder:sharp,targetFormat:'webp',resize:[1024,1024],quality:82}));console.log('web hull',tris(a));
+await t.transform(F.textureCompress({encoder:sharp,targetFormat:'webp',resize:[512,512],quality:80}));
+F.mergeDocuments(a,t);const S=a.getRoot().listScenes(),s0=S[0];for(const s of S.slice(1)){const g=a.createNode('top');for(const c of s.listChildren()){s.removeChild(c);g.addChild(c)}s0.addChild(g);s.dispose()}a.getRoot().setDefaultScene(s0);const B=a.getRoot().listBuffers();for(const x of a.getRoot().listAccessors())x.setBuffer(B[0]);for(const b of B.slice(1))b.dispose();
+await a.transform(F.dedup(),F.prune(),F.meshopt({encoder:MeshoptEncoder,level:'medium'}));const O='/home/claude/scifi-rpg/assets/anchor-ship.glb';await io.write(O,a);console.log('web',tris(a),fs.statSync(O).size>>10,'KB',a.getRoot().listTextures().map(x=>x.getSize()+':'+(x.getImage().length>>10)).join(' '))
