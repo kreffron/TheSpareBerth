@@ -32,6 +32,10 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `shop` | `name`, `text`, `money`, `stock` | `{"buy":"<id>"}`, asked again each time, then `{}` to leave |
 | `loot`, `bench` | What was found; the workbench | `{}` |
 
+## Cutscenes
+
+An `effect` with `kind` `reel` is a short film between two scenes. `with` holds `k` (which one), `cap` (the words, one for each shot, in order) and sometimes `more` (who's standing where when it ends, so the next scene or fight starts without a jump). `k` `hold` means go to black and stay there while the next place loads. What each film shows, shot by shot, is in `game/reel.js`; the words are in `rules/reels.js`. Until a film is built in Unreal (a Level Sequence is the right tool), show its words on black and answer `{}`. Everything still makes sense without the picture.
+
 ## Out, just so you know
 
 `party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, total, dc, ok), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.

@@ -1,6 +1,6 @@
 // Two evenings in Cutter's Row: the first, when you've only just landed and nothing can be unlocked till morning, and another once the first lock's open.
 // Nobody shoots at anybody. It's for finding out where you are, and who you're there with.
-import {tell,choose} from './kit.js';import {ROWS} from './canteen.js';import * as Nv from './neve.js';
+import {tell,choose} from './kit.js';import {ROWS} from './canteen.js';import * as Nv from './neve.js';import {reel,hold} from './reels.js';
 export const FOLK={teague:['Teague, from upstairs','x-teague']};
 export const eve=$=>$.has('row-eve')&&!$.has('row-morn');
 const OPEN=/^(fn-supper|reyes|dov|amal|voss|pia|imani|store|a1|a3)$|^(cache|cup|box|wire)/,GATE={stairs:'The stairs are shut off for the night, with a chain, and a sign that says BACK AT SIX.',dock:'The dock gate’s shut. There’s nobody on it. There’s a stool, and half a cup of tea.'};
@@ -62,7 +62,7 @@ async function night($){$.S.hour=22.5;$.set('fn-night');await $.move('town',8,14
       juno: By the hour.
       neve: Right.`);
   await morning($,3)}
-async function morning($,n){$.S.hour=7.5;await $.ui.fx?.('unlit',false);$.rest(true);await $.level(n);$.set('row-morn');await $.move('town',9,14)}
+async function morning($,n){$.S.hour=7.5;await $.ui.fx?.('unlit',false);$.rest(true);await $.level(n);$.set('row-morn');await hold($);await $.move('town',9,14);await reel($,'morning')}
 
 // The first lock's open, and it's cost somebody something
 export async function second($){if(!$.has('row-morn')||$.has('row-two'))return;$.set('row-two');$.S.hour=18.5;await $.move('town',8,14);

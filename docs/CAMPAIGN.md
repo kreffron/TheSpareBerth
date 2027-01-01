@@ -47,6 +47,7 @@ You play one captain, of any class, with a small courier ship called the *Spare 
 | Cass Idowu | Pathfinder | The Protectorate | Tern | For the oath he swore to still mean something |
 | Moru Keeps-the-Door | Keeper | Brendan’s Rest | Brendan’s Rest | Never to close a door again |
 
+- **Coming aboard isn’t the same as staying.** Juno only paid as far as Inari, and decides what to do next on the last day of Act 1. Neve has to be asked. Nobody believes Caldis, Neve least of all: she keeps his sword until she’s sure of him. Ledger finishes its count on Ombra, and has to think of another reason.
 - **Between worlds** any of them will sit down with you. They remember more than 350 of the small things you’ve done, and bring them up.
 - **After each world** there’s a supper, where they disagree about it in front of you.
 - **Romance** is optional, slow, and ends at the cabin door. It’s only with Juno or Caldis.

@@ -82,7 +82,7 @@ export async function berth($){if(!$.S.crew.includes('neve')||f($,'nv-in'))retur
     await tell($,`She goes past you. She doesn't touch the sides.`)}
   else if(t==='stays'){await tell($,`neve: I've been through your things. I've been through your crew. I've had the back off the cooker. I can't find what's wrong with you, and it's driving me *mad*.
       neve: Anyway. I thought that Juno had the spare berth.`);
-    await choose($,'She says it to the airlock.',{two:['"We’ve got two. The other one’s got a pump in it."',`neve: Is it a good one?
+    await choose($,'She says it to the airlock.',{two:['"She’s crew. It’s yours. It’s got a pump in it."',`neve: Is it a good one?
       tomas: No.
       neve: Does it hum?
       tomas: All night.

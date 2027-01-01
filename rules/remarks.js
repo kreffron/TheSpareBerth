@@ -1,6 +1,13 @@
 // What your crew remember. One line for each small thing you did; they turn up at the table, a few at a time, or when you sit down with somebody.
 export const REM=[
  // the last of the things you did that nobody had ever mentioned
+ ['ju-mate',`tomas!: She's put FIRST MATE on her locker. In paint. She did it at two in the morning, so that nobody'd make a fuss.`],
+ ['ju-door',`juno!: They rang up, from the harbor office. They wanted to know what "answers the door" *was*. I said, try knocking.`],
+ ['ju-last',`juno!: I still do it, you know. Every time we come back aboard. I stand there, and I count you all past.`],
+ ['ju-fare',`juno!: I took my fare back out of the soup tin. …I put it back in again. I only wanted to hold it.`],
+ ['cal-tin',`neve!: I had a thank-you note, from one of those envelopes. She wants to know who "a spy, retired" is.`],
+ ['cal-back',`caldis!: She's done the scabbard as well. I didn't ask her to. I've been told not to mention it.`],
+ ['lg-stays',`ledger!: I wrote to Orla about the shed. I said that somebody ought to have it who would be there on Thursdays.`],
  ['nv-marsh',`neve!: Dunstan's kept my name on his board. "Calloway, 31, waiting." I've told him he can wipe it off. He says it's only temporary.`],
  ['nv-out',`neve!: I did go back in your cabin, after you threw me out of it. Only to put the mattress straight.`],
  ['nv-room',`neve!: You still do that. You go and stand by the other wall. You think that I don't see you do it.`],

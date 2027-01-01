@@ -2,7 +2,7 @@
 import {goneAway} from './company.js';
 import {locks,lastTable} from './act1.js';
 import * as F from './favors.js';
-import * as M from './more.js';
+import * as M from './more.js';import {reel} from './reels.js';
 export const FOLK={marrable:['Stationmaster Marrable','marrable'],quill:['Quill','quill'],anselm:['Brother Anselm','anselm'],varo:['Varo','raider'],dutch:['Dutch','dutch'],k1:['Stranded pilot','gpilot'],k2:['Mother with a suitcase','cook'],
   tam:['Tam','miner'],oda:['Shift boss Oda','oda'],pell:['Young Jem','miner'],guard:['Cutter guard','masked'],twin:['Commander Sable','sable']};
 const parcels=$=>['marrable','quill','anselm'].filter(k=>$.has('mail-'+k)).length;
@@ -25,8 +25,8 @@ export const spots={
 // ---------- Kestrel ----------
 export async function arrive($){$.set('kestrel');await $.ui.fx?.('space','flying');
   await $.say([['tomas','Kestrel in ten minutes. We’re dropping mail and taking on fuel. In that order, or she won’t sell us any.'],['juno','I’ll stay aboard. I’ve got one of those faces. People remember what it owes.'],['you','You’ve been in that cabin for six days. Come and look at a different wall.'],['juno','A different wall does sound nice.']]);
-  await $.move('kestrel',1,6);await $.join('juno');await $.join('tomas');$.goal('Deliver three parcels on Kestrel: to the stationmaster, the fuel seller and Brother Anselm.');
-  await $.say([['','Kestrel is a waiting room with ambitions. Everybody in it is looking at the same board.'],['tomas','Three parcels. The stationmaster’s through there on the left, Quill’s next door, and the big man with the soup is Brother Anselm. Nobody’ll bite. Take your time.']])}
+  await reel($,'approach');await $.move('kestrel',1,6);await $.join('juno');await $.join('tomas');await reel($,'hall');$.goal('Deliver three parcels on Kestrel: to the stationmaster, the fuel seller and Brother Anselm.');
+  await $.say([['','Kestrel is a waiting room with ambitions.'],['tomas','Three parcels. The stationmaster’s through there on the left, Quill’s next door, and the big man with the soup is Brother Anselm. Nobody’ll bite. Take your time.']])}
 const mail=($,k)=>{$.set('mail-'+k);const n=parcels($);if(n<3)$.goal(`Deliver the mail on Kestrel: ${n} of 3 done.`);else if(!$.has('varo-seen')){$.set('varo-seen');$.goal('The mail is delivered. Get back to the ship.')}return $.ui.refresh?.()};
 async function marrable($){if($.has('mail-marrable'))return $.say([['marrable',$.next('marr',['I’ve a station for eighty and a hundred and ninety in it. I’ve started putting them in the chapel. We haven’t got a chapel. I’ve started calling it one.','If you see a relief ship, tell it we’re still here. If you see two, tell me I’m dreaming.'])]]);
   await $.say([['marrable','Mail! Actual mail. Give it here, let me feel it. Two ounces. Two and a bit! Oh, that’s lovely.'],['','She reads the first line, then folds the letter small.'],['marrable','Protectorate thanks me for my service and regrets it can’t confirm my salary at this time. Fourteen years’ service. It’s printed. They’ve only filled in the number.']]);await goneAway($);

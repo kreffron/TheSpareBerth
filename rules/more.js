@@ -1,4 +1,5 @@
 // The Intake, the Guardhouse, the road home, and two longer jobs: Row Six and the Pawnshop.
+import {reel} from './reels.js';
 import {closes} from './leave.js';
 import {top,KNOWN} from './character.js';
 import {locks} from './act1.js';
@@ -66,7 +67,7 @@ async function pouch($){await $.say([['haskin','That’s my… Where did you get
 
 // ---------- The road home ----------
 export async function home($){$.set('home');await $.ui.fx?.('space','flying');await $.say([['','The kettle boils, and clicks off, and is left alone.'],['tomas','We’ve got fuel for Kestrel. Just.'],['neve','There’s a hundred and ninety people there, waiting for that gate to open.'],['juno','Then somebody’d better go and tell them.']]);
-  await $.move('kestrel',1,6);$.goal('Kestrel is full of people waiting for the gate to Earth. Tell the stationmaster.');await $.say([['','The word “temporary” has been wiped off all of them, with a cloth.']])}
+  await reel($,'homeward');await $.move('kestrel',1,6);$.goal('Kestrel is full of people waiting for the gate to Earth. Tell the stationmaster.');await $.say([['','The word “temporary” has been wiped off all of them, with a cloth.']])}
 export async function tellAll($){await $.say([['marrable','You’re back. You said you’d come back. I’d just turned the lights up.'],['marrable','It’s gone, hasn’t it? The big one. I’ve been telling them the board’s broken.']]);
   const a=await $.ask('They’ve started to gather. A mother with a suitcase. A pilot who smells of soup. Twelve children, a monk, a ladle.',[{id:'plain',text:'“The gate to Earth is shut. I don’t think it’s going to open.”'},{id:'soft',text:'“I don’t know when it’ll open. I know you can’t wait here.”'},{id:'marr',text:'Let Marrable tell them. They’re hers.'}]);$.set('told-'+a.id);
   await $.say(a.id==='marr'?[['','She gets up on a crate. She gets out her book, and puts on her glasses, and takes them off.'],['marrable','Well. It’s six o’clock.'],['','She turns the lights down herself. Then she stands there in the dark with them.']]:[['','It isn’t loud. You’d thought it would be loud. The woman with the suitcase sits down on it, and smooths her skirt.'],['k2','Four times they moved it. I kept thinking, well, it’s only a few days.']]);

@@ -1,13 +1,13 @@
 // What grows between people: private talks once somebody trusts you, a vow once they'd follow you anywhere,
 // the door they stand in when they won't, and the post from people you left behind.
 import {tell,choose} from './kit.js';
-import {rank} from './bonds.js';import {wants,rift,why,asks} from './creed.js';
+import {rank} from './bonds.js';import {held} from './stay.js';import {wants,rift,why,asks} from './creed.js';
 const f=($,...x)=>$.has(...x),rk=($,id)=>rank($.S.likes?.[id]||0,id),aboard=($,id)=>$.S.crew.includes(id)||($.S.bench||[]).includes(id);
 const NAME={juno:'Juno',tomas:'Tomas',neve:'Neve',caldis:'Caldis',ledger:'Ledger',cass:'Cass',moru:'Moru'},AT={juno:[11,3],tomas:[4,6],neve:[7,12],caldis:[13,12],ledger:[3,3],cass:[16,14],moru:[20,13]};
 export const FOLK={postbag:['A letter',null]};
 export const spots={ship($,p){if(!f($,'act2'))return;
   for(const id in AT){if(!aboard($,id))continue;const[x,y]=AT[id],n=$.S.likes?.[id]||0,r=rk($,id);
-    const w=why($);if(wants($,id))p('word-'+id,x,y,`${NAME[id]} wants a word`,rift(id));else if(r>=3&&!f($,'vow-'+id))p('vow-'+id,x,y,`${NAME[id]}, waiting for you`,vow(id));else if(r>=2&&!f($,'near-'+id))p('near-'+id,x,y,`${NAME[id]} has something to say`,close(id));else if(n<=-3&&!f($,'far-'+id)&&FAR[id])p('far-'+id,x,y,`${NAME[id]}, not looking at you`,far(id));else if(w?.who===id)p(w.f,x,y,`${NAME[id]} has a question`,$=>asks($,w))}
+    const w=why($);if(wants($,id))p('word-'+id,x,y,`${NAME[id]} wants a word`,rift(id));else if(r>=3&&!f($,'vow-'+id)&&!(id==='caldis'&&held($)))p('vow-'+id,x,y,`${NAME[id]}, waiting for you`,vow(id));else if(r>=2&&!f($,'near-'+id))p('near-'+id,x,y,`${NAME[id]} has something to say`,close(id));else if(n<=-3&&!f($,'far-'+id)&&FAR[id])p('far-'+id,x,y,`${NAME[id]}, not looking at you`,far(id));else if(w?.who===id)p(w.f,x,y,`${NAME[id]} has a question`,$=>asks($,w))}
   if(post($).length)p('post',15,6,'Post from Halfway',mail)}};
 
 // ---------- trusted ----------
