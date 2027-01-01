@@ -1,6 +1,6 @@
 // Two evenings in Cutter's Row: the first, when you've only just landed and nothing can be unlocked till morning, and another once the first lock's open.
 // Nobody shoots at anybody. It's for finding out where you are, and who you're there with.
-import {tell,choose} from './kit.js';import {ROWS} from './canteen.js';
+import {tell,choose} from './kit.js';import {ROWS} from './canteen.js';import * as Nv from './neve.js';
 export const FOLK={teague:['Teague, from upstairs','x-teague']};
 export const eve=$=>$.has('row-eve')&&!$.has('row-morn');
 const OPEN=/^(fn-supper|reyes|dov|amal|voss|pia|imani|store|a1|a3)$|^(cache|cup|box|wire)/,GATE={stairs:'The stairs are shut off for the night, with a chain, and a sign that says BACK AT SIX.',dock:'The dock gate’s shut. There’s nobody on it. There’s a stool, and half a cup of tea.'};
@@ -15,14 +15,8 @@ export async function arrive($){$.set('row-eve');$.S.hour=18.5;await $.move('tow
     neve: They shut the gates at night. Nothing's getting unlocked before morning. Not by us, not by anybody.
     ${$.has('late')?`juno: I want to see Imani. I want to see her now.`:`juno: Then I'm going to find Imani. You could come, if you want. You don't have to.`}`);goal($)}
 
-// What there is to do with an hour. Two the first night, and one the second
+// What there is to do with an hour, after you’ve been down to the gate. One the first night, and one the second
 const HOUR={
-  neve:['Walk down to the dock gate with Neve.',async $=>{await tell($,`You can't get through, but there's a grille, and you can see the container from there. Its doors have been propped open with a chair.
-      neve: I'd got the papers. I'd got a van. I'd got a man on the gate who was only going to look the other way.
-      you: What happened?
-      neve: He looked. He's got children, and he looked. I'd have looked.`);
-    if($.has('late'))await tell($,`neve: I keep doing the sum. Thirty-one, take away four. I know what it comes to. I keep doing it.`);
-    await tell($,`neve: I'm good at this, Captain. I don't usually have to ask for help on an open channel.`);$.like('neve',1)}],
   tomas:['Go up on the canteen roof with Tomas.',async $=>{await tell($,`tomas: That's the Air Works, with the steam coming off it. No power there, no power on the dock. The order's in the big house, with the nice windows. And the clamps are under the old shaft, out past the last lamp.
       tomas: So one's engineering, one's manners, and one's a hole in the ground.`);
     const a=await choose($,'You can hear the town’s pumps, a long way down.',{ear:['Listen as well.','',{skill:'engineering',dc:12,win:`There ought to be three of them, taking turns. You count two.
@@ -34,7 +28,7 @@ const HOUR={
     await choose($,'She’s got her thumb on the last line.',{knew:['"She knew you straight away."',`juno: She did, didn't she.`,{like:['juno',1]}],say:['Sit there with her for a bit.',`After a while she shifts up, so that there's more step.`,{like:['juno',1]}]})}],
   room:['Stay where it’s warm, and listen to Dov and Amal.',async $=>{await $.say(ROWS[$.next('amalrow',ROWS.map((_,i)=>i))]);await $.say(ROWS[$.next('amalrow',ROWS.map((_,i)=>i))])}]};
 async function hour($,n){for(;n>0;n--){const l=Object.keys(HOUR).filter(k=>!$.has('fn-'+k)&&(k==='room'||$.S.crew.includes(k)));if(!l.length)return;
-  const a=await $.ask(n>1?'There’s an hour till they turn the lamps off. That’s long enough for two things.':'There’s a bit of time left, before the lamps go off.',l.map(k=>({id:k,text:HOUR[k][0]})));$.set('fn-'+a.id);await HOUR[a.id][1]($)}}
+  const a=await $.ask('There’s a bit of time left, before the lamps go off.',l.map(k=>({id:k,text:HOUR[k][0]})));$.set('fn-'+a.id);await HOUR[a.id][1]($)}}
 
 export async function supper($){if(!$.has('imani-done')&&$.S.crew.includes('juno'))return tell($,`juno: You go in. I'll eat when I've seen her.`);
   await tell($,$.has('late')?`There are four bowls upside down on the counter. Nobody's moved them.
@@ -50,7 +44,7 @@ export async function supper($){if(!$.has('imani-done')&&$.S.crew.includes('juno
   await tell($,`bram: I'll tell you how it goes, then. You'll get your ship loose, because somebody always does. And then you're gone, and it's us that's here afterward.
       dov: Bram.
       bram: I'm only saying. Eat your soup.`);
-  await hour($,2);await night($)}
+  await Nv.gate($);await hour($,1);await night($)}
 
 async function night($){$.S.hour=22.5;$.set('fn-night');await $.move('town',8,14);await $.ui.fx?.('unlit',true);const S=$.S;
   await tell($,`Dov's got four beds over the canteen, and three blankets.

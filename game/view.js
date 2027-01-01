@@ -126,7 +126,7 @@ export function carry(f){const n=['q_farmcrate_carrot','q_farmcrate_empty','q_bu
 // …or down on the floor in front of them while they get their breath
 export const rest_=(f,down)=>{if(f.load){f.load.position.copy(f.load.up);if(down)f.load.position.set(0,.02,.62)}};
 // At home, they get changed. The clothes are fetched first, and the armor after, while you're looking round
-const HOME={caldis:'p-caldis2',cass:'p-cass2',juno:'p-juno2',tomas:'p-tomas2',neve:'p-neve2',moru:'p-moru2',ledger:'p-ledger2',...Object.fromEntries(['pilot','scout','armor'].flatMap(k=>['f','m'].map(b=>[k+'-'+b,`p-${k}-${b}2`])))},changed=u=>place?.id==='ship'&&u.side!=='enemy'&&HOME[key(u)];
+export const guests=new Set();const HOME={caldis:'p-caldis2',cass:'p-cass2',juno:'p-juno2',tomas:'p-tomas2',neve:'p-neve2',moru:'p-moru2',ledger:'p-ledger2',...Object.fromEntries(['pilot','scout','armor'].flatMap(k=>['f','m'].map(b=>[k+'-'+b,`p-${k}-${b}2`])))},changed=u=>place?.id==='ship'&&u.side!=='enemy'&&!guests.has(key(u))&&HOME[key(u)];
 export const prep=async us=>{await settled;const got=await need([...new Set(us.map(u=>changed(u)||LOOK[key(u)][0]))].concat(us.some(u=>u.cls==='fieldtech')?['d-guard']:[])),later=[...new Set(us.filter(changed).map(u=>LOOK[key(u)][0]))];if(later.length)need(later).catch(()=>{});return got};
 // Some of the big pieces are blank wherever nobody was meant to look, and people do look: a skin of seams, vents and stencils for the bare sides
 const PLAIN=/^capsule_bunk_beds$/;

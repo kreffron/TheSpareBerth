@@ -1,6 +1,11 @@
 // What your crew remember. One line for each small thing you did; they turn up at the table, a few at a time, or when you sit down with somebody.
 export const REM=[
  // the last of the things you did that nobody had ever mentioned
+ ['nv-marsh',`neve!: Dunstan's kept my name on his board. "Calloway, 31, waiting." I've told him he can wipe it off. He says it's only temporary.`],
+ ['nv-out',`neve!: I did go back in your cabin, after you threw me out of it. Only to put the mattress straight.`],
+ ['nv-room',`neve!: You still do that. You go and stand by the other wall. You think that I don't see you do it.`],
+ ['wen-help',`neve!: You sent money, for Wen's lawyer. I saw the stub. I wasn't looking for it. …I was, actually.`],
+ ['got-wen2',`neve!: Wen's out. I've had a card from her. All it says is, "Who chose green?"`],
  ['bt-ak-no',`cass!: That lad Einar was still sitting there when we left, sir. I looked back twice. I ought to have gone down myself.`],
  ['bt-ha-no',`tomas!: Hana's had a girl. Farid's written to say. He doesn't mention the bag that he carried back up the hill, so I expect he'd like us to.`],
  ['bt-su-no',`neve!: That Sunniva's got a berth on a tug. She does the lookout. She says nobody's ever going to climb up the outside of *hers*.`],

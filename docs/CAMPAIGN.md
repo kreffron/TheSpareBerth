@@ -41,7 +41,7 @@ You play one captain, of any class, with a small courier ship called the *Spare 
 | --- | --- | --- | --- | --- |
 | Juno Abara | Vanguard | Dray | At the start | To break her bond before her daughter inherits it |
 | Tomas Reyhani | Fieldtech | Oyelaran | At the start | To prove that the lanes aren’t failing by accident |
-| Neve Calloway | Infiltrator | Landfall | Cutter’s Dock | To be forgiven for the station that went dark |
+| Neve Calloway | Infiltrator | Landfall | Leaving Inari (she helps from Cutter’s Dock on) | To be forgiven for the station that went dark |
 | Caldis Vo Annath | Marshal | Nobody, he says | The *Perpetua* | To be on the winning side once, if it deserves to win |
 | Ledger | Adept | Meliora | Ombra | To finish counting the dead of Ombra’s dry year |
 | Cass Idowu | Pathfinder | The Protectorate | Tern | For the oath he swore to still mean something |
@@ -82,12 +82,12 @@ Act 1 teaches the game on one ship and one moon, and ends with the way home clos
 1. **A day aboard.** Make the captain, and meet Juno and Tomas.
 2. **Kestrel Waystation.** Deliver three parcels, on a station full of people waiting for lanes that won’t open. A bounty hunter wants Juno.
 3. **Fire.** The cabin fire, the drones that set it, and Neve’s distress call.
-4. **Cutter’s Dock.** Thirty-one miners are sealed in a container, and the air’s running out. Neve joins.
+4. **Cutter’s Dock.** Thirty-one miners are sealed in a container, and the air’s running out. Neve fights beside you, and says plainly that it isn’t the same as joining.
 5. **Three locks.** The ship is held by power, paperwork and pins: the Air Works, Director Haskin’s seal, and the clamps under Shaft Nine, past the old gallery where nineteen people died.
 6. **The hearing.** Find out who told Rusk, and what’s on the Company Floor. Then argue for the thirty-one in front of the whole town.
 7. **The night in the Lower Row.** Prepare the corridor, have supper, and hold it.
 8. **The letter’s stolen.** Chase it across the Slag Flats and into Sable’s own ship.
-9. **The gate closes.** Sable on the dock, a boarding, and the way to Earth goes dark.
+9. **The gate closes.** Somebody finally asks Neve aboard. What she says depends on how you’ve treated her, and on whether you gave up Wen. Then Sable’s on the dock, there’s a boarding, and the way to Earth goes dark.
 10. **The road home.** Tell a hundred and ninety people on Kestrel. Then decide about the letter.
 
 ### Side missions in Act 1

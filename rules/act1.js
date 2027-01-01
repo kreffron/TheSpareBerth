@@ -9,7 +9,7 @@ import * as F from './favors.js';
 import * as M from './more.js';
 import * as Loot from './loot.js';import * as Wires from './wires.js';import * as A from './aboard.js';import * as D from './deeper.js';import * as K from './shops.js';
 import * as C from './candle.js';
-import * as N from './canteen.js';import * as Eve from './evenings.js';
+import * as N from './canteen.js';import * as Eve from './evenings.js';import * as Nv from './neve.js';
 import * as P from './perpetua.js';
 import * as O from './ombra.js';import * as Chart from './chart.js';import * as Back from './back.js';import {port} from './leave.js';
 import {WORLDS,EXTRAS} from './worlds.js';
@@ -146,13 +146,13 @@ async function radio($){await $.say([['radio','Any ship. Any ship. Cutter’s Do
   $.set('answered');await $.say([['radio','Thank you. Hurry. My name’s Neve.']]);await $.ui.fx?.('space','inari');await $.say([['','Inari hangs in front of Amateru like a coal in front of a furnace.'],['juno','That’s it. I’d hoped it’d got smaller.'],['tomas','She’ll be in Cutter’s Dock, whoever she is. I’m putting us down next to it.']]);await $.move('ship',18,7);$.goal('You’ve landed at Inari. Thirty-one people are shut in a container on the dock, and Neve can’t open it alone. Go out by the airlock.')}
 
 // ---------- Cutter's Dock ----------
-async function dock($){await $.move('bay',4,7);$.goal('Get the container open.');await $.join('neve');await $.ui.fx?.('stage',STAGE);let end=await $.scene(DOCK);
+async function dock($){await $.move('bay',4,7);$.goal('Get the container open.');await $.join('neve',true);await $.ui.fx?.('stage',STAGE);let end=await $.scene(DOCK);
   if(end==='fight'){let foes=[['enforcer',...STAGE.foes[0],'Overseer Rusk'],['trooper',...STAGE.foes[1],'Dray Trooper'],['raider',...STAGE.foes[2],'Hired Gun 1'],['raider',...STAGE.foes[3],'Hired Gun 2'],['drone',...STAGE.foes[4],'Dray Drone']];foes=foes.filter(f=>f[0]!=='drone'&&(f[0]!=='raider'||!$.has('walked')&&f[3]==='Hired Gun 1'));end=await $.fight(foes,{goal:{type:'clock',rounds:8,text:'The air in the container is running out.'}})?'won':'lost'}
   $.set('dock-end-'+end,'dockdone');
   if(end==='lost'){await $.say([['','You wake on a clinic floor. The knocking has stopped.'],['orr','I opened it. Twenty minutes after you went down. I should have done it twenty minutes before.'],['','Twenty-seven of thirty-one walked out.'],['juno','We were late. That’s all it ever is. Late.']]);$.set('late')}
   else{await $.ui.fx?.('walkout',end==='give'?4:5);const[h,p]=DOCK.endings[end];await $.say([['',p]]);if(end==='give')$.like('neve',-2);if(end==='air'||end==='won')$.like('juno',1);
     if(end!=='give')await $.say([['wen','There’s a baby in there who has never seen a sky. I’m going to show her one, and I’m going to tell her your name.']])}
-  await $.say([['','Four clamps close on the hull of the Spare Berth, one after another.'],['tomas','That’s the whole dock. We’re locked down.'],['','A voice on every speaker: by order of Director Haskin, no ship leaves Inari until the missing shift is accounted for.'],['tomas','Three locks on a dock like this. The power’s been cut, over at the Air Works. The order’s on Haskin’s desk. And the clamps are pinned by hand, down under Shaft Nine. We need all three.'],['neve','And here I was hoping for one large wrench.']]);
+  await $.say([['','Four clamps close on the hull of the Spare Berth, one after another.'],['tomas','That’s the whole dock. We’re locked down.'],['','A voice on every speaker: by order of Director Haskin, no ship leaves Inari until the missing shift is accounted for.'],['tomas','Three locks on a dock like this. The power’s been cut, over at the Air Works. The order’s on Haskin’s desk. And the clamps are pinned by hand, down under Shaft Nine. We need all three.']]);await Nv.queue($);
   $.set('seen-row');await Eve.arrive($)}
 const supper=async $=>{await Eve.supper($);if($.has('row-morn')){await plan($);goals($)}else Eve.goal($)};
 // Three things at once is a lot. Pick one, and the map points at that.
@@ -162,7 +162,7 @@ async function plan($){await $.say([['','The bell goes, and they open the gates.
 // The three locks
 const LOCKS={'lock-power':'power, at the Air Works beyond the Lower Row','lock-order':'the order, from Director Haskin or the Assembly','lock-clamps':'the clamps, under Shaft Nine. Old Bram knows the tunnels'};
 const goals=$=>{const left=Object.keys(LOCKS).filter(k=>!$.has(k)),one=left.find(k=>$.has('first-'+k.slice(5)));$.goal(`Free the ship: ${3-left.length} of 3 locks open. ${one?'You’re starting with '+LOCKS[one]+'.':'Still shut: '+left.map(k=>LOCKS[k]).join('; ')+'.'}`)};
-export async function locks($,text){const n=Object.keys(LOCKS).filter(k=>$.has(k)).length;await $.say([['',text]]);if(n===1){await Eve.second($);await $.level(3)}if(n===2)await $.level(4);if(n<3)return goals($);await freed($)}
+export async function locks($,text){const n=Object.keys(LOCKS).filter(k=>$.has(k)).length;await $.say([['',text]]);if(n===1){await Eve.second($);await $.level(3)}if(n===2){await $.level(4);await Nv.caught($)}if(n<3)return goals($);await freed($)}
 
 // ---------- Cutter's Row ----------
 const proof=$=>['dock-log','charts','ledger','witness','pumplog'].filter(f=>$.has(f)).length;
@@ -246,7 +246,7 @@ async function cast($){const open=Object.values($.S.quests||{}).filter(q=>!q.d).
   if($.has('summoned')&&!$.has('hearing-done'))return $.say([['juno','The hall’s sitting for those people at second bell. We’re their witness. We can’t be their witness from orbit.']]);
   if($.has('rowcall')&&!$.has('rowdone')){await $.say([['juno','They’re down there right now, Captain. We can hear it from here.']]);const a=await $.ask('The raid on the Lower Row has started.',[{id:'no',text:'We’re not leaving them.'},{id:'go',text:'We leave now. While we still can.'}]);if(a.id==='no')return;$.set('rowdone','row-left');$.like('juno',-3);$.like('neve',-2);await $.say([['juno','Then I’ll remember you said it. You go on and fly.']]);return I.breakIn($)}
   const a=await $.ask(open.length?`There is no coming back to Inari for a while. Unfinished: ${open.join(', ')}.`:'There is no coming back to Inari for a while.',[{id:'go',text:'Cast off.'},{id:'no',text:'Not yet.'}]);if(a.id==='no')return;
-  if(!$.has('breakin'))return I.breakIn($);$.set('leaving');await Eve.goodbye($);await $.say([['tomas','Lines first. Somebody has to go out and unhook her by hand.'],['neve','There’s somebody standing on the dock, Captain. She isn’t hiding.']]);
+  if(!$.has('breakin'))return I.breakIn($);await Nv.berth($);$.set('leaving');await Eve.goodbye($);await $.say([['tomas','Lines first. Somebody has to go out and unhook her by hand.'],['neve','There’s somebody standing on the dock, Captain. She isn’t hiding.']]);
   await $.move('bay',2,6);$.goal('Get back aboard.');await $.ui.fx?.('stage',{heroes:[[2,6],[1,4],[1,7],[2,8]],foes:[[13,6]],list:['enforcer'],who:['sable']});
   await $.ui.fx?.('lights',false);await $.say([['','Someone is standing between you and the ship.'],['sable','Captain. You’ve had a long day, so I’ll be short. You’re carrying a letter.']]);
   let help=0;const ally=async(f,lines,who)=>{if(!f||help>2)return;help++;await $.ui.fx?.('ally',who);return $.say(lines)};
@@ -268,7 +268,7 @@ async function launch($){if(!$.has('fooled')){await $.ui.fx?.('space','flying');
   await $.say([['tomas','Engines are up. Gate to Earth is four minutes ahead. After that we’re clear, and we can drop your letter on somebody’s desk and never…'],['tomas','…That’s wrong.']]);await $.ui.fx?.('gateclose');
   await $.say([['','Ahead, the ring of light that has burned since before anyone aboard was born flickers, and narrows, and goes out.'],['juno','Did it break?'],['tomas',$.has('drift')?'No. It stepped down. Setting by setting, like the drift. Somebody just turned it off.':'No. A break is messy. That was a switch. And I’d like to know whose.'],['you','So would I. Write down the time.'],['neve','So nobody’s coming.']]);await $.level(6);
   await M.home($)}
-export async function lastTable($){await $.move('ship',12,8);await $.say([['',$.has('pumps-pool')?'Nine ships behind you, strung out like lamps. In the commons, somebody has set the table. There are more plates than people.':'The commons. Four bowls. Then Juno sets out a fifth, and nobody remarks on it.'],['juno','So. Halfway Station. A week. And then what?'],['neve','Then we find out who’s got the light switch.'],['tomas','Captain. I think it’s time we talked about the post.']]);
+export async function lastTable($){await $.move('ship',12,8);await $.say([['',$.has('pumps-pool')?'Nine ships behind you, strung out like lamps. In the commons, somebody has set the table. There are more plates than people.':'The commons. Four bowls. Then Juno sets out a fifth, and nobody remarks on it.'],['juno','So. Halfway Station. A week. And then what?'],['neve',$.has('nv-lift')?'Then I go and find a man about a ship. After that I wouldn’t mind knowing who’s got the light switch.':'Then we find out who’s got the light switch.'],['tomas','Captain. I think it’s time we talked about the post.']]);
   const a=await $.ask('The letter is in your hands.',[{id:'open',text:'Break the seal.'},{id:'keep',text:'Keep it closed. It isn’t addressed to you.'},{id:'crew',text:'Put it on the table. Let everyone decide.'}]);
   $.set('letter-'+a.id);if(a.id!=='keep'){if(a.id==='crew'){for(const c of $.S.crew)$.like(c,1);await $.say([['juno','Open it.'],['neve','Open it.'],['tomas','I’d rather not know. Open it.']])}
     await $.say([['','One sheet. It’s a quarter of a page, typed, and cut clean along both edges. The *k* sticks.'],['','“…we have divided this so that no one of you can bury it. Bring the four together. Read it aloud, to everyone. We…”'],['','The rest is somewhere else.']])}

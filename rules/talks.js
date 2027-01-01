@@ -262,8 +262,8 @@ tomas:[
   await choose($,'He\'s copied it out, in his own hand. He\'s corrected one comma, and then he\'s put it back.',{angry:['"Aren\'t you angry with them?"',`tomas: I was. For about a day. And then I thought, somebody sat down, on the worst afternoon of their life, and they tried to be *clear*.
      tomas: I can't be angry with somebody who does that.`,{like:['tomas',2],lean:'m1'}],what:['"What do we do now?"',`tomas: Oh, we write back. One always writes back.`,{like:['tomas',2],lean:'d1'}]})}}],
 neve:[
- {f:'vw-n1',when:$=>f($,'dockdone'),n:'the people in the box',run:async $=>{await tell($,`neve: I was the one knocking. Did you know that? I'd got a spanner. I did three, and then three, and then three.
-   neve: You're supposed to save your air. I thought, well, what for?`);
+ {f:'vw-n1',when:$=>f($,'dockdone'),n:'the people in the box',run:async $=>{await tell($,`neve: I was the one knocking. On the radio. Did you know that? They were doing it from inside the box, and nobody could hear them, so I'd got a spanner, and I did it on the microphone. Three, and then three, and then three.
+   neve: You're supposed to say a lot of things, on a distress call. I thought, well, nobody's listened to *those*.`);
   await choose($,'She\'s doing it on the table. Three, and three, and three.',{heard:['"I nearly didn\'t have the radio on."',`neve: Don't *tell* me that!
      She doesn't stop, though. She just does it a bit more quietly.`,{like:['neve',2],lean:'h1'}],again:['"I\'d have heard you anyway."',`neve: You would not. It was a spanner.
      neve: You can say it again if you like.`,{like:['neve',2],lean:'p1'}]})}},

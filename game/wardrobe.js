@@ -60,6 +60,7 @@ export const NAMED={
  'n-ana':P('f','woman',3,'buns','black','tee:d8cfc0 trousers:3a5478 belt:6a4a2a scarf:b8402e boots:2e241c',{shape:slim}),
  'n-colonel':P('m','man',2,'parted','white','shirt:e8e0d0:button jacket:7a2430 trousers:2a2e3a belt:d0b060 shoes:1a1816',{beard:true,brow:0xe4e0d8,shape:old}),
  'n-soon':P('f','woman',3,'buns','gray','shirt:a83a34 trousers:2e2c34 apron:e8dcc4 shoes:241e1c',{shape:{fat:.4,head:1.05},size:.92}),
+ 'n-marsh':P('m','man',2,'short','gray','shirt:3b4a5c:knit jacket:4a4436 trousers:2c2e33 boots:241d18',{beard:true,brow:0xa8a29a,shape:{sw:1.08,th:1.18},size:.93}),
  'n-bartok':P('m','man',1,'parted','gray','shirt:ece6da:button vest:5a4634:weave coattail:33302e trousers:33302e shoes:1c1816',{shape:{sw:.82,th:.76},size:1.03}),
  'n-quell':P('m','man',2,'parted','white','shirt:c8b890:knit jacket:4e5a44:weave scarf:d07a30 trousers:4a4438 boots:33281c',{beard:true,brow:0xe8e4dc,shape:{...old,sw:.8}}),
  'n-ninth2':P('m','man',5,'short','gray','shirt:8aa0c0:button jacket:3a4e70 trousers:2e3a50 belt:7a5a34 boots:221c18',{beard:true,shape:{fat:.45}}),

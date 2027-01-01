@@ -35,7 +35,7 @@ export const DOCK={
       win:{end:'court',lines:[['@','You cut the air, Rusk. That isn’t a bond matter. That’s thirty-one counts, with your name on every one.'],['rusk','There hasn’t been a court on Inari in two years.'],['@','Then you’d better hope it stays that way. Because I’ll wait.'],['','Rusk keys the lock open, and will not look at anyone.']],standing:{protectorate:1,dray:-2}},
       lose:{lines:[['rusk','What court? Last judge left on the last ship. Only one here who thinks they’re coming back is you.']]}},
     {id:'trade',need:'wen',text:'Ask what she would accept.',win:{set:['offer'],lines:[['rusk','Wen. She planned it. Give me Wen, and the rest were never here.'],['wen','Captain? If that opens the door, say yes.'],['neve','Don’t you dare.']]}},
-    {id:'give',need:'offer',text:'Give up Wen. Thirty go free.',win:{end:'give',lines:[['','Wen comes out first, hands open. She puts the baby in Juno’s arms and doesn’t say whose it is.'],['rusk','Thirty. I count well enough, and I count thirty.'],['neve','I’ll sail with you, Captain. I won’t forget it, though.']],standing:{dray:1,landfall:-2}}},
+    {id:'give',need:'offer',text:'Give up Wen. Thirty go free.',win:{end:'give',lines:[['','Wen comes out first, hands open. She puts the baby in Juno’s arms and doesn’t say whose it is.'],['rusk','Thirty. I count well enough, and I count thirty.'],['neve','Don’t talk to me. Just don’t, for a minute.']],standing:{dray:1,landfall:-2}}},
     {id:'draw',text:'Enough talk. Draw your weapons.',win:{end:'fight',lines:[['you','Juno. Get that door.'],['rusk','So that’s your answer. All right.']],standing:{dray:-2}}},
   ],
   endings:{
