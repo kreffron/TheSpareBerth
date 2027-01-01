@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Reference pictures</title>
+<style>html,body{margin:0;background:#e8e8e4}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module">
+// Clean reference pictures of two of the story's big exteriors, for turning into models. Our own designs, from what the script says:
+// the Perpetua "looks like a chandelier that's been let go of", and Secunda is a wheel with a city on the inside of the rim.
+import * as T from 'three';
+const q=new URLSearchParams(location.search),M=q.get('m')||'perpetua',V=q.get('v')||'hero',S=+q.get('s')||1024;
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(S,S);r.setPixelRatio(1);r.setClearColor(0xe8e8e4);r.outputColorSpace=T.SRGBColorSpace;document.body.append(r.domElement);
+const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x8a8f98,1.5));const d1=new T.DirectionalLight(0xffffff,1.9);d1.position.set(6,9,8);sc.add(d1);const d2=new T.DirectionalLight(0xdfe8ff,.8);d2.position.set(-8,-3,-6);sc.add(d2);
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.62,metalness:.08,side:T.DoubleSide,...o});
+const CREAM=mat(0xefe6d2),BRASS=mat(0xb98a3a,{metalness:.55,roughness:.38}),GLASS=mat(0xf6c96a,{emissive:0xd89a2a,emissiveIntensity:.35,roughness:.25}),DARK=mat(0x4a4f58),HULL=mat(0xd9dde0),BLUE=mat(0x5f7f9a),GREEN=mat(0x7fae6a),ROOF=mat(0xc9b79a);
+const G=new T.Group();sc.add(G);const add=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);G.add(o);return o};
+const lathe=(pts,m,seg=96)=>add(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),seg),m);
+let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+function perpetua(){
+  // the spine, the glass crown at the top, and the drive bell at the bottom
+  lathe([[0,-6.2],[.75,-6.2],[.62,-4.6],[.55,4.4],[.8,4.9],[0,4.9]],CREAM,48);
+  lathe([[0,7.5],[.5,7.2],[1.5,6.4],[2.2,5.3],[2.35,4.9],[0,4.9]],GLASS,72);lathe([[2.2,4.75],[2.55,4.75],[2.55,5.0],[2.2,5.0],[2.2,4.75]],BRASS,72);
+  lathe([[0,8.6],[.08,8.5],[.14,7.5],[.3,7.3],[0,7.3]],BRASS,24);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;const c=new T.QuadraticBezierCurve3(new T.Vector3(Math.cos(a)*2.3,4.95,Math.sin(a)*2.3),new T.Vector3(Math.cos(a)*1.9,6.6,Math.sin(a)*1.9),new T.Vector3(0,7.45,0));add(new T.TubeGeometry(c,16,.08,6),BRASS)}
+  lathe([[0,-6.2],[.55,-6.2],[.8,-6.6],[1.25,-7.5],[1.55,-8.3],[1.35,-8.3],[1.05,-7.5],[.5,-6.9],[0,-6.9]],BRASS,64);lathe([[0,-7.2],[.9,-7.9],[1.3,-8.25],[0,-8.25]],DARK,48);
+  // five galleries, widest at the top, each hung from the spine on curved arms, with lifeboats hanging under it like drops
+  const tiers=[[3.1,5.2,12,12],[1.2,4.3,10,10],[-.7,3.4,8,8],[-2.5,2.6,8,8],[-4.2,1.8,6,6]];
+  for(const[y,rad,arms,drops]of tiers){const h=.6,w=.55;
+    lathe([[rad-w,-h+y],[rad+w,-h+y],[rad+w+.08,y],[rad+w,h+y],[rad-w,h+y],[rad-w,-h+y]],CREAM);
+    lathe([[rad+w+.03,y+.08],[rad+w+.1,y+.25],[rad+w+.03,y+.42]],GLASS);lathe([[rad+w+.03,y-.42],[rad+w+.1,y-.25],[rad+w+.03,y-.08]],GLASS);
+    for(const s of[-1,1]){const t=add(new T.TorusGeometry(rad+w,.06,8,96),BRASS,0,y+s*h,0);t.rotation.x=Math.PI/2;const u=add(new T.TorusGeometry(rad-w,.05,8,96),BRASS,0,y+s*h,0);u.rotation.x=Math.PI/2}
+    for(let i=0;i<arms;i++){const a=i*2*Math.PI/arms+(y*.3),cx=Math.cos(a),cz=Math.sin(a);const c=new T.CubicBezierCurve3(new T.Vector3(cx*.58,y+1.35,cz*.58),new T.Vector3(cx*rad*.45,y+1.3,cz*rad*.45),new T.Vector3(cx*rad*.62,y-.75,cz*rad*.62),new T.Vector3(cx*(rad-w),y-.1,cz*(rad-w)));add(new T.TubeGeometry(c,28,.13,8),BRASS)}
+    lathe([[.56,y+1.1],[.86,y+1.2],[.86,y+1.5],[.56,y+1.6]],BRASS,32);
+    for(let i=0;i<drops;i++){const a=(i+.5)*2*Math.PI/drops,x=Math.cos(a)*rad,z=Math.sin(a)*rad;const b=add(new T.SphereGeometry(.27,16,12),CREAM,x,y-h-.62,z);b.scale.set(1,1.7,1);add(new T.CylinderGeometry(.06,.06,.3,6),BRASS,x,y-h-.12,z);add(new T.SphereGeometry(.1,8,8),BRASS,x,y-h-1.1,z)}}
+  return{r:9.2,c:0}}
+function secunda(){const RO=10;
+  // the rim: a broad band, with a wall down either side, and the city standing on the inside of it
+  lathe([[RO,-1.25],[RO+.55,-1.25],[RO+.7,-.6],[RO+.7,.6],[RO+.55,1.25],[RO,1.25],[RO,-1.25]],HULL,160);
+  for(const s of[-1,1])lathe([[RO-1.05,s*1.25],[RO+.1,s*1.25],[RO+.1,s*1.08],[RO-1.05,s*1.08],[RO-1.05,s*1.25]],HULL,160);
+  for(const s of[-1,1]){const t=add(new T.TorusGeometry(RO-1.05,.09,8,160),BLUE,0,s*1.17,0);t.rotation.x=Math.PI/2}
+  for(let i=0;i<24;i++){const a=i*Math.PI/12,o=add(new T.BoxGeometry(.3,2.2,.5),BLUE,Math.cos(a)*(RO+.62),0,Math.sin(a)*(RO+.62));o.rotation.y=-a}
+  const N=230;for(let i=0;i<N;i++){const a=(i+R()*.6)*2*Math.PI/N,park=R()<.16,h=park?.08:.3+R()*R()*1.1,w=park?.6+R()*.5:.26+R()*.26,l=.26+R()*.34,y=(R()*2-1)*.78;const o=add(new T.BoxGeometry(h,l,w),park?GREEN:R()<.5?CREAM:ROOF,Math.cos(a)*(RO-h/2),y,Math.sin(a)*(RO-h/2));o.rotation.y=-a}
+  // six spokes, and the hub, with its docking arms
+  for(let i=0;i<6;i++){const a=i*Math.PI/3,o=add(new T.CylinderGeometry(.3,.42,RO-2.0,16),HULL,Math.cos(a)*(RO/2+.2),0,Math.sin(a)*(RO/2+.2));o.rotation.z=Math.PI/2;o.rotation.y=-a;const k=add(new T.BoxGeometry(1.1,.9,.9),HULL,Math.cos(a)*(RO-1.2),0,Math.sin(a)*(RO-1.2));k.rotation.y=-a}
+  lathe([[0,-1.7],[1.0,-1.7],[1.5,-1.2],[1.5,1.2],[1.0,1.7],[0,1.7]],HULL,48);lathe([[1.52,-.5],[1.62,-.5],[1.62,.5],[1.52,.5]],BLUE,48);
+  lathe([[0,1.7],[.55,1.7],[.55,2.5],[.8,2.6],[.8,2.9],[0,2.9]],HULL,32);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6,o=add(new T.BoxGeometry(2.1,.22,.3),HULL,Math.cos(a)*1.75,2.75,Math.sin(a)*1.75);o.rotation.y=-a;const e=add(new T.BoxGeometry(.5,.34,.5),BLUE,Math.cos(a)*2.9,2.75,Math.sin(a)*2.9);e.rotation.y=-a}
+  lathe([[0,-1.7],[.7,-1.7],[.5,-2.6],[0,-2.6]],DARK,32);
+  return{r:11.0,c:0}}
+const B=(M==='secunda'?secunda:perpetua)();
+const cam=new T.PerspectiveCamera(22,1,.1,400),D=B.r/Math.tan(11*Math.PI/180)*1.12;
+const P={hero:M==='secunda'?[.42,.8,.46]:[.62,.26,.74],front:[0,0,1],side:[1,0,0],top:[0,1,.0001],back:[0,0,-1],low:[.6,-.45,.66]}[V]||[.6,.3,.7],n=Math.hypot(...P);
+cam.position.set(P[0]/n*D,P[1]/n*D+(B.c||0),P[2]/n*D);cam.lookAt(0,B.c||0,0);
+if(M==='perpetua'&&V==='fall'){G.rotation.z=.32;G.rotation.x=-.12;cam.position.set(.6*D,.18*D,.78*D);cam.lookAt(0,0,0)}
+r.render(sc,cam);window.done=true;
+</script>
