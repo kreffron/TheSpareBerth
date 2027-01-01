@@ -35,7 +35,7 @@ B.side('joke','The One About the Priest',['mo-bells'],[
   {f:'jo-d',at:['stair',18,4,'A family who\'ve only just got here'],run:async $=>tell($,`"Oh! Granny used to tell that," says the smallest. "The one with the goose. He says, 'Father, is that your bicycle?'"
     "And then what?"`)}]},
  {f:'jo-3',at:['stones',10,4,'Ada'],text:'Nobody knows the end. That\'s the end. Ada had been getting people to talk to one another for fourteen years.',run:async $=>{await tell($,`There's never been one. She'd made it up, and she'd gone round, bed to bed, for fourteen years…
-   osei2: Oh, you clever old thing.`,`moru: She is never telling me. I am sitting with her for nine nights, and I am asking her, every night. And she is winking.
+   osei2: Oh, you clever old thing.`,`moru: She is never telling me. I am sitting with her for seven nights, and I am asking her, every night. And she is winking.
    She's laughing so hard that a wren falls off the wall.`);$.set('jo-knows');$.like('moru',3);$.pay(60)}}]);
 // ---------- bed nineteen ----------
 B.side('nineteen2','Thirty Trees',['fu-ward','br-tune'],[
@@ -47,12 +47,15 @@ B.side('nineteen2','Thirty Trees',['fu-ward','br-tune'],[
  {f:'nn-2',at:['orchard',19,9,'Brother Fintan, in the middle of the maze'],who:[['fintan',18,9,1.4]],text:'Fintan goes and stands in the walled garden when he can\'t breathe. There\'s nobody buried there. He\'s planted thirty trees.',run:async $=>{await tell($,`fintan: There's one each. That's B-Barrow. That's Little Tom. He was six foot four. I come and tell them what's for d-dinner.
    There are thirty, and it's dead. It's been dead since it was planted. He has a cane on it, and a bit of string, and he's been watering it.
    fintan: That one's Osric. It's never t-taken. I don't know what I'm doing wrong.`)}},
- {f:'nn-3',at:['wards',20,8,'Two men, and a bed between them'],who:[['pyrrhus',20,7,0],['fintan',19,7,1.4]],text:$=>f($,'nn-told')?'Osric told him. Fintan sat on the floor for an hour, and then he went and dug up a tree.':'You told him about the tree. In the morning, bed twenty-two had the right name on the chart.',run:async $=>{await choose($,'Fintan\'s reading the chart. He\'s got a frown on.',{osric:['"Osric. Tell him about the tree."',`pyrrhus: What tree?
+ {f:'nn-3',at:['wards',20,8,'Two men, and a bed between them'],who:[['pyrrhus',20,7,0],['fintan',19,7,1.4]],text:$=>f($,'nn-told')?'Osric told him. Fintan sat on the floor for an hour. Then he read the rest of the chart, and he left the tree where it was.':'You told him about the tree. In the morning, bed twenty-two had the right name on the chart. It won\'t need it for long.',run:async $=>{await choose($,'Fintan\'s reading the chart. He\'s got a frown on.',{osric:['"Osric. Tell him about the tree."',`pyrrhus: What tree?
      You tell him what tree.
      Brother Fintan drops the spoon.`,{set:'nn-told',like:['moru',2]}],wait:['Leave them the space.',`You go and look out of the window. It's an interesting window. Behind you, somebody says, "You've got old, Doc."`,{set:'nn-told',like:['moru',3]}]});
    await tell($,`fintan: Twenty-nine.
    He hasn't noticed.
-   fintan: I'll have to give them all room. I'd got them too close together.`);$.find();$.pay(60)}}]);
+   fintan: I'll have to give them all room. I'd got them too close together.
+   pyrrhus: Leave it where it is, lad. I didn't come up the Stair to get better.
+   Brother Fintan looks at the chart again. He reads all of it, this time.
+   He leaves the tree where it is. He waters it on Thursdays. It's the only one that he does by hand.`);$.find();$.pay(60)}}]);
 // ---------- wreckers ----------
 B.side('wreck','The Other Light',['br-door','tu-stone'],[
  {f:'wr-1',at:['cells',26,8,'A light, where there oughtn\'t to be one'],who:[['cuddy',23,9,1.2]],text:'Somebody\'s been lighting a second lamp on the headland. Ships steer by it, and they find the rocks.',run:async $=>{await tell($,`cuddy: That's not ours. We don't light that side. That side's all teeth.
@@ -81,7 +84,7 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
    if(f($,'wr-side'))await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
    moru: I am too heavy to float. It is very useful.
    They come in along the rope, one at a time. She puts a hand on each head as it goes past. There are nine, and she doesn't let go of the rope until there are.
-   The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`:`Colm's boats are out before you're down the path. There are nine people in the water, and there are nine on the sand.
+   The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`:`Colm's boats are out before you're down the path. There are seven people in the water, and there are nine on the sand.
    The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.`);
    else{$.set('wr-lost');await tell($,crew($,'moru')?`Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
    They come in along the rope, one at a time.
@@ -123,16 +126,20 @@ B.side('book2','Ninety-One Years Overdue',['br-mother'],[
    It's stuck shut. It smells wonderful.`);await choose($,'There are nine hives in that orchard. There are four thousand trees on the island. There isn\'t anything else in the Hyades like it.',{pay:['"I think you\'ve paid it."',`He sits down on the bed. He opens and shuts his mouth.
      cuddy: Have I? D'you think? I never knew when to stop.`,{like:['moru',2]}],back:['"Come and tell her. I\'ll come with you."',`cuddy: Will you hold the book?
      You hold the book. He holds your sleeve, all the way down the hill.`,{set:'bk-went',like:['cass',2]}]})}},
- {f:'bk-3',at:['library',4,4,'The returns desk'],who:[['kit7',3,5,1.2],['cuddy',5,5,-1.4]],text:'Volume two\'s back on the shelf. It won\'t open. It doesn\'t matter: he\'s dictating it.',run:async $=>{await tell($,`kit7: But this is sticky.
+ {f:'bk-3',at:['library',4,4,'The returns desk'],who:[['kit7',3,5,1.2],['cuddy',5,5,-1.4]],text:'Volume two\'s back on the shelf. It won\'t open. He\'s dictating it. He\'s got as far as the end of chapter one.',run:async $=>{await tell($,`kit7: But this is sticky.
    cuddy: "Chapter one. A bee doesn't know she's in low gravity. Don't tell her."
-   He has his eyes shut. He knows every word.
+   He has his eyes shut. He knows every word of it.
+   cuddy: "Chapter two."
+   He opens his eyes.
+   cuddy: It was there this morning. It's a hundred and one years, you see. Some of it's got out.
+   The novice writes down chapter one again, underneath, in case.
    ledger: I have looked into the fine. It appears that there was a clerical error. The decimal point has got honey on it.`);$.like('ledger',2);$.perk('kits')}}]);
 // ---------- Anselm's holiday ----------
 B.side('hol','Brother Anselm\'s Day Off',['fu-kitchen'],[
- {f:'an-1',at:['refectory',5,6,'Sister Oonagh, with a plan'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],text:'Brother Anselm\'s been on his holidays for nine days, and he hasn\'t had one yet. Sister Oonagh wants him off the premises.',run:async $=>{await tell($,`oonagh: He'll have to go. He has the cat washed.
+ {f:'an-1',at:['refectory',5,6,'Sister Oonagh, with a plan'],who:[['oonagh',6,5,-.6],['holiday',2,5,1]],text:'Brother Anselm\'s been on his holidays for six days, and he hasn\'t had one yet. Sister Oonagh wants him off the premises.',run:async $=>{await tell($,`oonagh: He'll have to go. He has the cat washed.
    oonagh: He'll listen to you, you being a layman. Will you take him out, and sit him down in front of something that has no temperature? The one afternoon!
    holiday: I am hearing you. I am not tired! I am only leaning.`)}},
- {f:'an-2',at:['stair',15,15,'A jetty, two rods and a sandwich'],who:[['holiday',14,15,1.4]],text:'Brother Anselm sat still for an afternoon. It took him most of it to find out how.',run:async $=>{await tell($,`He looks at the water.
+ {f:'an-2',at:['stair',15,15,'A jetty, two rods and a sandwich'],who:[['holiday',14,15,1.4]],text:'Brother Anselm sat still for thirty-five minutes. Then a bell went. It is the record.',run:async $=>{await tell($,`He looks at the water.
    holiday: That man, he has no hat.
    you: You have to stop.
    holiday: Yes. Yes. I stop.
@@ -143,7 +150,10 @@ B.side('hol','Brother Anselm\'s Day Off',['fu-kitchen'],[
      holiday: Nobody. I looked round, one day, and everyone was so sad, and I was so big. I thought, well, it must be for something.
      holiday: He does not mind, I think. If I fish. He was fond of fishermen.`,{like:['caldis',1]}],nothing:['Say nothing. Pass him the sandwich.',`He eats it. After a while, he starts to hum. After a while, he stops.
      He doesn't wipe it off. It goes into his beard.`,{like:['moru',2]}]});
-   await tell($,`You get one bite, and it's a boot, and he knows exactly whose.`);$.pay(40);$.perk('rests')}}]);
+   await tell($,`You get one bite, and it's a boot, and he knows exactly whose.
+   Then a bell goes, up at the top. It's only the one for soup.
+   He's on the Stair before his float's settled. He has taken the boot with him.
+   Sister Oonagh says that it was thirty-five minutes, and that it is the record.`);$.pay(40);$.perk('rests')}}]);
 // ---------- names in the wind ----------
 B.side('bellsq','Two Hundred and Eleven',['mo-shut','br-under'],[
  {f:'th-1',at:['stones',21,9,'A stone with no name on it'],text:'There are thirty-four stones at Brendan\'s Rest without a name. Moru\'s sat with all of them. She\'d like to know what to call them.',run:async $=>{await tell($,`moru: This one is saying, "Tell Danny." He is not telling me who is Danny. This one is only singing. I am sewing them on, and I am saying, "You are here." But I am not knowing who I am saying it to.

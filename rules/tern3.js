@@ -79,7 +79,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   if(f($,'rs-left')||f($,'ilse-true')){await tell($,`ilse: I'd go with him, Aksel.
      She has the rifle now. She isn't pointing it at you.
      ilse: I've made a list. We're on it.
-     It would have been a quiet sort of ending. But there are nine people outside who've heard every word, and they haven't got lists.`);$.set('ilse-turned')}
+     It would have been a quiet sort of ending. But there are a dozen people outside who've heard every word, and they haven't got lists.`);$.set('ilse-turned')}
   await battle($,[['rogue',14,10,'Landfall Captain Voll'],['trooper',9,11,'Landfall Rifle 1'],['trooper',19,11,'Landfall Rifle 2'],['burner',12,8,'Landfall Welder'],['mender',16,8,'Landfall Medic'],...(f($,'ilse-turned')||f($,'rs-hat')?[]:[['spotter',21,4,'Landfall Lookout'],['raider',6,8,'Landfall Hauler']])],{scale:f($,'ilse-turned')?.82:.95,goal:{type:"leader",text:"Put Voll down, and the rest will start thinking about their mothers."}},`Somebody's put a cushion under your head. It's Cass. He's holding a table leg, and he's in the doorway, and nobody's got past him yet.`);
   await tell($,`Rask hasn't moved.
    rask: You'll feed them. And they'll say thank you. And it'll all go on.
@@ -229,7 +229,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     cass: I've left the tapes running, sir. And Lotte's coming up on Sundays, and Birk's doing the log. He can't spell.
     cass: I hung the coat back up. It isn't empty. It's covered.`,
     `cass: There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
-    cass: She asked if you'd been by. And when they'd gone, there were nine days' rations under the plates. She'd thought nobody saw.
+    cass: She asked if you'd been by. And when they'd gone, there was a week's rations under the plates. She'd thought nobody saw.
     caldis!: She'll have gone without, you know. They always do, that sort.`,
     f($,'co-wept','co-neve')?`Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.`:`Neve's in the doorway. She goes away again, before he's looked up.`);
   const{finish}=await import('./chart.js');await finish($,'tn',summary($),{title:'Tern',text:Count(parts($.S))+' parts of the letter. Six hundred and eleven people have had their supper.'})}});

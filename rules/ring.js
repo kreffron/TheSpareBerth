@@ -4,16 +4,16 @@ import {must} from './perpetua.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const S3=new World('ring',$=>f($,'ac'));
-S3.cast({maren:['Maren Achterberg, Resident','maren'],wilf:['Wilf, who is Control','wilf'],pruett:['Mrs. Pruett, of Customs','pruett'],slade:['Secretary Slade','slade'],guardr:['An order guard','trooper'],queue:['A man who\'s been in this queue for three days','n-queue'],queue2:['A woman with a cello','walk2'],kidr:['A girl on a pony','redg'],kidr2:['A boy with a clipboard','redb'],voll:['Captain Voll of Landfall','landboss'],drayman:['Overseer Rusk','rusk'],speaker:['The Speaker, who has lost her bell','quist'],pup1:['A boy with a kite','bootboy'],pup2:['A girl up a tree','lindy'],pup3:['A boy who bites','redb'],pup4:['A girl with a frog','redg'],earth:['The second page',null],crowdr:['Everybody',null],halb:['Captain Halloran','halloran'],flora:['Flora Bly, a pilot','walk4']});
+S3.cast({maren:['Maren Achterberg, Resident','maren'],wilf:['Wilf, who is Control','wilf'],pruett:['Mrs. Pruett, of Customs','pruett'],slade:['Secretary Slade','slade'],guardr:['An order guard','trooper'],queue:['A man who\'s been in this queue for three days','n-queue'],queue2:['A woman with a cello','walk2'],kidr:['A girl on a pony','redg'],kidr2:['A boy with a clipboard','redb'],voll:['Captain Voll of Landfall','landboss'],drayman:['Overseer Maddox','rusk'],speaker:['The Speaker, who has lost her bell','quist'],pup1:['A boy with a kite','bootboy'],pup2:['A girl up a tree','lindy'],pup3:['A boy who bites','redb'],pup4:['A girl with a frog','redg'],earth:['The second page',null],crowdr:['Everybody',null],halb:['Captain Halloran','halloran'],flora:['Flora Bly, a pilot','walk4']});
 const D=(...a)=>S3.door(...a);
 D('ship','arrivals',20,2,'Out onto Secunda',[2,8],'a3-call');D('arrivals','ship',0,8,'Your ship',[20,2]);
-D('arrivals','long',29,7,'The Long Mile',[1,7],'a3-land',$=>tell($,`The queue for the slot goes round twice.`));D('long','arrivals',0,7,'Arrivals',[28,7]);
-D('long','spine',6,14,'A hatch marked STAFF',[1,6],'a3-crack',$=>tell($,`It says STAFF. It says it in quite a firm sort of way.`));D('spine','long',0,6,'Back to the Mile',[6,13]);
+D('arrivals','long',29,7,'The Long Parade',[1,7],'a3-land',$=>tell($,`The queue for the slot goes round twice.`));D('long','arrivals',0,7,'Arrivals',[28,7]);
+D('long','spine',6,14,'A hatch marked STAFF',[1,6],'a3-crack',$=>tell($,`It says STAFF. It says it in quite a firm sort of way.`));D('spine','long',0,6,'Back to the Parade',[6,13]);
 D('spine','meadow',33,6,'Daylight',[1,8],'a3-d3',$=>tell($,`A bulkhead's come down across the way.`));D('meadow','spine',0,8,'Down into the spine',[32,6]);
 D('meadow','lanes',31,8,'The Lane Hall',[1,8],'a3-school',$=>tell($,`The gate's locked. "PUPILS ARE REMINDED THAT THERE IS NOTHING OUT HERE."`));D('lanes','meadow',0,8,'The Meadow',[30,8]);
 D('lanes','residence',25,7,'The Residency',[1,7],'a3-lanes',$=>tell($,`There's eleven weeks of milk on it.`));D('residence','lanes',0,7,'The Lane Hall',[24,7]);
 D('lanes','chamber',13,15,'The Assembly',[2,9],'a3-page');D('chamber','lanes',1,9,'The Lane Hall',[13,14]);
-D('long','chamber',28,0,'The Assembly, by the front steps',[14,14],'a3-page');D('chamber','long',14,15,'The Long Mile',[28,1],'a3-page');
+D('long','chamber',28,0,'The Assembly, by the front steps',[14,14],'a3-page');D('chamber','long',14,15,'The Long Parade',[28,1],'a3-page');
 
 // ---------- one: the harbor ----------
 S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine days out from Brendan\'s Rest. That\'s Secunda, ahead. Call them up.',run:async $=>{await $.floor();
@@ -81,7 +81,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
     side:['"Whose side are you on, Brother?"',`anselm: Hm! The side with the tap.
      anselm: There are Dray men in this queue, and there are Landfall. They have the same cough. If one of them were to take the bowl from another, then I should have something to say about it, and I should say it quite loudly. But I should still fill it up.`,{like:['moru',1]}]});$.rest(true)}},
 // ---------- three: Thursday ----------
-{f:'a3-mile',at:['long',14,7,'It\'s Thursday. There\'s a riot.'],who:[['guardr',17,6,-1.5],['queue',12,8,1.5],['queue2',12,6,1.5]],goal:'Go up the Long Mile. It\'s Thursday, so there\'s a riot.',run:async $=>{
+{f:'a3-mile',at:['long',14,7,'It\'s Thursday. There\'s a riot.'],who:[['guardr',17,6,-1.5],['queue',12,8,1.5],['queue2',12,6,1.5]],goal:'Go up the Long Parade. It\'s Thursday, so there\'s a riot.',run:async $=>{
   await tell($,`It's the longest street in the Hyades. It goes up in front of you, and keeps on going up, until it's over your head. The shops are shut, all the way along.
    Two thousand people are on one side of it, and thirty guards are on the other. They've all got the same gray look, round the mouth.
    slade: *This is Secretary Slade, for the Resident. The assembly is unlawful. The ration is sufficient. Please disperse, and breathe normally.*
@@ -123,7 +123,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
       right:['"You aren\'t wrong about the forms."',`voll: Then stand with us.
        voll: I had a daughter on Corrigan Station.`,{set:'vo-heard',like:['neve',2]}]})}},
   {f:'po-dray',at:['long',20,12,'The Company, buying lunch'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: Captain. Abara. Don't stand about, it looks like a queue.
-     It's Overseer Rusk. She's bought the last twelve sandwiches on Secunda, and she's got them all in front of her, and she hasn't started one.
+     It's Overseer Maddox. She's bought the last twelve sandwiches on Secunda, and she's got them all in front of her, and she hasn't started one.
      juno?: You've gone up in the world.
      drayman: There wasn't anybody else in it. Head office shut its doors, and there were nine worlds of us with no wages, and I'd got the only key to the safe. So I'm the Company. I'd have sooner had a cold.
      drayman: I'll tell you what I've found out. Somebody's got to pay for the air. Governments don't, anymore. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It'd work by Monday.
@@ -158,10 +158,10 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
        una: Nobody can speak twice. That's the secret. You'd be amazed how much shorter it is.`,{like:['tomas',2]}],
       afraid:['"There are five fleets out there."',`una: I saw. They're big.
        una: I've a lamp in my bag. I'll put it in the window.`,{set:'un-lamp',like:['cass',2]}]})}}],
-  meet:['long',22,7,`The floor jumps. Every window on the Long Mile rattles, one after another, all the way up and over your head and down the other side. You start to run.`],
+  meet:['long',22,7,`The floor jumps. Every window on the Long Parade rattles, one after another, all the way up and over your head and down the other side. You start to run.`],
   run:async $=>{$.pay(80)}},
 // ---------- five: the ring ----------
-{f:'a3-crack',at:['long',22,7,'A line, going across the street'],who:[['queue',20,6,1.5],['slade',27,6,-1.5]],goal:'Something\'s happening to the Long Mile. Go and look.',run:async $=>{
+{f:'a3-crack',at:['long',22,7,'A line, going across the street'],who:[['queue',20,6,1.5],['slade',27,6,-1.5]],goal:'Something\'s happening to the Long Parade. Go and look.',run:async $=>{
   await tell($,`A crack. Only a line, about as wide as your finger, going across the road.
    tomas: Everybody off it.
    On the other side there's a man in a good gray suit, with a tidy beard, four of the masked, and a hand on a lever.

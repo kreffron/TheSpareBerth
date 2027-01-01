@@ -18,26 +18,32 @@ T.side('light','The Left Half and the Right Half','tn-meet1',[
    await choose($,'There\'s a chessboard on the windowsill. It\'s exactly on the line. There\'s nine years of dust on it, except for one square.',{cough:['"He\'s coughing. He says that your chimney wants doing."',`fitz: He's one to talk.
      He goes in, and you can hear him moving things about. He comes out with a jar. "That's not for him," he says. "That's just a jar that I've got too much of."`,{set:'li-jar'}],
      move:['Look at the board. Who\'s winning?','',{skill:'lore',dc:19,win:`It's a draw. It's been a draw for nine years. If anybody'd made one more move, they'd have both seen it.`,lose:`It's chess. There's a horse.`,won:'li-draw'}]})}},
- {f:'li-3',at:['farlight',12,5,'The lamp\'s gone out'],who:[['fitz',13,5,-1.5],['donal',11,5,1.5]],text:'The light went out, and there was a boat. They had to talk, to mend it. Neither of them has stopped since.',run:async $=>{await tell($,`It's just gone, all at once. And out past the point there's a little yellow light, going up and down, and it's coming in much too fast.
+ {f:'li-3',at:['farlight',12,5,'The lamp\'s gone out'],who:[['fitz',13,5,-1.5],['donal',11,5,1.5]],text:$=>f($,'li-same')?'The light went out, and there was a boat. They mended it between them. They were back on their own sides by the morning, and somebody had repainted the line.':'The light went out, and there was a boat. They had to talk, to mend it. Neither of them has stopped since.',run:async $=>{await tell($,`It's just gone, all at once. And out past the point there's a little yellow light, going up and down, and it's coming in much too fast.
    donal: That's the *Marie*. That's Lotte's uncle. She'll be on the Teeth in ten minutes.
    fitz: It's the lens. It's the left half. It's always the left half!
    They've both said it to you.`);
-   await choose($,'It takes two people to turn the lens. There\'s a handle on the left, and there\'s a handle on the right.',{both:['Stand on the line. "Say it to him."',`He shuts the drawer with his knee. It's quite a small noise.
+  const a=await choose($,'It takes two people to turn the lens. There\'s a handle on the left, and there\'s a handle on the right.',{both:['Stand on the line. "Say it to him."',`He shuts the drawer with his knee. It's quite a small noise.
      donal: …On three?
      fitz: You always go on two.
      donal: I go on two because you're slow!
      And it's turning.`,{set:'li-talk'}],
-     draw:['"It was a draw."',`fitz: It never was.
+    draw:['"It was a draw."',`fitz: It never was.
      donal: Let me see that.
      They look for six seconds, which is a long time, with a boat.
      donal: Well, I'll be blowed. Get your end, you old fool!
      fitz: *You* get *your* end!`,{if:f($,'li-draw'),set:'li-talk'}],
-     self:['Take the left handle yourself.',`Donal stands there with his hands held out in front of him.
+    self:['Take the left handle yourself.',`Donal stands there with his hands held out in front of him.
      donal: I'd have done it. I was going to do it.
      fitz: He was, you know.`]});
-   await tell($,`Somebody on the deck takes off a hat.
-    donal: You've got thin.
-    fitz: You've got deaf.`);$.pay(80);$.like('cass',1)}}]);
+  if(a.id==='draw')await tell($,`Somebody on the deck takes off a hat.
+   donal: You've got thin.
+   fitz: You've got deaf.`);
+  else{$.set('li-same');await tell($,`Somebody on the deck takes off a hat. The two of them stand there, out of breath, on the same side of the line.
+   fitz: You took your hand off it.
+   donal: I never did.
+   fitz: Bishop to queen four. You took your hand off it, and you put it back on. I was *there*.
+   donal: Get out of my half.
+   In the morning somebody's repainted the line. It's in two colors now, and they don't quite meet in the middle.`)}$.pay(80);$.like('cass',1)}}]);
 T.talk('farlight','donal',11,5,.6,'Donal','li-3',chat('tdon',`donal: He moved his rook. In nine years, that's the best he could come up with.`,`donal: We've painted over the line. You can still see it. We've agreed that you can't.`)).talk('farlight','fitz',13,5,-.6,'Fitz','li-3',chat('tfit',`fitz: Did you know he sings? He's been doing it the whole time. I thought it was the wind.`));
 // ---------- the lemon ----------
 
@@ -83,16 +89,20 @@ T.side('hooks','Eleven Hooks',['tn-houses','cass-in'],[
   {f:'hk-c',at:['kettle',21,12,'A drum of lamp oil, addressed to Post Eleven'],run:async $=>tell($,`There's one every month. "To the lad upstairs. Keep it lit. We can see it from the yard. L."
     cass: That's Sergeant Lund's writing.
     cass: She *left*. She was the first one who left.`)}]},
- {f:'hk-3',at:['kettle',17,11,'A woman, filling a drum'],who:[['lund2',18,11,-1.2]],text:'Sergeant Lund left first because she knew that if she stayed, she\'d have to order him to go. She\'s sent the oil every month. She\'d like her hook back.'.replace(/'/g,'’'),run:async $=>{await tell($,`She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she stands up.
+ {f:'hk-3',at:['kettle',17,11,'A woman, filling a drum'],who:[['lund2',18,11,-1.2]],text:$=>f($,'hk-down')?'Sergeant Lund ordered Cass down from Post Eleven. You told him that she was right. He went back up by dark. There hasn’t been a drum of oil since.':'Sergeant Lund ordered Cass down from Post Eleven. He said that he couldn’t. There hasn’t been a drum of oil since.',run:async $=>{await tell($,`She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she doesn't stand up.
    lund2: Patrolman. You've got flour on your ear.
    cass!: Yes, Sergeant.
-   lund2: I went because I'd have had to order you down. And you'd have come. And it'd have gone out. I thought, if I'm not there, then he can't be told.
-   lund2: It was a rotten thing to do. I've looked up at that light every single night, and I've thought, "Good lad." And I've thought, "You cow."`);
-   await choose($,'Cass hasn\'t said anything. He\'s looking at the drum. There are twenty-four empty ones behind it.',{hook:['"He\'s kept your hook, Sergeant."',`lund2: He never has.
-     cass!: I dust it on Sundays.
-     lund2: What time d'you want me?`,{set:'hk-back',like:['cass',2]}],
-     cass:['Say nothing. It\'s his.',`cass!: The left-hand clamp's gone, Sergeant. I wrote to you about it. I didn't know where to send it.
-     lund2: I've got one here. I've had it since the spring. I didn't know how to…`,{set:'hk-back',like:['cass',3]}]});$.find()}}]);
+   lund2: I went because I'd have had to order you down, and I hadn't the heart. I've sent the oil since, because I hadn't the heart for that, either.
+   lund2: Well, I've found it. There's nothing up there to watch, lad. There never was. Put it out, and come down. That's an order.
+   cass!: I can't, Sergeant.
+   lund2: Then I'm done filling drums.`);
+  await choose($,'Cass has his cap in both hands. There are twenty-four empty drums behind her, and a full one that she\'s just put the lid on.',{stay:['"He isn\'t coming down."',`lund2: No. I didn't think that he would. I'd have been the same, at his age. That's how I know that it's wrong.
+     She rolls the full drum back into the shed, and she shuts the door on it.
+     cass!: Thank you, sir.
+     He doesn't sound as though he means it.`,{set:'hk-stay',like:['cass',2]}],
+    down:['"She\'s right, Cass."',`cass!: Sir.
+     He looks at you the way that he looked at the board, the first day, when it all lit up.
+     He's back up the ladder by dark. You can see the lamp from the yard. It's turned down as low as it'll go.`,{set:['hk-stay','hk-down'],lean:'h1',like:['cass',-3]}]});$.find()}}]);
 // ---------- batch forty ----------
 T.side('batch2','Number Twenty-Two',['tn-strand'],[
  {f:'ba-1',at:['mile',6,6,'Bare footprints, in the snow'],wait:'tn-kettle',text:'Somebody\'s walking about on Tern with no shoes on.'.replace(/'/g,'’'),run:async $=>{await tell($,`They're bare feet. They go off across the ice in a straight line, quite slowly.
@@ -149,12 +159,21 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
      cake:['"Come and have some supper."',`bond: I can't. I've got a paper on the table.
      But he comes. It's Ragna who gives him the good plate. She knows just who he is.
      ragna: He's nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},
- {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:'Three hundred and eighteen debts went up in a barrel, and the bond clerk plays the piano at the Keel on Saturdays. He hasn\'t paid for it either.'.replace(/'/g,'’'),run:async $=>{await tell($,`Everybody's brought something to toast.
-   bond: Sorley, H. One stove. One boat. I don't know what this is. It just says "hope".
+ {f:'pa-2',if:$=>f($,'pa-burn')||f($,'pa-cake'),at:['strand',21,15,'A barrel, burning nicely'],who:[['bond',20,15,1.4],['ragna',22,15,-1.4]],text:$=>f($,'pa-burn')?'Three hundred and eighteen debts went up in a barrel. They were copies. Dray sent a new clerk, with ten drawers: the tenth was the bill for writing them all out again.':'The bond clerk had his supper. Then he served all three hundred and eighteen papers, and said that he was sorry at every door. He went home on the Saturday boat.',run:async $=>{if(f($,'pa-burn')){await tell($,`Everybody's brought something to toast.
+   bond: Sorley, H. One stove. One boat. I don't know what this one is. It just says "hope".
    ragna: That's my middle name, you daft lad. Put it in.
    juno: Can I do one?
-   She watches it all the way up. It’s a good while before she says anything.
-   juno: Eleven thousand, I started with. I was a baby.`);$.like('juno',2);$.stand('dray',-1);$.pay(90)}}]);
+   She watches it all the way up.
+   juno: Eleven thousand, I started with. I was a baby.`,`It's two weeks before there's another boat. There's a new clerk on it, in a better coat, with ten drawers.
+   He's quite pleasant about it. The ones on the fire were the Strand copies. The office keeps the others.
+   The tenth drawer's new. It's four marks a household, for having them all written out again. The old clerk's name is on the first sheet in it.
+   juno: Copies. 'Course there were copies. I knew that when I was six.`);$.like('juno',-1);$.stand('dray',-1)}
+  else{await tell($,`He has his supper. He has seconds. Ragna does up his top button for him.
+   Then he gets up, and he thanks her, and he serves her with hers.
+   bond: I'm so sorry. It's got to be by Friday. It's only that it's got to be.
+   ragna: I know, love. Mind the step.
+   He does all three hundred and eighteen, and he says that he's sorry at every door. By the end, people are opening them before he's knocked, to save him the walk.
+   He goes home on the Saturday boat. Nobody waves, and nobody doesn't.`);$.like('cass',1)}$.pay(40)}}]);
 // ---------- names ----------
 T.side('seven','Seven Places Laid',['tn-hulk'],[
  {f:'se7-1',at:['hulk',22,11,'Seven tags, on seven hooks'],text:'The seven who brought the grain ought to be somewhere that somebody can visit.',run:async $=>{await tell($,`AMARI, J. BOYLE. CHEN, L. CHEN, R. FOX. IDRISSI. VANE, T.

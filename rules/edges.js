@@ -5,7 +5,7 @@ export const EDGE={
  "baggage|Masked Corporal":[2,-2],
  "baggage|Porter, paid in jam":[-1,1.5],
  "bay|Commander Sable":[5,2],
- "bay|Overseer Rusk":[9.5,3],
+ "bay|Overseer Maddox":[9.5,3],
  "casino|A Guest With a Knife":[-1,-1],
  "causeway|Captain Merrily Hogg":[5.5,2],
  "causeway|Cordon Cleanser":[11,10],

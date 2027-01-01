@@ -269,7 +269,7 @@ C.side('six6','There Were Six of Us',['ci-winnie'],[
   {f:'sx-b',at:['pier',5,8,'A lady, feeding a seagull her own sandwich'],who:[['bern',4,8,1.4]],run:async $=>{await tell($,`bern: The letter? The one with "Look to your own defense"? I said, there's an S. Win said, there's a C. We didn't speak for a month.
      bern: They answered?
      bern: We only did it 'cause it was raining. We couldn't go out.`);$.like('ledger',2)}}]},
- {f:'sx-3',at:['union',22,7,'Four old ladies, and an empty chair'],wait:$=>f($,'ci-last'),who:[['winnie',22,6,0],['bern',20,7,1.4],['sub',24,7,-1.4],['whit',26,8,-1.5]],text:'They\'ve started another one. "To the people of the Hyades. Well, hello."',run:async $=>{if(f($,'wh-lost')){await tell($,`Captain Gage has brought her. She's standing a little way off, with her hands in front of her.
+ {f:'sx-3',at:['union',22,7,'Four old ladies, and an empty chair'],wait:$=>f($,'ci-last'),who:[['winnie',22,6,0],['bern',20,7,1.4],['sub',24,7,-1.4],['whit',26,8,-1.5]],text:'They\'ve started another one. "To the people of the Hyades. Well, hello." Honor did the numbers standing up, and she didn\'t stay.',run:async $=>{if(f($,'wh-lost')){await tell($,`Captain Gage has brought her. She's standing a little way off, with her hands in front of her.
    whit: I haven't changed my mind, Win.
    winnie: No, dear. You're late.
    She hasn't looked round.
@@ -284,8 +284,11 @@ C.side('six6','There Were Six of Us',['ci-winnie'],[
    winnie: We're doing the second paragraph.
    whit: Win, I took the engines. I nearly —
    winnie: Yes. You did. That was wrong, and we're going to talk about it for a long time. Sit down, Honor. Bernice can't add.
-   There's one chair. It was Gladys's. Nobody says anything about it. Somebody just turns it round, so that it's facing her.`);await tell($,`*Clack. Clack. Clack.*
-   whit: "Thank you for yours of the fourteenth."`);$.pay(80);$.find()}}]);
+   There's one chair. It was Gladys's. Nobody says anything about it. Somebody just turns it round, so that it's facing her.
+   whit: No. I'll stand, Win. I can add from here.`);await tell($,`*Clack. Clack. Clack.*
+   whit: "Thank you for yours of the fourteenth."
+   She does it standing, in her coat. At the end of an hour she puts the cover on the machine, and she goes.
+   Nobody moves the chair back.`);$.pay(80);$.find()}}]);
 C.talk('loop','dish',5,11,1.5,'Big Lou and Lou, sharing a slice','dg-peace',chat('xlou',`dish: It's half and half. It's got one wall.`,`dish: Ma would've hated it. It's delicious.`));
 C.talk('union','ump',25,9,-1.5,'The umpire. "Batter up?"','cb-2',async $=>{const a=await choose($,'She\'s got a broom handle, and a lot of opinions.',{bat:['"Batter up."',''],no:['"Not just now."',`ump: Your loss. Literally.`]});if(a.id==='bat'){const r=$.ui.play3?await $.ui.play3('sock'):{runs:2};if(r)await tell($,r.runs>5?`ump: That's a record. I'm writing it on the wall.`:`ump: I've seen worse. I've seen Moru.`)}});
 C.talk('river','ketch',18,3,.4,'A man in a long coat',['do-1','!do-3'],chat('xket',`ketch: You want ketchup? I got ketchup. I got mayo.`,`ketch: Everybody says they don't. They come and see me at night.`));

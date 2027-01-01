@@ -8,9 +8,9 @@ const at=(w,k,o)=>{const c=find(w,k);if(!c)throw new Error('No chapter '+k);cons
 const say=($,...t)=>{const l=t.filter(Boolean);return l.length?tell($,...l):null};
 
 // ---------- the empty bunk ----------
-// One bunk. Every world has a person on the dock who'd like it, and it's the same bunk each time.
-B.cast({masky:['Private Ysolde, without her mask','masked'],hanab:['Hana, eight months gone','hanab'],aksel:['Einar, seventeen','jonas']});
-const WHO={su:'Ysolde',ha:'Hana',ak:'Einar'},berth=$=>['su','ha','ak'].find(k=>f($,'bt-'+k));
+// The spare berth. Every world has a person on the dock who'd like it. There's one bed in it, and three rooms by the desk that used to be cells: nobody's turned away for want of room.
+B.cast({masky:['Private Ysolde, without her mask','masked'],hanab:['Noor, eight months gone','hanab'],aksel:['Einar, seventeen','jonas']});
+const WHO={su:'Ysolde',ha:'Noor',ak:'Einar'},berth=$=>['su','ha','ak'].find(k=>f($,'bt-'+k));
 const full=($,k)=>{const b=berth($);return b&&b!==k?b:null};
 export async function askPp($){
   await tell($,`She's sitting on your ramp with her boots off. You've seen the boots before. They were on the other side of a window.
@@ -18,20 +18,23 @@ export async function askPp($){
    masky: They've counted heads, and I'm down as lost. I'd like to stay lost. I heard that you'd got a spare berth.
    neve!: She climbed up the outside of a ship to blow it up.
    masky: Yes. I was quite good at it.`);
-  await choose($,'There\'s one bunk. You\'d been keeping it made up, for Frankie.',{take:['"Second on the left. There\'s a blanket."',`She looks at the letter pinned over it. She sleeps on top of the covers, so as not to spoil them.
+  await choose($,'There\'s the spare berth. You\'d been keeping it made up, for Frankie.',{take:['"Down the stairs, past the galley. There\'s a blanket."',`She looks at the letter pinned over it. She sleeps on top of the covers, so as not to spoil them.
      neve!: I'm putting a string across my door.`,{set:['bt-su','bt-1'],lean:'m1',like:['tomas',2]}],
     no:['"No. I\'m sorry. It\'s promised."',`masky: That's all right. It's only that you didn't look as if you'd hit me on purpose.
-     She puts her boots back on, and does them up slowly. You take off with an empty bunk.`,{set:'bt-su-no',lean:'d1',like:['neve',2]}],
+     She puts her boots back on, and does them up slowly. You take off with an empty berth.`,{set:'bt-su-no',lean:'d1',like:['neve',2]}],
     turn:['"Halloran\'s got nine guards who\'d like a word."',`They come for her at the top of the ramp. She holds out both her hands before they've asked.
      juno!: She'd *got* out. That's the hard bit.`,{set:'bt-su-told',lean:'s1',like:['juno',-2]}]})}
 export async function askOm($){const b=full($,'ha');
   await tell($,`Farid walks you to the ramp. He's carrying somebody else's bag.
    hanab: It's turned the wrong way round. Nan Orla's had her hand on it, and she went quiet, and I've never known her go quiet.
    farid: There's no doctor under this rock. There's a hospital on the pilgrim road, at the end of your list. I'm asking. I'll not ask twice.`,
-   b&&`Ysolde's already got her boots on. She's standing by the bunk with the blanket folded.
-   masky: I can sleep in the hold. I've slept on the *outside* of one.`);
-  await choose($,b?'One bunk, and two people being polite about it.':'It\'s Frankie\'s bunk. It\'s been empty for seven years.',{take:[b?'"Hana has the bunk. You have the hold."':'"Mind the step."',`${b?`It's four degrees, in the hold. Tomas finds Ysolde his other coat.
-     `:''}Hana lies on her side with her face to the wall. Ledger reads to the wall, through the wall, in case it helps.
+   b&&`Ysolde's already got the blanket folded. She's standing in the door of the spare berth with her boots in her hand.
+   masky: She'll want the bed. There are three rooms by the desk. I'll have one of those.
+   hanab: They were cells. I'm not having anybody in a cell on my account.
+   neve!: They haven't got doors. I saw to it.
+   masky: That's why I don't mind.`);
+  await choose($,b?'One bed, three rooms that used to be cells, and two people being polite about it.':'It\'s Frankie\'s bed. It\'s been empty for seven years.',{take:[b?'"Noor has the berth. Ysolde, pick a room. Any room."':'"Mind the step."',`${b?`She picks the middle one. By morning somebody's hung a curtain across it, and nobody will say who.
+     `:''}Noor lies on her side with her face to the wall. Ledger reads to the wall, through the wall, in case it helps.
      Nothing else that week is as frightening as being told that a foot's moved.`,{set:['bt-ha','bt-1'],lean:'h2',like:['juno',2]}],
     no:['"We\'re going somewhere people get shot at. She\'s safer here."',`farid: You might be right.
      He doesn't say anything else. He picks up the bag. It's easy to be right, going *up* a ramp.`,{set:'bt-ha-no',lean:'w1',like:['juno',-1]}],
@@ -44,9 +47,11 @@ export async function askTn($){const b=full($,'ak');
   await tell($,`The boy who shot Birk is sitting on your ramp, in the snow. He hasn't got a hat.
    aksel: He gave me his soup. He'd got his arm in a sling, and I'd put it there, and he gave me his *soup*.
    aksel: I can't stop here. They're all so nice. Have you got anywhere that I could be, where they don't know?`,
-   b&&`cass!: We've only the one bunk, sir. ${WHO[b]}'s in it.`);
-  await choose($,'Up the hill there\'s a lamp in Birk\'s window. It\'s been there since yesterday.',{take:[b?'"You can have mine."':'"Get in, before you freeze."',b?`You sleep in the pilot's chair for nine days. By the third you've stopped being able to turn your head to the left.
-     Nobody shot at you, so nobody's sorry for you.`:`He doesn't sleep. He scrubs the galley. He scrubs it until it's a different color.`,{set:['bt-ak','bt-1'],lean:'m2',like:['cass',2]}],
+   b&&`cass!: The berth's taken, sir. ${WHO[b]}'s in it. There's the rooms by the commander's desk.`);
+  await choose($,'Up the hill there\'s a lamp in Birk\'s window. It\'s been there since yesterday.',{take:[b?'"There\'s a room by the desk. It hasn\'t got a door."':'"Get in, before you freeze."',b?`He stands and looks at where the door isn't.
+     aksel: Was it a cell?
+     "It was. It's a room now."
+     He doesn't sleep. He scrubs the galley. He scrubs it until it's a different color.`:`He doesn't sleep. He scrubs the galley. He scrubs it until it's a different color.`,{set:['bt-ak','bt-1'],lean:'m2',like:['cass',2]}],
     back:['"See that lamp? Who do you think that\'s for?"',`He looks at it for so long that the snow settles on him.
      aksel: What do I say?
      cass!: You say you've got too much of something. Anything. It doesn't matter what.
@@ -144,18 +149,18 @@ after(B,'br-call',{f:'br-knife',id:'tomas-hurt',at:['ship',9,7,'Tomas, sitting d
 // Who knew what, once you've arrived
 at(B,'br-land',{first:$=>say($,
  f($,'tk-day')?`There's no sign of her. She said a day, and it's been a day and a half.`:`ledger: There is a ship behind the second moon, with its lamps off. It has been there since we came out of the lane. She is letting us find it for her.`,
- f($,'bt-ha')&&`Hana goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
+ f($,'bt-ha')&&`Noor goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
    It's a girl. You can hear how furious she is from the boat.`,
  f($,'bt-su')&&`Ysolde stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
  f($,'bt-ak')&&`Einar gets off with a bucket. By the time you've tied up, he's found somebody to give it to, and is scrubbing a step.`)});
 at(B,'br-gray0',{first:$=>say($,`fintan: You're the h-hands.
    He takes hold of them, and turns them over, and has a look at them, as if you'd brought him something.
    ${f($,'tk-hand')?`fintan: How's his grip? The l-last two? …Yes. That's where I'd have lost it, too. Don't you dare. You kept the rest.`:`fintan: Twelve stitches. On a kitchen t-table. I'd have had you, you know. In the tent. I could have *done* with you.`}`)});
-at(B,'br-last',{last:$=>say($,berth($)&&`There's a note on the bunk, under the pillow. The blanket's been folded so that you can see it.
-   ${f($,'bt-su')?`*I never slept in it, really. I only lay there. Thank you for the lamp. S.*`:f($,'bt-ha')?`*Her name's Bell. We thought you'd like that. The bunk's a good one. It wants a softer pillow. H.*`:`*I scrubbed behind the stove. You don't want to know. A.*`}`)});
+at(B,'br-last',{last:$=>say($,berth($)&&`There's a note on the bed, under the pillow. The blanket's been folded so that you can see it.
+   ${f($,'bt-su')?`*I never slept in it, really. I only lay there. Thank you for the lamp. S.*`:f($,'bt-ha')?`*Her name's Bell. We thought you'd like that. The bed's a good one. It wants a softer pillow. N.*`:`*I scrubbed behind the stove. You don't want to know. A.*`}`)});
 
 // ---------- a man on a bench ----------
-after(S3,'a3-powers',{f:'a3-bench',id:'lunch',at:['long',18,11,'A bench, and a man eating a sandwich'],who:[['slade',18,12,3.1]],goal:'There\'s an hour until anybody can see you. Have a sit down, on the Mile.',run:async $=>{
+after(S3,'a3-powers',{f:'a3-bench',id:'lunch',at:['long',18,11,'A bench, and a man eating a sandwich'],who:[['slade',18,12,3.1]],goal:'There\'s an hour until anybody can see you. Have a sit down, on the Parade.',run:async $=>{
   await tell($,`He has a gray suit, and a tidy beard, and half an egg sandwich in greaseproof paper. He moves along without being asked.
    slade: I come out for eleven minutes. It's all there is, between the two o'clock and the quarter past.
    He has a notebook on his knee. It's all figures, in columns, in the smallest writing you've ever seen. He's done the sum twice, and it's come out the same, and he's drawn a line under it.
@@ -168,7 +173,7 @@ after(S3,'a3-powers',{f:'a3-bench',id:'lunch',at:['long',18,11,'A bench, and a m
      When you come back, he's looked at his watch, and written something down.
      slade: That was four minutes. It's kind. I couldn't run a ring on it.`,{set:'sl-girl',lean:'h1',like:['juno',1]}]});
   await tell($,`He eats the crust. He folds up the paper, in half, and in half, and puts it in his pocket.
-   A guard's come running up the Mile. He stops, and he goes as white as a plate.
+   A guard's come running up the Parade. He stops, and he goes as white as a plate.
    guardr: Secretary. Sir. It's section twelve. They're asking which side of the line.
    slade: The near side.
    He hasn't looked at the notebook. He brushes the crumbs off his knee.
@@ -182,7 +187,7 @@ at(B,'br-scrub',{last:$=>say($,`juno!: Hang on. Turn that one over.
    juno!: That's *home*. That's our stores. Who's got the key to our stores?`)});
 S3.cast({crane3:['Mr. Crane, of Pureair','crane'],buyer:['A man with a baby on his arm','buyer4'],sandm:['A woman from the queue','x-sandm']});
 S3.side('sand','With Good Wishes',['a3-soup'],[
- {f:'sa-1',at:['long',26,4,'A shop with a ribbon on the door'],who:[['crane3',26,3,0],['buyer',24,5,1.4]],text:'A shop on the Long Mile is selling air filters, in lovely white boxes. You\'ve seen the boxes before.',run:async $=>{
+ {f:'sa-1',at:['long',26,4,'A shop with a ribbon on the door'],who:[['crane3',26,3,0],['buyer',24,5,1.4]],text:'A shop on the Long Parade is selling air filters, in lovely white boxes. You\'ve seen the boxes before.',run:async $=>{
   await tell($,`PUREAIR. FOR THE ONES YOU LOVE. There's a pyramid of white boxes in the window, each with a bow on it. There's a line out of the door.
    crane3: Captain! Arm three. Did you ever get that catch looked at?
    It's Deputy Crane. He has a new coat, and it fits him. The last time you saw him he'd ${any($,'crane-gone')?'lost forty tanks, a ring of keys, and the use of three ribs':'got a storeroom full of other people\'s air'}.
@@ -194,9 +199,9 @@ S3.side('sand','With Good Wishes',['a3-soup'],[
     baby:['Put your hand on the box. "Sir. Don\'t buy that."',`buyer: It's for her chest.
      The baby coughs. It keeps time with something.
      crane3: Take it. Take it for nothing, sir. Compliments of the house. You see, Captain? You can't say that I haven't got a heart. It's a *cost*, but I've got one.`,{set:'sa-baby',lean:'m1',like:['juno',1]}]});
-  await tell($,`crane3: Now, I'm a reasonable man. There's six hundred in that drawer. That's what a good word costs, on the Mile. Or you can make a fuss, and I'll be open again on Thursday under a different name. I've got the sign painted.`)}},
+  await tell($,`crane3: Now, I'm a reasonable man. There's six hundred in that drawer. That's what a good word costs, on the Parade. Or you can make a fuss, and I'll be open again on Thursday under a different name. I've got the sign painted.`)}},
  {f:'sa-2',at:['long',22,4,'The end of the line outside Pureair'],who:[['sandm',22,5,-1.4],['buyer',24,5,-1.2],['crane3',26,3,-1.4]],text:'It was Crane who sold the painted sand. He isn\'t sorry. He\'s offered you six hundred marks to walk past.',run:async $=>{
-  const a=await choose($,'There are forty people in the line. They\'ve all got the money ready.',{open:['Take a box off the pyramid, and open it in the road.',`It's white, then it's black, then it's yellow, running out over your boots, and it doesn't stop for quite some time.
+  const a=await choose($,'There are thirty people in the line. They\'ve all got the money ready.',{open:['Take a box off the pyramid, and open it in the road.',`It's white, then it's black, then it's yellow, running out over your boots, and it doesn't stop for quite some time.
      sandm: That's *sand*.
      sandm: My mother's on her third.
      Nobody throws anything. They go in, one at a time, orderly, and each of them takes a box out of the window, and empties it on the floor in front of him. By the end he's in it up to the knees.
@@ -205,9 +210,9 @@ S3.side('sand','With Good Wishes',['a3-soup'],[
       He does nine that first day. They're perfect. That's what makes it so hard to look at. He could always have done it.
       crane3: And who's paying for this?
       anselm: Nobody. It is terrible business. Sit up straight.`,lose:`crane3: Or what? You'll go. You always do. That's the lovely thing about ships.
-      By the time you've come back with Rusk and four miners, there's only the ribbon on the door. And there he is, at the lock, with a suitcase. Rusk picks him up by the coat.
+      By the time you've come back with Maddox and four miners, there's only the ribbon on the door. And there he is, at the lock, with a suitcase. Maddox picks him up by the coat.
       rusk: Works Guard. Deputy. Under arrest. Been wanting to say that.`,won:'sa-work',set:'sa-dealt'}],
-    vance:['Send for Dr. Vance.',`She comes just as she is, with her sleeves rolled up. She has a list. She doesn't raise her voice.
+    vance:['Send for Dr. Nwosu.',`She comes just as she is, with her sleeves rolled up. She has a list. She doesn't raise her voice.
      vance: Bed one. Osei, Comfort. She was a music teacher. Bed two.
      There are fifty-six. It takes twenty minutes. He tries to go, at nine. Nobody moves out of the way.
      vance: Bed fifty-six. Lark, Peter. He'd just learned to whistle.
@@ -251,7 +256,7 @@ S3.side('lisle','Are You Sure?',['a3-mile','bdg-done'],[
      He pleads guilty before she's finished the question. She makes him wait, and she finishes it.
      una: Eleven years. And you'll work. There's a ward at the Rest that wants a night porter. You'll knock before you go in.`,{set:'lq-court',lean:'s2',like:['cass',2]}],
     go:['Unlock the handcuffs. "Go home."',`lisle3: I'm not sure that there is one.
-     He sits there with his wrists apart. When you look back from the Mile, he's still on the bench, holding the chain up, so that it won't jingle.`,{set:'lq-go',lean:'m2',like:['juno',-1]}]})}}]);
+     He sits there with his wrists apart. When you look back from the Parade, he's still on the bench, holding the chain up, so that it won't jingle.`,{set:'lq-go',lean:'m2',like:['juno',-1]}]})}}]);
 
 // ---------- what people remember ----------
 export async function remember($,n=2){const seen=$.S.rem||=[];const l=REM.filter(([k,t])=>f($,k)&&!seen.includes(k)&&((t.match(/^(\w+)!:/)||[])[1]?aboard($,t.match(/^(\w+)!:/)[1]):true)&&!(t.startsWith('frankie')&&!f($,'a3-room')));if(!l.length)return;

@@ -32,7 +32,7 @@ export async function gate($){if(!$.S.crew.includes('neve')||f($,'fn-neve'))retu
       you: What happened?
       neve: He looked. He's got children, and he looked. I'd have looked.`);
   if(f($,'late'))await tell($,`neve: I keep doing the sum. Thirty-one, take away four. I know what it comes to. I keep doing it.`);
-  await tell($,`neve: Only he never knew which box. Somebody told Rusk which box. And there's a ship I'd booked, that's never been late in its life, and it didn't come. And then there's one I've never heard of, and it's here in twenty minutes.
+  await tell($,`neve: Only he never knew which box. Somebody told Maddox which box. And there's a ship I'd booked, that's never been late in its life, and it didn't come. And then there's one I've never heard of, and it's here in twenty minutes.
       neve: I'm not saying anything, Captain. I'm just counting.`);
   await choose($,'She hasn’t touched the soup. She’s waiting to see what you do with your face.',{
     same:['"I’d count as well."',`neve: Would you?
@@ -62,7 +62,7 @@ export async function caught($){if(!$.S.crew.includes('neve')||f($,'nv-caught')|
     out:['"Out. Now."',`neve: Yeah. That's fair.
       She goes past you sideways, and she doesn't breathe in until she's in the corridor.`,{set:'nv-out'}]});
   await tell($,f($,'dock-end-give')?`neve: I wanted to see if she'd paid you. For Wen. I've been through everything, and she didn't.
-      neve: I thought I'd feel better.`:`neve: Somebody I trusted told Rusk where that box was. I've always done it that way round. I trust them, and then I find out. So this time I thought I'd look first.
+      neve: I thought I'd feel better.`:`neve: Somebody I trusted told Maddox where that box was. I've always done it that way round. I trust them, and then I find out. So this time I thought I'd look first.
       you: And?
       neve: You've got four pairs of socks and a library book that's eleven years late. That's all I've got on you.`,
     `neve: Your lock's rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.`);
@@ -105,7 +105,7 @@ export async function berth($){if(!$.S.crew.includes('neve')||f($,'nv-in'))retur
 export async function skipper($){if(!$.S.crew.includes('neve')||!f($,'nv-in')||f($,'nv-marsh'))return;$.set('nv-marsh');const over=f($,'dock-end-give')?1:f($,'late')?4:0;
   await tell($,`On the third day there's a small, wide man at the airlock, with a great heap of blankets, and a paper bag.
       neve: That's him. That's my *ship*.
-      marsh: Miss Calloway. I got as far as the lane, and there was a notice on it. "Temporary." So I waited. I waited nine days. You don't like to turn round, do you, if it's only temporary.
+      marsh: Miss Calloway. I got as far as the lane, and there was a notice on it. "Temporary." So I waited. I waited a week. You don't like to turn round, do you, if it's only temporary.
       tomas: Was it signed?
       marsh: It was, sir. Very nice clear hand.
       Tomas finds something that wants wiping.

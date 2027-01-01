@@ -25,7 +25,7 @@
  },
  {
   "Name": "rusk",
-  "title": "Overseer Rusk",
+  "title": "Overseer Maddox",
   "look": "rusk",
   "role": "runs the dock for Dray"
  },
@@ -1752,6 +1752,12 @@
   "role": null
  },
  {
+  "Name": "brannock",
+  "title": "Mr. Brannock, from Landfall, with a ladle",
+  "look": "walk4",
+  "role": null
+ },
+ {
   "Name": "fairw",
   "title": "Colonel Augusta Fairweather, retired",
   "look": "edda",
@@ -1825,7 +1831,7 @@
  },
  {
   "Name": "vance",
-  "title": "Dr. Vance, Secunda Health",
+  "title": "Dr. Nwosu, Secunda Health",
   "look": "vance",
   "role": null
  },
@@ -1914,6 +1920,54 @@
   "role": null
  },
  {
+  "Name": "toll",
+  "title": "A toll buoy",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "proctor",
+  "title": "A proctor from Secunda",
+  "look": "proctor",
+  "role": null
+ },
+ {
+  "Name": "mirela",
+  "title": "Mirela",
+  "look": "x-mirela",
+  "role": null
+ },
+ {
+  "Name": "tav",
+  "title": "Tavish, a father",
+  "look": "tavish",
+  "role": null
+ },
+ {
+  "Name": "clerk9",
+  "title": "Mr. Quillon, bed thirty",
+  "look": "quillon",
+  "role": null
+ },
+ {
+  "Name": "smith",
+  "title": "Sergeant Dahl, retired",
+  "look": "dahl",
+  "role": null
+ },
+ {
+  "Name": "voice3",
+  "title": "A voice on the water",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "kidb",
+  "title": "A small boy with a boot",
+  "look": "bootboy",
+  "role": null
+ },
+ {
   "Name": "danny9",
   "title": "A boy from the Second Wind",
   "look": "teo",
@@ -1965,54 +2019,6 @@
   "Name": "arch",
   "title": "A visiting inspector",
   "look": "inspector",
-  "role": null
- },
- {
-  "Name": "toll",
-  "title": "A toll buoy",
-  "look": null,
-  "role": null
- },
- {
-  "Name": "proctor",
-  "title": "A proctor from Secunda",
-  "look": "proctor",
-  "role": null
- },
- {
-  "Name": "mirela",
-  "title": "Mirela",
-  "look": "x-mirela",
-  "role": null
- },
- {
-  "Name": "tav",
-  "title": "Tavish, a father",
-  "look": "tavish",
-  "role": null
- },
- {
-  "Name": "clerk9",
-  "title": "Mr. Quillon, bed thirty",
-  "look": "quillon",
-  "role": null
- },
- {
-  "Name": "smith",
-  "title": "Sergeant Dahl, retired",
-  "look": "dahl",
-  "role": null
- },
- {
-  "Name": "voice3",
-  "title": "A voice on the water",
-  "look": null,
-  "role": null
- },
- {
-  "Name": "kidb",
-  "title": "A small boy with a boot",
-  "look": "bootboy",
   "role": null
  },
  {
@@ -2101,7 +2107,7 @@
  },
  {
   "Name": "hanab",
-  "title": "Hana, eight months gone",
+  "title": "Noor, eight months gone",
   "look": "hanab",
   "role": null
  },
@@ -2121,6 +2127,12 @@
   "Name": "maskb",
   "title": "Masked Trooper",
   "look": "maskgun",
+  "role": null
+ },
+ {
+  "Name": "lorcan",
+  "title": "Lorcan, with a book of tickets",
+  "look": "hand1",
   "role": null
  },
  {
@@ -2185,7 +2197,7 @@
  },
  {
   "Name": "drayman",
-  "title": "Overseer Rusk",
+  "title": "Overseer Maddox",
   "look": "rusk",
   "role": null
  },
@@ -2397,6 +2409,12 @@
   "Name": "yusuf3",
   "title": "Yusuf, from the liner",
   "look": "yusuf",
+  "role": null
+ },
+ {
+  "Name": "farrant",
+  "title": "Mrs. Farrant, wholesale",
+  "look": "walk6",
   "role": null
  },
  {
@@ -2754,6 +2772,12 @@
   "role": null
  },
  {
+  "Name": "prewitt",
+  "title": "Mr. Prewitt, with a cash box",
+  "look": "walk4",
+  "role": null
+ },
+ {
   "Name": "serel",
   "title": "Advocate Serel, with a folding table",
   "look": "x-serel",
@@ -2816,6 +2840,24 @@
  {
   "Name": "trays",
   "title": "Forty trays",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "drayclerk",
+  "title": "A clerk from Dray, with a suitcase",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "tinboy",
+  "title": "A boy with a tin up his sweater",
+  "look": null,
+  "role": null
+ },
+ {
+  "Name": "ptraffic",
+  "title": "Protectorate Traffic, on the radio",
   "look": null,
   "role": null
  },
@@ -2886,6 +2928,12 @@
   "role": null
  },
  {
+  "Name": "dunmore",
+  "title": "Sir Piers Dunmore, in Suite Nine",
+  "look": "walk7",
+  "role": null
+ },
+ {
   "Name": "invoice",
   "title": "Invoice, an audit machine",
   "look": "invoice",
@@ -2949,6 +2997,12 @@
   "Name": "hobb",
   "title": "Mrs. Hobb",
   "look": "walk2",
+  "role": null
+ },
+ {
+  "Name": "maud",
+  "title": "Maud Tansley, sweeping her step",
+  "look": "walk5",
   "role": null
  }
 ]

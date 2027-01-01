@@ -48,7 +48,7 @@ export const WEAPONS = {
 // plus: to hit and damage. push: knocks back on a hit unless they pass a Strength save. crit: lowest roll that is a critical. pierce: ignores low cover.
 const named=(base,o)=>({...WEAPONS[base],base,...o});
 Object.assign(WEAPONS,{
-  overseer:  named('carbine',{name:'Rusk’s Carbine', plus:1, note:'+1. Company issue, lovingly kept.'}),
+  overseer:  named('carbine',{name:'Maddox’s Carbine', plus:1, note:'+1. Company issue, lovingly kept.'}),
   marrow:    named('smg',{name:'Twin Sevens', crit:19, note:'Critical on 19 or 20.'}),
   goodbye:   named('longrifle',{name:'The Long Goodbye', pierce:true, note:'Shoots through low cover.'}),
   burner:    named('beamrifle',{name:'Slag Burner', dice:'1d10', range:[10,20], note:'Hotter than a beam rifle, and shorter.'}),

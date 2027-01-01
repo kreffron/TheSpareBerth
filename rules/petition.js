@@ -145,7 +145,7 @@ B.side('case4','The Captain Will Hear You: Bed Nineteen',['br-full'],[{f:'pt-4',
   await twist($,a.id,`anselm: Forgive me. I had been told about you, and I believed it. It is a bad habit.`)}}]);
 
 // ---------- Secunda: the drawer ----------
-S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Mile. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
+S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f:'pt-5',at:['long',30,5,'A man with a drawer under his coat'],who:[['sprott',31,5,-1.4]],text:$=>f($,'p5h')?'They read out every page, on the Long Parade. It took a week.':f($,'p5m')?'There were four hundred and six pages. They boiled a big urn.':f($,'p5d')?'It\'s locked up for twenty years. There are two keys.':f($,'p5p')?'They came and got their own pages, at night, one at a time.':'You read out three names. They were the three who\'d asked.',run:async $=>{
   await tell($,`It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
   await hello($,{m:`sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`,s:`sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`,h:`sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`,w:`sprott: Captain. They say you can keep a secret. I've got four hundred and six.`,p:`sprott: Captain. They say you think about the people. It's all people. That's what's in it.`,d:`sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`,x:`sprott: Captain. I've asked nine people what you'd do. I got nine answers.`});
   await tell($,`sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
@@ -153,14 +153,14 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
    sprott: Four hundred and six. It's one door in nine.
    sprott: Everybody knows there's a drawer. They're all looking at each other. There was a man hit with a chair this morning, and he isn't even in it.
    sprott: My wife's in it. She doesn't know I know. It was about her sister.`);
-  const a=await choose($,'There are people all along the Mile, not quite watching him.',{
+  const a=await choose($,'There are people all along the Parade, not quite watching him.',{
    h:['"Open it. Read it out. All of it, and every name."',`It's the worst week that anybody can remember.
      There are seven engagements broken off. On the second day, a woman stands up, in front of everybody, and says it herself, before they get to her. And somebody goes and stands next to her.
      By Friday, there's a queue to say it.
      Nobody's looking at anybody sideways. They all know.`,{lean:'h2',set:'p5h'}],
    m:['"There\'s an urn in the tea shop. It\'s always short of fuel."',`He puts the letters in, one at a time. He doesn't read them. He knows them.
      sprott: There. It goes up quite quickly.
-     They all know, by breakfast. Nobody ever finds out who. Everybody on the Mile is very, very kind to everybody else, for years.`,{lean:'m2',set:'p5m'}],
+     They all know, by breakfast. Nobody ever finds out who. Everybody on the Parade is very, very kind to everybody else, for years.`,{lean:'m2',set:'p5m'}],
    d:['"Lock it up. Twenty years. Write the date on it, and let everybody see you do it."',`sprott: Twenty.
      you: Their parents ought to have time to tell them first.
      There's a box with two locks. Ledger's got one of the keys. Mrs. Pruett's got the other.`,{lean:'d2',set:'p5d'}],
@@ -170,7 +170,7 @@ S3.side('case5','The Captain Will Hear You: The Bottom Drawer',['a3-powers'],[{f
      When he gets home, there's soup. There's a piece of paper, under the bowl.`,{lean:'p2',set:'p5p'}],
    s:['"I don\'t want the names of the people who told. I want the names of the people who asked."',`sprott: …It's on the back. It's initialed. People don’t turn it over.
      You turn over four hundred and six of them. It's the same three sets of initials.
-     You read them out, on the Long Mile, at noon.
+     You read them out, on the Long Parade, at noon.
      And then you hand the pages back, face down. You hear somebody start to cry. You hear somebody else say, "It's all right. They asked me, too."`,{if:known($,'s'),tag:'Known for being strict',lean:'s2',set:'p5s'}]});
   await twist($,a.id,`sprott: Well. That's the twelfth answer.
     He shifts the drawer to the other arm.`)}}]);

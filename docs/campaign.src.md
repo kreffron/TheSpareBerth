@@ -85,7 +85,7 @@ Act 1 teaches the game on one ship and one moon, and ends with the way home clos
 3. **Fire.** The cabin fire, the drones that set it, and Neve’s distress call.
 4. **Cutter’s Dock.** Thirty-one miners are sealed in a container, and the air’s running out. Neve fights beside you, and says plainly that it isn’t the same as joining.
 5. **Three locks.** The ship is held by power, paperwork and pins: the Air Works, Director Haskin’s seal, and the clamps under Shaft Nine, past the old gallery where nineteen people died.
-6. **The hearing.** Find out who told Rusk, and what’s on the Company Floor. Then argue for the thirty-one in front of the whole town.
+6. **The hearing.** Find out who told Maddox, and what’s on the Company Floor. Then argue for the thirty-one in front of the whole town.
 7. **The night in the Lower Row.** Prepare the corridor, have supper, and hold it.
 8. **The letter’s stolen.** Chase it across the Slag Flats and into Sable’s own ship.
 9. **The gate closes.** Somebody finally asks Neve aboard. What she says depends on how you’ve treated her, and on whether you gave up Wen. Then Sable’s people cut their way aboard, and the way to Earth goes dark. The Spare Berth won’t ever fly again. But they’ve left a long black ship clamped underneath her, with hardly anybody in it. You go down the hole, take her, and keep the old cockpit on top. That’s the ship you live in from now on.

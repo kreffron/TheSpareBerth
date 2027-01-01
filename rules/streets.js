@@ -141,7 +141,7 @@ const ABOUT=[
     `horace: There's a train on that board that's been due in ten minutes for thirty years. Some of us have got quite fond of it.`]],
   ['loop',any,'rosalba',41,12.6,.2,'folded',[
     `rosalba: You look like you've been in a fight. I don't want to hear about it. Sit down. What sort of soup?`,
-    `rosalba: The train goes over every nine minutes, and all the cups move an inch to the left. By Friday I'm serving off the end of the counter.`]],
+    `rosalba: The train goes over every seven minutes, and all the cups move an inch to the left. By Friday I'm serving off the end of the counter.`]],
   ['loop',any,'desmond',66,36,2,'pockets',[
     `desmond: That dog isn't mine. He just goes where I go, eats what I eat, and gets upset if I'm late.`,
     `desmond: It's quieter than it was. I used to complain about the noise. I'd like to have a word with me.`]],
@@ -158,7 +158,7 @@ const LOOK=[
   ['town',late,'st-meter',59,23,'An air meter',`It's got a slot for marks, and a dial. When you tap the glass, it goes to FAIR.`],
   ['town',late,'st-hop',29,33,'Chalk squares, on the ground',`Hopscotch. It goes one to ten, and then somebody's written HOME.
    You could just walk round it.`],
-  ['under',late,'st-court',56,21,'A goal, painted on the wall',`Somebody's painted a goalkeeper in it, with his arms out. He has a paper face that changes. This week, it's Overseer Rusk.`],
+  ['under',late,'st-court',56,21,'A goal, painted on the wall',`Somebody's painted a goalkeeper in it, with his arms out. He has a paper face that changes. This week, it's Overseer Maddox.`],
   ['under',late,'st-names',2,15,'Candle stubs',`Each one's burned to a different height, as if somebody comes at different times and only ever lights the one.`],
   ['under',late,'st-canal',34,42,'Black water',`There's a paper boat on it, tied up with thread, so that it can't leave.`],
   ['works',late,'st-turbine',55,21,'Number four',`There IS a heart. It says B + , and then nothing.`],

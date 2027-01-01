@@ -1,6 +1,6 @@
 # The Spare Berth: fights
 
-The story has 97 different fights in it, as of version 1.60, and nobody meets them all: a playthrough that follows the main story has about 55 to 60. This lists each of them, what you’re there to do, and how often a sensible computer player wins it on Normal. The average is 91%.
+The story has 97 different fights in it, as of version 1.61, and nobody meets them all: a playthrough that follows the main story has about 55 to 60. This lists each of them, what you’re there to do, and how often a sensible computer player wins it on Normal. The average is 91%.
 
 ## How to read the odds
 
@@ -23,7 +23,7 @@ The computer plays your whole crew. It always finds a decent move, but it isn’
 | The Hollow Way | Something going snip | 4 |
 | The White Mile | Four men, and somebody else's stove | 4 |
 | The Causeway | Machines, going through the wash | 4 |
-| The Long Mile | Four of the Order, guarding a barrow | 4 |
+| The Long Parade | Four of the Order, guarding a barrow | 4 |
 | The Loop | Meter men, on their break | 4 |
 | The Baggage Hold | Footmen, up to the elbows | 4 |
 
@@ -33,7 +33,7 @@ The computer plays your whole crew. It always finds a decent move, but it isn’
 | --- | --- | --- | --- | --- |
 | Kestrel Waystation ★ | Varo and 5 more | Put Varo down, and the rest will remember they’ve got somewhere to be. | 1 | 96% |
 | The Spare Berth | Stowaway Drone and 5 more | Beat them. | 2 | 100% |
-| Cutter’s Dock | Overseer Rusk and 2 more | The air in the container is running out. | 3 | 100% |
+| Cutter’s Dock | Overseer Maddox and 2 more | The air in the container is running out. | 3 | 100% |
 | Shaft Nine, the old gallery | Gallery Stalker and 4 more | Hold them off until the gate is up. | 3–4 | 100% |
 | The Guardhouse | Guard and 8 more | One of them’s going for the bell, by the lockers. Don’t let it ring. | 3–5 | 96% |
 | The Intake ★ | The Sweeper and 8 more | Pull the three cut-offs, or break it. | 3–5 | 89% |
@@ -121,14 +121,14 @@ The computer plays your whole crew. It always finds a decent move, but it isn’
 | The Causeway ★ | Cordon Cleanser and 3 more | Three hundred and twelve people are walking to the island. Give them six rounds to get there, and keep Captain Tovar on her feet. | 16–17 | 100% |
 | The Causeway ★ | Captain Merrily Hogg and 8 more | Put the captain down, and it isn’t a ship, it’s only some people. | 16–17 | 50% |
 | The Second Wind ★ | Cordon Cleanser and 5 more | They’ve set light to the hull in three places. Put the fires out. | 16–17 | 89% |
-| The Kitchen | Cordon Proctor Chief and 4 more | He's the only one who's sure about this. Put him down, and the rest will want to go home. Look after Dr. Vance. | 16–17 | 93% |
+| The Kitchen | Cordon Proctor Chief and 4 more | He's the only one who's sure about this. Put him down, and the rest will want to go home. Look after Dr. Nwosu. | 16–17 | 93% |
 | The Stair ★ | Man with the Matches and 5 more | Put the one with the matches down. The rest are only carrying the oil. | 16 | 96% |
 | The Field of Bells | Masked Handler and 4 more | The handler’s got the only key. Put the handler down, and it’s over. | 16 | 100% |
 | The First Ship | Steward and 4 more | Beat them. | 16–17 | 100% |
 | The First Ship | The Lung and 5 more | Open the old valves before the whole island goes gray. | 16–17 | 100% |
 | The Cloister | House Blade Captain and 6 more | Put the captain down. The rest of them are only here because he is. | 17 | 96% |
 | The Door | Masked Adept and 6 more | Eleven hundred people are asleep behind you. Nobody gets past the Door. | 17 | 100% |
-| The Door | Cordon Cleanser and 5 more | Dr. Vance is talking to the cordon. She needs six rounds, and she needs to be standing up. | 17 | 86% |
+| The Door | Cordon Cleanser and 5 more | Dr. Nwosu is talking to the cordon. She needs six rounds, and she needs to be standing up. | 17 | 86% |
 
 ## Secunda
 
@@ -136,8 +136,8 @@ The computer plays your whole crew. It always finds a decent move, but it isn’
 | --- | --- | --- | --- | --- |
 | Secunda, Arrivals | Masked Order Captain and 7 more | Put the officer down, and the rest will go home. | 17–18 | 100% |
 | The Lane Hall ★ | Masked Adept and 7 more | Wilf's standing in front of the switch, with a teaspoon. Nobody's to touch him. | 17–18 | 89% |
-| The Long Mile | Masked Order Captain and 7 more | Put the captain down, and the rest will have to ask somebody what to do. | 17 | 100% |
-| The Long Mile | Office Guard with a filing cabinet and 8 more | One of them’s going to pull the fire alarm. Stop him. | 17–18 | 100% |
+| The Long Parade | Masked Order Captain and 7 more | Put the captain down, and the rest will have to ask somebody what to do. | 17 | 100% |
+| The Long Parade | Office Guard with a filing cabinet and 8 more | One of them’s going to pull the fire alarm. Stop him. | 17–18 | 100% |
 | The Meadow | Masked Handler and 6 more | They've come for the children. Keep them off the girl on the pony. | 17–18 | 96% |
 | The spine | Masked Breacher and 5 more | They want the door. Stand in it. | 17 | 100% |
 | The dark piece ★ | The Twelfth and 8 more | Don’t stop to fight them. Get three of you to the far door, with the children. | 18 | 79% |

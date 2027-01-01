@@ -2,7 +2,7 @@
 import {knack} from './knack.js';import {cover,more} from './cover.js';import {outfit,extras,home,gain,priceMod} from './aboard.js';import {isMod} from './mods.js';import {worn,itemName,isRare,setsOn} from './items.js';import {tougher} from './marks.js';import {PAY,NEED,due,earn,foeLevel,floorOf,key} from './xp.js';import {spill,sweep} from './loot.js';import {arm,match,wary,turnout,vary} from './tricks.js';import {laid,spent} from './wires.js';import {offers,begin} from './openings.js';import {MEAL,inBag,isStim,stimName,stimCost,STIM} from './stims.js';import {has} from './moves.js';import {JOBS} from './sneak.js';import {assign,lay} from './temper.js';import {tell,curl} from './kit.js';import * as E from './engine.js';
 import {BACKGROUNDS,CLASS,CREW,OLD_LOOK,ORIGINS,build,kindOf,canCarry,fairScores} from './hero.js';
 // Named people who look like themselves in a fight too
-const FACE={'Overseer Rusk':'rusk','Commander Sable':'sable','Deputy Crane':'crane','Warden Brandt':'brandt'};
+const FACE={'Overseer Maddox':'rusk','Commander Sable':'sable','Deputy Crane':'crane','Warden Brandt':'brandt'};
 // Whose side a stranger is on decides what they wear: Sable's people, spacers and hired guns, or the company.
 const MASKED=/^(Masked|Lookout|Board|Cutter|Rearguard|Commander Sable)/,SPACER=/^(Desperate|Freight|Ship’s|Bosun|Gunnery|First Officer)/,MEN=/Man|Brother|Cousin|Varo|Nib|Dosh|Per$/;
 const AS={burner:'gunner',mender:'trooper',spotter:'raider'};
@@ -17,7 +17,7 @@ import {NEWER,rankFor,THREAT,BUDGET,WEAPONS,ARMOR,GRENADES,PRICE,GOODS} from './
 import {PLACES} from './places.js';import {at,foes as foesAt,goal as goalAt,clear} from './where.js';import {rank,RANKS,BOND,gains,fair,limit} from './bonds.js';
 export const FACTIONS={protectorate:'Earth Protectorate',dray:'Dray Consolidated',oyelaran:'Oyelaran Transit',meliora:'Meliora',landfall:'Landfall'};
 // What the leader of each fight was carrying
-const SPOILS={'Overseer Rusk':'overseer','Varo':'goodbye','Works Guard 1':'burner','The Sweeper':'coil','Guard 1':'notice','Old Grinder':'tooth','Cutter Sergeant':'marrow','Void Stalker 1':'surveyor'};
+const SPOILS={'Overseer Maddox':'overseer','Varo':'goodbye','Works Guard 1':'burner','The Sweeper':'coil','Guard 1':'notice','Old Grinder':'tooth','Cutter Sergeant':'marrow','Void Stalker 1':'surveyor'};
 // For each difficulty: how much opposition, how tough each one is, and what they add to hit and damage
 export const DIFFICULTY=[[.75,.8,-1],[1.1,1.15,0],[1.3,1.4,2],[1.2,1.27,1]];
 // Some things only occur to somebody who has lived a certain way: {as:'medic'} or {as:['ground','survival']}
@@ -147,7 +147,7 @@ export class Story{
   // The closest open tile, so nobody ever stands in a crate.
   near(x,y,taken){const m=PLACES[this.S.place].map;for(let d=0;d<9;d++)for(let b=y-d;b<=y+d;b++)for(let a=x-d;a<=x+d;a++)if(Math.max(Math.abs(a-x),Math.abs(b-y))===d&&E.open(m[b]?.[a]||'#')&&!taken.has(a+','+b))return[a,b];return[x,y]}
   // Run a data scene such as Cutter's Dock, where patience can run out.
-  async scene(data){const t=newTalk(data);t.rep=k=>rep(this.S,k);await this.say(data.intro);while(!t.end){const left=data.patience-t.strain,o=await this.ui.ask('What do you do?',options(t,this.party),t.strain?`Rusk’s patience: ${left} of ${data.patience}`:''),had=t.flags.has('walked');let own=null;if(o.hack&&this.ui.hack)own=await this.ui.hack(o.hack,o.who,o.text);const thrown=o.skill&&!own?await this.toss(o,'scene'):null,res=choose(t,o,own?()=>own.ok?.999:0:this.r,thrown);if(own)res.ok=own.ok;if(own)this.who=o.who.id;else if(o.skill){if(res.ok)this.xp(PAY.check)}else this.who='you';await this.say(res.lines);if(!had&&t.flags.has('walked')){this.set('walked');await this.ui.fx?.('walked')}}
+  async scene(data){const t=newTalk(data);t.rep=k=>rep(this.S,k);await this.say(data.intro);while(!t.end){const left=data.patience-t.strain,o=await this.ui.ask('What do you do?',options(t,this.party),t.strain?`Maddox’s patience: ${left} of ${data.patience}`:''),had=t.flags.has('walked');let own=null;if(o.hack&&this.ui.hack)own=await this.ui.hack(o.hack,o.who,o.text);const thrown=o.skill&&!own?await this.toss(o,'scene'):null,res=choose(t,o,own?()=>own.ok?.999:0:this.r,thrown);if(own)res.ok=own.ok;if(own)this.who=o.who.id;else if(o.skill){if(res.ok)this.xp(PAY.check)}else this.who='you';await this.say(res.lines);if(!had&&t.flags.has('walked')){this.set('walked');await this.ui.fx?.('walked')}}
     for(const k in t.standing)if(t.standing[k])this.stand(k,t.standing[k]);for(const f of t.flags)this.set('dock-'+f);if(t.end!=='fight')this.xp(PAY.fight);return t.end}
   async join(id,quiet){if(!this.S.crew.includes(id)){this.S.crew.push(id);this.muster(false);if(!quiet)this.ui.note?.(CREW[id].name+' joins you');await this.ui.refresh?.()}}
   async move(place,x,y,exact){if(place==='ship')fitHull(this.S);if(!exact)[x,y]=at(place,x,y);if(place!==this.S.place){const h=this.S.hour??=10;this.S.hour=(h+(h<5.5||h>=21?.6:.22))%24}if(this.S.crept!==place)this.S.crept=null;if(place!==this.S.place)sweep(this,this.S.place);this.first=!(this.S.seen||=[]).includes(place);if(this.first)this.S.seen.push(place);this.S.place=place;this.S.x=x;this.S.y=y;this.t=null;if(place==='ship')home(this);await this.ui.travel(place,x,y);if(!this.ui.later)await this.bank()}

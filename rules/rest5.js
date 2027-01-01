@@ -29,13 +29,13 @@ after('br-mother',{f:'br-fog',goal:'The fog\'s come down, and there are forty bo
    colm: That's all of them! I've never had all of them. I haven't even got a mark for it.
    He draws a little fish.`)}});
 // ---------- the fork: the island's air, or the ship's ----------
-B.fork('br-gray0',{f:'br-fork',id:'vance',at:['wards',12,6,'Dr. Vance, with a headset in each hand'],who:[['vance',13,6,-1.5],['fintan',11,5,1],['bo',14,8,-2]],goal:'There are two lots of bad air, and one of you. Dr. Vance wants to know where you\'re starting.',run:async $=>{await tell($,`vance: There's what's coming up out of the basement here. Eleven hundred. There's what's going round that ship. Three hundred and twelve. I can't do both.
+B.fork('br-gray0',{f:'br-fork',id:'vance',at:['wards',12,6,'Dr. Nwosu, with a headset in each hand'],who:[['vance',13,6,-1.5],['fintan',11,5,1],['bo',14,8,-2]],goal:'There are two lots of bad air, and one of you. Dr. Nwosu wants to know where you\'re starting.',run:async $=>{await tell($,`vance: There's what's coming up out of the basement here. Eleven hundred. There's what's going round that ship. Three hundred and twelve. I can't do both.
    fintan: There's eleven hundred, b-breathing this one.
    ros: *Second Wind.* We're all right. You see to your own.
    vance: She isn't all right. I've been listening to her breathe.
    bo: I'm all right as well.
    She's lying flat on her back, with a chicken on her.`);
-  await choose($,'Nobody\'s wrong. That\'s what\'s the matter with it.',{isle:['"The island first. There are more people breathing it."',`Dr. Vance picks up the headset. She tells the ship. She doesn't dress it up.
+  await choose($,'Nobody\'s wrong. That\'s what\'s the matter with it.',{isle:['"The island first. There are more people breathing it."',`Dr. Nwosu picks up the headset. She tells the ship. She doesn't dress it up.
      ros: No. That's quite right. It's only sums.
      She's put her hand over the microphone, while she tells everybody else.`,{set:'br-fork-isle',like:['tomas',1]}],
     ship:['"The ship first. They\'ve had it for longer."',`fintan: Right. Y-yes. I'd have said the same.
@@ -57,18 +57,18 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
     She breaks it over her knee.
     moru!: I am still a queen. It is not in the box.`)},
  {f:'cl-song',at:['refectory',19,8,'Everyone who\'s got a hammer'],who:[['oonagh',20,8,-1.2],['vance',18,7,.6]],run:async $=>tell($,`It's got to be crushed. There are two hundred people round the long tables, with rolling pins, and boots, and the bottoms of saucepans.
-    Dr. Vance has got soot up to the eyebrows.
+    Dr. Nwosu has got soot up to the eyebrows.
     vance: This isn't sterile!`)}],run:async $=>{await tell($,`You're nailing the lid on the last of them when the talking stops.
-   Nine people stand in the doorway, in white suits, with glass over their faces, and a stretcher with straps on it.
-   proctor: Dr. Adaeze Vance? We're from the Office. You're to come home. You've been exposed. There'll be a debrief.
+   Eight people stand in the doorway, in white suits, with glass over their faces, and a stretcher with straps on it.
+   proctor: Dr. Adaeze Nwosu? We're from the Office. You're to come home. You've been exposed. There'll be a debrief.
    vance: I'm fine. Listen. It's the filters. You have one on your back.
    proctor: Yes, Doctor. They said you'd say that.`);
-  const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Vance. She nods.
+  const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Nwosu. She nods.
       There's a click. He breathes in. You watch it go all the way down. You watch his shoulders come after it.
       proctor: …I haven't had a proper breath since August.`,lose:`proctor: Please don't make this hard. I don't know what to do if it's hard.`,won:'pr-half',like:['moru',1]}],
     stand:['Stand in front of her.',`You stand in front of her. So does Sister Oonagh. So does Mrs. Osei, with a rolling pin. In a minute or so, there are two hundred people standing in front of her.
      proctor: Oh, dear.`,{like:['juno',1]}]});
-  await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'leader',ward:['mender',13,7,'Dr. Vance','vance'],text:'He\'s the only one who\'s sure about this. Put him down, and the rest will want to go home. Look after Dr. Vance.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
+  await battle($,[['enforcer',22,9,'Cordon Proctor Chief'],['trooper',23,6,'Cordon Proctor 1'],['trooper',21,11,'Cordon Proctor 2'],['mender',24,8,'Cordon Orderly'],...(f($,'pr-half')?[]:[['trooper',20,6,'Cordon Proctor 3'],['spotter',24,10,'Cordon Clerk']]),['drone',18,10,'Cordon Drone 1']],{scale:f($,'pr-half')?.64:.74,goal:{type:'leader',ward:['mender',13,7,'Dr. Nwosu','vance'],text:'He\'s the only one who\'s sure about this. Put him down, and the rest will want to go home. Look after Dr. Nwosu.'}},`You've been strapped to the stretcher. It's quite comfortable. Somebody's cutting the straps, with a bread knife, and telling you to keep still.`);
   await tell($,`Sister Oonagh takes the glass off the big one herself.
    oonagh: Gray as a sock. Sit there. Can you hold a hammer?`)}},
 // ---------- up to the ship with the first of them ----------
@@ -115,8 +115,10 @@ B.side('drown','The Drowned Bell',['br-under'],[
    colm: They all got out. But there's a bell in there. You hear it, at the springs. Ita's been after a ninth for that tower for twenty years.`)}},
  {f:'dw-2',at:['causeway',30,10,'A street, with fish in it'],text:'There\'s somebody still living in Old Brendan\'s. It\'s a street sweeper. It\'s proud of it.',run:async $=>{await tell($,`You can see a row of doors, and a shop, with BREAD over it, and a conger eel in the window, looking out.
    It's clean. There's not a bit of weed on it. Something comes round the corner, with a brush.`);await battle($,[['walker',29,8,'The Street Sweeper'],['stalker',24,7,'Mule Cart 1'],['stalker',33,5,'Mule Cart 2'],['drone',26,4,'Lamplighter 1'],['drone',34,9,'Lamplighter 2'],['burner',22,6,'Weed Burner']],{scale:.9,way:{q:"It’s got a sign on the front. It says STREET CLOSED FOR YOUR SAFETY.",text:"Turn the sign round.",skill:"engineering",dc:16,win:"It says STREET OPEN on the back. It reads it. It takes it seriously. It folds up its brushes, and it goes and parks.",lose:"It turns it back again. It's not pleased about it."}},`You've been swept. You're in a neat pile, with some shells, at the end of the road.`)}},
- {f:'dw-3',at:['causeway',9,2,'The church, up to its windows'],text:$=>f($,'dw-leave')?'You left the bell in Old Brendan\'s. On a big tide, it rings by itself. They\'ve moved the beds, so that people can hear it.':'There\'s a ninth bell in the tower. It\'s got a limpet on it. They\'ve left it on; it\'s got a good tone.',run:async $=>{await tell($,`A crab's moved in, and he's got the clapper.
-   "GIVEN BY THE CHILDREN OF THIS PLACE, WHO SAVED UP."`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`ita: Oh, would you look at her. She's got a barnacle.`,{like:['tomas',1]}],leave:['Leave it.',`moru: Yes. It is working. It is only that it is doing nights.`,{set:'dw-leave',like:['moru',2]}]});$.pay(110)}}]);
+ {f:'dw-3',at:['causeway',9,2,'The church, up to its windows'],text:$=>f($,'dw-leave')?'You left the bell in Old Brendan\'s. On a big tide, it rings by itself. They\'ve moved the beds, so that people can hear it.':'There\'s a ninth bell in the tower. The sea had been into it: it doesn\'t ring, it knocks. They ring it anyway, for funerals.',run:async $=>{await tell($,`A crab's moved in, and he's got the clapper.
+   "GIVEN BY THE CHILDREN OF THIS PLACE, WHO SAVED UP."`);await choose($,'It\'d come. You\'ve got a rope.',{take:['Take it up to the tower. It\'s been waiting for somebody to pull it.',`ita: Oh, would you look at her. She's got a barnacle.
+     They hang her that evening. The sea's been into her: she doesn't ring. She knocks.
+     ita: Well. She's doing her best. We'll put her on for funerals.`,{like:['tomas',1]}],leave:['Leave it.',`moru: Yes. It is working. It is only that it is doing nights.`,{set:'dw-leave',like:['moru',2]}]});$.pay(110)}}]);
 B.side('sign','The Man Who Signed',['fu-ward','br-tune'],[
  {f:'sg-1',at:['wards',10,10,'A man in bed thirty, with a neat pajama collar'],who:[['clerk9',10,11,3]],text:'Mr. Quillon was a bond officer, on Inari, for forty years. He signed eleven thousand of them. He signed Juno\'s.',run:async $=>{await tell($,`clerk9: You're from Inari. It's the way you stand. I did thirty-eight years there. In the Bond Office. I'd a lovely fountain pen.
    clerk9: I used to say, "It's only a formality." I said it to all of them. There was one whose hand was so small that I had to hold it for her.
@@ -148,7 +150,7 @@ B.side('dahl','If Somebody Calls',['br-land'],[
      cass: You're on watch, Sergeant. It's in the log.
      The old man stands up straighter.`),$.like('cass',1)}},
  {f:'da-2',at:['cells',18,2,'A mast, down among the rocks'],text:'The *Curlew*\'s on the rocks, under the headland. She\'d been calling for fifteen years. Somebody\'d been using her for a den.',run:async $=>{await tell($,`She's wedged in a crack, where you'd never see her from the sea. There's a radio on the chart table, with a wire going up to a kite.
-   There's washing out, and a cooking pot. And there are nine people with cutlasses, who are surprised to see you.
+   There's washing out, and a cooking pot. And there are eight people with cutlasses, who are surprised to see you.
    wreck: How did you find us?`);await battle($,[['enforcer',19,3,'Wrecker Mate'],['raider',21,5,'Wrecker 1'],['raider',17,2,'Wrecker 2'],['gunner',24,4,'Wrecker Gunner'],['burner',18,5,'Wrecker Cook'],['trooper',20,8,'Wrecker 3']],{scale:.8,goal:{type:"stop",text:"The mate’s off with the lamp. Don’t let him get it to the boat."}},`You wake up in a hammock. They've had a vote. They'd like to know if there's a reward.`)}},
  {f:'da-3',at:['stair',3,8,'Sergeant Dahl, at his post'],who:[['smith',3,9,2.6]],text:'It was a recording. It was his own daughter\'s. She\'d been the *Curlew*\'s radio man. He\'d been the only one who ever answered her.',run:async $=>{await tell($,`He holds the tape in both hands.
    smith: That's Jenny. That's my Jenny. She was on the *Curlew*. I'd come out here to look for her. And then I forgot what I'd come for. I only knew I'd got to listen.

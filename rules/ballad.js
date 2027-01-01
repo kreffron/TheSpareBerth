@@ -48,7 +48,7 @@ O2.side('ballad2','The Ballad of the Spare Berth, on Ombra',['om-thirteen'],[{f:
    real:['"Write what happened."',`fitch: Nobody'll believe it. You were nice to a hat.`,{lean:'h1'}],
    both:['"Take his money. And then write what happened."',`fitch: …Can I do that?`,{lean:'w2'}],
    job:['"You\'ve got a hoe. Finish the row. Then we\'ll talk."',`It takes him till dark. It's a terrible row. He's so proud of it that he brings people to look.`,{lean:'d2',like:['cass',1]}]});$.pay(20)}}]);
-T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`The captain's got a blanket round him, and a bowl, and nine people listening. "And then," he's saying, "I looked the pirate in the eye."
+T.side('ballad3','The Ballad of the Spare Berth, on Tern',['tn-rask'],[{f:'ft-3',at:['strand',18,11,'Somebody who says he\'s you'],who:[['fitch',18,12,2.9]],text:'Fitch had been telling people on Tern that he was you. They\'d given him soup. They\'d given him seconds.',run:async $=>{const t=top($);await tell($,`The captain's got a blanket round him, and a bowl, and six people listening. "And then," he's saying, "I looked the pirate in the eye."
    He looks you in the eye.
    fitch: …Ah.
    Everybody turns round. You can see them counting the hats.`,!count($)&&`fitch: Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel. I got hungry.`);
@@ -80,7 +80,7 @@ B.side('ballad4','The Ballad of the Spare Berth, on the Stair',['br-full'],[{f:'
      You show him your hands.
      Then he picks up his end.`,{lean:'h2',like:['tomas',1]}]});
   await tell($,`fitch: I haven't got a verse. I've got the tune. Would it be all right if this one was just the tune?`);$.find()}}]);
-S3.side('ballad5','The Ballad of the Spare Berth, on the Mile',['a3-powers'],[{f:'ft-5',at:['long',22,9,'Two men in gray, and an accordion'],who:[['fitch',22,10,2.9]],text:'The Resident\'s office wanted Fitch to sing that everything was all right.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`fitch: They want me to sing it. In the street. At six. They've written the words for me. It's about how everything's all right.
+S3.side('ballad5','The Ballad of the Spare Berth, on the Parade',['a3-powers'],[{f:'ft-5',at:['long',22,9,'Two men in gray, and an accordion'],who:[['fitch',22,10,2.9]],text:'The Resident\'s office wanted Fitch to sing that everything was all right.',run:async $=>{const t=top($);await tell($,hello($));await tell($,`fitch: They want me to sing it. In the street. At six. They've written the words for me. It's about how everything's all right.
    He shows you. It's got a stamp on it. It goes "Hooray, hooray, there is no change today."
    fitch: They'll give me a room. It's got a window. If I don't, there's a form.
    The two men in gray are looking at a shop.`);

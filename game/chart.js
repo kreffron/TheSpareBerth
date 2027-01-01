@@ -13,7 +13,7 @@ function orb(x,X,Y,r,k,t,dim){x.save();x.globalAlpha=dim?.35:1;
   x.restore()}
 export function chart(list,at){return new Promise(done=>{const P=$('pause');P.hidden=false;P.innerHTML='';P.classList.add('starmap');let raf=0,pick=list.find(q=>q.here)?.id||(list.find(q=>q.main)||list[0]).id;
   const box=el('div','box'),nav=el('nav'),body=el('div','body'),map=el('div','sky'),cv=el('canvas'),info=el('div','about');const shut=k=>{cancelAnimationFrame(raf);P.hidden=true;P.classList.remove('starmap');done(k)};
-  const x_=el('button','x','Close');x_.onclick=()=>{play('click');shut(null)};nav.append(el('b','ttl','The chart'),x_);cv.setAttribute('aria-hidden','true');map.append(cv);const N={};
+  const x_=el('button','x','Close');x_.onclick=()=>{play('click');shut(null)};nav.append(el('b','ttl','The chart'));if(list.lanes){const n=el('span','lanes',list.lanes.open===1?`One lane open, of ${list.lanes.all}`:`${list.lanes.open} lanes open, of ${list.lanes.all}`);n.dataset.id='lanes';nav.append(n)}nav.append(x_);cv.setAttribute('aria-hidden','true');map.append(cv);const N={};
   for(const q of list){const[X,Y]=AT[q.id],b=el('button','world '+q.state+(q.here?' here':''));b.style.left=X+'%';b.style.top=Y+'%';b.dataset.id=q.id;b.append(el('b','',q.name),el('small','',q.here?'You’re here':STATE[q.state]));b.onclick=()=>{play('select');pick=q.id;show()};map.append(b);N[q.id]=b}
   const show=()=>{for(const k in N)N[k].setAttribute('aria-pressed',k===pick);const q=list.find(z=>z.id===pick);info.innerHTML='';const h=el('h2','',q.name);h.append(el('small','',q.here?'You’re here':STATE[q.state]));info.append(h,el('p','',q.note));
     if(q.left.length){const p=el('p','left');p.append(el('b','','Not finished: '),q.left.join(', ')+'.');info.append(p)}

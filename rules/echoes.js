@@ -29,7 +29,7 @@ at(S3,'a3-coup',{first:$=>say($,f($,'un-lamp')&&`Every light on the way to the L
    tomas!: I moved the load about.
    wilf: I know. I put it in the book. I put, "Asked nicely."`)});
 
-// ---------- the powers, on the Long Mile ----------
+// ---------- the powers, on the Long Parade ----------
 // They've all been keeping count of you. Before they say what they want, they say what they think.
 at(S3,'po-vane',{first:$=>say($,warm($,'protectorate')?`Every man in the line comes to attention as you go by.
    vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.`:cold($,'protectorate')?`There's a poster on the wall, with a drawing on it. It has your nose.
@@ -45,7 +45,7 @@ at(S3,'po-dray',{first:$=>say($,warm($,'dray')?`There's a clean cup on the table
 at(S3,'po-tern',{last:$=>say($,warm($,'meliora')?`Somebody's holding an umbrella over you. It isn't raining. It's a tall woman, in white, and she looks as though she hasn't slept.
    solheim: Captain. They asked if anybody from Meliora would vouch for you. I found I'd stood up.
    solheim: We can turn the scrubbers over to the dark piece in an hour. It isn't authorized. I'm going to go and do it now, before I'm asked if it is.`:cold($,'meliora')?`ledger: That was Director Solheim. She has sent me a bill. It is for weather.`:null)});
-at(S3,'a3-guns',{last:$=>{const k=best($);return of($,k)>=1?say($,{protectorate:`You find out later that it was Vane's sergeant who'd moved first. "I'd read about you, sir," he says. "I thought that you'd want it open."`,dray:`You find out later that Rusk's was the first door to be unlocked. She'd done it herself, before anybody'd said a word.`,landfall:`You find out later that it was Landfall who'd gone first. "It's what the Captain'd do," one of them had said.`,meliora:`You find out later that there'd been a sixth ship. It was a long white one, right at the end. There was a card on it, in neat writing. PLEASE COME IN. NO FORMS.`,oyelaran:`There's a man in Traffic with a pencil. He'd been shouting out names since dawn.`}[k]):null}});
+at(S3,'a3-guns',{last:$=>{const k=best($);return of($,k)>=1?say($,{protectorate:`You find out later that it was Vane's sergeant who'd moved first. "I'd read about you, sir," he says. "I thought that you'd want it open."`,dray:`You find out later that Maddox's was the first door to be unlocked. She'd done it herself, before anybody'd said a word.`,landfall:`You find out later that it was Landfall who'd gone first. "It's what the Captain'd do," one of them had said.`,meliora:`You find out later that there'd been a sixth ship. It was a long white one, right at the end. There was a card on it, in neat writing. PLEASE COME IN. NO FORMS.`,oyelaran:`There's a man in Traffic with a pencil. He'd been shouting out names since dawn.`}[k]):null}});
 at(S3,'a3-session',{last:$=>{const n=friends($);return say($,n.length>=3&&`Una's still on the step, next to you. She's looking along the row.
    una: That's company people, over there. And that's Landfall. They have the same water bottle.
    una: You didn't do that today. You did that one at a time.`,!n.length&&`una: You haven't got a lot of friends up there, Captain. They didn't sign it for you. They signed it because they'd just watched it work.
@@ -153,25 +153,30 @@ B.side('send3','The Lieutenant Regrets',$=>f($,'br-land')&&(warm($,'protectorate
   if(!f($,'sn-sea'))await battle($,[['trooper',14,6,'Marine 1'],['trooper',11,5,'Marine 2'],['enforcer',13,4,'Marine Sergeant'],['spotter',15,3,'Marine Lookout'],['mender',12,3,'Marine Medic']],{scale:.68,goal:{type:"leader",who_:"Marine Sergeant",text:"Put the sergeant down, and they’ll have to think for themselves."}},`You wake up on the jetty, with your boots off. "I'll put that you got away," says the lieutenant. "You're bleeding on my boots."`);
   $.stand('protectorate',1)}}]);
 B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')||cold($,'meliora')),[{f:'sn-4',at:['orchard',14,3,$=>warm($,'meliora')?'A tall woman, with a flowerpot':'A tall woman, with an invoice'],who:[['solheim',15,3,-1.5]],
- text:$=>f($,'sn-pot')?'Director Solheim has given the monks a tree. It\'s the first thing she\'s ever given away. She\'s written to ask how it is.':'Director Solheim came to charge you for the rain. She stayed for lunch.',run:async $=>{
+ text:$=>f($,'sn-pot')?'Director Solheim has given the monks a tree. It\'s the first thing she\'s ever given away. She\'s written to ask how it is.':'Director Solheim came to charge you for the rain. The sum came out the other way: Meliora owed them. She sent the bill as it was.',run:async $=>{
   if(warm($,'meliora')){await tell($,`solheim: I had to sign for it. I'd never seen the form. There isn't a box for why.
-    It's a cutting, four inches high, with two leaves on it, and it's leaning toward Moru.
-    solheim: It's off the oldest one. It ought to clean the air for about sixty people. I thought… You've got rather more than that. But I thought it'd be a start.
-    moru!: It is a good start. What is it called?
-    solheim: It has a number.
-    moru!: No.
-    solheim: No. I suppose it hasn't.`);$.set('sn-pot');$.perk('mk');return}
+   It's a cutting, four inches high, with two leaves on it, and it's leaning toward Moru.
+   solheim: It's off the oldest one. It ought to clean the air for about sixty people. I thought… You've got rather more than that. But I thought it'd be a start.
+   moru!: It is a good start. What is it called?
+   solheim: It has a number.
+   moru!: No.
+   solheim: No. I suppose it hasn't.`);$.set('sn-pot');$.perk('mk');return}
   await tell($,`solheim: Captain. I'm here in respect of the rain.
-    The wind keeps turning it over for her.
-    solheim: You've cost us a planet. I've been asked to put a figure on it. I've been on a boat for eight days, putting a figure on it, and I can't get it to come out.
-    She sits down under an apple tree, rather suddenly.`);
+   The wind keeps turning it over for her.
+   solheim: You've cost us a planet. I've been asked to put a figure on it. I've been on a boat for eight days, putting a figure on it, and I can't get it to come out.
+   She sits down under an apple tree, rather suddenly.`);
   await choose($,'She\'s watching it as if nobody\'d ever told her they moved.',{
-   figure:['"What have you got so far?"',`solheim: Four hundred million. And then I had to put in what they grew on it. And then I had to put in who'd eaten it.
-     solheim: It's a minus number. It's been a minus number the whole time. We ought to have been paying them.`,{set:'sn-sum',like:['ledger',3]}],
-   apple:['Give her an apple.',`In the end she folds it into a sort of cup, and puts the core in it.
+    figure:['"What have you got so far?"',`solheim: Four hundred million. And then I had to put in what they grew on it. And then I had to put in who'd eaten it.
+     solheim: It's a minus number. It's been a minus number the whole time. We ought to have been paying them.
+     She looks at it for a while. Then she rules a line under it, and she turns the sheet over.
+     solheim: I can't send that. There isn't a form for sending that. I shall send the first figure, and I shall know.
+     ledger: That is the worst reason that I have ever been given for an accurate invoice.`,{set:['sn-sum','sn-bill'],like:['ledger',-1]}],
+    apple:['Give her an apple.',`She eats it. In the end she folds the invoice into a sort of cup, and puts the core in it.
      solheim: Is there a charge for these?
-     moru!: You could wash up.`,{set:'sn-sum',like:['moru',3]}]});
-  $.stand('meliora',2)}}]);
+     moru!: You could wash up.
+     She does. She's careful with the cups. Then she dries her hands, and takes another invoice out of her case, and fills it in again from memory.
+     solheim: Four hundred million. You'll have thirty days.`,{set:['sn-sum','sn-bill'],like:['moru',1]}]});
+  $.stand('meliora',-1)}}]);
 
 // ---------- signs of the Common Air ----------
 // "Nobody's refused air, water or a berth." Every world's got it written down somewhere. No two of them have kept it the same way.

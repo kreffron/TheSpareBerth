@@ -27,7 +27,7 @@ juno:[
    juno: We'd saved three years for the two of us to buy out. There was enough for one. He said he'd go first, and send for us.
    juno: He sends a card. Midwinter. It's got a snowman on it. She was four months old.`);
   await choose($,'She\'s looking at you quite hard.',{told:['"Does Imani know?"',`juno: She knows that there's a card. She said to me, "He's got neat writing." She was six.
-     juno: I'm not going to run him down to her. I'm going to be so fair to that man that it chokes me.`,{like:['juno',2],lean:'h1'}],angry:['"I\'d like a word with him."',`juno: Get in the queue. Hadda's first. And then Rusk.`,{like:['juno',2],lean:'p1'}],why:['"Would you have sent for him?"',`juno: I'd have come back down and got him. I wouldn't have known how to do the other thing.`,{like:['juno',1],lean:'d1'}]})}},
+     juno: I'm not going to run him down to her. I'm going to be so fair to that man that it chokes me.`,{like:['juno',2],lean:'h1'}],angry:['"I\'d like a word with him."',`juno: Get in the queue. Hadda's first. And then Maddox.`,{like:['juno',2],lean:'p1'}],why:['"Would you have sent for him?"',`juno: I'd have come back down and got him. I wouldn't have known how to do the other thing.`,{like:['juno',1],lean:'d1'}]})}},
  {n:'the first one you got out',run:async $=>{await tell($,`juno: Shaft Two. I was twenty-two, and I'd got a certificate. It was about a day old.
    juno: There was a hand. That's all you could see. I took hold of it, and I said, "Rescue, love, you're all right." And I dug for four hours, holding on to it.
    juno: And he came out, and he's sixty, and he's furious. He says, "You've been stood on my foot."
@@ -76,7 +76,7 @@ neve:[
   await choose($,'She\'s drawn it, on the table, in spilled sugar. She\'s put in the window.',{old:['"How old were you?"',`neve: Eight? They don't put it on you. They put the date that you're *due*.`,{like:['neve',1]}],tin:['"What was in the tin?"',`neve: A spoon. A button. A bit of blue glass. Half of a postcard, of a horse. I used to think about the other half.
      neve: I'm still a bit sorry it wasn't you who had it.`,{like:['neve',2]}]})}},
  {n:'Mrs. Calloway',run:async $=>{await tell($,`neve: She opened the hatch, and I bit her. She said, "Well, that's fair." And she sat down on the floor, outside, and she ate her sandwich. And she put the other half on the step.
-   neve: She did it for nine days. Same place. She never looked at me. She'd just talk about the engine.
+   neve: She did it for a week. Same place. She never looked at me. She'd just talk about the engine.
    neve: On the tenth day she says, "I've got a bath." I didn't know what it was. I thought it was a person.`);
   await choose($,'She\'s smiling, and she\'s got her knees pulled up under her chin.',{sit:['"She knew what she was doing."',`neve: She'd had a cat. She said it was the same, only I had more pockets.`,{like:['neve',2],lean:'m1'}],now:['"Where is she now?"',`neve: Pell. She runs the bunkhouse. Forty beds, and a jar.
      neve: I haven't been. Not for a bit.`,{like:['neve',1]}]})}},
@@ -132,7 +132,7 @@ caldis:[
      caldis: Do you know, I've been told that I've my great-grandfather's knees. I'd a good deal rather have that.`,{like:['caldis',3]}],cap:['"What happened to the cap?"',`caldis: It's in my cabin. It's in the bucket, wrapped up in a towel. I'd be so grateful if nobody *cleaned* in there.`,{like:['caldis',2]}]})}}],
 ledger:[
  {n:'the buoy',run:async $=>{await tell($,`ledger: It was twelve feet across. It had one window. I was given a chair. I do not sit. I believe that somebody thought it would be kind.
-   ledger: Ships passed, on average, once in nine days. I wrote down the name, the time and the heading. Then I read back through the others, to see if any of them had been before.
+   ledger: Ships passed, on average, once in twelve days. I wrote down the name, the time and the heading. Then I read back through the others, to see if any of them had been before.
    ledger: There was a ferry, the *Constant Jane*. She came seven hundred and twelve times. When she stopped coming, I moved the chair to the window.`);
   await choose($,'He\'s laid his hands flat on the book.',{jane:['"What happened to her?"',`ledger: I have since looked it up. She was sold. She is a restaurant.
      ledger: I would like to go there. I would not eat. I would simply like to be *in* her.`,{like:['ledger',2]}],chair:['"Did you ever sit in it?"',`ledger: Once. On the twenty-first of June, in the nineteenth year. I got up again. I did not feel that I had earned it.`,{like:['ledger',2]}]})}},
@@ -199,11 +199,11 @@ moru:[
      moru: I am marrying him in the spring.`,{like:['moru',2]}],teach:['"Would you teach Juno?"',`moru: No. She would be better, and I would have to go and lie down.`,{like:['moru',1]}]})}},
  {n:'your six children',run:async $=>{await tell($,`moru: Keeps-the-Fire. Breaks-the-Ice, you would like her, she is a menace. Two who are Sings-in-the-Morning, it is a long story. Mends-the-Net. And the small one.
    moru: They are old now. They are telling me to wear a scarf. I have *made* them. I have made them out of soup. And they are telling me about a scarf.`);
-  await choose($,'She\'s counted them on her fingers. There\'s one finger still folded down.',{small:['"What\'s the small one called?"',`moru: He is not having a second name. You are getting it for what you do the most. He is only here for nine days.
+  await choose($,'She\'s counted them on her fingers. There\'s one finger still folded down.',{small:['"What\'s the small one called?"',`moru: He is not having a second name. You are getting it for what you do the most. He is only here for six days.
      moru: He is sleeping, mostly. So I am calling him Sleeps-Well. It is not the custom. I am telling the custom that it can come and argue.
      She says it perfectly cheerfully. She pats your arm.`,{like:['moru',3]}],scarf:['"You should wear a scarf."',`moru: You also! It is a conspiracy.`,{like:['moru',2]}]})}},
  {n:'the time that you were a judge',run:async $=>{await tell($,`moru: I am ninety. It is a respectable age. They are giving me a hat.
-   moru: There are two brothers, and a boat. One is having the paper for it. The other one is having the boat. I am reading the law for nine days, and it is clear. It is the one with the paper.
+   moru: There are two brothers, and a boat. One is having the paper for it. The other one is having the boat. I am reading the law for three days, and it is clear. It is the one with the paper.
    moru: So I am saying so. And I am *right*. You can look it up. And that winter the one with the paper is sitting on his boat, and the one without is sitting on the shore, and they are neither of them going fishing.`);
   await choose($,'She isn\'t telling it as if it were a sad story. She\'s telling it as if it were a recipe.',{hat:['"So you gave back the hat."',`moru: I am putting it on the table. I am saying, "Give me a job where I can be useful *before*."
      moru: So then I am a midwife. It is just as noisy. But everybody is pleased to see you.`,{like:['moru',2],lean:'p1'}],what:['"What should you have said?"',`moru: "Who is hungry?" I should have been asking them that. They were both of them hungry. They were both being so *right* that they were not noticing.`,{like:['moru',3],lean:'m1'}]})}},
@@ -463,6 +463,6 @@ async function stowaway($){await tell($,`There's a noise in the hold. It's comin
     cat:['"It\'s a cat. It can have its own opinion."',`caldis!: At last. A person of rank.`,{lean:'h1'}]});
   $.set('cat-'+a.id,'cat-in');await tell($,`moru!: It has eaten already. It has eaten your supper, Captain.`);await $.ui.refresh?.()}
 const purr=async $=>{const n=called($),N=n[0].toUpperCase()+n.slice(1);$.ui.pet?.(13.6,8.7);await tell($,$.next('catx',[`You scratch behind an ear. It turns its head round, so that you can do the other one.`,
-   `${N}'s asleep on the warm bit of the deck, over the coolant line. Somebody's put a folded blanket under there. It's got neat corners. You think you know whose.`,aboard($,'ledger')?`ledger!: I have been told that I am comfortable. It was not said in words. I was sat on, for three hours and nine minutes. I did not like to move.`:`It's brought you something. It's a bolt.`,
+   `${N}'s asleep on the warm bit of the deck, over the coolant line. Somebody's put a folded blanket under there. It's got neat corners. You think you know whose.`,aboard($,'ledger')?`ledger!: I have been told that I am comfortable. It was not said in words. I was sat on, for three hours and ten minutes. I did not like to move.`:`It's brought you something. It's a bolt.`,
    `${N} looks at the airlock, and then at you.`,aboard($,'caldis')?`caldis!: I had a cat, at the palace. She had her own footman. I once saw her dismiss him.`:`After a minute there's something warm against your leg. It isn't looking at you. It just happened to be going that way.`]))};
 export const spots=($,p)=>{if(!f($,'act2'))return;if(supper($))p('supper',9,6,'Supper, and an argument',eat);p('sitdown',11,5,'A bench, and a pot of tea',table_);if(!f($,'cat-in')){if([...THREE].some(k=>over($.S,k)))p('stowaway',18,9,'Something\'s moving, in the potatoes',stowaway)}else p('shipcat',14,8,curl(called($)[0].toUpperCase()+called($).slice(1)+', on patrol'),purr)};

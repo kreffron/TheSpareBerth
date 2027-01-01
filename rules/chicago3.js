@@ -19,7 +19,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    He has two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
    moru: Thank you. I will carry it.
    teach: He goes down to the Pier with them. Every day. We're not allowed that far.`)}},
- {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for nine days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backward, pulling.
+ {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for five days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backward, pulling.
    There's a man in there. He's about eighty. He has a row of sandwiches, along the keel, all wrapped up in newspaper. There are seven of them.
    nowak: Is that the inspector?
    nowak: I've been saving them for him. He goes off somewhere, and he comes back without having had a *thing* to eat. He's skin and bone.
@@ -118,7 +118,7 @@ C.side('film','How It Ends',['ci-winnie'],[
      winnie: She says, "I've been writing to you. I've been writing to you for years, and I never put a stamp on it."
      She does a line, and she stops.
      winnie: It might not have been that. Gladys was holding my hand. I may have been listening to something else.`)}}]},
- {f:'lr-3',id:'morrie',at:['union',26,18,'A white screen, and three hundred people'],who:[['morrie',27,18,-1.4],['ida',24,17,1],['cop',22,19,1]],text:$=>f($,'lr-boat')?'She gets on the boat. They stood up when she did it.':f($,'lr-broke')?'It turned out that they were both broke. There was a dance number.':f($,'lr-stamp')?'She never put a stamp on it. Forty people went off and wrote letters.':'There was a splash. It was the best murder that anybody\'d ever seen.',run:async $=>{await tell($,`*Tickatickaticka.* The fog comes in. The lady says, "I've got something to tell you." It goes white.
+ {f:'lr-3',id:'morrie',at:['union',26,18,'A white screen, and three hundred people'],who:[['morrie',27,18,-1.4],['ida',24,17,1],['cop',22,19,1]],text:$=>f($,'lr-boat')?'She gets on the boat. They stood up when she did it.':f($,'lr-broke')?'It turned out that they were both broke. There was a dance number.':f($,'lr-stamp')?'She never put a stamp on it. Thirty people went off and wrote letters.':'There was a splash. It was the best murder that anybody\'d ever seen.',run:async $=>{await tell($,`*Tickatickaticka.* The fog comes in. The lady says, "I've got something to tell you." It goes white.
    Nobody says "Awww." They've all turned round.
    morrie: I left the lamp on. In case you wanted the light.
    caldis: Give me the suitcase.

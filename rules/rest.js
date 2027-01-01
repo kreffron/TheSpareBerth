@@ -4,7 +4,7 @@ import {join,must} from './perpetua.js';import {port} from './leave.js';
 import {battle} from './tern2.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const B=new World('rest',$=>f($,'br')&&port($.S)==='br');
-B.cast({moru:['Moru Keeps-the-Door','moru'],ita:['Mother Ita','ita'],fintan:['Brother Fintan','fintan'],oonagh:['Sister Oonagh','oonagh'],cuddy:['Brother Cuddy','cuddy'],vance:['Dr. Vance, Secunda Health','vance'],colm:['Colm, who has the boat','colm'],ros:['Captain Rosalind Tovar','ros'],aber:['Mr. Abernathy','aber'],pilar:['Pilar','pilar'],bo:['Bo, aged six','bo'],ilune:['Ilune','ilune'],masked2:['One of the masked','masked'],holiday:['Brother Anselm','anselm'],amity:['The log of the Amity',null],cordon:['The cordon',null],bell:['A bell',null],tovarm:['A man on a stretcher','tovarm'],nurse:['A nurse in blue','nurse2'],bailie:['A man with a writ','n-bailie']});
+B.cast({moru:['Moru Keeps-the-Door','moru'],ita:['Mother Ita','ita'],fintan:['Brother Fintan','fintan'],oonagh:['Sister Oonagh','oonagh'],cuddy:['Brother Cuddy','cuddy'],vance:['Dr. Nwosu, Secunda Health','vance'],colm:['Colm, who has the boat','colm'],ros:['Captain Rosalind Tovar','ros'],aber:['Mr. Abernathy','aber'],pilar:['Pilar','pilar'],bo:['Bo, aged six','bo'],ilune:['Ilune','ilune'],masked2:['One of the masked','masked'],holiday:['Brother Anselm','anselm'],amity:['The log of the Amity',null],cordon:['The cordon',null],bell:['A bell',null],tovarm:['A man on a stretcher','tovarm'],nurse:['A nurse in blue','nurse2'],bailie:['A man with a writ','n-bailie']});
 const D=(...a)=>B.door(...a);
 D('ship','stair',20,2,'Down to Brendan\'s Rest',[1,9],'br-call');D('stair','ship',0,9,'Your ship',[20,2]);
 D('stair','door',13,1,'Up the Stair',[10,15],'br-land',$=>tell($,`There are two hundred steps, and there are people sitting on most of them.
@@ -102,7 +102,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
       The tap's still running. Sister Oonagh turns it off with her elbow.
       oonagh: That's the longest he's stood still since he came to us.`,{if:f($,'br-socks'),set:'an-socks',like:['tomas',1]}],
      stop:['"Brother. When did you last sit down?"',`holiday: Ah! That is easy. It was on the shuttle.
-      oonagh: That was nine days ago.
+      oonagh: That was a week ago.
       She points at a chair, with the ladle. He sits. She puts a tea towel over him, like a budgerigar.`,{set:'an-sleep',like:['moru',1]}]})}},
  {f:'fu-cells',at:['cells',5,5,'An old man, telling a hole about God'],who:[['cuddy',4,5,1.2]],run:async $=>{await tell($,`They're stone. They're round, and they're about as big as a bathtub, and they've been here for a hundred and fifty years, and the wind goes straight through them.
     cuddy: Shh! She's laying. That's a puffin, that is. She'd no business surviving the trip. I've told her so.

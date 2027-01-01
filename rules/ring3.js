@@ -90,10 +90,16 @@ S3.side('spoken','Is He Spoken For?',['a3-soup'],[
      ledger!: Naturally.`,{set:'sk-form',like:['ledger',4]}],talk:['"You could just ask her."',`ledger!: Without anything in writing?
      ledger!: Mrs. Pruett. Would you care for some tea.
      pruett: Oh! It's *Beryl*.`,{set:'sk-talk',like:['ledger',3]}]})}},
- {f:'sk-2',at:['long',20,12,'Two cups of tea, and a great deal of paper'],wait:$=>f($,'a3-page'),who:[['pruett',21,13,-1]],text:$=>f($,'sk-form')?'There\'s a filing cabinet, in the back of the tea shop on the Long Mile. There\'s one form in it. It\'s ticked.':'Ledger went for tea. He says he didn\'t write any of it down. He says he thinks that he\'ll remember.',run:async $=>{await tell($,`They've been here for two hours. He's shown her how he indexes. She's shown him how she does her sevens.
+ {f:'sk-2',at:['long',20,12,'Two cups of tea, and a great deal of paper'],wait:$=>f($,'a3-page'),who:[['pruett',21,13,-1]],text:$=>f($,'sk-form')?'There\'s a filing cabinet, in the back of the tea shop on the Long Parade. There\'s one form in it. Nobody\'s ticked it, and nobody\'s thrown it away.':'Ledger went for tea. He held the cup for two hours. Then he told Mrs. Pruett no, and he told her why.',run:async $=>{await tell($,`They've been here for two hours. He's shown her how he indexes. She's shown him how she does her sevens.
    pruett: He doesn't drink it. He just holds it, so that I'm not on my own.
    ledger!: It is warm. I did not know that one was allowed simply to hold it.
-   pruett: I've got forty-one years till my pension. I thought I might take up travel.`);await choose($,'He\'s got a crumb on him. You don\'t know how. He seems to be very proud of it.',{write:['"You could write to each other."',`ledger!: Correspondence.`,{like:['ledger',3]}],go:['Leave them to it.',`When you look back through the window, she's doing up a button on his chest that isn't a button. It's a fuse.`,{like:['ledger',2]}]});$.pay(40)}}]);
+   pruett: I've got forty-one years till my pension. I thought I might take up travel.
+   ledger!: Mrs. Pruett. I have to say something. I have ruled a line above it, so that you will know where it starts.
+   ledger!: I was built to count what is missing. It is the whole of what I am for. If I sat here every day, I would begin to count you.
+   ledger!: I would know, to the hour, how long you had. I would not be able to stop. I do not think that it would be kind.`);await choose($,'She\'s put her cup down on the saucer, exactly in the middle.',{write:['"You could write to each other."',`ledger!: Correspondence. Yes. One may count letters. They do not mind it.
+     pruett: I'll put the date at the top, dear. So that you can.`,{like:['ledger',2]}],go:['Say nothing. It\'s theirs.',`pruett: I know how long I've got, you silly article. I count it myself. Everybody does.
+     pruett: I'll keep the other cup out. It's no trouble. It's only a cup.
+     He doesn't go back. Twice, in the week after, he asks you whether the tea shop's still open.`,{like:['ledger',1]}]});$.pay(40)}}]);
 S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
  {f:'so-1',at:['dark',11,9,'A man, taking the shutters off a shoe shop'],who:[['grumm',12,9,-1.5]],text:'Mr. Grumm had the shoe shop in the dark piece. Maren Achterberg turned his lights off. She remembers his name.',run:async $=>{await tell($,`grumm: Eleven weeks! Eleven weeks in a corridor. My wife's sister snores. I'll tell you what I'd say to that woman, if she'd got the nerve to come down here.
    He has a list. It's quite long.
@@ -102,18 +108,22 @@ S3.side('shoes','A Pair of Sensible Shoes',['a3-voices'],[
    await choose($,'He\'s turned over the list. He\'s looking at the back of it.',{shoes:['"She hasn\'t got any shoes."',`grumm: What? What do you mean, she hasn't got any…
      He goes into the back. You can hear boxes.`,{set:'so-told',like:['moru',2]}],list:['"Do you want to read it to her?"',`grumm: Yes! …Yes. I'll need to put a tie on.
      When he comes out, he's got a tie, and the list, and a box.`,{like:['juno',2]}]})}},
- {f:'so-2',at:['residence',15,8,'Mr. Grumm, on one knee'],who:[['grumm',16,8,-1.5],['maren',14,8,1.5]],text:'They\'re brown brogues. They\'re a five and a half. He\'d had them put by.',run:async $=>{await tell($,`He read her the list. All of it. She stood there, and she said, "Yes," and "Yes, I did," and "I'm sorry," in all the right places.
+ {f:'so-2',at:['residence',15,8,'Mr. Grumm, on one knee'],who:[['grumm',16,8,-1.5],['maren',14,8,1.5]],text:'They\'re brown brogues, a five and a half. He\'d had them put by. He read her the whole list first, and he charged her for the shoes.',run:async $=>{await tell($,`He read her the list. All of it. She stood there, and she said, "Yes," and "Yes, I did," and "I'm sorry," in all the right places.
+   It didn't help. You could see it not helping. He got to the end, and he looked at the back of the paper, in case there was any more.
    grumm: You've got a high instep. I'd noticed. You'll want the laces crossed under.
    maren: Mr. Grumm, I can't possibly —
    grumm: Foot.
    She gives him her foot.`);await tell($,`She walks up the hall in them, and she walks back. They squeak.
    maren: They're lovely. They're just as nice as I'd thought.
-   grumm: They'll give a bit. You've got to go out in them, mind.`);$.pay(60)}}]);
+   grumm: They're fourteen marks. I'll take it now.
+   She finds it. He counts it, and he writes her out a receipt.
+   grumm: I'd thought that I'd feel different, once you'd said it. I've the same list. I'll keep it by.
+   He shuts the box. He goes home the long way, past the corridor where he slept for eleven weeks.`);$.pay(60)}}]);
 S3.talk('dark','celli',20,8,-1.5,'Ottilie, with a cello','a3-voices',chat('xcel',`celli: It has a wonderful echo. Sorry. That was in poor taste.`,`celli: I'm doing requests. Somebody asked for *anything that isn't a lullaby*.`));
 after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand people, and five closed doors'],who:[['voll',5,8,1.2],['drayman',10,8,-1.5],['vane',4,10,1.6],['halb',13,8,-1.4]],goal:'The crack\'s getting longer. They\'re all down at the docks, and nobody\'s opened a door.',run:async $=>{
   await tell($,`They've got prams. There's a man with a bath on his back.
    There are five ramps, and there's a line of guns at the bottom of every one. They're all pointing them at each other.
-   voll: You open yours, Rusk, and I'll open mine.
+   voll: You open yours, Maddox, and I'll open mine.
    drayman: And have you walk off with my hull?
    vane: I'm ordered to hold this dock. I'm holding it.
    Overhead, something undoes itself, with a long rip.`);
@@ -144,7 +154,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
    you: There's nobody in them.
    hart!: No. They're reserved.
    She sails at ten past four. It's exactly the time that it said on the timetable.`,f($,'ha-boy')&&`A boy with no coat on has brought four of Meliora's air tanks up the dock, on a trolley. He says nobody'd scheduled them.`);
-  if(f($,'vo-heard','ru-sand'))await tell($,`You pass Voll, and Overseer Rusk, sitting on the same crate. He's holding a baby. She's holding its hat.`);
+  if(f($,'vo-heard','ru-sand'))await tell($,`You pass Voll, and Overseer Maddox, sitting on the same crate. He's holding a baby. She's holding its hat.`);
   $.pay(100);$.stand('protectorate',1);$.stand('landfall',1)}});
 // ---------- the chair ----------
 S3.side('standby','Stand By',['a3-lanes'],[
@@ -172,7 +182,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
      vane: I believe that I'd rather you could.`,{like:['cass',2]}],keys:['"What if every world had a key?"',`vane: To what?
      you: To me.
      It makes him look about thirty.`,{like:['ledger',2]}]})}},
- {f:'lb-rusk',at:['chamber',23,8,'Overseer Rusk, doing sums on the back of a hymn sheet'],who:[['drayman',24,8,-1.5]],run:async $=>{await tell($,`drayman: You're going to vote against me. That's fine. I only want you to have the number.
+ {f:'lb-rusk',at:['chamber',23,8,'Overseer Maddox, doing sums on the back of a hymn sheet'],who:[['drayman',24,8,-1.5]],run:async $=>{await tell($,`drayman: You're going to vote against me. That's fine. I only want you to have the number.
    It's a big number. It's what it costs to keep nineteen worlds breathing for a day.
    drayman: Somebody's paid that. Every day. It wasn't you, and it wasn't the woman with the hat. Say what you like about us. Nobody ever suffocated in a profitable mine.
    juno: Nineteen did.

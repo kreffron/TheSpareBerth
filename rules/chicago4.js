@@ -9,7 +9,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    All the way along the street, the posts change. They've said POOR since you landed. Now it's one short word, in red. SIT.
    benny: It's not supposed to say that. I didn't know it *could* say that.`);
   await tell($,`Every loudspeaker in the Loop clicks on.
-   whit!: Captain. It's Honor. I've had to bring it forward, I'm afraid. I have Erie's heart, and I'll be back for Michigan's when I've loaded.
+   whit!: Captain. It's Honor. I've had to move it up, I'm sorry to say. I have Erie's heart, and I'll be back for Michigan's when I've loaded.
      you: There are thirty million people down here.
      whit: Thirty-one.
    juno!: You said *midnight!*
@@ -74,7 +74,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
     ask:['"What was she like, Miss Okafor? Before?"',`winnie: Honor? She used to do the voices. When we did the letters. She did a *wonderful* Denver.`,{set:'st-ask',like:['moru',1]}],
     on:['"Come on. It\'ll be worse if we sit down."',`winnie: That's right. I've sat down in this building before, and they gave me a job.`,{set:'st-on',like:['juno',1]}]});
   await tell($,`One small case, with a cardigan in it, and a slide rule. The lemons have gone.
-   whit: I hope that you aren't going to shout. I've had such a long day.
+   whit: I hope you aren't going to holler. I've had such a long day.
    winnie: Honor.
    whit: …Hello, Win. You shouldn't be out in this.
    winnie: What happened in Detroit?`);

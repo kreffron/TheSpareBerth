@@ -29,7 +29,7 @@ S3.side('names','Thirty Names',['a3-school'],[
      vane: I'd rather like it if there were a *Constance* again. I'd rather like it if she were a nuisance.`);$.like('cass',1)}},
   {f:'nn-rusk',at:['long',20,12,'The Company, doing its accounts'],who:[['drayman',20,13,3]],run:async $=>{await tell($,`drayman: Names. What are they paying?`);await choose($,'She isn\'t joking. She\'s got her pen out.',{pay:['Put down one mark.',`She looks at it. She writes you a receipt.
        drayman: That was my mother's. She'd have hated for it to go for nothing.
-       She's taken some trouble with the D.`,{set:'nn-paid',lean:'h1',like:['ledger',2]}],free:['"It\'s for thirty children, Rusk. They\'ve got nothing."',`drayman: Then they have something in common with me at their age.
+       She's taken some trouble with the D.`,{set:'nn-paid',lean:'h1',like:['ledger',2]}],free:['"It\'s for thirty children, Maddox. They\'ve got nothing."',`drayman: Then they have something in common with me at their age.
        drayman: Dorothea. It was my mother's. And don't you go telling anybody that I gave it away.`,{lean:'p1',like:['juno',2]}]})}},
   {f:'nn-ans',at:['arrivals',20,12,'Brother Anselm, and the saints'],who:[['anselm',20,13,3]],run:async $=>{await tell($,`anselm: Names! I have hundreds. There are the saints. Some of them were difficult people. I find that this is a comfort.
      anselm: So. Take Fiacre. He is for gardeners, and also for cabs. Take Zita. She lost her keys all her life. Take Drogo: he is for coffee, and for those whom nobody thinks are handsome.
@@ -87,7 +87,7 @@ S3.side('coats','Forty Coats',['a3-mile'],[
     hide:['"Get in the soup queue. Look hungry. Nobody\'ll know."',`eight: We *are* hungry.
      You can see it working. Then the lad at the back says, quietly, that somebody'd know. He would.
      He's got big ears, and a 31 on his cuff. "I hit somebody," he says. "He was only little."`,{lean:'w1',like:['neve',2]}]})}},
- {f:'fc-2',id:'mrsk',at:['long',4,7,'A woman, and a boy with a bandage'],who:[['mrsk',4,8,2.8],['joss',5,8,-2.8]],text:'Joss Kettridge got a broken arm, three Thursdays ago. He\'d like to see the one who did it. His mother isn\'t so sure.',run:async $=>{await tell($,`He's about twelve. He's got his arm in a sling, and it's been signed by everybody on the Mile.
+ {f:'fc-2',id:'mrsk',at:['long',4,7,'A woman, and a boy with a bandage'],who:[['mrsk',4,8,2.8],['joss',5,8,-2.8]],text:'Joss Kettridge got a broken arm, three Thursdays ago. He\'d like to see the one who did it. His mother isn\'t so sure.',run:async $=>{await tell($,`He's about twelve. He's got his arm in a sling, and it's been signed by everybody on the Parade.
    mrsk: Three Thursdays ago. He'd gone out to fetch the bin back in. It was our bin.
    mrsk: I had it all worked out, what I'd do. I'd got as far as the knife drawer. And then I thought, he'll be somebody's. He'll be some poor woman's. That didn't help. I just had to shut the drawer.`);
    await choose($,'"I know where he is," you say.',{meet:['"He\'d like to say something to you. You don\'t have to let him."',`mrsk: What, *sorry*?
@@ -153,7 +153,7 @@ S3.side('coats','Forty Coats',['a3-mile'],[
      There's one left on it. Somebody's sewn an 8 inside the collar, where it won't show.`,{set:'fc-home',lean:'m1',like:['tomas',3]}]});$.pay(90);$.stand('protectorate',1)}}]);
 // ---------- the pot ----------
 S3.side('pot','Not Since My Grandmother',['a3-mile'],[
- {f:'so4-1',id:'soon',at:['long',31,3,'Steam. There isn\'t supposed to be any steam'],who:[['soon',31,1,0]],text:'Auntie Soon\'s pot has been on the boil for sixty-one years. A flame eats air, so flames aren\'t allowed.',run:async $=>{await tell($,`It's the only shop on the Mile that's open. It's got a red lamp, and six stools, and a pot that you could take a bath in.
+ {f:'so4-1',id:'soon',at:['long',31,3,'Steam. There isn\'t supposed to be any steam'],who:[['soon',31,1,0]],text:'Auntie Soon\'s pot has been on the boil for sixty-one years. A flame eats air, so flames aren\'t allowed.',run:async $=>{await tell($,`It's the only shop on the Parade that's open. It's got a red lamp, and six stools, and a pot that you could take a bath in.
    soon: Sit, sit. You're letting the smell out.
    soon: My grandmother lit that. She came up on the second boat, with a chicken and a bad temper. It's never been off. Every night I put in what I take out. There's some of her still in there, somewhere. Not *literally*.
    There are two notes nailed to the counter. ALL OPEN FLAME TO CEASE. BY ORDER.
@@ -182,7 +182,7 @@ S3.side('pot','Not Since My Grandmother',['a3-mile'],[
    You can hear the whole shop listening.
    It goes on bubbling.
    soon: Well, Nan. There you are. It wasn't the fire. It was only the pot.
-   She turns on the lamp outside. All the way up the Mile, people are putting their heads out of doors.`);
+   She turns on the lamp outside. All the way up the Parade, people are putting their heads out of doors.`);
    await choose($,'She\'s filling a jar. She\'s doing it with a small ladle.',{jar:['"Is that for us?"',`soon: It's the start of one. You top it up. You never let it get cold, and you never let it get empty.
      soon: You're going a long way. Somebody'll be hungry when you get there. They always are.
      Moru takes it. She puts it inside her coat, next to the bell.`,{set:'pot-jar',like:['moru',3]}],
@@ -215,7 +215,7 @@ S3.side('quintet','Until the Last Page',['a3-voices'],[
        keir: I'll get my case.`,{like:['juno',1]}]})}},
   {f:'qq-petra',at:['long',18,11,'Petra Dunn, counting sandwiches'],who:[['petra',17,11,1.5]],run:async $=>{await tell($,`petra: Ninety-four. Ninety-five. She has me do it hourly.
      petra: She pays. I've got two little ones, and she *pays*. I'm not proud of it. I was second fiddle. You do get used to not being asked.
-     She has a callus, under her chin. She keeps touching it.`);await choose($,'Rusk is watching you, from the window.',{ask:['"Rusk! Can we borrow your clerk?"',`drayman!: By the hour or by the day?
+     She has a callus, under her chin. She keeps touching it.`);await choose($,'Maddox is watching you, from the window.',{ask:['"Maddox! Can we borrow your clerk?"',`drayman!: By the hour or by the day?
        "By the page."`,{lean:'h1',like:['juno',2]}],five:['"We\'re not asking second fiddle. We\'re asking Petra."',`petra: You'll want the tempo from me, you know. Halvor rushes. He's always rushed. Nobody's ever *told* him.`,{lean:'p1',like:['moru',2]}]})}},
   {f:'qq-jos',at:['meadow',24,4,'A tree that\'s got a double bass behind it'],who:[['josune',25,4,-1.5]],run:async $=>{await tell($,`She's six foot one. She's standing behind a tree that's about as wide as a broom.
      josune: Nobody's here.

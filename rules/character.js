@@ -258,7 +258,7 @@ s1|“Juno. The one in the hat.”
 d1|“It’s the oldest law there is. You all swore
 p2|“Una! Nasrin! You know your own people.
 d2|“Commander Vane! Put your people on the doors.
-w2|“Rusk! They’re your fans! How long
+w2|“Maddox! They’re your fans! How long
 m2|“Everybody look after whoever’s next to you!
 m1|“Look up. Look at what you’re cutting.”
 s1|Go straight at them.

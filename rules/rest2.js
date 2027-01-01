@@ -24,7 +24,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    A small bell goes. It's on Moru's coat.`);
   await tell($,`vance: No.
    She's neat, and pale, and she has a Secunda badge, and she hasn't taken her coat off.
-   vance: I'm sorry. I'm Dr. Vance. I came to close you down, actually. I've been here for four days, and I keep on being given a mop.
+   vance: I'm sorry. I'm Dr. Nwosu. I came to close you down, actually. I've been here for four days, and I keep on being given a mop.
    vance: The Gray takes one in five. I had a ward at Secunda with sixty beds in it. I let one ship in, because they asked. I have four beds now.
    vance: There are eleven hundred sick people on this island. If you open that door, you'll kill two hundred of them. That isn't unkind. It's only sums.`);
   const a=await choose($,'Everybody\'s looking at Mother Ita. Mother Ita\'s looking hard at the headset.',{law:['"Nobody\'s refused air, water or a berth. It\'s the oldest law there is."',`vance: I know. I know it is. I have it over my desk.
@@ -65,12 +65,12 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    ros: So it isn't catching?
    tomas: Madam, it's a box. I could cure half of your ship with a screwdriver, if somebody would hold the lamp.
    Captain Tovar sits down on the deck. She puts her head on her knees, and she shakes, and she laughs, and it goes on for a good long time.`)}},
-{f:'br-gray0',id:'vance',at:['wards',12,6,'Dr. Vance, by a bed'],who:[['vance',13,6,-1.5],['fintan',11,5,1],['nurse',18,7,1]],goal:'It\'s the filters. Go and tell them, in the Long Ward.',run:async $=>{
+{f:'br-gray0',id:'vance',at:['wards',12,6,'Dr. Nwosu, by a bed'],who:[['vance',13,6,-1.5],['fintan',11,5,1],['nurse',18,7,1]],goal:'It\'s the filters. Go and tell them, in the Long Ward.',run:async $=>{
   await tell($,`vance: No. I'm sorry. It's a lovely idea. But you've been aboard, and now you've come back, and look.
    It's Bo. She's six. She came up the stair on Sunday, holding a chicken.
    vance: It's here. It's been two hours. You brought it with you.
    juno: She was gray yesterday.`);
-  await choose($,'Dr. Vance has got her hand on Bo\'s hand. She\'s doing it without having noticed.',{bees:['"The bees stopped flying nine days ago. When did your new filters go in?"',`fintan: N-nine days. I signed for them. They'd got a…
+  await choose($,'Dr. Nwosu has got her hand on Bo\'s hand. She\'s doing it without having noticed.',{bees:['"The bees stopped flying nine days ago. When did your new filters go in?"',`fintan: N-nine days. I signed for them. They'd got a…
      He's stopped. There's a white pipe, and it goes all the way down the left-hand side.
      fintan: They'd got a bow on.`,{set:'gr-bees',like:['tomas',1]}],
     box:['Put the box on the bed. Open it.',`She turns the filter over. It runs out all over the clean sheet.
@@ -135,7 +135,7 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
    ${late?`And up there, in the orchard, there are two hives that Cuddy's taken the lids off, and shut again. There's a third. He's kneeling down beside it with his ear on the wood. After a long time, somebody small comes out, and shakes herself, and has a look at the sky.`:`And up there, in the orchard, on the lid of a hive, one bee comes out, and shakes herself, and has a look at the sky.`}
    tomas: There. There. Good girl.`);$.set('br-air')}},
 {f:'br-meet',id:'ita',at:['refectory',14,7,'Everyone who can stand up'],who:[['ita',15,7,-1.4],['vance',17,8,-1.6],['fintan',18,6,-1.8],['oonagh',12,8,1.2],['cuddy',20,10,-2],['ros',12,6,.6],['aber',21,3,-.8],['pilar',16,10,2.8]],goal:'Mother Ita\'s asked everyone to come to the long table. The monks, and the sick as well.',run:async $=>{
-  await tell($,`ita: It isn't catching. That's the good news. So we can have them. And that's three hundred and twelve, and we've eleven hundred, and there's food for nine days as it is. And Secunda's got a cordon up there that doesn't care what it is. If we land that ship, then they'll land on us.
+  await tell($,`ita: It isn't catching. That's the good news. So we can have them. And that's three hundred and twelve, and we've eleven hundred, and there's food for ten days as it is. And Secunda's got a cordon up there that doesn't care what it is. If we land that ship, then they'll land on us.
    ${f($,'br-hives')?`Brother Fintan's got a blanket round him. He's been told to stay in bed. He's a doctor, so he hasn't.
    `:''}ita: I could decide it. I'm the boss. But it isn't my bed that somebody'd be sleeping in. So I'm asking.`);
   await tell($,`aber: I have been dying here for twelve years, and I've never been asked to budge up.

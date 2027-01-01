@@ -1,7 +1,7 @@
 // The chart in the cockpit. After Act 1, three worlds can be visited in any order, left half done, and come back to.
 import * as P from './perpetua.js';import * as O from './ombra.js';import * as Tern from './tern3.js';import {T} from './tern.js';import * as Rest from './rest3.js';import {B} from './rest.js';
 import * as Ring from './ring.js';import {L} from './extra1.js';import {O2} from './extra2.js';
-import {tell} from './kit.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
+import {tell} from './kit.js';import {lanes,lanesLine} from './lanes.js';import {hail} from './hers.js';import {grain} from './grain.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
 const f=($,...x)=>$.has(...x);
 const begun=($,k)=>f($,MAP[k].begun);
 // ---------- when it would be the wrong moment to go ----------
@@ -24,19 +24,19 @@ const own=k=>Object.keys({...({pp:P.TITLES,om:O.TITLES}[k]||{}),...({pp:L,om:O2,
 const unfinished=($,k)=>{const ids=own(k);return Object.entries($.S.quests||{}).filter(([id,q])=>!q.d&&ids.includes(id)).map(([,q])=>q.t)};
 export function chart($){const S=$.S,here=port(S),n=doneOf(S),o=[];for(const k of[...THREE,'br','ac']){
     const shut=k==='br'?n<3:k==='ac'?!over(S,'br'):false,b=begun($,k),d=over(S,k);if(k==='ac'&&shut)continue;
-    o.push({id:k,name:MAP[k].name,here:k===here,shut,state:shut?'shut':d?'done':b?'going':'new',main:!shut&&!d,note:shut?'You’ll need all four parts of the letter first.':NOTE[k][b?1:0]||NOTE[k][0],left:b?unfinished($,k):[]})}return o}
+    o.push({id:k,name:MAP[k].name,here:k===here,shut,state:shut?'shut':d?'done':b?'going':'new',main:!shut&&!d,note:shut?'You’ll need all four parts of the letter first.':NOTE[k][b?1:0]||NOTE[k][0],left:b?unfinished($,k):[]})}o.lanes=lanes(S);return o}
 const STATE={new:'You haven’t been',going:'Not finished',done:'Finished',shut:'Not yet'};export {STATE};
 // ---------- going ----------
 export async function rise($){await $.floor()}
 async function open($){const l=chart($),ui=$.ui.chart;let k;
-  if(ui)k=await ui(l);else{const a=await $.ask('Where to?',[...l.filter(q=>!q.shut&&!q.here).map(q=>({id:q.id,text:`${q.name}. ${STATE[q.state]}.`})),{id:'no',text:'Stay where we are.'}]);k=a.id==='no'?null:a.id}
+  if(ui)k=await ui(l);else{const a=await $.ask([lanesLine($.S),'Where to?'].filter(Boolean).join(' '),[...l.filter(q=>!q.shut&&!q.here).map(q=>({id:q.id,text:`${q.name}. ${STATE[q.state]}.`})),{id:'no',text:'Stay where we are.'}]);k=a.id==='no'?null:a.id}
   if(k&&l.some(q=>q.id===k&&!q.shut&&!q.here))await fly($,k)}
 export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot($))return tell($,STAY[was]);
   if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';return Ring.start($)}
   (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
     `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`Quiet, between places.`,
     `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
-  await $.move('ship',21,7);await $.floor();$.muster(false);await onTheWay($);
+  await $.move('ship',21,7);await $.floor();$.muster(false);if(!await hail($))await grain($);await onTheWay($);
   if(first)return BEGIN[k]($);
   $.goal(over(S,k)?chartGoal(S):S.goals[k]||S.goal);if(over(S,k))await arrive($,k);await $.ui.refresh?.()}
 const BEGIN={pp:async $=>{$.goal('Take the tender across to the Perpetua. Ilya Marsh is somewhere aboard, and so is a part of the letter.');await $.ui.refresh?.()},om:O.start,tn:Tern.start,br:Rest.start};

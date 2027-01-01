@@ -30,7 +30,7 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `turn` | Somebody’s turn in a fight. See below | See below |
 | `effect` | `kind` and `with`: something to see, such as a door blowing in or rain starting. game/explore.js, `show_`, says what each one looks like | `{}` when it’s been seen |
 | `levelup` | `level`, `hero` | `{}` (choices are filled in for you until the screen is built) |
-| `chart` | `worlds[]`: `id`, `name`, `shut`, `here`, `state` | `{"id":"…"}` or `{"id":null}` |
+| `chart` | `worlds[]`: `id`, `name`, `shut`, `here`, `state`. `lanes`: `open` and `all` (how many of the forty-one lanes are left; show it on the chart), or null before Act 2 | `{"id":"…"}` or `{"id":null}` |
 | `shop` | `name`, `text`, `money`, `stock` | `{"buy":"<id>"}`, asked again each time, then `{}` to leave |
 | `loot`, `bench` | What was found; the workbench | `{}` |
 

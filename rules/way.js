@@ -12,7 +12,7 @@ export const WAY=[
   await choose($,'It\'s five more days to anywhere. You\'d get there, without a spare. You\'d just have to be lucky.',{give:['"Give them the filter."',`Tomas goes across with it himself. He's gone for an hour. He comes back with a jar of pickled eggs, and a look on his face.
      tomas!: There's a lad of nine over there. He's been holding his breath on the odd numbers. It was a *game*, they told him.
      Nobody complains about the air for the rest of the trip.`,{lean:'m2',like:['tomas',3],set:'way-gave'}],
-   tow:['"Get a line on her. They can all come and breathe in here."',`It takes nine days, and not five. The boy sleeps in the gun locker, because he's asked to.
+   tow:['"Get a line on her. They can all come and breathe in here."',`It takes eight days, and not five. The boy sleeps in the gun locker, because he's asked to.
      At the far end, their skipper shakes your hand for so long that you have to sit down.
      skip: I'd stopped calling, you know. That was only Billy, with the spoon.`,{lean:'d2',like:['moru',2],set:'way-tow'}],
    sell:['"We\'ve got a Number Four. What have you got?"',`skip: There's sixty marks. And there's my watch.

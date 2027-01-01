@@ -129,7 +129,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   {f:'ne-nave',id:'card',at:['nave',13,6,'A small man, up a ladder'],who:[['card',13,5,0],['nurseb',9,9,1.2]],run:async $=>{await tell($,`Nine hundred cots, and a smell of wet coats, and candles, and old stone.
      card: Would you hold that? No, the bottom. Thank you. It's the bulb.
      nurseb: He's the cardinal. We've told him to stay off the ladder.
-     card: I'm only Tomasz. I'm the one who's tall enough. I'm not, but I've got the ladder.`);
+     card: I'm only Casimir. I'm the one who's tall enough. I'm not, but I've got the ladder.`);
      await tell($,`card: You've come a long way to be asked for something. I'm sorry. I'd have liked to give you lunch first.
      card: It's plants. We had them on every roof. The seeds are tired. They come up, and they look around, and they lie down again. If you had something that was used to the dark…
      neve?: There's a wood. It's all dark. It sings.
@@ -167,7 +167,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`A hundred and ten floors up, the air's perfect. You'd forgotten. There are lemons, in a bowl.
    You can see the whole city, and it's dark, and there are thirty-one million people in it.
    foss: Captain! What a small galaxy! I'm in tickets, now.
-   whit: Do sit down. I'm Honor. I'm not going to pretend that I'm nice. It wastes so much time.`,f($,'wh-one')?`whit: We've spoken, you know. I called a ship. You have a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I called a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
+   whit: Go ahead and sit. I'm Honor. I'm not going to pretend that I'm nice. It wastes so much time.`,f($,'wh-one')?`whit: We've spoken, you know. I called a ship. You have a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I called a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
    whit: The seats are from Meliora. A Miss Hart sent them on ahead, before the lanes went. She's marvelous.`);
   await tell($,`tomas: And what do they run on? Your ships?
    whit: The Lungs. The other two. I'll need them both.
@@ -374,7 +374,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    juno: No, Benny.
    He takes off the tank. He puts it down on the sand.`);
   await choose($,'It\'s nearly dark. There\'s room in three places.',{roof:['Lie down on the sand, next to Neve.',`neve!: Don't talk. I'm listening to it not have a lid on.`,{like:['neve',2]}],
-    lake:['Take your boots off, and go and stand in it.',`It's so cold that you shout. Up on the dune, forty people cheer.
+    lake:['Take your boots off, and go and stand in it.',`It's so cold that you shout. Up on the dune, thirty people cheer.
      It comes up over your feet, and goes back, and comes up again. Nobody's running it.`,{like:['cass',1]}],
     cart:['Help Mr. Papadakis with the onions.',`hotdog: Finer. *Finer*. What are you, building a wall?
      He takes the knife off you. He gives you a hot dog. He won't take anything for it, and he's furious about that as well.`,{like:['tomas',1]}]});

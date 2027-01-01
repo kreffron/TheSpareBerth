@@ -143,7 +143,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    frankie: Nobody. I'd just hoped.`);
   await tell($,`juno: All right. Is somebody going to say it, or am I?
    ledger: I had been waiting for a suitable gap.
-   juno: They'll shout. You know they will: Vane, and Rusk, and that lot with the drum. And then they'll run out, and it'll go quiet, and three thousand people are going to turn round and look at you. So what are you going to say?
+   juno: They'll shout. You know they will: Vane, and Maddox, and that lot with the drum. And then they'll run out, and it'll go quiet, and three thousand people are going to turn round and look at you. So what are you going to say?
    caldis: One might let the poor creature finish its —
    juno: No, one mightn't. I want to know. I've got to stand next to it.
    moru: I am thinking that the Captain does not know.
@@ -199,14 +199,14 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      It's what he's like, and they believe him. There's a line of blue coats down each stair, holding hands, so that nobody goes over the edge. Some of them can't be twenty.
      They're the last ones out. Cass is the very last.
      cass!: All clear, sir. I looked under the seats.`,{set:'end-reform',like:['cass',4]}],
-    charter:['"Rusk! They\'re your fans! How long, and how much?"',`drayman: Four minutes. Two, if nobody asks me for a receipt!
+    charter:['"Maddox! They\'re your fans! How long, and how much?"',`drayman: Four minutes. Two, if nobody asks me for a receipt!
      juno!: I'm asking!
      She's already got her shoes off. She goes up the lighting ladder in her stockings, at sixty, with a wrench in her teeth and the key round her neck. There's a bang, and a lot of feathers.
      And then it comes down on you, cold, like somebody opening a window on the sea.
      juno!: And you publish what it cost. All of it. And there's a cap. And if anybody's air ever gets cut off, then it's yours that goes first.
      drayman: I'm up a *ladder*, Abara!
      juno!: Yeah. Say yes.`,{set:'end-charter',like:['juno',2]}],
-    none:['"Everybody look after whoever\'s next to you! Now! Go!"',`They do. It isn't tidy. There's a miner with a duchess over his shoulder. There's a man from Landfall carrying one of Rusk's clerks, and telling him what he thinks of him, all the way down.
+    none:['"Everybody look after whoever\'s next to you! Now! Go!"',`They do. It isn't tidy. There's a miner with a duchess over his shoulder. There's a man from Landfall carrying one of Maddox's clerks, and telling him what he thinks of him, all the way down.
      It takes nearly all of the ten minutes. Eleven people faint, and all eleven of them wake up outside, on somebody's coat.
      Voll went back in twice. They weren't his.`,{set:'end-none',like:['neve',1]}]});
   await $.move('long',28,2);
@@ -219,13 +219,13 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      vane: I'd want every world to have a key. And I'd want somebody to come round every week, and see that nobody's sitting on the floor.
      cass!: There could be tea, sir. It could go in the oath.`:a.id==='charter'?`drayman: A cap. An *inspector*. You're a wicked woman, Abara.
      juno!: You got it going in two minutes. I timed you. You could have done that for Kestrel.
-     Rusk's looking at her feet. There's a hole in one of her stockings.
+     Maddox's looking at her feet. There's a hole in one of her stockings.
      drayman: Give me the pen.`:`voll: That's it, then. No flag. No charter. That's what we *said!*
      It's the only cheer. It goes up, and it comes down again. He looks round to see who else was in it.
      una: Well. It's an answer. It's a lonely one. I'd still come if you rang.`);
   await tell($,`Mrs. Pruett's found the back of an old seating plan. It goes along the bottom step, and then up to the next one. It takes most of the afternoon. People keep losing the pencil.
    ledger: One thousand, nine hundred and forty names. I have also got a feather.`);
-  await tell($,`Somebody's come along the Mile, and stopped at the bottom of the steps. It's Clemency Hart.
+  await tell($,`Somebody's come along the Parade, and stopped at the bottom of the steps. It's Clemency Hart.
    Una takes her hat off the step next to her.
    una: There's a place here, love. We've been keeping it.
    hart: That is kind. No, thank you. I won't.
@@ -276,7 +276,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    He says it quietly. He doesn't say it to anybody.
    maren!: He used to alphabetize the biscuits.
    Nobody laughs. She's got down on the floor next to him. She's doing up his button.${aboard($,'moru')?`
-   moru: He is not asking for anything. I am sitting with him anyway.`:''}`);if(f($,'qt-done'))await tell($,`It's quiet enough to hear the Mile from down here.`);
+   moru: He is not asking for anything. I am sitting with him anyway.`:''}`);if(f($,'qt-done'))await tell($,`It's quiet enough to hear the Parade from down here.`);
   await tell($,`tomas: It's holding. What's left of it. But it won't hold from here. It wants somebody at the other end.
    tomas: Captain. It'll take one ship. It'll take her there, and I don't know if it'll take her back.
    They've all started picking up their bags.`);await $.floor()}},

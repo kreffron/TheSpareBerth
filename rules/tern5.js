@@ -31,7 +31,7 @@ after('tn-store',{f:'tn-storm',meet:['skerry',16,10,`You come up out of the Lard
       By morning, every child in Skerry's found it.`,lose:`So does the shelf.`}]})}}],run:async $=>{await tell($,`And then the wind drops, all at once.
    ragna: That's not ours.
    Eight of them, with sledges, are at the back of the Keel, taking the stove.`);
-  await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's just that it's the only thing they couldn't lift, with you holding on to it.
+  await battle($,[['enforcer',18,4,'Bailiff Sergeant'],['trooper',15,2,'Bailiff 1'],['trooper',19,5,'Bailiff 2'],['burner',27,8,'Bailiff with a torch'],['spotter',28,5,'Bailiff’s Lookout'],['raider',17,13,'Bailiff’s Driver']],{scale:.92,way:{q:"The sergeant’s got the rope over his shoulder. He hasn’t started to pull.",text:"“That’s the only heat in the Keel. You’ll be back at midnight, asking to sit by it.”",skill:"persuasion",dc:18,win:"He looks up at the sky. He’s been out in it all day. They leave the stove where it is. Two of them stay for the soup, and the report doesn’t say which two.",lose:"“I’ve a stove of my own,” he says. “It’s got somebody else’s name on it as well.” He leans into the rope."},goal:{type:"stop",text:"The sergeant’s got the big stove on a sledge, and he’s pulling it himself. Don’t let him get it down the hill."}},`You wake up under a stove. It's just that it's the only thing they couldn't lift, with you holding on to it.
     una: Again, please. We have a kettle on it.`);
   await tell($,`They go. They leave a sledge, and a hat, and one small stove that nobody's ever seen before.`)}});
 // ---------- the fork: down the hole, or up to the Kettle ----------
@@ -88,7 +88,7 @@ after('tn-heat',{f:'tn-lemon',id:'sable',at:['kettle',14,3,'Somebody, by the lem
 after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and nobody\'s come out. Go aboard and see what she\'s carrying.',parts:[
  {f:'co-crates',at:['relief',5,6,'Crates, stacked to the roof'],run:async $=>tell($,`Air tanks, the big gray ones, all empty, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
    ledger: They have brought two hundred and forty people, and nothing at all to give anybody. I would not call it a relief ship. I would call it a bucket.`)},
- {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`Two beds, nine people. They're not hurt, only thin. One of them's asleep with a spoon in his hand.
+ {f:'co-sick',at:['relief',12,4,'The sick bay'],who:[['ensign',13,4,-1.5]],run:async $=>{await tell($,`Two beds, seven people. They're not hurt, only thin. One of them's asleep with a spoon in his hand.
    ensign: They fainted. On watch. It isn't catching. It's… We're on a third.
    ensign: We haven't been paid since the spring.
    cass?: We've got biscuits.
@@ -96,17 +96,17 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
  {f:'co-orders',at:['relief',19,2,'A desk, with a lamp flashing on it'],run:async $=>{await tell($,`The lamp on it's marked LANE, and it's flashing.
    honor: Resident? …No. You breathe differently. Who's that?
    There's a square of glass over the lamp. It warms up, a line at a time, and there's a woman in it. She's gray, and neat, and she's writing something down.
-   honor: A courier! How nice. It's four in the morning here, and I'm after one small number, and nobody will give it to me. How many ships have you got, out there, that could still make a long crossing?`);
+   honor: A courier! Well, how about that. It's four in the morning here, and I'm after one small number, and nobody will give it to me. How many ships have you got, out there, that could still make a long crossing?`);
    await choose($,'She\'s looking at you as if you\'d come about a job.',{one:['"I\'ve got one."',`honor: One. And what does she carry?
      You tell her. It's eleven people, and a lot of rope, and a berth that you keep empty.
      honor: Empty? Whatever for?
      you: It's for whoever needs it.
      honor: No. I can't get that to add up. I'll have to come back to it.`,{set:'wh-one'}],
-    why:['"What\'s it for?"',`honor: I'm making a list. I've been making it for thirty-five years. It's terribly dull, and somebody's got to.
+    why:['"What\'s it for?"',`honor: I'm making a list. I've been making it for thirty-five years. It's awful dull, and somebody's got to.
      you: What's it a list of?
      honor: Chairs, mostly.`],
-    lots:['"Hundreds."',`honor: No, you haven't. But thank you. It's a long time since anybody's tried to cheer me up.`]});$.set('wh-rang');
-   await tell($,`honor: Look after her, won't you? Good night, Captain.
+    lots:['"Hundreds."',`honor: No, you haven't. But I appreciate it. It's a long time since anybody's tried to cheer me up.`]});$.set('wh-rang');
+   await tell($,`honor: You take care of her, now. Good night, Captain.
    The lamp goes out.
    tomas: There's only one lane that needs a lamp like that. How far off *was* she?
    There's one sheet of paper under the telephone. "Collect reserve air. Collect watchman, if any. Do not engage with the population. Do not promise anything. M. Achterberg, Resident."
@@ -143,16 +143,20 @@ T.side('east','The Eastern Hulls',['tn-storm'],[
       ane: I was going to tell them I'd forgotten. I hadn't worked out what happens after that.`,{like:['juno',1]}],
      angry:['"There\'s a baby down there with no front door."',`ane: I know. I can hear it, when the wind's right.`,{like:['cass',1]}]});
    await tell($,`Something crunches, outside. It's a lot of boots.`);
-   await battle($,[['enforcer',26,14,'Bailiff Collector'],['trooper',24,12,'Bailiff 1'],['trooper',27,10,'Bailiff 2'],['burner',29,9,'Bailiff with a torch'],['mender',25,15,'Bailiff’s Medic']],{scale:.76,goal:{type:'guard',ward:['trooper',30,13,'Ane','ane'],text:'Keep them away from Ane\'s door.'}},`You wake up indoors. It's four families to a hull, and they've given you the bed.`);$.pay(90)}},
- {f:'ea-3',at:['skerry',4,4,'Una\'s own front door'],who:[['otto',5,3,.4],['ane',3,3,.6],['una',4,2,0]],text:$=>f($,'ea-lamp')?'There are fourteen new lamps on Tern, at the eastern end. You can see them from the Keel.':'Una went out to the eastern hulls herself, with a lamp under each arm. It took her six years and twenty minutes.',run:async $=>{await tell($,`The two of them have stopped at the gate. They won't come any nearer.
+   await battle($,[['enforcer',26,14,'Bailiff Collector'],['trooper',24,12,'Bailiff 1'],['trooper',27,10,'Bailiff 2'],['burner',29,9,'Bailiff with a torch'],['mender',25,15,'Bailiff’s Medic']],{scale:.76,way:{q:"The one in front has a list, and a lamp. He’s reading the numbers on the hulls.",text:"“Wrong hull. She went through the ice in the spring. Ask anybody.”",skill:"deception",dc:18,win:"He looks at the hull, and at the baby’s washing on the line outside it. He crosses something off. “That’s what I’ve got down,” he says. They go on to the next one.",lose:"“Then who’s hung out the washing?” he says."},goal:{type:'guard',ward:['trooper',30,13,'Ane','ane'],text:'Keep them away from Ane\'s door.'}},`You wake up indoors. It's four families to a hull, and they've given you the bed.`);$.pay(90)}},
+ {f:'ea-3',at:['skerry',4,4,'Una\'s own front door'],who:[['otto',5,3,.4],['ane',3,3,.6],['una',4,2,0]],text:$=>f($,'ea-no')?'The eastern hulls made their own lamps, the second winter, out of tins. They didn\'t want Una\'s. They\'d been counting hers for six years.':'Ane went in and said it, where it was warm. Otto waited at the gate.',run:async $=>{await tell($,`The two of them have stopped at the gate. They won't come any nearer.
    una: Who's that? Is that… You're the ones from the east. We thought you'd… We've left you alone. We thought you liked it.
    otto: We thought you did.`);
-   await choose($,'It goes on for a bit. Nobody\'s going to say it. It\'s killing them.',{lamp:['Take the lamp out of Una\'s window. Put it in Otto\'s hands.',`una: That's my lamp.
-      una: I have one.
-      una: Yes. Yes, I have. Far too many. I don't know where to put them all. You'd be doing me a kindness.`,{set:'ea-lamp',like:['cass',2]}],
-     tell:['"Ane\'s been talking to the bond men. She\'s stopped. She\'d like to say so."',`It's quiet.
-      ane: I would. I'd like to say so.
-      una: Would you like to come in and say it where it's warm?`,{like:['juno',1]}]});$.pay(60)}}]);
+  await choose($,'It goes on for a bit. Nobody\'s going to say it. It\'s killing them.',{lamp:['Take the lamp out of Una\'s window. Put it in Otto\'s hands.',`He holds it. He's careful with it. Then he puts it down on the step.
+     otto: We've got lamps. We made them, the second winter, out of tins. They're not green, and they're not red. They're only lamps.
+     otto: Six years, we could see yours from the east end. Every one. We used to count them.
+     una: We didn't know that you wanted —
+     otto: No. You didn't ask.
+     They go back along the path that nobody's cleared. Una stands at the gate until she can't see them. She's still got her hand out.`,{set:'ea-no',like:['cass',1]}],
+    tell:['"Ane\'s been talking to the bond men. She\'s stopped. She\'d like to say so."',`It's quiet.
+     ane: I would. I'd like to say so.
+     una: Would you like to come in and say it where it's warm?
+     Ane goes in. Otto stays at the gate, in the snow, for as long as it takes. He'd rather.`,{like:['juno',1]}]});$.pay(60)}}]);
 // ---------- the doctor's round ----------
 T.side('round','The Doctor\'s Round',['tn-dive'],[
  {f:'dr2-1',at:['skerry',17,14,'Sister Solveig\'s medicine shelf'],who:[['solveig',18,14,-1.4]],text:'Tern\'s last doctor left in the spring. Sister Solveig has a list of who\'s poorly, and a shelf with one bottle on it.',run:async $=>{await tell($,`solveig: That's iodine. That's all of it. I've been putting it on everything. It's good for morale: it stings.
@@ -205,9 +209,12 @@ T.side('hats','Eleven Hats',['tn-rask'],[
      take:['Take the rifle off him.','']});
    if(!f($,'ha-talked')){await battle($,[['trooper',19,14,'Landfall Jonas'],['raider',16,13,'Landfall Hat 1'],['raider',22,13,'Landfall Hat 2'],['trooper',11,15,'Landfall Hat 3'],['gunner',9,12,'Landfall Hat 4']],{scale:.8,goal:{type:"leader",text:"It’s Jonas they’re following. They’d follow anybody."}},`They're standing round you, looking rather worried.
       jonas: Is he… Are you all right? We didn't mean to do it that hard.`);await tell($,`Nobody's badly hurt. You were careful, and so, it turns out, were they.`)}$.pay(60)}},
- {f:'ha-3',at:['skerry',6,10,'A row of hats, on a wall'],who:[['siv',7,10,-1.4],['jonas',8,10,-1.4]],wait:'tn-meet2',text:$=>f($,'ha-talked')?'Jonas spoke on Tuesday. It took him half an hour, and nobody’s chair creaked. They’ve put him in charge of what happens next time.':'Eleven hats came home. They’re using them for the seed potatoes.',run:async $=>{await tell($,`siv: Mam cried.
+ {f:'ha-3',at:['skerry',6,10,'A row of hats, on a wall'],who:[['siv',7,10,-1.4],['jonas',8,10,-1.4]],wait:'tn-meet2',text:$=>f($,'ha-talked')?'Jonas spoke on Tuesday. It took him half an hour, and nobody’s chair creaked. Ten hats came home. The eleventh is Torben’s, and he stayed.':'Ten hats came home. They’re using them for the seed potatoes. The eleventh is Torben’s. He stayed with Landfall, and his mother won’t have it taken down.',run:async $=>{await tell($,`siv: Mam cried.
    siv: And then she said, "You've got *fat*," and she sat me down, and she gave me more.
-   There are eleven hats on the wall, in a row. Somebody's put a potato in each one.`);$.like('neve',1)}}]);
+   There are eleven hats on the wall, in a row. Somebody's put a potato in ten of them.
+   jonas: The end one's Torben's. His mam won't have a potato in it. She won't have it taken down, either.
+   jonas: He isn't dead. He's on the redoubt wall, with a rifle. He says that he's fed. He said to tell her that he's fed.
+   siv: She lays his place, every night. I went round to say. She wouldn't come to the door.`);$.like('neve',1)}}]);
 // ---------- the school run ----------
 
 // ---------- what Tor knitted ----------

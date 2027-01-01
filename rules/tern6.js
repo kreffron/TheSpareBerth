@@ -165,13 +165,14 @@ T.side('cakes','The Harvest Tea',['tn-store','tn-meet1'],[
      share:['Empty your pockets onto the table.',`It's ration biscuit, and a bit fluffy, and there's enough for about a crumb each.
      magnus: That's cheating. That's got flour in it!
      They cut it with a ruler.`,{set:'ck-shared',like:['juno',1]}]})}},
- {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus won, with a cake made out of ledger paper. You could still read the numbers. That was the point.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and twelve years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.`);
-   await choose($,'There\'s a small tin cup, with a hundred and twelve names on it.',{dora:['"The sponge."',`dora: It's light!
+ {f:'ck-2',at:['thing',14,3,'The prize-giving'],who:[['gudrun',16,3,-1.6],['dora',11,3,1],['magnus',9,3,1.4]],text:$=>f($,'ck-dora')?'Dora\'s bath sponge won the Harvest Tea. She\'s had it framed.':f($,'ck-magnus')?'Magnus\'s cake was the stock book. Everybody read their slice. Nobody was given the cup. It\'s in the chest, with the flags.':'Everybody won. There\'s a five-way tie, and it\'s going to be argued about for a hundred and twelve years.',run:async $=>{await tell($,`magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.`);
+  await choose($,'There\'s a small tin cup, with a hundred and twelve names on it.',{dora:['"The sponge."',`dora: It's light!
      It is.`,{set:'ck-dora'}],
-     magnus:['"The paper one. Everybody ought to have a slice."',`They pass it along. They all take a page. It goes quiet, from one end of the table to the other.
-     gudrun: Oh, Magnus. You silly man. Why didn't you say?
-     magnus: I'd used up all of the icing.`,{set:'ck-magnus',like:['cass',2]}],
-     tie:['"It\'s a tie."',`"Between which ones?" says everybody.
+    magnus:['"The paper one. Everybody ought to have a slice."',`They pass it along. They all take a page. It goes quiet, from one end of the table to the other.
+     gudrun: There's nothing on mine, after the turn of the year.
+     magnus: No. There isn't anything on any of them.
+     Nobody gives out the cup. Gudrun wraps it up in a tea towel, and puts it in the chest with the flags. She doesn't write anything on it.`,{set:'ck-magnus',like:['cass',2]}],
+    tie:['"It\'s a tie."',`"Between which ones?" says everybody.
      "All of them."`,{set:'ck-tie'}]});$.pay(40);$.like('cass',1)}}]);
 // ---------- the wrong light ----------
 

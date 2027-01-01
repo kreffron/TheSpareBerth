@@ -85,7 +85,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
       You're just getting to the bit with the duke, when you find you've been telling it to the chicken.`,{like:['moru',1]}],
      count:['"Do you want to count the lamps with me?"',`bo: One. Two. Three. There's one that's flickering. Four.
       She gets to nineteen. You go on, for a while, by yourself.`,{like:['juno',1]}]})}},
- {f:'ni-fin',at:['wards',26,7,'A trolley, with somebody behind it'],who:[['fintan',27,7,-1.4],['vance',25,6,1]],run:async $=>{await tell($,`Fintan's sitting on the floor. Dr. Vance is sitting next to him. They have one orange.
+ {f:'ni-fin',at:['wards',26,7,'A trolley, with somebody behind it'],who:[['fintan',27,7,-1.4],['vance',25,6,1]],run:async $=>{await tell($,`Fintan's sitting on the floor. Dr. Nwosu is sitting next to him. They have one orange.
     fintan: I'm just having a m-minute. I'm c-coming back. I've told her what time.
     vance: Two-fifteen. It's two-eleven.
     vance: There were fifty-six. I can tell you all of them. I've not told anybody. I say "the patients".`);await choose($,'There\'s a good solid bit of wall next to them.',{sit:['Sit down as well.',`vance: Anders. He'd got a tattoo of a horse. Aylward. She was a dentist. She said that my teeth were a disgrace…
@@ -185,9 +185,9 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    She takes the Door off. She carries it four paces, out into the open, and she plants it in the ground, on its edge, in front of the forty people on the stair.
    moru!: There. Now it is a wall.
    moru!: I am always thinking that I am the one who shuts it. And I could have been doing *this*.`);$.set('mo-door');await $.ui.fx?.('unhinge');
-  await battle($,[['burner',10,14,'Cordon Cleanser 1'],['drone',14,14,'Cordon Drone 1'],['burner',18,13,'Cordon Cleanser 2'],['drone',22,12,'Cordon Drone 2']],{scale:.55,goal:{type:'hold',rounds:6,ward:['mender',14,9,'Dr. Vance','vance'],text:'Dr. Vance is talking to the cordon. She needs six rounds, and she needs to be standing up.',waves:[{at:2,foes:[['walker',12,15,'Cordon Marshal'],['drone',6,12,'Cordon Drone 3']]},{at:4,foes:[['burner',25,11,'Cordon Cleanser 3'],['stalker',24,7,'Mule 1']]},{at:6,foes:[['walker',10,15,'Cordon Marshal 2']]}]}},`There are about sixty of you behind it. Somebody's doing bandages, and somebody's doing sandwiches.
+  await battle($,[['burner',10,14,'Cordon Cleanser 1'],['drone',14,14,'Cordon Drone 1'],['burner',18,13,'Cordon Cleanser 2'],['drone',22,12,'Cordon Drone 2']],{scale:.55,goal:{type:'hold',rounds:6,ward:['mender',14,9,'Dr. Nwosu','vance'],text:'Dr. Nwosu is talking to the cordon. She needs six rounds, and she needs to be standing up.',waves:[{at:2,foes:[['walker',12,15,'Cordon Marshal'],['drone',6,12,'Cordon Drone 3']]},{at:4,foes:[['burner',25,11,'Cordon Cleanser 3'],['stalker',24,7,'Mule 1']]},{at:6,foes:[['walker',10,15,'Cordon Marshal 2']]}]}},`There are about sixty of you behind it. Somebody's doing bandages, and somebody's doing sandwiches.
     vance: I've got through to the menu. Keep going!`);
-  await tell($,`vance: This is Dr. Adaeze Vance, Secunda Health. I'm the one who wrote you.
+  await tell($,`vance: This is Dr. Adaeze Nwosu, Secunda Health. I'm the one who wrote you.
    vance: There isn't any plague. It's a box. I put it in. I was wrong. I'm revising the instruction.
    cordon: Please state the reason for revision.
    vance: They asked if I was hungry.
@@ -237,7 +237,7 @@ B.talk('stair','colm',14,8,-1.5,'Colm',['br-land','!br-hail'],chat('bcolm',`colm
 .talk('orchard','cuddy',8,8,-1.2,'Brother Cuddy',['tu-bees'],$=>tell($,$.next('bcud',f($,'br-air')?[`cuddy: Look at them! Look at them go! They're drunk!`,`cuddy: They're after going to tell Malachy. I saw them. All the way round his stone, they went.`]:[`cuddy: Shh. They have the sulks.`])))
 .talk('cells','cuddy',4,5,1.2,'Brother Cuddy',['fu-cells','!tu-bees'],chat('bcud2',`cuddy: She's laid it! It's blue!`))
 .talk('library','ita',12,8,3.14,'Mother Ita',['br-mother','!br-tune'],chat('bita',`ita: Mind the bucket.`,`ita: I'd a freighter called the *Merciful Heavens*. That's what everyone said, when they saw her.`))
-.talk('wards','vance',25,6,1,'Dr. Vance','br-bells',chat('bvan',`vance: They've offered me a room. It hasn't got a door on it. I keep looking at it.`,`vance: I had two bowls.`))
+.talk('wards','vance',25,6,1,'Dr. Nwosu','br-bells',chat('bvan',`vance: They've offered me a room. It hasn't got a door on it. I keep looking at it.`,`vance: I had two bowls.`))
 .talk('wards','ilune',28,12,0,'Ilune','br-night',chat('bilu',`ilune: I've been told to stay in bed. I've been told by a chicken.`,`ilune: Captain. I'd like it written down somewhere that I moved the children first. It doesn't help. I'd just like it written down.`))
 .talk('wards','pilar',18,8,-1.5,'Pilar',['br-stand'],chat('bpil',`pilar: He left me his window. In his will. He'd got a will. It's just the window.`,`pilar: Fintan says they'll go by the summer. I've told him, I'd rather have wheels.`))
 .talk('causeway','ros',30,6,0,'Captain Tovar',['br-cause','!br-stand'],chat('bros',`ros: She's a good ship. She was. She got us here on one engine and a scarf.`))
