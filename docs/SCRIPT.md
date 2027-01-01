@@ -1,6 +1,6 @@
 # The Spare Berth: the script
 
-Every scene that turned up in six test games of version 1.61, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
+Every scene that turned up in six test games of version 1.62, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
 
 
 ## Kestrel and Inari
@@ -1499,7 +1499,11 @@ _It’s a day and a half, the wrong way, with sixty barges behind you._
 
 ### The tender to the Perpetua
 
-_From outside it looks like a chandelier that’s been let go of. There isn’t a dark window on it._
+_The Perpetua._
+
+_From outside she looks like a chandelier that’s been let go of._
+
+_There isn’t a dark window on her._
 
 **NEVE** Four thousand people. It’s got the same number of people as Inari, and it’s got a fountain.
 
@@ -4941,6 +4945,8 @@ _Caldis stops at the foot of the stairs. He puts his bare hand flat on the black
 
 **TOMAS** “To hold them open, and to…” And to what? What does Earth need more than us?
 
+_The Perpetua gets smaller behind you. She’s still got every light on._
+
 ### The chart
 
 _Caldis is on the radio to somebody, and he’s being charming. You come in on the end of it._
@@ -4982,6 +4988,12 @@ _Under that, he’s written: IF FOUND. I AM MATEO SANDOVAL, COOK. THERE WERE NIN
 _It takes Neve all night. She does all hundred and sixty days. Mostly they’re about soup._
 
 _You post it at the next port, with a hundred years’ worth of stamps. It says, TO ANYBODY CALLED SANDOVAL._
+
+_Ombra._
+
+_Meliora makes air here, for nine worlds, and sends out the bill._
+
+_It hasn’t rained in twenty-six years._
 
 **BAND** Abdi, Maryam. Abdi, Omid. Adeyo, Grace. Ahn, Min-jun, aged four…
 
@@ -7849,6 +7861,10 @@ _And under that, faint, in the wrong order, and doing its very best, something g
 
 **WOOD** Teo. Orla. Louise. Ledger. Captain. Rain.
 
+_Ombra, from above._
+
+_You can see the wood from here. It’s bigger than the terraces. It always was._
+
 ### Supper, and an argument
 
 _Tomas has made a pie. There’s a chandelier on the table, a small one, and nobody’s saying where it came from._
@@ -7938,6 +7954,12 @@ _The rope goes slack._
 _You stand still. You hold on. You’ve no idea if it’s the right thing to do. It’s only what he said._
 
 _That’s Thursday. This is Monday._
+
+_Tern._
+
+_It’s ice, from one side of the sky to the other._
+
+_The town’s built out of ships, turned upside down. There’s a lamp in every window that can spare one._
 
 **POST** Unidentified courier, this is Patrol Post Eleven, Earth Protectorate, Hyades Command. State your name, your cargo and your business. Over.
 
@@ -10771,6 +10793,10 @@ _Neve’s in the doorway. She goes away again, before he’s looked up._
 
 **JUNO** That’s Brendan’s Rest. That’s the hospice. They take anybody.
 
+_Tern, from above._
+
+_You can count the lamps._
+
 ### The chart
 
 _Juno flies with her boots off. She says she can feel it through the floor._
@@ -12667,6 +12693,12 @@ _In the middle there’s a small brass key, with a label. “BIG DOOR.”_
 
 ### A man in a small boat
 
+_Brendan’s Rest._
+
+_It’s nearly all sea._
+
+_Nobody’s ever been turned away here. This year, everybody’s come._
+
 _Ships, all over the water. A stair goes up out of the sea, and people are sitting on it, all the way to the top, in blankets._
 
 _Nobody’s pushing. A monk’s going up and down with a kettle._
@@ -13515,6 +13547,10 @@ _There’s Earth’s light, out past everything. It left there a hundred and fif
 
 _And behind you, on the hour, there’s a bell._
 
+_Brendan’s Rest, from above._
+
+_There’s a gap where the Door was. They haven’t mended it._
+
 ### Supper, and an argument
 
 _It’s mushroom. It’s all mushroom. Nan Orla sent up a sack._
@@ -13548,6 +13584,12 @@ _He writes it at the top of the page, over the printed part, where the form begi
 **You choose.** There’s no coming back to any of them after this. Unfinished: Nineteen, Eleven Small Wars, Row Six, Something for the Bees, Two Thousand, Two Hundred and Six, Second-Class Post, The Landing Cup, Your Move, The Breakup Cup. [“We’re done here.” | “Not yet.”]
 
 > “We’re done here.”
+
+_ACT THREE_
+
+_Nine days out from Brendan’s Rest._
+
+_SECUNDA_
 
 _Cass has a boy by the collar, at the foot of the ramp. He’s about fourteen. He’s got one of your ration tins up his sweater._
 
@@ -15749,6 +15791,10 @@ _A noise, long and low. You feel it in your feet._
 
 ### It’s Thursday. There’s a riot.
 
+_The Long Parade._
+
+_It climbs away up the sky at both ends. The far side of the ring hangs overhead, like a line of lamps._
+
 _It’s the longest street in the Hyades. It goes up in front of you, and keeps on going up, until it’s over your head. The shops are shut, all the way along._
 
 _Two thousand people are on one side of it, and thirty guards are on the other. They’ve all got the same gray look, round the mouth._
@@ -15974,6 +16020,10 @@ _There’s a hatch, with grass round the edge of it._
 **NEVE** *Fine*. How long after?
 
 **TOMAS** Long enough for him to find his slippers.
+
+_The Lane Hall._
+
+_Forty-one lanes went out from here. Somebody kept a model of them all._
 
 _The room’s round, and as big as a cathedral. And in the middle of it, turning, there’s everywhere._
 
@@ -16445,6 +16495,12 @@ _Somewhere under the seats, there’s a boy going round with a broom, whistling.
 
 ### The floor of the Assembly
 
+_First bell._
+
+_THE ASSEMBLY_
+
+_Three thousand people, and five fleets. They’ve all brought something to shout._
+
 _Nobody’s been in since the spring, except for a pigeon._
 
 _Three thousand, on the stairs and up in the lights. Mrs. Pruett’s on the door, stamping hands._
@@ -16650,6 +16706,10 @@ _Day four, in the lane. There’s nothing in the windows, and there’s nothing 
 > It’s Ledger. He’s always awake.
 
 **LEDGER** I have been reading the two pages again. I had assumed that they were written by somebody important. I do not think so now. Somebody important would have asked for something.
+
+_The lane lets go of you._
+
+_That’s Earth._
 
 _Tomas is mending the kettle. He isn’t looking at you._
 
@@ -18428,6 +18488,10 @@ _They all know, by breakfast. Nobody ever finds out who. Everybody on the Parade
 ## Chicago
 
 ### A woman with a flashlight, running
+
+_CHICAGO_
+
+_The pier’s still there._
 
 _A big wheel stands over the pier, with no lights on it._
 
@@ -20722,6 +20786,8 @@ _There’s one chair. It was Gladys’s. She looks at it for a long time, and th
 **WHIT** You always start with “thank you for yours.” You’ve spelled “yours” wrong.
 
 ### A fire, on the sand
+
+_The dunes, at sunset._
 
 _Benny’s got a jar. He’s carried it all the way, on his knees. It’s full of quarters, and there’s a bit of paper round every one, with a name on it._
 

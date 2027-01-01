@@ -1,6 +1,6 @@
 # The Spare Berth: fights
 
-The story has 97 different fights in it, as of version 1.61, and nobody meets them all: a playthrough that follows the main story has about 55 to 60. This lists each of them, what you’re there to do, and how often a sensible computer player wins it on Normal. The average is 91%.
+The story has 97 different fights in it, as of version 1.62, and nobody meets them all: a playthrough that follows the main story has about 55 to 60. This lists each of them, what you’re there to do, and how often a sensible computer player wins it on Normal. The average is 91%.
 
 ## How to read the odds
 

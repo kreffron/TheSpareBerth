@@ -1,7 +1,7 @@
 // The chart in the cockpit. After Act 1, three worlds can be visited in any order, left half done, and come back to.
 import * as P from './perpetua.js';import * as O from './ombra.js';import * as Tern from './tern3.js';import {T} from './tern.js';import * as Rest from './rest3.js';import {B} from './rest.js';
 import * as Ring from './ring.js';import {L} from './extra1.js';import {O2} from './extra2.js';
-import {tell} from './kit.js';import {lanes,lanesLine} from './lanes.js';import {hail} from './hers.js';import {grain} from './grain.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
+import {tell} from './kit.js';import {lanes,lanesLine} from './lanes.js';import {hail} from './hers.js';import {grain} from './grain.js';import {reel,WORDS} from './reels.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
 const f=($,...x)=>$.has(...x);
 const begun=($,k)=>f($,MAP[k].begun);
 // ---------- when it would be the wrong moment to go ----------
@@ -42,7 +42,7 @@ export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot(
 const BEGIN={pp:async $=>{$.goal('Take the tender across to the Perpetua. Ilya Marsh is somewhere aboard, and so is a part of the letter.');await $.ui.refresh?.()},om:O.start,tn:Tern.start,br:Rest.start};
 // Somewhere’s finished. If that’s the last of the three, Ledger has something to show you.
 export async function finish($,k,list,card){const S=$.S;$.set(MAP[k].over);S.port=k;if(doneOf(S)===3&&!f($,'four')){$.set('four');await four($)}$.goal(chartGoal(S));
-  const n=parts(S);await $.ui.end?.(list,{...card,note:k==='br'?'Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first.':n===4?'That’s all four. The next place is on the chart.':'The chart’s in the cockpit. You can go on to somewhere new, and you can always come back.'})}
+  if(WORDS['left-'+k])await reel($,'left-'+k);const n=parts(S);await $.ui.end?.(list,{...card,note:k==='br'?'Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first.':n===4?'That’s all four. The next place is on the chart.':'The chart’s in the cockpit. You can go on to somewhere new, and you can always come back.'})}
 async function four($){await tell($,`ledger!: Four parts. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is an old one: monks used it.
     tomas!: Monks?
     ledger!: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.

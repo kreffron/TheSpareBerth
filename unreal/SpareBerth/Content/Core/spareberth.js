@@ -6065,7 +6065,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           "###.....;.################",
           "##########################"
         ] },
-        glass: { name: "The Stargazers’ Walk", style: "glass", grid: [
+        glass: { name: "The Stargazers’ Walk", bend: 22, style: "glass", grid: [
           "############################",
           "###########.............####",
           "########.....+...........###",
@@ -7616,6 +7616,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         ], set: [["swamp_iris_island", 7.4, 8.6, 0, 1], ["swamp_iris_island", 16.4, 5.4, 1, 1]] },
         prom: {
           name: "The Promenade",
+          bend: 50,
           rise: [[20, 4, 30, 8, 0.5], [21, 5, 29, 7, 1]],
           stage: "marble",
           style: "grand",
@@ -7676,7 +7677,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           "#3.33.3.3#.A.j.A.#.........#",
           "############################"
         ] },
-        suites: { name: "The Long Corridor", style: "grand", grid: [
+        suites: { name: "The Long Corridor", bend: 40, style: "grand", grid: [
           "###################################",
           "##.J#q.q#F.JU.#F.JA...#F.J#F.J#####",
           "#...#...#.....#.......#...#...#6###",
@@ -7795,7 +7796,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           "#...................u..#",
           "###########..###########"
         ] },
-        ninth: { name: "The Ninth Deck", style: "grand", grid: [
+        ninth: { name: "The Ninth Deck", bend: 26, style: "grand", grid: [
           "############################",
           "#6..A.j.A..6#F..J.U#..hhh..#",
           "#...........#......#.......#",
@@ -12302,6 +12303,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         open: ["The Hyades, 2847. Nineteen worlds, a hundred and fifty-three light-years from Earth.", "Every breath on every one of them was made by somebody, and gets paid for.", "THE SPARE BERTH", "She’s yours. She’s small, and slow, and she carries the mail."],
         aboard: ["There are three people aboard. One of them would rather you didn’t mention it.", "One letter in the mail came from Earth, sealed with wax. You keep that one under your mattress."],
         approach: ["Kestrel Waystation. It was built for eighty."],
+        inari: ["Inari hangs in front of Amateru like a coal in front of a furnace."],
         hall: ["There are a hundred and ninety people in it.", "They’re all looking at the same board."],
         undock: ["Lights down at six."],
         crates: ["Two crates of mail for Inari. You don’t remember packing them."],
@@ -12320,7 +12322,25 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         both: ["There’s a black ship over Inari, with a white one stuck on its back.", "The white one’s yours. So’s the black one, now."],
         named: ["It took them a week, two ropes, and all of the white paint on Halfway Station.", "THE SPARE BERTH"],
         boarders: [],
-        homeward: ["They’ve turned the lights up."]
+        homeward: ["They’ve turned the lights up."],
+        // ---------- Act 2: where you arrive, and what you see when you leave ----------
+        acttwo: ["ACT TWO", "The road to Earth is shut.", "Earth’s letter came in four parts, by four roads. Three of them are still out there."],
+        perpetua: ["The *Perpetua*.", "From outside she looks like a chandelier that’s been let go of.", "There isn’t a dark window on her."],
+        ombra: ["Ombra.", "Meliora makes air here, for nine worlds, and sends out the bill.", "It hasn’t rained in twenty-six years."],
+        tern: ["Tern.", "It’s ice, from one side of the sky to the other.", "The town’s built out of ships, turned upside down. There’s a lamp in every window that can spare one."],
+        rest: ["Brendan’s Rest.", "It’s nearly all sea.", "Nobody’s ever been turned away here. This year, everybody’s come."],
+        "left-pp": ["The *Perpetua* gets smaller behind you. She’s still got every light on."],
+        "left-om": ["Ombra, from above.", "You can see the wood from here. It’s bigger than the terraces. It always was."],
+        "left-tn": ["Tern, from above.", "You can count the lamps."],
+        "left-br": ["Brendan’s Rest, from above.", "There’s a gap where the Door was. They haven’t mended it."],
+        // ---------- Act 3 ----------
+        secunda: ["ACT THREE", "Nine days out from Brendan’s Rest.", "SECUNDA"],
+        parade: ["The Long Parade.", "It climbs away up the sky at both ends. The far side of the ring hangs overhead, like a line of lamps."],
+        lanes: ["The Lane Hall.", "Forty-one lanes went out from here. Somebody kept a model of them all."],
+        assembly: ["First bell.", "THE ASSEMBLY", "Three thousand people, and five fleets. They’ve all brought something to shout."],
+        earth: ["The lane lets go of you.", "That’s Earth."],
+        chicago: ["CHICAGO", "The pier’s still there."],
+        dunes: ["The dunes, at sunset."]
       };
       hold = ($) => $.ui.fx?.("reel", { k: "hold", cap: [] });
       reel = ($, k, more3) => $.ui.fx ? $.ui.fx("reel", { k, cap: WORDS[k], more: more3 }) : $.say(WORDS[k].map((t) => ["", t]));
@@ -15871,6 +15891,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   async function start2($) {
     $.set("om");
     $.S.port = "om";
+    await reel($, "ombra");
     await $.say([["band", "Abdi, Maryam. Abdi, Omid. Adeyo, Grace. Ahn, Min-jun, aged four…"], ["", "A woman’s voice, tired. She isn’t reading fast. She isn’t leaving anybody out."]]);
     if (has11($, "tomas")) await $.say([["tomas", "That’s my valley. That’s the names. They only read the names when… When the rain’s off, they read the names, so that nobody can say they didn’t know what happened last time."]]);
     else await $.say([["", "Tomas has come up from the engine room with a cup in his hand. He’s stopped in the doorway. “That’s my valley,” he says."]]);
@@ -16196,6 +16217,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var f25, rise, FOLK13, TITLES7, q8, has11, NEXT7, AT2, go2, people10, spots19, zahraNote, lamp, COUNTED, LINK2, route2, here2, ENTRY;
   var init_ombra = __esm({
     "rules/ombra.js"() {
+      init_reels();
       init_quarrel();
       init_leave();
       init_guide();
@@ -17282,6 +17304,27 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             quiet: ["Say nothing. Hold the kettle for him.", `He solders it. It takes him three tries. His hands aren't what they were.
       He doesn't thank you, and you're glad of it.`, { set: "gr-tom-quiet", like: ["tomas", 1] }]
           });
+        }],
+        // Moru's is the same thing that makes her good. Whoever's out there, she lets them in, and she doesn't stop to ask whose it was to give
+        ["moru", async ($) => {
+          await tell($, `The medical locker's open, and it's nearly empty. Moru's on the ramp, handing the last of it down to a woman with a handcart.
+   moru!: She is having four children, and a husband with a leg. I am giving her the blue box, and the bandages, and the tin with the money in.
+   juno: That's *our* tin.
+   moru!: Yes. It was being in the cupboard. Nobody was being hungry in the cupboard.
+   moru!: You are all looking at me. I am not knowing why. She asked.`);
+          await choose($, "The handcart's at the bottom of the ramp. The woman's looking up at you, to see whose it was to give.", {
+            back: ['"It was hers to give. Go on."', `moru!: Thank you. I was not asking.
+      She goes back in for the kettle. Tomas gets to it first, and stands on it.`, { set: "gr-moru-gave", lean: "p2", like: ["moru", 2] }],
+            ask: [`"Next time, you ask. It's everybody's, Moru. That means it isn't only yours."`, `moru!: When somebody is asking me, I am not having time to be asking somebody else.
+      She gives you a long look. It isn't an unkind one. It's the one that she keeps for people who've come to the wrong door.
+      moru!: I will be telling you, after. That is what I can do.`, { set: "gr-moru-ask", lean: "h1", like: ["moru", -1] }],
+            half: ['Take the tin back. "The box, she can keep."', `The woman gives it to you herself. She's embarrassed, and so are you.
+      moru!: So. Now she is knowing what sort of ship it is.
+      She doesn't say it as if it's a bad sort. She only says it.`, { set: "gr-moru-half", lean: "w1", like: ["moru", -3] }]
+          });
+          if (!f29($, "gr-moru-half")) $.pay(-200);
+          if (f29($, "gr-moru-gave") && aboard($, "juno")) $.like("juno", -2);
+          if (f29($, "gr-moru-half") && aboard($, "ledger")) $.like("ledger", 1);
         }]
       ];
       REM.push(
@@ -17292,6 +17335,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         ["gr-juno-work", `neve!: That clerk's done the bilge twice. Juno went down to check. She found something to mind about the second time, as well.`],
         ["gr-led-send", `juno!: There's a woman written to us from a dock office. She's been fined six marks for sleeping in our spare berth. She wants to know if it was something she said.`],
         ["gr-cass-sign", `juno!: He's put that boy's name up on a hook, in the hold. Cass has. He says that it's so he remembers to write.`],
+        ["gr-moru-gave", `juno!: I've put a lock on the medical locker. Moru watched me do it. She asked if I'd like her to hold the screws.`],
+        ["gr-moru-ask", `tomas!: Moru told me, after. It was my other coat. She'd given it to a man at the lock. She did tell me, though. She came specially.`],
         ["gr-cass-no", `caldis!: Our patrolman's been polishing his buttons again. He does it when he's been overruled. They're quite blinding.`]
       );
     }
@@ -18714,6 +18759,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await four($);
     }
     $.goal(chartGoal(S));
+    if (WORDS["left-" + k]) await reel($, "left-" + k);
     const n = parts(S);
     await $.ui.end?.(list, { ...card, note: k === "br" ? "Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first." : n === 4 ? "That’s all four. The next place is on the chart." : "The chart’s in the cockpit. You can go on to somewhere new, and you can always come back." });
   }
@@ -18739,6 +18785,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_lanes();
       init_hers();
       init_grain();
+      init_reels();
       init_leave();
       init_back();
       init_way();
@@ -19928,6 +19975,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.floor();
     $.rest(true);
     await $.move("ship", 12, 8);
+    await reel($, "acttwo");
     await $.say([["", "Halfway Station takes you in, and everyone behind you. It has eleven hundred beds and four thousand people, and the stationmaster’s already painting a line down the corridor so that both directions can walk."]]);
     await twice($);
     await skipper($);
@@ -19950,7 +19998,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   async function board($) {
     $.set("pp-in");
     await $.ui.fx?.("space", "perpetua");
-    await $.say([["", "From outside it looks like a chandelier that’s been let go of. There isn’t a dark window on it."], ["neve", "Four thousand people. It’s got the same number of people as Inari, and it’s got a fountain."]]);
+    await reel($, "perpetua");
+    await $.say([["neve", "Four thousand people. It’s got the same number of people as Inari, and it’s got a fountain."]]);
     await go3($, "prom");
     await $.say([["odile", "Welcome home. We say that to everyone. After a while it’s true."], ["odile", "Odile Marchand. Chief Steward. You’ll be the Captain with the interesting coat. Weapons may be worn, provided they’re worn beautifully. I’ll have somebody tie a ribbon on that."], ["juno", "A ribbon."], ["odile", "Gray, I think. For the maul."], ["odile", "There are three rules aboard. One: nobody is hurried. Two: nobody is told what it costs. Three: nobody says anything sad before dinner."], ["neve", "What about after dinner?"]]);
     $.goal("Odile won’t let you into the casino dressed like that. See the bootmaker, on the Promenade.");
@@ -30335,6 +30384,31 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/worlds.js
   init_echoes();
+
+  // rules/arrivals.js
+  init_reels();
+  init_tern();
+  init_tern3();
+  init_rest();
+  init_rest2();
+  init_rest3();
+  init_ring();
+  init_ring2();
+  init_chicago();
+  var find3 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+  var before2 = (w2, k, film) => {
+    const c = find3(w2, k);
+    if (!c) throw new Error("No chapter " + k);
+    const run2 = c.run;
+    c.run = async ($) => {
+      await reel($, film);
+      return run2?.($);
+    };
+  };
+  var FILMS = [[T4, "tn-call", "tern"], [B, "br-land", "rest"], [S3, "a3-call", "secunda"], [S3, "a3-mile", "parade"], [S3, "a3-lanes", "lanes"], [S3, "a3-session", "assembly"], [C, "ci-down", "earth"], [C, "ci-land", "chicago"], [C, "ci-dunes", "dunes"]];
+  for (const [w2, k, film] of FILMS) before2(w2, k, film);
+
+  // rules/worlds.js
   init_loose();
   init_hers();
 
@@ -31199,7 +31273,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("answered");
     await $.say([["radio", "Thank you. Hurry. My name’s Neve."]]);
     await $.ui.fx?.("space", "inari");
-    await $.say([["", "Inari hangs in front of Amateru like a coal in front of a furnace."], ["juno", "That’s it. I’d hoped it’d got smaller."], ["tomas", "She’ll be in Cutter’s Dock, whoever she is. I’m putting us down next to it."]]);
+    await reel($, "inari");
+    await $.say([["juno", "That’s it. I’d hoped it’d got smaller."], ["tomas", "She’ll be in Cutter’s Dock, whoever she is. I’m putting us down next to it."]]);
     await reel($, "landing");
     await $.move("ship", 18, 7);
     $.goal("You’ve landed at Inari. Thirty-one people are shut in a container on the dock, and Neve can’t open it alone. Go out by the airlock.");

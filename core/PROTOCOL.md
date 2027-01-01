@@ -36,7 +36,7 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 
 ## Cutscenes
 
-An `effect` with `kind` `reel` is a short film between two scenes. `with` holds `k` (which one), `cap` (the words, one for each shot, in order) and sometimes `more` (who's standing where when it ends, so the next scene or fight starts without a jump). `k` `hold` means go to black and stay there while the next place loads. What each film shows, shot by shot, is in `game/reel.js`; the words are in `rules/reels.js`. Until a film is built in Unreal (a Level Sequence is the right tool), show its words on black and answer `{}`. Everything still makes sense without the picture.
+An `effect` with `kind` `reel` is a short film between two scenes. `with` holds `k` (which one), `cap` (the words, one for each shot, in order) and sometimes `more` (who's standing where when it ends, so the next scene or fight starts without a jump). `k` `hold` means go to black and stay there while the next place loads. What each film shows, shot by shot, is in `game/reel.js`; the words are in `rules/reels.js`. Until a film is built in Unreal (a Level Sequence is the right tool), show its words on black and answer `{}`. Everything still makes sense without the picture. Every film, with what each shot ought to show, is listed in `unreal/FILMS.md`.
 
 ## Two ships
 

@@ -14,22 +14,30 @@ const G=new T.Group();sc.add(G);const add=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh
 const lathe=(pts,m,seg=96)=>add(new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),seg),m);
 let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
 function perpetua(){
-  // the spine, the glass crown at the top, and the drive bell at the bottom
-  lathe([[0,-6.2],[.75,-6.2],[.62,-4.6],[.55,4.4],[.8,4.9],[0,4.9]],CREAM,48);
-  lathe([[0,7.5],[.5,7.2],[1.5,6.4],[2.2,5.3],[2.35,4.9],[0,4.9]],GLASS,72);lathe([[2.2,4.75],[2.55,4.75],[2.55,5.0],[2.2,5.0],[2.2,4.75]],BRASS,72);
-  lathe([[0,8.6],[.08,8.5],[.14,7.5],[.3,7.3],[0,7.3]],BRASS,24);
-  for(let i=0;i<8;i++){const a=i*Math.PI/4;const c=new T.QuadraticBezierCurve3(new T.Vector3(Math.cos(a)*2.3,4.95,Math.sin(a)*2.3),new T.Vector3(Math.cos(a)*1.9,6.6,Math.sin(a)*1.9),new T.Vector3(0,7.45,0));add(new T.TubeGeometry(c,16,.08,6),BRASS)}
-  lathe([[0,-6.2],[.55,-6.2],[.8,-6.6],[1.25,-7.5],[1.55,-8.3],[1.35,-8.3],[1.05,-7.5],[.5,-6.9],[0,-6.9]],BRASS,64);lathe([[0,-7.2],[.9,-7.9],[1.3,-8.25],[0,-8.25]],DARK,48);
-  // five galleries, widest at the top, each hung from the spine on curved arms, with lifeboats hanging under it like drops
-  const tiers=[[3.1,5.2,12,12],[1.2,4.3,10,10],[-.7,3.4,8,8],[-2.5,2.6,8,8],[-4.2,1.8,6,6]];
-  for(const[y,rad,arms,drops]of tiers){const h=.6,w=.55;
-    lathe([[rad-w,-h+y],[rad+w,-h+y],[rad+w+.08,y],[rad+w,h+y],[rad-w,h+y],[rad-w,-h+y]],CREAM);
-    lathe([[rad+w+.03,y+.08],[rad+w+.1,y+.25],[rad+w+.03,y+.42]],GLASS);lathe([[rad+w+.03,y-.42],[rad+w+.1,y-.25],[rad+w+.03,y-.08]],GLASS);
-    for(const s of[-1,1]){const t=add(new T.TorusGeometry(rad+w,.06,8,96),BRASS,0,y+s*h,0);t.rotation.x=Math.PI/2;const u=add(new T.TorusGeometry(rad-w,.05,8,96),BRASS,0,y+s*h,0);u.rotation.x=Math.PI/2}
-    for(let i=0;i<arms;i++){const a=i*2*Math.PI/arms+(y*.3),cx=Math.cos(a),cz=Math.sin(a);const c=new T.CubicBezierCurve3(new T.Vector3(cx*.58,y+1.35,cz*.58),new T.Vector3(cx*rad*.45,y+1.3,cz*rad*.45),new T.Vector3(cx*rad*.62,y-.75,cz*rad*.62),new T.Vector3(cx*(rad-w),y-.1,cz*(rad-w)));add(new T.TubeGeometry(c,28,.13,8),BRASS)}
-    lathe([[.56,y+1.1],[.86,y+1.2],[.86,y+1.5],[.56,y+1.6]],BRASS,32);
-    for(let i=0;i<drops;i++){const a=(i+.5)*2*Math.PI/drops,x=Math.cos(a)*rad,z=Math.sin(a)*rad;const b=add(new T.SphereGeometry(.27,16,12),CREAM,x,y-h-.62,z);b.scale.set(1,1.7,1);add(new T.CylinderGeometry(.06,.06,.3,6),BRASS,x,y-h-.12,z);add(new T.SphereGeometry(.1,8,8),BRASS,x,y-h-1.1,z)}}
-  return{r:9.2,c:0}}
+  // Nine decks on a spine, like a chandelier. From the top: the bridge, in a lantern; the Stargazers' Walk and the Winter Garden, under glass;
+  // the Ninth Deck; the Promenade and the Meridian Room (where the tender docks); two tiers of suites; below stairs; and the Drive Gallery, in the bell.
+  lathe([[0,-6.4],[.8,-6.4],[.66,-4.8],[.58,4.6],[.85,5.0],[0,5.0]],CREAM,48);
+  lathe([[0,7.45],[.6,7.3],[1.6,6.5],[2.35,5.4],[2.5,5.0],[0,5.0]],GLASS,72);lathe([[2.35,4.85],[2.72,4.85],[2.72,5.1],[2.35,5.1],[2.35,4.85]],BRASS,72);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;const c=new T.QuadraticBezierCurve3(new T.Vector3(Math.cos(a)*2.45,5.05,Math.sin(a)*2.45),new T.Vector3(Math.cos(a)*2.0,6.7,Math.sin(a)*2.0),new T.Vector3(0,7.45,0));add(new T.TubeGeometry(c,16,.08,6),BRASS)}
+  // the bridge: a small glazed lantern on top of the dome, and a mast
+  lathe([[0,7.3],[.62,7.3],[.62,7.45],[.5,7.5],[.5,8.0],[.66,8.05],[.66,8.18],[0,8.45]],CREAM,40);lathe([[.51,7.58],[.56,7.75],[.51,7.92]],GLASS,40);lathe([[0,9.4],[.05,9.35],[.09,8.4],[0,8.4]],BRASS,16);
+  // the drive bell
+  lathe([[0,-6.4],[.85,-6.4],[1.0,-6.8],[1.45,-7.7],[1.75,-8.5],[1.55,-8.5],[1.2,-7.7],[.6,-7.1],[0,-7.1]],BRASS,64);lathe([[0,-7.4],[1.0,-8.1],[1.5,-8.45],[0,-8.45]],DARK,48);
+  // [height, radius, arms, lifeboats, half-depth, rows of windows, kind]
+  const tiers=[[3.75,2.9,8,0,.34,1,'ninth'],[2.05,5.3,12,12,.66,2,'prom'],[.1,4.4,10,10,.6,2,'suite'],[-1.75,3.5,8,8,.6,2,'suite'],[-3.55,2.6,8,8,.6,2,'below']];
+  for(const[y,rad,arms,drops,h,rows,kind]of tiers){const w=kind==='ninth'?.4:.55;
+    lathe([[rad-w,-h+y],[rad+w,-h+y],[rad+w+.08,y],[rad+w,h+y],[rad-w,h+y],[rad-w,-h+y]],kind==='below'?ROOF:CREAM);
+    if(rows===1)lathe([[rad+w+.03,y-.2],[rad+w+.11,y],[rad+w+.03,y+.2]],GLASS);
+    else if(kind==='prom'){lathe([[rad+w+.03,y+.06],[rad+w+.1,y+.3],[rad+w+.03,y+.54]],GLASS);lathe([[rad+w+.03,y-.5],[rad+w+.1,y-.29],[rad+w+.03,y-.08]],GLASS)}
+    else if(kind==='below'){for(const yy of[y+.26,y-.26])for(let i=0;i<28;i++){const a=i*2*Math.PI/28,o=add(new T.SphereGeometry(.09,8,6),GLASS,Math.cos(a)*(rad+w+.05),yy,Math.sin(a)*(rad+w+.05))}}
+    else{lathe([[rad+w+.03,y+.1],[rad+w+.09,y+.26],[rad+w+.03,y+.42]],GLASS);lathe([[rad+w+.03,y-.42],[rad+w+.09,y-.26],[rad+w+.03,y-.1]],GLASS)}
+    for(const s of[-1,1]){const t2=add(new T.TorusGeometry(rad+w,.06,8,96),BRASS,0,y+s*h,0);t2.rotation.x=Math.PI/2;const u=add(new T.TorusGeometry(rad-w,.05,8,96),BRASS,0,y+s*h,0);u.rotation.x=Math.PI/2}
+    for(let i=0;i<arms;i++){const a=i*2*Math.PI/arms+(y*.3),cx=Math.cos(a),cz=Math.sin(a),up=kind==='ninth'?.55:1.35;const c=new T.CubicBezierCurve3(new T.Vector3(cx*.6,y+up,cz*.6),new T.Vector3(cx*rad*.45,y+up+.05,cz*rad*.45),new T.Vector3(cx*rad*.62,y-.75,cz*rad*.62),new T.Vector3(cx*(rad-w),y-.1,cz*(rad-w)));add(new T.TubeGeometry(c,28,kind==='ninth'?.09:.13,8),BRASS)}
+    if(kind!=='ninth')lathe([[.58,y+1.1],[.88,y+1.2],[.88,y+1.5],[.58,y+1.6]],BRASS,32);
+    for(let i=0;i<drops;i++){const a=(i+.5)*2*Math.PI/drops,x=Math.cos(a)*rad,z=Math.sin(a)*rad;const b=add(new T.SphereGeometry(.27,16,12),CREAM,x,y-h-.62,z);b.scale.set(1,1.7,1);add(new T.CylinderGeometry(.06,.06,.3,6),BRASS,x,y-h-.12,z);add(new T.SphereGeometry(.1,8,8),BRASS,x,y-h-1.1,z)}
+    // where the tender comes in: a short arm off the Promenade, with a pad on the end
+    if(kind==='prom'){const arm=add(new T.BoxGeometry(1.5,.16,.4),CREAM,rad+w+.75,y-.1,0);const pad=add(new T.CylinderGeometry(.55,.55,.14,24),BRASS,rad+w+1.75,y-.1,0);add(new T.CylinderGeometry(.42,.42,.16,24),DARK,rad+w+1.75,y-.09,0)}}
+  return{r:9.8,c:.4}}
 function secunda(){const RO=10;
   // the rim: a broad band, with a wall down either side, and the city standing on the inside of it
   lathe([[RO,-1.25],[RO+.55,-1.25],[RO+.7,-.6],[RO+.7,.6],[RO+.55,1.25],[RO,1.25],[RO,-1.25]],HULL,160);
@@ -47,7 +55,13 @@ function secunda(){const RO=10;
 const B=(M==='secunda'?secunda:perpetua)();
 const cam=new T.PerspectiveCamera(22,1,.1,400),D=B.r/Math.tan(11*Math.PI/180)*1.12;
 const P={hero:M==='secunda'?[.42,.8,.46]:[.62,.26,.74],front:[0,0,1],side:[1,0,0],top:[0,1,.0001],back:[0,0,-1],low:[.6,-.45,.66]}[V]||[.6,.3,.7],n=Math.hypot(...P);
-cam.position.set(P[0]/n*D,P[1]/n*D+(B.c||0),P[2]/n*D);cam.lookAt(0,B.c||0,0);
+cam.position.set(P[0]/n*D,P[1]/n*D+(B.c||0),P[2]/n*D);cam.lookAt(0,B.c||0,0);if(q.get('labels')){cam.setViewOffset(S,S,-S*.16,0,S,S)}
 if(M==='perpetua'&&V==='fall'){G.rotation.z=.32;G.rotation.x=-.12;cam.position.set(.6*D,.18*D,.78*D);cam.lookAt(0,0,0)}
-r.render(sc,cam);window.done=true;
+r.render(sc,cam);
+// a second picture with the decks named, for people. The ones for making a model from have no words on them
+if(q.get('labels')&&M==='perpetua'){const L=[[8.0,.7,'The Bridge'],[6.2,2.1,'The Stargazers’ Walk and the Winter Garden, under glass'],[3.75,3.3,'The Ninth Deck'],[2.05,5.9,'The Promenade, the Meridian Room and the Little Opera. The tender docks here'],[.1,5.0,'The Long Corridor: suites'],[-1.75,4.1,'More suites'],[-3.55,3.2,'Below Stairs, and the Baggage Hold'],[-7.6,1.6,'The Drive Gallery']];
+  const st=document.createElement('style');st.textContent='.lb{position:absolute;font:600 '+Math.round(S/56)+'px/1.25 system-ui,sans-serif;color:#23272e;max-width:'+Math.round(S*.27)+'px}.ln{position:absolute;height:2px;background:#23272e;transform-origin:0 50%}';document.head.append(st);
+  L.forEach(([y,x,txt],i)=>{const v=new T.Vector3(-x,y,0).project(cam),px=(v.x+1)/2*S,py=(1-v.y)/2*S,lx=S*.03,ly=S*(.1+i*.105);const d=document.createElement('div');d.className='lb';d.textContent=txt;d.style.left=lx+'px';d.style.top=(ly-S/90)+'px';document.body.append(d);
+    const x0=lx+S*.28,y0=ly,dx=px-x0,dy=py-y0,n=document.createElement('div');n.className='ln';n.style.left=x0+'px';n.style.top=y0+'px';n.style.width=Math.hypot(dx,dy)+'px';n.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';document.body.append(n)})}
+window.done=true;
 </script>

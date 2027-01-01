@@ -160,6 +160,15 @@ const FILMS={
 // Somewhere with rock overhead, it starts at your ear and draws back instead
 const LOW=/^(mine|deep|gallery|larder|meadow)$/;
 // The first time you see anywhere: from high up, round, and down to your own shoulder
+// ---------- the films of Acts 2 and 3 ----------
+// What these ought to show (a liner like a chandelier, a wheel ten miles across, Earth) is for Unreal to make: unreal/FILMS.md has every shot.
+// Here they're the words, over a slow look at wherever you're standing, so that nothing that's said is lost. Words all in capitals are a title.
+const title_=t=>t.length>3&&t===t.toUpperCase();
+const here=async(cap,K)=>{const f=V.fig(K.party[0]);if(!f)return;const p=f.root.position.clone();for(const[i,t]of cap.entries())await shot({from:{at:p,yaw:-.6+i*.45,dist:10-i*.8,pitch:.42-i*.07,lift:2.2},to:{yaw:-.3+i*.45,dist:7.6-i*.5,pitch:.2,lift:1.4},ms:4400,...(title_(t)?{title:t,start:()=>play('bells',.25)}:{cap:t})})};
+// Already out in space, looking at her
+const outside=async cap=>{for(const[i,t]of cap.entries())await shot({from:{yaw:.55-i*.28,dist:13+i*2,pitch:.1+i*.09,lift:.8},to:{yaw:.32-i*.28,dist:15+i*2,pitch:.16+i*.09},ms:4400,cap:t,ease:k=>k})};
+for(const k of['acttwo','ombra','tern','rest','left-pp','left-om','left-tn','left-br','secunda','parade','lanes','assembly','earth','chicago','dunes'])FILMS[k]=here;
+FILMS.perpetua=outside;FILMS.inari=outside;
 export async function sweep(K){if(window.quick&&!window.staging||SET.calm)return;const c=V.cam,t=c.to,w={yaw:t.yaw,pitch:t.pitch,dist:t.dist};if(c.mode!=='follow')return;const[a,b,d]=LOW.test(V.place.id)?[.55,.1,.5]:[1.15,.62,2.3];begin();K.light();const t0=performance.now();nx=false;for(;;){const k=Math.min(1,(performance.now()-t0)/3400),e=1-(1-k)**3;for(const q of[c,t]){q.yaw=w.yaw+a*(1-e);q.pitch=mix(b,w.pitch,e);q.dist=mix(w.dist*d,w.dist,e)}if(k>=1||nx||sk)break;await frame()}Object.assign(t,w);Object.assign(c,w);end()}
 const begin=()=>{screen();on=true;sk=nx=false;since=performance.now();say('');box.querySelector('h1').className='';box.hidden=false;document.body.classList.add('film')},end=()=>{on=false;V.cam.photo=0;box.hidden=true;document.body.classList.remove('film')};
 export const showing=()=>on;
