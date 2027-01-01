@@ -8,8 +8,10 @@ Two files, one origin. Import both, drop both at the same spot with no offset, a
 Facts
 - In the files, +Y is up and the nose points along +Z. Unreal's importer turns that round: afterward make sure the nose points along +X, and turn the two together if it doesn't.
 - As modeled she's 29.4 units long and 27.4 across. Inside, the map is 54 tiles nose to tail at 1.5 m a tile, so scale the pair by 2.75 if the outside ever has to match the inside (81 m). For shots in space, any size will do.
-- The landing pad on the nose is the spare berth. It should glow: amber, about the color FFA640. The dome on the left wing (the lookout) should glow teal, 56C8D0, and the one on the right (the plants) green, 6FD872. The long dome on the nose is amber. Engines burn orange, FF8A4A.
+- She comes lit: the hull has an emissive picture of its own (the landing pad and the long dome amber, the left dome teal, the right one green, the windows, the red lamps, and five orange engines), at strength 1.5. In the dark, turn the strength up to 6 or so and let bloom do the rest. For a light that falls on things, put an amber point light (FFA640) just above the landing pad, which is the spare berth.
 - "Left" is left when you're facing the nose.
 - Before the theft (flag `anchor` not set) the ship is the old one, `explorer-ship`. After it, use these.
 
-To refresh them: `tools/anchorpack.mjs` in the game's source makes both from the Meshy download.
+Kevin also has the whole ship as one file, `Spare_Berth_2_0.glb`. It's the same two pieces joined up. Use the two here: it's easier to keep the cockpit's glass apart.
+
+To refresh them: `tools/anchorglow.py` lights the Meshy download, and `tools/anchorpack.mjs` makes the pieces.
