@@ -31,7 +31,10 @@ S3.side('names','Thirty Names',['a3-school'],[
        drayman: That was my mother's. She'd have hated for it to go for nothing.
        She's taken some trouble with the D.`,{set:'nn-paid',lean:'h1',like:['ledger',2]}],free:['"It\'s for thirty children, Maddox. They\'ve got nothing."',`drayman: Then they have something in common with me at their age.
        drayman: Dorothea. It was my mother's. And don't you go telling anybody that I gave it away.`,{lean:'p1',like:['juno',2]}]})}},
-  {f:'nn-ans',at:['arrivals',20,12,'Brother Anselm, and the saints'],who:[['anselm',20,13,3]],run:async $=>{await tell($,`anselm: Names! I have hundreds. There are the saints. Some of them were difficult people. I find that this is a comfort.
+  {f:'nn-ans',at:['arrivals',20,12,'The saints, where the soup was'],who:[['anselm',20,13,3,0,$=>!f($,'an-gone')]],run:async $=>{if(f($,'an-gone'))return tell($,`The pot's gone up the Company's ramp with Dr. Nwosu. She's left the lid. Somebody's written on the inside of it, in pencil, in a column.
+     *Fiacre, for gardeners, and also for cabs. Zita, who lost her keys all her life. Drogo, for coffee, and for those whom nobody thinks are handsome.*
+     juno: There's a saint for *coffee?*
+     moru!: There is a saint for everything. He was telling me. It would be a poor sort of heaven where you had to know somebody.`);await tell($,`anselm: Names! I have hundreds. There are the saints. Some of them were difficult people. I find that this is a comfort.
      anselm: So. Take Fiacre. He is for gardeners, and also for cabs. Take Zita. She lost her keys all her life. Take Drogo: he is for coffee, and for those whom nobody thinks are handsome.
      juno: There's a saint for *coffee?*
      anselm: There is a saint for everything. It would be a poor sort of heaven where you had to know somebody.`)}},
@@ -61,9 +64,9 @@ S3.side('names','Thirty Names',['a3-school'],[
      She laughs. It's the first time you've heard it. The pony's as surprised as anybody.`,{set:'nm-oi',lean:'m1',like:['neve',4]}],
     order:['"Everybody\'s got to put something. It\'s the rule."',`She looks at the last one on the grass.
      kidr: "Constance." What does it mean?
-     cass: It means that you turn up, miss.
+     cass?: It means that you turn up, miss.
      kidr: Every time?
-     cass: That's the general idea.
+     cass?: That's the general idea.
      She sits up a bit straighter.`,{set:'nm-con',lean:'s1',like:['cass',3]}],
     name:['"What do you call the pony?"',`She goes red.
      kidr: He hasn't got one. It isn't allowed. I call him *Him*.
@@ -135,7 +138,7 @@ S3.side('coats','Forty Coats',['a3-mile'],[
      eight: Forty-one.`)}}}},
  {f:'fc-3',id:'tea4',at:['arrivals',22,10,'A bath, full of something brown'],wait:$=>f($,'a3-page'),who:[['eight',23,10,-1.5],['mrsk',20,10,1.5],['joss',21,9,1]],text:'Forty gray coats went into a bath of cold tea. They\'ve come out brown. Nobody can say who\'s wearing them.',run:async $=>{await tell($,`Wilf had found eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
-   anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
+   ${f($,'an-gone')?`moru!: It is a good brown. Brother Anselm was wearing it. It is not showing the soup.`:`anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.`}
    eight: They look like coats. Just coats.`,f($,'fc-house')&&`There's a bit of gold thread sewn inside every collar. It came out of Caldis's cuff. He's got hardly any cuff left.`,f($,'fc-gave')&&`The boy with the big ears is back. They let him out when they let out everybody else. He has a black eye, and he won't say who gave it to him.`);
    if(f($,'fc-meet'))await tell($,`Somebody's standing in front of him, and comes up to about his belt.
      joss: You're thirty-one.

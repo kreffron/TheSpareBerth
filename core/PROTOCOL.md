@@ -46,6 +46,8 @@ Until the end of Act 1 the ship is the place called `ship`. After the theft it's
 
 `party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, dice, bonus, total, dc, ok; `dice` holds two when there’s an edge, and `roll` is the one that counted; `sure` means it couldn’t have gone wrong, so don’t show a throw; `again` means it’s the second try; `stamps` is how many they could still spend on this one), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
 
+The party can change without anybody joining or leaving for good. On Secunda one of the crew is held for a few chapters (`S.held` in a save): they are in neither the crew nor the people left aboard, they say nothing, and the first of the people left aboard comes along in their place. A `party` message follows each change, so draw whoever it lists.
+
 ## Fights
 
 `fight` opens one: `place`, `opening` (did your clever start work), `intro`, `state`. Then for each hero:

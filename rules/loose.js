@@ -206,7 +206,10 @@ S3.side('sand','With Good Wishes',['a3-soup'],[
      sandm: My mother's on her third.
      Nobody throws anything. They go in, one at a time, orderly, and each of them takes a box out of the window, and empties it on the floor in front of him. By the end he's in it up to the knees.
      crane3: You'll want sweeping up. I know a man.`,{set:'sa-open',lean:'p2',like:['neve',3]}],
-    work:['"You\'re going to fill every one of these. Properly. With your own hands."','',{skill:'intimidation',dc:20,lever:['sa-why','br-coal'],win:`There's charcoal, down on Arrivals. Anselm's got a sack of it. There's a stool.
+    work:['"You\'re going to fill every one of these. Properly. With your own hands."','',{skill:'intimidation',dc:20,lever:['sa-why','br-coal'],win:$.has('an-gone')?`There's charcoal, down on Arrivals. Brother Anselm had a sack of it put by. There's a stool.
+      He does nine that first day. They're perfect. That's what makes it so hard to look at. He could always have done it.
+      crane3: And who's paying for this?
+      moru!: Nobody. It is terrible business. You are sitting up straight.`:`There's charcoal, down on Arrivals. Anselm's got a sack of it. There's a stool.
       He does nine that first day. They're perfect. That's what makes it so hard to look at. He could always have done it.
       crane3: And who's paying for this?
       anselm: Nobody. It is terrible business. Sit up straight.`,lose:`crane3: Or what? You'll go. You always do. That's the lovely thing about ships.

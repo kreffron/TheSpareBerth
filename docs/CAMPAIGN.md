@@ -1,6 +1,6 @@
 # The Spare Berth: setting and campaign
 
-This describes the game as it stands in version 1.62. It has three acts, 82 places, 142 side missions and 97 fights, and it can be played from the first card to the dunes at sunset.
+This describes the game as it stands in version 1.63. It has three acts, 82 places, 142 side missions and 97 fights, and it can be played from the first card to the dunes at sunset.
 
 ## The Hyades, 2847
 
@@ -271,7 +271,7 @@ Leaving for Secunda closes the other worlds. The game lists what’s unfinished 
 The ring station where the Protectorate governs, with all five powers in dock and nobody in charge. A piece of it has had its lights turned off, with people still in it. Resident Maren Achterberg has known what was on the first page for eleven weeks, and told nobody, because she thought that it would start a war. You find her on her kitchen floor.
 
 - **The turn.** The second half of the letter changes what the first half meant. Earth isn’t leaving the Hyades. Earth is running out of air, and the letter’s a distress call. Achterberg has refused it a berth.
-- **Secretary Slade** takes the station while everybody’s talking. He never comes round.
+- **Secretary Slade** takes the station while everybody’s talking. He never comes round. He takes Cass as well, on a lawful slip.
 - **Who holds the Hyades together?** A reformed Protectorate, a league of equal worlds, a charter under the companies, or nobody at all.
 
 | Mission | Starts at | What it’s about |
@@ -281,12 +281,12 @@ The ring station where the Protectorate governs, with all five powers in dock an
 | Are You Sure? | Secunda, Arrivals | Lieutenant Lisle, who tried to take the Perpetua into the lane, is on a bench in Arrivals. Halloran brought him in, and then nobody knew who to give him to. |
 | Lost Twice | Secunda, Arrivals | Mrs. Pruett keeps losing Ludmila’s form, and Mrs. Pruett has never lost anything in her life. Ask her about question nine. |
 | Stand By | The Lane Hall | You took the chair in Secunda Control, so that Wilf could lie down for ten minutes. He slept for six hours. |
-| Not Since My Grandmother | The Long Parade | Auntie Soon’s pot has been on the boil for sixty-one years. A flame eats air, so flames aren’t allowed. |
 | With Good Wishes | The Long Parade | A shop on the Long Parade is selling air filters, in lovely white boxes. You’ve seen the boxes before. |
-| The Ballad of the Spare Berth, on the Parade | The Long Parade | The Resident’s office wanted Fitch to sing that everything was all right. |
-| The Captain Will Hear You: The Bottom Drawer | The Long Parade | It’s locked up for twenty years. There are two keys. |
+| Not Since My Grandmother | The Long Parade | Auntie Soon’s pot has been on the boil for sixty-one years. A flame eats air, so flames aren’t allowed. |
 | Every Sandwich on the Ring | The Long Parade | Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal. |
 | Dead Letters: The Under-Secretary | The Long Parade | Mr. Pym hadn’t opened his mail for seven years. He’d been sure it was all complaints. All but fourteen were. |
+| The Captain Will Hear You: The Bottom Drawer | The Long Parade | It’s locked up for twenty years. There are two keys. |
+| The Ballad of the Spare Berth, on the Parade | The Long Parade | The Resident’s office wanted Fitch to sing that everything was all right. |
 | Until Countermanded | The Residency | Slade ran out of the back door last night. There was a new order this morning. It had his name on it. |
 | A Pair of Sensible Shoes | The dark piece | Mr. Grumm had the shoe shop in the dark piece. Maren Achterberg turned his lights off. She remembers his name. |
 | Until the Last Page | The dark piece | The Secunda Quintet were on the last page when the lights went out. There were five of them. They’re in five different fleets now. |
@@ -313,11 +313,11 @@ The letter was typed at Union Station by six people, and one of them’s still t
 | Dragged Through the Garden | The Loop | Mr. Papadakis hasn’t made a true Chicago dog in his life. He’s got the dog. He’s missing the other eight things. Nobody’s ever to mention ketchup. |
 | A Dog Called Halsted | The Loop | There’s a dog in the Loop. He’s got a sandwich in his mouth, and he isn’t eating it. |
 | Berth 4,117 | The Loop | There are passes for Honor Whitcombe’s ships, for sale on the street. They’ve all got the same number. |
-| Near the Top | Union Station | Mr. Prewitt sells places on the Continuance’s list. You paid for a stranger’s. Nobody could tell you if the card went anywhere. |
+| Near the Top | Union Station | Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one. |
+| There’s Always Next Year | Union Station | The Union Station Cubs haven’t won a game since anybody can remember. It isn’t clear who they’ve been playing. |
+| How It Ends | Union Station | It’s the only film in Chicago. It’s called “The Lady from Duluth”. Nobody knows how it ends. The last reel’s been gone for sixty years. |
 | There Were Six of Us | Union Station | There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered. |
 | The Captain Will Hear You: The Mail | Union Station | They wrote back. |
-| How It Ends | Union Station | It’s the only film in Chicago. It’s called “The Lady from Duluth”. Nobody knows how it ends. The last reel’s been gone for sixty years. |
-| There’s Always Next Year | Union Station | The Union Station Cubs haven’t won a game since anybody can remember. It isn’t clear who they’ve been playing. |
 | The Ballad of the Spare Berth, All of It | Union Station | Fitch finished it. He sang the whole thing, in Union Station, to forty thousand people. |
 
 ## People who run through the whole story
@@ -325,7 +325,7 @@ The letter was typed at Union Station by six people, and one of them’s still t
 - **Commander Sable,** one door behind you from Inari to Brendan’s Rest. She writes once, and sits down with you once, off duty.
 - **Clemency Hart,** who does Meliora’s scheduling. A voice on Ombra, and six hundred empty berths on Secunda, because they’re reserved. She never comes round.
 - **Honor Whitcombe,** who rings the relief ship over Tern before anybody knows who she is. You see her at her sums in Act 2.
-- **Brother Anselm,** a lay brother from Brendan’s Rest with a bag that has everything in it. He turns up wherever somebody’s hurt.
+- **Brother Anselm,** a lay brother from Brendan’s Rest with a bag that has everything in it. He turns up wherever somebody’s hurt. On Secunda he goes back up the Parade for the ones who can’t walk, and a door comes down behind him. Moru carries the bag after that.
 - **Fitch Merriweather,** a bad balladeer, who’s writing about you and getting it wrong.
 
 ## Decided
@@ -334,4 +334,9 @@ The letter was typed at Union Station by six people, and one of them’s still t
 - Religion stays in the background, and its leaders are good people. They’re warm, attentive and charitable, and they stay out of ordinary politics, money and fighting. When one side is clearly in the right, by the lights of Catholic teaching, they stand with it. Even then they care for the hurt, the sick and the needy on every side, and those most in need first.
 - Some villains never come round: Slade and Hart among them. Whitcombe can, and it takes work.
 - Losing a fight never ends the game. Some lost fights lead somewhere else.
+- Not everything you mend stays mended. Four things go wrong whatever you do:
+  1. Whichever of the *Perpetua*, Ombra and Tern you finish first has come apart again by the time you fly to Secunda, and some of its people are in the queue there.
+  2. Whichever of the three you leave till last is already hurt when you come back to it. On the *Perpetua*, the lane to Pell has shut, and nobody can choose it.
+  3. On Secunda, Secretary Slade arrests Cass for leaving Post Eleven without being relieved. Cass won’t resist a lawful arrest. You’re one short until the Residency, where the Resident relieves him properly.
+  4. Brother Anselm dies on Secunda.
 - The voices are placeholders until the script stops changing.

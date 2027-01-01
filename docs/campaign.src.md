@@ -147,7 +147,7 @@ Leaving for Secunda closes the other worlds. The game lists what’s unfinished 
 The ring station where the Protectorate governs, with all five powers in dock and nobody in charge. A piece of it has had its lights turned off, with people still in it. Resident Maren Achterberg has known what was on the first page for eleven weeks, and told nobody, because she thought that it would start a war. You find her on her kitchen floor.
 
 - **The turn.** The second half of the letter changes what the first half meant. Earth isn’t leaving the Hyades. Earth is running out of air, and the letter’s a distress call. Achterberg has refused it a berth.
-- **Secretary Slade** takes the station while everybody’s talking. He never comes round.
+- **Secretary Slade** takes the station while everybody’s talking. He never comes round. He takes Cass as well, on a lawful slip.
 - **Who holds the Hyades together?** A reformed Protectorate, a league of equal worlds, a charter under the companies, or nobody at all.
 
 {{AC}}
@@ -170,7 +170,7 @@ The letter was typed at Union Station by six people, and one of them’s still t
 - **Commander Sable,** one door behind you from Inari to Brendan’s Rest. She writes once, and sits down with you once, off duty.
 - **Clemency Hart,** who does Meliora’s scheduling. A voice on Ombra, and six hundred empty berths on Secunda, because they’re reserved. She never comes round.
 - **Honor Whitcombe,** who rings the relief ship over Tern before anybody knows who she is. You see her at her sums in Act 2.
-- **Brother Anselm,** a lay brother from Brendan’s Rest with a bag that has everything in it. He turns up wherever somebody’s hurt.
+- **Brother Anselm,** a lay brother from Brendan’s Rest with a bag that has everything in it. He turns up wherever somebody’s hurt. On Secunda he goes back up the Parade for the ones who can’t walk, and a door comes down behind him. Moru carries the bag after that.
 - **Fitch Merriweather,** a bad balladeer, who’s writing about you and getting it wrong.
 
 ## Decided
@@ -179,4 +179,9 @@ The letter was typed at Union Station by six people, and one of them’s still t
 - Religion stays in the background, and its leaders are good people. They’re warm, attentive and charitable, and they stay out of ordinary politics, money and fighting. When one side is clearly in the right, by the lights of Catholic teaching, they stand with it. Even then they care for the hurt, the sick and the needy on every side, and those most in need first.
 - Some villains never come round: Slade and Hart among them. Whitcombe can, and it takes work.
 - Losing a fight never ends the game. Some lost fights lead somewhere else.
+- Not everything you mend stays mended. Four things go wrong whatever you do:
+  1. Whichever of the *Perpetua*, Ombra and Tern you finish first has come apart again by the time you fly to Secunda, and some of its people are in the queue there.
+  2. Whichever of the three you leave till last is already hurt when you come back to it. On the *Perpetua*, the lane to Pell has shut, and nobody can choose it.
+  3. On Secunda, Secretary Slade arrests Cass for leaving Post Eleven without being relieved. Cass won’t resist a lawful arrest. You’re one short until the Residency, where the Resident relieves him properly.
+  4. Brother Anselm dies on Secunda.
 - The voices are placeholders until the script stops changing.

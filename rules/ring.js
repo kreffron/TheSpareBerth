@@ -167,8 +167,21 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
    On the other side there's a man in a good gray suit, with a tidy beard, four of the masked, and a hand on a lever.
    slade: Captain. Do stay there. This section's to be closed.
    cass!: There are people on it! Sir! There are eleven thousand people on this side of it!
-   slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.
-   He looks at his watch. He waits for it to come round to the minute.
+   slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.`);
+  if(aboard($,'cass')){await tell($,`slade: Patrolman Idowu. Post Eleven. It says on the plate, "until properly relieved." You weren't. I've had the slip since the spring.
+   He holds it up. It's the right color.
+   slade: Step across, please. Mind the line.
+   cass!: Sir. That's a lawful arrest, sir.
+   He's saying it to you. He looks as though he'd like to be told that it isn't.`);
+  await choose($,'Cass has done up his top button.',{stay:['"Cass. Stay where you are. That\'s an order."',`cass!: You aren't in my chain, sir. I've always been sorry about that.
+     cass!: I did leave. I knew that I had. It's in the log.`,{like:['cass',2]}],
+    come:['"Go on, then. We\'ll come and fetch you."',`cass!: Yes, sir. I'd been counting on it.
+     cass!: There's tea in my locker. It's the good one. Somebody should have it.`,{like:['cass',3]}],
+    me:['"Slade. Take me. He only came because I asked him."',`slade: I haven't a slip for you, Captain. I did look.`,{like:['cass',2],lean:'p1'}]});
+  await tell($,`He steps over the crack. He does it smartly. Two of the masked take an arm each, and he thanks them.
+   cass!: Sir. There are still people on that side, sir. I'd like it written on the slip.
+   slade: It's on the slip, Patrolman.`);$.set('cs-held');await $.hold('cass')}
+  await tell($,`He looks at his watch. He waits for it to come round to the minute.
    He pulls it.`);
   await choose($,'It\'s coming down. There are people still under it, and you\'ve got time to get to some of them.',{shop:['The hatter. He\'s gone back in for his wife.',`They're on the stairs. She has a cat under one arm.`,{set:'cr-shop',like:['tomas',1]}],
    guards:['Four of the order guard. Nobody\'s told them.',`You hit them from behind, and you all go over in a heap, on the right side of the line.
@@ -177,7 +190,9 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await tell($,`It's the loudest thing you've ever heard. And then it's the quietest.
    Where the street was, there's a wall. It's come down out of the ceiling.
    ${f($,'cr-shop')?`There's a radio on the ground, next to your boot. It's one of the guards'. "Say again?" it says. "Say again? Which side are you?"`:`There's half of a hat shop on this side of it. There's a bowler hat going round and round on the pavement, and nobody goes to pick it up.`}
-   ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
+   ${f($,'cs-held')?`neve!: He's got Cass.
+   tomas!: He's got Cass on the side that's keeping its air. I'd call that the one piece of luck we've had.
+   `:''}ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
    ilune: I wrote that plan. It was only meant to be for if there was nobody in it.`);
   const a=await choose($,'You can see the stars through it. It\'s quite a pretty noise. It\'s like blowing across a bottle.',{plug:['"What have we got that\'s flat?"','',{skill:'engineering',dc:20,win:`tomas!: Counters! Shop counters! They're steel!
      It takes two hundred people. It takes ${f($,'cr-shop')?'a hatter, and a cellist':'a cellist, and two bakers'}, and thirty of the order guard. By the time that they've finished, it looks like the worst fence in the world.
@@ -190,7 +205,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      One of them will have to open a door. You'd give a good deal to see whose goes first.`,{set:'cr-out',like:['moru',2]}]});
   await tell($,`ilune: There's a way round. There's always a way round, it's where the pipes go. Through the spine, and up through the Meadow, and in at the back.
    ilune: There are four bulkheads. He'll have shut them. They only open from the other side.
-   cass: Then who's going to open them?
+   ${f($,'cs-held')?'neve':'cass'}: Then who's going to open them?
    Your radio's going. It's Wilf. He has four people on the line, and they're all talking at once.
    wilf: Um. *Spare Berth*? There's some people here who say they know you?`)}},
 {f:'a3-d1',at:['spine',8,6,'The first bulkhead'],goal:'Go down the staff hatch, into the spine. Somebody\'s on the other side of the first door.',run:async $=>{

@@ -3,6 +3,7 @@ import {tell,choose,chat,crew,aboard,known,top} from './kit.js';import {goodbye}
 import {must,join} from './perpetua.js';
 import {battle} from './tern2.js';
 import {S3} from './ring.js';
+const held=$=>$.S.held?.w==='cass';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[['kidr',15,8,-1],['kidr2',12,8,1],['larka',22,8,-1.5],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],goal:'You\'ve come up in a field. There\'s grass. There\'s a girl, on a pony.',run:async $=>{
   if(aboard($,'neve'))await must($,'neve','Neve\'s come up beside you. She\'s stopped with one foot still on the ladder.');
@@ -61,7 +62,9 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   if(aboard($,'caldis'))await must($,'caldis','Caldis has straightened his cuffs. He\'s written to her every week for a year. He\'s never seen her kitchen.');
   await tell($,`You'd thought it would be grand. It's a hall, with a bicycle in it.
    Cups on the stairs, and on the piano, each with an inch of cold tea in it.
-   maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
+   maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`,held($)&&`Cass is at the foot of the stairs, standing at ease. There isn't anybody guarding him. They told him to wait there, so he has.
+   cass!: I'm under arrest, sir. I'm not to talk to you. I'm sorry about that.
+   cass!: They've had my whistle off me.`);
   await tell($,`She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. Her hair's white, and nobody's brushed it. She has a good coat on, and no shoes.
    maren: You'll be the courier. You're late.
    maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew nobody was, they'd fight. And then I couldn't think how to come out and say I'd… One leaves it a day. And then it's eleven weeks.`);
@@ -88,11 +91,22 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
     maren:['Look at her. "It\'s your house."',`maren: That's enough, now, Julian.
      It's an ordinary voice. She must have used it on a great many people.
      slade: No, Resident. I don't believe that it is.`,{set:'sl-heard',like:['caldis',2]}]});
-  await tell($,`slade: Colonel. The Resident's to be kept comfortable. The others aren't.`);
+  await tell($,`slade: Colonel. The Resident's to be kept comfortable. The others aren't.`,held($)&&`cass!: Sir. That isn't a lawful order, sir.
+   slade: You're under arrest, Patrolman.
+   cass!: Yes, sir. I'll go back to it afterward.
+   He's come and stood next to you. He's done up his top button.`);
+  if(held($)){$.set('cs-back');await $.free()}
   await battle($,[['rogue',18,4,'Masked Colonel'],['enforcer',20,8,'Masked Breaker'],['trooper',19,11,'Masked Trooper 1'],['gunner',21,3,'Masked Gunner'],['raider',16,12,'Masked Climber'],['mender',21,11,'Masked Medic'],['burner',17,8,'Masked Burner']],{scale:f($,'sl-doubt')?.64:.72,goal:{type:"leader",text:"The Colonel’s the only one with orders. Put him down, and nobody will know what to do."}},`You wake up on a kitchen floor, with a tea cozy under your head. She's bathing your forehead with something. "I'd a great deal of it," she says.`);
   await tell($,`The back door's open. The bicycle's gone.
    ${f($,'ma-kind')?`maren: He's got my stamp. He'll have the whole of the Lane Hall, with that.`:`maren: That's my stamp he's got. He can sign for the Lane Hall, with that.`}
    maren: He won't stop, Captain. I picked him because he never leaves a thing half done.`);
+  if(f($,'cs-back'))await tell($,`cass!: Ma'am. I'm absent from Post Eleven. I was arrested for it this afternoon, and I've walked off from that as well. I'd like to report it to somebody.
+   maren: Were you relieved?
+   cass!: Not properly, ma'am. Nobody came. I left my cap on the hook.
+   maren: Then I relieve you. Properly. I'm sorry that it's so late. He's got my stamp.
+   She writes it on the back of a milk bill. He reads it twice, and he puts it in his top pocket, and he does up the button.
+   cass!: Thank you, ma'am. That was all that it wanted.
+   He doesn't get his whistle back. Nobody knows which of them had it.`);
   await tell($,`maren: Well. You'd better have it. It was always for you, really. It says so on the front.
      you: Do you know what's in it?
    maren: I'd put the kettle on first.`)}},

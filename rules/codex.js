@@ -50,7 +50,7 @@ export const CODEX={
     ['Sefa',met('sefa'),'She’s kept a lamp in the window for somebody who didn’t come up. It isn’t hope. It’s manners.'],
     ['Gerald',met('gerald'),'Lives in the intake pipe. Doesn’t want to talk about it. Will talk about it.'],
     ['Stationmaster Marrable',met('marrable'),'Kestrel Waystation. A hundred and ninety people are waiting for a lane that isn’t going to open, and she’s got to tell them something every morning.'],
-    ['Brother Anselm',met('anselm'),'A lay brother from Brendan’s Rest, a long way from home. He’s got a bag with everything in it. He’ll sit with anybody.'],
+    ['Brother Anselm',met('anselm'),'A lay brother from Brendan’s Rest, a long way from home. He’s got a bag with everything in it. He’ll sit with anybody.',[has('an-gone'),'He stayed behind a door on Secunda, with somebody who couldn’t be moved. Moru carries the bag.']],
     ['Commander Sable',met('sable'),'Black helmet, good boots, and always one door behind you. She wants the letter.',[has('br'),'She’s Caldis’s twin sister. Her name’s Ilune.']],
     ['Director Haskin',met('haskin'),'Runs Inari, in the sense that his name’s on it.'],
     ['Odile Marchand',met('odile'),'Chief Steward of the *Perpetua*. She knows where everybody’s sitting. She knows where everybody *ought* to be sitting.'],

@@ -148,6 +148,40 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
    juno: You all right?
    drayman: Do you know how long it is since anybody asked me for a plate?
    It takes four hours. Afterward, it turns out that they'd all got on.`);
+  await tell($,`There's a pot by the wall. It's still warm, and there's nobody stirring it.
+   pruett: He's gone back up the Parade, dear. There were some who couldn't manage the stairs. He's been bringing them down two at a time, on a bread trolley.
+   pruett: I did say. He said that it was a great nuisance, and he went.
+   Overhead, the long rip starts again. This time it doesn't stop.
+   tomas!: That's the fence gone. The doors will come down by themselves. Captain, the one at the top of the ramp —
+   Moru's already running. You hadn't known that she could.`);
+  await tell($,`It's coming down the way that the big ones do, slowly, as if there were all the time in the world. There's a bread trolley under it, with two old men on it, and it's stuck.
+   anselm: Ah! Good. Take the front. It is the left wheel. It has opinions.
+   He's on the far side, pushing. You pull. It comes through all at once, and the two old men with it, and the door takes the last foot.
+   One of them's Dray, and the other's Landfall. They've got the same cough. They're holding on to each other's sleeves.
+   There's a small round window in the door, and there's a face in the window. He isn't out of breath. He's looking at the trolley, to see that they're both on it.`);
+  await tell($,`tomas!: It won't open. Not against that. Not till there's air on both sides of it again. That's what it's for.
+   There's a grille, by the window. It crackles.
+   anselm: So. There is one more. Frau Bitterli. She is ninety-one, and she will not leave the budgerigar, and I could not carry the three of us.
+   anselm: I have said that I will come back and sit with her. One should not say it and then not.
+   His bag's on the trolley, under the Landfall man's feet. He'd put it there himself, before he set off. He'd known which trip it was.`);
+  await choose($,'He\'s waiting, politely, in case you\'ve got something to say.',{pot:['"What do I do about the pot?"',`anselm: Stir it. From the bottom. And do not let the Company's people salt it. They have heavy hands.
+     anselm: The bowls go back to Mrs. Pruett. She has counted them.`,{set:'an-pot',like:['moru',3]}],
+    stay:['"Brother. Stay at the window."',`anselm: I would like that very much. But she is by herself, and you are not.
+     anselm: You have a full ship. It was always a good one. I knew it on Kestrel, when there were only the three of you, and the soup was worse.`,{set:'an-stay',like:['tomas',2]}],
+    hand:['Put your hand on the glass.',`He looks at it. He puts his own against it, on the other side. It's a big hand. There's a burn on it, from the pot.
+     anselm: There. That is quite enough of that.`,{set:'an-hand',lean:'p1',like:['moru',3]}]});
+  await tell($,`anselm: Moru. You will want the bag. Everything is in it. I do not know where the scissors have got to.
+   moru!: I am not wanting the bag.
+   anselm: No. Take it anyway.
+   anselm: It is nearly Vespers. There are two of us, so it can be sung properly. You will excuse me.
+   He goes up the Parade. He doesn't hurry. You can see him as far as the tea shop, and then the lamps go out, one after another, all the way up.
+   The grille stays on for a while. There's a thin old voice, and a deep one that can't keep to the tune. There's a budgerigar.
+   Then it's only the noise like blowing across a bottle. And then it isn't that, either.`);
+  await tell($,`Moru's picked up the bag. She's holding it the way that he did, by the one handle that's left.
+   moru!: I am carrying it. I am not saying for how long.
+   pruett: I've counted them on, dear. I'm two short. I've put both names in the book.
+   vance: Nine hundred, on leeks. It doesn't work.
+   Dr. Nwosu's picked up the pot. It takes both arms. She goes up the Company's ramp with it, and nobody asks her for a ticket.`);$.set('an-gone');
   await tell($,`There were five ramps, and only four of them came down. The fifth is Meliora's. You go and knock on it.
    hart!: Captain! I'm so sorry. We're Thursday week.
    Through the long window in the side, you can see six hundred beds, all made up, with a folded towel on each.
@@ -160,7 +194,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
 S3.side('standby','Stand By',['a3-lanes'],[
  {f:'by-1',at:['lanes',19,10,'Wilf, asleep, with his eyes open'],who:[['wilf',20,10,-1.5]],text:'You took the chair in Secunda Control, so that Wilf could lie down for ten minutes. He slept for six hours.',run:async $=>{await tell($,`wilf: Stand by. Stand by. Stand by. Stand…
    He's saying it to a cup.
-   cass: When were you last relieved, Control?
+   ${f($,'cs-held')&&!f($,'cs-back')?'tomas!':'cass'}: When were you last relieved, Control?
    wilf: What's relieved?
    There are sixteen ships on the board and six arms, and every ship's been told that it's next.`);
    const a=await choose($,'It\'s an old chair. It\'s got a cushion on it that somebody\'s mum made.',{sit:['"Go and lie down. I\'ll take it."',`wilf: You can't. You've got to be qualified.

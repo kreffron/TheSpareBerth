@@ -1,7 +1,7 @@
 // The chart in the cockpit. After Act 1, three worlds can be visited in any order, left half done, and come back to.
 import * as P from './perpetua.js';import * as O from './ombra.js';import * as Tern from './tern3.js';import {T} from './tern.js';import * as Rest from './rest3.js';import {B} from './rest.js';
 import * as Ring from './ring.js';import {L} from './extra1.js';import {O2} from './extra2.js';
-import {tell} from './kit.js';import {lanes,lanesLine} from './lanes.js';import {hail} from './hers.js';import {grain} from './grain.js';import {reel,WORDS} from './reels.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
+import {tell} from './kit.js';import {lanes,lanesLine} from './lanes.js';import {hail} from './hers.js';import {mark,late,undone,HURT} from './setbacks.js';import {grain} from './grain.js';import {reel,WORDS} from './reels.js';import {MAP,THREE,port,over,doneOf,parts,chartGoal,CLOSES,goodbye} from './leave.js';import {arrive} from './back.js';import {onTheWay} from './way.js';
 const f=($,...x)=>$.has(...x);
 const begun=($,k)=>f($,MAP[k].begun);
 // ---------- when it would be the wrong moment to go ----------
@@ -32,16 +32,16 @@ async function open($){const l=chart($),ui=$.ui.chart;let k;
   if(ui)k=await ui(l);else{const a=await $.ask([lanesLine($.S),'Where to?'].filter(Boolean).join(' '),[...l.filter(q=>!q.shut&&!q.here).map(q=>({id:q.id,text:`${q.name}. ${STATE[q.state]}.`})),{id:'no',text:'Stay where we are.'}]);k=a.id==='no'?null:a.id}
   if(k&&l.some(q=>q.id===k&&!q.shut&&!q.here))await fly($,k)}
 export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot($))return tell($,STAY[was]);
-  if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';return Ring.start($)}
+  if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;S.port='ac';await undone($);return Ring.start($)}
   (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
     `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`Quiet, between places.`,
     `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
-  await $.move('ship',21,7);await $.floor();$.muster(false);if(!await hail($))await grain($);await onTheWay($);
+  await $.move('ship',21,7);await $.floor();$.muster(false);if(!await hail($))await grain($);await onTheWay($);await late($,k);
   if(first)return BEGIN[k]($);
   $.goal(over(S,k)?chartGoal(S):S.goals[k]||S.goal);if(over(S,k))await arrive($,k);await $.ui.refresh?.()}
 const BEGIN={pp:async $=>{$.goal('Take the tender across to the Perpetua. Ilya Marsh is somewhere aboard, and so is a part of the letter.');await $.ui.refresh?.()},om:O.start,tn:Tern.start,br:Rest.start};
 // Somewhere’s finished. If that’s the last of the three, Ledger has something to show you.
-export async function finish($,k,list,card){const S=$.S;$.set(MAP[k].over);S.port=k;if(doneOf(S)===3&&!f($,'four')){$.set('four');await four($)}$.goal(chartGoal(S));
+export async function finish($,k,list,card){const S=$.S;mark(S,k);if(f($,'late-'+k)&&HURT[k])list=[...list,HURT[k]];$.set(MAP[k].over);S.port=k;if(doneOf(S)===3&&!f($,'four')){$.set('four');await four($)}$.goal(chartGoal(S));
   if(WORDS['left-'+k])await reel($,'left-'+k);const n=parts(S);await $.ui.end?.(list,{...card,note:k==='br'?'Act 3 begins on Secunda. It’s on the chart, in the cockpit. You can still go back to anywhere first.':n===4?'That’s all four. The next place is on the chart.':'The chart’s in the cockpit. You can go on to somewhere new, and you can always come back.'})}
 async function four($){await tell($,`ledger!: Four parts. There is a pattern of small holes in the margin. I had taken it for damp. It is a cipher. It is an old one: monks used it.
     tomas!: Monks?

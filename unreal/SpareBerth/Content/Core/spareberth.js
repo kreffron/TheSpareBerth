@@ -27,73 +27,73 @@ var SpareBerth = (() => {
 
   // rules/guide.js
   function main($) {
-    const f57 = (x) => $.has(x), p = $.S.place;
-    if (f57("act2")) return ACT2.main?.($) || [];
-    if (f57("home")) return [["kestrel", !f57("home-told") ? "marrable" : !f57("home-done") ? "pumps" : "ship"]];
-    if (!f57("dockdone")) {
-      if (p === "kestrel") return !f57("mail-marrable") || !f57("mail-quill") || !f57("mail-anselm") ? ["marrable", "quill", "anselm"].filter((k) => !f57("mail-" + k)).map((k) => ["kestrel", k]) : [["kestrel", "ship"]];
-      return !f57("fire") ? f57("underway") ? [["ship", "nap"]] : f57("metjuno") && f57("mettomas") ? [["ship", "seat"]] : [["ship", f57("metjuno") ? "tomas" : "juno"]] : !f57("fireout") ? [["ship", "fire"]] : !f57("answered") ? [["ship", "radio"]] : [["ship", "down"]];
+    const f58 = (x) => $.has(x), p = $.S.place;
+    if (f58("act2")) return ACT2.main?.($) || [];
+    if (f58("home")) return [["kestrel", !f58("home-told") ? "marrable" : !f58("home-done") ? "pumps" : "ship"]];
+    if (!f58("dockdone")) {
+      if (p === "kestrel") return !f58("mail-marrable") || !f58("mail-quill") || !f58("mail-anselm") ? ["marrable", "quill", "anselm"].filter((k) => !f58("mail-" + k)).map((k) => ["kestrel", k]) : [["kestrel", "ship"]];
+      return !f58("fire") ? f58("underway") ? [["ship", "nap"]] : f58("metjuno") && f58("mettomas") ? [["ship", "seat"]] : [["ship", f58("metjuno") ? "tomas" : "juno"]] : !f58("fireout") ? [["ship", "fire"]] : !f58("answered") ? [["ship", "radio"]] : [["ship", "down"]];
     }
-    if (f57("row-eve") && !f57("row-morn")) return [["town", f57("imani-done") || !$.S.crew.includes("juno") ? "fn-supper" : "imani"]];
-    if (f57("summoned") && !f57("hearing-done")) {
+    if (f58("row-eve") && !f58("row-morn")) return [["town", f58("imani-done") || !$.S.crew.includes("juno") ? "fn-supper" : "imani"]];
+    if (f58("summoned") && !f58("hearing-done")) {
       const o2 = [];
-      if (!f57("lead-slip")) o2.push(["town", "slip"]);
-      if (!f57("lead-bond")) o2.push(["town", "bondfile"]);
-      if (!f57("lead-shift")) o2.push(["works", "shift"]);
-      if (!f57("floor-done")) o2.push(!f57("floor-in") ? ["town", "lift"] : ["floor", !f57("fl-mail") ? "mail" : !f57("fl-archive") ? "archive" : !f57("fl-pay") ? "holt" : "leave"]);
-      if (!o2.length && !f57("accused")) o2.push(["works", "confront"]);
+      if (!f58("lead-slip")) o2.push(["town", "slip"]);
+      if (!f58("lead-bond")) o2.push(["town", "bondfile"]);
+      if (!f58("lead-shift")) o2.push(["works", "shift"]);
+      if (!f58("floor-done")) o2.push(!f58("floor-in") ? ["town", "lift"] : ["floor", !f58("fl-mail") ? "mail" : !f58("fl-archive") ? "archive" : !f58("fl-pay") ? "holt" : "leave"]);
+      if (!o2.length && !f58("accused")) o2.push(["works", "confront"]);
       return o2.length ? o2 : [["town", "session"]];
     }
-    if (f57("rowcall") && !f57("rowdone")) {
-      const o2 = ["doors", "stairs", "kids", "watch", "arms"].filter((k) => !f57("n-" + k)).map((k) => ["under", "n-" + k]);
+    if (f58("rowcall") && !f58("rowdone")) {
+      const o2 = ["doors", "stairs", "kids", "watch", "arms"].filter((k) => !f58("n-" + k)).map((k) => ["under", "n-" + k]);
       return o2.length ? o2 : [["under", "supper"]];
     }
-    if (f57("letter-gone") && !f57("letter-back")) return [p === "cutter" ? ["cutter", "safe"] : ["flats", "tracks"]];
-    if (f57("free")) return [["ship", "cast"]];
+    if (f58("letter-gone") && !f58("letter-back")) return [p === "cutter" ? ["cutter", "safe"] : ["flats", "tracks"]];
+    if (f58("free")) return [["ship", "cast"]];
     const o = [];
-    if (!f57("lock-clamps")) {
-      if (f57("collapse")) {
-        const g = ["west", "north", "east"].filter((k) => !f57("deep-" + k));
-        o.push(...g.length ? g.map((k) => ["deep", k]) : [["deep", !f57("deep-heard") ? "listen" : !f57("deep-done") ? "listen" : "pins"]]);
-      } else o.push(!f57("tunnel") ? ["town", "bram"] : !f57("shaftclear") ? ["mine", "crew"] : !f57("gal-done") ? ["gallery", "winch"] : ["mine", "motor"]);
+    if (!f58("lock-clamps")) {
+      if (f58("collapse")) {
+        const g = ["west", "north", "east"].filter((k) => !f58("deep-" + k));
+        o.push(...g.length ? g.map((k) => ["deep", k]) : [["deep", !f58("deep-heard") ? "listen" : !f58("deep-done") ? "listen" : "pins"]]);
+      } else o.push(!f58("tunnel") ? ["town", "bram"] : !f58("shaftclear") ? ["mine", "crew"] : !f58("gal-done") ? ["gallery", "winch"] : ["mine", "motor"]);
     }
-    if (!f57("lock-power")) {
-      if (f57("white-fouled") && !f57("intake-done")) o.push(["intake", !f57("gerald-met") ? "den" : !f57("intake-fight") ? "nest" : "fan"]);
-      else o.push(["works", !f57("br-blue") ? "blue" : !f57("br-white") ? "white" : "amber"]);
+    if (!f58("lock-power")) {
+      if (f58("white-fouled") && !f58("intake-done")) o.push(["intake", !f58("gerald-met") ? "den" : !f58("intake-fight") ? "nest" : "fan"]);
+      else o.push(["works", !f58("br-blue") ? "blue" : !f58("br-white") ? "white" : "amber"]);
     }
-    if (!f57("lock-order")) {
-      if (f57("order-paper")) o.push(f57("pouch") ? ["town", "pouch"] : ["guard", !f57("guard-quiet") && !f57("guard-fought") ? "serge" : "seal"]);
-      else o.push(["town", f57("codes") ? "file" : f57("raid") ? "orlan" : "haskin"]);
+    if (!f58("lock-order")) {
+      if (f58("order-paper")) o.push(f58("pouch") ? ["town", "pouch"] : ["guard", !f58("guard-quiet") && !f58("guard-fought") ? "serge" : "seal"]);
+      else o.push(["town", f58("codes") ? "file" : f58("raid") ? "orlan" : "haskin"]);
     }
-    const first2 = ["clamps", "power", "order"].find((k) => f57("first-" + k) && !f57("lock-" + k)), on2 = { clamps: /^(deep|mine|gallery)$|bram/, power: /^(works|intake)$/, order: /^guard$|pouch|file|orlan|haskin/ };
-    if (first2 && !(f57("collapse") && !f57("deep-done") && p === "deep")) {
+    const first2 = ["clamps", "power", "order"].find((k) => f58("first-" + k) && !f58("lock-" + k)), on2 = { clamps: /^(deep|mine|gallery)$|bram/, power: /^(works|intake)$/, order: /^guard$|pouch|file|orlan|haskin/ };
+    if (first2 && !(f58("collapse") && !f58("deep-done") && p === "deep")) {
       const l = o.filter((q13) => on2[first2].test(q13[0]) || on2[first2].test(q13[1]));
       if (l.length) return l;
     }
     return o;
   }
   function quest($, id) {
-    const f57 = (x) => $.has(x), a = (x) => $.active(x);
+    const f58 = (x) => $.has(x), a = (x) => $.active(x);
     if (!a(id)) return null;
     switch (id) {
       case "plate":
-        return f57("hollis-home") || f57("hollis-stay") ? ["town", "dov"] : ["under", "hollis"];
+        return f58("hollis-home") || f58("hollis-stay") ? ["town", "dov"] : ["under", "hollis"];
       case "air":
-        return !f57("pumplog") ? ["works", "reg"] : !f57("crane-gone") && !f57("air-up") ? ["works", "crane"] : ["under", "hadda"];
+        return !f58("pumplog") ? ["works", "reg"] : !f58("crane-gone") && !f58("air-up") ? ["works", "crane"] : ["under", "hadda"];
       case "promise":
-        return f57("tank-given") || !f57("tank") ? ["under", "tikk"] : ["town", "bram"];
+        return f58("tank-given") || !f58("tank") ? ["under", "tikk"] : ["town", "bram"];
       case "harp":
-        return f57("harp") ? ["under", "oriel"] : ["works", "harp"];
+        return f58("harp") ? ["under", "oriel"] : ["works", "harp"];
       case "lamp":
-        return f57("lamp-done") ? ["under", "sefa"] : ["flats", "crawler"];
+        return f58("lamp-done") ? ["under", "sefa"] : ["flats", "crawler"];
       case "knock":
-        return f57("knock-done") ? ["bay", "bett"] : f57("candle-in") ? ["candle", "crew"] : ["flats", "hauler"];
+        return f58("knock-done") ? ["bay", "bett"] : f58("candle-in") ? ["candle", "crew"] : ["flats", "hauler"];
       case "rain":
-        return f57("rain-valve") ? ["town", "pax"] : ["works", "valve"];
+        return f58("rain-valve") ? ["town", "pax"] : ["works", "valve"];
       case "batch":
-        return f57("batch-file") ? ["town", "ferris"] : ["town", "bfile"];
+        return f58("batch-file") ? ["town", "ferris"] : ["town", "bfile"];
       case "toll":
-        return f57("toll-done") ? ["under", "pim"] : ["under", "nib"];
+        return f58("toll-done") ? ["under", "pim"] : ["under", "nib"];
       case "grinder":
         return ["flats", "grinder"];
       case "file":
@@ -101,19 +101,19 @@ var SpareBerth = (() => {
       case "god":
         return ["town", "god"];
       case "eleven":
-        return !f57("tag-a7") ? ["bay", "a7"] : !f57("tag-a5") ? ["under", "a5"] : ["town", "bram"];
+        return !f58("tag-a7") ? ["bay", "a7"] : !f58("tag-a5") ? ["under", "a5"] : ["town", "bram"];
       case "mail":
-        if (!f57("letter-found")) return ["town", "undel"];
+        if (!f58("letter-found")) return ["town", "undel"];
         {
-          const n = [["bay", "bay"], ["town", "town"], ["works", "works"]].find((q13) => !f57("note-" + q13[0]));
+          const n = [["bay", "bay"], ["town", "town"], ["works", "works"]].find((q13) => !f58("note-" + q13[0]));
           return n ? [n[1], "note-" + n[0]] : null;
         }
       case "six":
-        return !f57("six-in") ? ["six", !f57("six-lamp") ? "lamp" : !f57("six-wall") ? "wall" : "door"] : ["six", !f57("six-cache") ? "cache" : "moll"];
+        return !f58("six-in") ? ["six", !f58("six-lamp") ? "lamp" : !f58("six-wall") ? "wall" : "door"] : ["six", !f58("six-cache") ? "cache" : "moll"];
       case "pawn":
         return ["guard", "vault"];
       case "dice":
-        return !f57("dice-rikk") ? ["under", "rikk"] : null;
+        return !f58("dice-rikk") ? ["under", "rikk"] : null;
     }
     return EXTRA[id]?.($) || null;
   }
@@ -894,11 +894,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
           let q13 = [[from, null]];
           while (q13.length) {
             const n = [];
-            for (const [at8, first2] of q13) for (const d of this.doors) if (d.a === at8 && !seen4.has(d.b) && ok($, d.when)) {
-              const f57 = first2 || "to" + d.b;
-              if (d.b === to) return f57;
+            for (const [at9, first2] of q13) for (const d of this.doors) if (d.a === at9 && !seen4.has(d.b) && ok($, d.when)) {
+              const f58 = first2 || "to" + d.b;
+              if (d.b === to) return f58;
               seen4.add(d.b);
-              n.push([d.b, f57]);
+              n.push([d.b, f58]);
             }
             q13 = n;
           }
@@ -919,15 +919,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
       };
       up = ($, l) => l[2] ? !stranger($.S, l[0]) : here($, l[0]);
       MINE = /would you like me|\bfor me\?|\bMay I (?!be)|^Lefty/i;
-      standIn = ($, l, at8) => {
-        const q13 = l[at8], n = l[at8 + 1];
+      standIn = ($, l, at9) => {
+        const q13 = l[at9], n = l[at9 + 1];
         return BAND.includes(q13[0]) && !up($, q13) && n && n[0] && n[0] !== q13[0] && n[0] !== "you" && up($, n) && /\?["”*…]*$/.test(q13[1]) && !MINE.test(q13[1]);
       };
       HE = ["tomas", "caldis", "cass"];
       SHE = ["juno", "neve", "moru"];
-      leans = ($, l, at8) => {
-        const p = l[at8 - 1];
-        return !l[at8][0] && !!p && BAND.includes(p[0]) && !up($, p) && (HE.includes(p[0]) && /^(He|His)\b/.test(l[at8][1]) || SHE.includes(p[0]) && /^(She|Her)\b/.test(l[at8][1]));
+      leans = ($, l, at9) => {
+        const p = l[at9 - 1];
+        return !l[at9][0] && !!p && BAND.includes(p[0]) && !up($, p) && (HE.includes(p[0]) && /^(He|His)\b/.test(l[at9][1]) || SHE.includes(p[0]) && /^(She|Her)\b/.test(l[at9][1]));
       };
       tell = ($, ...t) => $.say(t.filter(Boolean).flatMap(script).map((l) => l[2] !== "?" ? l : here($, l[0]) ? [l[0], l[1], ""] : ["you", l[1], ""]).map((l, i, a) => standIn($, a, i) ? ["you", l[1], ""] : leans($, a, i) ? null : l).filter((l) => l && up($, l)).map((l) => [l[0] && l[2] ? l[0] + "!" : frankie($, l[0]), l[1]]));
       chat = (k, ...l) => ($) => tell($, $.next(k, l));
@@ -2082,7 +2082,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function vary(foes3, level2, r) {
     if (level2 < 3) return foes3;
-    const n = {}, cap = { pylon: 1, damper: 1, binder: 1, handler: 1, loader: 1, bulwark: 2 }, out = foes3.map((f57) => [...f57]), share = level2 < 5 ? 0.2 : Math.min(0.5, 0.25 + level2 * 0.018);
+    const n = {}, cap = { pylon: 1, damper: 1, binder: 1, handler: 1, loader: 1, bulwark: 2 }, out = foes3.map((f58) => [...f58]), share = level2 < 5 ? 0.2 : Math.min(0.5, 0.25 + level2 * 0.018);
     let left3 = Math.round(out.length * share);
     const idx = out.map((_, i) => i).sort(() => r() - 0.5);
     for (const i of idx) {
@@ -2141,9 +2141,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function aim(s, u, r, range2) {
     let b = null;
-    for (const f57 of foes(s, u)) {
-      if (dist2(u, f57) > range2) continue;
-      for (let y = f57.y - r; y <= f57.y + r; y++) for (let x = f57.x - r; x <= f57.x + r; x++) {
+    for (const f58 of foes(s, u)) {
+      if (dist2(u, f58) > range2) continue;
+      for (let y = f58.y - r; y <= f58.y + r; y++) for (let x = f58.x - r; x <= f58.x + r; x++) {
         if (!open(at2(s, x, y))) continue;
         const n = foes(s, u).filter((e) => dist2(e, { x, y }) <= r).length, v = n * 10 - dist2(u, { x, y }) * 0.1;
         if (!b || v > b.v) b = { v, x, y, n };
@@ -2155,23 +2155,23 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const K = BOSS[kind] || { r: 1 };
     let tiles, c = null;
     if (K.self) {
-      if (!foes(s, u).some((f57) => dist2(f57, u) <= 3)) return false;
+      if (!foes(s, u).some((f58) => dist2(f58, u) <= 3)) return false;
       c = { x: u.x, y: u.y };
       tiles = square(s, c, K.r);
     } else if (K.many) {
-      const l = foes(s, u).filter((f57) => dist2(f57, u) <= 12).sort((a, b) => dist2(a, u) - dist2(b, u)).slice(0, K.many);
+      const l = foes(s, u).filter((f58) => dist2(f58, u) <= 12).sort((a, b) => dist2(a, u) - dist2(b, u)).slice(0, K.many);
       if (!l.length) return false;
       c = { x: l[0].x, y: l[0].y };
       const seen4 = /* @__PURE__ */ new Set();
-      tiles = l.flatMap((f57) => square(s, f57, K.r)).filter((t) => !seen4.has(t.x + "," + t.y) && seen4.add(t.x + "," + t.y));
+      tiles = l.flatMap((f58) => square(s, f58, K.r)).filter((t) => !seen4.has(t.x + "," + t.y) && seen4.add(t.x + "," + t.y));
     } else if (kind === "shell") {
       c = aim(s, u, 1, 16);
       if (!c) return false;
       tiles = square(s, c, 1);
     } else if (K.line) {
-      const f57 = foes(s, u).filter((f58) => sees(s, u, f58) || dist2(u, f58) < 9).sort((a, b) => dist2(a, u) - dist2(b, u))[0];
-      if (!f57) return false;
-      tiles = ray(s, u, f57, K.go ? 8 : 12, K.go);
+      const f58 = foes(s, u).filter((f59) => sees(s, u, f59) || dist2(u, f59) < 9).sort((a, b) => dist2(a, u) - dist2(b, u))[0];
+      if (!f58) return false;
+      tiles = ray(s, u, f58, K.go ? 8 : 12, K.go);
     } else {
       c = aim(s, u, K.r, kind === "charge_" ? 8 : 7);
       if (!c) return false;
@@ -2211,7 +2211,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function pocket(s, u) {
     if (!u.pack?.length || u.cond.held) return;
-    const has12 = (k) => u.pack.includes(k), F2 = foes(s, u), near3 = F2.filter((f57) => dist2(f57, u) <= 10 && sees(s, u, f57)), eat2 = (k) => {
+    const has12 = (k) => u.pack.includes(k), F2 = foes(s, u), near3 = F2.filter((f58) => dist2(f58, u) <= 10 && sees(s, u, f58)), eat2 = (k) => {
       u.pack.splice(u.pack.indexOf(k), 1);
       use(Object.assign(Object.create(s), { bag: { [k]: 1 } }), u, k);
     };
@@ -2224,7 +2224,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (k) {
         const G = GRENADES[k];
         let b = null;
-        for (const f57 of F2) for (let y = f57.y - 1; y <= f57.y + 1; y++) for (let x = f57.x - 1; x <= f57.x + 1; x++) {
+        for (const f58 of F2) for (let y = f58.y - 1; y <= f58.y + 1; y++) for (let x = f58.x - 1; x <= f58.x + 1; x++) {
           const c = { x, y };
           if (dist2(c, u) > G.range || !sees(s, u, c) || friends(s, u).some((a) => dist2(a, c) <= G.radius)) continue;
           const n = F2.filter((e) => dist2(e, c) <= G.radius).length;
@@ -2310,9 +2310,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     const F2 = foes(s, u), R = u.rank || 1;
     if (u.role === "damp") {
-      for (const f57 of F2) if (f57.charge > 0 && dist2(f57, u) <= 5) {
-        f57.charge = Math.max(0, f57.charge - 1 - R);
-        say2(s, "note", { u: f57, text: "−" + (1 + R) + " Charge" });
+      for (const f58 of F2) if (f58.charge > 0 && dist2(f58, u) <= 5) {
+        f58.charge = Math.max(0, f58.charge - 1 - R);
+        say2(s, "note", { u: f58, text: "−" + (1 + R) + " Charge" });
       }
     }
     if (u.role === "pylon") {
@@ -2329,7 +2329,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (u.role === "bind" && !u.sustain && u.action && s.round % 2) {
       u.powDC = 11 + 2 * R;
-      const t = F2.filter((f57) => dist2(f57, u) <= 10 && sees(s, u, f57) && !f57.cond.held && !f57.ward).sort((a, b) => b.hp - a.hp)[0];
+      const t = F2.filter((f58) => dist2(f58, u) <= 10 && sees(s, u, f58) && !f58.cond.held && !f58.ward).sort((a, b) => b.hp - a.hp)[0];
       if (t && F2.length > 1) {
         u.action = 0;
         say2(s, "power", { u, id: "hold", target: t });
@@ -2344,7 +2344,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (u.role === "boom") {
       let b = null;
       for (const p of reach(s, u, (u.move ?? u.speed) + u.speed).values()) {
-        const n = F2.filter((f57) => dist2(f57, p) <= 1).length, own3 = friends(s, u).filter((a) => a !== u && dist2(a, p) <= 1).length;
+        const n = F2.filter((f58) => dist2(f58, p) <= 1).length, own3 = friends(s, u).filter((a) => a !== u && dist2(a, p) <= 1).length;
         if (n && (!b || (n - own3) * 10 - p.d > b.v)) b = { v: (n - own3) * 10 - p.d, p };
       }
       if (b) {
@@ -2384,7 +2384,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         wind(s, u, k) || wind(s, u, "slam");
       }
     } else if (u.role === "lob" && !s.danger?.some((d) => d.by === u) && s.round % 2) wind(s, u, "shell");
-    else if (u.role === "cut" && !foes(s, u).some((f57) => dist2(f57, u) <= 1) && !u.cond.hidden && !u.cond.lit) {
+    else if (u.role === "cut" && !foes(s, u).some((f58) => dist2(f58, u) <= 1) && !u.cond.hidden && !u.cond.lit) {
       u.cond.hidden = true;
       say2(s, "note", { u, text: "Gone" });
     } else if (u.trick === "sapper" && (s.round + u.x) % 3 === 0 && !s.danger?.some((d) => d.by === u)) wind(s, u, "charge0");
@@ -2758,15 +2758,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
       case "crowd":
         return Math.min(6, 2 * beside(s, t).length);
       case "vow":
-        return friends(s, a).some((f57) => f57.down) ? 6 : 0;
+        return friends(s, a).some((f58) => f58.down) ? 6 : 0;
       case "rank":
         return t.boss || t.linked || /Captain|Chief|Sergeant|Commander|Colonel|Marshal/.test(t.name) ? 5 : 0;
       case "parting":
         return t.hp < t.hpMax / 2 ? 5 : 0;
       case "last":
-        return foes(s, a).filter((f57) => !f57.down && !f57.dead).length === 1 ? 8 : 0;
+        return foes(s, a).filter((f58) => !f58.down && !f58.dead).length === 1 ? 8 : 0;
       case "many":
-        return Math.min(5, foes(s, a).filter((f57) => !f57.down && !f57.dead).length);
+        return Math.min(5, foes(s, a).filter((f58) => !f58.down && !f58.dead).length);
       case "big":
         return t.machine || /walker|enforcer|bulwark|loader/.test(t.kind || "") ? 5 : 0;
       case "tide":
@@ -2784,9 +2784,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       case "near":
         return dist(a, t) <= 1 ? 6 : 0;
       case "friendly":
-        return friends(s, a).some((f57) => f57 !== a && !f57.down && !f57.dead && dist(f57, t) <= 1) ? 4 : 0;
+        return friends(s, a).some((f58) => f58 !== a && !f58.down && !f58.dead && dist(f58, t) <= 1) ? 4 : 0;
       case "ringed":
-        return foes(s, a).filter((f57) => !f57.down && !f57.dead && dist(f57, a) <= 1).length > 1 ? 6 : 0;
+        return foes(s, a).filter((f58) => !f58.down && !f58.dead && dist(f58, a) <= 1).length > 1 ? 6 : 0;
       case "late":
         return s.round > 3 ? 6 : 0;
       case "stuck":
@@ -2800,7 +2800,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     let n = 0;
     if (a.t.closer && low(t)) n += 2;
     if (a.t.breath && !w2.melee && !a.moved && from.x === a.x && from.y === a.y) n += 2;
-    if (a.t.shoulder) n += Math.min(2, s.units.filter((f57) => f57 !== a && f57.side === a.side && !f57.dead && !f57.down && dist(f57, from) <= 1).length);
+    if (a.t.shoulder) n += Math.min(2, s.units.filter((f58) => f58 !== a && f58.side === a.side && !f58.dead && !f58.down && dist(f58, from) <= 1).length);
     return n;
   }
   function attackMods(s, a, t, w2, from = a) {
@@ -2809,7 +2809,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const d = dist(from, t);
     if (!w2.melee) {
       if (d > w2.range[0] && !a.sharp && !w2.far && !a.brew?.sure) dis++;
-      if (!w2.close && foes(s, a).some((f57) => dist(f57, from) <= 1 && level(s, f57, from) && !f57.cond.held)) dis++;
+      if (!w2.close && foes(s, a).some((f58) => dist(f58, from) <= 1 && level(s, f58, from) && !f58.cond.held)) dis++;
       if (w2.braced && a.moved > a.speed / 2) dis++;
     }
     if (a.cond.jammed || a.cond.pinned || a.cond.prone) dis++;
@@ -2856,7 +2856,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const pro = [], con = [];
     if (!w2.melee) {
       if (d > w2.range[0] && !a.sharp && !w2.far && !a.brew?.sure) con.push(`too far (best within ${w2.range[0]})`);
-      if (!w2.close && foes(s, a).some((f57) => dist(f57, from) <= 1 && level(s, f57, from) && !f57.cond.held)) con.push("an enemy’s right beside you");
+      if (!w2.close && foes(s, a).some((f58) => dist(f58, from) <= 1 && level(s, f58, from) && !f58.cond.held)) con.push("an enemy’s right beside you");
       if (w2.braced && a.moved > a.speed / 2) con.push("you’ve moved too far to brace");
     }
     if (a.cond.jammed) con.push("you’re jammed");
@@ -2884,13 +2884,13 @@ p1|We’ve got a ship. We’ll take them ourselves.
     let p = Math.min(0.95, Math.max(0.05, (21 - need) / 20));
     return adv > 0 ? 1 - (1 - p) ** 2 : adv < 0 ? p * p : p;
   }
-  function threat(s, f57, u, p) {
-    if (f57.cond.held || f57.down || f57.dead) return 0;
+  function threat(s, f58, u, p) {
+    if (f58.cond.held || f58.down || f58.dead) return 0;
     let r = 0;
     const at_ = { ...u, x: p.x, y: p.y };
-    for (const w2 of f57.weapons) {
-      const d = dist(f57, p), e = w2.melee ? d <= f57.speed + (w2.reach || 1) ? 0.65 * (avg(w2.dice) + w2.bonus) : 0 : d <= w2.range[1] && sees(s, f57, p) ? hitChance(s, f57, at_, w2) * (avg(w2.dice) + w2.bonus) : 0;
-      if (e * f57.attacks > r) r = e * f57.attacks;
+    for (const w2 of f58.weapons) {
+      const d = dist(f58, p), e = w2.melee ? d <= f58.speed + (w2.reach || 1) ? 0.65 * (avg(w2.dice) + w2.bonus) : 0 : d <= w2.range[1] && sees(s, f58, p) ? hitChance(s, f58, at_, w2) * (avg(w2.dice) + w2.bonus) : 0;
+      if (e * f58.attacks > r) r = e * f58.attacks;
     }
     return r;
   }
@@ -3075,7 +3075,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       t.react = false;
       say3(s, "note", { u: t, text: "Told off" });
     }
-    if (a.precision && !a.usedPrecision && adv >= 0 && (w2.finesse || !w2.melee) && (adv > 0 || cov === 0 && !w2.melee || friends(s, a).some((f57) => f57 !== a && !f57.down && dist(f57, t) <= 1))) {
+    if (a.precision && !a.usedPrecision && adv >= 0 && (w2.finesse || !w2.melee) && (adv > 0 || cov === 0 && !w2.melee || friends(s, a).some((f58) => f58 !== a && !f58.down && dist(f58, t) <= 1))) {
       a.usedPrecision = true;
       n += rollDice(s.r, a.precision + "d6", crit ? 2 : 1);
     }
@@ -3119,15 +3119,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (!t.down && !t.dead) leave(s, a, t, w2, crit);
     if (w2.split && !(w2.split === "once" && a.splat === s.round)) {
       a.splat = s.round;
-      const f57 = foes(s, a).filter((f58) => f58 !== t && dist(f58, t) <= 1).sort((x, y) => x.hp - y.hp)[0];
-      if (f57) {
-        say3(s, "note", { u: f57, text: "Caught it too" });
-        damage(s, f57, n >> 1, w2.type, a);
+      const f58 = foes(s, a).filter((f59) => f59 !== t && dist(f59, t) <= 1).sort((x, y) => x.hp - y.hp)[0];
+      if (f58) {
+        say3(s, "note", { u: f58, text: "Caught it too" });
+        damage(s, f58, n >> 1, w2.type, a);
       }
     }
     if (w2.leech && !a.down && !a.dead && a.hp < a.hpMax) heal(a, w2.leech, s);
     if (t.dead && w2.odd === "warm") {
-      for (const f57 of [a, ...beside(s, a)]) if (f57.hp < f57.hpMax && !f57.down) heal(f57, 5, s);
+      for (const f58 of [a, ...beside(s, a)]) if (f58.hp < f58.hpMax && !f58.down) heal(f58, 5, s);
     }
     if (t.dead && w2.odd === "stay" && unseen) {
       a.cond.hidden = unseen;
@@ -3171,19 +3171,19 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   }
   function after2(s, a, t, w2, n, { crit, first: first2, reaction }) {
-    const T7 = a.t, near3 = (r, ok2 = () => true) => foes(s, a).filter((f57) => f57 !== t && dist(f57, t) <= r && ok2(f57)).sort((x, y) => x.hp - y.hp)[0];
+    const T7 = a.t, near3 = (r, ok2 = () => true) => foes(s, a).filter((f58) => f58 !== t && dist(f58, t) <= r && ok2(f58)).sort((x, y) => x.hp - y.hp)[0];
     if (T7.cleave && w2.melee) {
-      const f57 = near3(1, (f58) => dist(f58, a) <= 1);
-      if (f57) {
-        say3(s, "note", { u: f57, text: "Follow through" });
-        damage(s, f57, Math.ceil(n * 0.75), w2.type, a);
+      const f58 = near3(1, (f59) => dist(f59, a) <= 1);
+      if (f58) {
+        say3(s, "note", { u: f58, text: "Follow through" });
+        damage(s, f58, Math.ceil(n * 0.75), w2.type, a);
       }
     }
     if (T7.chain && /shock|thermal|force/.test(w2.type) && !w2.melee) {
-      const f57 = near3(3, (f58) => sees(s, t, f58));
-      if (f57) {
-        say3(s, "note", { u: f57, text: "Arc jump" });
-        damage(s, f57, n, w2.type, a);
+      const f58 = near3(3, (f59) => sees(s, t, f59));
+      if (f58) {
+        say3(s, "note", { u: f58, text: "Arc jump" });
+        damage(s, f58, n, w2.type, a);
       }
     }
     const down3 = t.dead || t.down;
@@ -3212,12 +3212,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function move(s, u, path2) {
     for (const p of path2) {
-      for (const f57 of foes(s, u)) {
-        if (!f57.react || f57.cond.held) continue;
-        const m2 = f57.weapons.find((w2) => w2.melee);
-        if (m2 && !u.disengaged && dist(f57, u) <= 1 && level(s, f57, u) && dist(f57, p) > 1) {
-          f57.react = false;
-          attack(s, f57, u, m2, { reaction: true });
+      for (const f58 of foes(s, u)) {
+        if (!f58.react || f58.cond.held) continue;
+        const m2 = f58.weapons.find((w2) => w2.melee);
+        if (m2 && !u.disengaged && dist(f58, u) <= 1 && level(s, f58, u) && dist(f58, p) > 1) {
+          f58.react = false;
+          attack(s, f58, u, m2, { reaction: true });
         }
       }
       if (u.down || u.dead) return false;
@@ -3226,13 +3226,13 @@ p1|We’ve got a ship. We’ll take them ourselves.
       u.moved++;
       if (u.path !== "ghost" || u.moved > u.speed / 2) delete u.cond.hidden;
       say3(s, "step", { u, x: p.x, y: p.y });
-      for (const f57 of foes(s, u)) {
-        if (!f57.overwatch || !f57.react || f57.cond.held) continue;
-        const w2 = f57.weapons.find((w3) => !w3.melee);
-        if (w2 && dist(f57, u) <= w2.range[0] && sees(s, f57, u)) {
-          f57.react = false;
-          f57.overwatch = false;
-          attack(s, f57, u, w2, { reaction: true });
+      for (const f58 of foes(s, u)) {
+        if (!f58.overwatch || !f58.react || f58.cond.held) continue;
+        const w2 = f58.weapons.find((w3) => !w3.melee);
+        if (w2 && dist(f58, u) <= w2.range[0] && sees(s, f58, u)) {
+          f58.react = false;
+          f58.overwatch = false;
+          attack(s, f58, u, w2, { reaction: true });
         }
       }
       trip(s, u, true);
@@ -3256,8 +3256,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (u.charge < cost2) throw new Error("Not enough Charge");
     u.charge -= cost2;
     const up4 = (d) => {
-      const [c, f57] = parse(d);
-      return `${c + 2 * boost}d${f57}`;
+      const [c, f58] = parse(d);
+      return `${c + 2 * boost}d${f58}`;
     };
     if (id === "drone" && u.path === "droneop") u.droneOn = true;
     else if (p.sustained) {
@@ -3614,18 +3614,18 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   }
   function canHide(s, u) {
-    return foes(s, u).every((f57) => dist(f57, u) > 1 && (!sees(s, f57, u) || cover2(s, f57, u) > 0));
+    return foes(s, u).every((f58) => dist(f58, u) > 1 && (!sees(s, f58, u) || cover2(s, f58, u) > 0));
   }
   function hide(s, u) {
-    const need = Math.max(...foes(s, u).map((f57) => 10 + f57.mods.wis)), ok2 = Math.max(d20(s.r), u.level >= 8 ? 10 : 1) + u.skill.stealth >= need;
+    const need = Math.max(...foes(s, u).map((f58) => 10 + f58.mods.wis)), ok2 = Math.max(d20(s.r), u.level >= 8 ? 10 : 1) + u.skill.stealth >= need;
     if (ok2) u.cond.hidden = true;
     say3(s, "note", { u, text: ok2 ? "Hidden" : "Spotted" });
   }
   function droneShot(s, u) {
     if (hasDrone(u) && u.droneReady) {
-      const f57 = droneSees(s, u);
-      if (!f57) say3(s, "note", { u, text: "Drone: nobody in sight" });
-      if (f57) attack(s, u, f57, { id: "sentry", name: "Sentry Drone", dice: "1d8", type: "thermal", range: [99, 99], close: true, atk: u.powAtk, bonus: Math.round(u.powMod * (u.droneX || 1) + (u.droneX > 1 ? 4.5 * (u.droneX - 1) : 0)) });
+      const f58 = droneSees(s, u);
+      if (!f58) say3(s, "note", { u, text: "Drone: nobody in sight" });
+      if (f58) attack(s, u, f58, { id: "sentry", name: "Sentry Drone", dice: "1d8", type: "thermal", range: [99, 99], close: true, atk: u.powAtk, bonus: Math.round(u.powMod * (u.droneX || 1) + (u.droneX > 1 ? 4.5 * (u.droneX - 1) : 0)) });
     }
     u.droneReady = hasDrone(u);
   }
@@ -3854,8 +3854,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       foes = (s, u) => s.units.filter((v) => v.side !== u.side && !v.dead && !v.down);
       friends = (s, u) => s.units.filter((v) => v.side === u.side && !v.dead);
       occupied = (s, x, y, me) => s.units.some((v) => v !== me && !v.dead && !v.down && v.x === x && v.y === y);
-      beside = (s, u, p = u) => s.units.filter((f57) => f57 !== u && f57.side === u.side && !f57.dead && !f57.down && dist(f57, p) <= 1);
-      oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f57) => f57 !== a && !f57.down && !f57.dead && dist(f57, t) <= 1) ? 3 : 0 : 0;
+      beside = (s, u, p = u) => s.units.filter((f58) => f58 !== u && f58.side === u.side && !f58.dead && !f58.down && dist(f58, p) <= 1);
+      oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f58) => f58 !== a && !f58.down && !f58.dead && dist(f58, t) <= 1) ? 3 : 0 : 0;
       low = (t) => t.hp < t.hpMax / 2;
       guardOf = (s, t) => (t.brew?.ac || 0) + (t.cond.covered ? 4 : 0) + (t.brew?.slip >= s.round - 1 && t.brew.slip <= s.round ? 2 : 0) + (t.path === "reader" && !t.down ? 1 : 0);
       minders = (s, t) => t.linked ? s.units.filter((u) => t.linked.includes(u.id) && !u.dead && !u.down) : [];
@@ -3879,7 +3879,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       stepCost = (u) => u.level >= 14 ? 0 : 1;
       canStep = (s, u, p) => dist(u, p) <= 6 && dist(u, p) > 0 && open(at2(s, p.x, p.y)) && !occupied(s, p.x, p.y, u) && sees(s, u, p);
       hasDrone = (u) => !u.down && (u.sustain === "drone" || !!u.droneOn);
-      droneSees = (s, u) => foes(s, u).filter((f57) => dist(u, f57) <= 12 && sees(s, u, f57)).sort((a, b) => a.hp - b.hp)[0];
+      droneSees = (s, u) => foes(s, u).filter((f58) => dist(u, f58) <= 12 && sees(s, u, f58)).sort((a, b) => a.hp - b.hp)[0];
       inZone = (s, u) => s.goal?.zone?.some((z) => z.x === u.x && z.y === u.y);
       coming = (g) => (g?.waves || []).filter((w2) => !w2.call || g.rung);
       canWork = (s, u) => u.side === "hero" && !u.ward && s.goal?.type === "touch" ? [s.goal.left[0]].find((p) => p && dist(p, u) <= 1) : null;
@@ -3894,9 +3894,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
     return true;
   }
   function cast(s, u, id, target, up4) {
-    const p = MORE2[id], roll = () => rollDice(s.r, up4(p.dice)), area = (f57) => {
-      for (const t of [...s.units]) if (!t.dead && dist3(t, target) <= p.radius) f57(t);
-    }, foesIn = (f57) => area((t) => t.side !== u.side && f57(t));
+    const p = MORE2[id], roll = () => rollDice(s.r, up4(p.dice)), area = (f58) => {
+      for (const t of [...s.units]) if (!t.dead && dist3(t, target) <= p.radius) f58(t);
+    }, foesIn = (f58) => area((t) => t.side !== u.side && f58(t));
     switch (id) {
       case "tag":
         target.cond.lit = 3;
@@ -3916,7 +3916,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           damage(s, t, (ok2 ? n >> 1 : n) >> h2, "shock", u);
         };
         hit(target, 0);
-        const o = foes(s, u).filter((f57) => f57 !== target && dist3(f57, target) <= 3).sort((a, b) => dist3(a, target) - dist3(b, target))[0];
+        const o = foes(s, u).filter((f58) => f58 !== target && dist3(f58, target) <= 3).sort((a, b) => dist3(a, target) - dist3(b, target))[0];
         if (o) {
           note(s, o, "Arc jump");
           hit(o, 1);
@@ -4045,9 +4045,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
         break;
       }
       case "borrow": {
-        const f57 = foes(s, target).map((t) => [t, target.weapons.filter((w2) => canHit(s, target, t, w2)).sort((a, b) => hitChance(s, target, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, target, t, a) * (avg(a.dice) + a.bonus))[0]]).filter((q13) => q13[1]).sort((a, b) => a[0].hp - b[0].hp)[0];
-        if (!f57) note(s, target, "Nobody in reach");
-        else for (let i = 0; i < target.attacks && !f57[0].dead; i++) attack(s, target, f57[0], f57[1], { reaction: true });
+        const f58 = foes(s, target).map((t) => [t, target.weapons.filter((w2) => canHit(s, target, t, w2)).sort((a, b) => hitChance(s, target, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, target, t, a) * (avg(a.dice) + a.bonus))[0]]).filter((q13) => q13[1]).sort((a, b) => a[0].hp - b[0].hp)[0];
+        if (!f58) note(s, target, "Nobody in reach");
+        else for (let i = 0; i < target.attacks && !f58[0].dead; i++) attack(s, target, f58[0], f58[1], { reaction: true });
         break;
       }
       case "tear":
@@ -4089,22 +4089,22 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const F2 = foes(s, u), A = friends(s, u).filter((a) => !a.ward);
     switch (k) {
       case "sweep":
-        return F2.some((f57) => dist3(f57, u) <= 1) && u.weapons.some((w2) => w2.melee && !w2.power) || null;
+        return F2.some((f58) => dist3(f58, u) <= 1) && u.weapons.some((w2) => w2.melee && !w2.power) || null;
       case "triple":
-        return F2.some((f57) => best(s, u, f57, (w2) => !w2.melee)) || null;
+        return F2.some((f58) => best(s, u, f58, (w2) => !w2.melee)) || null;
       case "finish":
-        return F2.filter((f57) => f57.hp < f57.hpMax / 3 && best(s, u, f57));
+        return F2.filter((f58) => f58.hp < f58.hpMax / 3 && best(s, u, f58));
       case "bash":
       case "disarm":
       case "opener":
       case "bleed":
-        return F2.filter((f57) => best(s, u, f57));
+        return F2.filter((f58) => best(s, u, f58));
       case "burst":
-        return F2.filter((f57) => best(s, u, f57, (w2) => !w2.melee));
+        return F2.filter((f58) => best(s, u, f58, (w2) => !w2.melee));
       case "through":
-        return u.weapons.some((w2) => w2.melee && !w2.power) ? F2.filter((f57) => dist3(f57, u) <= 1 || beside2(s, u, f57)) : [];
+        return u.weapons.some((w2) => w2.melee && !w2.power) ? F2.filter((f58) => dist3(f58, u) <= 1 || beside2(s, u, f58)) : [];
       case "taunt":
-        return F2.some((f57) => dist3(f57, u) <= 6) || null;
+        return F2.some((f58) => dist3(f58, u) <= 6) || null;
       case "cover":
         return A.filter((a) => a !== u && !a.down && dist3(a, u) <= 8);
       case "pact":
@@ -4127,12 +4127,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
     switch (k) {
       case "sweep": {
         const m2 = u.weapons.find((w3) => w3.melee && !w3.power);
-        for (const f57 of foes(s, u).filter((f58) => dist3(f58, u) <= 1)) attack(s, u, f57, m2);
+        for (const f58 of foes(s, u).filter((f59) => dist3(f59, u) <= 1)) attack(s, u, f58, m2);
         break;
       }
       case "triple": {
-        const l = foes(s, u).map((f57) => [f57, best(s, u, f57, (w3) => !w3.melee)]).filter((q13) => q13[1]).sort((a, b) => hitChance(s, u, b[0], b[1]) - hitChance(s, u, a[0], a[1])).slice(0, 3);
-        for (const [f57, g] of l) if (!f57.dead) attack(s, u, f57, g);
+        const l = foes(s, u).map((f58) => [f58, best(s, u, f58, (w3) => !w3.melee)]).filter((q13) => q13[1]).sort((a, b) => hitChance(s, u, b[0], b[1]) - hitChance(s, u, a[0], a[1])).slice(0, 3);
+        for (const [f58, g] of l) if (!f58.dead) attack(s, u, f58, g);
         break;
       }
       case "bash": {
@@ -4171,9 +4171,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
         note(s, u, "Steady…");
         break;
       case "taunt":
-        for (const f57 of foes(s, u)) if (dist3(f57, u) <= 6) {
-          f57.cond.taunted = u;
-          note(s, f57, "Looking at " + (u.id === "you" ? "you" : u.name));
+        for (const f58 of foes(s, u)) if (dist3(f58, u) <= 6) {
+          f58.cond.taunted = u;
+          note(s, f58, "Looking at " + (u.id === "you" ? "you" : u.name));
         }
         break;
       case "bolster":
@@ -4247,7 +4247,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         u.y = t.y;
         say4(s, "blink", { u, x: t.x, y: t.y });
         const m2 = u.weapons.find((w3) => w3.melee && !w3.power);
-        if (m2) for (const f57 of foes(s, u).filter((f58) => dist3(f58, u) <= 1)) attack(s, u, f57, m2);
+        if (m2) for (const f58 of foes(s, u).filter((f59) => dist3(f59, u) <= 1)) attack(s, u, f58, m2);
         break;
       }
       case "pact":
@@ -4268,7 +4268,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function clever(s, u, blast2) {
     const F2 = foes(s, u);
     if (!F2.length) return;
-    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f57) => dist3(f57, u) <= r && sees(s, u, f57)), val = (f57) => f57.hp + f57.sp, big = (l) => l.sort((a, b) => val(b) - val(a))[0], go4 = (k, t) => {
+    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f58) => dist3(f58, u) <= r && sees(s, u, f58)), val = (f58) => f58.hp + f58.sp, big = (l) => l.sort((a, b) => val(b) - val(a))[0], go4 = (k, t) => {
       const p = POWERS[k];
       u[p.cast] = 0;
       power(s, u, k, t);
@@ -4281,8 +4281,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       else if (can("skin", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.skin) go4("skin", hitter);
       else if (can("tag", ch(0.5)) && b && val(b) >= 8 * u.level && !b.cond.lit && !b.boss?.lit) go4("tag", b);
       else if (can("mines", ch(0.6)) && s.round === 1 && F2.length > 2) {
-        const f57 = see(8)[0];
-        if (f57) go4("mines", { x: f57.x, y: f57.y });
+        const f58 = see(8)[0];
+        if (f58) go4("mines", { x: f58.x, y: f58.y });
       }
     }
     if (over2(s) || !u.action) return;
@@ -4308,7 +4308,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (b?.n > 1) return go4("tear", b.c);
     }
     if (can("hijack") && F2.length > 1) {
-      const t = big(see(12).filter((f57) => f57.machine));
+      const t = big(see(12).filter((f58) => f58.machine));
       if (t && val(t) > 12) return go4("hijack", t);
     }
     if (can("dread") && !u.sustain) {
@@ -4335,14 +4335,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function wise(s, u) {
     const L2 = left(u), F2 = foes(s, u);
     if (!L2.length || !F2.length) return;
-    const near3 = F2.filter((f58) => dist3(f58, u) <= 1), go4 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
+    const near3 = F2.filter((f59) => dist3(f59, u) <= 1), go4 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
     if (u.bonus) {
       const down3 = L2.includes("second") && aimFor(s, u, "second")[0];
       if (down3) go4("second", down3);
       else if (L2.includes("bolster") && A.filter((a) => !a.down && dist3(a, u) <= 4 && a.hp < a.hpMax * 0.6).length > 1) go4("bolster");
       else if (L2.includes("pact") && A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35)) go4("pact", A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35));
       else if (L2.includes("guard") && near3.length > 1) go4("guard");
-      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f58) => dist3(f58, u) <= 6).length > 1) go4("taunt");
+      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f59) => dist3(f59, u) <= 6).length > 1) go4("taunt");
       else if (L2.includes("shout") && A.filter((a) => chorus(s, u, a)).length > 1) go4("shout");
       else if (L2.includes("cover")) {
         const a = A.filter((a2) => a2 !== u && !a2.down && dist3(a2, u) <= 8 && a2.hp < a2.hpMax * 0.5).sort((a2, b) => a2.hp - b.hp)[0];
@@ -4351,11 +4351,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
       else if (L2.includes("mark") && u.action) go4("mark");
     }
     if (over2(s) || !u.action) return;
-    const val = (f58) => f58.hp + f58.sp;
+    const val = (f59) => f59.hp + f59.sp;
     if (L2.includes("sweep") && near3.length > 1 && aimFor(s, u, "sweep")) return go4("sweep");
     if (L2.includes("blink") && F2.length > 1) {
       let b = null;
-      for (const f58 of F2) for (let y = f58.y - 1; y <= f58.y + 1; y++) for (let x = f58.x - 1; x <= f58.x + 1; x++) {
+      for (const f59 of F2) for (let y = f59.y - 1; y <= f59.y + 1; y++) for (let x = f59.x - 1; x <= f59.x + 1; x++) {
         const p = { x, y };
         if (!landing(s, u, p)) continue;
         const n = F2.filter((e) => dist3(e, p) <= 1).length;
@@ -4363,8 +4363,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       }
       if (b?.n > 1) return go4("blink", b);
     }
-    const f57 = aimFor(s, u, "finish");
-    if (L2.includes("finish") && f57?.length && f57.some((t) => val(t) > 10)) return go4("finish", f57.sort((a, b) => val(b) - val(a))[0]);
+    const f58 = aimFor(s, u, "finish");
+    if (L2.includes("finish") && f58?.length && f58.some((t) => val(t) > 10)) return go4("finish", f58.sort((a, b) => val(b) - val(a))[0]);
     const big = F2.filter((t) => best(s, u, t)).sort((a, b) => val(b) - val(a))[0];
     if (!big) return;
     const tough = val(big) > avg("2d8") + u.level * 2;
@@ -4510,7 +4510,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         return o;
       };
       left = (u) => (u.stunts || []).filter((k) => !u.done?.[k]);
-      best = (s, u, t, f57 = () => true) => u.weapons.filter((w2) => !w2.power && f57(w2) && canHit(s, u, t, w2)).sort((a, b) => hitChance(s, u, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, u, t, a) * (avg(a.dice) + a.bonus))[0];
+      best = (s, u, t, f58 = () => true) => u.weapons.filter((w2) => !w2.power && f58(w2) && canHit(s, u, t, w2)).sort((a, b) => hitChance(s, u, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, u, t, a) * (avg(a.dice) + a.bonus))[0];
       beside2 = (s, u, t) => {
         let b = null;
         for (let y = t.y - 1; y <= t.y + 1; y++) for (let x = t.x - 1; x <= t.x + 1; x++) {
@@ -4522,7 +4522,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         return b;
       };
       landing = (s, u, p) => dist3(u, p) <= 8 && open(at2(s, p.x, p.y)) && !occupied(s, p.x, p.y, u) && sees(s, u, p);
-      chorus = (s, u, a) => a !== u && !a.ward && !a.down && !a.cond.held && dist3(a, u) <= 8 ? foes(s, a).map((f57) => [f57, best(s, a, f57)]).filter((q13) => q13[1]).sort((x, y) => x[0].hp - y[0].hp)[0] : null;
+      chorus = (s, u, a) => a !== u && !a.ward && !a.down && !a.cond.held && dist3(a, u) <= 8 ? foes(s, a).map((f58) => [f58, best(s, a, f58)]).filter((q13) => q13[1]).sort((x, y) => x[0].hp - y[0].hp)[0] : null;
       canLand = landing;
     }
   });
@@ -4543,7 +4543,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (k.stunts?.length) u.stunts = k.stunts;
     for (const m2 of k.moves) t[m2] = 1;
     const put = (g) => {
-      const { gdmg, move: move2, sup, mine, drone, ward, mark: mark4, pool, aura, command, rift: rift2, overdrive, perfect, unbreakable2, ...rest2 } = g;
+      const { gdmg, move: move2, sup, mine, drone, ward, mark: mark5, pool, aura, command, rift: rift2, overdrive, perfect, unbreakable2, ...rest2 } = g;
       if (gdmg) {
         for (const w2 of u.weapons) if (!w2.melee && !w2.power) w2.bonus += gdmg;
       }
@@ -4552,7 +4552,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (mine) u.mineDice = mine;
       if (drone) u.droneX = (u.droneX || 1) + drone;
       if (ward) u.wardR = ward;
-      if (mark4) u.markDice += mark4;
+      if (mark5) u.markDice += mark5;
       if (pool && u.poolMax) {
         u.poolMax = u.pool = Math.floor(u.poolMax * (1 + pool));
       }
@@ -7926,7 +7926,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     "rules/berth.js"() {
       init_places();
       init_kit();
-      taken = (S) => ["anchor", "act2", "home", "act1-done"].some((f57) => S.flags.has(f57));
+      taken = (S) => ["anchor", "act2", "home", "act1-done"].some((f58) => S.flags.has(f58));
       fitHull = (S) => {
         const on2 = !!S?.flags && taken(S);
         if (on2) S.flags.add("anchor");
@@ -9361,7 +9361,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (memo2[place]) return memo2[place];
     const P = PLACES[place];
     if (!RAID.test(place) || !P) return memo2[place] = [];
-    const at8 = (x, y) => P.map[y]?.[x] || "#", l = (P.props || []).filter((o) => KIND[o.n] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => floor(P.map).has(o.x + a + "," + (o.y + b))));
+    const at9 = (x, y) => P.map[y]?.[x] || "#", l = (P.props || []).filter((o) => KIND[o.n] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => floor(P.map).has(o.x + a + "," + (o.y + b))));
     const rank2 = (o) => ["loot_chest", "hard_case", "sci_fi_storage_cabinet", "hotel_wardrobe", "Bedside_Locker"].indexOf(o.n) < 0 ? 9 : 0, h2 = (o) => (o.x * 73 + o.y * 151) % 97, out = [];
     for (const o of [...l].sort((a, b) => rank2(a) - rank2(b) || h2(a) - h2(b))) if (out.length < 5 && !out.some((q13) => Math.hypot(q13.x - o.x, q13.y - o.y) < 4)) out.push({ id: `cup-${place}-${o.x}-${o.y}`, x: o.x, y: o.y, name: KIND[o.n], n: o.n });
     return memo2[place] = out;
@@ -9523,7 +9523,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       BITS = [["A long black splinter", "It isn’t glass. You wrap it up.", 25], ["Something like a tooth", "You’d rather not know.", 18], ["A shed skin", "It weighs nothing at all.", 30], ["A smooth gray stone", "It’s always just been put down by somebody.", 22], ["A thread of light", "You’ve got it in a jar. It’s awake.", 44], ["A claw", "There’s a ring round it. A wedding ring.", 35]];
       curio = (r, l = CURIO, k = "c") => ({ k, i: Math.floor(r() * l.length) });
       mod2 = (S, r) => {
-        const o = [...S.mods || [], ...Object.values(S.fit || {}).flatMap((f57) => Object.values(f57))], hi = tier(S.level) > 2 && r() < 0.6 || tier(S.level) > 1 && r() < 0.3 ? "2" : "", l = Object.keys(MOD).filter((m2) => !o.includes(m2 + hi));
+        const o = [...S.mods || [], ...Object.values(S.fit || {}).flatMap((f58) => Object.values(f58))], hi = tier(S.level) > 2 && r() < 0.6 || tier(S.level) > 1 && r() < 0.3 ? "2" : "", l = Object.keys(MOD).filter((m2) => !o.includes(m2 + hi));
         return { k: "m", id: pick(r, l.length ? l : Object.keys(MOD)) + hi };
       };
       q = (S, r) => Math.min(3, Math.max(1, tier(S.level) + (r() < 0.25 ? 1 : 0) + (tier(S.level) < 1 ? 1 : 0))) || 1;
@@ -9564,8 +9564,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     });
   }
   async function drawer($, tell3, choose3) {
-    const S = $.S, f57 = (k) => S.flags.has(k), up4 = (w2) => S.crew.includes(w2) || (S.bench || []).includes(w2);
-    if (!f57("debt-1")) {
+    const S = $.S, f58 = (k) => S.flags.has(k), up4 = (w2) => S.crew.includes(w2) || (S.bench || []).includes(w2);
+    if (!f58("debt-1")) {
       $.set("debt-1");
       await tell3($, `There's a drawer in the chart table that sticks.
    "BILL OF SALE. One courier, secondhand, with rope. SOLD to the bearer. PRICE: one berth, to be kept empty, for whoever needs it next. TERMS: until it's paid. W. Pascoe, Master."
@@ -9579,7 +9579,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       });
       return;
     }
-    if (up4("moru") && !f57("debt-moru")) {
+    if (up4("moru") && !f58("debt-moru")) {
       $.set("debt-moru");
       await tell3($, `Moru doesn't fit in here, so she's reading it from the corridor, at arm's length.
    moru: Walter Pascoe. He is owing me a game of cards.
@@ -9593,7 +9593,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       });
       return;
     }
-    await tell3($, f57("debt-moru") ? "" : `It still says the same thing.`);
+    await tell3($, f58("debt-moru") ? "" : `It still says the same thing.`);
   }
   async function goneAway($) {
     await tell($, `marrable: And there's one of yours come back. Same as last time.
@@ -9694,8 +9694,8 @@ juno caldis love-juno|You're smiling, Juno. / I'm squinting. / There's no sun. /
 tomas juno love-juno|Six months I've been telling you to tell them. / You told me to mind the gasket. / It was a figure of speech.
 neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run out of things to hide behind. / Is it nice? / It's appalling. I recommend it.
 `.trim().split("\n").map((l) => {
-        const i = l.indexOf("|"), [a, b, ...f57] = l.slice(0, i).split(" ");
-        return { who: [a, b], need: f57, lines: l.slice(i + 1).split(" / ") };
+        const i = l.indexOf("|"), [a, b, ...f58] = l.slice(0, i).split(" ");
+        return { who: [a, b], need: f58, lines: l.slice(i + 1).split(" / ") };
       });
       ALL = [...CURIO, ...PART].map((c) => c[0]);
       TABLE = [["act1-done", "A plate from the canteen on Inari. It isn’t one of the thirty-one. They sent a spare."], ["pp-done", "A little vase from the Perpetua. It’s got a small crown on the bottom. Somebody’s been keeping teaspoons in it."], ["om-done", "A bean, in a pot, from Terrace Nine. It’s doing better than any of you."], ["tn-done", "A lamp from Skerry. It’s for the window. You haven’t got a window, so it’s for the table."], ["br-done", "A candle from Brendan’s Rest, half gone. Brother Anselm said it was for if you were frightened, and then he said, “Or if you’re not.”"], ["ac-done", "A model of Secunda. It’s from the gift shop. The ring comes off."], ["wl-all", "A postman’s cap. It was in the bottom of the bag."], ["ring-10", "A piece of chalk. Nobody’s allowed to use it."]];
@@ -10006,15 +10006,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           this.r = rng(seed);
           this.t = 0;
           this.state = "ready";
-          const n = C2.length + 80, f57 = [r() * 6, r() * 6, r() * 6];
+          const n = C2.length + 80, f58 = [r() * 6, r() * 6, r() * 6];
           this.px = [0];
           this.pz = [0];
           this.th = [];
           this.w = [];
           for (let s = 0; s <= n; s++) {
-            const k = clamp2(s / 60, 0, 1), th = C2.bend * k * (0.6 * Math.sin(s / 62 + f57[0]) + 0.4 * Math.sin(s / 27 + f57[1]));
+            const k = clamp2(s / 60, 0, 1), th = C2.bend * k * (0.6 * Math.sin(s / 62 + f58[0]) + 0.4 * Math.sin(s / 27 + f58[1]));
             this.th.push(th);
-            this.w.push(C2.width * (1 + 0.22 * Math.sin(s / 41 + f57[2])) + (s < 30 ? 3 : 0));
+            this.w.push(C2.width * (1 + 0.22 * Math.sin(s / 41 + f58[2])) + (s < 30 ? 3 : 0));
             if (s) {
               this.px.push(this.px[s - 1] + Math.sin(th));
               this.pz.push(this.pz[s - 1] - Math.cos(th));
@@ -10161,9 +10161,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/games.js
   function pull2(r) {
-    const at8 = [0, 1, 2].map(() => Math.floor(r() * REEL.length)), s = at8.map((i) => REEL[i]);
+    const at9 = [0, 1, 2].map(() => Math.floor(r() * REEL.length)), s = at9.map((i) => REEL[i]);
     const mult = s[0] === s[1] && s[1] === s[2] ? PRIZE[s[0]] : s.filter((x) => x === "swan").length === 2 ? 5 : s.filter((x) => x === "cup").length === 2 ? 1 : 0;
-    return { at: at8, s, mult };
+    return { at: at9, s, mult };
   }
   var LIMIT, REEL, PRIZE;
   var init_games = __esm({
@@ -10806,27 +10806,27 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   }
   async function drill($) {
-    const late5 = f9($, "pp-fork-table"), nine = late5 ? "seven" : "nine";
-    if (late5) {
+    const late6 = f9($, "pp-fork-table"), nine = late6 ? "seven" : "nine";
+    if (late6) {
       $.set("dl-late");
       await $.say([["", "Yusuf’s sitting on a trunk. He’s holding his left arm against his chest with his right one."], ["yusuf", "They came down an hour ago, to look at the pipes. I stood in the door. I’m not very big."], ["yusuf", "They were looking for your Mr. Marsh. They got two. They’ve got old Mr. Abelard, and the girl with the flute. I said they were luggage."], ["yusuf", "I’d thought you’d be here. I know. You’ve only got the one pair of feet."]]);
     }
     await $.say([["", "Seven short, one long. There’s a pause, and then there’s Odile’s voice, as smooth as cream, asking everybody to put on something warm."], ["juno", "They’re not drilling. They’re counting. You get everybody to stand next to their own boat, with their own card. And whoever hasn’t got a boat…"], ["", `There are ${nine === "nine" ? "eleven" : "nine"} people in the baggage hold who haven’t got a boat. They come out from between the trunks: a grandmother, a boy with a violin case.`], ["yusuf", "They go through every deck. They finish here."]].filter((l) => l[0] !== "juno" || has6($, "juno")).filter((l) => 1));
     if (!has6($, "juno")) await $.say([["yusuf", "It’s for counting. Whoever hasn’t got a card hasn’t got a boat. And whoever hasn’t got a boat isn’t supposed to be here."]]);
     let n = 0;
-    for (const [t, os] of [["The grandmother’s looking at you. She’s got a hat with cherries on.", [{ id: "trunk", text: "“Madam. How do you feel about a wardrobe trunk?”" }, { id: "countess", like: ["caldis", 2], text: "Give her a fan, and send her upstairs as a countess.", skill: "deception", dc: 14 }]], ["The boy won’t let go of the violin case.", [{ id: "band", text: "“The orchestra’s short of a violin. Go and be late.”" }, { id: "hide", text: "Find him a gap behind the cellos.", skill: "stealth", dc: 13 }]], [`That leaves ${nine}, and Yusuf’s cat.`, [{ id: "laundry", like: ["neve", 2], text: "Down the laundry chute. All of them. Feet first." }, { id: "cards", text: late5 ? "Write seven boat cards. Quickly." : "Write nine boat cards. Quickly.", skill: "sleight", dc: 15 }]]]) {
+    for (const [t, os] of [["The grandmother’s looking at you. She’s got a hat with cherries on.", [{ id: "trunk", text: "“Madam. How do you feel about a wardrobe trunk?”" }, { id: "countess", like: ["caldis", 2], text: "Give her a fan, and send her upstairs as a countess.", skill: "deception", dc: 14 }]], ["The boy won’t let go of the violin case.", [{ id: "band", text: "“The orchestra’s short of a violin. Go and be late.”" }, { id: "hide", text: "Find him a gap behind the cellos.", skill: "stealth", dc: 13 }]], [`That leaves ${nine}, and Yusuf’s cat.`, [{ id: "laundry", like: ["neve", 2], text: "Down the laundry chute. All of them. Feet first." }, { id: "cards", text: late6 ? "Write seven boat cards. Quickly." : "Write nine boat cards. Quickly.", skill: "sleight", dc: 15 }]]]) {
       const a = await $.ask(t, os);
       if (a.ok !== false) n++;
       await $.say({ trunk: [["", "“I crossed the Gap in one of these in ’94,” she says. “It was smaller. Shut the lid, dear.”"]], countess: a.ok ? [["", "Something happens to her back. By the time she’s at the top of the stairs, there’s a steward running to get her a chair."]] : [["", "She has the fan upside down. A steward comes to take her arm. She hits him with it."]], band: [["", "He goes up in the lift. The conductor said, “You’re late,” and gave him the solo."]], hide: a.ok ? [["", "You put a dust sheet over him. He’s a cello. He’s a good cello."]] : [["", "You put a dust sheet over him. The cello sneezes."]], laundry: [["", "“Whee,” says somebody, a long way down."], ["mina", "WHO’S PUT A *BISHOP* IN MY TOWELS?"]], cards: a.ok ? [["", `You’ve got a pencil, and the backs of ${nine} luggage labels. *Boat 7. Boat 7. Boat 7.*`]] : [["", "You’ve spelled “Perpetua” nine different ways. You give them to the ones with the nicest smiles."]] }[a.id]);
     }
     await $.say([["halloran", "Seven, clear. Eight, clear. That’s everybody but the hold."], ["", "She’s at the end of the passage, with a list. There are four of the Commander’s people with her, and they’ve all got their hands on something."], ["", "She sees you. She sees a line of wet footprints, going up to the laundry hatch."], ["halloran", "…I make that correct."], ["", "You know the young man next to her, in the evening clothes. He held the bootmaker’s door for you."], ["lisle", "I’m afraid it isn’t, ma’am. There’s the hatch."], ["lisle", "Lisle. We haven’t met, Captain. I’m with the Commander."]]);
-    await $.say(late5 ? [["yusuf", "Where is he? Where’s Mr. Abelard?"], ["lisle", "Oh. I’m so sorry. I thought somebody would have told you."], ["lisle", "I asked him where Mr. Marsh was. He said he was Mr. Marsh. I asked him if he was sure, and he said yes. So we didn’t need to keep him."], ["", "He has something in his breast pocket, folded up in a clean handkerchief. He gives it to Yusuf. It’s a pair of spectacles."], ["lisle", "I didn’t find out until afterward. It was very well done. Carry on, please, Corporal."]] : [["lisle", "I’m looking for a Mr. Marsh. I’d heard somebody down here might have seen him."], ["yusuf", "There’s nobody called that."], ["lisle", "No. People do say so. It’s only that I’ve got nine minutes, and I’d have liked to do it by asking."], ["lisle", "Carry on, please, Corporal."]]);
+    await $.say(late6 ? [["yusuf", "Where is he? Where’s Mr. Abelard?"], ["lisle", "Oh. I’m so sorry. I thought somebody would have told you."], ["lisle", "I asked him where Mr. Marsh was. He said he was Mr. Marsh. I asked him if he was sure, and he said yes. So we didn’t need to keep him."], ["", "He has something in his breast pocket, folded up in a clean handkerchief. He gives it to Yusuf. It’s a pair of spectacles."], ["lisle", "I didn’t find out until afterward. It was very well done. Carry on, please, Corporal."]] : [["lisle", "I’m looking for a Mr. Marsh. I’d heard somebody down here might have seen him."], ["yusuf", "There’s nobody called that."], ["lisle", "No. People do say so. It’s only that I’ve got nine minutes, and I’d have liked to do it by asking."], ["lisle", "Carry on, please, Corporal."]]);
     const won = await $.fight([["gunner", 3, 6, "Masked Corporal"], ["trooper", 2, 7, "Masked Trooper 1"], ["trooper", 5, 6, "Masked Trooper 2"], ["raider", 4, 7, "Masked Scout"], ["spotter", 2, 6, "Masked Spotter"]], { scale: n > 2 ? 0.76 : 0.82, goal: { type: "hold", rounds: 5, text: "Keep them away from the laundry hatch for five rounds, or drive them off.", waves: [{ at: 3, foes: [["trooper", 1, 6, "Masked Trooper 3"], ["trooper", 1, 7, "Masked Trooper 4"]] }] } });
-    await $.say(won ? late5 ? [["", "One long, seven short."], ["halloran", "Signed aboard by me. I put “secretary.”"], ["", "She’s still got the list. She takes out her pencil, and she writes him in."]] : [["", "One long, seven short. Upstairs, eight hundred people are complaining about the draft."], ["halloran", "I’ve written down that there was a leak."], ["", "She looks at the corporal, who’s sitting in a trunk."], ["halloran", "There was a leak."]] : [["", "You’re down, and they’re at the hatch, and it opens. It’s Mina Reed, with a boiling-hot sheet, held out by two corners."], ["mina", "Mind your backs!"], ["", "They don’t mind their backs."]]);
-    await $.say(late5 ? [["", "The lid of the wardrobe trunk comes up about an inch. “Has he come back?” says the trunk."]] : [["", "The lid of the wardrobe trunk comes up about an inch. “Is it lunch?” says somebody."]]);
+    await $.say(won ? late6 ? [["", "One long, seven short."], ["halloran", "Signed aboard by me. I put “secretary.”"], ["", "She’s still got the list. She takes out her pencil, and she writes him in."]] : [["", "One long, seven short. Upstairs, eight hundred people are complaining about the draft."], ["halloran", "I’ve written down that there was a leak."], ["", "She looks at the corporal, who’s sitting in a trunk."], ["halloran", "There was a leak."]] : [["", "You’re down, and they’re at the hatch, and it opens. It’s Mina Reed, with a boiling-hot sheet, held out by two corners."], ["mina", "Mind your backs!"], ["", "They don’t mind their backs."]]);
+    await $.say(late6 ? [["", "The lid of the wardrobe trunk comes up about an inch. “Has he come back?” says the trunk."]] : [["", "The lid of the wardrobe trunk comes up about an inch. “Is it lunch?” says somebody."]]);
     $.set("dl-done");
     $.perk("mk");
-    $.goal(late5 ? "The way up is guarded. Sione and the others want to help: meet them in the crew mess, below stairs." : "Win the key to the Ninth Deck from Madam Varma, at the high table in the Meridian Room. Ilya’s in the laundry, if you want him.");
+    $.goal(late6 ? "The way up is guarded. Sione and the others want to help: meet them in the crew mess, below stairs." : "Win the key to the Ninth Deck from Madam Varma, at the high table in the Meridian Room. Ilya’s in the laundry, if you want him.");
     await $.ui.refresh?.();
   }
   async function limp($) {
@@ -12289,8 +12289,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       likes = ($) => $.S.likes?.neve || 0;
       terms = ($) => f14($, "dock-end-give") ? "owes" : likes($) >= 4 ? "stays" : "lift";
       back = ($, place, x, y) => {
-        const at8 = PLACES[place].map.flatMap((r, j) => [...r].map((c, i) => open(c) ? [i, j, (i - x) ** 2 + (j - y) ** 2] : null)).filter(Boolean).sort((a, b) => a[2] - b[2])[0];
-        return $.move(place, at8[0], at8[1], true);
+        const at9 = PLACES[place].map.flatMap((r, j) => [...r].map((c, i) => open(c) ? [i, j, (i - x) ** 2 + (j - y) ** 2] : null)).filter(Boolean).sort((a, b) => a[2] - b[2])[0];
+        return $.move(place, at9[0], at9[1], true);
       };
     }
   });
@@ -12705,9 +12705,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await $.floor();
         } },
         { f: "br-scrub", at: ["undercroft", 14, 7, "The scrubbers, choking"], goal: "Get the bad filters out of the island's lungs.", run: async ($) => {
-          const late5 = f16($, "br-fork-ship");
-          if (late5) $.set("br-hives");
-          await tell($, late5 && `Fintan's at the bottom of the stair. He'd come down to make a start.
+          const late6 = f16($, "br-fork-ship");
+          if (late6) $.set("br-hives");
+          await tell($, late6 && `Fintan's at the bottom of the stair. He'd come down to make a start.
    fintan: I got t-two bolts out. I'd like that put on my stone.
    His lips are gray. Juno gets him over her shoulder, and he apologizes to her all the way up.
    A boy's come with a message, too. Two of the hives have stopped humming.`, `The filters are gray, all the way through. There's sixty yards of them, and it's moving.
@@ -12716,7 +12716,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await battle($, [["walker", 14, 3, "The Lung"], ["drone", 8, 10, "Duct Drone 1"], ["drone", 21, 7, "Duct Drone 2"], ["burner", 16, 11, "Furnace Hand 1"], ["stalker", 19, 10, "Scrubber Arm 1"], ["stalker", 12, 10, "Scrubber Arm 2"]], { scale: 0.85, goal: { type: "touch", points: [[5, 3, "Fresh-air valve"], [7, 10, "Main damper"], [22, 10, "Dust gate"]], rounds: 9, text: "Open the old valves before the whole island goes gray." } }, `moru!: I have got you. I am standing on it. It is a little bit cross.
     She's been holding the damper open with her foot.`);
           await tell($, `It coughs so hard that you hear the windows go, three floors up. And there's a breath. It's long, and it's cold, and it smells of seaweed.
-   ${late5 ? `And up there, in the orchard, there are two hives that Cuddy's taken the lids off, and shut again. There's a third. He's kneeling down beside it with his ear on the wood. After a long time, somebody small comes out, and shakes herself, and has a look at the sky.` : `And up there, in the orchard, on the lid of a hive, one bee comes out, and shakes herself, and has a look at the sky.`}
+   ${late6 ? `And up there, in the orchard, there are two hives that Cuddy's taken the lids off, and shut again. There's a third. He's kneeling down beside it with his ear on the wood. After a long time, somebody small comes out, and shakes herself, and has a look at the sky.` : `And up there, in the orchard, on the lid of a hive, one bee comes out, and shakes herself, and has a look at the sky.`}
    tomas: There. There. Good girl.`);
           $.set("br-air");
         } },
@@ -12894,29 +12894,29 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         } },
         // ---------- up to the ship with the first of them ----------
         { f: "br-lift", id: "lift", at: ["plague", 13, 12, "A place for a clean filter"], who: [["ros", 14, 11, -0.8]], goal: "The first three hundred filters are ready. Take them up to the Second Wind.", run: async ($) => {
-          const late5 = f17($, "br-fork-isle");
+          const late6 = f17($, "br-fork-isle");
           await tell(
             $,
-            late5 ? `There's a scarf tied along the rail, so that you can find your way.
+            late6 ? `There's a scarf tied along the rail, so that you can find your way.
    ros: You came. I'd said you'd come. I'd said it a good many times.
    She's sitting down, with a child's mask in her lap. It has a rabbit on it. She's been passing it along the row, and counting, and she hasn't been having a turn.
    tomas: Hold the light. Don't breathe in. There. *There.* Come on, you old thing.` : `ros: Already?
    tomas: Hold the light, would you? Don't breathe in. There. *There.* Come on, you old thing.`,
             `A hum, and then a bit less gravel in it. And then an old man down the row yawns, and it goes all the way along, bed after bed.`,
-            late5 ? `Captain Tovar tries to get up. She puts out her left hand for the rail. It goes to the rail, and it just lies there.
+            late6 ? `Captain Tovar tries to get up. She puts out her left hand for the rail. It goes to the rail, and it just lies there.
    ros: That's funny. I can't feel that one.
    She picks it up with the other, and looks at it, and she puts it in her pocket.
    ros: It'll come back. I steer with the right.` : `The boy with the boot's asleep on top of it. The hand's pink.
    ros: I can smell the bread. I didn't know I couldn't.`
           );
-          $.set(late5 ? "br-hand" : "br-pink");
+          $.set(late6 ? "br-hand" : "br-pink");
           await choose($, "There's one filter over.", {
             keep: ["Leave it with her.", `She writes the date on it.`, { like: ["moru", 1] }],
             row: [`"Who's at the end of the row?"`, `It's an old man who's been telling everybody that he's fine. You fix it up over his head. He's asleep before you've got the last screw in.
       ros: That's the pilot. He's landing us tonight.
       juno: …Oh, good.`, { like: ["juno", 1] }]
           });
-          if (late5) await tell($, `ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know it was ten hours.`);
+          if (late6) await tell($, `ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know it was ten hours.`);
         } }
       );
       after4("br-cause", { f: "br-beds", goal: "Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.", need: 4, parts: [
@@ -13274,8 +13274,27 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    On the other side there's a man in a good gray suit, with a tidy beard, four of the masked, and a hand on a lever.
    slade: Captain. Do stay there. This section's to be closed.
    cass!: There are people on it! Sir! There are eleven thousand people on this side of it!
-   slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.
-   He looks at his watch. He waits for it to come round to the minute.
+   slade: Eleven thousand, four hundred and nine. I do the sum every morning, before breakfast. One gets quicker.`);
+          if (aboard($, "cass")) {
+            await tell($, `slade: Patrolman Idowu. Post Eleven. It says on the plate, "until properly relieved." You weren't. I've had the slip since the spring.
+   He holds it up. It's the right color.
+   slade: Step across, please. Mind the line.
+   cass!: Sir. That's a lawful arrest, sir.
+   He's saying it to you. He looks as though he'd like to be told that it isn't.`);
+            await choose($, "Cass has done up his top button.", {
+              stay: [`"Cass. Stay where you are. That's an order."`, `cass!: You aren't in my chain, sir. I've always been sorry about that.
+     cass!: I did leave. I knew that I had. It's in the log.`, { like: ["cass", 2] }],
+              come: [`"Go on, then. We'll come and fetch you."`, `cass!: Yes, sir. I'd been counting on it.
+     cass!: There's tea in my locker. It's the good one. Somebody should have it.`, { like: ["cass", 3] }],
+              me: ['"Slade. Take me. He only came because I asked him."', `slade: I haven't a slip for you, Captain. I did look.`, { like: ["cass", 2], lean: "p1" }]
+            });
+            await tell($, `He steps over the crack. He does it smartly. Two of the masked take an arm each, and he thanks them.
+   cass!: Sir. There are still people on that side, sir. I'd like it written on the slip.
+   slade: It's on the slip, Patrolman.`);
+            $.set("cs-held");
+            await $.hold("cass");
+          }
+          await tell($, `He looks at his watch. He waits for it to come round to the minute.
    He pulls it.`);
           await choose($, "It's coming down. There are people still under it, and you've got time to get to some of them.", {
             shop: ["The hatter. He's gone back in for his wife.", `They're on the stairs. She has a cat under one arm.`, { set: "cr-shop", like: ["tomas", 1] }],
@@ -13288,7 +13307,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await tell($, `It's the loudest thing you've ever heard. And then it's the quietest.
    Where the street was, there's a wall. It's come down out of the ceiling.
    ${f18($, "cr-shop") ? `There's a radio on the ground, next to your boot. It's one of the guards'. "Say again?" it says. "Say again? Which side are you?"` : `There's half of a hat shop on this side of it. There's a bowler hat going round and round on the pavement, and nobody goes to pick it up.`}
-   ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
+   ${f18($, "cs-held") ? `neve!: He's got Cass.
+   tomas!: He's got Cass on the side that's keeping its air. I'd call that the one piece of luck we've had.
+   ` : ""}ilune: That's the fire door. He's shut us out, and he's shut her in, and he's taking the spin off this side. He's going to let it go.
    ilune: I wrote that plan. It was only meant to be for if there was nobody in it.`);
           const a = await choose($, "You can see the stars through it. It's quite a pretty noise. It's like blowing across a bottle.", {
             plug: [`"What have we got that's flat?"`, "", { skill: "engineering", dc: 20, win: `tomas!: Counters! Shop counters! They're steel!
@@ -13303,7 +13324,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           });
           await tell($, `ilune: There's a way round. There's always a way round, it's where the pipes go. Through the spine, and up through the Meadow, and in at the back.
    ilune: There are four bulkheads. He'll have shut them. They only open from the other side.
-   cass: Then who's going to open them?
+   ${f18($, "cs-held") ? "neve" : "cass"}: Then who's going to open them?
    Your radio's going. It's Wilf. He has four people on the line, and they're all talking at once.
    wilf: Um. *Spare Berth*? There's some people here who say they know you?`);
         } },
@@ -13971,7 +13992,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   });
 
   // rules/ring2.js
-  var f20, any6;
+  var held2, f20, any6;
   var init_ring2 = __esm({
     "rules/ring2.js"() {
       init_kit();
@@ -13979,6 +14000,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_perpetua();
       init_tern2();
       init_ring();
+      held2 = ($) => $.S.held?.w === "cass";
       f20 = ($, ...x) => $.has(...x);
       any6 = ($, ...x) => $.any(...x);
       S3.chapter(
@@ -14047,7 +14069,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (aboard($, "caldis")) await must($, "caldis", "Caldis has straightened his cuffs. He's written to her every week for a year. He's never seen her kitchen.");
           await tell($, `You'd thought it would be grand. It's a hall, with a bicycle in it.
    Cups on the stairs, and on the piano, each with an inch of cold tea in it.
-   maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`);
+   maren!: It's open. It's been open for eleven weeks. Nobody ever tried it.`, held2($) && `Cass is at the foot of the stairs, standing at ease. There isn't anybody guarding him. They told him to wait there, so he has.
+   cass!: I'm under arrest, sir. I'm not to talk to you. I'm sorry about that.
+   cass!: They've had my whistle off me.`);
           await tell($, `She's in the kitchen. She's sitting on the floor, with her back against the oven, because it's warm. Her hair's white, and nobody's brushed it. She has a good coat on, and no shoes.
    maren: You'll be the courier. You're late.
    maren: I've had a man telling people that I'm in charge. I let him. I thought, if they knew nobody was, they'd fight. And then I couldn't think how to come out and say I'd… One leaves it a day. And then it's eleven weeks.`);
@@ -14078,11 +14102,25 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      It's an ordinary voice. She must have used it on a great many people.
      slade: No, Resident. I don't believe that it is.`, { set: "sl-heard", like: ["caldis", 2] }]
           });
-          await tell($, `slade: Colonel. The Resident's to be kept comfortable. The others aren't.`);
+          await tell($, `slade: Colonel. The Resident's to be kept comfortable. The others aren't.`, held2($) && `cass!: Sir. That isn't a lawful order, sir.
+   slade: You're under arrest, Patrolman.
+   cass!: Yes, sir. I'll go back to it afterward.
+   He's come and stood next to you. He's done up his top button.`);
+          if (held2($)) {
+            $.set("cs-back");
+            await $.free();
+          }
           await battle($, [["rogue", 18, 4, "Masked Colonel"], ["enforcer", 20, 8, "Masked Breaker"], ["trooper", 19, 11, "Masked Trooper 1"], ["gunner", 21, 3, "Masked Gunner"], ["raider", 16, 12, "Masked Climber"], ["mender", 21, 11, "Masked Medic"], ["burner", 17, 8, "Masked Burner"]], { scale: f20($, "sl-doubt") ? 0.64 : 0.72, goal: { type: "leader", text: "The Colonel’s the only one with orders. Put him down, and nobody will know what to do." } }, `You wake up on a kitchen floor, with a tea cozy under your head. She's bathing your forehead with something. "I'd a great deal of it," she says.`);
           await tell($, `The back door's open. The bicycle's gone.
    ${f20($, "ma-kind") ? `maren: He's got my stamp. He'll have the whole of the Lane Hall, with that.` : `maren: That's my stamp he's got. He can sign for the Lane Hall, with that.`}
    maren: He won't stop, Captain. I picked him because he never leaves a thing half done.`);
+          if (f20($, "cs-back")) await tell($, `cass!: Ma'am. I'm absent from Post Eleven. I was arrested for it this afternoon, and I've walked off from that as well. I'd like to report it to somebody.
+   maren: Were you relieved?
+   cass!: Not properly, ma'am. Nobody came. I left my cap on the hook.
+   maren: Then I relieve you. Properly. I'm sorry that it's so late. He's got my stamp.
+   She writes it on the back of a milk bill. He reads it twice, and he puts it in his top pocket, and he does up the button.
+   cass!: Thank you, ma'am. That was all that it wanted.
+   He doesn't get his whistle back. Nobody knows which of them had it.`);
           await tell($, `maren: Well. You'd better have it. It was always for you, really. It says so on the front.
      you: Do you know what's in it?
    maren: I'd put the kettle on first.`);
@@ -17151,10 +17189,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/lanes.js
   function lanes(S) {
-    const f57 = (k) => S.flags.has(k);
-    if (!f57("act2")) return null;
-    let n = 29 - 2 * WORLDS3.filter(f57).length;
-    for (const [k, v] of STEPS2) if (f57(k)) n = Math.min(n, v);
+    const f58 = (k) => S.flags.has(k);
+    if (!f58("act2")) return null;
+    let n = 29 - 2 * WORLDS3.filter(f58).length;
+    for (const [k, v] of STEPS2) if (f58(k)) n = Math.min(n, v);
     return { open: n, all: ALL2 };
   }
   var ALL2, STEPS2, WORLDS3, lanesLine;
@@ -17545,6 +17583,43 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    juno: You all right?
    drayman: Do you know how long it is since anybody asked me for a plate?
    It takes four hours. Afterward, it turns out that they'd all got on.`);
+        await tell($, `There's a pot by the wall. It's still warm, and there's nobody stirring it.
+   pruett: He's gone back up the Parade, dear. There were some who couldn't manage the stairs. He's been bringing them down two at a time, on a bread trolley.
+   pruett: I did say. He said that it was a great nuisance, and he went.
+   Overhead, the long rip starts again. This time it doesn't stop.
+   tomas!: That's the fence gone. The doors will come down by themselves. Captain, the one at the top of the ramp —
+   Moru's already running. You hadn't known that she could.`);
+        await tell($, `It's coming down the way that the big ones do, slowly, as if there were all the time in the world. There's a bread trolley under it, with two old men on it, and it's stuck.
+   anselm: Ah! Good. Take the front. It is the left wheel. It has opinions.
+   He's on the far side, pushing. You pull. It comes through all at once, and the two old men with it, and the door takes the last foot.
+   One of them's Dray, and the other's Landfall. They've got the same cough. They're holding on to each other's sleeves.
+   There's a small round window in the door, and there's a face in the window. He isn't out of breath. He's looking at the trolley, to see that they're both on it.`);
+        await tell($, `tomas!: It won't open. Not against that. Not till there's air on both sides of it again. That's what it's for.
+   There's a grille, by the window. It crackles.
+   anselm: So. There is one more. Frau Bitterli. She is ninety-one, and she will not leave the budgerigar, and I could not carry the three of us.
+   anselm: I have said that I will come back and sit with her. One should not say it and then not.
+   His bag's on the trolley, under the Landfall man's feet. He'd put it there himself, before he set off. He'd known which trip it was.`);
+        await choose($, "He's waiting, politely, in case you've got something to say.", {
+          pot: ['"What do I do about the pot?"', `anselm: Stir it. From the bottom. And do not let the Company's people salt it. They have heavy hands.
+     anselm: The bowls go back to Mrs. Pruett. She has counted them.`, { set: "an-pot", like: ["moru", 3] }],
+          stay: ['"Brother. Stay at the window."', `anselm: I would like that very much. But she is by herself, and you are not.
+     anselm: You have a full ship. It was always a good one. I knew it on Kestrel, when there were only the three of you, and the soup was worse.`, { set: "an-stay", like: ["tomas", 2] }],
+          hand: ["Put your hand on the glass.", `He looks at it. He puts his own against it, on the other side. It's a big hand. There's a burn on it, from the pot.
+     anselm: There. That is quite enough of that.`, { set: "an-hand", lean: "p1", like: ["moru", 3] }]
+        });
+        await tell($, `anselm: Moru. You will want the bag. Everything is in it. I do not know where the scissors have got to.
+   moru!: I am not wanting the bag.
+   anselm: No. Take it anyway.
+   anselm: It is nearly Vespers. There are two of us, so it can be sung properly. You will excuse me.
+   He goes up the Parade. He doesn't hurry. You can see him as far as the tea shop, and then the lamps go out, one after another, all the way up.
+   The grille stays on for a while. There's a thin old voice, and a deep one that can't keep to the tune. There's a budgerigar.
+   Then it's only the noise like blowing across a bottle. And then it isn't that, either.`);
+        await tell($, `Moru's picked up the bag. She's holding it the way that he did, by the one handle that's left.
+   moru!: I am carrying it. I am not saying for how long.
+   pruett: I've counted them on, dear. I'm two short. I've put both names in the book.
+   vance: Nine hundred, on leeks. It doesn't work.
+   Dr. Nwosu's picked up the pot. It takes both arms. She goes up the Company's ramp with it, and nobody asks her for a ticket.`);
+        $.set("an-gone");
         await tell($, `There were five ramps, and only four of them came down. The fifth is Meliora's. You go and knock on it.
    hart!: Captain! I'm so sorry. We're Thursday week.
    Through the long window in the side, you can see six hundred beds, all made up, with a folded towel on each.
@@ -17560,7 +17635,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         { f: "by-1", at: ["lanes", 19, 10, "Wilf, asleep, with his eyes open"], who: [["wilf", 20, 10, -1.5]], text: "You took the chair in Secunda Control, so that Wilf could lie down for ten minutes. He slept for six hours.", run: async ($) => {
           await tell($, `wilf: Stand by. Stand by. Stand by. Stand…
    He's saying it to a cup.
-   cass: When were you last relieved, Control?
+   ${f30($, "cs-held") && !f30($, "cs-back") ? "tomas!" : "cass"}: When were you last relieved, Control?
    wilf: What's relieved?
    There are sixteen ships on the board and six arms, and every ship's been told that it's next.`);
           const a = await choose($, "It's an old chair. It's got a cushion on it that somebody's mum made.", { sit: [`"Go and lie down. I'll take it."`, `wilf: You can't. You've got to be qualified.
@@ -17719,7 +17794,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
        She's taken some trouble with the D.`, { set: "nn-paid", lean: "h1", like: ["ledger", 2] }], free: [`"It's for thirty children, Maddox. They've got nothing."`, `drayman: Then they have something in common with me at their age.
        drayman: Dorothea. It was my mother's. And don't you go telling anybody that I gave it away.`, { lean: "p1", like: ["juno", 2] }] });
           } },
-          { f: "nn-ans", at: ["arrivals", 20, 12, "Brother Anselm, and the saints"], who: [["anselm", 20, 13, 3]], run: async ($) => {
+          { f: "nn-ans", at: ["arrivals", 20, 12, "The saints, where the soup was"], who: [["anselm", 20, 13, 3, 0, ($) => !f31($, "an-gone")]], run: async ($) => {
+            if (f31($, "an-gone")) return tell($, `The pot's gone up the Company's ramp with Dr. Nwosu. She's left the lid. Somebody's written on the inside of it, in pencil, in a column.
+     *Fiacre, for gardeners, and also for cabs. Zita, who lost her keys all her life. Drogo, for coffee, and for those whom nobody thinks are handsome.*
+     juno: There's a saint for *coffee?*
+     moru!: There is a saint for everything. He was telling me. It would be a poor sort of heaven where you had to know somebody.`);
             await tell($, `anselm: Names! I have hundreds. There are the saints. Some of them were difficult people. I find that this is a comfort.
      anselm: So. Take Fiacre. He is for gardeners, and also for cabs. Take Zita. She lost her keys all her life. Take Drogo: he is for coffee, and for those whom nobody thinks are handsome.
      juno: There's a saint for *coffee?*
@@ -17760,9 +17839,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      She laughs. It's the first time you've heard it. The pony's as surprised as anybody.`, { set: "nm-oi", lean: "m1", like: ["neve", 4] }],
             order: [`"Everybody's got to put something. It's the rule."`, `She looks at the last one on the grass.
      kidr: "Constance." What does it mean?
-     cass: It means that you turn up, miss.
+     cass?: It means that you turn up, miss.
      kidr: Every time?
-     cass: That's the general idea.
+     cass?: That's the general idea.
      She sits up a bit straighter.`, { set: "nm-con", lean: "s1", like: ["cass", 3] }],
             name: ['"What do you call the pony?"', `She goes red.
      kidr: He hasn't got one. It isn't allowed. I call him *Him*.
@@ -17856,7 +17935,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         { f: "fc-3", id: "tea4", at: ["arrivals", 22, 10, "A bath, full of something brown"], wait: ($) => f31($, "a3-page"), who: [["eight", 23, 10, -1.5], ["mrsk", 20, 10, 1.5], ["joss", 21, 9, 1]], text: "Forty gray coats went into a bath of cold tea. They've come out brown. Nobody can say who's wearing them.", run: async ($) => {
           await tell($, `Wilf had found eleven weeks of cold tea, in every cup in the Resident's house. It's now in a bath, in the middle of Arrivals, and there are forty coats in it.
    They go in gray. They come out the color of a good strong cup.
-   anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.
+   ${f31($, "an-gone") ? `moru!: It is a good brown. Brother Anselm was wearing it. It is not showing the soup.` : `anselm: It is an excellent brown. We wore it for eight hundred years. It does not show the soup.`}
    eight: They look like coats. Just coats.`, f31($, "fc-house") && `There's a bit of gold thread sewn inside every collar. It came out of Caldis's cuff. He's got hardly any cuff left.`, f31($, "fc-gave") && `The boy with the big ears is back. They let him out when they let out everybody else. He has a black eye, and he won't say who gave it to him.`);
           if (f31($, "fc-meet")) await tell($, `Somebody's standing in front of him, and comes up to about his belt.
      joss: You're thirty-one.
@@ -18193,22 +18272,164 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   });
 
+  // rules/setbacks.js
+  function mark3(S, k) {
+    if (!THREE.includes(k)) return;
+    const o = S.order ||= THREE.filter((x) => x !== k && S.flags.has(MAP[x].over));
+    if (!o.includes(k)) o.push(k);
+    if (o.length === 2) S.flags.add("late-" + THREE.find((x) => !o.includes(x)));
+  }
+  async function late3($, k) {
+    if (!LATE2[k] || !f33($, "late-" + k) || f33($, "late-seen") || f33($, MAP[k].over)) return;
+    $.set("late-seen");
+    await LATE2[k]($);
+  }
+  async function undone($) {
+    const k = $.S.order?.[0];
+    if (!UNDONE[k] || f33($, "un-told")) return;
+    $.set("un-told", "un-" + k);
+    await UNDONE[k]($);
+    await tell($, `juno: So that's one. There were three.
+   Nobody asks her which one's next.`);
+  }
+  var f33, find2, at5, HURT, LATE2, UNDONE, QUEUE;
+  var init_setbacks = __esm({
+    "rules/setbacks.js"() {
+      init_kit();
+      init_leave();
+      init_ring();
+      init_ring2();
+      init_ring3();
+      init_chicago();
+      init_remarks();
+      f33 = ($, ...x) => $.has(...x);
+      find2 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+      at5 = (w2, k, o) => {
+        const c = find2(w2, k);
+        if (!c) throw new Error("No chapter " + k);
+        const run2 = c.run;
+        c.run = async ($) => {
+          if (o.first) await o.first($);
+          if (await run2?.($) === false) return false;
+          if (o.last) await o.last($);
+        };
+      };
+      HURT = {
+        pp: "The lane to Pell shut before you came back. Nobody aboard was given the choice.",
+        om: "You came to Ombra last. Two terraces had gone to dust by then, and they won’t be planted this year.",
+        tn: "You came to Tern last. Skerry had read out four names by then."
+      };
+      LATE2 = {
+        pp: ($) => tell($, `The *Perpetua*'s where you left her. There are fewer lights in her than there were.
+   The dance band's on the radio. Under it there's a man reading out the lanes, the way that they read the weather.
+   "…Pell. Closed, as of Tuesday. Passengers for Pell are asked to see the purser."
+   juno: Half that ship's got somebody on Pell.
+   tomas: We'd have been back a month ago, if we'd finished here first.
+   Nobody says anything to that. It's true.`),
+        om: ($) => tell($, `Ombra's half in the light and half out of it, the way that it always is. The farm band's on the radio.
+   "…Rain today, one hour, at six. The bottom two terraces are stood down. There's room in the packing sheds for anybody from the bottom two. Bring a blanket."
+   tomas: ${f33($, "om") ? `It was three hours when we left.` : `It was three hours when they sent for us.`}
+   juno: We went to the other two first.
+   Nobody says anything to that. It's true.`),
+        tn: ($) => tell($, `Tern's white, all the way round. There's one light on it, and that's Skerry.
+   The harbor's on the radio. It's a woman, reading a list, and the list is names. It isn't long. She gets to the end, and she says the date, and then it's the wind.
+   "…That's four, since the last boat. Wind's northwest."
+   neve: They read them out. They don't say what of.
+   tomas: Nobody reads a list like that for nothing.
+   juno: We'd have been here a month ago, if we'd come here first.`)
+      };
+      UNDONE = {
+        pp: async ($) => {
+          await tell($, `There's a letter for Tomas. It came over on the mail boat, at the Rest, and it's taken him three days to open it.
+   tomas: It's from Ilya. He's put all of his commas in the right places. I knew that it was bad.
+   tomas: The House's debts were sold, the week after we left. Somebody bought the lot, for the hull and the air in her. The breakers are aboard. They've begun at the top. They've had the glass out of the Stargazers' Walk.
+   ${f33($, "pp-tell") ? `tomas: They all know the truth. It hasn't stopped anything. It turns out that you can know a thing perfectly well, and still be put ashore.` : `tomas: You had the floor. You had the whole of House Varma. It went with the debts. Nobody thought to ask who was holding those.`}
+   tomas: He signed the notices himself. He says that somebody had to do it in good grammar.
+   caldis: One always supposed that she'd be there. It was rather the point of her.`);
+          await choose($, "He's folded it up very small.", {
+            back: ['"We could go back."', `tomas: And do what? We did it. That was us, doing it. It lasted five weeks.`, { like: ["tomas", 2] }],
+            sorry: [`"I'm sorry, Tomas."`, `tomas: He's all right. He says that there's a queue, and he's in it. He says that it's very well punctuated.`, { like: ["tomas", 3] }],
+            who: ['"Who bought her?"', `ledger: The buyer is a number. I have looked for the person behind it. There is a timetable behind it.`, { like: ["ledger", 2] }]
+          });
+        },
+        om: async ($) => {
+          await tell($, `Ledger's in the hold, with the radio on. He's been there for some time.
+   It's the farm band, from Ombra. Somebody's left a set switched on in a packing shed. What it's picking up is a fire.
+   ledger: Clearance came back. There was nobody between them and the terraces. ${f33($, "om-off") ? `There was no key for them to take. So they brought the torch.` : f33($, "om-farm") ? `The farmers had the key. It is not much use against a torch.` : `Mr. Hale had the key. He gave it to them. I do not blame him. He was always frightened.`}
+   ledger: The lower terraces are gone. The oldest tree is standing. I do not think that they dared.
+   ledger: I had ruled a line under the count. Four thousand, one hundred and eighteen. I have had to rub it out.
+   ledger: Four thousand, one hundred and nineteen. I do not have the name yet.`);
+          await choose($, "All of his lights have gone down to one.", {
+            name: [`"We'll find out who it was."`, `ledger: Yes. It is the least that is owed. It is also the most that I can do. I find that hard.`, { like: ["ledger", 3] }],
+            did: ['"We did what we could."', `ledger: We did. I have it entered. It is a true entry. It does not make the other one any smaller.`, { like: ["ledger", 1] }],
+            off: ['"Turn it off, Ledger."', `ledger: I would rather not. Somebody should be listening. The wood did it for two hundred years, and nobody thanked it.`, { like: ["ledger", 2] }]
+          });
+        },
+        tn: async ($) => {
+          await tell($, `Cass has the radio on for Skerry, the way that he does at supper. It's Ragna Sorley, reading the harbor news. She's reading it flat.
+   "…And there's a lock on the store," she says. "It went on Tuesday. I never thought that I'd read that out. It's a good lock. It came off one of the hulls."
+   "Fourteen have moved out to the hulls, with a stove. They say that they aren't coming back to a town with a key in it."
+   cass: There's never been one, sir. I used to put that in the log. Under "nothing to report."
+   ${f33($, "tn-earth") ? `neve: They signed a paper that said they'd share. In big letters. I saw them do it.` : `neve: It was settled in the street. Among the sacks. I was there.`}
+   neve: It's gone, hasn't it? It didn't even take two months.`);
+          await choose($, "Cass has turned it down. He hasn't turned it off.", {
+            una: ['"Does Una know?"', `cass: She's on the mail boat, sir, with the others. She'll hear it when she lands. I'd sooner that it wasn't from a stranger.`, { set: "un-una", like: ["cass", 2] }],
+            who: [`"Who's got the key?"`, `cass: She didn't say, sir. I don't think that it matters who. I think that it matters that there is one.`, { like: ["cass", 3] }],
+            back: ['"We could go back."', `neve: And stand in the street again? We can't live there. That was the whole trouble with it.`, { like: ["neve", 2] }]
+          });
+        }
+      };
+      QUEUE = {
+        pp: `There's a woman in the queue in a ball gown, with a numbered ticket pinned to the front of it. She's carrying a dinner gong.
+   "You're the one from the *Perpetua*," she says. "You were marvelous. Everybody said so."
+   "They let us keep one thing each," she says. "I can't think why I chose this."`,
+        om: `There are farmers in the queue. You can tell by the hands. One of them's got a sack of seed beans, and he won't put it down, even for the stamp.
+   "It rained properly for a month," he says. "I'd like you to know that. We'd never seen it do that."`,
+        tn: `There's a boy from Skerry in the queue, with a sledge. There isn't any snow. He came on the mail boat, behind Una's lot, and he says that he isn't going home to a lock.
+   "It was good, though," he says. "When it was in the street. I was there for that."`
+      };
+      at5(S3, "a3-land", { last: async ($) => {
+        const k = $.S.order?.[0];
+        if (f33($, "un-told") && QUEUE[k] && !f33($, "un-queue")) {
+          $.set("un-queue");
+          await tell($, QUEUE[k]);
+        }
+      } });
+      at5(S3, "po-tern", { last: ($) => f33($, "un-una") && aboard($, "cass") ? tell($, `una: Cass. You've a face like a wet Sunday. What's happened at home?
+   He tells her. He stands up to do it.
+   una: A lock.
+   una: Well. I'll have it off when I get back. And I'll want to know whose idea it was, and I shall ask them to tea.`) : null });
+      at5(C, "ci-dunes", { first: ($) => f33($, "an-gone") ? tell($, `Moru's put the bag down in the sand. She's been carrying it since Secunda, and this is the first time that she's opened it.
+   moru: There is a candle. He was saying that it is for if you are frightened. Or if you are not.
+   It takes her three goes, in the wind.`) : null });
+      REM.push(
+        ["an-gone", `moru!: I am looking in the bag. There is everything in it. There is also a spoon, with his name scratched on.`],
+        ["an-gone", `ledger!: I have Brother Anselm in the book. I have put him under "kept". I will defend the entry.`],
+        ["an-gone", `tomas!: I made the soup his way. From the bottom. It still doesn't work.`],
+        ["cs-back", `cass!: I've a milk bill in my pocket, sir. It says that I was properly relieved. I read it when I can't sleep.`],
+        ["un-pp", `tomas!: Ilya's written again. They've let him keep the purser's stamp. He says that it's the only part of her that still works.`],
+        ["un-om", `ledger!: I have the name. She was called Solange Achebe, and she was going back for a goat. I have written it in.`],
+        ["un-tn", `cass!: I've started the log again, sir. There's a line in it now for the lock. I'd like to be the one who crosses it out.`]
+      );
+    }
+  });
+
   // rules/back.js
   async function arrive3($, k) {
-    if (f33($, "bk-" + k) || !AGAIN[k]) return;
+    if (f34($, "bk-" + k) || !AGAIN[k]) return;
     $.set("bk-" + k);
     await $.move(...MAP[k].at);
     await AGAIN[k]($);
   }
   function later($, place, list) {
-    if (f33($, "ac") || place === "ship") return list;
+    if (f34($, "ac") || place === "ship") return list;
     const k = port($.S), N = k && over($.S, k) && NOW_[k];
     if (!N) return list;
     const gone2 = k === "pp" && !round($) ? /^(eleven|wall|nadia)$/ : k === "om" ? /^(dryask|board)$/ : null;
     return list.filter((s) => !gone2?.test(s.id) && !(s.id === "sione" && k === "pp" && pell($))).map((s) => {
       const l = N[s.id]?.($);
       if (!l?.length) return s;
-      const i = l.findIndex((t, i2) => !f33($, `nw-${k}-${s.id}-${i2}`));
+      const i = l.findIndex((t, i2) => !f34($, `nw-${k}-${s.id}-${i2}`));
       if (i < 0) return s.id === "pereira" ? { ...s, run: ($2) => tell($2, l.at(-1)) } : s;
       return { ...s, run: async ($2) => {
         $2.set(`nw-${k}-${s.id}-${i}`);
@@ -18217,7 +18438,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       } };
     });
   }
-  var f33, any10, round, pell, AGAIN, NOW_, gone, again;
+  var f34, any10, round, pell, AGAIN, NOW_, gone, again;
   var init_back = __esm({
     "rules/back.js"() {
       init_kit();
@@ -18226,10 +18447,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_extra2();
       init_tern();
       init_rest();
-      f33 = ($, ...x) => $.has(...x);
+      f34 = ($, ...x) => $.has(...x);
       any10 = ($, ...x) => $.any(...x);
-      round = ($) => f33($, "dest-round");
-      pell = ($) => f33($, "dest-pell");
+      round = ($) => f34($, "dest-round");
+      pell = ($) => f34($, "dest-pell");
       AGAIN = {
         pp: async ($) => tell($, round($) ? `She's just where you left her. She's exactly where you left her: that's the trouble with a circle.
    odile: Welcome home, Captain.
@@ -18240,7 +18461,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    odile: I had a duchess in the queue this morning. She was behind a man with a mattress. They'd got on to recipes.`),
         om: async ($) => tell($, `You can hear it before the ramp's down. It's a sort of long, soft roar.
    farid: You're late! You've missed the mud!
-   He has a cow on a string. It looks extremely clean.`, aboard($, "ledger") && `ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`, f33($, "om-hale") && !any10($, "om-off", "om-farm") ? `farid: Your Mr. Hale's got a blister. He's shown it to everybody.` : `farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
+   He has a cow on a string. It looks extremely clean.`, aboard($, "ledger") && `ledger!: It has rained for twenty-one of the last twenty-six days. I had it on good authority. The authority was a root.`, f34($, "om-hale") && !any10($, "om-off", "om-farm") ? `farid: Your Mr. Hale's got a blister. He's shown it to everybody.` : `farid: They've put up a gauge. There's a man whose job it is to go and look at it. He's never been so happy.`),
         tn: async ($) => tell($, `post: Post Eleven to *Spare Berth*. You're, um. You're welcome. Is that right? It says "State your business," but I don't like to.
    It isn't Cass. It's a girl's voice, and it has a baby in the background.
    post: He left us a list. I've done it all. I did number nine twice.`, aboard($, "cass") && `cass!: That's Lotte. She's put the clamp right. She's put the *clamp* right, sir. I'd been waiting two years for that part.
@@ -18255,7 +18476,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           rafael: ($) => round($) ? [`rafael: Same faces, same cards. I dealt a man four nines last night. He said, "Oh, good." He didn't even sit up.`] : [`rafael: I've got a class. Nine-year-olds. In the Meridian Room, in the mornings, before we open. I'm teaching them fractions with the chips.
    rafael: The house still wins on a tie. I've told them it isn't fair. They've written to the owner.`],
           sione: ($) => pell($) ? null : round($) ? [`sione: I had a letter from Meleane. She says, "When are you coming?" I've been trying to draw her a circle.`] : [`sione: She came! Meleane. She got a berth on an ice barge. She's as tall as my elbow, now. She's wearing the hat. I'm told that it's *meant* to look like that.`],
-          varma: ($) => round($) ? [`varma: They ask me if we'll be long. I say, "Not long." I've been thinking of having it put on a card.`] : f33($, "pp-cover") ? [`varma: You told them it was small. They've forgiven me. They've forgiven me so *easily*, Captain. I find I can't get warm.`] : [`varma: I've taken up welding. I'm out of practice. I burned a hole in my sleeve, and a boy of nineteen said, "Easy, Nan." I believe that it was a compliment.`, `varma: I went to see his name. They've put it on the dock, where everybody'll walk on it. He'd have been so pleased. He was always *underneath* things.`],
+          varma: ($) => round($) ? [`varma: They ask me if we'll be long. I say, "Not long." I've been thinking of having it put on a card.`] : f34($, "pp-cover") ? [`varma: You told them it was small. They've forgiven me. They've forgiven me so *easily*, Captain. I find I can't get warm.`] : [`varma: I've taken up welding. I'm out of practice. I burned a hole in my sleeve, and a boy of nineteen said, "Easy, Nan." I believe that it was a compliment.`, `varma: I went to see his name. They've put it on the dock, where everybody'll walk on it. He'd have been so pleased. He was always *underneath* things.`],
           kiran: ($) => round($) ? [`kiran: I go down and hold Tamsin's lamp. She says, "Left a bit." It's the only part of the day when I know what I'm for.`] : [`kiran: I've got a certificate. It says I may be trusted with a wrench of up to nine kilos, under supervision. I had it framed. Tamsin says that's not what it's for.`],
           pereira: ($) => round($) ? [`pereira: It's a good circle. I've made it a little wider. You wouldn't notice. *I* notice.`] : [`pereira: I got off. I walked to the end of the dock, and I stood there. My wife said, "Well?" And I said, "It doesn't *move*, my dear." It just stays there. It lets you stand on it.`, `pereira: I come up here in the evenings, to turn the lamps off. There's no need. I just like to say good night to her.`],
           tamsin: ($) => round($) ? [`tamsin: She wants to *run*. You can feel it. I tell her, one day. I've started to feel bad about it.`] : [`tamsin: She's asleep. Have you ever heard a drive asleep? She sort of hums. Chief says he's never slept so badly in his life. It's too quiet. He's got me to come and bang on the pipes.`],
@@ -18268,17 +18489,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           farid: () => [`farid: I've had a cold for a fortnight. It's marvelous. I'd forgotten that you could get one from being *wet*.`, `farid: We still read the names. On the first of the month. The other thing joins in. It's got a good strong voice. It comes in early.`],
           zahra: () => [`zahra: Row six! Look at it! They're up to my *ear*. I've had to put in a gate.`],
           orla: () => [`orla: They've all been to see me. The top people. They come down with a lamp and a cake, and they say, "We thought you were dead, Nan." I say, "I'd have written, but you were busy forgetting us." They like that. They have another slice.`],
-          wick: ($) => f33($, "wick-gone") ? [] : [`wick: There's twenty-three of us, now. I've run out of hooks. I had a lad come down from Terrace Two, he said it was too *bright* up there. I could have kissed him.`],
+          wick: ($) => f34($, "wick-gone") ? [] : [`wick: There's twenty-three of us, now. I've run out of hooks. I had a lad come down from Terrace Two, he said it was too *bright* up there. I could have kissed him.`],
           len: () => [`len: Thanked a man last week. He'd held a door. It just came out.`]
         },
         tn: {
-          una: ($) => [`una: I said at the meeting, "I'm tired." I just said it. And Ragna said, "So am I." And it went all round the room. We had to stop for cake.`, f33($, "tn-own") ? `una: We're thin. I'll not say otherwise. We're thin, and we're cross, and there's nothing in the cupboard that we'd be ashamed of.` : `una: There was a ship in on Friday. They asked us what we wanted for it. I said, "A chair." I've no idea why. It's a nice chair.`],
+          una: ($) => [`una: I said at the meeting, "I'm tired." I just said it. And Ragna said, "So am I." And it went all round the room. We had to stop for cake.`, f34($, "tn-own") ? `una: We're thin. I'll not say otherwise. We're thin, and we're cross, and there's nothing in the cupboard that we'd be ashamed of.` : `una: There was a ship in on Friday. They asked us what we wanted for it. I said, "A chair." I've no idea why. It's a nice chair.`],
           ragna: () => [`ragna: There's a girl here from that ship. The blue one. She came off with a tray, and she never went back on. She says it's the soup.`],
           magnus: () => [`magnus: Two hundred and thirty barrels. Of *herring*. I counted them twice. I went and got my wife, and she counted them. We just stood there.`],
           pip: () => [`pip: They're coming in under the ice again. The big ones. They like the pipe. I go down and lie next to them. Nobody says anything. It's perfect.`],
           solveig: () => [`solveig: Four babies since you left! They'd been *waiting*, the creatures. You don't like to, on an empty cupboard.`],
           gudrun: () => [`gudrun: He'd have hated all this fuss. Tor. He'd have gone and stood in the shed. I went out to the shed, and I told him about it. It took me an hour.`],
-          ilse: ($) => f33($, "rask-home") ? [`ilse: He's on carrots. He's asked if he could be promoted to onions. His mother's thinking about it.`] : [`ilse: They come to me, now, and they say, "What do we do?" I say, "What do you *think* we do?" It takes a great deal longer. He used to just tell them.`]
+          ilse: ($) => f34($, "rask-home") ? [`ilse: He's on carrots. He's asked if he could be promoted to onions. His mother's thinking about it.`] : [`ilse: They come to me, now, and they say, "What do we do?" I say, "What do you *think* we do?" It takes a great deal longer. He used to just tell them.`]
         },
         br: {
           vance: () => [`vance: I had it wrong, you know. The plague. I'd got it wrong for a month, in front of everybody. I said so at supper. And somebody passed me the potatoes. That was all.`],
@@ -18289,8 +18510,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           oonagh: () => [`oonagh: They've eaten the shed. I mean we burned it, to cook on. But they'd have eaten it. I've never been so tired. Sit down, you're all bones.`]
         }
       };
-      gone = ($, place, l) => !f33($, "ac") && port($.S) === "pp" && over($.S, "pp") && pell($) ? l.filter((p) => p.id !== "sione") : l;
-      again = (k, ...x) => ($) => f33($, "bk-" + k) && over($.S, k) && x.every((y) => typeof y === "function" ? y($) : f33($, y));
+      gone = ($, place, l) => !f34($, "ac") && port($.S) === "pp" && over($.S, "pp") && pell($) ? l.filter((p) => p.id !== "sione") : l;
+      again = (k, ...x) => ($) => f34($, "bk-" + k) && over($.S, k) && x.every((y) => typeof y === "function" ? y($) : f34($, y));
       L.cast({ odile: ["Odile", "odile"], varma: ["Madam Varma", "varma"], mina: ["Mina", "mina"], rafael: ["Rafael", "rafael"], halloran: ["Captain Halloran", "halloran"], pim2: ["A boy with a notebook", "teo"], aldous: ["Lord Aldous Penhale", "x-aldous"], nurse2: ["A woman with four children", "hand2"] });
       L.side("doors9", "Two Hundred Locked Doors", again("pp", ($) => !round($)), [
         { f: "d9-1", at: ["prom", 10, 8, "Odile, with a long list"], who: [["odile", 10, 7, 0.2]], text: "There are families sleeping in the corridors at the end of the dock, and there are two hundred suites on the Perpetua with somebody behind every door, not answering.", run: async ($) => {
@@ -18339,7 +18560,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           ],
           run: async ($) => tell($, `odile: That's what I'll tell them. I won't shout. I'll go to each of them, and I'll say, "Mr. Lyle, in Suite Two."`)
         },
-        { f: "d9-3", at: ["casino", 14, 8, "The Meridian Room, with all of the tables pushed together"], who: [["odile", 14, 7, 0.1], ["rafael", 9, 7, 1], ["aldous", 19, 8, -1.2], ["nurse2", 18, 10, -1]], text: ($) => f33($, "d9-open") ? "All two hundred and twelve doors on the Long Corridor are open. There's one rule: nobody eats by themselves." : f33($, "d9-swap") ? "The suites have been given out by lot. There's a countess in the lifeboat. She says it's bracing." : "A hundred and ninety suites have got families in them. Sixteen are still shut. Odile knocks on them every morning.", run: async ($) => {
+        { f: "d9-3", at: ["casino", 14, 8, "The Meridian Room, with all of the tables pushed together"], who: [["odile", 14, 7, 0.1], ["rafael", 9, 7, 1], ["aldous", 19, 8, -1.2], ["nurse2", 18, 10, -1]], text: ($) => f34($, "d9-open") ? "All two hundred and twelve doors on the Long Corridor are open. There's one rule: nobody eats by themselves." : f34($, "d9-swap") ? "The suites have been given out by lot. There's a countess in the lifeboat. She says it's bracing." : "A hundred and ninety suites have got families in them. Sixteen are still shut. Odile knocks on them every morning.", run: async ($) => {
           await tell($, `You wouldn't have bet on it. They're all down one side of the room, in their good clothes, and all down the other there are people with towels.
    odile: Ladies and gentlemen. Mr. Lyle died, in Suite Two. It was six days before anybody knew. I'd like you to look at the person across from you, and to ask them what they're called.
    Nobody moves.
@@ -18363,7 +18584,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      pim2: Oh.
      He closes it. He's ten, and he's polite, and he's never going to ask you anything again.`, { set: "r9-lied", like: ["neve", -2], lean: "w2" }] });
         } },
-        { f: "r9-2", at: ["ninth", 20, 9, "Madam Varma, with a notebook"], who: [["varma", 20, 8, 0.2], ["kiran", 22, 8, -1]], text: ($) => f33($, "r9-stop") ? "She's told them, at last. The Perpetua has turned for Halfway. Pim's got a chart, and they let him do the crosses." : "They've given Pim a telescope. It's pointed at something else.", run: async ($) => {
+        { f: "r9-2", at: ["ninth", 20, 9, "Madam Varma, with a notebook"], who: [["varma", 20, 8, 0.2], ["kiran", 22, 8, -1]], text: ($) => f34($, "r9-stop") ? "She's told them, at last. The Perpetua has turned for Halfway. Pim's got a chart, and they let him do the crosses." : "They've given Pim a telescope. It's pointed at something else.", run: async ($) => {
           await tell($, `varma: Somebody pushed it under my door. He has a neat hand.
    varma: I've been over it for mistakes. I'm an engineer. There aren't any.
    kiran: He's *ten*, Mother.
@@ -18373,7 +18594,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      varma: Arun? It's Ishani. Yes. I rather think that it's *time*, don't you?`, lose: `varma: You were persuasive, the last time.
      She closes the notebook.
      varma: I'll think about it. I promise you that I shall think about nothing else.`, won: "r9-stop", like: ["juno", 2] }], let: [`"Somebody else will see it. It'll be somebody louder."`, `varma: Yes. That had occurred to me.`, { lean: "w1" }] });
-          if (f33($, "r9-stop")) {
+          if (f34($, "r9-stop")) {
             $.S.flags.delete("dest-round");
             $.set("dest-halfway");
             $.like("tomas", 2);
@@ -18388,7 +18609,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await tell($, `hobb9: I've got fish. In my *kitchen*.
    farid: Fish! I'd have given my arm for a fish.
    hobb9: You can have them! They're in the bread!
-   farid: He wants it turned down. I've waited twenty-six years for that rain. I'll not be the one who says, "Thank you, that's enough."`, f33($, "om-off") ? `hobb9: And there isn't a tap. They took the tap off! Who do I even *write* to?` : f33($, "om-farm") ? `hobb9: And he's got the key! It's round his neck! And he won't so much as *look* at it!` : `hobb9: And Mr. Hale says he'd be glad to, only he's frightened of it.`);
+   farid: He wants it turned down. I've waited twenty-six years for that rain. I'll not be the one who says, "Thank you, that's enough."`, f34($, "om-off") ? `hobb9: And there isn't a tap. They took the tap off! Who do I even *write* to?` : f34($, "om-farm") ? `hobb9: And he's got the key! It's round his neck! And he won't so much as *look* at it!` : `hobb9: And Mr. Hale says he'd be glad to, only he's frightened of it.`);
           await choose($, "They've both got a point. They're both standing in a puddle.", { see: [`"Show me the water. Where's it going?"`, `hobb9: Down! It's going *down!* It's water!
      He stops.
      hobb9: It used to go down the Hollow. My dad's time. There was a sort of a drain. It never goes there now.`, { like: ["tomas", 2], lean: "d1" }], both: [`"Farid, he's got fish in his bread."`, `farid: Is it a nice fish?
@@ -18411,7 +18632,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      It lets it out slowly, so as not to frighten the fish.`, { set: "tm-said", like: ["neve", 2], lean: "p1" }], cut: ['"Mind your backs." Cut one root. Only one.', `It screams. The water goes, all of it, all at once, and it takes the bridge.
      orla: Well. It's *done*.`, { set: "tm-cut", like: ["ledger", -1], lean: "s2" }] });
         } },
-        { f: "tm-3", at: ["moot", 12, 7, "The first meeting ever held about too much rain"], who: [["nasrin", 12, 6, 0.1], ["farid", 10, 7, 1], ["hobb9", 14, 7, -1], ["zahra", 9, 9, 0.8], ...[]], text: ($) => f33($, "tm-rota") ? "There's a rota, on the barn wall. The bottom terrace has the say when it's wet, and the top one when it's dry. The wood's down for alternate Thursdays." : f33($, "tm-ditch") ? "They've dug the old drain out, from top to bottom. Everybody dug the bit outside somebody else's house." : "They're going to talk about it again next month. Nasrin says it's the best meeting she's ever been to. Nobody was thirsty.", run: async ($) => {
+        { f: "tm-3", at: ["moot", 12, 7, "The first meeting ever held about too much rain"], who: [["nasrin", 12, 6, 0.1], ["farid", 10, 7, 1], ["hobb9", 14, 7, -1], ["zahra", 9, 9, 0.8], ...[]], text: ($) => f34($, "tm-rota") ? "There's a rota, on the barn wall. The bottom terrace has the say when it's wet, and the top one when it's dry. The wood's down for alternate Thursdays." : f34($, "tm-ditch") ? "They've dug the old drain out, from top to bottom. Everybody dug the bit outside somebody else's house." : "They're going to talk about it again next month. Nasrin says it's the best meeting she's ever been to. Nobody was thirsty.", run: async ($) => {
           await tell($, `nasrin: Item one. It's raining.
    There's a cheer.
    nasrin: Item two. It's *still* raining.
@@ -18422,7 +18643,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      It seems to be dawning on them that they'll have to be civil to one another all year round.`, { set: "tm-rota", like: ["caldis", 2], lean: "p1" }], ditch: [`"You don't need a tap. You need a ditch."`, `It's the silence of three hundred people remembering that they own spades.
      zahra: I'll start at the top.
      hobb9: You'll start at *my* end. I've got the fish.`, { set: "tm-ditch", like: ["tomas", 2], lean: "d1" }], talk: [`"It's your rain. What do *you* want?"`, `It goes on until two in the morning. Somebody's brought a cake, and it's got wet, and they eat it with spoons.`, { like: ["juno", 1], lean: "h1" }] });
-          if (f33($, "tm-said")) await tell($, `wood: Wet. Enough.
+          if (f34($, "tm-said")) await tell($, `wood: Wet. Enough.
      Nobody had known that it was listening.
      farid: Did you hear that? It said, "Enough"! It's never said that before!`);
           $.pay(130);
@@ -18443,16 +18664,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      He has to sit on it.`, { like: ["juno", 2], lean: "s1" }], tea: [`"Kettle's where you left it."`, `finch9: Is it?
      He goes and looks, and he comes back holding it by the handle, and he can't speak.`, { like: ["moru", 2], lean: "m1" }] });
         } },
-        { f: "b11-2", at: ["post", 10, 4, "Twelve bunks, and one with a kitbag on it"], who: [["finch9", 10, 5, 3], ["lotte", 11, 3, 3]], text: ($) => f33($, "b11-sorry") ? "Finch said it. It was four words. Cass said it was quite all right, and then he said it wasn't, and then they did the washing up." : "Finch has got his old bunk back. Nobody's talked about it. The corners are perfect.", run: async ($) => {
+        { f: "b11-2", at: ["post", 10, 4, "Twelve bunks, and one with a kitbag on it"], who: [["finch9", 10, 5, 3], ["lotte", 11, 3, 3]], text: ($) => f34($, "b11-sorry") ? "Finch said it. It was four words. Cass said it was quite all right, and then he said it wasn't, and then they did the washing up." : "Finch has got his old bunk back. Nobody's talked about it. The corners are perfect.", run: async ($) => {
           await tell($, `lotte: He's made all of them. He's done it twice. I said, "There's only me on nights, and I've got a cot." He said, "It isn't for that."`, aboard($, "cass") ? `cass!: I don't know what I'm supposed to say, sir. I had something. It was quite good. It had "abandoned" in it.
      cass!: And then he turns up, and he's got the same *socks*.` : `finch9: He's not here, is he? No. I asked the baby. I'd got a speech.`);
           await choose($, "It's only a little room. They're both carefully not looking at the hooks.", { push: ['"Say it, Corporal."', `finch9: I'm sorry. I left you.`, { set: "b11-sorry", like: ["cass", 2], lean: "h1" }], cups: ["Get down two cups. Put them next to each other.", `Then somebody laughs, and you don't see which of them it is, because they've both got their hands over their faces.
      finch9: I'm so *sorry*, lad.`, { set: "b11-sorry", like: ["cass", 3], lean: "m1" }], leave: ["Leave them to it.", `There isn't any shouting. When you look in, one of them's washing, and one of them's drying.`, { like: ["cass", 1] }] });
-          if (f33($, "b11-sorry") && aboard($, "cass")) await tell($, `cass!: It's all right, Corporal.
+          if (f34($, "b11-sorry") && aboard($, "cass")) await tell($, `cass!: It's all right, Corporal.
      cass!: It wasn't, actually. It was *horrible*. It's all right now.`);
         } },
         { f: "b11-3", at: ["thing", 10, 8, "A dinner, with too many chairs"], who: [["una", 10, 5, 0.1], ["ragna", 8, 8, 1.2], ["finch9", 12, 8, -1.2], ["magnus", 13, 10, -1.5], ["nils", 8, 10, 1.2]], text: "Skerry gave a dinner. It was the first in two years with something on the plates. Seven of the eleven patrolmen came, by the end. They'd written to one another. There are four chairs that Cass won't have moved.", run: async ($) => {
-          await tell($, `una: Sit! Sit down. There's *seconds*. I'd like you all to notice that. There's seconds, and I'm going to have them, and you can all watch.`, f33($, "tn-lost") ? `There's one chair with nobody in it. It's got Harald Sorley's hat on it.` : `Harald Sorley's on his third plate. He's crying. He says it's the mustard.`, `finch9: I wrote to the others. I hope that's all right. I only said, "He's still there. There's soup."
+          await tell($, `una: Sit! Sit down. There's *seconds*. I'd like you all to notice that. There's seconds, and I'm going to have them, and you can all watch.`, f34($, "tn-lost") ? `There's one chair with nobody in it. It's got Harald Sorley's hat on it.` : `Harald Sorley's on his third plate. He's crying. He says it's the mustard.`, `finch9: I wrote to the others. I hope that's all right. I only said, "He's still there. There's soup."
    There's a lot of snow, and there's a man in it, stamping his boots. And there's another. They all stop on the mat. They look at the hooks by the door.
    una: Well, don't let the warm out! How many are you?`);
           await choose($, "They're looking at you. No. They're looking past you, at whoever's laid the table.", { eleven: ['"Seven. And one who never left."', `Nobody cheers. They come in, one after another, and every one of them stops, on the way past, and touches the back of the twelfth chair.
@@ -18485,7 +18706,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      He tells you his other name, and his street, and what his dad was called. Pilar's writing it down behind her back, as fast as she can go.
      pilar: Three *weeks* we've been trying to get that.`, { like: ["caldis", 3], lean: "w1" }], why: ['"Why did you write it there?"', `danny9: So somebody'd know that I got here.`, { like: ["cass", 3], lean: "h1" }] });
         } },
-        { f: "pk-3", at: ["refectory", 12, 8, "Forty-one suggestions, and a saw"], who: [["ita", 12, 6, 0.1], ["fintan", 14, 8, -1.2], ["danny9", 10, 9, 1.2], ["pilar", 16, 8, -1.4]], text: ($) => f33($, "pk-table") ? "The Door's a table now. It's got the names on top. You can eat your dinner next to somebody who was frightened here two hundred years ago." : f33($, "pk-cots") ? "They made eight beds out of the Door. They're small ones. Every one's got somebody's name at the foot of it." : "The Door's been hung on the refectory wall, sideways, at the height of your belt. There's a nail next to it, on a string.", run: async ($) => {
+        { f: "pk-3", at: ["refectory", 12, 8, "Forty-one suggestions, and a saw"], who: [["ita", 12, 6, 0.1], ["fintan", 14, 8, -1.2], ["danny9", 10, 9, 1.2], ["pilar", 16, 8, -1.4]], text: ($) => f34($, "pk-table") ? "The Door's a table now. It's got the names on top. You can eat your dinner next to somebody who was frightened here two hundred years ago." : f34($, "pk-cots") ? "They made eight beds out of the Door. They're small ones. Every one's got somebody's name at the foot of it." : "The Door's been hung on the refectory wall, sideways, at the height of your belt. There's a nail next to it, on a string.", run: async ($) => {
           await tell($, `ita: I've a vote for a table, and I've a vote for a boat. And the bishop's written, and he'd like it for a *reliquary*.
    ita: It isn't mine to say. It never was. It was hers, and she took it off, and she gave it to whoever came.`, aboard($, "moru") && `moru!: I am only the hinge.`);
           await choose($, "It's on two trestles. The saw's next to it. Nobody's touched the saw.", { table: ['"A table. Names up."', `fintan: You'd have your s-soup on them.
@@ -18518,7 +18739,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
     return true;
   }
-  var f34, WAY, next;
+  var f35, WAY, next;
   var init_way = __esm({
     "rules/way.js"() {
       init_kit();
@@ -18526,7 +18747,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_flight();
       init_extra1();
       init_engine();
-      f34 = ($, ...x) => $.has(...x);
+      f35 = ($, ...x) => $.has(...x);
       L.cast({ skip: ["The skipper of the Ninepence", null], hats: ["A man in a hat", null], bargel: ["A girl off the ore barge", "hand2"], barge: ["The radio, and sixty barges", null], bait: ["Somebody on a yacht", null], bargeb: ["A boy off the ore barge", "jonas"] });
       WAY = [
         // ---------- a tug that’s run out of clean air ----------
@@ -18545,7 +18766,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             sell: [`"We've got a Number Four. What have you got?"`, `skip: There's sixty marks. And there's my watch.
      They send it across in a sock. She winds it, and she puts it on the shelf over the table, where everybody can hear it.`, { lean: "w1", like: ["neve", -2], set: "way-watch" }]
           });
-          if (f34($, "way-watch")) $.pay(60);
+          if (f35($, "way-watch")) $.pay(60);
         }],
         // ---------- somebody wants paying ----------
         ["toll", () => true, async ($) => {
@@ -18575,7 +18796,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
               $.pay(-Math.min($.S.money || 0, 120));
               await tell($, `You end up paying. They're decent about it. One of them comes over with some tape.`);
             }
-          } else if (a.id === "pay" || !f34($, "way-duck")) $.pay(-Math.min($.S.money || 0, 120));
+          } else if (a.id === "pay" || !f35($, "way-duck")) $.pay(-Math.min($.S.money || 0, 120));
         }],
         // ---------- the lights go ----------
         ["dark", () => true, async ($) => {
@@ -18644,7 +18865,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           });
         }],
         // ---------- the same words, and somebody else saying them ----------
-        ["snare", ($) => f34($, "way-tug"), async ($) => {
+        ["snare", ($) => f35($, "way-tug"), async ($) => {
           await tell($, `bait: …anybody? We're out of air. There are children. Please. We're out of air.
    A yacht, this time. Her lights are going on and off.
    juno!: She's drifting *straight*.
@@ -18659,7 +18880,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      There aren't any children in it.`, { lean: "m1", like: ["tomas", 2] }],
             shoot: ['"Put one across her bow."', `Juno puts it so close that it takes off the varnish. There's a good deal of shouting, and none of it sounds like children. They've paid for the boat.`, { lean: "s1", like: ["juno", 2], set: "way-wise" }]
           });
-          await battle($, [["raider", 13, 8, "Wrecker 1"], ["raider", 14, 9, "Wrecker 2"], ["gunner", 9, 8, "Wrecker Gunner"], ["rogue", 12, 10, "Man With a Script"], ["trooper", 9, 6, "Wrecker 3"], ["mender", 7, 8, "Wrecker Medic"]], { scale: f34($, "way-wise") ? 0.62 : 0.72, goal: { type: "leader", who_: "Man With a Script", text: "He’s the one who wrote it down. Put him down, and nobody’ll know their lines." } }, `You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
+          await battle($, [["raider", 13, 8, "Wrecker 1"], ["raider", 14, 9, "Wrecker 2"], ["gunner", 9, 8, "Wrecker Gunner"], ["rogue", 12, 10, "Man With a Script"], ["trooper", 9, 6, "Wrecker 3"], ["mender", 7, 8, "Wrecker Medic"]], { scale: f35($, "way-wise") ? 0.62 : 0.72, goal: { type: "leader", who_: "Man With a Script", text: "He’s the one who wrote it down. Put him down, and nobody’ll know their lines." } }, `You wake up on the deck. They've gone. They've taken the good kettle, and they've left the soup on.`);
           await tell($, `Eight people are locked in the yacht’s pantry. They’d stopped, too, when they heard it.
    "We thought nobody'd come," he says. "After that. We thought, who's going to stop, now, for anybody?"`, a.id === "shoot" ? `juno!: We nearly didn't.` : `tomas!: Well. There's soup.`);
           $.pay(140);
@@ -18671,7 +18892,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const S = $.S;
         S.wayseed ??= 1 + Math.floor($.r() * 1e6);
         const l = dealt(S.wayseed);
-        return l.map((id) => WAY.find((w2) => w2[0] === id)).find(([id, when]) => !f34($, "way-" + id) && when($));
+        return l.map((id) => WAY.find((w2) => w2[0] === id)).find(([id, when]) => !f35($, "way-" + id) && when($));
       };
     }
   });
@@ -18690,7 +18911,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     spots: () => spots20
   });
   function hot($) {
-    const x = (a, b) => f35($, a) && !f35($, b), k = port($.S);
+    const x = (a, b) => f36($, a) && !f36($, b), k = port($.S);
     if (k === "pp") return x("din-on", "din-done") || x("pp-truth", "gl-done") || x("pp-gala", "pp-done");
     if (k === "om") return x("ra-done", "sd-done") || x("se-done", "vi-done") || x("ki-done", "fl-done");
     const w2 = { tn: T4, br: B }[k], c = w2?.now($);
@@ -18726,6 +18947,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (k === "ac") {
       if (!await goodbye($, "ac", "to any of them")) return;
       S.port = "ac";
+      await undone($);
       return start($);
     }
     (S.goals ||= {})[was2] = S.goal;
@@ -18745,6 +18967,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.muster(false);
     if (!await hail($)) await grain($);
     await onTheWay($);
+    await late3($, k);
     if (first2) return BEGIN[k]($);
     $.goal(over(S, k) ? chartGoal(S) : S.goals[k] || S.goal);
     if (over(S, k)) await arrive3($, k);
@@ -18752,9 +18975,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   async function finish($, k, list, card) {
     const S = $.S;
+    mark3(S, k);
+    if (f36($, "late-" + k) && HURT[k]) list = [...list, HURT[k]];
     $.set(MAP[k].over);
     S.port = k;
-    if (doneOf(S) === 3 && !f35($, "four")) {
+    if (doneOf(S) === 3 && !f36($, "four")) {
       $.set("four");
       await four($);
     }
@@ -18769,7 +18994,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ledger!: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
     juno!: That's Brendan's Rest. That's the hospice. They take anybody.`);
   }
-  var f35, begun, NOTNOW, STAY, NOTE, own2, unfinished, STATE, BEGIN, spots20, free;
+  var f36, begun, NOTNOW, STAY, NOTE, own2, unfinished, STATE, BEGIN, spots20, free;
   var init_chart = __esm({
     "rules/chart.js"() {
       init_perpetua();
@@ -18784,13 +19009,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_kit();
       init_lanes();
       init_hers();
+      init_setbacks();
       init_grain();
       init_reels();
       init_leave();
       init_back();
       init_way();
-      f35 = ($, ...x) => $.has(...x);
-      begun = ($, k) => f35($, MAP[k].begun);
+      f36 = ($, ...x) => $.has(...x);
+      begun = ($, k) => f36($, MAP[k].begun);
       NOTNOW = {
         tn: ["tn-storm", "tn-out", "tn-heat", "tn-hold", "tn-relief", "tn-meet2", "tn-night"],
         br: ["br-fog", "br-hail", "br-wind", "br-gray0", "br-under", "br-scrub", "br-coal", "br-meet", "br-cause", "br-beds", "br-stand"]
@@ -18819,16 +19045,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         await $.ui.refresh?.();
       }, om: start2, tn: start4, br: start3 };
       spots20 = ($, p) => {
-        if (!f35($, "pp") || f35($, "ac") || f35($, "ch")) return;
+        if (!f36($, "pp") || f36($, "ac") || f36($, "ch")) return;
         p("chart", 22, 5, "The chart", open2);
       };
-      free = ($) => port($.S) && !f35($, "ac") && !hot($);
+      free = ($) => port($.S) && !f36($, "ac") && !hot($);
     }
   });
 
   // rules/tern3.js
   function summary9($) {
-    const x = (k) => f36($, k), o = [];
+    const x = (k) => f37($, k), o = [];
     o.push(x("tn-earth") ? "Tern signed the Common Air again, as an equal. It’s in big letters." : x("tn-league") ? "Tern joined Landfall, and is making it hold its meetings on a Tuesday." : x("tn-trade") ? "Halfway needed water and beds. Tern had far too much of both, and was delighted to help." : "Tern ate the oats, and owes nobody anything.");
     o.push(x("una-self") ? "Una Thorsen told them herself. You stood next to her." : x("una-told") ? "You told Skerry why Una had done it." : "Una Thorsen never said why she’d kept it. Nobody’s asked her.");
     o.push(x("va-turned") ? "The Constancy came for the air, and left sixty tons of dinner." : "Commander Vane reports that Post Eleven has twelve men.");
@@ -18853,7 +19079,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     Object.assign($.S, { level: 12, place: "ship", x: 18, y: 7, crew: ["juno", "tomas", "neve"], bench: ["caldis", "ledger"], money: 600 });
     $.muster();
   }
-  var f36, any11;
+  var f37, any11;
   var init_tern3 = __esm({
     "rules/tern3.js"() {
       init_kit();
@@ -18861,7 +19087,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_perpetua();
       init_tern();
       init_tern2();
-      f36 = ($, ...x) => $.has(...x);
+      f37 = ($, ...x) => $.has(...x);
       any11 = ($, ...x) => $.any(...x);
       T4.chapter(
         { f: "tn-steps", goal: "Landfall is camped in the old quarry, the Hundred Steps. Find a way in to Rask.", need: 2, parts: [
@@ -18959,14 +19185,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    He's a lot taller than Rask. Nobody'd noticed, including him.
    cass: Aksel Rask, there are two hundred and forty people coming to my post, and I'm in. You're not having the codes. And I'm arresting you, for the *Good Intent*. I've got a form.`);
           $.like("cass", 1);
-          if (f36($, "rs-left") || f36($, "ilse-true")) {
+          if (f37($, "rs-left") || f37($, "ilse-true")) {
             await tell($, `ilse: I'd go with him, Aksel.
      She has the rifle now. She isn't pointing it at you.
      ilse: I've made a list. We're on it.
      It would have been a quiet sort of ending. But there are a dozen people outside who've heard every word, and they haven't got lists.`);
             $.set("ilse-turned");
           }
-          await battle($, [["rogue", 14, 10, "Landfall Captain Voll"], ["trooper", 9, 11, "Landfall Rifle 1"], ["trooper", 19, 11, "Landfall Rifle 2"], ["burner", 12, 8, "Landfall Welder"], ["mender", 16, 8, "Landfall Medic"], ...f36($, "ilse-turned") || f36($, "rs-hat") ? [] : [["spotter", 21, 4, "Landfall Lookout"], ["raider", 6, 8, "Landfall Hauler"]]], { scale: f36($, "ilse-turned") ? 0.82 : 0.95, goal: { type: "leader", text: "Put Voll down, and the rest will start thinking about their mothers." } }, `Somebody's put a cushion under your head. It's Cass. He's holding a table leg, and he's in the doorway, and nobody's got past him yet.`);
+          await battle($, [["rogue", 14, 10, "Landfall Captain Voll"], ["trooper", 9, 11, "Landfall Rifle 1"], ["trooper", 19, 11, "Landfall Rifle 2"], ["burner", 12, 8, "Landfall Welder"], ["mender", 16, 8, "Landfall Medic"], ...f37($, "ilse-turned") || f37($, "rs-hat") ? [] : [["spotter", 21, 4, "Landfall Lookout"], ["raider", 6, 8, "Landfall Hauler"]]], { scale: f37($, "ilse-turned") ? 0.82 : 0.95, goal: { type: "leader", text: "Put Voll down, and the rest will start thinking about their mothers." } }, `Somebody's put a cushion under your head. It's Cass. He's holding a table leg, and he's in the doorway, and nobody's got past him yet.`);
           await tell($, `Rask hasn't moved.
    rask: You'll feed them. And they'll say thank you. And it'll all go on.
    cass: Yes, sir. I expect it will.`);
@@ -19042,13 +19268,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       cass: I can't be relieved, sir. I'm sorry. I've looked it up. It's got to be "properly". And I don't think that this is properly.
       cass: I'd like to stay on watch. You can put it down as mutiny. I've got the form.`, { set: "ca-refused", like: ["cass", 3] }]
           });
-          if (f36($, "ca-refused") && !f36($, "va-turned")) {
+          if (f37($, "ca-refused") && !f37($, "va-turned")) {
             const c = await choose($, "Vane looks at the form. It's been filled in. It's got yesterday's date on it.", { tea: ["Put the kettle on.", `There are twelve cups. You take down eight.
       ensign: Sir? I'm from Pell. My mum's on half rations too. I'm not carrying that. Sir.
       Another one of them puts down his crate. And another.
       vane: Oh, for heaven's sake. All right! All right. Milk?`, { set: "va-turned" }], push: ['"You heard him, Commander."', `vane: I did. I was rather hoping that I hadn't. Sergeant.`] });
           }
-          if (!f36($, "va-turned")) {
+          if (!f37($, "va-turned")) {
             await tell($, `vane: I've got my orders. I'm sorry. I really am. Sergeant, clear the corridor.
      cass: Sir, please don't. I've just done that floor.`);
             await battle($, [["enforcer", 19, 7, "Marine Sergeant"], ["trooper", 20, 5, "Marine 1"], ["trooper", 21, 6, "Marine 2"], ["gunner", 17, 6, "Marine Gunner"], ["mender", 19, 9, "Marine Medic"]], { scale: 0.86, goal: { type: "leader", text: "They’re only doing what the sergeant says. Put him down, gently." } }, `cass: They've had a tenth, sir. They've got to come back for the rest. I've, ah. I've moved the labels.`);
@@ -19076,14 +19302,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      gudrun: You looked hungry!
      lotte: *You* looked hungry!
      Three hundred people are standing in the snow, shouting at one another about who was thinner. Solveig's got the smaller children under her coat, and she's shouting as well.`);
-          if (f36($, "una-self")) await tell($, `Una comes out of the Keel. You're next to her, not in front. It goes quiet from the back.
+          if (f37($, "una-self")) await tell($, `Una comes out of the Keel. You're next to her, not in front. It goes quiet from the back.
      She tells them. It's all of it: the light, and the bang, and the bell, and what she said in that room about her grandfather.
      una: That's what I did. I'd like somebody to be angry with me now, please. I've been waiting for ever so long.
      gudrun: I had a boy who'd be six.
      una: I know, Gudrun.
      gudrun: You held my hand. You stood there and held my hand, and you *knew*.
      She goes in, and she shuts her door. You didn't know that anybody here had one.`);
-          else if (f36($, "una-told")) await tell($, `You have to shout it, and it isn't something that you'd choose to shout. Una stands on the step of the Keel with her hands folded, and nods at the places where you've got it right.
+          else if (f37($, "una-told")) await tell($, `You have to shout it, and it isn't something that you'd choose to shout. Una stands on the step of the Keel with her hands folded, and nods at the places where you've got it right.
      gudrun: I had a boy who'd be six.
      She says it quite gently. Then she goes in, and she shuts her door, and you can hear the bolt. You didn't know that anybody here had one.`);
           else await tell($, `Una's come out with a broom. She's sweeping the step of the Keel. They're shouting about cake, and about fish, and nobody's said one word to her.
@@ -19093,9 +19319,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           const a = await choose($, "There's a sack in your arms. About sixty people have stopped shouting, to see where you're going to put it down.", {
             earth: ['Read out the label. "Somebody sent you this, and never heard back. Write to them. As equals."', `cass!: I'd be very proud, sir. If they would. I'd come down and bring it myself. I'd wear my gloves.
       birk: What do you say, though? To people that you've…
-      una: "As equals". You'd have to write that down for us, Captain. In quite big letters.`, { if: f36($, "va-turned"), set: "tn-earth", like: ["cass", 1] }],
+      una: "As equals". You'd have to write that down for us, Captain. In quite big letters.`, { if: f37($, "va-turned"), set: "tn-earth", like: ["cass", 1] }],
             landfall: ['"Rask had one thing right. There are ten more worlds like this one. Stand with them, and feed each other."', `ilse: I'd bring you the names. All of them. There's good people on that list. It's only the one at the top that needs crossing out.
-      ragna: No more charges. No more secrets. If we join it, then we'll be it, and it'll have to put up with us.`, { if: f36($, "ilse-turned") || f36($, "rask-home"), set: "tn-league", like: ["neve", 1] }],
+      ragna: No more charges. No more secrets. If we join it, then we'll be it, and it'll have to put up with us.`, { if: f37($, "ilse-turned") || f37($, "rask-home"), set: "tn-league", like: ["neve", 1] }],
             trade: [`"Four thousand people at Halfway have got no beds and no water. You've got two hundred empty ships, and a world made of ice. *They* need *you*."`, `magnus: How many beds?
       ragna: You mean they're in trouble? Well, why didn't you say so? Those poor people! Birk, how many of those hulls'll still hold heat? We've too much ice. We've more than we know what to do with!
       cass: Sir. Sir, that was beautiful.`, { set: "tn-trade", like: ["cass", 2] }],
@@ -19106,7 +19332,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (a.id === "earth") $.stand("protectorate", 2), $.stand("landfall", -1);
           if (a.id === "landfall") $.stand("landfall", 2), $.stand("protectorate", -1);
           if (a.id === "trade") $.stand("protectorate", 1), $.stand("landfall", 1);
-          if ((a.id === "own" || a.id === "trade" && !told) && !f36($, "dr2-a")) {
+          if ((a.id === "own" || a.id === "trade" && !told) && !f37($, "dr2-a")) {
             $.set("tn-lost");
             await tell($, `It's more than a week before everybody in Skerry's speaking to everybody else.
      Old Harald Sorley says he isn't hungry. He says it on the Monday, and on the Tuesday, and on the Wednesday.
@@ -19116,11 +19342,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     There's a lamp in every window again. But there are doors shut all the way down the hill, and nobody's crossing the street.`);
         } },
         { f: "tn-night", at: ["skerry", 16, 10, "Bells, from the Strand"], who: [["una", 14, 8, 0.4], ["ragna", 17, 8, -0.6], ["cass", 18, 11, -1]], goal: "Bells are ringing down at the Strand. Go and see.", run: async ($) => {
-          await tell($, f36($, "rask-gone") ? `ragna: It's Aksel. He has them all. Everybody who's cold, and everybody who's cross.` : `ragna: It's the bond men! It's all of them. They've had word that there's two hundred tons of something, and there's not a thing in Skerry that they haven't got a paper on.`, `una: How many?
+          await tell($, f37($, "rask-gone") ? `ragna: It's Aksel. He has them all. Everybody who's cold, and everybody who's cross.` : `ragna: It's the bond men! It's all of them. They've had word that there's two hundred tons of something, and there's not a thing in Skerry that they haven't got a paper on.`, `una: How many?
      ragna: *Too* many.
      una: Good Lord. She's learned to say it.
      And then a woman comes out of the blue hull with a bread knife. And a man comes out of the pale one with half a door.`);
-          const own3 = f36($, "rask-gone") ? "Landfall" : "Bailiff";
+          const own3 = f37($, "rask-gone") ? "Landfall" : "Bailiff";
           await battle($, [["trooper", 3, 6, own3 + " Rifle 1"], ["raider", 2, 4, own3 + " Hand 1"], ["burner", 4, 9, own3 + " Torch"], ["spotter", 2, 10, own3 + " Lookout"]], { scale: 0.72, goal: { type: "guard", ward: ["enforcer", 15, 9, "Una Thorsen", "una"], text: "Hold the street with half the town behind you. Keep Una on her feet.", waves: [{ at: 2, foes: [["trooper", 14, 17, own3 + " Rifle 2"], ["trooper", 11, 17, own3 + " Rifle 3"]] }, { at: 4, foes: [["enforcer", 28, 8, own3 + " Sergeant"], ["mender", 29, 9, own3 + " Medic"]] }] } }, `You wake up in a chair. It's your chair. It has your name on it, in chalk. Three hundred people are standing in front of it.
      una: Get up, Captain. You've had your go at speaking. Now it's the other bit.`);
           await tell($, `They run. They run as far as the ice, and they stop, because Eskil's down there with Bertha.
@@ -19141,8 +19367,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     gudrun: I'm still angry.
     una: I should hope so.
     gudrun: Budge up, then.
-    Another door opens. Then there's Birk, with a fish. And there's Magnus, and he's got a real cheese; you don't know where he's had it. There's Eskil${f36($, "tn-toes") ? ", on his stick" : ""}, and Pipaluk, and Lotte with the baby.`,
-            f36($, "tn-lost") ? `Harald Sorley's chair goes by, with nobody in it. They thought it ought to come.` : `Old Harald Sorley's got the cake plate. There's a cake on it.`
+    Another door opens. Then there's Birk, with a fish. And there's Magnus, and he's got a real cheese; you don't know where he's had it. There's Eskil${f37($, "tn-toes") ? ", on his stick" : ""}, and Pipaluk, and Lotte with the baby.`,
+            f37($, "tn-lost") ? `Harald Sorley's chair goes by, with nobody in it. They thought it ought to come.` : `Old Harald Sorley's got the cake plate. There's a cake on it.`
           );
           await $.ui.fx?.("lamps");
           await tell($, `And then there's a window that goes dark, across the street. All the way down the hill, one after the other, they're putting them out. And every time one goes out, a door opens.
@@ -19167,22 +19393,22 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             `cass: There was a lady here, the day before we landed. Gray gloves. She'd some lads with her in masks, and one of them had got frostbite. Sister Solveig gave them all supper.
     cass: She asked if you'd been by. And when they'd gone, there was a week's rations under the plates. She'd thought nobody saw.
     caldis!: She'll have gone without, you know. They always do, that sort.`,
-            f36($, "co-wept", "co-neve") ? `Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.` : `Neve's in the doorway. She goes away again, before he's looked up.`
+            f37($, "co-wept", "co-neve") ? `Neve's in the doorway. She's got a cup in each hand. She holds one of them out, and doesn't say anything, and he takes it, and he doesn't either.` : `Neve's in the doorway. She goes away again, before he's looked up.`
           );
           const { finish: finish2 } = await Promise.resolve().then(() => (init_chart(), chart_exports));
           await finish2($, "tn", summary9($), { title: "Tern", text: Count(parts($.S)) + " parts of the letter. Six hundred and eleven people have had their supper." });
         } }
       );
-      T4.talk("post", "cass", 9, 7, 0, "Cass, on watch", "cass-gone", chat("tcass", "cass: All quiet, sir.")).talk("strand", "ragna", 10, 6, -1.5, "Ragna, harbormistress", ["tn-strand", "!tn-meet2"], chat("trag", `ragna: You're thin. Has nobody told you?`, `ragna: I was saying to Harald. I said, "They're never government. They wipe their feet."`, `ragna: Those hulls? My gran came in that one. Third from the left. There were ninety of them, and one harmonium.`)).talk("strand", "ragna", 10, 6, -1.5, "Ragna, harbormistress", "tn-meet2", chat("trag2", `ragna: I'm hungry. There! I've said it four times today. It gets easier. Birk says I'm showing off.`, `ragna: Somebody's given me an egg. I don't know what to do with myself.`)).talk("strand", "pip", 22, 13, -2.4, "Pipaluk", ["tn-dive"], ($) => tell($, $.next("tpip", f36($, "tn-fewfish") ? [`pip: Fifteen! I counted it twice. It's about as long as a match.`, `pip: Nobody's to fish till I say. I've told them. I've told Eskil twice.`, `pip: I tug twice, now, even when there's nobody up here. It's just to say.`] : [`pip: Shh.`, `pip: There's a big one down there, named for my mother. She'll not come when she's called.`, `pip: I tug twice, now, even when there's nobody up here. It's just to say.`]))).talk("skerry", "gudrun", 10, 6, -1.5, "Gudrun", "ho-a", ($) => tell($, $.next("tgud", f36($, "tn-lamp") ? [`gudrun: Come in. It's not much. That's allowed now.`, `gudrun: The little one asked for seconds. Out loud. I had to go and stand in the yard.`] : [`gudrun: You'll have some more? There's heaps.`, `gudrun: I've turned the lamp up. It was looking a bit low.`]))).talk("skerry", "lotte", 26, 11, -2, "Lotte", "ho-b", ($) => tell($, $.next("tlot", f36($, "tn-relief") ? [`lotte: He said no to a commander? Cass did?
-   lotte: I'm going to have to sit down. Hold Cassius.`] : [`lotte: Is he eating? He says he's eating.`, `lotte: I left him the recipe. I didn't leave him any sugar. I think about that.`]))).talk("skerry", "birk", 23, 10, 2.8, "Birk", ["ho-b"], chat("tbirk", `birk: It's a light door. It's a sheet. You get used to it.`, `birk: She was a corporal, you know. I still salute. She hates it.`)).talk("skerry", "solveig", 20, 14, 2.6, "Sister Solveig", "ho-c", ($) => tell($, $.next("tsol", f36($, "tn-lamp") ? [`solveig: They've put in carrots. There's a leek. I had to take the stone out to make room.
-   solveig: I've kept it. It's on the altar.`, `solveig: Aksel's mother came by. She brought two bowls. I didn't ask who the other one was for. I just filled it.`] : [`solveig: Sit by the cat. You look like somebody who's been thinking.`, `solveig: I had one of Aksel's lads in last night. He'd cut his hand. I didn't ask on what. I did ask if he'd written to his mother.`, `solveig: People say, "How do you do it, Sister?" And I say I get up, and I peel something.`]))).talk("larder", "magnus", 9, 8, 0.5, "Magnus Bly", "tn-store", ($) => tell($, $.next("tmag", f36($, "tn-meet2") ? [`magnus: That's flour. That's real flour. I keep on putting my hand in it.`, `magnus: They've asked if they can keep the cheeses. For the wall. They've asked me to do some more.`] : [`magnus: Nineteen days. I've counted it again. I count it when I can't sleep, and then I can't sleep.`]))).talk("thing", "una", 10, 3, 0, "Una Thorsen", ["tn-meet1", "!tn-hulk"], chat("tuna", `una: It isn't Tuesday.`, `una: I don't mind being asked things. I'd just rather that it was about the goat.`)).talk("thing", "una", 10, 3, 0, "Una Thorsen", "tn-lamp", chat("tuna2", `una: I was hungry. I'd forgotten what it was called.`, `una: They've asked me to stay on. I said, only if somebody else speaks last. They've asked Gudrun. She cried. Then she told me to sit up.`)).talk("post", "vane", 14, 6, -1.5, "Commander Vane", ["va-turned", "!tn-over"], chat("tvane", `vane: I've had two biscuits. I haven't had a biscuit since I was a lieutenant.`, `vane: I'm writing it up. How do you spell "wheresoever"?`)).talk("skerry", "berth", 3, 11, 1.1, "Bertha", "eskil-ok", chat("tbert", `"THE COUNCIL APOLOGIZES FOR ANY DELAY," says Bertha, and lifts her blade so that you can get by.
+      T4.talk("post", "cass", 9, 7, 0, "Cass, on watch", "cass-gone", chat("tcass", "cass: All quiet, sir.")).talk("strand", "ragna", 10, 6, -1.5, "Ragna, harbormistress", ["tn-strand", "!tn-meet2"], chat("trag", `ragna: You're thin. Has nobody told you?`, `ragna: I was saying to Harald. I said, "They're never government. They wipe their feet."`, `ragna: Those hulls? My gran came in that one. Third from the left. There were ninety of them, and one harmonium.`)).talk("strand", "ragna", 10, 6, -1.5, "Ragna, harbormistress", "tn-meet2", chat("trag2", `ragna: I'm hungry. There! I've said it four times today. It gets easier. Birk says I'm showing off.`, `ragna: Somebody's given me an egg. I don't know what to do with myself.`)).talk("strand", "pip", 22, 13, -2.4, "Pipaluk", ["tn-dive"], ($) => tell($, $.next("tpip", f37($, "tn-fewfish") ? [`pip: Fifteen! I counted it twice. It's about as long as a match.`, `pip: Nobody's to fish till I say. I've told them. I've told Eskil twice.`, `pip: I tug twice, now, even when there's nobody up here. It's just to say.`] : [`pip: Shh.`, `pip: There's a big one down there, named for my mother. She'll not come when she's called.`, `pip: I tug twice, now, even when there's nobody up here. It's just to say.`]))).talk("skerry", "gudrun", 10, 6, -1.5, "Gudrun", "ho-a", ($) => tell($, $.next("tgud", f37($, "tn-lamp") ? [`gudrun: Come in. It's not much. That's allowed now.`, `gudrun: The little one asked for seconds. Out loud. I had to go and stand in the yard.`] : [`gudrun: You'll have some more? There's heaps.`, `gudrun: I've turned the lamp up. It was looking a bit low.`]))).talk("skerry", "lotte", 26, 11, -2, "Lotte", "ho-b", ($) => tell($, $.next("tlot", f37($, "tn-relief") ? [`lotte: He said no to a commander? Cass did?
+   lotte: I'm going to have to sit down. Hold Cassius.`] : [`lotte: Is he eating? He says he's eating.`, `lotte: I left him the recipe. I didn't leave him any sugar. I think about that.`]))).talk("skerry", "birk", 23, 10, 2.8, "Birk", ["ho-b"], chat("tbirk", `birk: It's a light door. It's a sheet. You get used to it.`, `birk: She was a corporal, you know. I still salute. She hates it.`)).talk("skerry", "solveig", 20, 14, 2.6, "Sister Solveig", "ho-c", ($) => tell($, $.next("tsol", f37($, "tn-lamp") ? [`solveig: They've put in carrots. There's a leek. I had to take the stone out to make room.
+   solveig: I've kept it. It's on the altar.`, `solveig: Aksel's mother came by. She brought two bowls. I didn't ask who the other one was for. I just filled it.`] : [`solveig: Sit by the cat. You look like somebody who's been thinking.`, `solveig: I had one of Aksel's lads in last night. He'd cut his hand. I didn't ask on what. I did ask if he'd written to his mother.`, `solveig: People say, "How do you do it, Sister?" And I say I get up, and I peel something.`]))).talk("larder", "magnus", 9, 8, 0.5, "Magnus Bly", "tn-store", ($) => tell($, $.next("tmag", f37($, "tn-meet2") ? [`magnus: That's flour. That's real flour. I keep on putting my hand in it.`, `magnus: They've asked if they can keep the cheeses. For the wall. They've asked me to do some more.`] : [`magnus: Nineteen days. I've counted it again. I count it when I can't sleep, and then I can't sleep.`]))).talk("thing", "una", 10, 3, 0, "Una Thorsen", ["tn-meet1", "!tn-hulk"], chat("tuna", `una: It isn't Tuesday.`, `una: I don't mind being asked things. I'd just rather that it was about the goat.`)).talk("thing", "una", 10, 3, 0, "Una Thorsen", "tn-lamp", chat("tuna2", `una: I was hungry. I'd forgotten what it was called.`, `una: They've asked me to stay on. I said, only if somebody else speaks last. They've asked Gudrun. She cried. Then she told me to sit up.`)).talk("post", "vane", 14, 6, -1.5, "Commander Vane", ["va-turned", "!tn-over"], chat("tvane", `vane: I've had two biscuits. I haven't had a biscuit since I was a lieutenant.`, `vane: I'm writing it up. How do you spell "wheresoever"?`)).talk("skerry", "berth", 3, 11, 1.1, "Bertha", "eskil-ok", chat("tbert", `"THE COUNCIL APOLOGIZES FOR ANY DELAY," says Bertha, and lifts her blade so that you can get by.
    Somebody's touched up her left eye. It's a good job. It makes her look as if she's thought of something.`, `Two of the children are up on the step. She isn't going anywhere. Nobody's told them, either.
-   "PLEASE," says Bertha, "HOLD. ON."`, `There's a list of stops painted down her side. School's the last one. It's been gone over in fresh paint.`)).talk("skerry", "eskil", 6, 10, 0.8, "Old Eskil", "eskil-ok", ($) => tell($, $.next("tesk", [...f36($, "tn-toes") ? [`eskil: Eight's plenty. I've got a stick, now. I've always wanted a stick. You can point with it.`] : [], `eskil: She's a good girl, Bertha. She did the school run for sixty years. She's never been told that there isn't one.`, `eskil: I'd got a bite, you know. I'd have had it, if you hadn't come. It was this big.`])));
+   "PLEASE," says Bertha, "HOLD. ON."`, `There's a list of stops painted down her side. School's the last one. It's been gone over in fresh paint.`)).talk("skerry", "eskil", 6, 10, 0.8, "Old Eskil", "eskil-ok", ($) => tell($, $.next("tesk", [...f37($, "tn-toes") ? [`eskil: Eight's plenty. I've got a stick, now. I've always wanted a stick. You can point with it.`] : [], `eskil: She's a good girl, Bertha. She did the school run for sixty years. She's never been told that there isn't one.`, `eskil: I'd got a bite, you know. I'd have had it, if you hadn't come. It was this big.`])));
     }
   });
 
   // rules/echoes.js
-  function at5(w2, k, o) {
+  function at6(w2, k, o) {
     const c = [...w2.story, ...w2.story.flatMap((c2) => c2.parts || []), ...Object.values(w2.sides).flatMap((s) => s.steps.flatMap((q13) => [q13, ...q13.parts || []]))].find((c2) => c2.f === k);
     if (!c) throw new Error("No chapter " + k);
     const run2 = c.run;
@@ -19192,7 +19418,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (o.last) await o.last($);
     };
   }
-  var f37, any12, say5;
+  var f38, any12, say5;
   var init_echoes = __esm({
     "rules/echoes.js"() {
       init_kit();
@@ -19204,98 +19430,98 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_rest();
       init_ring();
       init_chicago();
-      f37 = ($, ...x) => $.has(...x);
+      f38 = ($, ...x) => $.has(...x);
       any12 = ($, ...x) => $.any(...x);
       say5 = ($, ...t) => {
         const l = t.filter(Boolean);
         return l.length ? tell($, ...l) : null;
       };
-      at5(S3, "a3-soup", { last: ($) => say5($, f37($, "an-socks") && `He's wearing a pair of socks. They're orange, and they don't match, and you know exactly where he got them.
+      at6(S3, "a3-soup", { last: ($) => say5($, f38($, "an-socks") && `He's wearing a pair of socks. They're orange, and they don't match, and you know exactly where he got them.
    anselm: They are not beautiful. But I have not had cold feet since March.`) });
-      at5(S3, "po-tern", { first: ($) => say5(
+      at6(S3, "po-tern", { first: ($) => say5(
         $,
-        f37($, "tn-paid") && `una: Before I forget. Ragna says that I'm to give you this.
+        f38($, "tn-paid") && `una: Before I forget. Ragna says that I'm to give you this.
    It's an envelope, with a hundred and twenty marks in it. She's written on the front: YOU OVERPAID. I HAVE NOT SLEPT.`,
-        f37($, "tn-count") && `una: Ragna sends her regards. She says that she's counted the harbor money again, and you were right, and she'll thank you not to mention it.`,
-        f37($, "tn-kept") && `una: And there's this, from Magnus.
+        f38($, "tn-count") && `una: Ragna sends her regards. She says that she's counted the harbor money again, and you were right, and she'll thank you not to mention it.`,
+        f38($, "tn-kept") && `una: And there's this, from Magnus.
    It's a small cheese. You knock on it, to be sure, and it isn't wood.
    una: He says you're to have the first one that's real.`,
         any12($, "ck-ate", "ck-said", "ck-shared", "ck-tie") && `una: They've had the cake contest again. There was flour. There were sixteen cakes on the table, and for a minute nobody would touch them. They only wanted to look.`
       ) });
-      at5(S3, "a3-d2", { last: ($) => f37($, "d2-open") ? say5($, f37($, "cs-swap") && `There are two men on the far side, with a spade each.
+      at6(S3, "a3-d2", { last: ($) => f38($, "d2-open") ? say5($, f38($, "cs-swap") && `There are two men on the far side, with a spade each.
    tully: It came up on *my* side.
    perrin: It's got my worms in it.
    nasrin: They've been like this since they swapped houses. They've never been so happy.`) : null });
-      at5(S3, "a3-lobby", { first: ($) => say5($, f37($, "wi-good") && `There's a cup of tea waiting for you at the top of the steps. There's a label tied to the handle. It says, STAND BY.`) });
-      at5(S3, "a3-coup", { first: ($) => say5($, f37($, "un-lamp") && `Every light on the way to the Lane Hall has gone out. All but one.`), last: ($) => say5($, any12($, "end-reform", "end-charter") && f37($, "vo-asked") && `voll: You asked me what happened the morning after. I've been thinking about it ever since. I'd only ever got as far as the night.`, f37($, "la-tomas") && `wilf: It ought to have come apart, you know. The ring. About an hour ago.
+      at6(S3, "a3-lobby", { first: ($) => say5($, f38($, "wi-good") && `There's a cup of tea waiting for you at the top of the steps. There's a label tied to the handle. It says, STAND BY.`) });
+      at6(S3, "a3-coup", { first: ($) => say5($, f38($, "un-lamp") && `Every light on the way to the Lane Hall has gone out. All but one.`), last: ($) => say5($, any12($, "end-reform", "end-charter") && f38($, "vo-asked") && `voll: You asked me what happened the morning after. I've been thinking about it ever since. I'd only ever got as far as the night.`, f38($, "la-tomas") && `wilf: It ought to have come apart, you know. The ring. About an hour ago.
    tomas!: I moved the load about.
    wilf: I know. I put it in the book. I put, "Asked nicely."`) });
-      at5(S3, "po-vane", { first: ($) => say5($, warm($, "protectorate") ? `Every man in the line comes to attention as you go by.
+      at6(S3, "po-vane", { first: ($) => say5($, warm($, "protectorate") ? `Every man in the line comes to attention as you go by.
    vane: At ease. They've read your file. They passed it round. I'm told that there was some cheering.` : cold($, "protectorate") ? `There's a poster on the wall, with a drawing on it. It has your nose.
    vane: I had them take down the other four. I thought we might leave you one.` : null) });
-      at5(S3, "po-rask", { first: ($) => say5($, warm($, "landfall") ? `There are a couple of dozen Landfall people round you before you've reached the bandstand, and they all want to know if it's true about the barn.
+      at6(S3, "po-rask", { first: ($) => say5($, warm($, "landfall") ? `There are a couple of dozen Landfall people round you before you've reached the bandstand, and they all want to know if it's true about the barn.
    voll: Let them breathe. That's the Captain. That's the one who —
    He shakes your hand instead. He has a grip like a vice.` : cold($, "landfall") ? `The drumming stops when you walk up.
    voll: We know whose side you were on. Say what you've come to say.` : null) });
-      at5(S3, "po-dray", { first: ($) => say5($, warm($, "dray") ? `There's a clean cup on the table, with a saucer. She turns it the right way up when she sees you.
+      at6(S3, "po-dray", { first: ($) => say5($, warm($, "dray") ? `There's a clean cup on the table, with a saucer. She turns it the right way up when she sees you.
    drayman: You've been fair to the company. I don't get to say that to many people. I've written it down, so that I'll believe it later.` : cold($, "dray") ? `The man by the door has a folder with your name on it.
    drayman: Damage to the ore dock. Loss of bonds, thirty-one. One pump. Do you know what you've cost us, Captain?
    juno: Not enough.` : null) });
-      at5(S3, "po-tern", { last: ($) => say5($, warm($, "meliora") ? `Somebody's holding an umbrella over you. It isn't raining. It's a tall woman, in white, and she looks as though she hasn't slept.
+      at6(S3, "po-tern", { last: ($) => say5($, warm($, "meliora") ? `Somebody's holding an umbrella over you. It isn't raining. It's a tall woman, in white, and she looks as though she hasn't slept.
    solheim: Captain. They asked if anybody from Meliora would vouch for you. I found I'd stood up.
    solheim: We can turn the scrubbers over to the dark piece in an hour. It isn't authorized. I'm going to go and do it now, before I'm asked if it is.` : cold($, "meliora") ? `ledger: That was Director Solheim. She has sent me a bill. It is for weather.` : null) });
-      at5(S3, "a3-guns", { last: ($) => {
+      at6(S3, "a3-guns", { last: ($) => {
         const k = best3($);
         return of($, k) >= 1 ? say5($, { protectorate: `You find out later that it was Vane's sergeant who'd moved first. "I'd read about you, sir," he says. "I thought that you'd want it open."`, dray: `You find out later that Maddox's was the first door to be unlocked. She'd done it herself, before anybody'd said a word.`, landfall: `You find out later that it was Landfall who'd gone first. "It's what the Captain'd do," one of them had said.`, meliora: `You find out later that there'd been a sixth ship. It was a long white one, right at the end. There was a card on it, in neat writing. PLEASE COME IN. NO FORMS.`, oyelaran: `There's a man in Traffic with a pencil. He'd been shouting out names since dawn.` }[k]) : null;
       } });
-      at5(S3, "a3-session", { last: ($) => {
+      at6(S3, "a3-session", { last: ($) => {
         const n = friends2($);
         return say5($, n.length >= 3 && `Una's still on the step, next to you. She's looking along the row.
    una: That's company people, over there. And that's Landfall. They have the same water bottle.
    una: You didn't do that today. You did that one at a time.`, !n.length && `una: You haven't got a lot of friends up there, Captain. They didn't sign it for you. They signed it because they'd just watched it work.
    una: That's a good deal harder to get. I should be quite proud.`);
       } });
-      at5(C, "ci-winnie", { last: ($) => {
-        const t = f37($, "pg-know") ? "We do know how they work." : f37($, "pg-law") ? "It does not say who." : f37($, "pg-risk") ? "It could finish us as well. We have thought about that. We are coming anyway." : null;
-        return say5($, t && `There's something on the back. It's in pencil, in square capitals, and it wasn't there when she posted it.`, t && (f37($, "pg-know") ? `winnie: "We do know how they work."
-   ledger!: The Captain said it, in the kitchen. It seemed to be the answer. I thought it ought to travel with the question.` : f37($, "pg-law") ? `winnie: "It doesn't say who."
+      at6(C, "ci-winnie", { last: ($) => {
+        const t = f38($, "pg-know") ? "We do know how they work." : f38($, "pg-law") ? "It does not say who." : f38($, "pg-risk") ? "It could finish us as well. We have thought about that. We are coming anyway." : null;
+        return say5($, t && `There's something on the back. It's in pencil, in square capitals, and it wasn't there when she posted it.`, t && (f38($, "pg-know") ? `winnie: "We do know how they work."
+   ledger!: The Captain said it, in the kitchen. It seemed to be the answer. I thought it ought to travel with the question.` : f38($, "pg-law") ? `winnie: "It doesn't say who."
    ledger!: Somebody said it, in the kitchen. I thought it ought to travel with the letter. It is only four words. They are quite heavy.` : `winnie: "It could finish us as well. We've thought about that. We're coming anyway."
    ledger!: The Captain said the first part. The rest is my own. I hope it was in order.`), t && `She puts it in her hat.`);
       } });
-      at5(C, "rd-boat", { first: ($) => say5($, f37($, "ci-post") && `Somebody's been at the sea wall with a brush. The letters are six feet high, and they're still wet. SOMEBODY WROTE BACK.
-   lupe: That was my mom. She borrowed a ladder.`, f37($, "ci-berth") && `An old cupboard door's been nailed to the post where your ship's tied up. BERTH 1, it says. RESERVED.
-   lupe: You asked for a berth. I never got to give anybody one.`, f37($, "ci-mask") && `kidc: Hey. Hey, Captain. Here.
+      at6(C, "rd-boat", { first: ($) => say5($, f38($, "ci-post") && `Somebody's been at the sea wall with a brush. The letters are six feet high, and they're still wet. SOMEBODY WROTE BACK.
+   lupe: That was my mom. She borrowed a ladder.`, f38($, "ci-berth") && `An old cupboard door's been nailed to the post where your ship's tied up. BERTH 1, it says. RESERVED.
+   lupe: You asked for a berth. I never got to give anybody one.`, f38($, "ci-mask") && `kidc: Hey. Hey, Captain. Here.
    It's your mask. He's kept it in his hat.
    kidc: I only used it twice. I saved you half.`) });
-      at5(C, "ci-river", { first: ($) => say5($, f37($, "na-light") && `You come down State Street in the dark, and it isn't dark. There's a light at the end of it, up high, blue and gold. It's one bulb, in one church, and the doors are open.
-   Half the street's walking by it.`), last: ($) => say5($, f37($, "na-both") && `One of the guards who's put his gun down is singing, under his breath, to keep his teeth from chattering.`) });
-      at5(C, "ci-lungs", { last: ($) => say5($, any12($, "rd-boats") && `Out on the lake, through the round window, there's a string of small lights. There are about two hundred of them, and one of them's a bathtub.`, f37($, "ev-true") && `cass: Still frightened, sir?
-   cass: Oh, good. So am I. I'd have been worried if it was only me.`, f37($, "ev-thanks") && `tomas: You said you'd had a good crew.
-   tomas: It's the oil.`, f37($, "ev-juno") && `juno: You asked what I'd say. If it was me that had to say it.
+      at6(C, "ci-river", { first: ($) => say5($, f38($, "na-light") && `You come down State Street in the dark, and it isn't dark. There's a light at the end of it, up high, blue and gold. It's one bulb, in one church, and the doors are open.
+   Half the street's walking by it.`), last: ($) => say5($, f38($, "na-both") && `One of the guards who's put his gun down is singing, under his breath, to keep his teeth from chattering.`) });
+      at6(C, "ci-lungs", { last: ($) => say5($, any12($, "rd-boats") && `Out on the lake, through the round window, there's a string of small lights. There are about two hundred of them, and one of them's a bathtub.`, f38($, "ev-true") && `cass: Still frightened, sir?
+   cass: Oh, good. So am I. I'd have been worried if it was only me.`, f38($, "ev-thanks") && `tomas: You said you'd had a good crew.
+   tomas: It's the oil.`, f38($, "ev-juno") && `juno: You asked what I'd say. If it was me that had to say it.
    juno: I'd say, whoever's got hold of it, we've all got to be able to get our hands on it. So. Let's go and get our hands on it.`) });
-      at5(C, "ci-last", { last: ($) => say5($, any12($, "el-valve", "el-come") && `Rosemary coughs. She's holding a small brass screw, between finger and thumb.
+      at6(C, "ci-last", { last: ($) => say5($, any12($, "el-valve", "el-come") && `Rosemary coughs. She's holding a small brass screw, between finger and thumb.
    sub: These'd be yours, dear. There are nine of them. One off each.
    whit: Those are mine. What do they do?
    sub: They let you come back up.`) });
-      at5(C, "ci-steps", { first: ($) => say5($, f37($, "rd-beds") && `There are two hundred cots in the church, and every corner's been folded square. They're putting them in as they come: brass buttons, apron, brass buttons.`, f37($, "rd-bell-on") && `You can still hear the bell. He's been at it for three hours.
+      at6(C, "ci-steps", { first: ($) => say5($, f38($, "rd-beds") && `There are two hundred cots in the church, and every corner's been folded square. They're putting them in as they come: brass buttons, apron, brass buttons.`, f38($, "rd-bell-on") && `You can still hear the bell. He's been at it for three hours.
    nurseb!: I've told him. He says he's got his second wind.`) });
-      at5(C, "ci-answer", { first: ($) => say5($, f37($, "rd-joke") && `Somebody's put the mayor's joke up on a poster, by the ticket window. Somebody else has corrected the ending.`, f37($, "oy-fleet") && `ARRIVED, it says: thirty-one ships. Somebody with neat handwriting has put them in order.`) });
-      at5(C, "ci-dunes", { first: async ($) => {
+      at6(C, "ci-answer", { first: ($) => say5($, f38($, "rd-joke") && `Somebody's put the mayor's joke up on a poster, by the ticket window. Somebody else has corrected the ending.`, f38($, "oy-fleet") && `ARRIVED, it says: thirty-one ships. Somebody with neat handwriting has put them in order.`) });
+      at6(C, "ci-dunes", { first: async ($) => {
         if ($.S.place !== "dunes") await $.move("dunes", 4, 8);
         await say5($, any12($, "lo-all", "lo-juno") && `Benny's got a jar. He's carried it all the way, on his knees. It's full of quarters, and there's a bit of paper round every one, with a name on it.
    benny: It's four hundred and thirty dollars. It's the street. They all chipped in. And I went to pay it off, and there wasn't anybody at the desk.
    juno: So what're you going to do with it?
-   benny: Give it back, I guess. It's gonna take me a year.`, f37($, "ra-ride") && `motor: Look left.
-   motor: Ha! Forty years.`, f37($, "rd-kids") && `kidc: Two hundred. Okay. Now we can eat.`, f37($, "cass-dele") && crew($, "cass") && `Cass has brought the clarinet. He plays it badly. He's playing something that you've heard him hum, on watch, and never got to the end of.
+   benny: Give it back, I guess. It's gonna take me a year.`, f38($, "ra-ride") && `motor: Look left.
+   motor: Ha! Forty years.`, f38($, "rd-kids") && `kidc: Two hundred. Okay. Now we can eat.`, f38($, "cass-dele") && crew($, "cass") && `Cass has brought the clarinet. He plays it badly. He's playing something that you've heard him hum, on watch, and never got to the end of.
    cass: It's one of Dele's, sir. He used to make the little ones do it with spoons.`);
       } });
       T4.cast({ writ: ["Mr. Tolliver, from Dray", "n-writ"], solheim: ["Director Solheim", "solheim"] });
       B.cast({ solheim: ["Director Solheim", "solheim"], warrant: ["Lieutenant Sharma, of the patrol", "n-warrant"], gorse: ["Gorse, from Landfall", "landfall-f"] });
-      T4.side("send1", "Somebody from the Company", ($) => f37($, "tn-houses") && (warm($, "dray") || cold($, "dray")), [{
+      T4.side("send1", "Somebody from the Company", ($) => f38($, "tn-houses") && (warm($, "dray") || cold($, "dray")), [{
         f: "sn-1",
         at: ["strand", 8, 12, ($) => warm($, "dray") ? "A crate, with a man from Dray on it" : "A man from Dray, with a tin box on his knees"],
         who: [["writ", 8, 13, 3]],
-        text: ($) => f37($, "sn-gift") ? "Dray Consolidated has sent you a set of shields, and a man to see you signed for them." : f37($, "sn-paid") ? "Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved." : "Dray sent a man to buy Juno off the ship. He's gone home without her.",
+        text: ($) => f38($, "sn-gift") ? "Dray Consolidated has sent you a set of shields, and a man to see you signed for them." : f38($, "sn-paid") ? "Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved." : "Dray sent a man to buy Juno off the ship. He's gone home without her.",
         run: async ($) => {
           if (warm($, "dray")) {
             await tell($, `writ: Captain? Compliments of the Overseer. She says you've been reasonable. I've never had to deliver that before. I wasn't sure how to say it.
@@ -19329,18 +19555,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      juno!: I'll burn it myself. When I've beaten it. Go home, Tolliver.
      writ: I'd only got the one sweet. I'd been saving it.`, { if: aboard($, "juno"), set: "sn-torn", like: ["juno", 4] }]
           });
-          if (f37($, "sn-paid")) $.pay(-150);
-          else if (!f37($, "sn-torn")) {
+          if (f38($, "sn-paid")) $.pay(-150);
+          else if (!f38($, "sn-torn")) {
             await battle($, [["enforcer", 10, 12, "Mr. Stubbs, from Dray"], ["trooper", 12, 11, "Recovery Agent 1"], ["trooper", 9, 9, "Recovery Agent 2"], ["gunner", 14, 12, "Recovery Agent 3"], ["drone", 12, 8, "Company Drone"]], { fall: { set: "sn-robbed", pay: 120, text: `You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."
    His friends have taken a hundred and twenty marks. Somebody's left you a boiled sweet.` }, scale: 0.7, goal: { type: "leader", text: "Stubbs is the only one on commission. Put him down." } }, `You wake up in your own bunk. There's a note on the blanket. "She told us where to go," it says. "Sorry about your eye. T. Tolliver."`);
           }
           $.stand("dray", 1);
         }
       }]);
-      T4.side("send2", "A Dry Coat", ($) => f37($, "tn-kettle") && (warm($, "landfall") || cold($, "landfall")), [{
+      T4.side("send2", "A Dry Coat", ($) => f38($, "tn-kettle") && (warm($, "landfall") || cold($, "landfall")), [{
         f: "sn-2",
         at: ["mile", 12, 9, ($) => warm($, "landfall") ? "A cairn, with a hat on it" : "A cairn, with a wire on it"],
-        text: ($) => f37($, "sn-hut") ? "Landfall leaves dry coats on the White Mile, for whoever needs one. They've started leaving yours by name." : "Landfall had left you something on the White Mile. You found it first.",
+        text: ($) => f38($, "sn-hut") ? "Landfall leaves dry coats on the White Mile, for whoever needs one. They've started leaving yours by name." : "Landfall had left you something on the White Mile. You found it first.",
         run: async ($) => {
           if (warm($, "landfall")) {
             await tell($, `There's a flat one, on the top, and under it there's a tin. It's got matches in it, and chocolate, and four dry coats rolled up as tight as sausages.
@@ -19360,16 +19586,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             leave: ["Leave a coat under the top stone, and go round.", `It's your second-best one.
      When you come back that way, the wire's gone. So has the coat. Somebody has crossed out TRAITORS. They haven't thought of what to put instead.`, { set: "sn-knot", like: ["moru", 2] }]
           });
-          if (!f37($, "sn-knot")) await battle($, [["raider", 15, 7, "Landfall Scout 1"], ["raider", 10, 6, "Landfall Scout 2"], ["trooper", 17, 10, "Landfall Rifle 1"], ["trooper", 9, 12, "Landfall Rifle 2"], ["burner", 16, 12, "Landfall Welder"]], { fall: { set: "sn-coats", text: `You wake up under a pile of coats. "You'll live," says somebody. "We didn't think that you'd be so old."
+          if (!f38($, "sn-knot")) await battle($, [["raider", 15, 7, "Landfall Scout 1"], ["raider", 10, 6, "Landfall Scout 2"], ["trooper", 17, 10, "Landfall Rifle 1"], ["trooper", 9, 12, "Landfall Rifle 2"], ["burner", 16, 12, "Landfall Welder"]], { fall: { set: "sn-coats", text: `You wake up under a pile of coats. "You'll live," says somebody. "We didn't think that you'd be so old."
    They've gone, by the time you've dug your way out. They didn't take the coats. You wear one of them home, and it's a good one, which makes it worse.` }, scale: 0.7, goal: { type: "stop", text: "That one’s seen you, and he’s off to tell somebody. Stop him." } }, `You wake up under a pile of coats. "You'll live," says somebody. "We didn't think you'd be so old."`);
           $.stand("landfall", 1);
         }
       }]);
-      B.side("send3", "The Lieutenant Regrets", ($) => f37($, "br-land") && (warm($, "protectorate") || cold($, "protectorate")), [{
+      B.side("send3", "The Lieutenant Regrets", ($) => f38($, "br-land") && (warm($, "protectorate") || cold($, "protectorate")), [{
         f: "sn-3",
         at: ["stair", 9, 12, ($) => warm($, "protectorate") ? "An officer, looking for somebody to salute" : "An officer, standing in everybody's way"],
         who: [["warrant", 8, 12, 1.4]],
-        text: ($) => f37($, "sn-pass") ? "You've got a letter of safe conduct. It's signed by a commander, and it's got tea on it." : "The patrol was told to shut the stair until you gave yourself up. Lieutenant Sharma seems to have dropped her radio in the sea.",
+        text: ($) => f38($, "sn-pass") ? "You've got a letter of safe conduct. It's signed by a commander, and it's got tea on it." : "The patrol was told to shut the stair until you gave yourself up. Lieutenant Sharma seems to have dropped her radio in the sea.",
         run: async ($) => {
           if (warm($, "protectorate")) {
             await tell($, `warrant: Captain! Lieutenant Sharma, sir, off the cutter. I'm to give you this, and I'm to say that Commander Vane says it isn't much.
@@ -19393,15 +19619,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      neve: I'd take it as one.
      The officer sighs. She does seem genuinely sorry about it.`, { like: ["neve", 1] }]
           });
-          if (!f37($, "sn-sea")) await battle($, [["trooper", 14, 6, "Marine 1"], ["trooper", 11, 5, "Marine 2"], ["enforcer", 13, 4, "Marine Sergeant"], ["spotter", 15, 3, "Marine Lookout"], ["mender", 12, 3, "Marine Medic"]], { scale: 0.68, goal: { type: "leader", who_: "Marine Sergeant", text: "Put the sergeant down, and they’ll have to think for themselves." } }, `You wake up on the jetty, with your boots off. "I'll put that you got away," says the lieutenant. "You're bleeding on my boots."`);
+          if (!f38($, "sn-sea")) await battle($, [["trooper", 14, 6, "Marine 1"], ["trooper", 11, 5, "Marine 2"], ["enforcer", 13, 4, "Marine Sergeant"], ["spotter", 15, 3, "Marine Lookout"], ["mender", 12, 3, "Marine Medic"]], { scale: 0.68, goal: { type: "leader", who_: "Marine Sergeant", text: "Put the sergeant down, and they’ll have to think for themselves." } }, `You wake up on the jetty, with your boots off. "I'll put that you got away," says the lieutenant. "You're bleeding on my boots."`);
           $.stand("protectorate", 1);
         }
       }]);
-      B.side("send4", "Something for the Garden", ($) => f37($, "br-door") && (warm($, "meliora") || cold($, "meliora")), [{
+      B.side("send4", "Something for the Garden", ($) => f38($, "br-door") && (warm($, "meliora") || cold($, "meliora")), [{
         f: "sn-4",
         at: ["orchard", 14, 3, ($) => warm($, "meliora") ? "A tall woman, with a flowerpot" : "A tall woman, with an invoice"],
         who: [["solheim", 15, 3, -1.5]],
-        text: ($) => f37($, "sn-pot") ? "Director Solheim has given the monks a tree. It's the first thing she's ever given away. She's written to ask how it is." : "Director Solheim came to charge you for the rain. The sum came out the other way: Meliora owed them. She sent the bill as it was.",
+        text: ($) => f38($, "sn-pot") ? "Director Solheim has given the monks a tree. It's the first thing she's ever given away. She's written to ask how it is." : "Director Solheim came to charge you for the rain. The sum came out the other way: Meliora owed them. She sent the bill as it was.",
         run: async ($) => {
           if (warm($, "meliora")) {
             await tell($, `solheim: I had to sign for it. I'd never seen the form. There isn't a box for why.
@@ -19528,7 +19754,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   async function remember($, n = 2) {
     const seen4 = $.S.rem ||= [];
-    const l = REM.filter(([k, t]) => f38($, k) && !seen4.includes(k) && ((t.match(/^(\w+)!:/) || [])[1] ? aboard($, t.match(/^(\w+)!:/)[1]) : true) && !(t.startsWith("frankie") && !f38($, "a3-room")));
+    const l = REM.filter(([k, t]) => f39($, k) && !seen4.includes(k) && ((t.match(/^(\w+)!:/) || [])[1] ? aboard($, t.match(/^(\w+)!:/)[1]) : true) && !(t.startsWith("frankie") && !f39($, "a3-room")));
     if (!l.length) return;
     const pick3 = [], who = /* @__PURE__ */ new Set();
     for (const r of l.sort((a, b) => (a[0].length * 7 + $.S.level) % 11 - (b[0].length * 7 + $.S.level) % 11)) {
@@ -19541,7 +19767,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     for (const [k] of pick3) seen4.push(k);
     await tell($, ...pick3.map((r) => r[1]));
   }
-  var f38, any13, find2, at6, say6, WHO3, berth2, full, TIN, tins;
+  var f39, any13, find3, at7, say6, WHO3, berth2, full, TIN, tins;
   var init_loose = __esm({
     "rules/loose.js"() {
       init_kit();
@@ -19558,11 +19784,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_ring3();
       init_ring4();
       init_echoes();
-      f38 = ($, ...x) => $.has(...x);
+      f39 = ($, ...x) => $.has(...x);
       any13 = ($, ...x) => $.any(...x);
-      find2 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
-      at6 = (w2, k, o) => {
-        const c = find2(w2, k);
+      find3 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+      at7 = (w2, k, o) => {
+        const c = find3(w2, k);
         if (!c) throw new Error("No chapter " + k);
         const run2 = c.run;
         c.run = async ($) => {
@@ -19577,12 +19803,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       };
       B.cast({ masky: ["Private Ysolde, without her mask", "masked"], hanab: ["Noor, eight months gone", "hanab"], aksel: ["Einar, seventeen", "jonas"] });
       WHO3 = { su: "Ysolde", ha: "Noor", ak: "Einar" };
-      berth2 = ($) => ["su", "ha", "ak"].find((k) => f38($, "bt-" + k));
+      berth2 = ($) => ["su", "ha", "ak"].find((k) => f39($, "bt-" + k));
       full = ($, k) => {
         const b = berth2($);
         return b && b !== k ? b : null;
       };
-      at6(T4, "tn-done", { first: askTn });
+      at7(T4, "tn-done", { first: askTn });
       B.story.unshift({ f: "br-taken", id: "taken", at: ["ship", 14, 8, "A light on, in the galley"], who: [["twin", 15, 7, -1.2], ["maska", 17, 8, -1.4], ["maskb", 12, 6, 1]], goal: "It's the middle of the night, and there's a light on in the galley. You turned it off.", run: async ($) => {
         await tell($, `She's sitting at the end of the long table, with her gloves folded beside her. She's made herself a cup of tea. She didn't have to look for the cups.
    twin: Please don't shout. They're young, and it's late, and they've all got their fingers on something.
@@ -19599,7 +19825,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    ledger!: It cannot be read. It wants a key.
    twin: Yes. So I see. And you're on your way to get one. I'd never have known where. Thank you. That's the whole of my winter saved.
      you: You could have asked.`,
-          f38($, "bt-su") && `The boy with the camera has seen who's standing in your corridor, in a blanket.
+          f39($, "bt-su") && `The boy with the camera has seen who's standing in your corridor, in a blanket.
    masky: Hello, Edvard.
    He takes his finger off it. So does the one next to him.
    twin: Private. I wrote to your mother.
@@ -19694,19 +19920,19 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.like("juno", 1);
         if ($.rest) $.rest(true);
       } });
-      at6(B, "br-land", { first: ($) => say6(
+      at7(B, "br-land", { first: ($) => say6(
         $,
-        f38($, "tk-day") ? `There's no sign of her. She said a day, and it's been a day and a half.` : `ledger: There is a ship behind the second moon, with its lamps off. It has been there since we came out of the lane. She is letting us find it for her.`,
-        f38($, "bt-ha") && `Noor goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
+        f39($, "tk-day") ? `There's no sign of her. She said a day, and it's been a day and a half.` : `ledger: There is a ship behind the second moon, with its lamps off. It has been there since we came out of the lane. She is letting us find it for her.`,
+        f39($, "bt-ha") && `Noor goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
    It's a girl. You can hear how furious she is from the boat.`,
-        f38($, "bt-su") && `Ysolde stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
-        f38($, "bt-ak") && `Einar gets off with a bucket. By the time you've tied up, he's found somebody to give it to, and is scrubbing a step.`
+        f39($, "bt-su") && `Ysolde stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
+        f39($, "bt-ak") && `Einar gets off with a bucket. By the time you've tied up, he's found somebody to give it to, and is scrubbing a step.`
       ) });
-      at6(B, "br-gray0", { first: ($) => say6($, `fintan: You're the h-hands.
+      at7(B, "br-gray0", { first: ($) => say6($, `fintan: You're the h-hands.
    He takes hold of them, and turns them over, and has a look at them, as if you'd brought him something.
-   ${f38($, "tk-hand") ? `fintan: How's his grip? The l-last two? …Yes. That's where I'd have lost it, too. Don't you dare. You kept the rest.` : `fintan: Twelve stitches. On a kitchen t-table. I'd have had you, you know. In the tent. I could have *done* with you.`}`) });
-      at6(B, "br-last", { last: ($) => say6($, berth2($) && `There's a note on the bed, under the pillow. The blanket's been folded so that you can see it.
-   ${f38($, "bt-su") ? `*I never slept in it, really. I only lay there. Thank you for the lamp. S.*` : f38($, "bt-ha") ? `*Her name's Bell. We thought you'd like that. The bed's a good one. It wants a softer pillow. N.*` : `*I scrubbed behind the stove. You don't want to know. A.*`}`) });
+   ${f39($, "tk-hand") ? `fintan: How's his grip? The l-last two? …Yes. That's where I'd have lost it, too. Don't you dare. You kept the rest.` : `fintan: Twelve stitches. On a kitchen t-table. I'd have had you, you know. In the tent. I could have *done* with you.`}`) });
+      at7(B, "br-last", { last: ($) => say6($, berth2($) && `There's a note on the bed, under the pillow. The blanket's been folded so that you can see it.
+   ${f39($, "bt-su") ? `*I never slept in it, really. I only lay there. Thank you for the lamp. S.*` : f39($, "bt-ha") ? `*Her name's Bell. We thought you'd like that. The bed's a good one. It wants a softer pillow. N.*` : `*I scrubbed behind the stove. You don't want to know. A.*`}`) });
       after5(S3, "a3-powers", { f: "a3-bench", id: "lunch", at: ["long", 18, 11, "A bench, and a man eating a sandwich"], who: [["slade", 18, 12, 3.1]], goal: "There's an hour until anybody can see you. Have a sit down, on the Parade.", run: async ($) => {
         await tell($, `He has a gray suit, and a tidy beard, and half an egg sandwich in greaseproof paper. He moves along without being asked.
    slade: I come out for eleven minutes. It's all there is, between the two o'clock and the quarter past.
@@ -19732,8 +19958,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           aboard($, "neve") && `neve!: What's section twelve?`
         );
       } });
-      at6(S3, "a3-crack", { first: ($) => say6($, `You've seen him before. He had egg on his cuff.`) });
-      at6(B, "br-scrub", { last: ($) => say6($, `juno!: Hang on. Turn that one over.
+      at7(S3, "a3-crack", { first: ($) => say6($, `You've seen him before. He had egg on his cuff.`) });
+      at7(B, "br-scrub", { last: ($) => say6($, `juno!: Hang on. Turn that one over.
    There's a packer's stamp on the bottom of the box, under the ribbon. INARI. AIR WORKS STORES. It has a neat initial next to it.
    juno!: That's *home*. That's our stores. Who's got the key to our stores?`) });
       S3.cast({ crane3: ["Mr. Crane, of Pureair", "crane"], buyer: ["A man with a baby on his arm", "buyer4"], sandm: ["A woman from the queue", "x-sandm"] });
@@ -19765,7 +19991,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      sandm: My mother's on her third.
      Nobody throws anything. They go in, one at a time, orderly, and each of them takes a box out of the window, and empties it on the floor in front of him. By the end he's in it up to the knees.
      crane3: You'll want sweeping up. I know a man.`, { set: "sa-open", lean: "p2", like: ["neve", 3] }],
-            work: [`"You're going to fill every one of these. Properly. With your own hands."`, "", { skill: "intimidation", dc: 20, lever: ["sa-why", "br-coal"], win: `There's charcoal, down on Arrivals. Anselm's got a sack of it. There's a stool.
+            work: [`"You're going to fill every one of these. Properly. With your own hands."`, "", { skill: "intimidation", dc: 20, lever: ["sa-why", "br-coal"], win: $.has("an-gone") ? `There's charcoal, down on Arrivals. Brother Anselm had a sack of it put by. There's a stool.
+      He does nine that first day. They're perfect. That's what makes it so hard to look at. He could always have done it.
+      crane3: And who's paying for this?
+      moru!: Nobody. It is terrible business. You are sitting up straight.` : `There's charcoal, down on Arrivals. Anselm's got a sack of it. There's a stool.
       He does nine that first day. They're perfect. That's what makes it so hard to look at. He could always have done it.
       crane3: And who's paying for this?
       anselm: Nobody. It is terrible business. Sit up straight.`, lose: `crane3: Or what? You'll go. You always do. That's the lovely thing about ships.
@@ -19787,7 +20016,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
         } }
       ]);
-      at6(C, "ci-dunes", { first: ($) => say6($, f38($, "sa-work") && `tomas!: Mother Ita's written. She's got a new man on the filters. He's done nine hundred. She says he still sends her an invoice, every Friday, and she's papering the pantry with them.`) });
+      at7(C, "ci-dunes", { first: ($) => say6($, f39($, "sa-work") && `tomas!: Mother Ita's written. She's got a new man on the filters. He's done nine hundred. She says he still sends her an invoice, every Friday, and she's papering the pantry with them.`) });
       S3.cast({ lisle3: ["Mr. Lisle, on a bench", "lisle"], yusuf3: ["Yusuf, from the liner", "yusuf"] });
       S3.side("lisle", "Are You Sure?", ["a3-mile", "bdg-done"], [
         { f: "lq-1", at: ["arrivals", 13, 10, "A young man in handcuffs, holding his own chain"], who: [["lisle3", 13, 11, 3.1]], text: "Lieutenant Lisle, who tried to take the Perpetua into the lane, is on a bench in Arrivals. Halloran brought him in, and then nobody knew who to give him to.", run: async ($) => {
@@ -19798,7 +20027,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    lisle3: Captain Halloran signed me in. There's a form. There isn't a desk for it to go to. I've been here for ten days. They've been awfully good about the soup.
    juno!: You put a gun in an old man's neck.
    lisle3: Yes. I did.`,
-            f38($, "dl-late") ? `lisle3: And there was Mr. Abelard. I expect that you know about Mr. Abelard.
+            f39($, "dl-late") ? `lisle3: And there was Mr. Abelard. I expect that you know about Mr. Abelard.
    lisle3: I asked him if he was sure. I've always asked. I thought that was what made it all right.` : `lisle3: And there was a Mr. Marsh. I never found him. I've thought a good deal about what I'd have done if I had. I'd have asked if he was sure.`
           );
           await choose($, "He isn't asking you for anything. He seems to think that you've come about the bench.", {
@@ -19812,17 +20041,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      He's agreeing with you. That's the worst thing about him.`, { set: "lq-cold", like: ["juno", 2] }]
           });
         } },
-        { f: "lq-2", wait: ($) => f38($, "a3-crack"), at: ["arrivals", 14, 10, "Yusuf, with his cap in his hands"], who: [["yusuf3", 15, 11, -2.4], ["lisle3", 13, 11, 1.4]], text: "Lisle's still on his bench. Yusuf, from the Perpetua, has come a long way to look at him.", run: async ($) => {
-          const late5 = f38($, "dl-late");
+        { f: "lq-2", wait: ($) => f39($, "a3-crack"), at: ["arrivals", 14, 10, "Yusuf, with his cap in his hands"], who: [["yusuf3", 15, 11, -2.4], ["lisle3", 13, 11, 1.4]], text: "Lisle's still on his bench. Yusuf, from the Perpetua, has come a long way to look at him.", run: async ($) => {
+          const late6 = f39($, "dl-late");
           await tell(
             $,
-            late5 ? `yusuf3: He taught the piano. Did anyone tell you that? He was going home. He'd got a pupil who was up to the Schubert.
+            late6 ? `yusuf3: He taught the piano. Did anyone tell you that? He was going home. He'd got a pupil who was up to the Schubert.
    yusuf3: I've come to see the man who didn't need to keep him. I thought I'd know what to do when I got here.` : `yusuf3: He was looking for a piano teacher who'd have said that he was somebody else. Mr. Abelard would have, too. He told me so. He'd got it all planned.
    yusuf3: He's at home. He's teaching a boy the Schubert. I only came to see what I'd been so frightened of.`,
             `There's nobody watching the door. There hasn't been for days. Lisle could have walked out of it at any time.`
           );
           await choose($, "Yusuf's looking at you. So's Lisle.", {
-            hear: ['"Tell him about it. All of it. And he can listen."', `It takes the whole of an afternoon. ${late5 ? "There's a lot to tell about a piano teacher." : "He tells him about eleven people behind the trunks, and what each of them does before breakfast."}
+            hear: ['"Tell him about it. All of it. And he can listen."', `It takes the whole of an afternoon. ${late6 ? "There's a lot to tell about a piano teacher." : "He tells him about eleven people behind the trunks, and what each of them does before breakfast."}
      Lisle doesn't say that he's sorry until the end. He asks if he may, first.
      yusuf3: No. Not yet. I'm coming back tomorrow. I haven't done the summers.`, { set: "lq-hear", lean: "h2", like: ["tomas", 2] }],
             court: [`"Una's setting up a court. He'll be the first one in it. It ought to be done properly."`, `una: I haven't any robes. I have a cardigan.
@@ -19833,24 +20062,24 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           });
         } }
       ]);
-      at6(T4, "tn-una", { first: quarrel });
-      at6(B, "br-lift", { first: quarrel });
-      at6(S3, "a3-lanes", { first: quarrel });
-      at6(S3, "a3-lobby", { first: quarrel });
-      at6(C, "ci-win2", { first: quarrel });
-      at6(B, "br-mother", { first: ($) => remember($, 1) });
-      at6(B, "br-night", { first: ($) => remember($, 2) });
-      at6(B, "br-done", { first: ($) => remember($, 3) });
-      at6(S3, "a3-land", { first: ($) => remember($, 2) });
-      at6(S3, "a3-lanes", { last: ($) => remember($, 2) });
-      at6(C, "ci-win2", { last: ($) => remember($, 3) });
-      at6(C, "ci-river", { first: ($) => remember($, 2) });
-      at6(S3, "a3-eve", { first: ($) => remember($, 1) });
-      at6(S3, "a3-done", { first: ($) => remember($, 2) });
-      at6(S3, "a3-eve", { last: ($) => say6($, f38($, "tk-hand") ? `Tomas drops his fork. He looks at it, and at his hand, and picks it up with the other one. Neve starts to talk, loudly, about cheese.` : f38($, "br-knife") && `Tomas is showing Maren Achterberg his scar. He's got as far as the kettle.`) });
-      at6(C, "ci-last", { last: ($) => say6($, f38($, "tk-hand") && `tomas!: I felt that. The last two. When she started up. I *felt* that.
+      at7(T4, "tn-una", { first: quarrel });
+      at7(B, "br-lift", { first: quarrel });
+      at7(S3, "a3-lanes", { first: quarrel });
+      at7(S3, "a3-lobby", { first: quarrel });
+      at7(C, "ci-win2", { first: quarrel });
+      at7(B, "br-mother", { first: ($) => remember($, 1) });
+      at7(B, "br-night", { first: ($) => remember($, 2) });
+      at7(B, "br-done", { first: ($) => remember($, 3) });
+      at7(S3, "a3-land", { first: ($) => remember($, 2) });
+      at7(S3, "a3-lanes", { last: ($) => remember($, 2) });
+      at7(C, "ci-win2", { last: ($) => remember($, 3) });
+      at7(C, "ci-river", { first: ($) => remember($, 2) });
+      at7(S3, "a3-eve", { first: ($) => remember($, 1) });
+      at7(S3, "a3-done", { first: ($) => remember($, 2) });
+      at7(S3, "a3-eve", { last: ($) => say6($, f39($, "tk-hand") ? `Tomas drops his fork. He looks at it, and at his hand, and picks it up with the other one. Neve starts to talk, loudly, about cheese.` : f39($, "br-knife") && `Tomas is showing Maren Achterberg his scar. He's got as far as the kettle.`) });
+      at7(C, "ci-last", { last: ($) => say6($, f39($, "tk-hand") && `tomas!: I felt that. The last two. When she started up. I *felt* that.
    He holds his left hand up, in the noise, and looks at it, and closes it, and opens it.`) });
-      at6(T4, "tn-call", { first: async ($) => {
+      at7(T4, "tn-call", { first: async ($) => {
         if ($.S.place !== "ship") return;
         const [x, y] = [$.S.x, $.S.y];
         await $.ui.fx?.("fade");
@@ -19870,8 +20099,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         await $.ui.fx?.("fade");
         await $.move("ship", x, y);
       } });
-      at6(T4, "mi-c", { first: ($) => say6($, any13($, "ice-pull", "ice-hold", "ice-go") && `It's Thursday. You've got a rope in your hand.`) });
-      at6(T4, "hu-crew", { last: async ($) => {
+      at7(T4, "mi-c", { first: ($) => say6($, any13($, "ice-pull", "ice-hold", "ice-go") && `It's Thursday. You've got a rope in your hand.`) });
+      at7(T4, "hu-crew", { last: async ($) => {
         await choose($, "Seven people, and an eighth plate.", {
           sit: ["Sit down at the eighth place, while he says it.", `It's a tin plate, with a fork. You're the one that they were waiting for. You're four years late.
      Cass gets to the end. He looks at you, and he goes on for another line, that isn't in the book.`, { set: "hu-sat", lean: "h1", like: ["cass", 2] }],
@@ -19880,7 +20109,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           plate: ["Take the eighth plate with you.", `You wash it, that night, in Skerry. Solveig puts it on the shelf with the others. She doesn't ask. She puts it at the front.`, { set: "hu-plate", lean: "m1", like: ["moru", 1] }]
         });
       } });
-      at6(S3, "a3-coup", { last: async ($) => {
+      at7(S3, "a3-coup", { last: async ($) => {
         await choose($, "It's quiet, in the Lane Hall. Slade's notebook has fallen open on the floor.", {
           read: ["Read it.", `It's the sum. He's done it again, on the last page, this morning. He'd got a different answer.
      It's out by one. He's gone over it so many times that the pencil's gone through the paper. In the margin, he's written: *who is the one?*
@@ -19891,7 +20120,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      maren: I shan't file it. I'll put it with the cups.`, { set: "sl-shut", lean: "d1", like: ["ledger", 1] }]
         });
       } });
-      at6(C, "ci-down", { first: async ($) => {
+      at7(C, "ci-down", { first: async ($) => {
         await tell($, `Day four, in the lane. There's nothing in the windows, and there's nothing to steer.`);
         await choose($, "It's the middle of the night. There's one other person awake.", {
           juno: ["It's Juno. She's sharpening something that's already sharp.", `juno!: What if they shoot at us?
@@ -19916,8 +20145,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    He counts it twice, not to check it, only because he's enjoying it.`]
       ];
       S3.talk("long", "magnus", 8, 11, 1.6, "Magnus, with a tin", "a3-mile", async ($) => {
-        const left3 = TIN.filter((q14) => !f38($, "tin-" + q14[0]));
-        if (!f38($, "tin-met")) {
+        const left3 = TIN.filter((q14) => !f39($, "tin-" + q14[0]));
+        if (!f39($, "tin-met")) {
           $.set("tin-met");
           await tell($, `He has a trestle table, and a cash box, and a list. He's wearing the scarf that says THINGS COST WHAT THEY COST.
    magnus: There are ships in that dock that'd go to Earth tomorrow, if they'd got one more thing each. I've been round, and I've asked them all what the thing is.
@@ -19935,8 +20164,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.like?.("cass", 1);
         await tell($, q13[3]);
       });
-      tins = ($) => TIN.filter((q13) => f38($, "tin-" + q13[0])).length;
-      at6(C, "ci-dunes", { first: ($) => tins($) ? tell($, tins($) === 4 ? `There are four ships over the lake that weren't coming. One of them's got a name now. It's painted on the side, a bit crooked. It says THE BUTTON.` : f38($, "tin-coupling") ? `There's a ship over the lake that spent thirteen years on blocks. Somebody's painted a name on her. It says THE BUTTON.` : `There's a ship going over, low down, with all her lights on. She'd wanted one more thing. You'd paid for it.`) : null });
+      tins = ($) => TIN.filter((q13) => f39($, "tin-" + q13[0])).length;
+      at7(C, "ci-dunes", { first: ($) => tins($) ? tell($, tins($) === 4 ? `There are four ships over the lake that weren't coming. One of them's got a name now. It's painted on the side, a bit crooked. It says THE BUTTON.` : f39($, "tin-coupling") ? `There's a ship over the lake that spent thirteen years on blocks. Somebody's painted a name on her. It says THE BUTTON.` : `There's a ship going over, low down, with all her lights on. She'd wanted one more thing. You'd paid for it.`) : null });
     }
   });
 
@@ -20005,10 +20234,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.goal("Odile won’t let you into the casino dressed like that. See the bootmaker, on the Promenade.");
   }
   async function odile($) {
-    if (f39($, "gl-done") && !f39($, "pp-gala")) return gala($);
-    if (f39($, "ar-done") && !f39($, "din-done")) return invite2($);
-    if (f39($, "pp-told")) return $.say([["odile", $.next("od9", f39($, "pp-tell") ? ["I have taken up forty-one napkins of tears. The laundry is delighted. Nobody has sent them anything real in years.", "Rule three has been withdrawn. I crossed it out myself. I pressed quite hard."] : ["Everyone had a lovely evening. I made sure of it. I’m going to go and stand in a cupboard now, for about a minute."])]]);
-    const a = await $.ask("She’s straightening a flower that was already straight.", [{ id: "ilya", text: "I’m looking for a man called Ilya Marsh.", if: !f39($, "od-ilya") }, { id: "own", text: "Who owns the ship?", if: !f39($, "od-own") }, { id: "light", text: "The lights went out in the casino.", if: f39($, "pp-flicker") && !f39($, "od-light") }, { id: "staff", text: "What’s behind the staff door?", if: !f39($, "pp-below") && !f39($, "od-staff") }, { id: "you", text: "How long have you been aboard?", if: !f39($, "od-you") }, { id: "bye", text: "Thank you, Odile." }]);
+    if (f40($, "gl-done") && !f40($, "pp-gala")) return gala($);
+    if (f40($, "ar-done") && !f40($, "din-done")) return invite2($);
+    if (f40($, "pp-told")) return $.say([["odile", $.next("od9", f40($, "pp-tell") ? ["I have taken up forty-one napkins of tears. The laundry is delighted. Nobody has sent them anything real in years.", "Rule three has been withdrawn. I crossed it out myself. I pressed quite hard."] : ["Everyone had a lovely evening. I made sure of it. I’m going to go and stand in a cupboard now, for about a minute."])]]);
+    const a = await $.ask("She’s straightening a flower that was already straight.", [{ id: "ilya", text: "I’m looking for a man called Ilya Marsh.", if: !f40($, "od-ilya") }, { id: "own", text: "Who owns the ship?", if: !f40($, "od-own") }, { id: "light", text: "The lights went out in the casino.", if: f40($, "pp-flicker") && !f40($, "od-light") }, { id: "staff", text: "What’s behind the staff door?", if: !f40($, "pp-below") && !f40($, "od-staff") }, { id: "you", text: "How long have you been aboard?", if: !f40($, "od-you") }, { id: "bye", text: "Thank you, Odile." }]);
     if (a.id === "ilya") {
       $.set("od-ilya");
       await $.say([["odile", "We have no guest of that name."], ["", "It’s so smooth that you can see the place where it’s been sanded."], ["odile", "You might ask who is not on my list. That’s a different question. I’m not permitted to answer that one either."]]);
@@ -20031,7 +20260,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   }
   async function caldis($) {
-    if (f39($, "pp-caldis-met")) return $.say([["caldis", $.next("cal1", ["I am eleven thousand down. It’s going very well.", "If you stand there you’ll bring me luck, and then I shall have to explain myself to the management."])]]);
+    if (f40($, "pp-caldis-met")) return $.say([["caldis", $.next("cal1", ["I am eleven thousand down. It’s going very well.", "If you stand there you’ll bring me luck, and then I shall have to explain myself to the management."])]]);
     $.set("pp-caldis-met");
     await $.say([["", "He’s taller than anybody else at the table. His armor was made for a parade, and has been mended with a cooking pot. He pushes a stack of chips across the felt."], ["rafael", "Dealer has eighteen."], ["caldis", "And I have disgraced my ancestors again. Magnificent. Deal."], ["", "People clap. He’s good at it. He loses the way other people sing."], ["caldis", "Caldis Vo Annath. The last prince of a house that has ruled nothing whatever for nine hundred years. You’re blocking my view of ruin, Captain. Sit."]]);
     const a = await $.ask("He has kind eyes, and he’s hoping you won’t notice.", [{ id: "throw", text: "You’re losing on purpose.", skill: "insight", dc: 13 }, { id: "why", text: "Doesn’t it bother you?" }, { id: "prince", text: "A prince of what, exactly?" }]);
@@ -20044,18 +20273,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await flicker($);
   }
   async function varma($) {
-    if (!f39($, "pp-varma-met")) {
+    if (!f40($, "pp-varma-met")) {
       $.set("pp-varma-met");
       await $.say([["", "A small room, and a green dress. She’s playing patience with a deck so old that the queens have lost their faces."], ["varma", "You have a letter that isn’t addressed to you. You’re looking for the next one."], ["varma", "Don’t be flattered. I read everything that comes aboard. I built the pipes it comes through."], ["you", "Do you have it?"], ["varma", "Earth wrote to my family, Captain, because my family built two ships in every three that you’ve ever seen. It was addressed to me. So it’s mine, and I’ve put it away."]]);
-      const a = await $.ask("She turns over a card, and is mildly disappointed by it.", [{ id: "say", text: "What does it say?" }, { id: "read", text: "The one we have says to read it aloud. To everyone.", if: !f39($, "letter-keep") }, { id: "price", text: "What would you take for it?" }]);
+      const a = await $.ask("She turns over a card, and is mildly disappointed by it.", [{ id: "say", text: "What does it say?" }, { id: "read", text: "The one we have says to read it aloud. To everyone.", if: !f40($, "letter-keep") }, { id: "price", text: "What would you take for it?" }]);
       await $.say(a.id === "say" ? [["varma", "That I have less time than I’d thought. Yours will have said the same. They always do."]] : a.id === "read" ? [["varma", "Yes. I expect whoever wrote that has never had four thousand guests."]] : [["varma", "Oh, my dear. I haven’t wanted anything I could be paid in since I was forty."], ["varma", "But I do play, one night a week. This is the night."]]);
       await $.say([["varma", "The high table. One hand. If you’ve anything I’d be sorry to see you lose, bring it to me."]]);
-    } else if (f39($, "pp-ilya")) return highTable($);
+    } else if (f40($, "pp-ilya")) return highTable($);
     else await $.say([["varma", $.next("var1", ["I don’t play with people who don’t know what they want. Come back when you do.", "You’re still here. How restful it must be, not to know anything."])]]);
     await flicker($);
   }
   async function flicker($) {
-    if (f39($, "pp-flicker") || !f39($, "pp-caldis-met", "pp-varma-met")) return;
+    if (f40($, "pp-flicker") || !f40($, "pp-caldis-met", "pp-varma-met")) return;
     $.set("pp-flicker");
     await $.ui.fx?.("stumble");
     await $.say([["", "Everything stops. The lamps, the wheel, the little orchestra. For the length of a breath the whole floor leans, and four hundred glasses slide an inch to the left."], ["", "Then the lights come up again, warmer than before, and somewhere a waltz begins."], ["chime", "A small adjustment, dear guests. Do play on."], ["tomas", "Third one since we came aboard. That isn’t the lights. That’s the main drive losing step, and somebody catching it by hand."], ["tomas", "There’s a person down there, Captain, who’s just saved everyone in this room, and is going to be shouted at for it."], ["you", "Then let’s get to them first."]]);
@@ -20063,8 +20292,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("pp-want-below");
   }
   async function service($) {
-    if (f39($, "pp-below")) return go3($, "crew");
-    if (!f39($, "pp-want-below")) return $.say([["", "STAFF. It has a small brass plate that says, “Thank you.”"]]);
+    if (f40($, "pp-below")) return go3($, "crew");
+    if (!f40($, "pp-want-below")) return $.say([["", "STAFF. It has a small brass plate that says, “Thank you.”"]]);
     await $.say([["", "There’s a slot for a card, and a smell of soap."]]);
     const a = await $.ask("A steward goes past with a tray, and doesn’t see you, politely.", [{ id: "lift", text: "Lift his pass as he goes by.", skill: "sleight", dc: 14 }, { id: "pick", text: "Pick the lock, when nobody’s looking.", skill: "sleight", dc: 14, creep: "staff" }, { id: "fix", text: "Persuade the lock.", skill: "systems", dc: 14, hack: 3 }, { id: "ask", text: "Knock. Ask to be let in.", skill: "persuasion", dc: 12, lever: ["luca-friend", "mina-friend"] }, { id: "no", text: "Not now." }]);
     if (a.id === "no") return;
@@ -20076,7 +20305,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.goal("Find out what’s wrong with the drive. Somebody has been hurt: try the infirmary.");
   }
   async function tamsin($) {
-    if (!f39($, "tam-met")) {
+    if (!f40($, "tam-met")) {
       $.set("tam-met");
       await $.say([["", "A young woman in an engineer’s jacket, in front of a plate of stew that has gone cold."], ["tamsin", "You can sit. Nobody else will. I’m bad luck."], ["tamsin", "Tamsin Reed. Second engineer. Three accidents in nine weeks, and I was on shift for every one. The Chief lost… He’s in the infirmary. They think I’m careless. *I* think I’m careless. I’ve started counting my own fingers."]]);
       const a = await $.ask("She hasn’t slept. She’s got oil in her eyebrows.", [{ id: "believe", text: "Three in nine weeks isn’t careless. It’s a pattern." }, { id: "tomas", text: "Tomas. Talk to her.", if: $.S.crew.includes("tomas") }, { id: "blunt", text: "Were you careless?" }]);
@@ -20087,7 +20316,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     } else await $.say([["tamsin", "The Chief’s in the infirmary, at the end. He won’t say it was me. That’s the worst part."]]);
   }
   async function grigor($) {
-    if (!f39($, "pp-chief")) {
+    if (!f40($, "pp-chief")) {
       $.set("pp-chief");
       await $.say([["", "A big gray man, burned down one side, propped up on hospital pillows with the ship’s laundry mark on them. He has one hand flat on the wall. He’s listening to the engine through it."], ["grigor", "She’s limping. You hear? Left leg. Three weeks ago she didn’t limp."], ["grigor", "Petrosyan. Forty-one years I keep ships walking. Somebody is breaking this one. Not badly. Like a man breaks his own chair."], ["you", "Why would anybody do that?"], ["grigor", "So it stops somewhere safe, and nobody has to be told why."], ["grigor", "Don’t tell the girl I said so. She’ll go and look, and then she’ll be hurt too. You go and look."]]);
       {
@@ -20098,7 +20327,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await limp($);
       await quarrel($);
       await $.ui.refresh?.();
-    } else await $.say([["grigor", f39($, "pp-bomb") ? $.next("gr9", ["She’s walking. You hear that? Both feet.", "I told the girl she can have my chair. She cried on it. Now it’s hers."]) : $.next("gr1", ["Put your hand on the wall. There. That’s not a machine. That’s four thousand people breathing in and out.", "When you find who’s doing it, ask them why before you hit them. Then hit them."])]]);
+    } else await $.say([["grigor", f40($, "pp-bomb") ? $.next("gr9", ["She’s walking. You hear that? Both feet.", "I told the girl she can have my chair. She cried on it. Now it’s hers."]) : $.next("gr1", ["Put your hand on the wall. There. That’s not a machine. That’s four thousand people breathing in and out.", "When you find who’s doing it, ask them why before you hit them. Then hit them."])]]);
   }
   async function governor($) {
     $.set("dr-gov");
@@ -20118,7 +20347,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await drones($);
   }
   async function drones($) {
-    if (!f39($, "dr-gov", "dr-cut", "dr-log")) return;
+    if (!f40($, "dr-gov", "dr-cut", "dr-log")) return;
     await $.say([["", "Overhead, one after another, a row of little green lamps goes amber."], ["tomas", "Those are hull menders. They patch leaks. Has somebody told them we’re a leak?"]]);
     const won = await $.fight([["drone", 8, 5, "Hull Mender 1"], ["drone", 14, 6, "Hull Mender 2"], ["drone", 20, 5, "Hull Mender 3"], ["walker", 23, 7, "Mender Mother"], ["drone", 10, 8, "Hull Mender 4"], ["drone", 18, 8, "Hull Mender 5"]], { way: [{ q: "They come along the ceiling with their little sealing guns out. They’re sorry about it.", text: "“We’re not a leak. Tomas, whistle like a valve that’s shut.”", skill: "engineering", dc: 18, win: "tomas!: I’ve waited forty years for somebody to ask me that.\nHe does it with two fingers. It’s one long flat note, exactly like nothing being wrong.", lose: "It comes out as a leak." }, { text: "Lie down flat, and be a floor.", skill: "stealth", dc: 18, win: "They stop over you. Something small and cold goes along your back, and polishes it.\nThey go a pleased sort of green.", lose: "Neve sneezes." }], scale: 1.15, goal: { type: "touch", points: [[3, 2, "Pull the recall lever"], [24, 5, "Pull the recall lever"]], text: "Pull both recall levers, or break them all.", waves: [{ at: 2, foes: [["drone", 12, 4, "Hull Mender 6"], ["drone", 22, 8, "Hull Mender 7"]] }, { at: 3, foes: [["drone", 5, 7, "Hull Mender 8"], ["walker", 25, 9, "Mender Mother 2"]] }] } });
     $.set("pp-drive");
@@ -20129,7 +20358,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
   }
   async function tamsin2($) {
-    await $.say([["tamsin", f39($, "pp-bomb") ? $.next("tm9", ["I put your name in the manual. Next to his. In pencil, in case you’re shy.", "They’ve started sitting next to me. It’s loud. I love it."]) : $.next("tm1", ["I’ve got her walking on one leg. I can do that till Sunday. Don’t be longer than Sunday.", "He brought me ginger ones. That’s what I keep thinking about. The ginger ones are the good ones."])]]);
+    await $.say([["tamsin", f40($, "pp-bomb") ? $.next("tm9", ["I put your name in the manual. Next to his. In pencil, in case you’re shy.", "They’ve started sitting next to me. It’s loud. I love it."]) : $.next("tm1", ["I’ve got her walking on one leg. I can do that till Sunday. Don’t be longer than Sunday.", "He brought me ginger ones. That’s what I keep thinking about. The ginger ones are the good ones."])]]);
   }
   async function invite2($) {
     await $.say([["odile", "There you are. You’ve got soot on your ear. No, leave it, it’s the most interesting thing that’s happened to an ear aboard this ship since spring."], ["odile", "Madam Varma invites you to the Captain’s Table. On the Ninth Deck, tonight. Everybody will be there who owns anything."], ["odile", "You’ll remember rule three."], ["neve", "Nothing sad before dinner."], ["odile", "I will be standing behind you. If I touch my collar, you’ve said something. If I touch it three times, there’s a car waiting."]]);
@@ -20148,9 +20377,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if ($.S.slips >= 3) await dinnerEnd($, true);
   }
   function dinner($, p) {
-    const met2 = ["kiran", "varma", "pereira"].every((k) => f39($, "din-" + k));
+    const met2 = ["kiran", "varma", "pereira"].every((k) => f40($, "din-" + k));
     const g = (id, x, y, label, run2) => {
-      if (!f39($, "din-" + id)) p(id, x, y, label, run2);
+      if (!f40($, "din-" + id)) p(id, x, y, label, run2);
     };
     g("kiran", 3, 9, "Kiran Varma, not eating", dKiran);
     g("varma", 12, 8, "Madam Varma", dVarma2);
@@ -20224,8 +20453,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("din-knows");
   }
   async function dinnerEnd($, thrown) {
-    const n = ["din-knows", "din-twelve", "din-delay"].filter((k) => f39($, k)).length;
-    if (!thrown && !["kiran", "varma", "pereira"].every((k) => f39($, "din-" + k))) {
+    const n = ["din-knows", "din-twelve", "din-delay"].filter((k) => f40($, k)).length;
+    if (!thrown && !["kiran", "varma", "pereira"].every((k) => f40($, "din-" + k))) {
       const a = await $.ask("There are people here you haven’t spoken to.", [{ id: "stay", text: "Stay a little longer." }, { id: "leave", text: "Slip away." }]);
       if (a.id === "stay") return;
     }
@@ -20235,17 +20464,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.move("prom", 13, 10);
     await $.say([
       ...thrown ? [["odile", "You did very well. The last person who said “Pell” was taken off in a hat box."]] : $.S.slips ? [["odile", "I only touched it " + ($.S.slips === 1 ? "once" : "twice") + ". That’s better than the bishop."]] : [["odile", "I never touched my collar. I didn’t know what to do with my hands. Nobody’s ever… Did you enjoy it?"]],
-      ["tomas", f39($, "din-knows") ? "It’s the son. He doesn’t even want to. Did you see his hands?" : "It’s somebody at that table. They’ve got the tool, and they’ve got the nerve, and they’ve no appetite."],
-      ["tomas", n > 1 || f39($, "din-twelve") ? "And Suite Twelve’s got two men on the door. For a man who lives on toast. Captain, I… I only know one man who lives on toast." : "And there’s Suite Twelve. That comma. I’d know it anywhere."]
+      ["tomas", f40($, "din-knows") ? "It’s the son. He doesn’t even want to. Did you see his hands?" : "It’s somebody at that table. They’ve got the tool, and they’ve got the nerve, and they’ve no appetite."],
+      ["tomas", n > 1 || f40($, "din-twelve") ? "And Suite Twelve’s got two men on the door. For a man who lives on toast. Captain, I… I only know one man who lives on toast." : "And there’s Suite Twelve. That comma. I’d know it anywhere."]
     ]);
-    if (f39($, "din-grace")) $.perk("kits");
+    if (f40($, "din-grace")) $.perk("kits");
     $.goal("Go to Suite Twelve, on the Long Corridor.");
     await $.ui.refresh?.();
   }
   async function ilya($) {
-    if (!f39($, "din-done")) return $.say([["", "SUITE TWELVE. There’s a tray outside with a silver cover on it, and nobody has touched it. A polite man in gloves is standing beside the door, doing nothing at all, extremely well."], ["tomas", "Not yet. I need a minute. Is that all right? I need about a minute, and then a reason."]]);
-    if (!f39($, "pp-ilya")) await must($, "tomas", "Somebody’s coming down the corridor at a run, in a suit that’s too tight. “I couldn’t sit there,” says Tomas. “I did try.”");
-    if (f39($, "pp-ilya")) return $.say([["ilya", f39($, "pp-table") ? $.next("il9", ["He’s asleep. He fell asleep in the middle of a sentence about bearings. I haven’t moved my arm in two hours.", "I’ve written a thousand notices. I’d like to write one that’s kind. I’m on the ninth draft."]) : $.next("il1", ["Madam Varma. The high table. She’ll play for it, she can’t help herself. It’s the only honest thing she lets herself do.", "Eight days. I’ve counted it every way there is. It keeps being eight."])]]);
+    if (!f40($, "din-done")) return $.say([["", "SUITE TWELVE. There’s a tray outside with a silver cover on it, and nobody has touched it. A polite man in gloves is standing beside the door, doing nothing at all, extremely well."], ["tomas", "Not yet. I need a minute. Is that all right? I need about a minute, and then a reason."]]);
+    if (!f40($, "pp-ilya")) await must($, "tomas", "Somebody’s coming down the corridor at a run, in a suit that’s too tight. “I couldn’t sit there,” says Tomas. “I did try.”");
+    if (f40($, "pp-ilya")) return $.say([["ilya", f40($, "pp-table") ? $.next("il9", ["He’s asleep. He fell asleep in the middle of a sentence about bearings. I haven’t moved my arm in two hours.", "I’ve written a thousand notices. I’d like to write one that’s kind. I’m on the ninth draft."]) : $.next("il1", ["Madam Varma. The high table. She’ll play for it, she can’t help herself. It’s the only honest thing she lets herself do.", "Eight days. I’ve counted it every way there is. It keeps being eight."])]]);
     await $.say([["", "Behind him, the door is locked from the outside."]]);
     const a = await $.ask("There are two more of them at the end of the corridor.", [{ id: "tray", text: "Pick up the tray. “His dinner’s cold.”", skill: "deception", dc: 15, lever: ["od-ilya"] }, { id: "husband", text: "“That’s his husband. You’re going to let him in.”", skill: "persuasion", dc: 14, lever: ["din-twelve"] }, { id: "fight", text: "“Move.”" }]);
     if (a.id === "fight" || !a.ok) {
@@ -20273,22 +20502,22 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
   }
   async function highTable($) {
-    if (drilling($) && f39($, "pp-fork-hold")) return $.say([["varma", "Not now, Captain. There’s a drill. One stands by one’s boat, and one looks brave."], ["", "She hasn’t moved. She’s looking at you as if you were a card."]]);
-    if (!f39($, "gd-done")) return f39($, "seat-told") ? $.say([["varma", seats($) < 2 ? "Two voices, Captain. I can only hear " + (seats($) ? "one." : "your own.") : "I’m only an old woman at a card table, just now. Walk with me first. The garden, through the arch."]]) : noSeat($);
-    await $.say([["varma", "You’ve been to Suite Twelve. You have it all over your face. Sit."], ...f39($, "pp-fork-hold") ? [["varma", "And you’ve been in my hold, moving my luggage about. I’ve had a whole day to think about that. I think that I’m rather cross."]] : [], ["varma", "One hand. This, on its ribbon, against… What have you got?"]]);
-    const a = await $.ask("Caldis has drifted in from the main room, with a glass. He’s pretending to look at the ceiling.", [{ id: "ship", text: "“My ship.” Play the hand yourself.", skill: "deception", dc: f39($, "pp-fork-hold") ? 18 : 16, lever: ["won-nineteen", "od-own"] }, { id: "caldis", text: "Put your chips in front of Caldis. “He’ll play for me.”" }, { id: "letter", text: "“The first letter. Against the second.”", skill: "insight", dc: f39($, "pp-fork-hold") ? 17 : 15, if: !f39($, "letter-keep") }, { id: "sione", text: "Look at Sione. “Or she could just let us up.”", if: f39($, "sione-friend") }, { id: "no", text: "Not yet." }]);
+    if (drilling($) && f40($, "pp-fork-hold")) return $.say([["varma", "Not now, Captain. There’s a drill. One stands by one’s boat, and one looks brave."], ["", "She hasn’t moved. She’s looking at you as if you were a card."]]);
+    if (!f40($, "gd-done")) return f40($, "seat-told") ? $.say([["varma", seats($) < 2 ? "Two voices, Captain. I can only hear " + (seats($) ? "one." : "your own.") : "I’m only an old woman at a card table, just now. Walk with me first. The garden, through the arch."]]) : noSeat($);
+    await $.say([["varma", "You’ve been to Suite Twelve. You have it all over your face. Sit."], ...f40($, "pp-fork-hold") ? [["varma", "And you’ve been in my hold, moving my luggage about. I’ve had a whole day to think about that. I think that I’m rather cross."]] : [], ["varma", "One hand. This, on its ribbon, against… What have you got?"]]);
+    const a = await $.ask("Caldis has drifted in from the main room, with a glass. He’s pretending to look at the ceiling.", [{ id: "ship", text: "“My ship.” Play the hand yourself.", skill: "deception", dc: f40($, "pp-fork-hold") ? 18 : 16, lever: ["won-nineteen", "od-own"] }, { id: "caldis", text: "Put your chips in front of Caldis. “He’ll play for me.”" }, { id: "letter", text: "“The first letter. Against the second.”", skill: "insight", dc: f40($, "pp-fork-hold") ? 17 : 15, if: !f40($, "letter-keep") }, { id: "sione", text: "Look at Sione. “Or she could just let us up.”", if: f40($, "sione-friend") }, { id: "no", text: "Not yet." }]);
     if (a.id === "no") return;
     if (a.id === "caldis") {
       $.set("cal-trust");
       await $.say([["varma", "That man loses for a living, Captain. I should know. I pay him."], ["caldis", "She does, you know. I ought to say so. I’d be a poor sort of prince."], ["caldis", "You do understand that you’ve known me for an hour? That I’ve lost every single thing that anyone ever put in my hands?"]]);
-      const b = await $.ask("His own hands aren’t quite steady.", [{ id: "yes", text: "“Then you’re due.”" }, { id: "name", text: "“You said that you had a good name. Use it.”", if: f39($, "cal-name") }, { id: "plain", text: "“I trust you.”" }]);
+      const b = await $.ask("His own hands aren’t quite steady.", [{ id: "yes", text: "“Then you’re due.”" }, { id: "name", text: "“You said that you had a good name. Use it.”", if: f40($, "cal-name") }, { id: "plain", text: "“I trust you.”" }]);
       $.like("caldis", 2);
       await $.say([["", b.id === "plain" ? "He opens his mouth to say something splendid. Nothing comes out. He sits down." : "He laughs, properly, for what sounds like the first time in years. He takes off his one glove, and lays it on the table, and sits down."], ["", "He doesn’t perform. Madam Varma stops smiling, a little at a time."], ["varma", "Nineteen."], ["caldis", "I’m so sorry, madam. I seem to have one as well. And mine’s all one color."], ["", "He looks more frightened than he has all night."], ["caldis", "Is that… Did I do that? Is that what it’s like?"], ["varma", "You’re dismissed, Highness."], ["caldis", "Yes. Yes, I rather think I am."]]);
     } else if (a.id === "sione") await $.say([["sione", "I could, Captain. I’ve been standing next to that lift for six years, waiting for somebody to ask me nicely."], ["varma", "Sione."], ["sione", "My daughter’s on Pell, Madam. You told me the lane was fine."], ["", "She lifts the ribbon off over her head, and she puts it on the table herself."]]);
     else if (a.ok) await $.say(a.id === "ship" ? [["", "You’ve got a two, and a five, and a queen with no face. You smile at them, kindly."], ["varma", "No. I don’t believe I will."], ["", "She turns your cards over, afterward, with one finger. She laughs out loud."], ["varma", "Oh, that’s wonderful. Oh, I’d forgotten. Take it. Take it, before I remember who I am."]] : [["you", "You want to lose this one."], ["varma", "I’d like it to be somebody’s fault. Yes."], ["", "She turns hers over. It’s rubbish. She lifts the ribbon off over her head."]]);
     else await $.say([["", "Then she looks at what you staked, and she pushes it back across the table."], ["varma", "Don’t be silly. What would I do with it?"], ["", "You’re out in the Meridian Room again before you understand that you’ve been let off. Something is in your pocket that wasn’t there before."], ["caldis", "I’m a dreadful card player, Captain, but my mother rented a room to a pickpocket. Quickly, now. She’ll count in a minute."]]);
     $.set("pp-table", "pp-key", "pp-caldis");
-    if (!f39($, "cal-trust") && a.id !== "sione" && !a.ok) $.like("caldis", 1);
+    if (!f40($, "cal-trust") && a.id !== "sione" && !a.ok) $.like("caldis", 1);
     await $.say([["caldis", "You’ll be going up there, I suppose. I’ve lost my position. I have a sword, and a free evening."], ["caldis", "I ought to tell you that every side I’ve ever joined has lost. I do like people to know."]]);
     const c = await $.ask("He says it lightly. He’s watching your face.", [{ id: "come", text: "Come with us." }, { id: "warn", text: "Then try joining a better one." }, { id: "nay", text: "“No. You’ve lied to me since the first card.”", like: ["neve", 1] }]);
     if (c.id === "nay") $.set("cal-nay");
@@ -20301,7 +20530,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", "A thick door, not quite shut."], ["kiran", "It’s the last one, Mother. A small one. It’ll shear the coupling, and we’ll drift, and it’ll all be nobody’s fault."], ["varma", "And the Chief?"], ["kiran", "I didn’t know he’d be there. I said I was sorry. I’ve been sorry every day. I’ve bought him a chair."], ["varma", "You’re your father. You’d apologize to the axe."]]);
     const quiet = ($.S.heist || 0) >= 5;
     await $.say(quiet ? [["", "There’s nobody in the hall at all, except for one young footman with a duster. He looks at you. He goes on dusting."]] : [["", "A line of men in House colors stands across the hall, looking embarrassed, and armed."]]);
-    const a = await $.ask("The door’s opening.", [{ id: "tamsin", text: "“Tamsin counts her own fingers now. Did you know that?”", skill: "persuasion", dc: 15, lever: ["pp-kv", "tam-met"] }, { id: "stamp", text: "Hold up the stamp. “You signed it.”", if: f39($, "pp-mark"), skill: "intimidation", dc: 14 }, { id: "fight", text: "Go through them.", if: !quiet }, { id: "knock", text: "Knock.", if: quiet }]);
+    const a = await $.ask("The door’s opening.", [{ id: "tamsin", text: "“Tamsin counts her own fingers now. Did you know that?”", skill: "persuasion", dc: 15, lever: ["pp-kv", "tam-met"] }, { id: "stamp", text: "Hold up the stamp. “You signed it.”", if: f40($, "pp-mark"), skill: "intimidation", dc: 14 }, { id: "fight", text: "Go through them.", if: !quiet }, { id: "knock", text: "Knock.", if: quiet }]);
     if (quiet) a.ok = true;
     if (a.id === "fight" || !a.ok) {
       const won = await $.fight([["enforcer", 12, 8, "House Captain"], ["trooper", 9, 6, "House Guard 1"], ["trooper", 16, 8, "House Guard 2"], ["gunner", 6, 9, "House Gunner"], ["raider", 18, 10, "House Footman 1"], ["mender", 11, 4, "House Doctor"]].slice(0, ($.S.heist || 0) >= 3 ? 5 : 6), { scale: 0.74, goal: { type: "leader", text: "They don’t want to do this. Put the captain down, and they’ll stop." } });
@@ -20326,16 +20555,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
   }
   async function varma2($) {
-    if (f39($, "pp-told")) return $.say([["varma", f39($, "pp-tell") ? $.next("va9", ["A man shook my hand this morning. He said, “Thank you for the truth.” I’ve been offered less for a great deal more.", "They want to vote on where to go. Vote. I’ve given them the ballroom."]) : $.next("va8", ["You own me now, Captain. I hope that you’ll be a better landlord than I was.", "They’re dancing. Listen. It’s a lovely sound. I shan’t be able to hear it again without hearing the other thing."])]]);
+    if (f40($, "pp-told")) return $.say([["varma", f40($, "pp-tell") ? $.next("va9", ["A man shook my hand this morning. He said, “Thank you for the truth.” I’ve been offered less for a great deal more.", "They want to vote on where to go. Vote. I’ve given them the ballroom."]) : $.next("va8", ["You own me now, Captain. I hope that you’ll be a better landlord than I was.", "They’re dancing. Listen. It’s a lovely sound. I shan’t be able to hear it again without hearing the other thing."])]]);
     await $.say([["varma", $.next("va1", ["Go down and save my ship. Then come back, and be as angry with me as you like.", "I used to know the name of every rivet in her. I couldn’t have told you the Chief’s. It’s Grigor. I asked, this morning."])]]);
   }
   async function kiran($) {
-    await $.say([["kiran", f39($, "pp-bomb") ? $.next("ki9", ["Tamsin’s talking to me. It’s all about torque. She won’t look at me, but it’s about torque.", "I’ve asked the Chief if I can carry his tools. He said I could carry one."]) : $.next("ki1", ["Main coupling. Middle of the gallery, on the upper rail. Please hurry. Please."])]]);
+    await $.say([["kiran", f40($, "pp-bomb") ? $.next("ki9", ["Tamsin’s talking to me. It’s all about torque. She won’t look at me, but it’s about torque.", "I’ve asked the Chief if I can carry his tools. He said I could carry one."]) : $.next("ki1", ["Main coupling. Middle of the gallery, on the upper rail. Please hurry. Please."])]]);
   }
   async function trunks($) {
     await $.say([["", "Eleven trunks, matte black, all the same. The labels say WARDROBE. Every one of them has been unlatched from the inside."], ["caldis", "I do dislike being the second person to have thought of something."], ["masked", "You’re early. We’d hoped you’d dance first."]]);
     const a = await $.ask("There are eight of them, and the only way to the Drive Gallery is through the middle.", [{ id: "nine", text: "“How long did she tell you to hold us?”", skill: "insight", dc: 15 }, { id: "lids", text: "Shut the lids, and sit on them.", skill: "athletics", dc: 16 }, { id: "past", text: "Go straight through them. There isn’t time." }]), won = a.ok && a.id !== "past";
-    if (f39($, "stow-found")) await $.say([["yusuf", "I’ve got the children’s door, Captain! Go on! Go!"]]);
+    if (f40($, "stow-found")) await $.say([["yusuf", "I’ve got the children’s door, Captain! Go on! Go!"]]);
     if (won) await $.say(a.id === "nine" ? [["masked", "…Nine minutes."], ["you", "And how long’s it been?"], ["", "He can’t help it. By the time he’s looked up again, you’re past him."]] : [["", "Six of them hadn’t finished getting out. It’s surprising how heavy you all are, when you mean it."]]);
     else {
       $.set("pp-late");
@@ -20349,7 +20578,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   async function charge2($) {
     await $.say([["", "It’s about the size of a suitcase, and beautifully put on. They’ve even given it a clock. That’s manners, of a sort."], ["tamsin", "I can take it off. I can take it off! It’s got four pins. I need somebody on the dampers, and I need those people to go away."]]);
-    const won = await $.fight([["trooper", 2, 6, "Masked Rearguard 1"], ["trooper", 2, 7, "Masked Rearguard 2"], ["raider", 26, 6, "Masked Rearguard 3"], ["enforcer", 25, 8, "Masked Breaker"], ["gunner", 5, 1, "Masked Gunner"], ["mender", 20, 11, "Masked Medic"], ...f39($, "pp-late") ? [["trooper", 24, 4, "Masked Rearguard 4"]] : []], { scale: 0.62, goal: { type: "touch", points: [[9, 3, "Close the damper"], [18, 3, "Close the damper"], [9, 8, "Close the damper"], [18, 8, "Close the damper"]], text: "Close the four dampers so that Tamsin can lift the charge. Or beat them all.", waves: [{ at: 3, foes: [["trooper", 2, 6, "Masked Rearguard 5"], ["raider", 2, 7, "Masked Rearguard 6"]] }] } });
+    const won = await $.fight([["trooper", 2, 6, "Masked Rearguard 1"], ["trooper", 2, 7, "Masked Rearguard 2"], ["raider", 26, 6, "Masked Rearguard 3"], ["enforcer", 25, 8, "Masked Breaker"], ["gunner", 5, 1, "Masked Gunner"], ["mender", 20, 11, "Masked Medic"], ...f40($, "pp-late") ? [["trooper", 24, 4, "Masked Rearguard 4"]] : []], { scale: 0.62, goal: { type: "touch", points: [[9, 3, "Close the damper"], [18, 3, "Close the damper"], [9, 8, "Close the damper"], [18, 8, "Close the damper"]], text: "Close the four dampers so that Tamsin can lift the charge. Or beat them all.", waves: [{ at: 3, foes: [["trooper", 2, 6, "Masked Rearguard 5"], ["raider", 2, 7, "Masked Rearguard 6"]] }] } });
     if (won) await $.say([["tamsin", "Three. Four. It’s off. It’s off, it’s off, what do I do with it, somebody tell me what you do with it."], ["", "Tomas takes it out of her hands, gently, and walks it to the ash chute, and lets it go."], ["tomas!", "There we are. Good girl. Sit down before your knees notice."]]);
     else {
       $.set("pp-scar");
@@ -20406,10 +20635,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
   }
   async function captain($) {
-    if (f39($, "pp-end")) return $.say([["pereira", $.next("pe9", ["We’ll be there by the end of the week. I’ve ironed my good shirt.", "Do you hear that? No waltz. I turned it off. I found the switch. It was behind a picture."])]]);
-    if (!f39($, "bdg-done")) return $.say([["pereira", $.next("pe1", ["Arun Pereira. I’ve been master of this vessel for nineteen years, and I have never once arrived.", "I steer in a circle. It’s a good circle. My wife says it shows."])]]);
-    await $.say([["pereira", "I’ve been nineteen years on the same heading, Captain. I’ve got a drawer full of charts that I’ve never unrolled. Where are we going?"]]);
-    const a = await $.ask("He’s taken his cap off. He’s holding it in both hands.", [{ id: "halfway", text: "Halfway Station. They’ve got eleven hundred beds, and four thousand people. You’ve got beds." }, { id: "pell", text: "Pell, before the lane shuts. Whoever wants to be with their people should have the chance.", if: !f39($, "pp-scar") }, { id: "vote", text: "Ask them.", if: f39($, "pp-tell") }, { id: "round", text: "Round and round. For now.", if: f39($, "pp-cover") }]);
+    if (f40($, "pp-end")) return $.say([["pereira", $.next("pe9", ["We’ll be there by the end of the week. I’ve ironed my good shirt.", "Do you hear that? No waltz. I turned it off. I found the switch. It was behind a picture."])]]);
+    if (!f40($, "bdg-done")) return $.say([["pereira", $.next("pe1", ["Arun Pereira. I’ve been master of this vessel for nineteen years, and I have never once arrived.", "I steer in a circle. It’s a good circle. My wife says it shows."])]]);
+    await $.say([["pereira", "I’ve been nineteen years on the same heading, Captain. I’ve got a drawer full of charts that I’ve never unrolled. Where are we going?"], ...f40($, "late-pp") ? [["pereira", "I’d have said Pell. There are a great many people aboard who’d have said Pell. It shut on Tuesday."]] : []]);
+    const a = await $.ask("He’s taken his cap off. He’s holding it in both hands.", [{ id: "halfway", text: "Halfway Station. They’ve got eleven hundred beds, and four thousand people. You’ve got beds." }, { id: "pell", text: "Pell, before the lane shuts. Whoever wants to be with their people should have the chance.", if: !f40($, "pp-scar") && !f40($, "late-pp") }, { id: "vote", text: "Ask them.", if: f40($, "pp-tell") }, { id: "round", text: "Round and round. For now.", if: f40($, "pp-cover") }]);
     $.set("pp-end", "dest-" + a.id);
     await $.say(a.id === "halfway" ? [["pereira", "A ship full of empty rooms, going to a station full of people. That’s the first course I’ve ever been given that made sense."], ["", "He unrolls a chart. It crackles. It’s never been opened."]] : a.id === "pell" ? [["pereira", "Eight days, and it’s nine across. We’d be inside when… No. No, not if we ran. She’s never run. If we went now. If we went this minute."], ["", "He puts it on straight. You realize you’ve never seen it straight."]] : a.id === "vote" ? [["pereira", "Ask them. Good Lord."], ["", "He picks up the speaking tube, and he asks them. One knock for Halfway, he says, and two for Pell."], ["", "Somebody’s knocking on a pipe. Then there’s another, and another, on every deck, and it sounds like rain on a roof."], ["pereira", "That’s… I do believe that’s ones."]] : [["pereira", "Round."]]);
     if (a.id !== "round") {
@@ -20424,18 +20653,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await voyage_($);
   }
   async function ending($) {
-    if (f39($, "gl-done") || f39($, "bdg-done")) await (await Promise.resolve().then(() => (init_loose(), loose_exports))).askPp($);
+    if (f40($, "gl-done") || f40($, "bdg-done")) await (await Promise.resolve().then(() => (init_loose(), loose_exports))).askPp($);
     await rise3($);
     await $.move("ship", 12, 8);
-    await $.say([["", "The Perpetua gets smaller behind you. She isn’t moving. There’s washing hung out of one of her windows already."]].filter(() => !f39($, "dest-round")));
-    if (f39($, "dest-round")) await $.say([["", "The Perpetua falls away behind you, all its windows lit, turning."]]);
-    await $.say([["tomas", f39($, "pp-tell") ? "He’s staying aboard till they’re safe. Somebody ought to tell those people the truth in good grammar. He says… He’s asked me to post him the letters. All hundred and four." : "He’s staying. He says somebody aboard ought to know. I said, that’s what I said, two years ago."], ["", "Caldis stops at the foot of the stairs. He puts his bare hand flat on the black wall, and he leaves it there for longer than you’d need to."], ["caldis", "So this is the ship. It’s charming. Is that a bucket?"], ["neve", "That’s the roof."], ["caldis", f39($, "pp-tell") ? "I’ve lost eleven wars, you know. I’ve never been to the end of one where it was only nineteen. I don’t seem to be able to say “only.”" : f39($, "dl-late") ? "I’ve lost eleven wars, you know. There’s just the one. Abelard." : "I’ve lost eleven wars, you know. I’ve never been to the end of one where everybody was alive. I keep looking for the catch."]]);
+    await $.say([["", "The Perpetua gets smaller behind you. She isn’t moving. There’s washing hung out of one of her windows already."]].filter(() => !f40($, "dest-round")));
+    if (f40($, "dest-round")) await $.say([["", "The Perpetua falls away behind you, all its windows lit, turning."]]);
+    await $.say([["tomas", f40($, "pp-tell") ? "He’s staying aboard till they’re safe. Somebody ought to tell those people the truth in good grammar. He says… He’s asked me to post him the letters. All hundred and four." : "He’s staying. He says somebody aboard ought to know. I said, that’s what I said, two years ago."], ["", "Caldis stops at the foot of the stairs. He puts his bare hand flat on the black wall, and he leaves it there for longer than you’d need to."], ["caldis", "So this is the ship. It’s charming. Is that a bucket?"], ["neve", "That’s the roof."], ["caldis", f40($, "pp-tell") ? "I’ve lost eleven wars, you know. I’ve never been to the end of one where it was only nineteen. I don’t seem to be able to say “only.”" : f40($, "dl-late") ? "I’ve lost eleven wars, you know. There’s just the one. Abelard." : "I’ve lost eleven wars, you know. I’ve never been to the end of one where everybody was alive. I keep looking for the catch."]]);
     await $.say([["juno", HAVE[parts($.S)] || HAVE[2]], ["tomas", "“To hold them open, and to…” And to what? What does Earth need more than us?"]]);
     const { finish: finish2 } = await Promise.resolve().then(() => (init_chart(), chart_exports));
-    await finish2($, "pp", summary10($), { title: "The Perpetua", text: f39($, "pp-tell") || f39($, "pp-leak") ? "Four thousand people know, and they’re still speaking to you." : "Four thousand people are dancing. You own the floor." });
+    await finish2($, "pp", summary10($), { title: "The Perpetua", text: f40($, "pp-tell") || f40($, "pp-leak") ? "Four thousand people know, and they’re still speaking to you." : "Four thousand people are dancing. You own the floor." });
   }
   function summary10($) {
-    const o = [], x = (k) => f39($, k);
+    const o = [], x = (k) => f40($, k);
     o.push(x("pp-hers") ? "Madam Varma told four thousand people the truth, holding your hand." : x("pp-tell") ? "You told four thousand people the truth, and nobody screamed." : "You said it was a small adjustment. House Varma is yours.");
     o.push(x("dest-pell") ? "The Perpetua reached Pell with four hours in hand." : x("dest-round") ? "The Perpetua is going round." : "The Perpetua is docked at Halfway Station, and there’s a queue for the baths.");
     o.push(x("pp-scar") ? "She’ll never run at full speed again. Tamsin has all ten fingers." : "Tamsin lifted the charge, and the drive is sound.");
@@ -20479,7 +20708,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   }
   async function caldisTalk($) {
-    const n = ["ct-1", "ct-2"].findIndex((k) => !f39($, k));
+    const n = ["ct-1", "ct-2"].findIndex((k) => !f40($, k));
     if (n < 0) return $.say([["caldis", $.next("ctx", ["I’ve been given a hook. For my cloak. Neve put it up herself. It’s at a slight angle, and I shall never have it straightened.", "There’s a bucket in my cabin. I’ve named it. It’s an old family name."])]]);
     $.set(["ct-1", "ct-2"][n]);
     if (n === 0) {
@@ -20488,14 +20717,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await $.say(a.id === "who" ? [["caldis", "Ilune. My sister. She thought that it was all absurd, and she was quite right. She left when we were sixteen. She took the good coat."]] : [["caldis", "I had a pair. One lends things to people, Captain, when they’re leaving in a hurry, and it’s cold."]]);
       $.like("caldis", 1);
     } else {
-      await $.say([["caldis", "May I ask you something plainly? I don’t do it often. I’m told that it’s alarming."], ["caldis", f39($, "cal-trust") ? "At the table. You’d known me for an hour. Why?" : "You let me aboard. You’d known me for an hour. Why?"]]);
+      await $.say([["caldis", "May I ask you something plainly? I don’t do it often. I’m told that it’s alarming."], ["caldis", f40($, "cal-trust") ? "At the table. You’d known me for an hour. Why?" : "You let me aboard. You’d known me for an hour. Why?"]]);
       const a = await $.ask("He really wants to know.", [{ id: "hands", text: "Your hands were shaking. You cared." }, { id: "guess", text: "I guessed." }, { id: "need", text: "We needed somebody. You were there." }]);
       $.like("caldis", a.id === "need" ? 0 : 1);
       await $.say([["caldis", a.id === "hands" ? "…I’d hoped that nobody could see." : a.id === "guess" ? "Ha! Then I’m your first bad habit. How delightful." : "That’s the most honest recruiting speech I’ve ever had. The others all had trumpets."], ["", "He looks as though he’s about to say something else. Then he straightens the mirror instead."]]);
     }
   }
   function main8($) {
-    const x = (k) => f39($, k), l = x("pp-in") && (mainAll($) || main4($) || main2($));
+    const x = (k) => f40($, k), l = x("pp-in") && (mainAll($) || main4($) || main2($));
     if (l) return l;
     if (!x("pp-in")) return [["ship", "tender"]];
     if (!x("pp-flicker")) return [...!x("pp-caldis-met") ? [["casino", "caldis"]] : [], ...!x("pp-varma-met") ? [["casino", "varma"]] : []];
@@ -20519,7 +20748,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("metjuno", "mettomas", "kestrel", "fire", "fireout", "told", "answered", "dockdone", "dock-end-air", "imani-done", "imani-free", "imani-aboard", "free", "leaving", "home", "home-done", "letter-crew", "posted");
     $.muster();
   }
-  var FOLK14, rise3, TITLES8, f39, LL, AT3, go3, people11, spots21, dining, HAVE, NAME5, LINK3, route3;
+  var FOLK14, rise3, TITLES8, f40, LL, AT3, go3, people11, spots21, dining, HAVE, NAME5, LINK3, route3;
   var init_perpetua = __esm({
     "rules/perpetua.js"() {
       init_company();
@@ -20539,42 +20768,42 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       rise3 = ($) => $.floor();
       TITLES8 = { ...TITLES3, ...TITLES4 };
       closes("ac", TITLES8);
-      f39 = ($, ...x) => $.has(...x);
+      f40 = ($, ...x) => $.has(...x);
       LL = perpetua3_exports;
       AT3 = { prom: [15, 2], casino: [26, 7], suites: [1, 5], opera: [13, 13], crew: [1, 5], drive: [1, 6], baggage: [1, 6], glass: [2, 6], garden: [13, 12], helm: [11, 10], ninth: [13, 11] };
       go3 = ($, id) => $.move(id, ...AT3[id]);
       people11 = {
         prom($) {
           const o = [{ id: "odile", x: 12, y: 10, turn: 0.3 }, { id: "luca", x: 3, y: 12, turn: 0.4 }];
-          if (!f39($, "pp-table")) o.push({ id: "auberon", x: 19, y: 6, turn: -1.4 });
+          if (!f40($, "pp-table")) o.push({ id: "auberon", x: 19, y: 6, turn: -1.4 });
           return o;
         },
         casino($) {
           const o = [{ id: "rafael", x: 7, y: 3, turn: 0 }, { id: "sione", x: 24, y: 9, turn: -1 }];
-          if (!f39($, "pp-caldis")) o.push({ id: "caldis", x: 13, y: 5, turn: 2.8 });
-          if (!f39($, "pp-table")) o.push({ id: "varma", x: 22, y: 16, turn: Math.PI });
+          if (!f40($, "pp-caldis")) o.push({ id: "caldis", x: 13, y: 5, turn: 2.8 });
+          if (!f40($, "pp-table")) o.push({ id: "varma", x: 22, y: 16, turn: Math.PI });
           return o;
         },
         suites($) {
-          return [...f39($, "pp-ilya") && !f39($, "esc-done") ? [{ id: "ilya", x: 10, y: 2, turn: 1.4 }] : [], { id: "harcourt", x: 11, y: 9, turn: Math.PI }];
+          return [...f40($, "pp-ilya") && !f40($, "esc-done") ? [{ id: "ilya", x: 10, y: 2, turn: 1.4 }] : [], { id: "harcourt", x: 11, y: 9, turn: Math.PI }];
         },
         opera($) {
-          return [{ id: "celeste", x: 12, y: 3, turn: 0 }, ...f39($, "pp-gala") && !f39($, "pp-told") ? [{ id: "odile", x: 18, y: 4, turn: -1 }] : []];
+          return [{ id: "celeste", x: 12, y: 3, turn: 0 }, ...f40($, "pp-gala") && !f40($, "pp-told") ? [{ id: "odile", x: 18, y: 4, turn: -1 }] : []];
         },
         crew($) {
-          return [{ id: "grigor", x: 24, y: 2, turn: -0.6 }, { id: "mina", x: 17, y: 2, turn: 0 }, ...!f39($, "pp-drive") ? [{ id: "tamsin", x: 7, y: 10, turn: 0.6 }] : []];
+          return [{ id: "grigor", x: 24, y: 2, turn: -0.6 }, { id: "mina", x: 17, y: 2, turn: 0 }, ...!f40($, "pp-drive") ? [{ id: "tamsin", x: 7, y: 10, turn: 0.6 }] : []];
         },
         drive($) {
-          return f39($, "pp-drive") ? [{ id: "tamsin", x: 13, y: 11, turn: Math.PI }] : [];
+          return f40($, "pp-drive") ? [{ id: "tamsin", x: 13, y: 11, turn: Math.PI }] : [];
         },
         baggage($) {
-          return f39($, "stow-found") ? [{ id: "yusuf", x: 23, y: 10, turn: -1.4 }, { id: "lale", x: 25, y: 10, turn: -1 }] : [];
+          return f40($, "stow-found") ? [{ id: "yusuf", x: 23, y: 10, turn: -1.4 }, { id: "lale", x: 25, y: 10, turn: -1 }] : [];
         },
         helm($) {
           return [{ id: "pereira", x: 12, y: 5, turn: Math.PI }];
         },
         ninth($) {
-          return dining($) ? [{ id: "kiran", x: 3, y: 9, turn: 1.4 }, { id: "varma", x: 12, y: 8, turn: 0 }, { id: "pereira", x: 20, y: 10, turn: -1.2 }, { id: "harcourt", x: 23, y: 8, turn: -1.6 }, { id: "auberon", x: 9, y: 8, turn: 0.5 }, { id: "celeste", x: 17, y: 8, turn: -0.4 }] : f39($, "pp-truth") ? [{ id: "varma", x: 20, y: 8, turn: -1.5 }, { id: "kiran", x: 22, y: 8, turn: -1.4 }] : [];
+          return dining($) ? [{ id: "kiran", x: 3, y: 9, turn: 1.4 }, { id: "varma", x: 12, y: 8, turn: 0 }, { id: "pereira", x: 20, y: 10, turn: -1.2 }, { id: "harcourt", x: 23, y: 8, turn: -1.6 }, { id: "auberon", x: 9, y: 8, turn: 0.5 }, { id: "celeste", x: 17, y: 8, turn: -0.4 }] : f40($, "pp-truth") ? [{ id: "varma", x: 20, y: 8, turn: -1.5 }, { id: "kiran", x: 22, y: 8, turn: -1.4 }] : [];
         }
       };
       for (const L2 of [perpetua4_exports, LL, perpetua5_exports]) for (const id in L2.people) {
@@ -20586,25 +20815,25 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       spots21 = {
         ship($, p) {
-          if (!f39($, "act2")) return;
-          if (f39($, "pp") && port($.S) === "pp") p("tender", 20, 2, f39($, "pp-in") ? "Back to the Perpetua" : "The tender to the Perpetua", f39($, "pp-in") ? ($2) => go3($2, "prom") : board);
+          if (!f40($, "act2")) return;
+          if (f40($, "pp") && port($.S) === "pp") p("tender", 20, 2, f40($, "pp-in") ? "Back to the Perpetua" : "The tender to the Perpetua", f40($, "pp-in") ? ($2) => go3($2, "prom") : board);
           p("crewpick", 11, 9, "Who comes with you", roster);
           if ($.S.crew.includes("caldis") || ($.S.bench || []).includes("caldis")) p("caldiscabin", 12, 13, "Caldis’s cabin", caldisTalk);
         },
         prom($, p) {
           p("odile", 12, 10, "Odile, Chief Steward", odile);
-          p("tocasino", 0, 6, "The Meridian Room", ($2) => f39($2, "dressed") ? go3($2, "casino") : $2.say([["odile", "In those boots? Captain. The bootmaker’s just across the way. I’ve told him it’s an emergency."]]), true);
+          p("tocasino", 0, 6, "The Meridian Room", ($2) => f40($2, "dressed") ? go3($2, "casino") : $2.say([["odile", "In those boots? Captain. The bootmaker’s just across the way. I’ve told him it’s an emergency."]]), true);
           p("tosuites", 29, 6, "The Long Corridor", ($2) => go3($2, "suites"), true);
           p("toopera", 15, 14, "The Little Opera", ($2) => go3($2, "opera"), true);
           p("service", 20, 13, "A door marked STAFF", service);
-          if (f39($, "job-done")) p("lift9", 12, 12, "The lift to the Ninth Deck", ($2) => go3($2, "ninth"));
-          if (f39($, "pp-bomb")) p("liftb", 12, 13, "The lift to the bridge", ($2) => go3($2, "helm"));
+          if (f40($, "job-done")) p("lift9", 12, 12, "The lift to the Ninth Deck", ($2) => go3($2, "ninth"));
+          if (f40($, "pp-bomb")) p("liftb", 12, 13, "The lift to the bridge", ($2) => go3($2, "helm"));
           p("totender", 15, 1, "The tender, back to your ship", ($2) => $2.move("ship", 20, 2), true);
           spots10.prom($, p);
         },
         casino($, p) {
           p("toprom", 27, 7, "The Promenade", ($2) => $2.move("prom", 1, 6), true);
-          if (!f39($, "pp-table")) {
+          if (!f40($, "pp-table")) {
             p("caldis", 13, 5, "A Vashenti prince, losing", caldis);
             p("varma", 22, 16, "The high table", varma);
           }
@@ -20612,45 +20841,45 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         },
         suites($, p) {
           p("toprom", 0, 5, "The Promenade", ($2) => $2.move("prom", 28, 6), true);
-          if (!f39($, "esc-done")) p("ilya", 11, 5, "Suite Twelve", ilya);
+          if (!f40($, "esc-done")) p("ilya", 11, 5, "Suite Twelve", ilya);
           spots10.suites($, p);
         },
         opera($, p) {
           p("toprom", 13, 14, "The Promenade", ($2) => $2.move("prom", 15, 13), true);
-          if (f39($, "pp-gala") && !f39($, "pp-told")) p("stage", 13, 4, "The stage", stage2);
+          if (f40($, "pp-gala") && !f40($, "pp-told")) p("stage", 13, 4, "The stage", stage2);
           spots10.opera($, p);
         },
         crew($, p) {
           p("up", 0, 5, "Up to the Promenade", ($2) => $2.move("prom", 20, 12), true);
-          p("todrive", 27, 5, "The Drive Gallery", ($2) => f39($2, "ls-done") ? go3($2, "drive") : $2.say([["tomas", f39($2, "pp-chief") ? "He said four walls first. I’d do what he says. I’ve worked for men like that. They’re generally right, and they’re always cross." : "Somebody’s hurt in there. Let’s ask before we go poking at what did it."]]), true);
+          p("todrive", 27, 5, "The Drive Gallery", ($2) => f40($2, "ls-done") ? go3($2, "drive") : $2.say([["tomas", f40($2, "pp-chief") ? "He said four walls first. I’d do what he says. I’ve worked for men like that. They’re generally right, and they’re always cross." : "Somebody’s hurt in there. Let’s ask before we go poking at what did it."]]), true);
           p("tohold", 27, 10, "The Baggage Hold", ($2) => go3($2, "baggage"), true);
-          if (f39($, "esc-done") && !f39($, "pp-table")) p("ilya", 18, 2, "Ilya, among the trousers", ilya);
+          if (f40($, "esc-done") && !f40($, "pp-table")) p("ilya", 18, 2, "Ilya, among the trousers", ilya);
           p("grigor", 24, 2, "The infirmary", grigor);
-          if (!f39($, "pp-drive")) p("tamsin", 7, 10, "An engineer, not eating", tamsin);
+          if (!f40($, "pp-drive")) p("tamsin", 7, 10, "An engineer, not eating", tamsin);
           spots10.crew($, p);
         },
         drive($, p) {
           p("back", 0, 6, "Below Stairs", ($2) => $2.move("crew", 26, 5), true);
-          if (!f39($, "pp-drive")) {
-            if (!f39($, "dr-gov")) p("dr-gov", 7, 12, "The governor", governor);
-            if (!f39($, "dr-cut")) p("dr-cut", 10, 1, "A cut coupling", coupling);
-            if (!f39($, "dr-log")) p("dr-log", 14, 12, "The watch log", watch);
+          if (!f40($, "pp-drive")) {
+            if (!f40($, "dr-gov")) p("dr-gov", 7, 12, "The governor", governor);
+            if (!f40($, "dr-cut")) p("dr-cut", 10, 1, "A cut coupling", coupling);
+            if (!f40($, "dr-log")) p("dr-log", 14, 12, "The watch log", watch);
           } else p("tamsin", 13, 11, "Tamsin", tamsin2);
-          if (f39($, "pp-hold") && !f39($, "pp-bomb")) p("charge", 14, 3, "The main coupling", charge2);
+          if (f40($, "pp-hold") && !f40($, "pp-bomb")) p("charge", 14, 3, "The main coupling", charge2);
         },
         baggage($, p) {
           p("back", 0, 6, "Below Stairs", ($2) => $2.move("crew", 26, 10), true);
-          if (f39($, "sab-room") && !f39($, "pp-hold")) p("trunks", 12, 6, "Eleven identical trunks", trunks);
+          if (f40($, "sab-room") && !f40($, "pp-hold")) p("trunks", 12, 6, "Eleven identical trunks", trunks);
           spots10.baggage($, p);
         },
         helm($, p) {
           p("back", 11, 11, "Down to the Promenade", ($2) => $2.move("prom", 12, 12), true);
-          if (!f39($, "pp-told") || f39($, "bdg-done")) p("pereira", 12, 5, "Captain Pereira", captain);
+          if (!f40($, "pp-told") || f40($, "bdg-done")) p("pereira", 12, 5, "Captain Pereira", captain);
         },
         ninth($, p) {
           if (dining($)) return dinner($, p);
           p("back", 13, 12, "Down to the Promenade", ($2) => $2.move("prom", 12, 12), true);
-          if (!f39($, "pp-truth")) {
+          if (!f40($, "pp-truth")) {
             p("door", 14, 5, "Voices, behind a door", truth);
           } else {
             p("varma", 20, 8, "Madam Varma", varma2);
@@ -20665,7 +20894,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           a?.($, p);
         };
       }
-      dining = ($) => f39($, "din-on") && !f39($, "din-done");
+      dining = ($) => f40($, "din-on") && !f40($, "din-done");
       HAVE = { 2: "Two parts. That’s half a letter.", 3: "Three parts. That’s most of a letter.", 4: "Four. That’s all of it. That’s the whole letter, that is." };
       NAME5 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
       LINK3 = { ship: { "*": "tender" }, prom: { casino: "tocasino", suites: "tosuites", opera: "toopera", crew: "service", drive: "service", baggage: "service", ninth: "lift9", glass: "ladder", garden: "togarden", helm: "liftb", ship: "totender" }, casino: { "*": "toprom" }, suites: { "*": "toprom" }, opera: { "*": "toprom" }, crew: { drive: "todrive", baggage: "tohold", "*": "up" }, drive: { "*": "back" }, baggage: { "*": "back" }, helm: { "*": "back" }, ninth: { "*": "back" }, glass: { "*": "down" }, garden: { "*": "back" } };
@@ -20695,16 +20924,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.rest(true);
     }
   }
-  var f40;
+  var f41;
   var init_tern2 = __esm({
     "rules/tern2.js"() {
       init_kit();
       init_perpetua();
       init_tern();
-      f40 = ($, ...x) => $.has(...x);
+      f41 = ($, ...x) => $.has(...x);
       T4.chapter(
         { f: "tn-dive0", id: "pip", at: ["strand", 21, 12, "A woman, looking down a hole"], who: [["pip", 22, 13, -2.4]], goal: "Find Pipaluk, who dives. She'll be at the hole, on the Strand.", run: async ($) => {
-          await tell($, f40($, "tn-fork-kettle") && `She has the lid back on the hole, and she's sitting on it.
+          await tell($, f41($, "tn-fork-kettle") && `She has the lid back on the hole, and she's sitting on it.
    pip: I went down on my own. You're not meant to. I wanted to count.
    She doesn't say how many.`, `pip: Shh.
    Wind, and the ice talking to itself. It goes *tick*. A long way off, it goes *tock*.
@@ -20736,14 +20965,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     cass: You can't do that. There's children up there. There's a baby.`) },
           { f: "sb-bell", at: ["seabed", 4, 12, "Something round, in the weed"], run: async ($) => {
             await tell($, `A ship's bell. It says GOOD INTENT, and a date, four years ago.
-    ${f40($, "tn-mile") ? `cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.` : `cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);
+    ${f41($, "tn-mile") ? `cass: That's hers, sir. That's off the ship in the ice. Somebody's cut it down, and brought it all the way out here, and let go of it.` : `cass: There isn't a ship called that. I've got every ship that's been here. I've got them in the log.`}`);
             $.set("tn-bell");
           } }
         ], run: async ($) => {
           await tell($, `The light's coming back. It's low, and it's steady, and it's going up and down between the weeds. There's another one behind it.
    cass: It's a trawler, sir. It's an automatic. It thinks we're fish.`);
           await battle($, [["walker", 22, 7, "The Trawler"], ["drone", 14, 5, "Net Drone 1"], ["drone", 26, 13, "Net Drone 2"], ["stalker", 20, 15, "Gaff Drone"], ["drone", 9, 14, "Net Drone 3"]], { scale: 0.95, goal: { type: "touch", auto: 3, label: "Cut the line", text: "Cut the three net lines, or break it." }, way: { q: "It’s stopped. The light’s going over you, one at a time.", text: "“We’re not fish.” Hold up something that isn’t a fish.", skill: "deception", dc: 16, win: "You hold up a boot. It considers the boot. There's a click, and a small green light, and it goes round you, politely, and away.", lose: "You hold up a boot. It's got a setting for boots." } }, `pip: That was no tugs. I'll not have no tugs. Drink that. It's hot, and there's something in it. Off you go again.`);
-          if (f40($, "tn-fork-kettle")) {
+          if (f41($, "tn-fork-kettle")) {
             $.set("tn-fewfish");
             await tell($, `It goes over slowly, the way things do down here. Its light swings round, once, across the whole green forest, and goes out.
    You cut the net. You hold it open, and you wait for them to go.
@@ -20797,7 +21026,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             $.set("mi-fish");
           } },
           { f: "mi-c", at: ["mile", 29, 11, "A scarf, frozen to a sledge"], run: async ($) => tell($, `The wind's getting up. You can't see Skerry anymore.
-    ledger: It is thirty-one below. A man of eighty-one, of ordinary build, has about two hours. He has been gone for ${f40($, "tn-fork-sea") ? "seven" : "three"}.
+    ledger: It is thirty-one below. A man of eighty-one, of ordinary build, has about two hours. He has been gone for ${f41($, "tn-fork-sea") ? "seven" : "three"}.
     cass: He'll have sat down somewhere, sir. He knows not to walk about in it.`) }
         ], run: async ($) => {
           await tell($, `And then it's all white, and it's all noise, and you're holding on to the belt in front.`);
@@ -20816,11 +21045,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    eskil: That's Bertha. She used to do the school run.
    eskil: I'd have been back by supper. You needn't have made a fuss.
    you: Can you feel your feet?
-   eskil: I've got too many of those as well.`, f40($, "tn-fork-sea") && `cass: Let me see, sir. Please.
+   eskil: I've got too many of those as well.`, f41($, "tn-fork-sea") && `cass: Let me see, sir. Please.
    It's the left one. Two of the toes are white, and they make a noise on the ice like dice.
    eskil: Ah. Well. I wasn't using those.
    cass: He went out for a fish, sir. There's been a fish on everybody's table since four o'clock. There wasn't anybody who could tell him.`);
-          if (f40($, "tn-fork-sea")) $.set("tn-toes");
+          if (f41($, "tn-fork-sea")) $.set("tn-toes");
           await tell($, `cass: Sir? What's that?
    A wall of ice, blue, as high as a church. And a mast, coming out of the top of it.
    eskil: That's the *Intent*. Everybody knows that. She came down four years back, in the dark.
@@ -20862,7 +21091,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             quiet: ["Put out the lamp.", "", { skill: "stealth", dc: 19, win: `It's dark, all of a sudden. You know where the door is, and they don't.`, lose: `There's a crash. It was the mess lamp.`, won: "hu-dark" }],
             fight: ['"Put it down."', `"Make me," says somebody at the back, who isn't seventeen.`]
           });
-          await battle($, [["enforcer", 5, 7, "Landfall Sergeant"], ["raider", 3, 6, "Landfall Hauler 1"], ["trooper", 6, 6, "Landfall Rifle 1"], ["spotter", 4, 7, "Landfall Lookout"], ...f40($, "hu-boys") ? [] : [["raider", 2, 7, "Landfall Hauler 2"], ["burner", 7, 7, "Landfall Welder"]]], { scale: f40($, "hu-boys") || f40($, "hu-dark") ? 0.8 : 0.92, goal: { type: "alarm", who_: "Landfall Rifle 1", text: "One of them’s off up the ladder, to fetch the others. Stop him." } }, `The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
+          await battle($, [["enforcer", 5, 7, "Landfall Sergeant"], ["raider", 3, 6, "Landfall Hauler 1"], ["trooper", 6, 6, "Landfall Rifle 1"], ["spotter", 4, 7, "Landfall Lookout"], ...f41($, "hu-boys") ? [] : [["raider", 2, 7, "Landfall Hauler 2"], ["burner", 7, 7, "Landfall Welder"]]], { scale: f41($, "hu-boys") || f41($, "hu-dark") ? 0.8 : 0.92, goal: { type: "alarm", who_: "Landfall Rifle 1", text: "One of them’s off up the ladder, to fetch the others. Stop him." } }, `The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
           await tell($, `They've gone up the ladder, faster than they came down. They've left the sledge.
    cass: They mined the food. And then they let everyone go hungry next to it.
    cass!: Sir, I'd like to be angry. I don't think I've got the hang of it.
@@ -20910,14 +21139,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           });
           await tell(
             $,
-            !f40($, "to-quarry") && `A boy fired, up on the ridge, and hit Birk in the arm. The boy carried him home, and he's still sitting in the kitchen, and nobody's told him he can go.`,
-            !f40($, "to-ice") && `Two of them walked straight past the ship in the dark, and kept going. Eskil found them at midnight. He'd taken Bertha.`
+            !f41($, "to-quarry") && `A boy fired, up on the ridge, and hit Birk in the arm. The boy carried him home, and he's still sitting in the kitchen, and nobody's told him he can go.`,
+            !f41($, "to-ice") && `Two of them walked straight past the ship in the dark, and kept going. Eskil found them at midnight. He'd taken Bertha.`
           );
         } },
         { f: "tn-una", id: "una", at: ["thing", 10, 5, "Una Thorsen, on her own"], who: [["una", 10, 3, 0]], goal: "Una's been ringing the bell for a meeting. Go to the Keel.", run: async ($) => {
           await tell(
             $,
-            !f40($, "to-una") && `Pans, boots, a cradle, a good coat, all in a heap on the step. They've brought it all back.`,
+            !f41($, "to-una") && `Pans, boots, a cradle, a good coat, all in a heap on the step. They've brought it all back.`,
             `The bell rope's still moving.
    una: I rang for a meeting. That was an hour ago.
    In Skerry, everybody brings their own chair. There aren't any chairs.
@@ -20926,7 +21155,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    una: Whatever for? None of the rest of us said it.` : `She isn't angry with him. She seems to be trying it, to see if she could be.`)
           );
           await choose($, "She's darning a small sock. It isn't hers. She hasn't got anybody that small.", {
-            bell: ["Put the ship's bell on the table.", `una: I've been waiting four years for somebody to do that.`, { if: f40($, "tn-bell") }],
+            bell: ["Put the ship's bell on the table.", `una: I've been waiting four years for somebody to do that.`, { if: f41($, "tn-bell") }],
             why: [`"Why didn't you tell them?"`, `The needle stops.
      una: I was going to.`],
             card: [`"They'd laid a place for whoever came."`, `una: Did they?
@@ -21197,9 +21426,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   ];
   function more(place, foes3, goal3, lead4, level2) {
     if (level2 < 8) return goal3;
-    const m2 = MORE.find((q14) => q14[0].test(place) && foes3.some((f57) => q14[1].test(f57[3] || "")));
+    const m2 = MORE.find((q14) => q14[0].test(place) && foes3.some((f58) => q14[1].test(f58[3] || "")));
     if (!m2 || goal3?.waves?.length > 1) return goal3;
-    const d = (f57) => Math.hypot(f57[1] - (lead4?.x || 0), f57[2] - (lead4?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
+    const d = (f58) => Math.hypot(f58[1] - (lead4?.x || 0), f58[2] - (lead4?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
     return { type: "rout", ...goal3, text: ((goal3?.text || "") + " " + m2[4]).trim(), waves: [...goal3?.waves || [], { at: m2[2], foes: m2[3].map(([k, n, was2], i) => [k, q13[1] + (i % 2 ? 2 : -1) * (i ? 1 : 0), q13[2] + i % 3 - 1, n, ...was2 ? [was2] : []]) }] };
   }
   function cover(list, place = "") {
@@ -21229,7 +21458,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var PAY = { step: 60, fight: 60, job: 120, check: 10 };
   var LAST2 = NEED2.length - 1;
   var WORLDS = ["pp", "om", "tn"];
-  var has4 = (S, f57) => S.flags.has(f57);
+  var has4 = (S, f58) => S.flags.has(f58);
   var total = (S) => Math.max(S.xp || 0, NEED2[S.level]);
   var due = (S) => S.level < LAST2 && total(S) >= NEED2[S.level + 1];
   function earn(S, n) {
@@ -21267,10 +21496,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (memo3[place]) return memo3[place];
     const P = PLACES[place];
     if (!TENSE.test(place) || !P) return memo3[place] = [];
-    const m2 = P.map, at8 = (x, y) => m2[y]?.[x] || "#", o = [];
+    const m2 = P.map, at9 = (x, y) => m2[y]?.[x] || "#", o = [];
     for (let y = 1; y < m2.length - 1; y++) for (let x = 2; x < m2[0].length - 2; x++) {
-      if (at8(x, y) !== "." || !floor(m2).has(x + "," + y)) continue;
-      const shut = (a, b) => !open(at8(a, b)), ns = shut(x, y - 1) && shut(x, y + 1) && !shut(x - 1, y) && !shut(x + 1, y), ew = shut(x - 1, y) && shut(x + 1, y) && !shut(x, y - 1) && !shut(x, y + 1);
+      if (at9(x, y) !== "." || !floor(m2).has(x + "," + y)) continue;
+      const shut = (a, b) => !open(at9(a, b)), ns = shut(x, y - 1) && shut(x, y + 1) && !shut(x - 1, y) && !shut(x + 1, y), ew = shut(x - 1, y) && shut(x + 1, y) && !shut(x, y - 1) && !shut(x, y + 1);
       if (ns || ew) o.push({ id: `wire-${place}-${x}-${y}`, x, y, across: ew, dc: h(x, y, place) % 7 });
     }
     const out = [];
@@ -21282,8 +21511,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (place in boxes) return boxes[place];
     const P = PLACES[place];
     if (!TENSE.test(place) || !P) return boxes[place] = null;
-    const m2 = P.map, at8 = (x, y) => m2[y]?.[x] || "#", o = [];
-    for (let y = 1; y < m2.length; y++) for (let x = 1; x < m2[0].length - 1; x++) if (at8(x, y) === "." && floor(m2).has(x + "," + y) && at8(x, y - 1) === "#" && !(P.props || []).some((q13) => Math.abs(q13.x - x) + Math.abs(q13.y - y) < 2)) o.push({ x, y });
+    const m2 = P.map, at9 = (x, y) => m2[y]?.[x] || "#", o = [];
+    for (let y = 1; y < m2.length; y++) for (let x = 1; x < m2[0].length - 1; x++) if (at9(x, y) === "." && floor(m2).has(x + "," + y) && at9(x, y - 1) === "#" && !(P.props || []).some((q13) => Math.abs(q13.x - x) + Math.abs(q13.y - y) < 2)) o.push({ x, y });
     o.sort((a, b) => h(a.x, a.y, place + "!") - h(b.x, b.y, place + "!"));
     return boxes[place] = o[0] ? { id: "alarm-" + place, ...o[0] } : null;
   }
@@ -21519,7 +21748,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   var folk = (s) => alive(s).filter((u) => human2(u) && !u.boss && !u.errand && (!u.chief || u.hp < u.hpMax * 0.5));
   var canAsk = (s, u) => u.id === "you" && s.round > 1 && (s.asks || 0) < 2 && s.askedAt !== s.round && folk(s).length > 0;
-  var askDC = (s, u) => 12 + Math.floor(u.level * 0.6) + Math.round(8 * alive(s).length / (s.many || alive(s).length)) - (lost(s) ? 3 : 0) - 2 * Math.max(0, ...folk(s).map((f57) => f57.yields || 0));
+  var askDC = (s, u) => 12 + Math.floor(u.level * 0.6) + Math.round(8 * alive(s).length / (s.many || alive(s).length)) - (lost(s) ? 3 : 0) - 2 * Math.max(0, ...folk(s).map((f58) => f58.yields || 0));
   var best2 = (u) => Math.max(u.skill?.persuasion || 0, u.skill?.intimidation || 0);
   var askPct = (s, u) => Math.max(5, Math.min(95, (21 - askDC(s, u) + best2(u)) * 5));
   function ask(s, u) {
@@ -21528,7 +21757,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     s.askedAt = s.round;
     const ok2 = d20(s.r) + best2(u) >= askDC(s, u), l = folk(s).sort((a, b) => a.hp / a.hpMax - b.hp / b.hpMax), n = lost(s) || l.length < 3 ? l.length : Math.ceil(l.length / 2);
     if (s.on) s.on({ t: "ask", u, ok: ok2 });
-    if (ok2) for (const f57 of l.slice(0, n)) quit(s, f57);
+    if (ok2) for (const f58 of l.slice(0, n)) quit(s, f58);
     return ok2;
   }
   var all = (map2, u, n) => [...reach({ map: map2, units: [] }, u, n).values()];
@@ -21850,7 +22079,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/talk.js
   var newTalk = (scene) => ({ scene, flags: /* @__PURE__ */ new Set(), used: /* @__PURE__ */ new Set(), strain: 0, standing: {}, end: null });
-  var has5 = (t, f57) => (Array.isArray(f57) ? f57 : [f57]).some((x) => t.flags.has(x));
+  var has5 = (t, f58) => (Array.isArray(f58) ? f58 : [f58]).some((x) => t.flags.has(x));
   function look(t, o, heroes) {
     const who = o.skill ? [...heroes].sort((a, b) => b.skill[o.skill] - a.skill[o.skill])[0] : null, lever2 = !!o.lever && has5(t, o.lever), dc2 = o.skill ? o.dc - (lever2 ? 5 : 0) : 0, rep2 = o.skill ? t.rep?.(o.skill) || 0 : 0, sense = o.skill === "insight" && (who.path === "reader" || who.cls === "adept" && who.level >= 2 && !t.used.has("sense")), p = o.skill ? Math.max(0, Math.min(1, (21 - dc2 + who.skill[o.skill] + rep2) / 20)) : 1, help = o.skill && !sense ? helper(o, who, heroes, p) : null, adv = sense || help ? 1 : 0;
     return { ...o, who, lever: lever2, dc: dc2, adv, help, sense, rep: rep2, chance: adv ? 1 - (1 - p) ** 2 : p };
@@ -21865,7 +22094,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       ok2 = roll + o.who.skill[o.skill] + (o.rep || 0) >= o.dc;
     }
     const res = ok2 ? o.win : o.lose;
-    for (const f57 of res.set || []) t.flags.add(f57);
+    for (const f58 of res.set || []) t.flags.add(f58);
     if (!ok2) t.strain++;
     for (const k in res.standing || {}) t.standing[k] = (t.standing[k] || 0) + res.standing[k];
     let lines = res.lines;
@@ -22240,8 +22469,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       const S = this.S, p = who === "you" ? S.hero : { ...CREW[who], ...S.train?.[who] || {}, id: who }, now2 = S.arms?.[who] || [], rest2 = now2.filter((w2) => kindOf(w2) !== kindOf(id)), a = this.figure(p, now2), b = this.figure(p, off ? rest2 : [...rest2, id]), o = [], d = (n, x, y) => {
         if (Math.abs(y - x) > 0.01) o.push([n, Math.round((y - x) * 10) / 10]);
       }, g = (u) => u.weapons.find((w2) => !w2.power && !w2.melee), m2 = (u) => u.weapons.find((w2) => !w2.power && w2.melee), k = (slot) => slot === "gun" ? g : m2;
-      for (const [t, f57] of [["gun", g], ["blade", m2]]) {
-        const x = f57(a), y = f57(b);
+      for (const [t, f58] of [["gun", g], ["blade", m2]]) {
+        const x = f58(a), y = f58(b);
         if (x && y) {
           d(t + " to hit", x.atk, y.atk);
           d(t + " damage", avg(x.dice) + x.bonus, avg(y.dice) + y.bonus);
@@ -22276,15 +22505,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       });
       this.ui.party?.(this.party);
     }
-    has(...f57) {
-      return f57.every((x) => this.S.flags.has(x));
+    has(...f58) {
+      return f58.every((x) => this.S.flags.has(x));
     }
-    any(...f57) {
-      return f57.some((x) => this.S.flags.has(x));
+    any(...f58) {
+      return f58.some((x) => this.S.flags.has(x));
     }
-    set(...f57) {
-      for (const x of f57) this.S.flags.add(x);
-      if (f57.some((x) => x === "anchor" || x === "act2" || x === "home")) fitHull(this.S);
+    set(...f58) {
+      for (const x of f58) this.S.flags.add(x);
+      if (f58.some((x) => x === "anchor" || x === "act2" || x === "home")) fitHull(this.S);
     }
     goal(t) {
       if (this.S.goal !== t) {
@@ -22509,9 +22738,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       u.kits++;
       this.ui.note?.(`Medkit for ${u.id === "you" ? "you" : u.name}`);
     }
-    stand(f57, n) {
-      this.S.standing[f57] = Math.max(-3, Math.min(3, (this.S.standing[f57] || 0) + n));
-      this.ui.note?.(`${FACTIONS[f57]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`);
+    stand(f58, n) {
+      this.S.standing[f58] = Math.max(-3, Math.min(3, (this.S.standing[f58] || 0) + n));
+      this.ui.note?.(`${FACTIONS[f58]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`);
     }
     like(id, n) {
       if (stranger(this.S, id)) return;
@@ -22539,7 +22768,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (this.hush) return;
       for (const [w1, t] of lines) {
         const q13 = /^(\w+)\?$/.exec(w1), w02 = q13 ? stranger(this.S, q13[1]) || this.away(q13[1]) && !together(this.S, q13[1]) ? "you" : q13[1] : w1, m2 = /^\w+([!~])$/.exec(w02), w2 = m2 ? w02.slice(0, -1) : w02 === "@" ? this.who || "you" : w02, off = this.away(w2), all2 = off && together(this.S, w2);
-        if (off && !m2 && !all2 || stranger(this.S, w2)) continue;
+        if (off && !m2 && !all2 || stranger(this.S, w2) && !(m2 && this.S.held?.w === w2)) continue;
         if (w2 && w2 !== "you") (this.S.met ||= {})[w2] = 1;
         await this.ui.line(w2, t, off ? { came: all2 || m2[1] === "!", radio: !all2 && m2[1] === "~" } : void 0);
       }
@@ -22626,10 +22855,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     // Bring a fight up to what this level can handle, with more of whoever is already there.
     muscle(foes3, scale, l = foeLevel(this.S)) {
       if (l < 4) return foes3;
-      const kinds = [...new Set(foes3.map((f57) => f57[0]))].filter((k) => !/enforcer|walker|mender|spotter/.test(k)), want = BUDGET[l][0] * scale, sum = () => foes3.reduce((t, f57) => t + THREAT[f57[0]], 0);
+      const kinds = [...new Set(foes3.map((f58) => f58[0]))].filter((k) => !/enforcer|walker|mender|spotter/.test(k)), want = BUDGET[l][0] * scale, sum = () => foes3.reduce((t, f58) => t + THREAT[f58[0]], 0);
       foes3 = [...foes3];
       for (let i = 0; kinds.length && foes3.length < 9 && want - sum() >= THREAT[kinds[i % kinds.length]] * 0.75; i++) {
-        const k = kinds.sort((a, b) => THREAT[b] - THREAT[a])[i % kinds.length], like = foes3.filter((f57) => f57[0] === k), n = like.at(-1);
+        const k = kinds.sort((a, b) => THREAT[b] - THREAT[a])[i % kinds.length], like = foes3.filter((f58) => f58[0] === k), n = like.at(-1);
         foes3.push([k, n[1] + (i % 2 ? 1 : -1), n[2] + i % 3 - 1, n[3].replace(/ \d+$/, "") + " " + (like.length + 1)]);
       }
       return foes3;
@@ -22638,11 +22867,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     thin(foes3, l = foeLevel(this.S)) {
       this.stout = 1;
       if (l < 5 || foes3.length <= 9) return foes3;
-      const base3 = (f57) => (f57[3] || "").replace(/ \d+$/, ""), sum = () => foes3.reduce((t, f57) => t + THREAT[f57[0]], 0), was2 = sum();
+      const base3 = (f58) => (f58[3] || "").replace(/ \d+$/, ""), sum = () => foes3.reduce((t, f58) => t + THREAT[f58[0]], 0), was2 = sum();
       foes3 = [...foes3];
       while (foes3.length > 9) {
         const by = {};
-        for (const f57 of foes3) (by[base3(f57) + f57[0]] ??= []).push(f57);
+        for (const f58 of foes3) (by[base3(f58) + f58[0]] ??= []).push(f58);
         const g = Object.values(by).sort((a, b) => b.length - a.length)[0];
         if (g.length < 3) break;
         foes3.splice(foes3.indexOf(g.at(-1)), 1);
@@ -22700,22 +22929,22 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       if (!exact) goal3 = more(this.S.place, foes3, goal3, this.party[0], LV);
       this.t = null;
-      const size = foes3.length, steep = STEEP(this.S), late5 = !this.S.flags.has("act2") && LV >= 4, over3 = late5 ? Math.max(0, this.S.level - LV) : 0, d0 = DIFFICULTY[this.S.diff ?? 1], D5 = late5 && d0[0] > 1 ? LV < 5 ? [d0[0] * 1.2, d0[1] * 1.06, d0[2]] : [d0[0] * (1.3 + 0.05 * over3), d0[1] * (1.2 + 0.12 * over3), d0[2] + 1 + Math.ceil(over3 / 2)] : d0[0] > 1 && this.S.flags.has("ac") ? [d0[0] * 1.3, d0[1] * 1.18, d0[2] + 1] : this.S.flags.has("om") && !this.S.flags.has("om-done") && /^(terrace|rain|moot|laststep|hollow|lantern|mere|thirteen|seedhouse|choir|eleven)$/.test(this.S.place || "") ? [d0[0] * 0.93, d0[1] * 0.92, d0[2]] : d0;
+      const size = foes3.length, steep = STEEP(this.S), late6 = !this.S.flags.has("act2") && LV >= 4, over3 = late6 ? Math.max(0, this.S.level - LV) : 0, d0 = DIFFICULTY[this.S.diff ?? 1], D5 = late6 && d0[0] > 1 ? LV < 5 ? [d0[0] * 1.2, d0[1] * 1.06, d0[2]] : [d0[0] * (1.3 + 0.05 * over3), d0[1] * (1.2 + 0.12 * over3), d0[2] + 1 + Math.ceil(over3 / 2)] : d0[0] > 1 && this.S.flags.has("ac") ? [d0[0] * 1.3, d0[1] * 1.18, d0[2] + 1] : this.S.flags.has("om") && !this.S.flags.has("om-done") && /^(terrace|rain|moot|laststep|hollow|lantern|mere|thirteen|seedhouse|choir|eleven)$/.test(this.S.place || "") ? [d0[0] * 0.93, d0[1] * 0.92, d0[2]] : d0;
       if ((this.S.diff ?? 1) !== 2) scale *= 0.88 ** Math.min(2, this.S.lost || 0);
       scale *= tougher(this.S);
       {
         const want = LV >= 4 ? BUDGET[LV][0] * scale * D5[0] : 0;
         if (few) {
-          this.stout = Math.min(2.1, Math.max(1, want / foes3.reduce((t, f57) => t + THREAT[f57[0]], 0)));
+          this.stout = Math.min(2.1, Math.max(1, want / foes3.reduce((t, f58) => t + THREAT[f58[0]], 0)));
         } else foes3 = this.thin(vary(this.muscle(foes3, scale * D5[0]), LV, this.r));
-        if (!few && LV >= 5 && foes3.length >= 9) this.stout = Math.min(1.35, Math.max(this.stout, want / foes3.reduce((t, f57) => t + THREAT[f57[0]], 0)));
+        if (!few && LV >= 5 && foes3.length >= 9) this.stout = Math.min(1.35, Math.max(this.stout, want / foes3.reduce((t, f58) => t + THREAT[f58[0]], 0)));
       }
       const stout = this.stout;
       const again2 = (this.S.diff ?? 1) !== 2 ? this.S.lost || 0 : Math.max(0, (this.S.lost || 0) - 2), ease = 0.9 ** Math.min(6, again2);
       if (again2 > 2 && foes3.length > 2) foes3 = foes3.slice(0, Math.ceil(foes3.length * (again2 > 4 ? 0.5 : 0.75)));
-      const lv3 = LV, thin = lv3 < 5 ? 1 : Math.min(1, Math.max(0.62, BUDGET[lv3][0] * scale * D5[0] / foes3.reduce((t, f57) => t + THREAT[f57[0]], 0)));
+      const lv3 = LV, thin = lv3 < 5 ? 1 : Math.min(1, Math.max(0.62, BUDGET[lv3][0] * scale * D5[0] / foes3.reduce((t, f58) => t + THREAT[f58[0]], 0)));
       if ((this.S.diff ?? 1) === 0 && foes3.length > 4) foes3 = foes3.slice(0, Math.ceil(foes3.length * 0.85));
-      const side2 = foes3.some((f57) => MASKED.test(f57[3])) ? "masked" : foes3.some((f57) => SPACER.test(f57[3])) ? "spacer" : "";
+      const side2 = foes3.some((f58) => MASKED.test(f58[3])) ? "masked" : foes3.some((f58) => SPACER.test(f58[3])) ? "spacer" : "";
       const n = {}, taken2 = /* @__PURE__ */ new Set(), make = ([k, x, y, name, was2]) => {
         n[k] = (n[k] || 0) + 1;
         const u = makeEnemy(k, n[k], rankFor(LV));
@@ -22747,8 +22976,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       let g = null;
       if (goal3) {
         const map2 = PLACES[this.S.place].map;
-        g = { ...goal3, zone: (PLACES[this.S.place].moved && goal3.type === "reach" ? clear(map2, this.party[0], goal3.zone) : goal3.zone)?.filter(([x, y]) => open(map2[y]?.[x] || "#")).map(([x, y]) => ({ x, y })), points: goal3.points?.map(([x, y, label]) => ({ x, y, label })), waves: (goal3.waves || []).map((w2) => ({ at: w2.at, call: w2.call, units: w2.foes.map((f57) => {
-          const n0 = taken2.size, u = make(f57);
+        g = { ...goal3, zone: (PLACES[this.S.place].moved && goal3.type === "reach" ? clear(map2, this.party[0], goal3.zone) : goal3.zone)?.filter(([x, y]) => open(map2[y]?.[x] || "#")).map(([x, y]) => ({ x, y })), points: goal3.points?.map(([x, y, label]) => ({ x, y, label })), waves: (goal3.waves || []).map((w2) => ({ at: w2.at, call: w2.call, units: w2.foes.map((f58) => {
+          const n0 = taken2.size, u = make(f58);
           if (taken2.size > n0) taken2.delete(u.x + "," + u.y);
           return u;
         }) })) };
@@ -22886,7 +23115,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
       }
       for (const k in t.standing) if (t.standing[k]) this.stand(k, t.standing[k]);
-      for (const f57 of t.flags) this.set("dock-" + f57);
+      for (const f58 of t.flags) this.set("dock-" + f58);
       if (t.end !== "fight") this.xp(PAY.fight);
       return t.end;
     }
@@ -22897,6 +23126,38 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         if (!quiet) this.ui.note?.(CREW[id].name + " joins you");
         await this.ui.refresh?.();
       }
+    }
+    // Somebody taken off you for a while. They're in neither list, so they can't fight or stand about on the ship, and they only speak where the story puts them in front of you (a line marked with !). The first of the people left behind comes along in their place
+    async hold(w2) {
+      const S = this.S;
+      if (S.held) return;
+      const c = S.crew.indexOf(w2), b = (S.bench || []).indexOf(w2);
+      if (c < 0 && b < 0) return;
+      let sub = null;
+      if (c >= 0) {
+        S.crew.splice(c, 1);
+        if (S.bench?.length) {
+          sub = S.bench.shift();
+          S.crew.splice(c, 0, sub);
+        }
+      } else S.bench.splice(b, 1);
+      S.held = { w: w2, crew: c >= 0, sub };
+      this.muster(false);
+      await this.ui.refresh?.();
+    }
+    async free() {
+      const S = this.S, h2 = S.held;
+      if (!h2) return;
+      delete S.held;
+      S.bench ||= [];
+      const i = h2.crew && h2.sub ? S.crew.indexOf(h2.sub) : -1;
+      if (i >= 0) {
+        S.crew[i] = h2.w;
+        S.bench.unshift(h2.sub);
+      } else if (h2.crew && S.crew.length < 3) S.crew.push(h2.w);
+      else S.bench.push(h2.w);
+      this.muster(false);
+      await this.ui.refresh?.();
     }
     async move(place, x, y, exact) {
       if (place === "ship") fitHull(this.S);
@@ -22991,7 +23252,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     // A game saved before a scene was written has already gone past it
     catchUp() {
       const F2 = this.S.flags;
-      for (const [later2, f57] of [["tn-una", "tn-out"], ["tn-hold", "tn-lemon"], ["tn-relief", "tn-lemon"], ["a3-eve", "a3-room"]]) if (F2.has(later2)) F2.add(f57);
+      for (const [later2, f58] of [["tn-una", "tn-out"], ["tn-hold", "tn-lemon"], ["tn-relief", "tn-lemon"], ["a3-eve", "a3-room"]]) if (F2.has(later2)) F2.add(f58);
       if (F2.has("mail-marrable") && !["fr-s", "fr-b", "fr-f"].some((k) => F2.has(k))) F2.add("fr-f");
     }
   };
@@ -23078,18 +23339,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function add2($, place, p) {
     if (!$.has("dockdone")) return;
     for (const [pl, x, y, label, n, text, give, keys] of BOXES) {
-      const f57 = "box-" + pl;
-      if (pl === place) $.has(f57) ? p(f57, +x, +y, label + " (empty)", ($2) => $2.ui.note?.("It’s empty")) : p(f57, +x, +y, label, ($2) => openBox($2, f57, label, n, text, give, keys));
+      const f58 = "box-" + pl;
+      if (pl === place) $.has(f58) ? p(f58, +x, +y, label + " (empty)", ($2) => $2.ui.note?.("It’s empty")) : p(f58, +x, +y, label, ($2) => openBox($2, f58, label, n, text, give, keys));
     }
   }
-  async function openBox($, f57, label, n, text, give, keys) {
-    const a = await $.ask($.has(f57 + "-try") ? keys ? "It’s still locked. It’s got a little red light on now." : "It’s still locked. You’ve bent one pick on it already." : label + ".", [keys ? { id: "pick", text: "See what it says to you.", skill: "systems", dc: 8 + n * 2, hack: n } : { id: "pick", text: "See if you can open it.", skill: "sleight", dc: 8 + n * 2, lock: n }, { id: "boot", text: "Break it open.", skill: "athletics", dc: 9 + n * 2 }, { id: "no", text: "It isn’t yours." }]);
+  async function openBox($, f58, label, n, text, give, keys) {
+    const a = await $.ask($.has(f58 + "-try") ? keys ? "It’s still locked. It’s got a little red light on now." : "It’s still locked. You’ve bent one pick on it already." : label + ".", [keys ? { id: "pick", text: "See what it says to you.", skill: "systems", dc: 8 + n * 2, hack: n } : { id: "pick", text: "See if you can open it.", skill: "sleight", dc: 8 + n * 2, lock: n }, { id: "boot", text: "Break it open.", skill: "athletics", dc: 9 + n * 2 }, { id: "no", text: "It isn’t yours." }]);
     if (a.id === "no") return;
     if (!a.ok) {
-      $.set(f57 + "-try");
+      $.set(f58 + "-try");
       return $.say([["", a.id === "pick" ? keys ? "It locks you out, and plays you a short sad tune." : "It isn’t having it. You put the bits of your pick in your pocket." : "You hurt your foot. The box is fine."]]);
     }
-    $.set(f57);
+    $.set(f58);
     if (a.id === "pick") {
       await $.say([["", text]]);
       give($);
@@ -23782,11 +24043,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/bands.js
   init_kit();
   init_tern2();
-  var f41 = ($, ...x) => $.has(...x);
+  var f42 = ($, ...x) => $.has(...x);
   var BANDS = {
     kettle: {
       at: "mine",
-      when: ($) => f41($, "dockdone") && !f41($, "collapse"),
+      when: ($) => f42($, "dockdone") && !f42($, "collapse"),
       label: "Three guards, round a kettle",
       foes: [["trooper", 11, 30, "Shaft Guard 1"], ["gunner", 13, 31, "Shaft Gunner"], ["raider", 10, 32, "Hired Gun 1"]],
       seen: `Three of them, round a kettle, with their boots off. The one with the gun's doing the crossword.
@@ -23808,7 +24069,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     tolls: {
       at: "flats",
-      when: ($) => f41($, "dockdone") && !f41($, "act1-done"),
+      when: ($) => f42($, "dockdone") && !f42($, "act1-done"),
       label: "A man with a cash tin, out here",
       foes: [["raider", 15, 28, "Toll Man"], ["thug", 13, 30, "Toll Man's Cousin 1"], ["thug", 17, 30, "Toll Man's Cousin 2"], ["gunner", 15, 31, "Toll Man's Aunt"]],
       seen: `He's put a table up, in the middle of nothing, and he's sitting at it.
@@ -23827,7 +24088,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     pegs: {
       at: "terrace",
-      when: ($) => f41($, "om") && !f41($, "om-done"),
+      when: ($) => f42($, "om") && !f42($, "om-done"),
       label: "Some people in green, hammering",
       foes: [["trooper", 19, 22, "Clearance Hand 1"], ["trooper", 22, 23, "Clearance Hand 2"], ["raider", 18, 24, "Clearance Hand 3"], ["spotter", 21, 21, "Clearance Surveyor"]],
       seen: `They're knocking little green pegs into the ground, in a line, right through the beans.
@@ -23847,7 +24108,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     clip: {
       at: "hollow",
-      when: ($) => f41($, "om") && !f41($, "om-done"),
+      when: ($) => f42($, "om") && !f42($, "om-done"),
       label: "Something going snip",
       foes: [["drone", 15, 26, "Pruner 1"], ["drone", 18, 28, "Pruner 2"], ["drone", 13, 28, "Pruner 3"], ["walker", 16, 29, "Old Gardener"]],
       seen: `The snipping stops. That's worse.
@@ -23867,7 +24128,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     stove: {
       at: "mile",
-      when: ($) => !f41($, "tn-done"),
+      when: ($) => !f42($, "tn-done"),
       label: "Four men, and somebody else's stove",
       foes: [["trooper", 74, 28, "Landfall Lookout 1"], ["raider", 76, 30, "Landfall Lookout 2"], ["gunner", 73, 31, "Landfall Rifle"], ["trooper", 77, 28, "Landfall Lookout 3"]],
       seen: `They've dug themselves a hole, and they've put a stove in it. You can see where it's been dragged.
@@ -23887,7 +24148,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     steam: {
       at: "causeway",
-      when: ($) => f41($, "br") && !f41($, "br-done"),
+      when: ($) => f42($, "br") && !f42($, "br-done"),
       label: "Machines, going through the wash",
       foes: [["drone", 22, 19, "Cordon Drone 1"], ["drone", 25, 21, "Cordon Drone 2"], ["burner", 21, 22, "Cordon Cleanser"], ["drone", 19, 20, "Cordon Drone 3"]],
       seen: `They've got everybody's bedding in a heap on the sand, and they're spraying it.
@@ -23907,7 +24168,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     pies: {
       at: "long",
-      when: ($) => f41($, "a3-mile") && !f41($, "a3-done"),
+      when: ($) => f42($, "a3-mile") && !f42($, "a3-done"),
       label: "Four of the Order, guarding a barrow",
       foes: [["trooper", 77, 28, "Masked Order Guard 1"], ["trooper", 80, 28, "Masked Order Guard 2"], ["gunner", 78, 30, "Masked Order Gunner"], ["trooper", 81, 31, "Masked Order Guard 3"]],
       seen: `"This is evidence," says the one on the left.
@@ -23926,7 +24187,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     breakt: {
       at: "loop",
-      when: ($) => f41($, "ci-loop") && !f41($, "chi-done"),
+      when: ($) => f42($, "ci-loop") && !f42($, "chi-done"),
       label: "Meter men, on their break",
       foes: [["trooper", 82, 7, "Meter Man 1"], ["raider", 82, 9, "Meter Man 2"], ["gunner", 81, 12, "Meter Marksman"], ["trooper", 80, 11, "Meter Man 3"]],
       seen: `"Break's over," says one of them.
@@ -23947,7 +24208,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     trunks: {
       at: "baggage",
-      when: ($) => f41($, "pp") && !f41($, "pp-done"),
+      when: ($) => f42($, "pp") && !f42($, "pp-done"),
       label: "Footmen, up to the elbows",
       foes: [["raider", 9, 16, "House Footman 1"], ["raider", 12, 17, "House Footman 2"], ["trooper", 7, 18, "House Guard 1"], ["raider", 10, 14, "House Footman 3"]],
       seen: `"Quite routine," says the tallest, with his arm in somebody's trunk up to the shoulder.`,
@@ -23961,8 +24222,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   };
   for (const k in BANDS) BANDS[k].id = k;
-  var done3 = ($, k) => f41($, "bd-" + k);
-  var took = ($, k) => f41($, "bt-" + k);
+  var done3 = ($, k) => f42($, "bd-" + k);
+  var took = ($, k) => f42($, "bt-" + k);
   async function meet($, k, how = "seen") {
     const b = BANDS[k];
     if (done3($, k)) return;
@@ -24071,11 +24332,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   };
   async function dice2($, who, lines) {
-    const f57 = "dice-" + who;
+    const f58 = "dice-" + who;
     if (!$.S.quests?.dice) {
       q9($, "dice", "Threes: roll as often as you dare, closest to thirteen without going over wins the round. First to two rounds. Beat four different players.");
     }
-    await $.say([[who, $.next(f57, lines)]]);
+    await $.say([[who, $.next(f58, lines)]]);
     const a = await $.ask("A cup, two mugs and a scatter of bone dice.", [{ id: "play", text: "Deal me in." }, { id: "rules", text: "Remind me how it goes?" }, { id: "bye", text: "Another time." }]);
     if (a.id === "bye") return;
     if (a.id === "rules") await $.say([[who, "Roll a die. Roll another. Stop when you like. Closest to thirteen, and not a pip over. First to two rounds. And you knock three times for luck, or it’s rude."]]);
@@ -24128,8 +24389,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (me === 2) {
-      if (!$.has(f57)) {
-        $.set(f57);
+      if (!$.has(f58)) {
+        $.set(f58);
         const n = DICE.filter((x) => $.has("dice-" + x)).length;
         await $.say([[who, "Well, that’s me beaten. There’s a mark on your cup now. People’ll see it."]]);
         if (n >= 4 && $.active("dice")) {
@@ -24897,7 +25158,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.muster(false);
     await $.after.kestrel($);
   }
-  var rescued = ($) => ["deep-west", "deep-north", "deep-east"].filter((f57) => $.has(f57)).length;
+  var rescued = ($) => ["deep-west", "deep-north", "deep-east"].filter((f58) => $.has(f58)).length;
   async function collapse($) {
     $.set("collapse");
     await $.say([["", "Then the floor drops a hand’s breadth, and stops, and everybody in the tunnel stops breathing with it."], ["juno", "That’s level two. Nobody move. Listen."], ["", "Far down, a long way under your boots, there’s a knocking on a pipe."], ["juno", $.has("thin") ? "Somebody’s still counting, then. And the pins are down there too." : "Twelve down there. The pins are down there too. So that’s easy. We were going anyway."]]);
@@ -25134,7 +25395,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     else p("crew", 10, 6, "The crew", rest);
   } };
   Object.assign(EXTRA, {});
-  var seen3 = ($) => ["c-hands", "c-tanks", "c-table"].filter((f57) => $.has(f57)).length;
+  var seen3 = ($) => ["c-hands", "c-tanks", "c-table"].filter((f58) => $.has(f58)).length;
   async function enter($) {
     $.set("candle-in");
     await $.move("candle", 1, 5);
@@ -25282,10 +25543,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     add($, place, p) {
       for (const u of people16[place]?.($) || []) if (/^a\d/.test(u.id)) p(u.id, u.x, u.y, FOLK19[u.id][0], bark(u.id));
       (CACHE[place] || []).forEach(([x, y, label, text, arm3], i) => {
-        const f57 = `cache-${place}-${i}`;
-        if ($.has("dockdone") && $.has(f57)) p(f57, x, y, label + " (empty)", ($2) => $2.ui.note?.("It’s empty"));
-        else if ($.has("dockdone")) p(f57, x, y, label, async () => {
-          $.set(f57);
+        const f58 = `cache-${place}-${i}`;
+        if ($.has("dockdone") && $.has(f58)) p(f58, x, y, label + " (empty)", ($2) => $2.ui.note?.("It’s empty"));
+        else if ($.has("dockdone")) p(f58, x, y, label, async () => {
+          $.set(f58);
           await $.say([["", text]]);
           $.find();
           if (arm3) $.loot(arm3);
@@ -25700,7 +25961,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const them = [["enforcer", 4, 7, "Boarding Sergeant"], ["trooper", 5, 8, "Boarder 1"], ["trooper", 8, 2, "Boarder 2"], ["gunner", 3, 8, "Boarding Gunner"], ["trooper", 8, 13, "Boarder 3"], ["trooper", 2, 7, "Boarder 4"], ["mender", 20, 7, "Boarder Medic"], ["gunner", 21, 8, "Boarding Gunner 2"], ["drone", 19, 6, "Breaching Drone 1"], ["drone", 19, 9, "Breaching Drone 2"]].slice(0, 10 - ($.has("cutter-slow") ? 2 : 0));
     if (a.id === "stand") await hold($);
     await $.move("ship", 14, 8);
-    if (a.id === "stand") await reel($, "boarders", them.filter((f57) => f57[1] < 6 && f57[2] > 5));
+    if (a.id === "stand") await reel($, "boarders", them.filter((f58) => f58[1] < 6 && f58[2] > 5));
     const won = a.id !== "stand" || await $.fight(them, { scale: 0.68, goal: { type: "leader", text: "Put the sergeant down, and the rest will go back the way they came." } });
     $.set(won ? "boarders-beaten" : "boarders-left");
     await theft($, won);
@@ -25895,8 +26156,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", "Carpet. Actual carpet."], ["", "The kettle in the canteen is warm. Thirty desks. Thirty chairs. One person typing, somewhere, a long way off."], ["neve", "Where is everybody?"]]);
     if (onFloor($)) $.goal("Search the Company Floor for anything that shows the hall what Dray was hiding: the mail room, the archive and payroll.");
   }
-  var floorStep = async ($, f57) => {
-    $.set(f57);
+  var floorStep = async ($, f58) => {
+    $.set(f58);
     const n = ["fl-mail", "fl-archive", "fl-pay"].filter((x) => $.has(x)).length;
     $.goal(n < 3 ? `Search the Company Floor. Found ${n} of 3: ${[["fl-mail", "the mail room"], ["fl-archive", "the archive"], ["fl-pay", "payroll"]].filter((x) => !$.has(x[0])).map((x) => x[1]).join(" and ")} still to see.` : "You’ve got what you came up for. Get back to the lift.");
     if (n === 3) await $.say([["neve", "Shh."], ["", "The typing has stopped. In the corridor, on that thick carpet, several people are trying to walk quietly in heavy boots. It nearly works."]]);
@@ -26249,7 +26510,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/hearing.js
   var FOLK21 = { thorne: ["Counsel Thorne", "thorne"], ...Object.fromEntries(["miner", "cook", "miner-f", "orun-m", "bett", "clerk", "sael-f", "miner", "vash-m"].map((l, i) => ["c" + (i + 1), ["Someone from Inari", l]])) };
   var crowd = (list, turn) => list.map(([x, y], i) => ({ id: "c" + (i + 1), x, y, turn: turn ?? (x + y) % 6 }));
-  var leads = ($) => ["lead-slip", "lead-shift", "lead-bond", "lead-knew"].filter((f57) => $.has(f57)).length;
+  var leads = ($) => ["lead-slip", "lead-shift", "lead-bond", "lead-knew"].filter((f58) => $.has(f58)).length;
   var people18 = {
     under($) {
       return $.has("rowcall") && !$.has("rowdone") ? crowd([[10, 6], [11, 8], [12, 5], [16, 6], [17, 8], [18, 5], [15, 9], [9, 9], [12, 9]]) : [];
@@ -26291,8 +26552,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["orlan", "There’s a lift between the canteen and the clinic. Nobody on this moon has ever been up it."]]);
     $.goal("Before the hearing: find out who told Maddox about the container (Haskin’s office, the Air Works, the Lower Row), and what Dray is hiding on the Company Floor.");
   }
-  var lead3 = async ($, f57) => {
-    $.set(f57);
+  var lead3 = async ($, f58) => {
+    $.set(f58);
     const n = leads($);
     $.goal(n < 3 ? `Find out who told Maddox about the container. Leads found: ${n}. Try Haskin’s office, the Air Works and the Lower Row.` : $.has("accused") ? "You know who told Maddox. Open the hearing in the Assembly hall." : $.has("floor-done") ? "It all points to the night engineer. Talk to Ivo at the Air Works, or go straight to the hearing." : "It all points to the night engineer, Ivo, at the Air Works. And there’s still whatever Dray is hiding, up on the Company Floor.");
     if (n === 3) await $.say([["neve", "The paper’s from the Air Works. The hour’s the night shift. And somebody’s kid got a present that same day."], ["", "She says it lightly. She has gone quite white."]]);
@@ -26521,7 +26782,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if ($.has("g-stairs") || $.has("g-sign")) await $.say([["", $.has("g-sign") ? "They stop at the top. One of them says, “Aunt Sefa?” Three pairs of boots go back the way they came." : "The first one down finds the first step. After that he finds all of them."]]);
     const less = Math.min(5, g);
     const one = [["trooper", 4, 6, "Company Guard 1"], ["trooper", 5, 8, "Company Guard 2"], ["raider", 3, 8, "Hired Gun 1"], ["gunner", 2, 6, "Company Gunner"], ["raider", 6, 6, "Hired Gun 2"], ["trooper", 3, 5, "Company Guard 3"], ["drone", 4, 9, "Company Drone 1"], ["drone", 5, 5, "Company Drone 2"], ["burner", 2, 8, "Company Burner"], ["raider", 7, 5, "Hired Gun 3"]].slice(0, 10 - Math.ceil(less / 2));
-    await reel($, "raid", one.filter((f57) => f57[0] !== "drone"));
+    await reel($, "raid", one.filter((f58) => f58[0] !== "drone"));
     await $.say([["", $.has("g-doors") ? "Then the far doors boom. And boom. And hold. You hear swearing on the other side, and it is music." : "Then the far doors fold in like cardboard."], ["", "They come down the stairs in a block this time. Deputy Crane’s behind them, in an overseer’s armor that wasn’t made for him."], ["crane", "Sefa. Old Bram. Mrs. Pim, behind the door. The midwife. Good evening."], ["crane", "I said I’d remember who came out to cheer."], ["you", "So will they."], ["", "He reads out fourteen names. He knows which corridor each of them lives in."], ...$.has("rusk-held") || $.has("rusk-told") || $.has("truce-juno") ? [["rusk", "Deputy. Stand them down."], ["", "She’s come down behind them, on her own, with her arm strapped up. She hasn’t got a weapon."], ["rusk", "Then you’ll have to do me as well."], ["juno", "…Palm flat, Maddox."], ["rusk", "Palm flat."]] : []]);
     const help = $.has("rusk-held") || $.has("rusk-told") || $.has("truce-juno") ? 1 : 0;
     const two2 = [["enforcer", 5, 7, "Deputy Crane"], ["trooper", 4, 6, "Company Veteran 1"], ["trooper", 4, 8, "Company Veteran 2"], ["gunner", 2, 7, "Company Gunner 1"], ["gunner", 3, 5, "Company Gunner 2"], ["trooper", 6, 5, "Company Guard 5"], ["trooper", 6, 9, "Company Guard 6"], ["raider", 7, 8, "Hired Gun 4"], ["drone", 3, 9, "Company Drone 3"], ["trooper", 23, 6, "Company Guard 7"], ["gunner", 22, 7, "Company Gunner 3"]].slice(0, ($.has("g-doors") ? 9 : 10) - Math.floor(less / 2) - help);
@@ -26548,7 +26809,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var shops_exports = {};
   __export(shops_exports, {
     FOLK: () => FOLK22,
-    late: () => late3,
+    late: () => late4,
     people: () => people19,
     shelf: () => shelf,
     spots: () => spots30
@@ -26617,10 +26878,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ]
   ];
   var FOLK22 = Object.fromEntries(KIDS.map((k) => [k[0], [k[1].split(",")[0], "vash-m"]]));
-  var at7 = (id, $) => KIDS.filter((k) => k[2] === id && $.has("act2"));
-  var people19 = Object.fromEntries(KIDS.map((k) => [k[2], ($) => at7(k[2], $).map((q13) => ({ id: q13[0], x: q13[3], y: q13[4], turn: 0 }))]));
-  var late3 = { people: people19, spots: Object.fromEntries(KIDS.map((k) => [k[2], ($, p) => {
-    for (const q13 of at7(k[2], $)) p(q13[0], q13[3], q13[4], q13[1], ($2) => sell($2, q13));
+  var at8 = (id, $) => KIDS.filter((k) => k[2] === id && $.has("act2"));
+  var people19 = Object.fromEntries(KIDS.map((k) => [k[2], ($) => at8(k[2], $).map((q13) => ({ id: q13[0], x: q13[3], y: q13[4], turn: 0 }))]));
+  var late4 = { people: people19, spots: Object.fromEntries(KIDS.map((k) => [k[2], ($, p) => {
+    for (const q13 of at8(k[2], $)) p(q13[0], q13[3], q13[4], q13[1], ($2) => sell($2, q13));
   }])) };
   async function sell($, [id, name, , , , hi, again2, stock]) {
     if (!$.has("kid-" + id)) {
@@ -26849,7 +27110,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_tern2();
   init_race();
   init_guide();
-  var f42 = ($, ...x) => $.has(...x);
+  var f43 = ($, ...x) => $.has(...x);
   var any14 = ($, ...x) => $.any(...x);
   T4.cast({ donal: ["Donal, on the left", "donal"], fitz: ["Fitz, on the right", "fitz"], sten: ["Sten, with no shoes on", "sten"], pack1: ["An ice hunter, asleep", "icehunter"], pack2: ["Another ice hunter", "icehunter"], pack3: ["A smaller ice hunter", "icehunter"], goat: ["The goat", null], bear: ["The bear", null], hanne: ["Hanne Rask", "hanne"], lund2: ["Sergeant Lund", "lund2"], tor: ["Tor’s knitting", null], bond: ["A bond clerk, on his own", "bond"] });
   T4.side("light", "The Left Half and the Right Half", "tn-meet1", [
@@ -26870,7 +27131,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         move: ["Look at the board. Who's winning?", "", { skill: "lore", dc: 19, win: `It's a draw. It's been a draw for nine years. If anybody'd made one more move, they'd have both seen it.`, lose: `It's chess. There's a horse.`, won: "li-draw" }]
       });
     } },
-    { f: "li-3", at: ["farlight", 12, 5, "The lamp's gone out"], who: [["fitz", 13, 5, -1.5], ["donal", 11, 5, 1.5]], text: ($) => f42($, "li-same") ? "The light went out, and there was a boat. They mended it between them. They were back on their own sides by the morning, and somebody had repainted the line." : "The light went out, and there was a boat. They had to talk, to mend it. Neither of them has stopped since.", run: async ($) => {
+    { f: "li-3", at: ["farlight", 12, 5, "The lamp's gone out"], who: [["fitz", 13, 5, -1.5], ["donal", 11, 5, 1.5]], text: ($) => f43($, "li-same") ? "The light went out, and there was a boat. They mended it between them. They were back on their own sides by the morning, and somebody had repainted the line." : "The light went out, and there was a boat. They had to talk, to mend it. Neither of them has stopped since.", run: async ($) => {
       await tell($, `It's just gone, all at once. And out past the point there's a little yellow light, going up and down, and it's coming in much too fast.
    donal: That's the *Marie*. That's Lotte's uncle. She'll be on the Teeth in ten minutes.
    fitz: It's the lens. It's the left half. It's always the left half!
@@ -26885,7 +27146,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      donal: Let me see that.
      They look for six seconds, which is a long time, with a boat.
      donal: Well, I'll be blowed. Get your end, you old fool!
-     fitz: *You* get *your* end!`, { if: f42($, "li-draw"), set: "li-talk" }],
+     fitz: *You* get *your* end!`, { if: f43($, "li-draw"), set: "li-talk" }],
         self: ["Take the left handle yourself.", `Donal stands there with his hands held out in front of him.
      donal: I'd have done it. I was going to do it.
      fitz: He was, you know.`]
@@ -26917,7 +27178,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      cass: It's the main one.
      He turns his net round, and stands up straight. He's still there when you get back.`, { like: ["cass", 1], set: "be-guard" }] });
     } },
-    { f: "be-2", wait: "tn-kettle", at: ["mile", 21, 13, "Something white, humming"], text: ($) => f42($, "be-kind") ? "The bear was a survey crawler with a rug on it. Somebody had been keeping it warm. It gives rides on Sundays." : "The bear was a survey crawler with a rug on it. It had been guarding a box of seed potatoes for forty years.", run: async ($) => {
+    { f: "be-2", wait: "tn-kettle", at: ["mile", 21, 13, "Something white, humming"], text: ($) => f43($, "be-kind") ? "The bear was a survey crawler with a rug on it. Somebody had been keeping it warm. It gives rides on Sundays." : "The bear was a survey crawler with a rug on it. It had been guarding a box of seed potatoes for forty years.", run: async ($) => {
       await tell($, `It *is* white. It *is* as big as a house. It gets up.
    It has a rug on. It's a proper one, about twenty rugs sewn together, and there are ears. Underneath it, something goes *mmmmmmm*.
    bear: HALT. SURVEY. PLEASE. KEEP. OFF.
@@ -26931,7 +27192,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       bear: OH. GOOD.`, lose: `bear: THAT. IS. LAST CENTURY'S. SIGN. OFF.`, won: "be-kind" }],
         fight: ["Get round it, and get the box.", ""]
       });
-      if (!f42($, "be-kind")) await battle($, [["walker", 22, 12, "The Bear"], ["drone", 18, 15, "Survey Drone 1"], ["drone", 25, 10, "Survey Drone 2"], ["stalker", 24, 15, "Ice Corer"]], { scale: 0.62, way: { q: "It’s stood up. It’s a survey machine, and it’s wearing most of a bear.", text: "Lie down. Bears like it when you lie down.", skill: "survival", dc: 17, win: "It sniffs you, with something that isn't a nose. It sits down next to you. It seems to have been wanting the company.", lose: "This one's read a different book." } }, `It's drawn a line in the snow with one foot, and you're on the other side of it. It's given you your hat back.`);
+      if (!f43($, "be-kind")) await battle($, [["walker", 22, 12, "The Bear"], ["drone", 18, 15, "Survey Drone 1"], ["drone", 25, 10, "Survey Drone 2"], ["stalker", 24, 15, "Ice Corer"]], { scale: 0.62, way: { q: "It’s stood up. It’s a survey machine, and it’s wearing most of a bear.", text: "Lie down. Bears like it when you lie down.", skill: "survival", dc: 17, win: "It sniffs you, with something that isn't a nose. It sits down next to you. It seems to have been wanting the company.", lose: "This one's read a different book." } }, `It's drawn a line in the snow with one foot, and you're on the other side of it. It's given you your hat back.`);
       await tell($, `"SEED POTATOES. 2806."
     ledger: They have been frozen for forty-one years. About a third of them are only asleep.`);
       $.set("tn-potatoes");
@@ -26963,7 +27224,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     cass: That's Sergeant Lund's writing.
     cass: She *left*. She was the first one who left.`) }
     ] },
-    { f: "hk-3", at: ["kettle", 17, 11, "A woman, filling a drum"], who: [["lund2", 18, 11, -1.2]], text: ($) => f42($, "hk-down") ? "Sergeant Lund ordered Cass down from Post Eleven. You told him that she was right. He went back up by dark. There hasn’t been a drum of oil since." : "Sergeant Lund ordered Cass down from Post Eleven. He said that he couldn’t. There hasn’t been a drum of oil since.", run: async ($) => {
+    { f: "hk-3", at: ["kettle", 17, 11, "A woman, filling a drum"], who: [["lund2", 18, 11, -1.2]], text: ($) => f43($, "hk-down") ? "Sergeant Lund ordered Cass down from Post Eleven. You told him that she was right. He went back up by dark. There hasn’t been a drum of oil since." : "Sergeant Lund ordered Cass down from Post Eleven. He said that he couldn’t. There hasn’t been a drum of oil since.", run: async ($) => {
       await tell($, `She's fifty, and square, and she's got soot up to the elbows. She sees the uniform before she sees who's in it, and she doesn't stand up.
    lund2: Patrolman. You've got flour on your ear.
    cass!: Yes, Sergeant.
@@ -26990,7 +27251,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    She's put her hand in one. It's the same size as hers.
    neve: There were forty of us. They made us so that we'd not feel the cold. I always thought I'd got a condition.`);
     } },
-    { f: "ba-2", at: ["mile", 5, 14, "A man, sitting on the ice in his shirt"], who: [["sten", 4, 14, -1], ["pack1", 3, 12, 0.6], ["pack2", 5, 12, 2.2], ["pack3", 7, 13, -2.4]], text: ($) => f42($, "ba-neve") ? "Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears." : "Sten is Number Twenty-Two, of forty. He’s a postman. He says it’s a good job for it.", run: async ($) => {
+    { f: "ba-2", at: ["mile", 5, 14, "A man, sitting on the ice in his shirt"], who: [["sten", 4, 14, -1], ["pack1", 3, 12, 0.6], ["pack2", 5, 12, 2.2], ["pack3", 7, 13, -2.4]], text: ($) => f43($, "ba-neve") ? "Sten is Number Twenty-Two. Neve’s Number Forty. They sat on the ice in their shirts, and compared ears." : "Sten is Number Twenty-Two, of forty. He’s a postman. He says it’s a good job for it.", run: async ($) => {
       await tell($, `A man of about thirty, with red hair, and a mailbag, is eating snow with a spoon. On both sides of him there's a drift, about as long as a boat. The drifts are breathing.
    sten: Sorry. Don't mind me. I know what it looks like. I run a bit hot.
    sten: That's what I tell people. It's the other way about, really. They hunt by the heat, these lads, and I don't give any off. They think I'm a rock. It's quite restful.
@@ -27005,14 +27266,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       sten: That's good, that is. I'll remember that. I'll tell the woman at the hulls.`, lose: `They land about ten feet away. It was a good idea. You can't feel your fingers, and now there are three of them on their feet.`, won: "ba-gloves" }],
         back: ['"Nobody run."', `Somebody's boot slips. It's a small sound, and it goes a long way.`]
       });
-      if (!f42($, "ba-sat") && !f42($, "ba-gloves")) {
+      if (!f43($, "ba-sat") && !f43($, "ba-gloves")) {
         await battle($, [["stalker", 9, 12, "Ice Hunter 1", "icehunter"], ["stalker", 4, 10, "Ice Hunter 2", "icehunter"], ["stalker", 9, 17, "Ice Hunter 3", "icehunter"]], { scale: 0.95 }, `You wake up in a snowdrift, with a mailbag on top of you. It's the only thing on the Mile that's the same temperature as he is.
      sten: They'd have come back for you. I told them you were a parcel.`);
         $.set("ba-shot");
         await tell($, `It's gone very quiet. Sten puts the spoon away.
      sten: No, I know. It was you or them. I'd known that one since she'd fit in the bag.`);
       }
-      if (with_ && !f42($, "ba-sat")) await tell($, `He stops, because he's looking at Neve. She has the same freckles.`);
+      if (with_ && !f43($, "ba-sat")) await tell($, `He stops, because he's looking at Neve. She has the same freckles.`);
       if (with_) {
         await tell($, `neve!: Behind the right ear.
      sten: …Twenty-two. You?
@@ -27065,8 +27326,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      ragna: He's nobody to do his buttons up. Look at him.`, { set: "pa-cake", like: ["cass", 1] }]
       });
     } },
-    { f: "pa-2", if: ($) => f42($, "pa-burn") || f42($, "pa-cake"), at: ["strand", 21, 15, "A barrel, burning nicely"], who: [["bond", 20, 15, 1.4], ["ragna", 22, 15, -1.4]], text: ($) => f42($, "pa-burn") ? "Three hundred and eighteen debts went up in a barrel. They were copies. Dray sent a new clerk, with ten drawers: the tenth was the bill for writing them all out again." : "The bond clerk had his supper. Then he served all three hundred and eighteen papers, and said that he was sorry at every door. He went home on the Saturday boat.", run: async ($) => {
-      if (f42($, "pa-burn")) {
+    { f: "pa-2", if: ($) => f43($, "pa-burn") || f43($, "pa-cake"), at: ["strand", 21, 15, "A barrel, burning nicely"], who: [["bond", 20, 15, 1.4], ["ragna", 22, 15, -1.4]], text: ($) => f43($, "pa-burn") ? "Three hundred and eighteen debts went up in a barrel. They were copies. Dray sent a new clerk, with ten drawers: the tenth was the bill for writing them all out again." : "The bond clerk had his supper. Then he served all three hundred and eighteen papers, and said that he was sorry at every door. He went home on the Saturday boat.", run: async ($) => {
+      if (f43($, "pa-burn")) {
         await tell($, `Everybody's brought something to toast.
    bond: Sorley, H. One stove. One boat. I don't know what this one is. It just says "hope".
    ragna: That's my middle name, you daft lad. Put it in.
@@ -27123,16 +27384,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    you: He’s eating.
    hanne: I know what he did. They came round, one at a time, to not tell me.`);
     } },
-    { f: "gr-2", at: ["redoubt", 14, 13, "A green lampshade, in a sewing box"], text: ($) => f42($, "gr-ask") ? "You asked Aksel Rask what he was hungry for. It took him most of the afternoon." : "You took Hanne her green lampshade, and she wouldn’t have it. It’s Aksel’s. It’s gone back to him, with a note about washing it.", run: async ($) => {
+    { f: "gr-2", at: ["redoubt", 14, 13, "A green lampshade, in a sewing box"], text: ($) => f43($, "gr-ask") ? "You asked Aksel Rask what he was hungry for. It took him most of the afternoon." : "You took Hanne her green lampshade, and she wouldn’t have it. It’s Aksel’s. It’s gone back to him, with a note about washing it.", run: async ($) => {
       await tell($, `He’d taken the lampshade with him. He’s wrapped it in three jumpers. There's a bit of paper pinned to it, with a child's writing. "MUM'S. DO NOT BREAK. A."`);
-      if (!f42($, "rask-gone")) {
-        await choose($, f42($, "rask-home") ? "He's at the sink, at home, with his sleeves up. He's got to do all of them. There are three hundred." : "He's in the cell at Post Eleven. It smells of thyme.", { ask: ['"What are you hungry for, Aksel?"', `rask: I wanted them to ask me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say they needed me.
+      if (!f43($, "rask-gone")) {
+        await choose($, f43($, "rask-home") ? "He's at the sink, at home, with his sleeves up. He's got to do all of them. There are three hundred." : "He's in the cell at Post Eleven. It smells of thyme.", { ask: ['"What are you hungry for, Aksel?"', `rask: I wanted them to ask me. I'd have come home in a minute. I stood up there for three winters, with the light on, waiting for one of them to say they needed me.
      rask: And I knew they wouldn't. I knew it. I'd one in my own window.`, { set: "gr-ask", like: ["neve", 1] }], give: ["Give it to him, and go.", `There's a crack in it, and it's been mended, badly, by somebody who was about six.`] });
       }
       $.like("cass", 1);
     } },
-    { f: "gr-3", at: ["skerry", 28, 3, "Hanne Rask"], who: [["hanne", 29, 3, -1.2]], text: ($) => f42($, "gr-ask") ? "The green lamp’s out. It’s the first time Hanne’s ever asked anybody for anything. She asked for her son." : "Hanne Rask wouldn’t have her lampshade back. She’d sooner that he had something of hers.", run: async ($) => {
-      await tell($, f42($, "gr-ask") ? `You tell her what he said. She goes on sweeping for a bit.
+    { f: "gr-3", at: ["skerry", 28, 3, "Hanne Rask"], who: [["hanne", 29, 3, -1.2]], text: ($) => f43($, "gr-ask") ? "The green lamp’s out. It’s the first time Hanne’s ever asked anybody for anything. She asked for her son." : "Hanne Rask wouldn’t have her lampshade back. She’d sooner that he had something of hers.", run: async ($) => {
+      await tell($, f43($, "gr-ask") ? `You tell her what he said. She goes on sweeping for a bit.
    hanne: Three winters. He was waiting for me, and I was waiting for him. We're a polite family.
    She lights it. It's green, all over the snow. And then she licks her finger, and puts it out again.
    hanne: There. Now go and tell him his mother needs something.` : `hanne: No. Oh, no. I can't take that.
@@ -27151,7 +27412,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   EXTRA.sails = ($) => ["mile", "sails"];
   async function yachts($) {
     const R = $.S.race ||= { best: {}, won: {} };
-    if (!f42($, "sa-met")) {
+    if (!f43($, "sa-met")) {
       $.set("sa-met");
       await tell($, `They're made out of bits of ship.
     pip: You know what this is? It's a kite that you sit on.
@@ -27192,7 +27453,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_kit();
   init_tern();
   init_tern2();
-  var f43 = ($, ...x) => $.has(...x);
+  var f44 = ($, ...x) => $.has(...x);
   T4.cast({ ane: ["Ane, from the eastern hulls", "ane"], otto: ["Otto, from the eastern hulls", "otto"], berth: ["Bertha", "plow"], siv: ["Siv, who left a hat", "siv"], jonas: ["Jonas, who kept his", "jonas"], pell2: ["Quartermaster Dunn", "dunn"], kid: ["A child", "kc2"], machine: ["The machine", null] });
   var after6 = (flag, ...c) => {
     const i = T4.story.findIndex((q13) => q13.f === flag);
@@ -27272,7 +27533,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      The sail comes down over all three of them.
      cass: Oh.`, { if: crew($, "cass"), set: "ch-crack", like: ["cass", 1] }]
     });
-    await battle($, [["trooper", 22, 5, "Landfall Outrider 1"], ["raider", 24, 10, "Landfall Outrider 2"], ["gunner", 27, 8, "Landfall Gunner"], ["mender", 26, 12, "Landfall Medic"], ...f43($, "ch-crack") ? [] : [["trooper", 12, 4, "Landfall Outrider 3"], ["spotter", 30, 9, "Landfall Lookout"]]], { scale: f43($, "ch-crack") ? 0.8 : 0.95, goal: { type: "stop", text: "One of them’s turned for the quarry, to warn them. Don’t let him get there." } }, `pip: You let go of it.
+    await battle($, [["trooper", 22, 5, "Landfall Outrider 1"], ["raider", 24, 10, "Landfall Outrider 2"], ["gunner", 27, 8, "Landfall Gunner"], ["mender", 26, 12, "Landfall Medic"], ...f44($, "ch-crack") ? [] : [["trooper", 12, 4, "Landfall Outrider 3"], ["spotter", 30, 9, "Landfall Lookout"]]], { scale: f44($, "ch-crack") ? 0.8 : 0.95, goal: { type: "stop", text: "One of them’s turned for the quarry, to warn them. Don’t let him get there." } }, `pip: You let go of it.
     pip: That's the other one.`);
     await tell($, `One of them's got a book in his pocket. He asks if he can have it back.
    pip: Quarry's down there. I'll wait. If you hear me whistle, then run. If you don't hear me whistle, then I'd run.`);
@@ -27379,7 +27640,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await battle($, [["enforcer", 26, 14, "Bailiff Collector"], ["trooper", 24, 12, "Bailiff 1"], ["trooper", 27, 10, "Bailiff 2"], ["burner", 29, 9, "Bailiff with a torch"], ["mender", 25, 15, "Bailiff’s Medic"]], { scale: 0.76, way: { q: "The one in front has a list, and a lamp. He’s reading the numbers on the hulls.", text: "“Wrong hull. She went through the ice in the spring. Ask anybody.”", skill: "deception", dc: 18, win: "He looks at the hull, and at the baby’s washing on the line outside it. He crosses something off. “That’s what I’ve got down,” he says. They go on to the next one.", lose: "“Then who’s hung out the washing?” he says." }, goal: { type: "guard", ward: ["trooper", 30, 13, "Ane", "ane"], text: "Keep them away from Ane's door." } }, `You wake up indoors. It's four families to a hull, and they've given you the bed.`);
       $.pay(90);
     } },
-    { f: "ea-3", at: ["skerry", 4, 4, "Una's own front door"], who: [["otto", 5, 3, 0.4], ["ane", 3, 3, 0.6], ["una", 4, 2, 0]], text: ($) => f43($, "ea-no") ? "The eastern hulls made their own lamps, the second winter, out of tins. They didn't want Una's. They'd been counting hers for six years." : "Ane went in and said it, where it was warm. Otto waited at the gate.", run: async ($) => {
+    { f: "ea-3", at: ["skerry", 4, 4, "Una's own front door"], who: [["otto", 5, 3, 0.4], ["ane", 3, 3, 0.6], ["una", 4, 2, 0]], text: ($) => f44($, "ea-no") ? "The eastern hulls made their own lamps, the second winter, out of tins. They didn't want Una's. They'd been counting hers for six years." : "Ane went in and said it, where it was warm. Otto waited at the gate.", run: async ($) => {
       await tell($, `The two of them have stopped at the gate. They won't come any nearer.
    una: Who's that? Is that… You're the ones from the east. We thought you'd… We've left you alone. We thought you liked it.
    otto: We thought you did.`);
@@ -27413,7 +27674,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.find();
       $.find();
     } },
-    { f: "dr2-3", goal: "A few doors, and one bag of medicine.", text: ($) => f43($, "dr2-sat") ? "Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. You sat with Hanne. It was the only thing that worked." : "Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. Hanne took the pills, and said thank you, and shut the door.", parts: [
+    { f: "dr2-3", goal: "A few doors, and one bag of medicine.", text: ($) => f44($, "dr2-sat") ? "Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. You sat with Hanne. It was the only thing that worked." : "Harald’s chest, the Dahl girl’s ear and Magnus’s nights are mended. Hanne took the pills, and said thank you, and shut the door.", parts: [
       { f: "dr2-a", if: "!tn-lost", at: ["strand", 8, 13, "Harald Sorley's hull"], who: [["ragna", 9, 13, -1.4]], run: async ($) => {
         await tell($, `ragna: He says it's nothing. He's been saying it since September.
      There's an old man, in a big bed. He tells you that he's got too much chest.`);
@@ -27470,14 +27731,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       He holds it in front of him with both hands.`, { if: crew($, "neve"), set: "ha-talked", like: ["neve", 2] }],
         take: ["Take the rifle off him.", ""]
       });
-      if (!f43($, "ha-talked")) {
+      if (!f44($, "ha-talked")) {
         await battle($, [["trooper", 19, 14, "Landfall Jonas"], ["raider", 16, 13, "Landfall Hat 1"], ["raider", 22, 13, "Landfall Hat 2"], ["trooper", 11, 15, "Landfall Hat 3"], ["gunner", 9, 12, "Landfall Hat 4"]], { scale: 0.8, goal: { type: "leader", text: "It’s Jonas they’re following. They’d follow anybody." } }, `They're standing round you, looking rather worried.
       jonas: Is he… Are you all right? We didn't mean to do it that hard.`);
         await tell($, `Nobody's badly hurt. You were careful, and so, it turns out, were they.`);
       }
       $.pay(60);
     } },
-    { f: "ha-3", at: ["skerry", 6, 10, "A row of hats, on a wall"], who: [["siv", 7, 10, -1.4], ["jonas", 8, 10, -1.4]], wait: "tn-meet2", text: ($) => f43($, "ha-talked") ? "Jonas spoke on Tuesday. It took him half an hour, and nobody’s chair creaked. Ten hats came home. The eleventh is Torben’s, and he stayed." : "Ten hats came home. They’re using them for the seed potatoes. The eleventh is Torben’s. He stayed with Landfall, and his mother won’t have it taken down.", run: async ($) => {
+    { f: "ha-3", at: ["skerry", 6, 10, "A row of hats, on a wall"], who: [["siv", 7, 10, -1.4], ["jonas", 8, 10, -1.4]], wait: "tn-meet2", text: ($) => f44($, "ha-talked") ? "Jonas spoke on Tuesday. It took him half an hour, and nobody’s chair creaked. Ten hats came home. The eleventh is Torben’s, and he stayed." : "Ten hats came home. They’re using them for the seed potatoes. The eleventh is Torben’s. He stayed with Landfall, and his mother won’t have it taken down.", run: async ($) => {
       await tell($, `siv: Mam cried.
    siv: And then she said, "You've got *fat*," and she sat me down, and she gave me more.
    There are eleven hats on the wall, in a row. Somebody's put a potato in ten of them.
@@ -27503,7 +27764,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       { f: "kn-c", at: ["kettle", 20, 5, "A small scarf, half finished"], run: async ($) => tell($, `It's green, and still on the needles, and about long enough for a baby.
     There's a pattern pinned to it. "FOR LOTTE'S. BY SPRING."`) }
     ] },
-    { f: "kn-3", at: ["kettle", 22, 9, "The big door. (Don't.)"], text: ($) => f43($, "kn-song") ? "The old digger under the Kettle sat up. Everybody sang. She lay down again. It’ll be somebody else’s turn in thirty years." : "You put the old digger under the Kettle back to sleep, the hard way. Somebody ought to knit it.", run: async ($) => {
+    { f: "kn-3", at: ["kettle", 22, 9, "The big door. (Don't.)"], text: ($) => f44($, "kn-song") ? "The old digger under the Kettle sat up. Everybody sang. She lay down again. It’ll be somebody else’s turn in thirty years." : "You put the old digger under the Kettle back to sleep, the hard way. Somebody ought to knit it.", run: async ($) => {
       await tell($, `It's red. It goes down a long way, and there's a machine at the bottom of it that's as big as the Keel. It's the one that dug the hole. So they'd built the town on top.
    It opens an eye.
    machine: IS. IT. *MORNING*.`);
@@ -27511,10 +27772,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         sing: ["Sing.", `You can't think of anything. Nobody can. There's a dreadful pause.
       And then Cass starts. It's a song about going to bed. Everybody on Tern knows it.
       machine: OH. THAT. ONE.
-      By the second verse, it's got its chin on its paws. You sing it six times, to be sure.`, { if: f43($, "kn-sing"), set: "kn-song", like: ["cass", 2] }],
+      By the second verse, it's got its chin on its paws. You sing it six times, to be sure.`, { if: f44($, "kn-sing"), set: "kn-song", like: ["cass", 2] }],
         no: ['"No. Go back to sleep."', `machine: DON'T. *WANT*. TO.`]
       });
-      if (!f43($, "kn-song")) {
+      if (!f44($, "kn-song")) {
         await battle($, [["walker", 21, 3, "The Digger’s Left Hand"], ["walker", 24, 12, "The Digger’s Right Hand"], ["burner", 16, 12, "Hot Spoil 1"], ["drone", 19, 10, "Lamp Drone 1"], ["drone", 23, 4, "Lamp Drone 2"]], { scale: 0.82 }, `You've been put to one side, quite gently, with a girder over you, to keep you warm.`);
         await tell($, `machine: ALL. *RIGHT*. FIVE. MORE. YEARS.
      It goes down with a long, hot, happy sigh, and every lemon tree in the place shakes.`);
@@ -27677,14 +27938,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/rest4.js
   init_guide();
-  var f44 = ($, ...x) => $.has(...x);
+  var f45 = ($, ...x) => $.has(...x);
   B.cast({ osei2: ["Mrs. Osei", "osei2"], pyrrhus: ["A man in bed twenty-two", "osric"], wreck: ["A wrecker", "raider-f"], greta: ["Greta Vesey, who steers the Sandpiper", "sefa"], kit7: ["A novice", "novice"], crab: ["The crab", null], lena: ["Lena Tovar’s letter", null], arch: ["A visiting inspector", "inspector"] });
-  B.thing("door", "tower", 18, 3, ($) => f44($, "be-won") ? "The ringing chamber" : "Eight ropes, with woolly stripes", "br-full", ringers);
+  B.thing("door", "tower", 18, 3, ($) => f45($, "be-won") ? "The ringing chamber" : "Eight ropes, with woolly stripes", "br-full", ringers);
   B.titles.ring = "Up to the Back, and Home Again";
   EXTRA.ring = () => ["door", "tower"];
   async function ringers($) {
     const R = $.S.bells ||= { best: {} };
-    if (!f44($, "ri-met")) {
+    if (!f45($, "ri-met")) {
       $.set("ri-met");
       await tell($, `kit7: Are you here to ring? Oh, please say you're here to ring. We've got eight ropes, and there's me, and there's Colm, and there's a man who's only here for the warm.
    kit7: It's easy! It's only counting. You wait, and you wait, and then it's you. And then it isn't.
@@ -27756,7 +28017,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    There are thirty, and it's dead. It's been dead since it was planted. He has a cane on it, and a bit of string, and he's been watering it.
    fintan: That one's Osric. It's never t-taken. I don't know what I'm doing wrong.`);
     } },
-    { f: "nn-3", at: ["wards", 20, 8, "Two men, and a bed between them"], who: [["pyrrhus", 20, 7, 0], ["fintan", 19, 7, 1.4]], text: ($) => f44($, "nn-told") ? "Osric told him. Fintan sat on the floor for an hour. Then he read the rest of the chart, and he left the tree where it was." : "You told him about the tree. In the morning, bed twenty-two had the right name on the chart. It won't need it for long.", run: async ($) => {
+    { f: "nn-3", at: ["wards", 20, 8, "Two men, and a bed between them"], who: [["pyrrhus", 20, 7, 0], ["fintan", 19, 7, 1.4]], text: ($) => f45($, "nn-told") ? "Osric told him. Fintan sat on the floor for an hour. Then he read the rest of the chart, and he left the tree where it was." : "You told him about the tree. In the morning, bed twenty-two had the right name on the chart. It won't need it for long.", run: async ($) => {
       await choose($, "Fintan's reading the chart. He's got a frown on.", { osric: ['"Osric. Tell him about the tree."', `pyrrhus: What tree?
      You tell him what tree.
      Brother Fintan drops the spoon.`, { set: "nn-told", like: ["moru", 2] }], wait: ["Leave them the space.", `You go and look out of the window. It's an interesting window. Behind you, somebody says, "You've got old, Doc."`, { set: "nn-told", like: ["moru", 3] }] });
@@ -27776,7 +28037,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    There's a pile of ash, and there's a big lantern. And down below, there's a ship with her back broken.
    cuddy: That's three this month. I'd thought it was only the weather.`);
     } },
-    { f: "wr-n", at: ["cells", 26, 8, "The headland, after dark"], who: [["cuddy", 23, 9, 1.2]], text: ($) => f44($, "wr-lost") ? "The false light was lit again, and the Sandpiper steered by it. Eight people got ashore. Jon Vesey, who did the cooking, didn't." : f44($, "wr-safe") ? "The false light was lit again, and the Sandpiper steered by it. You turned her away with a yard to spare." : "The false light was lit again, and the Sandpiper steered by it. You put it out. She struck, but slowly, and all nine of them got ashore. Everything she was bringing went down.", run: async ($) => {
+    { f: "wr-n", at: ["cells", 26, 8, "The headland, after dark"], who: [["cuddy", 23, 9, 1.2]], text: ($) => f45($, "wr-lost") ? "The false light was lit again, and the Sandpiper steered by it. Eight people got ashore. Jon Vesey, who did the cooking, didn't." : f45($, "wr-safe") ? "The false light was lit again, and the Sandpiper steered by it. You turned her away with a yard to spare." : "The false light was lit again, and the Sandpiper steered by it. You put it out. She struck, but slowly, and all nine of them got ashore. Everything she was bringing went down.", run: async ($) => {
       await tell($, `You wait up for them, in a hole in the wall, with a blanket. Nobody comes past you. But at two in the morning the big lantern's burning, and you never saw who lit it.
    cuddy: There's somebody out there.
    Two lamps, a green one and a white one. They're coming straight in.
@@ -27796,10 +28057,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      It's an old signal. Either they don't know it, or they can't make it out. The lamps don't stop.
      The noise comes up the cliff a second after she hits.`, won: "wr-safe" }]
       });
-      if (f44($, "wr-safe")) return void await tell($, `cuddy: That's Vesey's boat. He does the cooking. She steers.
+      if (f45($, "wr-safe")) return void await tell($, `cuddy: That's Vesey's boat. He does the cooking. She steers.
    He's sat down on the grass. He's got hold of a handful of it.
    cuddy: That'd have been nine.`);
-      if (f44($, "wr-side")) await tell($, crew($, "moru") ? `Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
+      if (f45($, "wr-side")) await tell($, crew($, "moru") ? `Moru's already going down the path. She walks into the sea with the rope round her, and she goes on walking until it's up to her chin, and then she stands there.
    moru: I am too heavy to float. It is very useful.
    They come in along the rope, one at a time. She puts a hand on each head as it goes past. There are nine, and she doesn't let go of the rope until there are.
    The hold was full of filters, for the wards. By the morning there's nothing left of it but the lids.` : `Colm's boats are out before you're down the path. There are seven people in the water, and there are nine on the sand.
@@ -27819,22 +28080,22 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await tell($, `There are suitcases, stacked up to the roof. They've been opened. Somebody's sorted out the toys, and put them on a shelf.
    wreck: That's far enough. We don't hurt anyone. We pull them out. We always pull them out.
    juno?: You put them in.
-   wreck: There's fourteen of us. They'd have us, up there. They'd feed us. And they'd look at us, all kind…`, f44($, "wr-lost") && `"There was a man on that boat," you say.
+   wreck: There's fourteen of us. They'd have us, up there. They'd feed us. And they'd look at us, all kind…`, f45($, "wr-lost") && `"There was a man on that boat," you say.
    wreck: We went in after. We looked. We always look.
    There's a trunk by the door, and it's still wet. VESEY, it says, on the lid.`);
       await battle($, [["enforcer", 29, 5, "Wrecker Chief"], ["raider", 25, 4, "Wrecker 1"], ["raider", 33, 7, "Wrecker 2"], ["burner", 30, 8, "Wrecker Lampman"], ["spotter", 22, 3, "Wrecker Lookout"], ["trooper", 27, 8, "Wrecker 3"]], { scale: 0.95, goal: { type: "leader", text: "Put the chief down, and the rest will look after themselves." } }, `You're on the sand, with your boots off, and somebody's going through your pockets, and apologizing.`);
       $.pay(120);
     } },
-    { f: "wr-3", at: ["refectory", 22, 8, "Fourteen people, not sitting down"], who: [["wreck", 21, 7, 0.4], ["oonagh", 23, 7, -0.6], ["greta", 18, 8, 1.2, "refectory", ($) => f44($, "wr-lost")]], text: ($) => f44($, "wr-named") ? "The wreckers said Jon Vesey's name to his sister. They're staying. So is she, for now. They wash up at the same sink." : f44($, "wr-court") ? "The wreckers will answer for Jon Vesey. Ledger's got it written down, with the name of the one who lit the lamp." : f44($, "wr-job") ? "Colm's got fourteen new hands on the boats. They know where all of the rocks are." : "They sat down, in the end. Sister Oonagh didn't look at them kindly at all. It seemed to help.", run: async ($) => {
+    { f: "wr-3", at: ["refectory", 22, 8, "Fourteen people, not sitting down"], who: [["wreck", 21, 7, 0.4], ["oonagh", 23, 7, -0.6], ["greta", 18, 8, 1.2, "refectory", ($) => f45($, "wr-lost")]], text: ($) => f45($, "wr-named") ? "The wreckers said Jon Vesey's name to his sister. They're staying. So is she, for now. They wash up at the same sink." : f45($, "wr-court") ? "The wreckers will answer for Jon Vesey. Ledger's got it written down, with the name of the one who lit the lamp." : f45($, "wr-job") ? "Colm's got fourteen new hands on the boats. They know where all of the rocks are." : "They sat down, in the end. Sister Oonagh didn't look at them kindly at all. It seemed to help.", run: async ($) => {
       await tell($, `oonagh: Well? It's going cold.
    wreck: We robbed them. That's Mrs. Osei's bag. I've got her slippers on.
    oonagh: Are you hungry?
-   Nobody says anything.`, f44($, "wr-lost") && `There's a woman at the end of the table, in somebody else's jersey. She's been there for two days. She hasn't eaten anything, either.
+   Nobody says anything.`, f45($, "wr-lost") && `There's a woman at the end of the table, in somebody else's jersey. She's been there for two days. She hasn't eaten anything, either.
    greta: Is that them?
    oonagh: That's them, my love.
    greta: My brother did the cooking.`);
-      await choose($, f44($, "wr-lost") ? "Fourteen people are looking at the floor. She's looking at each of them." : "She's got the oar in her hand.", { name: f44($, "wr-lost") && ['"His name was Jon Vesey. Say it to her."', `They say it. It isn't together. There's one at the back who can't, and has to do it last, on his own.
-     Greta Vesey pushes the bread down the table. It goes a long way. For some time, nobody takes any.`, { set: "wr-named", lean: "h1", like: ["moru", 3] }], court: f44($, "wr-lost") && [`"They'll answer for it, in front of somebody. All fourteen."`, `wreck: I lit it. The others only carried. Would you put that down?
+      await choose($, f45($, "wr-lost") ? "Fourteen people are looking at the floor. She's looking at each of them." : "She's got the oar in her hand.", { name: f45($, "wr-lost") && ['"His name was Jon Vesey. Say it to her."', `They say it. It isn't together. There's one at the back who can't, and has to do it last, on his own.
+     Greta Vesey pushes the bread down the table. It goes a long way. For some time, nobody takes any.`, { set: "wr-named", lean: "h1", like: ["moru", 3] }], court: f45($, "wr-lost") && [`"They'll answer for it, in front of somebody. All fourteen."`, `wreck: I lit it. The others only carried. Would you put that down?
      greta: Put down that he said so.
      Ledger puts it down. He rules a line under it.`, { set: "wr-court", lean: "s1", like: ["ledger", 2] }], job: ['"Who knows that coast better than you do?"', `wreck: Nobody.
      wreck: …Oh.
@@ -27951,7 +28212,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_kit();
   init_tern();
   init_tern2();
-  var f45 = ($, ...x) => $.has(...x);
+  var f46 = ($, ...x) => $.has(...x);
   var any15 = ($, ...x) => $.any(...x);
   T4.cast({ marit: ["Marit Holm", "marit"], pris1: ["A marine, tied to a stove", "ensign"], pris2: ["Another marine", "recruit"], dora: ["Dora, who says it’s a sponge", "ane"], lotte2: ["Lotte", "lotte"], smoke: ["Captain Pike, of the Smoke", "pike"], smith2: ["A boy with a lantern", "nils"] });
   T4.side("warmend", "The Warm End", ["tn-dive"], [
@@ -27961,7 +28222,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    pip: It was all right while the pipe was cold. Now it's running again, and there's a warm end, and something's moved into it.
    ${crew($, "neve") ? "neve: What sort of something?\n   " : ""}pip: I didn't stop to ask. I gave it eleven tugs.`);
     } },
-    { f: "wm-2", at: ["seabed", 24, 4, "A side pipe. It's warm"], text: ($) => f45($, "wm-left") ? "You left the things in the pipe alone, and moved the rope. Pipaluk's put up a sign. Nobody's sure who it's for." : "The things in the warm end of the pipe have gone somewhere deeper. You left the eggs where they were.", run: async ($) => {
+    { f: "wm-2", at: ["seabed", 24, 4, "A side pipe. It's warm"], text: ($) => f46($, "wm-left") ? "You left the things in the pipe alone, and moved the rope. Pipaluk's put up a sign. Nobody's sure who it's for." : "The things in the warm end of the pipe have gone somewhere deeper. You left the eggs where they were.", run: async ($) => {
       await tell($, `It's the only warm place on the whole of the seabed.
    Inside, there's a heap of rope, all chewed up small, and pressed down in the middle.
    ${crew($, "cass") ? "cass: Sir. I think that we're standing on somebody's doorstep.\n   " : ""}Something unfolds. It's got more legs than it needs, and there's a hook on the end of every one.`);
@@ -27981,8 +28242,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       });
       $.pay(60);
     } },
-    { f: "wm-3", at: ["strand", 25, 13, "Pipaluk, with a new rope"], who: [["pip", 24, 13, 1.6]], text: ($) => f45($, "wm-left") ? "Pipaluk dives twenty yards further along now, and leaves the warm end alone." : "Pipaluk's got a new rope, and she dives where she always did.", run: async ($) => {
-      await tell($, f45($, "wm-left") ? `pip: So you moved the hole.
+    { f: "wm-3", at: ["strand", 25, 13, "Pipaluk, with a new rope"], who: [["pip", 24, 13, 1.6]], text: ($) => f46($, "wm-left") ? "Pipaluk dives twenty yards further along now, and leaves the warm end alone." : "Pipaluk's got a new rope, and she dives where she always did.", run: async ($) => {
+      await tell($, f46($, "wm-left") ? `pip: So you moved the hole.
    you: It seemed simpler than moving them.
    pip: It took me two days to cut that hole.
    She goes and gets her saw.
@@ -28030,7 +28291,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     cass: There's a date, sir. That's the same week. They'd made them stones, and all the time they'd got them. They just didn't know which was which.`);
       } }
     ] },
-    { f: "sp-3", at: ["larder", 17, 9, "Nine cards, and a pen"], who: [["solveig", 17, 10, 3], ["una", 18, 10, -2.6]], text: ($) => f45($, "sp-sea") ? "The town took them out through the ice, one at a time, with all of their names. It took until dark. Everybody sang the slow one." : f45($, "sp-keep") ? `They're still waiting for spring. But they've all got names now, and Una's stopped saying "next year." She says "one day."` : "Tern lit the Kettle's fires against the ice for a night and a day. It made one patch of ground. It was just big enough.", run: async ($) => {
+    { f: "sp-3", at: ["larder", 17, 9, "Nine cards, and a pen"], who: [["solveig", 17, 10, 3], ["una", 18, 10, -2.6]], text: ($) => f46($, "sp-sea") ? "The town took them out through the ice, one at a time, with all of their names. It took until dark. Everybody sang the slow one." : f46($, "sp-keep") ? `They're still waiting for spring. But they've all got names now, and Una's stopped saying "next year." She says "one day."` : "Tern lit the Kettle's fires against the ice for a night and a day. It made one patch of ground. It was just big enough.", run: async ($) => {
       await tell($, aboard($, "ledger") ? `Ledger writes them. He's got beautiful handwriting.
    ledger!: Percival Snow. Ruth Adeyemi. Ruth's child, who was not named. I have put, "Expected."` : `Sister Solveig writes them. She learned it for wedding invitations.
    solveig: Percival Snow. Ruth Adeyemi. And Ruth's little one, who hadn't got a name yet. I've put "Expected".`, `una: Forty years. My husband's on the third shelf. I come in on a Sunday, and I tell him that it's nearly April.
@@ -28064,7 +28325,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         you: [`"I'll play."`, `ilse: Good. I've been playing Tor. He's dead.`, { set: "ki2-you" }]
       });
     } },
-    { f: "ki2-2", at: ["redoubt", 17, 12, "A game, on melting ice"], who: [["pris1", 16, 12, 1], ["pris2", 18, 12, -1], ["ilse", 20, 11, -1.4]], text: ($) => f45($, "ki2-won") ? "Ilse lost. It's the first time. She's had the board put away, just as it was, so that she can look at it." : "It melted before anybody could win. Ilse gave them back anyway. She said it was the best conversation she'd had all year.", run: async ($) => {
+    { f: "ki2-2", at: ["redoubt", 17, 12, "A game, on melting ice"], who: [["pris1", 16, 12, 1], ["pris2", 18, 12, -1], ["ilse", 20, 11, -1.4]], text: ($) => f46($, "ki2-won") ? "Ilse lost. It's the first time. She's had the board put away, just as it was, so that she can look at it." : "It melted before anybody could win. Ilse gave them back anyway. She said it was the best conversation she'd had all year.", run: async ($) => {
       let n = 0;
       await tell($, `She opens as if she were closing a door.`);
       const a = await choose($, "She's left a castle on its own, out on the left. It looks like a mistake.", { take: ["Take it.", `It wasn't a mistake.
@@ -28076,7 +28337,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      She doesn't look at him quite hard.`], pawns: ["Keep the pawns.", `ilse: They're only pawns.
      you: They'd probably put it differently.
      One of the marines has stopped eating.`, { like: ["juno", 1] }], bold: ["Do something that isn't in any of the books.", "", { skill: "deception", dc: 20, win: `It's a terrible move. It's so terrible that she thinks about it for thirteen minutes.`, lose: `It's a terrible move. It turns out that that's all it is.`, won: "ki2-odd" }] });
-      if (b.id === "pawns" || f45($, "ki2-odd")) n++;
+      if (b.id === "pawns" || f46($, "ki2-odd")) n++;
       const c = await choose($, "There are nine pieces left, and most of them are just water with a hat on.", {
         end: ["Finish it.", "", { skill: "insight", dc: n > 1 ? 15 : 20, win: `There's nowhere for her king to go. He's sitting in the corner, in about an inch of water.
      ilse: Well.
@@ -28087,11 +28348,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      ilse: You can have them. They've been singing.`, { set: "ki2-draw", like: ["caldis", 2] }]
       });
       await tell($, `pris2: We can go? Can we… Would it be all right if we had the end of the soup?`);
-      if (f45($, "ki2-cal")) $.like("caldis", 2);
+      if (f46($, "ki2-cal")) $.like("caldis", 2);
       $.pay(70);
       $.stand("protectorate", 1);
     } },
-    { f: "ki2-3", at: ["post", 5, 8, "Two marines, who don't want to go"], wait: "ki2-2", who: [["pris1", 5, 7, 1], ["pris2", 6, 8, -1.2]], text: ($) => f45($, "ki2-home") ? "The two marines went back to their ship. They took Ilse's recipe. It was the first thing that anybody aboard had thanked Landfall for." : "The two marines haven't reported in. There are two new people peeling potatoes in Skerry. One of them's got half of a mustache.", run: async ($) => {
+    { f: "ki2-3", at: ["post", 5, 8, "Two marines, who don't want to go"], wait: "ki2-2", who: [["pris1", 5, 7, 1], ["pris2", 6, 8, -1.2]], text: ($) => f46($, "ki2-home") ? "The two marines went back to their ship. They took Ilse's recipe. It was the first thing that anybody aboard had thanked Landfall for." : "The two marines haven't reported in. There are two new people peeling potatoes in Skerry. One of them's got half of a mustache.", run: async ($) => {
       await tell($, `pris1: We've been talking, sir. It's just, they told us they were animals. And then she gave me her gloves.
    pris2: If we go back, then we'll have to go up that cliff again.`);
       await choose($, "They're about twenty. They've both gone red.", {
@@ -28135,7 +28396,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await tell($, `Neve's got the rope over her shoulder. She's got blood on her chin.
    marit: You're little. I'd thought you'd be… In my head, you're about ten feet tall.`);
     } },
-    { f: "mr-3", at: ["farlight", 15, 11, "A frame, looking out over the ice"], who: [["marit", 14, 11, 1.2]], text: ($) => f45($, "mr-neve") ? "Neve rings the bell at Farewell Light, whenever she's on Tern. It takes two hundred and six pulls. Marit comes and stands with her, from about sixty." : f45($, "mr-both") ? "They rang it together. They still don't like each other very much. They write." : "Marit rings the bell herself. You can hear it from the Mile. She says she's getting used to the sound.", run: async ($) => {
+    { f: "mr-3", at: ["farlight", 15, 11, "A frame, looking out over the ice"], who: [["marit", 14, 11, 1.2]], text: ($) => f46($, "mr-neve") ? "Neve rings the bell at Farewell Light, whenever she's on Tern. It takes two hundred and six pulls. Marit comes and stands with her, from about sixty." : f46($, "mr-both") ? "They rang it together. They still don't like each other very much. They write." : "Marit rings the bell herself. You can hear it from the Mile. She says she's getting used to the sound.", run: async ($) => {
       await tell($, `It's up. It's facing the place in the sky where Corrigan used to be. You can't see anything there. You wouldn't know.
    marit: There. It wants ringing.
    She has the rope.
@@ -28182,7 +28443,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      They cut it with a ruler.`, { set: "ck-shared", like: ["juno", 1] }]
       });
     } },
-    { f: "ck-2", at: ["thing", 14, 3, "The prize-giving"], who: [["gudrun", 16, 3, -1.6], ["dora", 11, 3, 1], ["magnus", 9, 3, 1.4]], text: ($) => f45($, "ck-dora") ? "Dora's bath sponge won the Harvest Tea. She's had it framed." : f45($, "ck-magnus") ? "Magnus's cake was the stock book. Everybody read their slice. Nobody was given the cup. It's in the chest, with the flags." : "Everybody won. There's a five-way tie, and it's going to be argued about for a hundred and twelve years.", run: async ($) => {
+    { f: "ck-2", at: ["thing", 14, 3, "The prize-giving"], who: [["gudrun", 16, 3, -1.6], ["dora", 11, 3, 1], ["magnus", 9, 3, 1.4]], text: ($) => f46($, "ck-dora") ? "Dora's bath sponge won the Harvest Tea. She's had it framed." : f46($, "ck-magnus") ? "Magnus's cake was the stock book. Everybody read their slice. Nobody was given the cup. It's in the chest, with the flags." : "Everybody won. There's a five-way tie, and it's going to be argued about for a hundred and twelve years.", run: async ($) => {
       await tell($, `magnus: Mine's the paper one. I made it out of the stock book. It's all in there. It's what we've got left, if anyone cares to read it. I couldn't… I couldn't say it out loud. So I put icing on it.`);
       await choose($, "There's a small tin cup, with a hundred and twelve names on it.", {
         dora: ['"The sponge."', `dora: It's light!
@@ -28203,7 +28464,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_kit();
   init_rest();
   init_tern2();
-  var f46 = ($, ...x) => $.has(...x);
+  var f47 = ($, ...x) => $.has(...x);
   B.cast({ statue: ["Saint Brendan, in stone", "statue"], nov: ["Brother Leo, a novice", "nov"], k11: ["Kit Eleven", "k11"], k30: ["Kit Thirty", "k30"], hunt: ["A woman with a leash", "maskgun"], envoy: ["Lord Vessin of Annath", "walk7"], oren: ["Oren, with a clean shirt", "walk7"], pilg: ["A pilgrim with a bad knee", "hand2"], pilg2: ["A pilgrim with a camera", "hand1"] });
   B.side("bigbook", "One Line Each", ["br-mother", "fu-ward"], [
     { f: "bb-1", at: ["library", 5, 11, "A novice, asleep on a big book"], who: [["nov", 6, 11, -1.4]], text: "Everybody who's ever come through the Door gets one line in the Book. Brother Leo is four thousand lines behind.", run: async ($) => {
@@ -28240,7 +28501,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      "She's got a bud."`);
       } }
     ] },
-    { f: "bb-3", at: ["library", 5, 11, "Ledger, with the pen, not writing"], wait: ($) => f46($, "bb-2"), who: [["nov", 6, 11, -1.4], ["ita", 4, 9, 0.6]], text: ($) => f46($, "bb-self") ? `"Ledger. Counted them. Stayed." It's in the Book. He goes and looks at it when he thinks that nobody's about.` : f46($, "bb-you") ? "Ledger let you write his line. He hasn't told anybody what it says. He's told everybody that there's one." : "Ledger's left his line blank. He says he isn't finished.", run: async ($) => {
+    { f: "bb-3", at: ["library", 5, 11, "Ledger, with the pen, not writing"], wait: ($) => f47($, "bb-2"), who: [["nov", 6, 11, -1.4], ["ita", 4, 9, 0.6]], text: ($) => f47($, "bb-self") ? `"Ledger. Counted them. Stayed." It's in the Book. He goes and looks at it when he thinks that nobody's about.` : f47($, "bb-you") ? "Ledger let you write his line. He hasn't told anybody what it says. He's told everybody that there's one." : "Ledger's left his line blank. He says he isn't finished.", run: async ($) => {
       await tell($, `ledger!: I came in through the Door.
    nov: So you did.
    ledger!: Then I ought to have… Is it only for people who are ill?
@@ -28294,11 +28555,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      neve!: *with his claws in the jam and his*…
      She's getting up. The dial's going the wrong way.`, { set: "fo2-box", like: ["neve", 3] }]
       });
-      await battle($, [["enforcer", 19, 9, "Masked Handler"], ["trooper", 21, 5, "Masked Trooper 1"], ["trooper", 17, 11, "Masked Trooper 2"], ["rogue", 14, 6, "Masked Catcher"], ["spotter", 22, 9, "Masked Spotter"], ...f46($, "fo2-box") ? [] : [["gunner", 22, 4, "Masked Gunner"]]], { scale: f46($, "fo2-box") ? 0.8 : 0.88, goal: { type: "leader", text: "The handler’s got the only key. Put the handler down, and it’s over." } }, `You wake up under a stone that says STILL HERE. Two people with red hair are standing over you. They've got a spade each.`);
+      await battle($, [["enforcer", 19, 9, "Masked Handler"], ["trooper", 21, 5, "Masked Trooper 1"], ["trooper", 17, 11, "Masked Trooper 2"], ["rogue", 14, 6, "Masked Catcher"], ["spotter", 22, 9, "Masked Spotter"], ...f47($, "fo2-box") ? [] : [["gunner", 22, 4, "Masked Gunner"]]], { scale: f47($, "fo2-box") ? 0.8 : 0.88, goal: { type: "leader", text: "The handler’s got the only key. Put the handler down, and it’s over." } }, `You wake up under a stone that says STILL HERE. Two people with red hair are standing over you. They've got a spade each.`);
       await tell($, `hunt: You'll never get them all. There are thirty-six of them. There's a list.
    neve!: Thank you. I didn't know there was a list.`);
     } },
-    { f: "fo2-3", at: ["orchard", 15, 11, "Three people with red hair, up a tree"], who: [["k11", 14, 12, 0.8], ["k30", 16, 12, -0.8]], text: ($) => f46($, "fo2-list") ? "Eleven and Thirty have gone to find the rest. They've got a list, and a boat, and a spade each." : f46($, "fo2-rest") ? "Eleven and Thirty are staying on Brendan's Rest. They've got a bed each. They've pushed them together." : "Eleven and Thirty have joined your crew's mailing list. It's mostly pictures of sheep.", run: async ($) => {
+    { f: "fo2-3", at: ["orchard", 15, 11, "Three people with red hair, up a tree"], who: [["k11", 14, 12, 0.8], ["k30", 16, 12, -0.8]], text: ($) => f47($, "fo2-list") ? "Eleven and Thirty have gone to find the rest. They've got a list, and a boat, and a spade each." : f47($, "fo2-rest") ? "Eleven and Thirty are staying on Brendan's Rest. They've got a bed each. They've pushed them together." : "Eleven and Thirty have joined your crew's mailing list. It's mostly pictures of sheep.", run: async ($) => {
       await tell($, `They're eating apples. They're not picking them. The apples just come.
    k30: What do people do? All day?
    neve!: It's really odd. You sort of decide.
@@ -28344,7 +28605,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    ilune: I'd have said yes, a week ago. They brought me an egg this morning.`);
       $.like("caldis", 1);
     } },
-    { f: "nm-3", at: ["cloister", 15, 4, "Lord Vessin, looking at his watch"], who: [["envoy", 15, 3, 0], ["oren", 17, 4, -0.6]], text: ($) => f46($, "nm-claim") ? "Caldis took the seat, and he tore up the paper. There are forty Vashenti ships that do what he says, for as long as he can stand it." : f46($, "nm-give") ? "Caldis gave the seat to Oren. It took four words. He's been whistling ever since." : "Caldis hasn't got a House any more. He's got a cabin, and a month of washing-up.", run: async ($) => {
+    { f: "nm-3", at: ["cloister", 15, 4, "Lord Vessin, looking at his watch"], who: [["envoy", 15, 3, 0], ["oren", 17, 4, -0.6]], text: ($) => f47($, "nm-claim") ? "Caldis took the seat, and he tore up the paper. There are forty Vashenti ships that do what he says, for as long as he can stand it." : f47($, "nm-give") ? "Caldis gave the seat to Oren. It took four words. He's been whistling ever since." : "Caldis hasn't got a House any more. He's got a cabin, and a month of washing-up.", run: async ($) => {
       await tell($, `envoy: Well?`);
       await choose($, "He isn't asking what to do. He'd like to know who he'll be coming back to.", {
         no: [`"You've already got a name. It's on the rota."`, `caldis!: So I have.
@@ -28366,7 +28627,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await battle($, [["rogue", 8, 2, "House Blade Captain"], ["rogue", 20, 8, "House Blade 1"], ["trooper", 18, 10, "Annath Guard 1"], ["trooper", 6, 9, "Annath Guard 2"], ["gunner", 21, 4, "Annath Rifle"], ["mender", 20, 12, "Annath Physician"], ["raider", 4, 4, "Annath Climber"]], { scale: 0.82, goal: { type: "leader", text: "Put the captain down. The rest of them are only here because he is." } }, `Somebody tall, in a borrowed dressing gown with a duck on it, is standing over you, with a sword. "I've had an egg," says Ilune. "I'm feeling much better."`);
       await tell($, `ilune: Vessin. Do go home.
    He goes, and he leaves seven trunks behind, mostly hats.`);
-      if (f46($, "nm-claim")) $.stand("protectorate", 1);
+      if (f47($, "nm-claim")) $.stand("protectorate", 1);
       $.pay(90);
     } }
   ]);
@@ -28403,7 +28664,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      tomas!: That's lane cord. Sister, that's worth more than the building.`);
       } }
     ] },
-    { f: "sw-3", at: ["plague", 19, 8, "A button, and everybody's fingers crossed"], who: [["ros", 20, 8, 1.4]], text: ($) => f46($, "sw-fleet") ? "The Second Wind flies. There's a queue of other captains who've heard there's a man who can do couplings. They're calling themselves the Second Fleet." : "The Second Wind flies. The toilets still don't work.", run: async ($) => {
+    { f: "sw-3", at: ["plague", 19, 8, "A button, and everybody's fingers crossed"], who: [["ros", 20, 8, 1.4]], text: ($) => f47($, "sw-fleet") ? "The Second Wind flies. There's a queue of other captains who've heard there's a man who can do couplings. They're calling themselves the Second Fleet." : "The Second Wind flies. The toilets still don't work.", run: async ($) => {
       await tell($, `tomas!: It'll go. It'll either go, or we shan't know about it. It'll go.
    ros: You do it. It's your coupling.
    tomas: I've only ever done it on paper.
@@ -28436,7 +28697,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_kit();
   init_tern2();
   init_chicago();
-  var f47 = ($, ...x) => $.has(...x);
+  var f48 = ($, ...x) => $.has(...x);
   C.cast({ rudy: ["Rudy, with a watering can", "teo"], halsted: ["A dog called Halsted", null], nowak: ["Mr. Nowak, who used to drive the L", "nowak4"], eddie: ["Eddie Vrba, printing", "x-eddie"], marisol: ["Marisol, with a pass", "marisol4"], morrie: ["Morrie Blum, projectionist", "n-morrie"], ida: ["Ida, who was seven", "n-ida"], delac: ["Mrs. Delacroix, by the window", "n-delac"], teo: ["Teo, from across the hall", "bootboy"], ana: ["Ana Marchetti, up a ladder", "n-ana"], medic5: ["An ambulance man, asleep standing up", "medic5"], pigeon: ["A man on a roof, with pigeons", "gardn"], bikes: ["A girl who mends bicycles", "sunniva"], offd: ["A Continuance guard, on her break", "contg"], sign4: ["A man repainting a sign", "walk5"], swim: ["Two old ladies, in bathing caps", "noodle"], nun4: ["A young nun", "nurseb"], soup5: ["A boy, stirring", "kc4"] });
   C.side("stray", "A Dog Called Halsted", ["ci-loop"], [
     { f: "dg4-1", id: "halsted", at: ["loop", 15, 11, "A dog, with a ball"], text: "There's a dog in the Loop. He's got a sandwich in his mouth, and he isn't eating it.", run: async ($) => {
@@ -28514,7 +28775,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      You go round the corner. He gets the ring out before you've asked. He has it wrapped up in a handkerchief, with a name on it.
      eddie: I give them all back. I got a list. I just let them think they paid. Nobody believes in a thing that's free.`, { lean: "w2", set: "ps-quiet", like: ["neve", 2] }]
       });
-      await tell($, f47($, "ps-told") ? `marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.` : `eddie: Come and see the shop. It's under the station. I'd rather you heard it down there.`);
+      await tell($, f48($, "ps-told") ? `marisol: He's got a shop. It's under the station, where the old ticket windows were. You can smell the ink.` : `eddie: Come and see the shop. It's under the station. I'd rather you heard it down there.`);
     } },
     { f: "ps-2", id: "eddie", at: ["union", 8, 18, "A printing press, still warm"], who: [["eddie", 8, 17, 0]], text: "Eddie's an engraver. He was picked. The only real pass in that shop is his own.", run: async ($) => {
       await tell($, `An old hand press, as big as a stove, and cards drying on a line, all the way down the wall, like small washing.
@@ -28530,10 +28791,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      moru: You are giving him a night's sleep. That is not nothing. But it is morning soon.`, { lean: "m1", like: ["moru", 3] }],
         frank: ['"I sold one of those once, more or less. I told somebody that there was a berth."', `eddie: What happened? When they found out?
      "Walked," you say. "Came aboard, in the end. Still hasn't unpacked."
-     eddie: …Huh. But came aboard.`, { if: f47($, "fr-aboard"), lean: "h2", like: ["juno", 4] }]
+     eddie: …Huh. But came aboard.`, { if: f48($, "fr-aboard"), lean: "h2", like: ["juno", 4] }]
       });
     } },
-    { f: "ps-3", id: "board4", at: ["union", 16, 1, "A big, empty board that says DEPARTURES"], who: [["eddie", 14, 2, 1.2], ["marisol", 18, 2, -1.2], ["mayor", 16, 3, 3]], text: ($) => f47($, "ps-all") ? "There are six hundred and thirteen passes on the big board. They all say the same number. It's as if they'd all been given the same address." : "They gave them back, one at a time. He's printing something else now. It's got a different name on every one.", run: async ($) => {
+    { f: "ps-3", id: "board4", at: ["union", 16, 1, "A big, empty board that says DEPARTURES"], who: [["eddie", 14, 2, 1.2], ["marisol", 18, 2, -1.2], ["mayor", 16, 3, 3]], text: ($) => f48($, "ps-all") ? "There are six hundred and thirteen passes on the big board. They all say the same number. It's as if they'd all been given the same address." : "They gave them back, one at a time. He's printing something else now. It's got a different name on every one.", run: async ($) => {
       await tell($, `Word's got round. There are six hundred people under the board, and they've all got a card. Some of them are angry. Most of them are only holding on to it.
    eddie: My name's Eddie Vrba. I made them up. I'm sorry. I didn't have the heart, and then I'd done it six hundred times.
    marisol: I knew.
@@ -28581,7 +28842,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      ida: I cried so hard that my father had to carry me out. I'd dropped my gum. I've thought about it all my life. She just *went*.
      ida: I was married for fifty years, and I never once went anywhere.`);
       } },
-      { f: "lr-dar", at: ["el", 28, 2, "Darnell, between stops"], if: ($) => f47($, "ci-el"), who: [["motor", 29, 2, -1.4]], run: async ($) => {
+      { f: "lr-dar", at: ["el", 28, 2, "Darnell, between stops"], if: ($) => f48($, "ci-el"), who: [["motor", 29, 2, -1.4]], run: async ($) => {
         await tell($, `motor: Oh, sure. My grandma told it every Thanksgiving. The *suitcase*. It's the money, right? He opens it up, and there's nothing in it. It's full of *newspaper*. He's broke! He was always broke!
      motor: And she laughs. She laughs so hard she's gotta sit down on the dock. And she says, "Honey, so am I."
      motor: And then there's a dance number.`);
@@ -28598,7 +28859,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      winnie: It might not have been that. Gladys was holding my hand. I may have been listening to something else.`);
       } }
     ] },
-    { f: "lr-3", id: "morrie", at: ["union", 26, 18, "A white screen, and three hundred people"], who: [["morrie", 27, 18, -1.4], ["ida", 24, 17, 1], ["cop", 22, 19, 1]], text: ($) => f47($, "lr-boat") ? "She gets on the boat. They stood up when she did it." : f47($, "lr-broke") ? "It turned out that they were both broke. There was a dance number." : f47($, "lr-stamp") ? "She never put a stamp on it. Thirty people went off and wrote letters." : "There was a splash. It was the best murder that anybody'd ever seen.", run: async ($) => {
+    { f: "lr-3", id: "morrie", at: ["union", 26, 18, "A white screen, and three hundred people"], who: [["morrie", 27, 18, -1.4], ["ida", 24, 17, 1], ["cop", 22, 19, 1]], text: ($) => f48($, "lr-boat") ? "She gets on the boat. They stood up when she did it." : f48($, "lr-broke") ? "It turned out that they were both broke. There was a dance number." : f48($, "lr-stamp") ? "She never put a stamp on it. Thirty people went off and wrote letters." : "There was a splash. It was the best murder that anybody'd ever seen.", run: async ($) => {
       await tell($, `*Tickatickaticka.* The fog comes in. The lady says, "I've got something to tell you." It goes white.
    Nobody says "Awww." They've all turned round.
    morrie: I left the lamp on. In case you wanted the light.
@@ -28668,12 +28929,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      You put it in the meter, a dollar at a time. Every window on the street has got somebody in it, by the end, and they're counting out loud.
      The lock goes *clunk*, by itself.`, { if: ($.S.money || 0) >= 60, lean: "h1", set: "xm-paid", like: ["cass", 3] }]
       });
-      if (f47($, "xm-paid") && !f47($, "xm-took")) {
+      if (f48($, "xm-paid") && !f48($, "xm-took")) {
         $.set("xm-took");
         $.pay(-60);
       }
     } },
-    { f: "xm-3", id: "delac", at: ["river", 21, 1, "Up three flights"], who: [["delac", 20, 2, 2.8], ["rudy", 23, 2, -1.5]], text: ($) => f47($, "xm-stay") ? "She's staying. Rudy does the tree on Mondays, and she does it on the other days." : "She's got the window seat on the Brown Line on Sundays. The rest of the week, she's at home.", run: async ($) => {
+    { f: "xm-3", id: "delac", at: ["river", 21, 1, "Up three flights"], who: [["delac", 20, 2, 2.8], ["rudy", 23, 2, -1.5]], text: ($) => f48($, "xm-stay") ? "She's staying. Rudy does the tree on Mondays, and she does it on the other days." : "She's got the window seat on the Brown Line on Sundays. The rest of the week, she's at home.", run: async ($) => {
       await tell($, `It's two rooms. It smells of pine.
    There's a tree. It's in a bucket, by the window, and it's *green*. It's got little new bits, at the ends. It's still got everything on it. The lamp's been put where it'll get the light.
    rudy: You said, "Would you water it, till I'm back." You didn't say *when*.
@@ -28744,7 +29005,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         wait: [`"Do it at a quarter past. When they're changing shifts."`, `cass: That's when I'd do it, miss.
      Somebody passes round a hot dog. At a quarter past she spits on her hands, and she throws it, and half of the ones who'd have come are looking for their hats.`, { lean: "w1", set: "bw-quiet", like: ["cass", 2] }]
       });
-      await battle($, [["enforcer", 28, 9, "Meter Captain"], ["raider", 26, 11, "Meter Man 1"], ["raider", 29, 5, "Meter Man 2"], ["gunner", 29, 11, "Meter Marksman"], ["burner", 21, 11, "Meter Man with a torch"], ["drone", 27, 3, "Meter Drone 1"], ...f47($, "bw-quiet") ? [] : [["drone", 20, 8, "Meter Drone 2"], ["spotter", 29, 7, "Meter Reader"]]], { scale: 0.64, goal: { type: "guard", ward: ["mender", 24, 5, "Ana", "walk4"], text: "It only needs to go round once. Keep them away from Ana." } }, `There's a wheel, right over you. It's *nearly* moving. "Again!" somebody's yelling. "It went an INCH!"`);
+      await battle($, [["enforcer", 28, 9, "Meter Captain"], ["raider", 26, 11, "Meter Man 1"], ["raider", 29, 5, "Meter Man 2"], ["gunner", 29, 11, "Meter Marksman"], ["burner", 21, 11, "Meter Man with a torch"], ["drone", 27, 3, "Meter Drone 1"], ...f48($, "bw-quiet") ? [] : [["drone", 20, 8, "Meter Drone 2"], ["spotter", 29, 7, "Meter Reader"]]], { scale: 0.64, goal: { type: "guard", ward: ["mender", 24, 5, "Ana", "walk4"], text: "It only needs to go round once. Keep them away from Ana." } }, `There's a wheel, right over you. It's *nearly* moving. "Again!" somebody's yelling. "It went an INCH!"`);
       await tell($, `There's a *tick*.
    One bulb comes on. It's at the very bottom. It's yellow, and it's about as bright as a match. It starts to go up.
    And then the one behind it comes on, and the one behind that.
@@ -28770,14 +29031,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    swim: Doris goes in first. If Doris stops shouting, then I don't go in.`, `swim: They say it's not good for you. I say, "What is?"`, `swim: There was a light out on the water, the night before you came. Doris said, "That's a ship." I said, "That's your *eyes*, Doris." I've had to buy her a drink.`));
   T6("pier", "ana", 24, 5, -2.6, "Ana Marchetti, under a great many lights", ["bw-3"], chat("yan4", `ana: She comes and sits up in the top one, with her lamp. She still does the signal. I said, "Loops, there's *two thousand bulbs*." She said, "I like to be specific."`, `ana: I kept the pretzel buckle on. I hope he doesn't want it back.`));
   T6("loop", "bikes", 27, 9, -1.4, "A girl who mends bicycles", ["ci-union"], chat("ybi4", `bikes: They're not mine. They're anybody's. You take one, you leave it someplace, somebody else gets on. I just go round with a pump.`, `bikes: You get about six blocks before you've got to stop and breathe. So I painted a line, every six blocks. There's a chair at every one. I didn't put the chairs there.`, `bikes: That ship of yours. Does it have, like, pedals?`));
-  T6("loop", "sign4", 30, 8, -1.4, "A man repainting a sign", ["ci-land"], ($) => tell($, $.next("ysi4", [`sign4: It said, NO LOITERING. I've been meaning to fix it for years. I've done the NO.`, f47($, "ci-last") ? `sign4: I'm doing one for the door. It's the same as the one on the station. FULL. COME IN ANYWAY. I had to ask how to spell "anyway". I'd never had to write it down.` : `sign4: The Continuance sent me out to do a new one. It says PLEASE BREATHE CONSIDERATELY. I've been at it for three weeks. I keep running out of *C*.`])));
+  T6("loop", "sign4", 30, 8, -1.4, "A man repainting a sign", ["ci-land"], ($) => tell($, $.next("ysi4", [`sign4: It said, NO LOITERING. I've been meaning to fix it for years. I've done the NO.`, f48($, "ci-last") ? `sign4: I'm doing one for the door. It's the same as the one on the station. FULL. COME IN ANYWAY. I had to ask how to spell "anyway". I'd never had to write it down.` : `sign4: The Continuance sent me out to do a new one. It says PLEASE BREATHE CONSIDERATELY. I've been at it for three weeks. I keep running out of *C*.`])));
   T6("union", "medic5", 29, 18, -1.2, "An ambulance man, asleep standing up", ["ci-union"], chat("yme4", `medic5: Hm? Sorry. I can do it with my eyes open, too. It upsets people.`, `medic5: It's got wheels, and it's got a siren. It hasn't had gas since I was in school. We push it. You'd be amazed how fast you can go when there's a kid in the back.`, `medic5: I had a lady tip me, last night. She gave me a radish. I've got it here. I don't want to eat it. I just take it out, and I look at it.`));
   T6("river", "pigeon", 27, 2, 0.4, "A man with pigeons", ["ci-winnie"], chat("ypi4", `pigeon: That's Marie Curie. That's Marie Antoinette. That's just Marie.`, `pigeon: They used to say, "Rats with wings." I say, you try it. You go round and round a dead city for a hundred years, and still come home at night. *I* call that class.`, `pigeon: I let Marie go, when your ship came in. She went up, and she had a good look, and she came back, and she did it on my hat. So I figured that you were all right.`));
   T6("river", "offd", 11, 8, 0.6, "A Continuance guard, on her break", ["ci-need", "!ci-last"], ($) => tell($, $.next("yof4", [`offd: I'm on my break. I'm not here. Don't tell me anything.
    offd: Is it true that there's a place where it *rains?*`, `offd: They give you a hot meal, and boots. My brother said, "You're shutting people's air off, Kath." I said, "I'm shutting it off with *dry feet*."
    offd: It was funnier when I said it.`, `offd: She's never raised her voice to me. Miss Whitcombe. She knows all our names. She knows my kid's *shoe size*. You keep thinking that somebody who knows that can't be… You keep on thinking it.`])));
   T6("nave", "nun4", 12, 4, 0.8, "A young nun, with a large ladle", ["ci-winnie"], ($) => {
-    if (f47($, "pot-jar") && !f47($, "yn-pot")) {
+    if (f48($, "pot-jar") && !f48($, "yn-pot")) {
       $.set("yn-pot");
       $.like("moru", 2);
       $.rest(true);
@@ -28788,7 +29049,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    Then somebody lifts their head, on the nearest cot. And then the next one does.
    nun4: What *is* that?`);
     }
-    return tell($, $.next("ynu4", f47($, "yn-pot") ? [`nun4: I had a man ask for *seconds*. I didn't know what to say. I'd never had to say it.`, `nun4: I sit up with it. We've got a rota. The Cardinal's on Thursdays. He sings to it.`] : [`nun4: I'm on soup. I've been on soup since I took my vows. There wasn't anything about it in the vows.`, `nun4: There are eleven hundred of them, and I know what they all take in their coffee. We haven't *got* coffee. I ask anyway. I like to know.`]));
+    return tell($, $.next("ynu4", f48($, "yn-pot") ? [`nun4: I had a man ask for *seconds*. I didn't know what to say. I'd never had to say it.`, `nun4: I sit up with it. We've got a rota. The Cardinal's on Thursdays. He sings to it.`] : [`nun4: I'm on soup. I've been on soup since I took my vows. There wasn't anything about it in the vows.`, `nun4: There are eleven hundred of them, and I know what they all take in their coffee. We haven't *got* coffee. I ask anyway. I like to know.`]));
   });
   T6("dunes", "soup5", 22, 6, -1.2, "A boy, stirring", ["ci-dunes"], chat("yso5", `soup5: I'm in charge of this. Don't touch it.`));
 
@@ -28802,7 +29063,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_tern2();
   init_chicago();
   init_ring3();
-  var f48 = ($, ...x) => $.has(...x);
+  var f49 = ($, ...x) => $.has(...x);
   var any16 = ($, ...x) => $.any(...x);
   C.cast({ sub: ["Rosemary, who built submarines", "sub4"], tib: ["Mr. Tibbets, Lane Office", "tib"], guardc: ["A Continuance guard", "contg"], dish: ["Big Lou, deep dish", "dish"], tavern: ["Little Lou, tavern style", "tavern"], beef: ["Tina, Italian beef", "beef"], ketch: ["A man in a long coat", "ketch"], judge: ["Mrs. Stavros, aged ninety-one", "judge"], picklec: ["Dolores, pickles", "picklec"], ump: ["The umpire, aged ten", "ump"], gladh: ["Harold, who was married to Gladys", "gladh"], bern: ["Bernice, a typist", "bern"] });
   C.door("loop", "el", 31, 10, "Up to the L", [2, 3], "ci-tower", ($) => 0);
@@ -29063,7 +29324,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.set("dg-half");
       } }
     ] },
-    { f: "do-3", id: "dogjudge", at: ["loop", 10, 5, "A cutting board, eight things, and Mrs. Stavros"], wait: ($) => f48($, "do-2"), who: [["hotdog", 10, 3, 0], ["judge", 12, 5, -1.5], ["ketch", 7, 6, 1.5]], text: ($) => f48($, "do-perfect") ? "It was perfect. Mrs. Stavros cried. It's framed, on the side of the cart. It's not the recipe. It's the napkin." : "It was a Chicago dog. It was mostly in the right order. Mrs. Stavros says you'll do better next year.", run: async ($) => {
+    { f: "do-3", id: "dogjudge", at: ["loop", 10, 5, "A cutting board, eight things, and Mrs. Stavros"], wait: ($) => f49($, "do-2"), who: [["hotdog", 10, 3, 0], ["judge", 12, 5, -1.5], ["ketch", 7, 6, 1.5]], text: ($) => f49($, "do-perfect") ? "It was perfect. Mrs. Stavros cried. It's framed, on the side of the cart. It's not the recipe. It's the napkin." : "It was a Chicago dog. It was mostly in the right order. Mrs. Stavros says you'll do better next year.", run: async ($) => {
       await tell($, `A crowd's turned out, and so has the brass band. It's only got a tuba in it.
      hotdog: My hands are shaking. I can't. You do it. You brought them. You do it, and *I'll read the card*.
      hotdog: This is Mrs. Stavros. She's the last person alive who's had a real one.
@@ -29095,7 +29356,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      judge: It's not right. It was never right! My dad's was never right either! He always forgot the —
      She's got mustard on her chin.
      judge: Give me the rest of it. Give it.`);
-      if (f48($, "dg-half")) await tell($, `You take the other half across to Union Station, in a napkin.
+      if (f49($, "dg-half")) await tell($, `You take the other half across to Union Station, in a napkin.
      She moves over, so that there's room for somebody who isn't there. She eats it very, very slowly.`);
       $.pay(150);
       $.find();
@@ -29110,7 +29371,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    cass: What are the rules, please?
    It takes half an hour. At the end of it, nobody knows less than Cass.`);
     } },
-    { f: "cb-2", at: ["union", 22, 8, "Top of the ninth"], who: [["ump", 25, 9, -1.5], ["kidc", 26, 10, -1.4], ["teach", 22, 10, 1.2]], text: ($) => f48($, "cb-lost") ? "The Union Station Cubs won, four to three. Forty thousand people were awake. There's going to be a parade." : f48($, "cb-hit") ? "You won. Nobody's talking to you. Moru's been traded." : "It rained in the station. Nobody knows how. It's being replayed on Saturday.", run: async ($) => {
+    { f: "cb-2", at: ["union", 22, 8, "Top of the ninth"], who: [["ump", 25, 9, -1.5], ["kidc", 26, 10, -1.4], ["teach", 22, 10, 1.2]], text: ($) => f49($, "cb-lost") ? "The Union Station Cubs won, four to three. Forty thousand people were awake. There's going to be a parade." : f49($, "cb-hit") ? "You won. Nobody's talking to you. Moru's been traded." : "It rained in the station. Nobody knows how. It's being replayed on Saturday.", run: async ($) => {
       await tell($, `It's four to three, to the Cubs. There's a dentist on second base.
    They've been pretending not to watch, and then around the fourth inning somebody shouted at the umpire, and that was that. There's a man selling peanuts. You don't know where he got the peanuts.
    Moru struck out, looking. Caldis stole third, and then he gave it back. Juno's been thrown out for language.
@@ -29135,7 +29396,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     } }
   ]);
   C.side("six6", "There Were Six of Us", ["ci-winnie"], [
-    { f: "sx-1", at: ["union", 22, 7, "Miss Okafor, with a list of five names"], who: [["winnie", 22, 6, 0]], wait: ($) => !f48($, "ci-tower") || f48($, "ci-need"), text: "There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered.", run: async ($) => {
+    { f: "sx-1", at: ["union", 22, 7, "Miss Okafor, with a list of five names"], who: [["winnie", 22, 6, 0]], wait: ($) => !f49($, "ci-tower") || f49($, "ci-need"), text: "There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered.", run: async ($) => {
       await tell($, `winnie: There was me. There was Gladys. There was Rosemary, she's on the Brown Line, she gets carsick if she sits down. There was Bernice, who couldn't spell. There was Dot, who licked the stamp, and went the same winter. There was Honor.
    juno: …Honor?
    winnie: Little Honor Whitcombe. She'd been our junior, years back. She was so bright. She came down and did the numbers. "Four billion", that's her. She checked it fourteen times. She cried on the carbon.
@@ -29157,8 +29418,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.like("ledger", 2);
       } }
     ] },
-    { f: "sx-3", at: ["union", 22, 7, "Four old ladies, and an empty chair"], wait: ($) => f48($, "ci-last"), who: [["winnie", 22, 6, 0], ["bern", 20, 7, 1.4], ["sub", 24, 7, -1.4], ["whit", 26, 8, -1.5]], text: `They've started another one. "To the people of the Hyades. Well, hello." Honor did the numbers standing up, and she didn't stay.`, run: async ($) => {
-      if (f48($, "wh-lost")) {
+    { f: "sx-3", at: ["union", 22, 7, "Four old ladies, and an empty chair"], wait: ($) => f49($, "ci-last"), who: [["winnie", 22, 6, 0], ["bern", 20, 7, 1.4], ["sub", 24, 7, -1.4], ["whit", 26, 8, -1.5]], text: `They've started another one. "To the people of the Hyades. Well, hello." Honor did the numbers standing up, and she didn't stay.`, run: async ($) => {
+      if (f49($, "wh-lost")) {
         await tell($, `Captain Gage has brought her. She's standing a little way off, with her hands in front of her.
    whit: I haven't changed my mind, Win.
    winnie: No, dear. You're late.
@@ -29294,7 +29555,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/chicago4.js
   init_ring3();
-  var f49 = ($, ...x) => $.has(...x);
+  var f50 = ($, ...x) => $.has(...x);
   after5(
     C,
     "ci-day",
@@ -29349,7 +29610,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         went: ['"Would you have gone?"', `mayor: Every night, I'm going. I got the bag packed. And then it's morning, and somebody's got to open the station.
      mayor: My youngest asked me who's getting our bench. I said, "What bench?" She said, "When we go, Daddy." I never *told* her.`, { set: "ds-went", like: ["moru", 3] }]
       });
-      await tell($, f49($, "ds-took") ? `mayor: Okay. Now I'm just a guy with a mug.` : `It's good card. It takes him three goes to tear it.
+      await tell($, f50($, "ds-took") ? `mayor: Okay. Now I'm just a guy with a mug.` : `It's good card. It takes him three goes to tear it.
    mayor: Okay. Now I'm just a guy with a mug.`);
     } },
     { f: "ci-win2", id: "winnie", at: ["union", 22, 7, "Miss Okafor, still typing"], who: [["winnie", 22, 6, 0]], goal: "Everybody at Union Station has lain down, except for Miss Okafor.", run: async ($) => {
@@ -29360,7 +29621,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    winnie: I'm eighty-five. I've known a lot of people who stayed when they should have gone. I typed up most of them.`);
       await tell(
         $,
-        f49($, "sx-1") ? `winnie: I told you Honor used to be ours. I didn't tell you all of it.` : `winnie: You know who did the numbers for our letter? "Four billion"? It was Honor. She was my junior, when she was a girl. She checked it fourteen times, and she cried on the carbon.`,
+        f50($, "sx-1") ? `winnie: I told you Honor used to be ours. I didn't tell you all of it.` : `winnie: You know who did the numbers for our letter? "Four billion"? It was Honor. She was my junior, when she was a girl. She checked it fourteen times, and she cried on the carbon.`,
         `winnie: She was twenty-six. She went up to Detroit on a Friday, to help with a list. She came in on the Monday with her arm in a sling, and she'd stopped laughing at things. She never said why.
      you: Did you ask?
    winnie: And I said, "Cup of tea, dear?"
@@ -29401,9 +29662,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await tell($, `She shuts the case. She looks you right in the eye.
    whit: So they won't be told. I'll take nine thousand, and the rest of them will think that it's a power cut. They'll sit down, because the post says to, and they'll go to sleep. I've had thirty-five years to think of something kinder. If you have it, I'd honestly like to hear it.
    whit: But I won't be *charmed*, Captain. You'll have to show me.`);
-      const won = () => WH.filter((k) => f49($, k)).length;
+      const won = () => WH.filter((k) => f50($, k)).length;
       await choose($, `First: that people can't be told. "Forty thousand in one room," she says. "And you'd stand up, and say it."`, {
-        told: [f49($, "pp-tell") ? '"We told a ship. Eleven hundred people, in one theater."' : '"We told three thousand, on Secunda."', "", { skill: "persuasion", dc: 24, lever: ["pp-tell"], win: `whit: And?
+        told: [f50($, "pp-tell") ? '"We told a ship. Eleven hundred people, in one theater."' : '"We told three thousand, on Secunda."', "", { skill: "persuasion", dc: 24, lever: ["pp-tell"], win: `whit: And?
        "They asked what they could do."
        Her pen's out, but she doesn't write anything. She only looks at it.
        whit: All of them?
@@ -29473,7 +29734,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_chicago();
   init_ring3();
   init_tern2();
-  var f50 = ($, ...x) => $.has(...x);
+  var f51 = ($, ...x) => $.has(...x);
   C.cast({ foss: ["Sir Peregrine Foss, in tickets", "n-foss"], dee: ["Dee Gage, aged nine, seat 2,204", "kc3"], ty: ["Ty, aged ten", "kc2"], docn: ["Dr. Ross, with one suitcase", "n-docn"], hal: ["The pilot of Ship One", "n-hal"] });
   C.door("tunnel", "slips", 16, 6, "Rosemary's boat, to the slips", [2, 10], "ci-ni1");
   C.door("slips", "tunnel", 0, 10, "Rosemary's boat", [16, 5]);
@@ -29563,7 +29824,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    He has a carnation, and a megaphone. He sees you, and he comes over with his arms out.
    foss: Captain! You'll be wanting a good seat. I can do you something near the front.
    foss: Do keep your voice down. They're under the impression that everybody's got one.`);
-        const lever2 = ["ni-count", "ni-true", "ni-bell"].filter((k) => f50($, k)).length, b = await choose($, "The first of them have got one foot on the gangway.", {
+        const lever2 = ["ni-count", "ni-true", "ni-bell"].filter((k) => f51($, k)).length, b = await choose($, "The first of them have got one foot on the gangway.", {
           tell: [`Take the megaphone. "There isn't a second sailing."`, "", { skill: "persuasion", dc: lever2 > 1 ? 21 : 23, lever: ["ni-count"], win: `It goes round that enormous wet room, and comes back.
      Nobody moves. You've time to think that you've got it wrong.
      Then a woman about halfway down puts up her hand, as if she were in school.
@@ -29583,11 +29844,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      sub: Let them get on. They can have a nice sit down.
      hal: Tower, this is One. I've, uh. I've got a light on. I've got all the lights on.
      All the way along the quay, one after another, nine engines cough and go out.
-     Somebody with brass buttons has started to run.`, { if: f50($, "ni-screw"), set: "ni-stuck", like: ["neve", 4] }]
+     Somebody with brass buttons has started to run.`, { if: f51($, "ni-screw"), set: "ni-stuck", like: ["neve", 4] }]
         });
-        if (!f50($, "ni-told")) {
+        if (!f51($, "ni-told")) {
           const stood = await battle($, [["enforcer", 22, 8, "Continuance Dockmaster"], ["trooper", 19, 11, "Continuance Guard 1"], ["trooper", 25, 10, "Continuance Guard 2"], ["gunner", 29, 8, "Continuance Marksman"], ["spotter", 28, 11, "Continuance Spotter"], ["drone", 18, 7, "Dock Drone 1"], ["drone", 26, 12, "Dock Drone 2"]], {
-            scale: f50($, "ni-stuck") ? 0.6 : 0.68,
+            scale: f51($, "ni-stuck") ? 0.6 : 0.68,
             goal: { type: "seize", need: 3, text: "Stand on the carpet, between the guards and the line, until people have seen who’s pushing." },
             fall: { set: "ni-gone", text: `You wake up with your head on somebody's suitcase. A nice doctor's looking into your eye with a flashlight.
    Two of the ships have gone. You can still see the wash.
@@ -29600,12 +29861,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      dee: He's MY cousin! I'm not GOING!
      docn: What does she mean? What does she mean, she's not going?
      It goes back along the line, from one to the next. You can watch it go. Nine thousand heads turn round.`);
-            $.set(f50($, "ni-stuck") ? "ni-stuck" : "ni-told");
+            $.set(f51($, "ni-stuck") ? "ni-stuck" : "ni-told");
           }
         }
         await tell(
           $,
-          f50($, "ni-gone") ? `The other seven thousand are going up the stairs. They're helping one another with the cases.` : `They don't shout. They ask one another things. "Did you know?" "No. Did you?"
+          f51($, "ni-gone") ? `The other seven thousand are going up the stairs. They're helping one another with the cases.` : `They don't shout. They ask one another things. "Did you know?" "No. Did you?"
      And then the whole line turns round, starting from the back, so that the last ones are first. It goes up the stairs to Union Station with its cases, and its parrot.`,
           `docn: End bed. There's a woman with a bell. I'm coming, I'm *coming* —
    foss: I do hope that nobody'll be wanting a refund.
@@ -29624,7 +29885,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   C.talk("union", "dee", 24, 10, 1.4, "Dee and Ty, playing checkers", ["ni-done"], ($) => tell($, $.next("xdee", [`ty: She keeps saying that she came *back* for me. I didn't go anywhere.
    dee: I was on the *carpet*, Ty.`, `dee: King me.
    ty: You can't be a king. You've been a king three times.
-   dee: So put it on top.`, f50($, "gage-turn") ? `dee: Mom's hat's gone. She says that she dropped it. She's *never* dropped anything.` : `dee: Mom's working late. She'll come and get us. She always comes and gets us.`])));
+   dee: So put it on top.`, f51($, "gage-turn") ? `dee: Mom's hat's gone. She says that she dropped it. She's *never* dropped anything.` : `dee: Mom's working late. She'll come and get us. She always comes and gets us.`])));
   C.stand("union", "ty", 26, 10, -1.4, ["ni-done"]);
   C.talk("union", "docn", 8, 5, 0.6, "Dr. Ross, with nineteen patients", ["ni-done"], chat("xdoc", `docn: She'd rung it eleven times. She said that she knew I'd only popped out.`, `docn: We've got forty-one doctors on tonight. We've never had forty-one doctors. Somebody's had to draw up a *rota.*`));
 
@@ -29640,9 +29901,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_rest();
   init_ring();
   init_chicago();
-  var f51 = ($, ...x) => $.has(...x);
+  var f52 = ($, ...x) => $.has(...x);
   for (const w2 of [L, O2, T4, B, S3, C]) w2.cast({ fitch: ["Fitch Merriweather, balladeer", "fitch"] });
-  var count3 = ($) => [1, 2, 3, 4, 5].filter((i) => f51($, "ft-" + i)).length;
+  var count3 = ($) => [1, 2, 3, 4, 5].filter((i) => f52($, "ft-" + i)).length;
   var nth = ($) => ["one", "two", "three", "four", "five"][count3($)];
   var hello = ($) => !count3($) && `He sees who it is. He goes the color of milk.
    fitch: You're them. You're the *Spare Berth*. Oh, my stars. Fitch Merriweather. I do ballads. I've been writing one about you since Kestrel, and I never know if I'm behind you or in front.`;
@@ -29780,7 +30041,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     );
     $.pay(40);
   } }]);
-  C.side("ballad6", "The Ballad of the Spare Berth, All of It", ($) => f51($, "ci-last") && count3($) > 0, [{ f: "ft-6", at: ["union", 9, 10, "Fitch, on a suitcase, tuning up"], who: [["fitch", 9, 9, 0.3], ["bern", 7, 11, 1.3], ["kidc", 11, 11, -1.3]], text: "Fitch finished it. He sang the whole thing, in Union Station, to forty thousand people.", run: async ($) => {
+  C.side("ballad6", "The Ballad of the Spare Berth, All of It", ($) => f52($, "ci-last") && count3($) > 0, [{ f: "ft-6", at: ["union", 9, 10, "Fitch, on a suitcase, tuning up"], who: [["fitch", 9, 9, 0.3], ["bern", 7, 11, 1.3], ["kidc", 11, 11, -1.3]], text: "Fitch finished it. He sang the whole thing, in Union Station, to forty thousand people.", run: async ($) => {
     const t = top($), n = title($.S);
     await tell($, `You've no idea how he got here. He says he hid in a crate marked HATS.
    fitch: It's done. I finished it on the way down. I was upside down, for most of it.
@@ -29817,7 +30078,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_rest();
   init_ring();
   init_chicago();
-  var f52 = ($, ...x) => $.has(...x);
+  var f53 = ($, ...x) => $.has(...x);
   L.cast({ hetty: ["Hetty Pike, of the laundry", "n-hetty"], penh: ["Mr. Penhallow, cabin forty", "n-penh"] });
   O2.cast({ dell: ["Dell Harrow, with wet boots", "n-dell"], hobb: ["Mrs. Hobb", "walk2"] });
   T4.cast({ halvard: ["Halvard Ness", "bram"] });
@@ -29826,7 +30087,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   C.cast({ dolores: ["Dolores Reyes, of the mail", "n-dolores"], lhetty: ["Hetty Pike, by post", null], lpenh: ["Mr. Penhallow, by post", null], ldell: ["Dell Harrow, by post", null], lhobb: ["Mrs. Hobb, by post", null], lhalvard: ["Halvard Ness, by post", null], lnell: ["Nell Osk, by post", null], lsprott: ["Edwin Sprott, by post", null] });
   var hello2 = ($, o) => tell($, o[top($) || "x"] || o.x);
   var twist = ($, k, t) => known($, OPP[k]) ? tell($, t) : null;
-  L.side("case1", "The Captain Will Hear You: Lost Property", ["pp-table"], [{ f: "pt-1", at: ["crew", 12, 6, "A woman with a basket, waiting for you"], who: [["hetty", 12, 5, 0]], text: ($) => f52($, "p1h") ? "Hetty told Mr. Penhallow that she'd sold his ring. He was so glad it wasn't his mind." : f52($, "p1s") ? "Hetty Pike's paying for a ring. It'll take thirty-one months." : f52($, "p1w") ? "Mr. Penhallow found his ring in his slipper. He's told everybody." : f52($, "p1p") ? "Mr. Penhallow has a new valet. His name's Joe Pike." : "Mr. Penhallow had a note under his door. He's had it framed.", run: async ($) => {
+  L.side("case1", "The Captain Will Hear You: Lost Property", ["pp-table"], [{ f: "pt-1", at: ["crew", 12, 6, "A woman with a basket, waiting for you"], who: [["hetty", 12, 5, 0]], text: ($) => f53($, "p1h") ? "Hetty told Mr. Penhallow that she'd sold his ring. He was so glad it wasn't his mind." : f53($, "p1s") ? "Hetty Pike's paying for a ring. It'll take thirty-one months." : f53($, "p1w") ? "Mr. Penhallow found his ring in his slipper. He's told everybody." : f53($, "p1p") ? "Mr. Penhallow has a new valet. His name's Joe Pike." : "Mr. Penhallow had a note under his door. He's had it framed.", run: async ($) => {
     await tell($, `She has a basket of shirts on her hip. She's been folding the same one since you came through the door.`);
     await hello2($, { m: `hetty: Is it you? They said I ought to come to you. They said you don't shout.`, s: `hetty: Is it you? They said you'd be hard about it. I thought, well, good. Somebody ought to be.`, h: `hetty: Is it you? They said you'd tell me straight. I've had everybody else tell me it's all right. It *isn't* all right.`, w: `hetty: Is it you? They said you were good at… at getting people out of things.`, p: `hetty: Is it you? They said you'd sit down. They said that's how I'd know.`, d: `hetty: Is it you? They said you're the one who takes things where they're meant to go.`, x: `hetty: Is it you? Nobody could tell me what you were like. I thought I'd just come and see.` });
     await tell($, `hetty: There was a ring. It was in a shirt. Cabin forty. I sold it, at Kestrel, to a man with a tray.
@@ -29855,7 +30116,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await twist($, a.id, `hetty: That isn't what they said you'd say.`);
     await tell($, `hetty: There'll be others, you know. I only told two people that I was coming.`);
   } }]);
-  O2.side("case2", "The Captain Will Hear You: The Top Sluice", ["om-thirteen"], [{ f: "pt-2", at: ["terrace", 16, 8, "Two people, not looking at each other"], who: [["dell", 15, 7, 0.5], ["hobb", 18, 7, -0.5]], text: ($) => f52($, "p2d") ? "Dell Harrow has the top sluice, every night, for a year." : f52($, "p2m") ? "Mrs. Hobb tore up the list. She'd have run, too." : f52($, "p2p") ? "Every terrace gave Mrs. Hobb a row of beans. She says it's disgraceful." : f52($, "p2h") ? "Dell told Mrs. Hobb that he'd do it again. She's thinking about it." : "There are two names on the sluice, now, every night.", run: async ($) => {
+  O2.side("case2", "The Captain Will Hear You: The Top Sluice", ["om-thirteen"], [{ f: "pt-2", at: ["terrace", 16, 8, "Two people, not looking at each other"], who: [["dell", 15, 7, 0.5], ["hobb", 18, 7, -0.5]], text: ($) => f53($, "p2d") ? "Dell Harrow has the top sluice, every night, for a year." : f53($, "p2m") ? "Mrs. Hobb tore up the list. She'd have run, too." : f53($, "p2p") ? "Every terrace gave Mrs. Hobb a row of beans. She says it's disgraceful." : f53($, "p2h") ? "Dell told Mrs. Hobb that he'd do it again. She's thinking about it." : "There are two names on the sluice, now, every night.", run: async ($) => {
     await tell($, `He's about eighteen. There's a good ten feet between them.`);
     await hello2($, { m: `hobb: They tell me you're soft. I'm telling you now, I'm not in the mood.`, s: `dell: They said you don't let people off. That's all right. I don't think I want letting off.`, h: `hobb: They say you don't dress it up. Good. I've had it dressed up. I've had it dressed up till it could go to a wedding.`, w: `hobb: They say you can talk anybody round. You'll have your work cut out.`, p: `dell: They said you'd listen to both of us. She says there's nothing to listen to.`, d: `hobb: They say you know what a job is. Tell him.`, x: `hobb: They say nobody can tell what you'll do. Well. That makes three of us.` });
     await tell($, `hobb: He had the top sluice. The night of the big rain. One night in thirty, that's all anybody's asked for. You sit by the gate, and when the bell goes, you wind it shut.
@@ -29886,7 +30147,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     });
     await twist($, a.id, `hobb: That's not what I was told to expect.`);
   } }]);
-  T4.side("case3", "The Captain Will Hear You: Signe's Share", ["tn-rask"], [{ f: "pt-3", at: ["larder", 11, 7, "An old man, with a basket for two"], who: [["halvard", 12, 7, -0.4], ["magnus", 9, 6, 1.2]], text: ($) => f52($, "p3h") ? "All of Skerry went out on the ice with lamps, for Signe Ness." : f52($, "p3m") ? "Signe Ness is on the list until spring." : f52($, "p3d") ? "Halvard brought it all back. He'd wrapped every one." : f52($, "p3p") ? "Halvard Ness eats at a different house every night." : 'Signe Ness is down in the book as "on leave".', run: async ($) => {
+  T4.side("case3", "The Captain Will Hear You: Signe's Share", ["tn-rask"], [{ f: "pt-3", at: ["larder", 11, 7, "An old man, with a basket for two"], who: [["halvard", 12, 7, -0.4], ["magnus", 9, 6, 1.2]], text: ($) => f53($, "p3h") ? "All of Skerry went out on the ice with lamps, for Signe Ness." : f53($, "p3m") ? "Signe Ness is on the list until spring." : f53($, "p3d") ? "Halvard brought it all back. He'd wrapped every one." : f53($, "p3p") ? "Halvard Ness eats at a different house every night." : 'Signe Ness is down in the book as "on leave".', run: async ($) => {
     await tell($, `There's a man at the counter, with a basket. He's about seventy. He's got a neat scarf. Magnus is holding two ration tins, and he isn't putting them in.
    Magnus sees you. He looks like somebody who's seen a lifeboat.`);
     await hello2($, { m: `magnus: They say you're gentle. Would you… I can't. I've tried. I can't.`, s: `magnus: They say you don't mind being the one who says it. Somebody's got to. I've been putting it off since October.`, h: `magnus: They say you just… say things. How do you do it? Do you take a run at it?`, w: `magnus: They say you can always see a way round. I've looked. I've been looking at this page for four months.`, p: `magnus: They say you'd know what to do about a person. I only know what to do about a tin.`, d: `magnus: They say you keep a list properly. I've not been. I've got to tell somebody.`, x: `magnus: I don't know what you'll say. I've asked about. Nobody does. But I've got to ask somebody who isn't from here.` });
@@ -29922,7 +30183,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     });
     await twist($, a.id, `magnus: I'd been told something quite different about you. I shall put them right.`);
   } }]);
-  B.side("case4", "The Captain Will Hear You: Bed Nineteen", ["br-full"], [{ f: "pt-4", at: ["wards", 16, 6, "A nurse, holding a cup of water"], who: [["nell", 17, 6, -1.4]], text: ($) => f52($, "p4d") ? "Nell Osk nursed bed nineteen until he could stand." : f52($, "p4p") ? "You sat up with bed nineteen, for three nights." : f52($, "p4s") ? "Tam Rourke has a court date, and he's told them about every boat." : f52($, "p4h") ? "There was a house with a blue door." : "He asked. She gave him the water. It didn't make it all right.", run: async ($) => {
+  B.side("case4", "The Captain Will Hear You: Bed Nineteen", ["br-full"], [{ f: "pt-4", at: ["wards", 16, 6, "A nurse, holding a cup of water"], who: [["nell", 17, 6, -1.4]], text: ($) => f53($, "p4d") ? "Nell Osk nursed bed nineteen until he could stand." : f53($, "p4p") ? "You sat up with bed nineteen, for three nights." : f53($, "p4s") ? "Tam Rourke has a court date, and he's told them about every boat." : f53($, "p4h") ? "There was a house with a blue door." : "He asked. She gave him the water. It didn't make it all right.", run: async ($) => {
     await tell($, `She's standing in the middle of the ward with a cup of water. People are going round her.`);
     await hello2($, { m: `nell: You're the one who forgives people. Don't you dare.`, s: `nell: You're the hard one. Good. I want to talk to somebody hard. They're all so kind here.`, h: `nell: You're the one who says what's so. Say something. I can't tell what's so. I've been stood here for an hour.`, w: `nell: You're the clever one. Tell me how to do it without doing it.`, p: `nell: You're the one who… Somebody said you'd stop. Nobody stops. It isn't their fault. There are nine hundred of them.`, d: `nell: You're the one who does what they're meant to. How do you make your hands do it?`, x: `nell: I don't know who you are. I think that's better.` });
     await tell($, `nell: Bed nineteen wants a drink.
@@ -29956,7 +30217,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     });
     await twist($, a.id, `anselm: Forgive me. I had been told about you, and I believed it. It is a bad habit.`);
   } }]);
-  S3.side("case5", "The Captain Will Hear You: The Bottom Drawer", ["a3-powers"], [{ f: "pt-5", at: ["long", 30, 5, "A man with a drawer under his coat"], who: [["sprott", 31, 5, -1.4]], text: ($) => f52($, "p5h") ? "They read out every page, on the Long Parade. It took a week." : f52($, "p5m") ? "There were four hundred and six pages. They boiled a big urn." : f52($, "p5d") ? "It's locked up for twenty years. There are two keys." : f52($, "p5p") ? "They came and got their own pages, at night, one at a time." : "You read out three names. They were the three who'd asked.", run: async ($) => {
+  S3.side("case5", "The Captain Will Hear You: The Bottom Drawer", ["a3-powers"], [{ f: "pt-5", at: ["long", 30, 5, "A man with a drawer under his coat"], who: [["sprott", 31, 5, -1.4]], text: ($) => f53($, "p5h") ? "They read out every page, on the Long Parade. It took a week." : f53($, "p5m") ? "There were four hundred and six pages. They boiled a big urn." : f53($, "p5d") ? "It's locked up for twenty years. There are two keys." : f53($, "p5p") ? "They came and got their own pages, at night, one at a time." : "You read out three names. They were the three who'd asked.", run: async ($) => {
     await tell($, `It's a whole drawer. He's got it under his coat. He's walking as if he'd got a bad leg, and it was made of wood, and it had a brass handle.`);
     await hello2($, { m: `sprott: Captain. They say you let people off. I need to know if you'd let off four hundred.`, s: `sprott: Captain. They say you're severe. I'm hoping that you are. I'm afraid you are.`, h: `sprott: Captain. They say you think people ought to know things. I'd like to hear you say it when you've seen what it is.`, w: `sprott: Captain. They say you can keep a secret. I've got four hundred and six.`, p: `sprott: Captain. They say you think about the people. It's all people. That's what's in it.`, d: `sprott: Captain. They say you'd never open somebody else's letter. I've opened them all. It was my job.`, x: `sprott: Captain. I've asked nine people what you'd do. I got nine answers.` });
     await tell($, `sprott: I'm Filing. I've been Filing for twenty years. This is the bottom drawer.
@@ -30014,8 +30275,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     p5p: `lsprott: "Dear Captain. There are six pages left. I still put the lamp out. The soup was good. Neither of us has mentioned it. I had two bowls. Yours, E. Sprott."`,
     p5s: `lsprott: "Dear Captain. They've been made to work in Filing. All three of them. I'm their supervisor. I've started them on the top drawer. It's paper clips. Yours, E. Sprott."`
   };
-  C.side("case6", "The Captain Will Hear You: The Mail", ($) => f52($, "ci-winnie") && judged($) > 0, [{ f: "pt-6", at: ["union", 24, 11, "A mail carrier, with an old bag"], who: [["dolores", 25, 11, -1.4]], text: "They wrote back.", run: async ($) => {
-    const got = Object.keys(MAIL).filter((k) => f52($, k));
+  C.side("case6", "The Captain Will Hear You: The Mail", ($) => f53($, "ci-winnie") && judged($) > 0, [{ f: "pt-6", at: ["union", 24, 11, "A mail carrier, with an old bag"], who: [["dolores", 25, 11, -1.4]], text: "They wrote back.", run: async ($) => {
+    const got = Object.keys(MAIL).filter((k) => f53($, k));
     await tell($, `She has a leather bag. It has an eagle on it. She's got the hat, and the shorts, and she's wearing two pairs of socks.
    dolores: You the captain? I've been looking all over. I had you down for taller.
    dolores: It came in on the radio. All night. Wilf read it out, and Winnie typed it up. I said, "Well, that's mail." I haven't had any mail to carry since I got the job. I'm the ninth one. It goes down in the family.
@@ -30043,7 +30304,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("mail-in");
   } }]);
   function judged($) {
-    return ["pt-1", "pt-2", "pt-3", "pt-4", "pt-5"].filter((k) => f52($, k)).length;
+    return ["pt-1", "pt-2", "pt-3", "pt-4", "pt-5"].filter((k) => f53($, k)).length;
   }
 
   // rules/powers.js
@@ -30056,14 +30317,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_rest();
   init_ring();
   init_chicago();
-  var f53 = ($, ...x) => $.has(...x);
+  var f54 = ($, ...x) => $.has(...x);
   var any17 = ($, ...x) => $.any(...x);
   for (const w2 of [L, O2, T4, B, S3, C]) w2.cast({ oyel: ["Mr. Oyelaran, of Oyelaran Transit", "n-oyel"], folake: ["First Officer Folake Oyelaran", "folake"], pat: ["A voice, holding", null] });
   L.side("oyel1", "A Man with Two Watches", ["pp-bomb"], [{
     f: "oy-1",
     at: ["helm", 15, 6, "An old man, putting the ship's clock right"],
     who: [["oyel", 16, 6, -1.5]],
-    text: ($) => f53($, "oy-nine") ? "Mr. Oyelaran asked for nine days to talk thirty-one ships out of the lanes. You gave them to him. He's got a watch on each wrist, and they don't agree." : f53($, "oy-order") ? "Mr. Oyelaran is reading out the queue, ship by ship, to anybody who'll listen. It was your idea. He's got a watch on each wrist, and they don't agree." : "Mr. Oyelaran asked you for nine days, and you said no. He's got a watch on each wrist, and they don't agree.",
+    text: ($) => f54($, "oy-nine") ? "Mr. Oyelaran asked for nine days to talk thirty-one ships out of the lanes. You gave them to him. He's got a watch on each wrist, and they don't agree." : f54($, "oy-order") ? "Mr. Oyelaran is reading out the queue, ship by ship, to anybody who'll listen. It was your idea. He's got a watch on each wrist, and they don't agree." : "Mr. Oyelaran asked you for nine days, and you said no. He's got a watch on each wrist, and they don't agree.",
     run: async ($) => {
       await tell($, `He's up on a chair, in his socks, with the front of the ship's clock open. His shoes are side by side underneath him, toes out. He wears a watch on each wrist.
    oyel: Forty seconds slow. She's been forty seconds slow since Pell, and four thousand people have been early for dinner.`);
@@ -30074,8 +30335,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    tomas: Captain, this is Mr. Oyelaran. It's *his* name on the door.`);
       await tell(
         $,
-        f53($, "pp-tell") ? `oyel: I heard you tell them, from the back stairs. It was very well said. Four thousand people, and nobody ran. But they've all got cousins, Captain, and I've shut the radio room. It opens again at eight.
-   oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.` : f53($, "pp-cover") ? `oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.` : `oyel: Mr. Marsh will have told you. The lanes aren't failing. They're being shut. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
+        f54($, "pp-tell") ? `oyel: I heard you tell them, from the back stairs. It was very well said. Four thousand people, and nobody ran. But they've all got cousins, Captain, and I've shut the radio room. It opens again at eight.
+   oyel: They'll all want to be first through the last four lanes. A lane shuts on whoever's last.` : f54($, "pp-cover") ? `oyel: You kept it quiet. I'm obliged to you. I don't suppose that either of us will put it on a plaque.` : `oyel: Mr. Marsh will have told you. The lanes aren't failing. They're being shut. He put it into my notices for two years, in the wrong place in the sentence. I let him think I hadn't seen.`,
         `oyel: There are thirty-one ships in the lanes tonight. I know them all to speak to. In nine days there'll be none, and nobody will have run. But if everybody hears it tomorrow, then everybody will go tomorrow.
    neve?: So you want us to lie for you.
    oyel: I want you to be late. It isn't the same. I've built a company on the difference.`
@@ -30093,7 +30354,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      oyel: And on Thursday I shall have to ring you up, and tell you which ship it was.
      It isn't a threat. He's only telling you how his Thursday goes.`, { set: "oy-no", like: ["tomas", 2] }]
       });
-      $.stand("oyelaran", f53($, "oy-nine") || f53($, "oy-order") ? 1 : -1);
+      $.stand("oyelaran", f54($, "oy-nine") || f54($, "oy-order") ? 1 : -1);
       await tell($, `Under the clock there's a brass plate. He's fitted one to every engine he ever built. OYELARAN TRANSIT. WE HAVE NEVER LEFT A SHIP STRANDED.
    neve: Is that true?
    He's winding the watch on his right wrist. He goes on winding it, but slower.
@@ -30154,7 +30415,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    cass!: That's the nineteen-forty, sir. There's a vessel asks the time. Every evening, about then. She never gives a position.
    cass!: I took it for somebody playing the fool. I always told her, though. "If somebody calls, somebody answers." It doesn't say they've got to be serious.
    You turn back a page, and then another. 19:40, time given. 19:40, time given. There's a week in the first winter when his writing goes to pieces: he had a fever, and there was nobody to tell. 19:40, time given.`,
-        f53($, "oy-2") ? `tomas: What does she call herself?
+        f54($, "oy-2") ? `tomas: What does she call herself?
    cass!: Patience, sir. Sixty-one aboard.
    He says it as you'd say the name of someone who lives across the road.` : `cass!: She calls herself *Patience*, sir. Sixty-one aboard. I looked her up. There isn't one. There hasn't been one for thirty-five years.`
       );
@@ -30178,20 +30439,20 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    He rings off. Cass looks at the clock. He uncaps his pen.`);
     }
   }]);
-  B.side("oyel4", "One Key", ($) => f53($, "br-tune") && B.now($)?.f !== "oy-4", [{
+  B.side("oyel4", "One Key", ($) => f54($, "br-tune") && B.now($)?.f !== "oy-4", [{
     f: "oy-4",
     at: ["door", 22, 12, "An old man, who won't come in"],
     who: [["oyel", 23, 12, -1.5]],
-    text: ($) => f53($, "oy-taygeta") ? "One key, one lane, four minutes. You told him to spend it on the Patience. The hospital ship behind Merope will have to come the long way round." : f53($, "oy-merope") ? "One key, one lane, four minutes. You told him to spend it on the hospital ship behind Merope. The Patience is still holding." : "You told him to give the lane tables away, to anybody who can fly. It'll be the end of the company. It might just be enough for both.",
+    text: ($) => f54($, "oy-taygeta") ? "One key, one lane, four minutes. You told him to spend it on the Patience. The hospital ship behind Merope will have to come the long way round." : f54($, "oy-merope") ? "One key, one lane, four minutes. You told him to spend it on the hospital ship behind Merope. The Patience is still holding." : "You told him to give the lane tables away, to anybody who can fly. It'll be the end of the company. It might just be enough for both.",
     run: async ($) => {
       if (aboard($, "tomas")) await must($, "tomas", `Tomas has seen who's on the bench. "I'd like to be there for this one," he says. "If I shout, you're to stop me."`);
       await tell($, `He's been here for three days. He won't come in. Moru has brought him three dinners, and he's eaten the last one.
-   moru!: He is saying he is not ill. I am telling him it is not a rule.`, !f53($, "oy-1") && `oyel: Adewale Oyelaran. I make the engines. I believe you'll have seen my name on a great many doors.`, !any17($, "oy-2", "oy-3") && `oyel: There's a ship called the *Patience*. She went into the Taygeta lane thirty-five years ago, with sixty-one aboard, and it shut on her. For them, it's been about forty minutes. My sister is the first officer. Nobody's supposed to know that.`);
+   moru!: He is saying he is not ill. I am telling him it is not a rule.`, !f54($, "oy-1") && `oyel: Adewale Oyelaran. I make the engines. I believe you'll have seen my name on a great many doors.`, !any17($, "oy-2", "oy-3") && `oyel: There's a ship called the *Patience*. She went into the Taygeta lane thirty-five years ago, with sixty-one aboard, and it shut on her. For them, it's been about forty minutes. My sister is the first officer. Nobody's supposed to know that.`);
       await tell(
         $,
         `oyel: There was a fault in the Taygeta gate. It was running back down the lane toward Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I'd got the night desk. It was one lever.
    oyel: I looked at the book, to be sure that the lane was clear. It wasn't. I had nine seconds.`,
-        f53($, "oy-1") ? `He holds out his right wrist. When you saw that watch on the *Perpetua*, it said nineteen minutes to three. It says eighteen.` : `He holds out his right wrist. There's a watch on each. This one says eighteen minutes to three, and you'd swear that it had stopped.`,
+        f54($, "oy-1") ? `He holds out his right wrist. When you saw that watch on the *Perpetua*, it said nineteen minutes to three. It says eighteen.` : `He holds out his right wrist. There's a watch on each. This one says eighteen minutes to three, and you'd swear that it had stopped.`,
         `oyel: That's hers. That's what time it is, where Folake is. She's due in at three.
    oyel: My father wrote "empty" in the minutes. I let him. It looked better on the door.`
       );
@@ -30248,11 +30509,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    moru!: He was only getting some air. It is often how it starts.`);
     }
   }]);
-  S3.side("oyel5", "Due In at Three", ($) => f53($, "a3-land") && f53($, "oy-4"), [{
+  S3.side("oyel5", "Due In at Three", ($) => f54($, "a3-land") && f54($, "oy-4"), [{
     f: "oy-5",
     at: ["arrivals", 22, 6, ($) => home2($) ? "A young woman in an old uniform" : "Mr. Oyelaran, at a barrier"],
     who: [["oyel", 26, 6, -1.5]],
-    text: ($) => f53($, "oy-merope") ? "Mr. Oyelaran tells the Patience the time himself, now. He's lent you the other watch. If there's ever anything to be done, it'll have to be done from Earth." : "The Patience came in at three o'clock. She was thirty-five years late. Mr. Oyelaran met her himself.",
+    text: ($) => f54($, "oy-merope") ? "Mr. Oyelaran tells the Patience the time himself, now. He's lent you the other watch. If there's ever anything to be done, it'll have to be done from Earth." : "The Patience came in at three o'clock. She was thirty-five years late. Mr. Oyelaran met her himself.",
     run: async ($) => {
       if (home2($)) {
         await tell($, `There's a cap under her arm, with a badge on it that they stopped making before you were born. She has an apple core, wrapped up in a handkerchief. She's looking for a bin.
@@ -30287,7 +30548,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     oyel: It's in my hand.
     folake: So it is.
     She puts it on him. She has to reach up, and then she has to stop reaching, because he's shrunk.`);
-        if (f53($, "oy-taygeta")) {
+        if (f54($, "oy-taygeta")) {
           await tell($, `There's a woman behind them in the queue. She's wrapped in a hospital blanket, and there's nobody with her. She came the long way round, from the back of Merope. Five hundred and ninety-four of them set out.
     She isn't angry. She's only looking.
     "I'm glad somebody got theirs," she says.
@@ -30321,11 +30582,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.pay(80);
     }
   }]);
-  C.side("oyel6", "The Last Lever", ($) => f53($, "ci-office") && f53($, "oy-5"), [{
+  C.side("oyel6", "The Last Lever", ($) => f54($, "ci-office") && f54($, "oy-5"), [{
     f: "oy-6",
     at: ["tunnel", 27, 4, ($) => home2($) ? "A telephone, ringing, in the Lane Office" : "A lever at the end, painted over"],
     who: [["tib", 31, 4, -0.8]],
-    text: ($) => f53($, "oy-merope") ? "You found the Taygeta lever, and you put it up. The Patience is in. She was thirty-five years late, and she was right on time." : "Oyelaran Transit is sending everything it's got. They aren't selling tickets.",
+    text: ($) => f54($, "oy-merope") ? "You found the Taygeta lever, and you put it up. The Patience is in. She was thirty-five years late, and she was right on time." : "Oyelaran Transit is sending everything it's got. They aren't selling tickets.",
     run: async ($) => {
       if (!home2($)) {
         await tell($, `It's right at the end of the wall, past the calendar. It's been painted the same green as the pipes, more than once. If you didn't know there were forty-one, you wouldn't go looking.
@@ -30335,7 +30596,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     tib: Everything goes up. I've had an educational day.`);
         await tell(
           $,
-          f53($, "oy-watch") ? `It takes three of you. It comes up an inch, and sticks, and comes up.
+          f54($, "oy-watch") ? `It takes three of you. It comes up an inch, and sticks, and comes up.
     In your pocket, something has started to tick. It's ticking like a perfectly ordinary watch.` : `It takes three of you. It comes up an inch, and sticks, and comes up. Every lamp in the office goes from green to white, and back again.`,
           `pat: *Control, this is* Patience. *We've got a green. Proceeding.* …*Could somebody tell me the time, please?*
     Mr. Tibbets has got both hands over his mouth. He's looking at the wall, at forty other levers, and you can see him starting to do the sum.`
@@ -30369,8 +30630,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.pay(100);
     }
   }]);
-  S3.stand("arrivals", "folake", 21, 6, 1.5, ($) => home2($) && f53($, "a3-land", "oy-4") && !f53($, "oy-5"));
-  S3.stand("arrivals", "folake", 25, 6, 1.5, ($) => home2($) && f53($, "oy-5"));
+  S3.stand("arrivals", "folake", 21, 6, 1.5, ($) => home2($) && f54($, "a3-land", "oy-4") && !f54($, "oy-5"));
+  S3.stand("arrivals", "folake", 25, 6, 1.5, ($) => home2($) && f54($, "oy-5"));
   S3.stand("arrivals", "oyel", 26, 6, -1.5, "oy-5");
   {
     const s = B.sides.oyel4.steps[0], i = B.story.findIndex((c) => c.f === "br-tune");
@@ -30395,9 +30656,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring();
   init_ring2();
   init_chicago();
-  var find3 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+  var find4 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
   var before2 = (w2, k, film) => {
-    const c = find3(w2, k);
+    const c = find4(w2, k);
     if (!c) throw new Error("No chapter " + k);
     const run2 = c.run;
     c.run = async ($) => {
@@ -30409,6 +30670,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   for (const [w2, k, film] of FILMS) before2(w2, k, film);
 
   // rules/worlds.js
+  init_setbacks();
   init_loose();
   init_hers();
 
@@ -30424,7 +30686,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring2();
   init_chicago();
   init_remarks();
-  var f54 = ($, ...x) => $.has(...x);
+  var f55 = ($, ...x) => $.has(...x);
   var rich = ($, n) => ($.S.money || 0) >= n;
   L.cast({ dunmore: ["Sir Piers Dunmore, in Suite Nine", "walk7"] });
   L.side("quiet", "Two Rooms, for the Quiet", ["pp-truth"], [{
@@ -30432,7 +30694,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["suites", 18, 6, "Three doors, and two of them are sealed"],
     who: [["dunmore", 18, 5, 1.57]],
     goal: "There are people sleeping in the corridors below. Sir Piers Dunmore has a suite, and the empty cabin on either side of it.",
-    text: ($) => f54($, "qu-paid") ? "You paid Sir Piers Dunmore for his two empty rooms. He counted it." : f54($, "qu-odile") ? "Odile opened Sir Piers Dunmore’s two empty rooms with her own keys. She was put off at the next port." : f54($, "qu-pick") ? "Neve opened Sir Piers Dunmore’s two empty rooms. He had the locks changed, and sent you the bill." : "Sir Piers Dunmore kept his two empty rooms. He said that he’d paid for the quiet.",
+    text: ($) => f55($, "qu-paid") ? "You paid Sir Piers Dunmore for his two empty rooms. He counted it." : f55($, "qu-odile") ? "Odile opened Sir Piers Dunmore’s two empty rooms with her own keys. She was put off at the next port." : f55($, "qu-pick") ? "Neve opened Sir Piers Dunmore’s two empty rooms. He had the locks changed, and sent you the bill." : "Sir Piers Dunmore kept his two empty rooms. He said that he’d paid for the quiet.",
     run: async ($) => {
       await tell($, `There's wax on the keyholes of Eight and Ten. There's a card on each: TAKEN. DO NOT AIR.
    dunmore: I bought them at Kestrel. Both. I don't care for noise through a wall. One hears people *turning over*.
@@ -30449,8 +30711,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       He has the locks changed by supper, with the family inside, and the steward sends you the bill for two locks and a carpet. It's sixty marks.`, { if: aboard($, "neve"), set: "qu-pick", lean: "d1", like: ["neve", 2] }],
         go: ['"Good night, Sir Piers."', `dunmore: Good night. Mind the child.`, { set: "qu-left", lean: "w1" }]
       });
-      if (f54($, "qu-paid")) $.pay(-500);
-      if (f54($, "qu-pick")) $.pay(-60);
+      if (f55($, "qu-paid")) $.pay(-500);
+      if (f55($, "qu-pick")) $.pay(-60);
     }
   }]);
   O2.cast({ maud: ["Maud Tansley, sweeping her step", "walk5"] });
@@ -30459,7 +30721,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["terrace", 12, 7, "The only step on the terrace that's been swept"],
     who: [["maud", 12, 6, 1.57]],
     goal: "Somebody on Terrace Nine told Clearance where the smoke was coming from.",
-    text: ($) => f54($, "to-barrels") ? "Maud Tansley told Clearance about the village, for two barrels of water. You took the barrels down the hill. She’s written it down." : f54($, "to-said") ? "Maud Tansley told Clearance about the village, for two barrels of water. You told the terrace. Half of them already knew." : "Maud Tansley told Clearance about the village, for two barrels of water. She says that she’d do it tomorrow.",
+    text: ($) => f55($, "to-barrels") ? "Maud Tansley told Clearance about the village, for two barrels of water. You took the barrels down the hill. She’s written it down." : f55($, "to-said") ? "Maud Tansley told Clearance about the village, for two barrels of water. You told the terrace. Half of them already knew." : "Maud Tansley told Clearance about the village, for two barrels of water. She says that she’d do it tomorrow.",
     run: async ($) => {
       await tell($, `Everybody else is out looking at the sky. She's sweeping.
    maud: It was me. You needn't go round asking. I saw the smoke, and I went up to the office, and I said.
@@ -30483,7 +30745,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["strand", 12, 13, "A table, a pot, and a line of children"],
     who: [["brannock", 12, 14, 0]],
     goal: "There's a man from Landfall on the Strand with a pot of stew and a stack of papers. The line is all children.",
-    text: ($) => f54($, "la-fed") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You fed them for a day. He was still there in the morning." : f54($, "la-moved") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You moved him along the Strand, out of sight of the ship." : "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. The papers you tore up were copies.",
+    text: ($) => f55($, "la-fed") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You fed them for a day. He was still there in the morning." : f55($, "la-moved") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You moved him along the Strand, out of sight of the ship." : "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. The papers you tore up were copies.",
     run: async ($) => {
       await tell($, `The smallest one's holding her bowl in both hands. She can't be more than ten.
    brannock: Name. Age. Make your mark, there. Go and get your dinner.
@@ -30501,7 +30763,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       cass: I can see him from the tower, sir.`, lose: `brannock: Or what, Captain? You'll shoot a man for ladling? In front of them?
       He gives the next one her bowl.`, won: "la-moved", set: "la-tried" }]
       });
-      if (f54($, "la-fed")) $.pay(-150);
+      if (f55($, "la-fed")) $.pay(-150);
     }
   }]);
   B.cast({ lorcan: ["Lorcan, with a book of tickets", "hand1"] });
@@ -30510,7 +30772,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["stair", 18, 6, "A man selling tickets for a bed"],
     who: [["lorcan", 19, 6, 3.14]],
     goal: "Somebody on the Stair is selling tickets for a bed at Brendan's Rest. The beds are free.",
-    text: ($) => f54($, "lor-told") ? "Lorcan sells tickets on the Stair for beds that are free. You went down and told everybody. About half had already paid." : f54($, "lor-bought") ? "Lorcan sells tickets on the Stair for beds that are free. You bought the book. He had another." : "Lorcan sells tickets on the Stair for beds that are free. The monks know. They feed him.",
+    text: ($) => f55($, "lor-told") ? "Lorcan sells tickets on the Stair for beds that are free. You went down and told everybody. About half had already paid." : f55($, "lor-bought") ? "Lorcan sells tickets on the Stair for beds that are free. You bought the book. He had another." : "Lorcan sells tickets on the Stair for beds that are free. The monks know. They feed him.",
     run: async ($) => {
       await tell($, `He's got a good step, in the sun, and a book of pink tickets.
    lorcan: Bed tonight, two marks. Bed by the stove, five. You're in luck: I've one left by the stove.
@@ -30527,7 +30789,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         tell: ["Go down the Stair, and tell every one of them that it's free.", `It takes you an hour. They thank you. About half of them have paid already.
       One man says that he'd rather keep his ticket, all the same. Just in case.`, { set: "lor-told", lean: "h1", like: ["moru", 2] }]
       });
-      if (f54($, "lor-bought")) $.pay(-60);
+      if (f55($, "lor-bought")) $.pay(-60);
     }
   }]);
   S3.cast({ farrant: ["Mrs. Farrant, wholesale", "walk6"] });
@@ -30536,7 +30798,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["long", 15, 10, "A bakery, with a card in the window"],
     who: [["farrant", 15, 11, 0]],
     goal: "Somebody has bought every sandwich on Secunda. There's a queue outside a bakery on the Long Parade, and it goes round the corner.",
-    text: ($) => f54($, "fa-paid") ? "Mrs. Farrant owns every sandwich on Secunda. You bought a day of them for the queue. She gave you a receipt." : f54($, "fa-robbed") ? "Mrs. Farrant owns every sandwich on Secunda. Her storeroom was emptied onto the Parade. She was insured, and it’s gone on the price." : "Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal.",
+    text: ($) => f55($, "fa-paid") ? "Mrs. Farrant owns every sandwich on Secunda. You bought a day of them for the queue. She gave you a receipt." : f55($, "fa-robbed") ? "Mrs. Farrant owns every sandwich on Secunda. Her storeroom was emptied onto the Parade. She was insured, and it’s gone on the price." : "Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal.",
     run: async ($) => {
       await tell($, `There's nothing in the window but a card. ALL STOCK SOLD. ENQUIRE WITHIN.
    farrant: Mrs. Farrant. Do come in. You'll want the price. It's eight marks.
@@ -30552,7 +30814,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         rob: ['"Neve. The back door."', "", { if: aboard($, "neve"), skill: "stealth", dc: 19, win: `By the morning there's a loaf on every step of the Parade, and no lock on her storeroom.
       farrant: I'm insured, dear. I put in for it before breakfast. It's gone on the price.`, lose: `She's had the lock changed. She's put up your picture, next to the card. It's quite a good likeness.`, won: "fa-robbed", set: "fa-tried", like: ["neve", 1] }]
       });
-      if (f54($, "fa-paid")) $.pay(-600);
+      if (f55($, "fa-paid")) $.pay(-600);
     }
   }]);
   C.cast({ prewitt: ["Mr. Prewitt, with a cash box", "walk4"] });
@@ -30561,7 +30823,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["union", 30, 7, "A card table, by the ticket windows"],
     who: [["prewitt", 31, 7, 3.14]],
     goal: "There's a man in Union Station selling places on Miss Whitcombe's list.",
-    text: ($) => f54($, "se9-table") ? "Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one." : f54($, "se9-paid") ? "Mr. Prewitt sells places on the Continuance’s list. You paid for a stranger’s. Nobody could tell you if the card went anywhere." : "Mr. Prewitt sells places on the Continuance’s list. Miss Whitcombe has never asked him how the seats get filled.",
+    text: ($) => f55($, "se9-table") ? "Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one." : f55($, "se9-paid") ? "Mr. Prewitt sells places on the Continuance’s list. You paid for a stranger’s. Nobody could tell you if the card went anywhere." : "Mr. Prewitt sells places on the Continuance’s list. Miss Whitcombe has never asked him how the seats get filled.",
     run: async ($) => {
       await tell($, `He's got a card table, and a cash box, and a line of people who aren't looking at one another.
    prewitt: It's a seat. Under the lake. Miss Whitcombe's list. I can't put you *on* it, pal. I can put you near the top.
@@ -30577,7 +30839,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         pay: ["Pay for the man at the front. (200 marks)", `Prewitt takes it. He writes the man's name on a card, and puts the card in the box.
       You can't tell, from here, if it's a list.`, { if: rich($, 200), set: "se9-paid", lean: "p1", like: ["tomas", 1] }]
       });
-      if (f54($, "se9-paid")) $.pay(-200);
+      if (f55($, "se9-paid")) $.pay(-200);
     }
   }]);
   REM.push(
@@ -30599,13 +30861,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring();
   init_chicago();
   init_aboard();
-  var f55 = ($, ...x) => $.has(...x);
+  var f56 = ($, ...x) => $.has(...x);
   var lv = ($, a) => a + Math.round($.S.level * 0.55);
   for (const w2 of [L, O2, T4, B, S3, C]) w2.cast({ fairw: ["Colonel Augusta Fairweather, retired", "edda"], olwen: ["Big Olwen", "raider-f"], quell: ["Professor Quell, who’s in", "n-quell"], hogg: ["Captain Merrily Hogg", "landfall-f"], pym: ["Under-Secretary Pym", "inspector"], ninth2: ["The Ninth Postman", "n-ninth2"], bag: ["A mailbag, on a nail", null] });
   var after7 = ($, n) => tell($, n === 1 && `You cross it off. There are five left.`, n > 1 && n < 6 && `You cross ${["", "", "that", "that", "that", "that"][n]} one off. ${["", "", "Four", "Three", "Two", "One"][n]} left.`);
-  var count4 = ($) => ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f55($, k)).length + 1;
+  var count4 = ($) => ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f56($, k)).length + 1;
   var bag = async ($) => {
-    if (f55($, "wl-bag")) return;
+    if (f56($, "wl-bag")) return;
     $.set("wl-bag");
     await tell($, `There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.
    There are six letters in it, and a card. It's been typed by somebody with a missing e.
@@ -30720,7 +30982,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      She holds it for some time. Then she puts it back in her coat, on the left.
      hogg: Then I'm to go on owing it. Well. I've had the practice.`, { like: ["ledger", 2], lean: "h1", set: "wl-shut" }]
     });
-    if (f55($, "wl-paid")) $.pay(-4);
+    if (f56($, "wl-paid")) $.pay(-4);
     $.pay(150 + $.S.level * 9);
     $.loot("w.tricorne");
     await after7($, count4($) - 1);
@@ -30751,7 +31013,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.loot("inkwell");
     await after7($, count4($) - 1);
   } }]);
-  C.side("letters6", "Dead Letters: The Ninth Postman", ($) => f55($, "ci-winnie") && ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f55($, k)).length > 1, [{ f: "wl-6", at: ["river", 22, 6, "A hut under the bridge, with a mail slot"], who: [["ninth2", 24, 5, -1.2]], text: "The last one was for a postman. He'd been carrying it himself for eighteen years.", run: async ($) => {
+  C.side("letters6", "Dead Letters: The Ninth Postman", ($) => f56($, "ci-winnie") && ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f56($, k)).length > 1, [{ f: "wl-6", at: ["river", 22, 6, "A hut under the bridge, with a mail slot"], who: [["ninth2", 24, 5, -1.2]], text: "The last one was for a postman. He'd been carrying it himself for eighteen years.", run: async ($) => {
     await bag($);
     await tell($, `The last one hasn't got a name on it. It's only got a drawing of a bridge.
    There's a hut under the bridge, with a mail slot, and a gun in the slot.
@@ -30788,7 +31050,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var SPOT = [[9, 6], [12, 5], [13, 9], [8, 9], [15, 6], [14, 9], [9, 4], [12, 11]];
   var RUNGS = [3, 6, 10];
   var spot = ($, p) => {
-    if (fitted($.S, "gym") && f55($, "act2")) p("ring", 3, 9, "The practice ring", ring);
+    if (fitted($.S, "gym") && f56($, "act2")) p("ring", 3, 9, "The practice ring", ring);
   };
   var met = ($, ok2) => Object.keys($.S.foes || {}).filter((k) => ok2(k) && k !== "walker");
   var side = ($, ok2, n) => {
@@ -30824,7 +31086,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (a.id !== "go") return tell($, who && $.next("ring" + won, won ? [`juno: Not bad. You dropped your left.`, `juno: That'll do. Again tomorrow.`, `juno: Now you're getting it. Drink some water.`] : [`juno: You're all right. Up you get. What did we learn?`, `juno: That's what it's for. Better in here.`, `juno: I've seen worse. I've *been* worse.`]));
     await tell($, `That's ${n} in a row.`, who && (n > best5 && best5 ? `juno: That's a new best. I'll write it on the wall.` : n ? `juno: Sit down before you fall down.` : `juno: …We'll say that one was a warm-up.`));
     const G = [["dot2", "A sight that Tomas has been fiddling with"], ["w.sunday", "An emitter, in tissue paper"], ["handshake", "A pair of gloves"]];
-    for (let i = 0; i < 3; i++) if (n >= RUNGS[i] && !f55($, "ring-" + RUNGS[i])) {
+    for (let i = 0; i < 3; i++) if (n >= RUNGS[i] && !f56($, "ring-" + RUNGS[i])) {
       $.set("ring-" + RUNGS[i]);
       await tell($, [`There's something on the bench, with your name on it. "THREE. Anybody can do three. Well done. T."`, `There's something on the bench, with your name on it. "SIX. I had to sit down just watching. T."`, `There's something on the bench. It isn't Tomas's writing.
     juno: They were mine. They're a bit big for you. …Ten in a row.`][i]);
@@ -30843,24 +31105,24 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_leave();
   init_talks();
   init_talks();
-  var f56 = ($, k) => $.has(k);
+  var f57 = ($, k) => $.has(k);
   var Rest = { ...rest3_exports, sample: ($, base3) => sample3($, base3, sample4) };
   var Ring2 = { ...ring_exports, sample: ($, base3) => sample($, base3, Rest.sample) };
   var WORLDS4 = [T4, B, S3, C, L, O2];
   var EXTRAS = [L, O2];
   for (const [k, w2] of [["ac", L], ["ac", O2], ["ac", T4], ["ac", B], ["ac-done", S3], ["chi-done", C]]) closes(k, w2.titles);
   var ACT3 = [{ w: S3, on: "ac", off: "ac-done" }, { w: C, on: "ch", off: "chi-done" }];
-  var now = ($) => ACT3.find((o) => f56($, o.on) && !f56($, o.off));
+  var now = ($) => ACT3.find((o) => f57($, o.on) && !f57($, o.off));
   var SHORE = { pp: { main: main8, route: route3 }, om: { main: main7, route: route2 }, tn: { main: ($) => T4.aim($), route: ($, to) => T4.route($, to) }, br: { main: ($) => B.aim($), route: ($, to) => B.route($, to) } };
   ACT2.main = ($) => {
     if (now($)) return now($).w.aim($);
-    if (f56($, "chi-done")) return [];
+    if (f57($, "chi-done")) return [];
     const k = port($.S), s = SHORE[k];
-    if (s && !over($.S, k) && (k !== "pp" || f56($, "pp"))) {
+    if (s && !over($.S, k) && (k !== "pp" || f57($, "pp"))) {
       const l = s.main($);
       if (l?.length) return l;
     }
-    return f56($, "ac") ? [] : supper($) ? [["ship", "supper"], ["ship", "chart"]] : [["ship", "chart"]];
+    return f57($, "ac") ? [] : supper($) ? [["ship", "supper"], ["ship", "chart"]] : [["ship", "chart"]];
   };
   ACT2.route = ($, to) => {
     const n = now($);
@@ -30869,7 +31131,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   };
   for (const o of ACT3) {
     const open4 = o.w.open;
-    o.w.open = ($) => open4($) && !f56($, o.off);
+    o.w.open = ($) => open4($) && !f57($, o.off);
   }
   {
     const s = T4.spots;
@@ -30967,8 +31229,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     bay: () => [],
     town($) {
-      const f57 = $.S.flags, o = [{ id: "reyes", x: 25, y: 7, turn: -1.6 }, { id: "dov", x: 8, y: 13, turn: 0.5 }, { id: "amal", x: 10, y: 13, turn: -0.5 }, { id: "bram", x: 5, y: 14, turn: 1.6 }, { id: "voss", x: 20, y: 2, turn: 0 }, { id: "haskin", x: 4, y: 2, turn: 0 }, { id: "orlan", x: 12, y: 3, turn: 0 }, { id: "pia", x: 15, y: 9, turn: 0 }, { id: "imani", x: 20, y: 14, turn: 3.1 }];
-      return o.filter((p) => !(p.id === "imani" && $.any("imani-aboard")) && !(p.id === "haskin" && f57.has("raid")));
+      const f58 = $.S.flags, o = [{ id: "reyes", x: 25, y: 7, turn: -1.6 }, { id: "dov", x: 8, y: 13, turn: 0.5 }, { id: "amal", x: 10, y: 13, turn: -0.5 }, { id: "bram", x: 5, y: 14, turn: 1.6 }, { id: "voss", x: 20, y: 2, turn: 0 }, { id: "haskin", x: 4, y: 2, turn: 0 }, { id: "orlan", x: 12, y: 3, turn: 0 }, { id: "pia", x: 15, y: 9, turn: 0 }, { id: "imani", x: 20, y: 14, turn: 3.1 }];
+      return o.filter((p) => !(p.id === "imani" && $.any("imani-aboard")) && !(p.id === "haskin" && f58.has("raid")));
     },
     mine: () => [],
     space: () => []
@@ -31033,7 +31295,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     space: () => []
   };
   var ALL3 = Object.keys(PLACES);
-  var late4 = ($) => $.has("dockdone");
+  var late5 = ($) => $.has("dockdone");
   var MODS = [inari_exports, hearing_exports, favors_exports, more_exports, deeper_exports, shops_exports, candle_exports, perpetua_exports, ombra_exports];
   var more2 = ($, id, l, k = []) => {
     const e = [...EXTRAS.flatMap((w2) => w2.people($, id)), ...k];
@@ -31049,9 +31311,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     return l;
   }]));
   var people_ = Object.fromEntries(ALL3.map((id) => [id, ($) => {
-    if ($.has("act2")) return gone($, id, more2($, id, people11[id]?.($) || people10[id]?.($) || id !== "ship" && WORLDS4.find((w2) => w2.open($) && w2.doors.some((d) => d.a === id))?.people($, id) || (id === "ship" ? [...$.has("imani-aboard") ? [{ id: "imani", x: 12, y: 3, turn: 0 }] : [], ...people($)] : []), late3.people[id]?.($)));
+    if ($.has("act2")) return gone($, id, more2($, id, people11[id]?.($) || people10[id]?.($) || id !== "ship" && WORLDS4.find((w2) => w2.open($) && w2.doors.some((d) => d.a === id))?.people($, id) || (id === "ship" ? [...$.has("imani-aboard") ? [{ id: "imani", x: 12, y: 3, turn: 0 }] : [], ...people($)] : []), late4.people[id]?.($)));
     const o = [...folk2[id]?.($) || [], ...people14[id]?.($) || []];
-    if (late4($)) {
+    if (late5($)) {
       for (const m2 of MODS) for (const p of m2.people[id]?.($) || []) if (!o.some((q13) => q13.id === p.id)) o.push(p);
     }
     return o;
@@ -31067,7 +31329,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (!o.some((q13) => q13.id === id2)) o.push({ id: id2, x, y, label, run: run2, exit });
     };
     spots25[id]?.($, p);
-    if (late4($)) {
+    if (late5($)) {
       for (const m2 of MODS) m2.spots[id]?.($, p);
       spots27.add($, id, p);
       add2($, id, p);
@@ -31092,7 +31354,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     spots21[id]?.($, p);
     spots19[id]?.($, p);
     for (const w2 of WORLDS4) w2.spots($, id, p);
-    late3.spots[id]?.($, p);
+    late4.spots[id]?.($, p);
     if (id === "ship") {
       for (const q13 of baseSpots.ship($)) if (HOME2.test(q13.id) && !o.some((z) => z.id === q13.id)) o.push(q13);
       for (const m2 of MODS) if (m2 !== perpetua_exports) m2.spots.ship?.($, (id2, ...x) => HOME2.test(id2) && p(id2, ...x));
@@ -31289,7 +31551,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     let end = await $.scene(DOCK);
     if (end === "fight") {
       let foes3 = [["enforcer", ...STAGE.foes[0], "Overseer Maddox"], ["trooper", ...STAGE.foes[1], "Dray Trooper"], ["raider", ...STAGE.foes[2], "Hired Gun 1"], ["raider", ...STAGE.foes[3], "Hired Gun 2"], ["drone", ...STAGE.foes[4], "Dray Drone"]];
-      foes3 = foes3.filter((f57) => f57[0] !== "drone" && (f57[0] !== "raider" || !$.has("walked") && f57[3] === "Hired Gun 1"));
+      foes3 = foes3.filter((f58) => f58[0] !== "drone" && (f58[0] !== "raider" || !$.has("walked") && f58[3] === "Hired Gun 1"));
       end = await $.fight(foes3, { goal: { type: "clock", rounds: 8, text: "The air in the container is running out." } }) ? "won" : "lost";
     }
     $.set("dock-end-" + end, "dockdone");
@@ -31342,7 +31604,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (n < 3) return goals($);
     await freed($);
   }
-  var proof = ($) => ["dock-log", "charts", "ledger", "witness", "pumplog"].filter((f57) => $.has(f57)).length;
+  var proof = ($) => ["dock-log", "charts", "ledger", "witness", "pumplog"].filter((f58) => $.has(f58)).length;
   async function reyes($) {
     if ($.has("metreyes") && $.any("witness", "reyes-no")) return $.say([["reyes", $.has("witness") ? "I pressed the uniform. It still fits. Mostly." : "Nothing to report, Captain. There never is."]]);
     if (!$.has("metreyes")) {
@@ -31626,8 +31888,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.fx?.("lights", false);
     await $.say([["", "Someone is standing between you and the ship."], ["sable", "Captain. You’ve had a long day, so I’ll be short. You’re carrying a letter."]]);
     let help = 0;
-    const ally = async (f57, lines, who) => {
-      if (!f57 || help > 2) return;
+    const ally = async (f58, lines, who) => {
+      if (!f58 || help > 2) return;
       help++;
       await $.ui.fx?.("ally", who);
       return $.say(lines);
@@ -31707,17 +31969,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.end?.(summary11($));
   }
   function summary11($) {
-    const f57 = (x) => $.has(x), o = [`They’ve started calling you “${title($.S)}.”`], q13 = $.S.quests || {};
-    o.push(f57("late") ? "Twenty-seven of thirty-one walked out of the container." : f57("dock-end-give") ? "Thirty walked free. Wen did not." : "All thirty-one walked out of the container.");
-    o.push(f57("deal") ? "You signed the shift back to Dray to lift the lockdown." : f57("vote") ? "The Assembly stood up, and lifted the lockdown under the oldest law there is." : "You lifted the lockdown with a stolen release.");
-    o.push(f57("thin") ? "You took the clamps first. Twelve lamps went down Shaft Nine. Eleven came up." : "You freed the clamps, and nobody in Shaft Nine ran short of air.");
-    o.push(f57("row-held") ? "The Lower Row held its doors, and knows now that it can." : f57("row-left") ? "You left while the Lower Row was being raided." : "The Lower Row fell, and stood up again without you.");
-    if (f57("imani-done")) o.push(f57("imani-free") ? f57("imani-aboard") ? "Imani owes nothing to anyone, and has a cabin with a window." : "Imani owes nothing to anyone." : f57("imani-aboard") ? "Imani is aboard." : "Imani stayed with her aunt, and started a new wall.");
+    const f58 = (x) => $.has(x), o = [`They’ve started calling you “${title($.S)}.”`], q13 = $.S.quests || {};
+    o.push(f58("late") ? "Twenty-seven of thirty-one walked out of the container." : f58("dock-end-give") ? "Thirty walked free. Wen did not." : "All thirty-one walked out of the container.");
+    o.push(f58("deal") ? "You signed the shift back to Dray to lift the lockdown." : f58("vote") ? "The Assembly stood up, and lifted the lockdown under the oldest law there is." : "You lifted the lockdown with a stolen release.");
+    o.push(f58("thin") ? "You took the clamps first. Twelve lamps went down Shaft Nine. Eleven came up." : "You freed the clamps, and nobody in Shaft Nine ran short of air.");
+    o.push(f58("row-held") ? "The Lower Row held its doors, and knows now that it can." : f58("row-left") ? "You left while the Lower Row was being raided." : "The Lower Row fell, and stood up again without you.");
+    if (f58("imani-done")) o.push(f58("imani-free") ? f58("imani-aboard") ? "Imani owes nothing to anyone, and has a cabin with a window." : "Imani owes nothing to anyone." : f58("imani-aboard") ? "Imani is aboard." : "Imani stayed with her aunt, and started a new wall.");
     for (const k in q13) if (q13[k].d) o.push(q13[k].s);
-    if (f57("fooled")) o.push("You sold Commander Sable your docking fees.");
-    o.push(f57("boarders-beaten") ? "Commander Sable boarded your ship. While she was out, you took hers." : "Commander Sable had you on the deck. Neve had her ship.");
-    if (f57("home-done")) o.push(f57("pumps-pool") ? "Nine ships left Kestrel together, with nobody left behind." : f57("pumps-half") ? "The pilots took half of Kestrel’s fuel, and nobody was shot." : f57("pumps-chart") ? "You traded your charts for Kestrel’s fuel." : f57("pumps-held") ? "You held Kestrel’s pumps against desperate people." : "Two ships ran from Kestrel with the fuel. The rest came back.");
-    o.push(f57("letter-keep") ? "The letter is still sealed." : "The letter is one piece of four.");
+    if (f58("fooled")) o.push("You sold Commander Sable your docking fees.");
+    o.push(f58("boarders-beaten") ? "Commander Sable boarded your ship. While she was out, you took hers." : "Commander Sable had you on the deck. Neve had her ship.");
+    if (f58("home-done")) o.push(f58("pumps-pool") ? "Nine ships left Kestrel together, with nobody left behind." : f58("pumps-half") ? "The pilots took half of Kestrel’s fuel, and nobody was shot." : f58("pumps-chart") ? "You traded your charts for Kestrel’s fuel." : f58("pumps-held") ? "You held Kestrel’s pumps against desperate people." : "Two ships ran from Kestrel with the fuel. The rest came back.");
+    o.push(f58("letter-keep") ? "The letter is still sealed." : "The letter is one piece of four.");
     return o;
   }
 
@@ -31789,15 +32051,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     s.stage = { ...d, at: (d.first || 0) + 1 };
     s.levers = (d.levers || []).map((l) => ({ ...l, left: l.uses || 1 }));
     s.tick = tick;
-    if (d.every && !d.first) mark3(s);
+    if (d.every && !d.first) mark4(s);
     return s.stage;
   }
   function tick(s) {
     const g = s.stage;
     for (const d of (s.danger || []).filter((d2) => d2.place)) strike2(s, d);
-    if (!over2(s) && g.every && s.round >= g.at) mark3(s);
+    if (!over2(s) && g.every && s.round >= g.at) mark4(s);
   }
-  function mark3(s) {
+  function mark4(s) {
     const g = s.stage, tiles = g.tiles(s);
     g.at = s.round + g.every;
     if (!tiles.length && g.kind !== "jolt") return;
@@ -31870,23 +32132,23 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     let b = null;
     const enemies = foes(s, u);
     const base3 = u.move - u.moved, far2 = u.rush && u.bonus ? u.speed : 0;
-    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f57) => dist5(f57, p))) : null;
+    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f58) => dist5(f58, p))) : null;
     for (const p of reach(s, u, base3 + far2).values()) {
       if (T7 === "guard" && u.post && dist5(p, u.post) > 3) continue;
-      if (p.d > base3 && !enemies.some((f57) => dist5(f57, p) <= 1)) continue;
+      if (p.d > base3 && !enemies.some((f58) => dist5(f58, p) <= 1)) continue;
       let risk = 0;
-      for (const f57 of enemies) {
-        if (f57.cond.held) continue;
+      for (const f58 of enemies) {
+        if (f58.cond.held) continue;
         let r = 0;
-        for (const w2 of f57.weapons) {
-          const e = w2.melee ? dist5(f57, p) <= f57.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist5(f57, p) <= w2.range[1] && sees(s, f57, p) ? hitChance(s, f57, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
-          if (e * f57.attacks > r) r = e * f57.attacks;
+        for (const w2 of f58.weapons) {
+          const e = w2.melee ? dist5(f58, p) <= f58.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist5(f58, p) <= w2.range[1] && sees(s, f58, p) ? hitChance(s, f58, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
+          if (e * f58.attacks > r) r = e * f58.attacks;
         }
         risk += r;
       }
       if (s.danger?.length && inDanger(s, p.x, p.y, u)) risk += u.hpMax * (u.side === "enemy" && s.danger.every((d) => d.place || d.side === u.side) ? 0.1 : 0.6);
       if (!u.disengaged) {
-        for (const f57 of enemies) if (dist5(f57, u) <= 1 && dist5(f57, p) > 1 && f57.react && f57.weapons.some((w2) => w2.melee)) risk += 6;
+        for (const f58 of enemies) if (dist5(f58, u) <= 1 && dist5(f58, p) > 1 && f58.react && f58.weapons.some((w2) => w2.melee)) risk += 6;
       }
       const w02 = u.moved;
       u.moved = w02 + p.d;
@@ -31912,8 +32174,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (u.errand === "stop") return { say: "Getting away" };
     const v = { ...u, moved: 0, move: u.cond.prone ? Math.floor(u.speed / 2) : u.speed, bonus: 1, action: 1, cond: { ...u.cond } }, units = s.units.map((x) => x === u ? v : x), b = best4({ ...s, units }, v);
     if (!b) {
-      const f57 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
-      return f57 ? { say: "Moving up" } : null;
+      const f58 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
+      return f58 ? { say: "Moving up" } : null;
     }
     if (u.role === "mend" && friends(s, u).some((a) => a !== u && !a.ward && dist5(a, u) <= 7 && a.hp < a.hpMax * 0.7)) return { say: "Patching somebody up" };
     const p = hitChance(s, v, b.t, b.w, b.p);
@@ -31929,11 +32191,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   };
   function strike3(s, u, b) {
     if (u.side === "enemy") marked(s, u, b.t);
-    const gentle = u.side === "enemy" && s.round < 3, others = () => foes(s, u).filter((f57) => canHit(s, u, f57, b.w));
+    const gentle = u.side === "enemy" && s.round < 3, others = () => foes(s, u).filter((f58) => canHit(s, u, f58, b.w));
     for (let i = 0; i < u.attacks; i++) {
       let t = b.t;
       if (gentle && i && !t.down && !t.dead && (i > 1 || t.hp + t.sp < (t.hpMax + t.spMax) * 0.5)) {
-        const q13 = others().filter((f57) => f57 !== t).sort((x, y) => aimed(s, x) - aimed(s, y) || y.hp - x.hp)[0];
+        const q13 = others().filter((f58) => f58 !== t).sort((x, y) => aimed(s, x) - aimed(s, y) || y.hp - x.hp)[0];
         if (q13) {
           t = q13;
           marked(s, u, t);
@@ -31955,10 +32217,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function blast(s, u, id) {
     const p = POWERS[id];
     let b = null;
-    for (const f57 of foes(s, u)) {
-      if (dist5(u, f57) > p.range || !sees(s, u, f57)) continue;
+    for (const f58 of foes(s, u)) {
+      if (dist5(u, f58) > p.range || !sees(s, u, f58)) continue;
       for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
-        const c = { x: f57.x + dx, y: f57.y + dy };
+        const c = { x: f58.x + dx, y: f58.y + dy };
         if (friends(s, u).some((a) => dist5(a, c) <= p.radius)) continue;
         const hit = foes(s, u).filter((e) => dist5(e, c) <= p.radius);
         const n = id === "emp" ? hit.filter((e) => e.sp > 3 || e.machine).length : hit.length;
@@ -32088,7 +32350,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
         if (u.action && T7 >= 5 && u.charge >= 5 && u.cls === "fieldtech" && knows(u, "lance")) {
           const b2 = blast(s, u, "lance");
-          if (b2?.n >= 2 || b2 && foes(s, u).some((f57) => f57.hp > 120)) {
+          if (b2?.n >= 2 || b2 && foes(s, u).some((f58) => f58.hp > 120)) {
             power(s, u, "lance", b2.c);
             u.action = 0;
           }
@@ -32101,7 +32363,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
         }
         if (u.action && T7 >= 4 && u.charge >= 8 && u.cls === "adept" && knows(u, "sunder")) {
-          const t = foes(s, u).filter((f57) => f57.hp + f57.sp >= 60 && dist5(u, f57) <= 12 && sees(s, u, f57)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f58) => f58.hp + f58.sp >= 60 && dist5(u, f58) <= 12 && sees(s, u, f58)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "sunder", t);
             u.action = 0;
@@ -32109,14 +32371,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
         const area = u.action && u.level >= 5 && u.charge >= 3 && knows(u, u.cls === "adept" ? "well" : "plasma") ? blast(s, u, u.cls === "adept" ? "well" : "plasma") : null;
         const emp = u.action && u.cls === "fieldtech" && u.level >= 3 && u.charge >= 2 && knows(u, "emp") ? blast(s, u, "emp") : null;
-        if (area?.n >= 2 || area?.n === 1 && u.charge > u.chargeMax * 0.5 && foes(s, u).some((f57) => f57.hp + f57.sp >= 25)) {
+        if (area?.n >= 2 || area?.n === 1 && u.charge > u.chargeMax * 0.5 && foes(s, u).some((f58) => f58.hp + f58.sp >= 25)) {
           power(s, u, u.cls === "adept" ? "well" : "plasma", area.c, spare);
           u.action = 0;
-        } else if (emp && (emp.n >= 2 || emp.n === 1 && foes(s, u).some((f57) => f57.kind === "walker"))) {
+        } else if (emp && (emp.n >= 2 || emp.n === 1 && foes(s, u).some((f58) => f58.kind === "walker"))) {
           power(s, u, "emp", emp.c);
           u.action = 0;
         } else if (u.action && u.cls === "adept" && u.level >= 3 && u.charge >= 2 && !u.sustain && knows(u, "hold")) {
-          const t = foes(s, u).filter((f57) => !f57.machine && f57.hp >= 20 && dist5(u, f57) <= 10 && sees(s, u, f57)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f58) => !f58.machine && f58.hp >= 20 && dist5(u, f58) <= 10 && sees(s, u, f58)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "hold", t);
             u.action = 0;
@@ -32138,10 +32400,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const b2 = best4(s, u);
         if (!b2 || !b2.w.melee || u.path === "edge" && u.charge > 1) {
           let g2 = null;
-          for (const f57 of foes(s, u)) for (let x = f57.x - 1; x <= f57.x + 1; x++) for (let y = f57.y - 1; y <= f57.y + 1; y++) {
+          for (const f58 of foes(s, u)) for (let x = f58.x - 1; x <= f58.x + 1; x++) for (let y = f58.y - 1; y <= f58.y + 1; y++) {
             const p = { x, y };
             if (!canStep(s, u, p)) continue;
-            const v = (f57.sp + f57.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist5(e, p) <= 1).length;
+            const v = (f58.sp + f58.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist5(e, p) <= 1).length;
             if (!g2 || v < g2.v) g2 = { v, p };
           }
           if (g2) step(s, u, g2.p);
@@ -32161,15 +32423,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (t) mend(s, u, t);
     }
     if (u.role === "spot" && u.bonus) {
-      const t = foes(s, u).filter((f57) => f57.cond.marked !== u && sees(s, u, f57)).sort((a, b2) => a.hp - b2.hp)[0];
-      if (t && !foes(s, u).some((f57) => f57.cond.marked === u)) mark(s, u, t);
+      const t = foes(s, u).filter((f58) => f58.cond.marked !== u && sees(s, u, f58)).sort((a, b2) => a.hp - b2.hp)[0];
+      if (t && !foes(s, u).some((f58) => f58.cond.marked === u)) mark(s, u, t);
     }
     if (u.role === "burn") {
       let b2 = null;
-      for (const p of reach(s, u, u.move - u.moved).values()) for (const f57 of foes(s, u)) {
-        if (dist5(p, f57) > 4 || !sees(s, p, f57)) continue;
-        const n = foes(s, u).filter((q13) => dist5(q13, f57) <= 1).length;
-        if (!b2 || n * 10 - p.d > b2.v) b2 = { v: n * 10 - p.d, n, p, f: f57 };
+      for (const p of reach(s, u, u.move - u.moved).values()) for (const f58 of foes(s, u)) {
+        if (dist5(p, f58) > 4 || !sees(s, p, f58)) continue;
+        const n = foes(s, u).filter((q13) => dist5(q13, f58) <= 1).length;
+        if (!b2 || n * 10 - p.d > b2.v) b2 = { v: n * 10 - p.d, n, p, f: f58 };
       }
       if (b2 && b2.n > 1) {
         if (!move(s, u, path(b2.p)) || over2(s)) return;
@@ -32198,7 +32460,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (b2 && b2.p.d) move(s, u, path(b2.p));
         };
         const near3 = () => F2.get(u.y * 100 + u.x) ?? 999;
-        if (near3() > u.move && u.action && !foes(s, u).some((f57) => dist5(f57, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
+        if (near3() > u.move && u.action && !foes(s, u).some((f58) => dist5(f58, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
           u.action = 0;
           u.move += u.speed;
         }
@@ -32212,7 +32474,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (u.action && s.barrels?.length) {
-      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f57) => dist5(f57, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
+      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f58) => dist5(f58, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
       if (z && z.n >= 2) {
         shootBarrel(s, u, z.q);
         u.action = 0;
@@ -32228,17 +32490,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         for (let k = 0; k < 2 && u.overdrive && !over2(s); k++) {
           u.overdrive--;
           const c = best4(s, { ...u, move: u.moved });
-          const again2 = foes(s, u).filter((f57) => canHit(s, u, f57, b.w))[0];
+          const again2 = foes(s, u).filter((f58) => canHit(s, u, f58, b.w))[0];
           if (c && again2) strike3(s, u, { t: again2, w: b.w });
         }
       }
     } else if (!b) {
-      const f57 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
-      if (f57) {
+      const f58 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
+      if (f58) {
         let g2 = null;
         const way = trail(s, foes(s, u));
         for (const p of reach(s, u, u.move - u.moved).values()) {
-          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist5(p, f57)) * 10 - cover2(s, f57, p);
+          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist5(p, f58)) * 10 - cover2(s, f58, p);
           if (!g2 || v < g2.v) g2 = { v, p };
         }
         if (move(s, u, path(g2.p)) && u.action && u.weapons.some((w2) => !w2.melee)) {
@@ -32395,7 +32657,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return A.slice(0, 3);
     }
     actions() {
-      const s = this.s, me = this.me, out = [], quick = me.cls === "infiltrator" && me.bonus, shoot = me.action || this.strikes > 0, B2 = (id, name, o) => out.push({ id, name, on: true, cost: "action", aim: "none", ...o }), sight = (t) => foes(s, me).filter((f57) => sees(s, me, f57));
+      const s = this.s, me = this.me, out = [], quick = me.cls === "infiltrator" && me.bonus, shoot = me.action || this.strikes > 0, B2 = (id, name, o) => out.push({ id, name, on: true, cost: "action", aim: "none", ...o }), sight = (t) => foes(s, me).filter((f58) => sees(s, me, f58));
       const hit = (w2, l) => l.map((t) => ({ unit: this.ref(t), chance: this.chance(w2, t), damage: Math.round((avg(w2.dice) + w2.bonus) * (t.linked && minders(s, t).length ? 0.5 : 1)), because: this.plain(whyHit(s, me, t, w2)) }));
       for (const w2 of me.weapons) B2("weapon:" + w2.id, w2.name, { kind: "weapon", aim: "unit", on: !!(w2.power ? me.action : shoot), strikes: w2.power ? 1 : this.strikes || me.attacks, weapon: weapon(w2), targets: hit(w2, foes(s, me).filter((t) => canHit(s, me, t, w2))) });
       for (const id of me.powers || []) {
@@ -32431,7 +32693,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (me.weapons.some((g) => g.suppress || me.path === "gunner" && g.twoHanded)) B2("suppress", "Suppress", { aim: "tile", radius: me.supR || 1, range: 14, on: !!me.action, tiles: this.tilesIn(14, (c) => sees(s, me, c)) });
       if (me.weapons.some((g) => !g.melee && !g.power)) B2("overwatch", "Overwatch", { on: !!me.action, tell: "Waits, then fires" });
       B2("dash", "Dash", { on: !!(me.action || quick), cost: quick ? "bonus" : "action" });
-      if (foes(s, me).some((f57) => dist6(f57, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
+      if (foes(s, me).some((f58) => dist6(f58, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
       B2("hide", "Hide", { on: !!(me.action || quick) && canHide(s, me) && !me.cond.hidden, cost: quick ? "bonus" : "action" });
       if (me.path === "shock") B2("rush", "Rush", { cost: "bonus", on: !!me.bonus });
       if (me.path === "saboteur") B2("plant", "Plant mine", { cost: "bonus", aim: "tile", radius: 0, range: 1, on: !!me.bonus, tiles: this.tilesIn(1, (c) => open(at2(s, c.x, c.y)) && !occupied(s, c.x, c.y)) });
@@ -32464,8 +32726,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       const s = this.s, me = this.me, F2 = foes(s, me);
       this.map = reach(s, me, Math.max(0, me.move - me.moved));
       return [...this.map.values()].filter((t) => t.d).map((t) => {
-        const see = F2.filter((f57) => sees(s, f57, t));
-        return { x: t.x, y: t.y, d: t.d, seenBy: see.length, coveredFrom: see.filter((f57) => cover2(s, f57, t) > 0).length, threat: Math.round(F2.reduce((q13, f57) => q13 + threat(s, f57, me, t), 0)), red: !!inDanger(s, t.x, t.y, me) };
+        const see = F2.filter((f58) => sees(s, f58, t));
+        return { x: t.x, y: t.y, d: t.d, seenBy: see.length, coveredFrom: see.filter((f58) => cover2(s, f58, t) > 0).length, threat: Math.round(F2.reduce((q13, f58) => q13 + threat(s, f58, me, t), 0)), red: !!inDanger(s, t.x, t.y, me) };
       });
     }
     plans() {
@@ -32718,7 +32980,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // core/host.js
   var plainUnit = (u) => ({ id: u.id, name: u.name, look: u.look || u.cls, cls: u.cls, path: u.path || null, level: u.level, hp: u.hp, hpMax: u.hpMax, shield: u.sp, shieldMax: u.spMax, armor: u.ac, charge: u.charge ?? null, chargeMax: u.chargeMax ?? null, medkits: u.kits ?? 0, skill: u.skill, mods: u.mods, weapons: (u.weapons || []).map((w2) => w2.name) });
   function create(post4, { stamps: stamps2 = false } = {}) {
-    let offer = stamps2, n = 0, fights = 1, seed0 = 1, over3 = false, S, at8 = "";
+    let offer = stamps2, n = 0, fights = 1, seed0 = 1, over3 = false, S, at9 = "";
     const waiting = /* @__PURE__ */ new Map(), send = (m2) => post4(JSON.stringify(m2)), ask2 = (m2) => new Promise((r) => {
       const id = ++n;
       waiting.set(id, r);
