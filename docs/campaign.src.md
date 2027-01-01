@@ -41,12 +41,13 @@ You play one captain, of any class, with a small courier ship called the *Spare 
 | --- | --- | --- | --- | --- |
 | Juno Abara | Vanguard | Dray | At the start | To break her bond before her daughter inherits it |
 | Tomas Reyhani | Fieldtech | Oyelaran | At the start | To prove that the lanes aren’t failing by accident |
-| Neve Calloway | Infiltrator | Landfall | Cutter’s Dock | To be forgiven for the station that went dark |
+| Neve Calloway | Infiltrator | Landfall | Leaving Inari (she helps from Cutter’s Dock on) | To be forgiven for the station that went dark |
 | Caldis Vo Annath | Marshal | Nobody, he says | The *Perpetua* | To be on the winning side once, if it deserves to win |
 | Ledger | Adept | Meliora | Ombra | To finish counting the dead of Ombra’s dry year |
 | Cass Idowu | Pathfinder | The Protectorate | Tern | For the oath he swore to still mean something |
 | Moru Keeps-the-Door | Keeper | Brendan’s Rest | Brendan’s Rest | Never to close a door again |
 
+- **Coming aboard isn’t the same as staying.** Juno only paid as far as Inari, and decides what to do next on the last day of Act 1. Neve has to be asked. Nobody believes Caldis, Neve least of all: she keeps his sword until she’s sure of him. Ledger finishes its count on Ombra, and has to think of another reason.
 - **Between worlds** any of them will sit down with you. They remember more than 350 of the small things you’ve done, and bring them up.
 - **After each world** there’s a supper, where they disagree about it in front of you.
 - **Romance** is optional, slow, and ends at the cabin door. It’s only with Juno or Caldis.
@@ -73,7 +74,7 @@ The captain is looking for Frankie: a sister, a brother or an old friend, as you
 | Act 3: Secunda | About 17 to 18 | 8 | {{NAC}} |
 | Act 3: Chicago | About 18 to 20 | 11 | {{NCH}} |
 
-Levels come from experience. Each part has a lowest level, so nobody arrives too weak to carry on, and somebody who only follows the main story ends a few short of 20. On top of these there are two stories that run through every world: Mr. Oyelaran and the *Patience*, and Fitch Merriweather’s terrible ballad.
+Levels come from experience. Each part has a lowest level, so nobody arrives too weak to carry on, and somebody who only follows the main story ends at about 16. On top of these there are two stories that run through every world: Mr. Oyelaran and the *Patience*, and Fitch Merriweather’s terrible ballad.
 
 ## Act 1: the Spare Berth
 
@@ -82,12 +83,12 @@ Act 1 teaches the game on one ship and one moon, and ends with the way home clos
 1. **A day aboard.** Make the captain, and meet Juno and Tomas.
 2. **Kestrel Waystation.** Deliver three parcels, on a station full of people waiting for lanes that won’t open. A bounty hunter wants Juno.
 3. **Fire.** The cabin fire, the drones that set it, and Neve’s distress call.
-4. **Cutter’s Dock.** Thirty-one miners are sealed in a container, and the air’s running out. Neve joins.
+4. **Cutter’s Dock.** Thirty-one miners are sealed in a container, and the air’s running out. Neve fights beside you, and says plainly that it isn’t the same as joining.
 5. **Three locks.** The ship is held by power, paperwork and pins: the Air Works, Director Haskin’s seal, and the clamps under Shaft Nine, past the old gallery where nineteen people died.
 6. **The hearing.** Find out who told Rusk, and what’s on the Company Floor. Then argue for the thirty-one in front of the whole town.
 7. **The night in the Lower Row.** Prepare the corridor, have supper, and hold it.
 8. **The letter’s stolen.** Chase it across the Slag Flats and into Sable’s own ship.
-9. **The gate closes.** Sable on the dock, a boarding, and the way to Earth goes dark.
+9. **The gate closes.** Somebody finally asks Neve aboard. What she says depends on how you’ve treated her, and on whether you gave up Wen. Then Sable’s people cut their way aboard, and the way to Earth goes dark. The Spare Berth won’t ever fly again. But they’ve left a long black ship clamped underneath her, with hardly anybody in it. You go down the hole, take her, and keep the old cockpit on top. That’s the ship you live in from now on.
 10. **The road home.** Tell a hundred and ninety people on Kestrel. Then decide about the letter.
 
 ### Side missions in Act 1
@@ -133,7 +134,7 @@ The company’s plate says that it’s never left a ship stranded. Thirty-five y
 | A Man with Two Watches | The *Perpetua* | He asks for nine days’ silence about the lanes |
 | Somebody Asking the Time | Ombra | The wood repeats her voice, and Tomas works out what it means |
 | Seven Hundred Evenings | Tern | Cass’s log, and Oyelaran’s first confession |
-| One Key | Brendan’s Rest | One key left: the *Patience*, a hospital ship with 612 aboard, or give the lane tables away |
+| One Key | Brendan’s Rest | One key left. It can open a lane once: for the *Patience*, or for a hospital ship with 594 aboard. Or he can give the lane tables away |
 | Due In at Three | Secunda | The reunion, or the watch he hands over |
 | The Last Lever | Chicago | The Taygeta lever, and the ships sent to help |
 
