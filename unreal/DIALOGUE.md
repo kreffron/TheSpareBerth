@@ -1,0 +1,53 @@
+# The conversation screen
+
+What Kevin signed off is in the design, "The Spare Berth: conversations in Unreal" (ask him for the link, or for pictures). This says how to build it. Build it as one widget, `USpareTalk`, that listens to `USpareStory::OnMessageNative`. Keep `ASpareHUD`, the plain test screen, behind a key.
+
+The idea: you carry the mail. Names come on parcel labels. Dice come back with a postmark.
+
+## Numbers
+
+Drawn at 1600 by 900. At 1080p multiply by 1.2, and let UMG's DPI scaling do the rest. Everything hangs off the bottom left: 88 in, 84 up. Nothing's centered, and there's no box: only a fade to near-black (`#03080B`, 94% at the bottom, 0 at 520 high; 640 to 700 when there are choices).
+
+| Part | Font | Size | Color |
+| --- | --- | --- | --- |
+| What's said | Saira Semi Condensed 500 | 37, line height 1.36, no wider than 900 | `#F3F6F4` |
+| The narrator | Saira Semi Condensed 400 | 35 | `#D9E5E2`, under a short line 74 by 4 in `#ECE3CF` |
+| The question over the choices | Saira Semi Condensed 400 | 30 | `#CFDCDA` |
+| A choice | Saira Semi Condensed 500 (600 when picked out) | 30 | see below |
+| Names, numbers, skills | Chakra Petch 700 | 25, 24, 20 | see below |
+
+Both fonts are in `assets/font` and are SIL OFL.
+
+**The label.** 46 high. Paper `#ECE3CF`, ink `#14191C`. The two left corners are cut off at 14. Then a round hole 11 across, a stripe 7 wide and the full height, and the name. The stripe is the only place a person's color shows: juno `#E0662F`, tomas `#C98A12`, neve `#D8344A`, caldis `#3F6FD1`, ledger `#2F8F57`, cass `#1F8EA3`, moru `#8A55B8`, sable `#B9322B`, you `#14191C`, anybody else `#7D8A90`. When `radio` is true, add the little sound-wave mark and "by radio" after the name.
+
+**A choice.** At least 64 high, 1010 wide, 8 apart, with the label's cut corners. Waiting: `#1A343E` at 82%, white words. Picked out: paper, with ink words, 600 weight. Left: its number. Right, when there's a roll: the skill, with who's rolling under it, and the chance in a box. Right, when `tag` is set: the tag, in `#FFC56E`.
+
+**The postmark.** 270 across, two rings, four wavy lines to the right. The skill goes round the top, the total goes in the middle, and the verdict round the bottom: DELIVERED (`#8FF0E2`, tilted -11 degrees) or RETURN TO SENDER (`#FF8A6E`, +9 degrees). Beside it, what you tried, and the sum in words: "You rolled 11 and added 6. You needed 14." Two pictures with the words baked in, and live text for the skill and the number, is easiest.
+
+## Which message does what
+
+- `line`: `name` null means the narrator. `*Stars*` are italics. Answer `{}` on Space, Enter, click or A.
+- `choice`: `text` is the question, `note` goes under it. Answer with `index`.
+- The chance: the lowest roll that will do is `dc - bonus`. So `p = clamp((21 - (dc - bonus)) / 20, 0.05, 0.95)`. With `advantage` 1 it's `1 - (1-p)²`, and with -1 it's `p²`. Put "with an edge" or "the hard way" after who's rolling.
+- `rolled` comes just after you answer a choice that had a roll. Show the postmark, and hold the next `line` until the player moves on.
+- `effect` of kind `reel`: put all of this away first.
+
+## How it moves
+
+- The camera cuts first. The words come 0.1 seconds later, and fade in over 0.15, all at once. No typing.
+- The postmark lands in 0.16 seconds, from 1.3 times the size, with a thump and a small shake.
+- Don't let a choice be picked for the first third of a second.
+- Hold Space to run through lines. Running stops at a choice.
+- L opens everything said so far.
+- With reduced motion on: no shake, no scaling, only the fades.
+
+## For everybody
+
+- Words at 100, 125 and 150%. The column grows to 1130 at the top size.
+- An option for lines to go on by themselves: 1.5 seconds plus 0.055 a letter.
+- Every color pair here passes 4.5 to 1. Keep it that way. Passed and failed must never differ by color alone.
+- Keep whoever's talking in the right-hand half of the picture, face clear of the words. At 150% push them further right.
+
+## Done when
+
+Play from a new game to the end of the first fight with the mouse, then with the keyboard, then with a gamepad. Nothing's cut off at 1280 by 720 or at 3440 by 1440, and Kevin has read every line without leaning in.

@@ -20,6 +20,9 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   await tell($,`It's a wheel. It's ten miles across, and it turns once in three minutes, and it's got a city on the inside of the rim. One piece of it, like a slice of cake, is dark.
    cass: That's Secunda, sir. I was sworn in there. There was a band.
    ilune: Don't look at the lights. Look at the docks.
+   juno: You don't mind, do you? Us turning up in your ship?
+   ilune: I'd rather you did. They'll hold their fire until they've read the side of it.
+   ilune: She never had a name. It was only a number. I used to think that was tidier.
    There are five fleets in there. They're nose to nose, like cats on a wall.
    ilune: Dray. Meliora. Landfall, and they've got guns run out. House Annath, looking expensive. And Vane, in the middle, holding them all apart with his elbows.
    ledger: Nobody appears to be in charge.`);

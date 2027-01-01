@@ -57,10 +57,12 @@ at(T,'tn-done',{first:askTn});
 
 // ---------- she wins one ----------
 B.story.unshift({f:'br-taken',id:'taken',at:['ship',14,8,'A light on, in the galley'],who:[['twin',15,7,-1.2],['maska',17,8,-1.4],['maskb',12,6,1]],goal:'It\'s the middle of the night, and there\'s a light on in the galley. You turned it off.',run:async $=>{
-  await tell($,`She's sitting at your table, with her gloves folded beside her. She's made herself a cup of tea.
+  await tell($,`She's sitting at the end of the long table, with her gloves folded beside her. She's made herself a cup of tea. She didn't have to look for the cups.
    twin: Please don't shout. They're young, and it's late, and they've all got their fingers on something.
    Twelve of them, at every door. They've been underneath you for two days, with their engine off, waiting for you to go to bed.
-   twin: The catch on your galley hatch sticks, did you know? I was told about it. It cost me forty marks.
+   twin: The catch on the galley hatch sticks, did you know? It always has. I put in three chits for it, when she was mine.
+   neve!: You've come to take her back.
+   twin: No. I shouldn't think she'd come.
    juno!: What do you want?
    twin: I've got it, thank you.`);
   await tell($,`Your letter's on the table: all of it, everything you've been given since Inari. She's laid it out in a square, and she's gone round the edges with a ruler. A boy in a mask is taking pictures.

@@ -112,7 +112,10 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
       cass: Then neither of us knows you can't.`]});
   await tell($,`He puts on the one coat. He stops, and goes back, and hangs his cap on the first hook.
    cass: So that it's not empty, sir.`);
-  $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Which cabin's… Sir, is that a plant?
+  $.set('cass-in');await $.move('ship',17,7);await tell($,`cass!: Permission to… Sir, this is a fleet tender. This is one of *ours*. This is the *Commander's*.
+   neve!: Is it? It's got our name on it.
+   He looks at the wall. He looks at the ceiling. You can see him decide.
+   cass: I hadn't noticed, sir. I expect I'll go on not noticing. Is that a plant?
    It's a sock. It fell behind the pipe at Kestrel.`);await join($,'cass');await must($,'cass','Cass knows the way down. The ship can mind itself for this one.');await $.move('post',7,10)}},
 // ---------- two: nobody in Skerry needs anything ----------
 {f:'tn-strand',id:'ragna',at:['strand',9,6,'A woman with a shotgun and a cake'],who:[['ragna',10,6,-1.5]],goal:'Take the tender down to the Strand, on Tern. Skerry\'s Speaker has a part of the letter.',run:async $=>{

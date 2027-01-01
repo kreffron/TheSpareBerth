@@ -73,7 +73,7 @@ export class Fight{
       if(!c||c.do==='end')return'end';if(c.do==='auto')return'auto';if(c.do==='swap'){const v=ready.find(q=>this.ref(q)===c.unit);if(v&&!v.down&&!v.dead){u.sl=this.strikes;return v}continue}
       try{this.perform(c)}catch(e){this.send({t:'refused',why:e.message});continue}this.flush()}}
   async run(heroes,foes,place,goal,bag,{mines=[],how=null}={},seed=1){this.events=[];const s=this.s=E.newFight({map:place.map,barrels:place.barrels||[],units:[...heroes,...foes],seed,goal,bag:bag||{},mines:[...mines]});for(const u of s.units)this.ref(u);const set=Stage.set(s,place.id);s.on=e=>this.events.push(this.plain(e));
-    this.send({t:'fight',place:place.id,opening:how?.k?{kind:how.k,ok:!!how.ok}:null,intro:set?.intro||null,warning:set?.warn||null,state:this.state()});let win=E.over(s);
+    this.send({t:'fight',place:place.hull||place.id,opening:how?.k?{kind:how.k,ok:!!how.ok}:null,intro:set?.intro||null,warning:set?.warn||null,state:this.state()});let win=E.over(s);
     while(!win&&s.round<200){const list=[...s.order];
       for(let i=0;i<list.length&&!win;i++){const u=list[i];if(u.dead)continue;s.now=u;
         if(u.side==='enemy'||u.ward){this.auto(u);this.flush()}

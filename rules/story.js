@@ -22,13 +22,13 @@ const SPOILS={'Overseer Rusk':'overseer','Varo':'goodbye','Works Guard 1':'burne
 export const DIFFICULTY=[[.75,.8,-1],[1.1,1.15,0],[1.3,1.4,2],[1.2,1.27,1]];
 // Some things only occur to somebody who has lived a certain way: {as:'medic'} or {as:['ground','survival']}
 const TAG={...Object.fromEntries(Object.entries(ORIGINS).map(([k,v])=>[k,v.name])),...Object.fromEntries(Object.entries(BACKGROUNDS).map(([k,v])=>[k,'Once a '+v.name.toLowerCase()])),...Object.fromEntries(Object.entries(CLASS).flatMap(([k,v])=>[[k,v.name],...Object.entries(v.paths).map(([q,w])=>[q,w[0]])]))};TAG.envoy='Once an envoy';
-import {weigh,rep,nerve} from './character.js';
+import {weigh,rep,nerve} from './character.js';import {fitHull} from './berth.js';
 const METAL=/warden|pruner|dredger|dryman|gardener|crawler|cleanser|bot|drone/;
 // Do everything there is to do in Act 1 and you’ll be ahead of the people in it. They notice, and bring more. The same goes for all of Act 3, when you’re at your strongest. Never on Story, and not if you keep losing.
 const STEEP=S=>{const n=Math.min(4,S.level-5);return(S.diff??1)===0||(S.lost||0)>1?[1,0,0]:!S.flags.has('act2')?n>0?[1+.1*n,Math.floor(n*.7),n]:[1,0,0]:S.flags.has('ac')?[1.15,1,3]:/^(choir|drive)$/.test(S.place)?[1,0,0]:S.level>=8?[1,1,S.level>=11?4:3]:[1,0,1]};// In the middle of the story they hit harder, but they don't take any longer to put down: so cover counts, and so does who you go for first
 export class Story{
   constructor(ui,seed=Date.now()){this.ui=ui;this.r=rng(seed);this.S=null;this.who=null}
-  begin(hero){this.S={v:1,mv:2,diff:hero.diff??1,hero:{...hero,id:'you'},crew:[],level:1,flags:new Set(),standing:{},likes:{},place:'ship',x:8,y:2,rests:2,goal:'',hurt:{},log:[],quests:{},seen:[],perks:{},money:60,bag:{frag:1}};this.muster()}
+  begin(hero){this.S={v:1,mv:2,diff:hero.diff??1,hero:{...hero,id:'you'},crew:[],level:1,flags:new Set(),standing:{},likes:{},place:'ship',x:8,y:2,rests:2,goal:'',hurt:{},log:[],quests:{},seen:[],perks:{},money:60,bag:{frag:1}};fitHull(this.S);this.muster()}
   // Build the party's battle-ready figures from their choices. full: also heals.
   figure(p,arms){const S=this.S,u=build(p,S.level,{...(S.perks||={}),arms,bond:gains(S,p.id),fit:S.fit?.[p.id]});u.id=p.id;return outfit(u,extras(S))}
   // How somebody would be with this on instead: [what, by how much]
@@ -36,7 +36,7 @@ export class Story{
   muster(full=true){const S=this.S,old=this.party||[];this.party=[S.hero,...S.crew.map(id=>({...CREW[id],...(S.train?.[id]||{}),id}))].map(p=>{const u=this.figure(p,S.arms?.[p.id]),o=old.find(x=>x.id===p.id)||S.hurt[p.id];const kb=u.kits;u.kitBase=kb;if(!full&&o){u.hp=Math.min(u.hpMax,o.hp);u.charge=Math.min(u.chargeMax,o.charge);u.kits=o.kits+Math.max(0,kb-(o.kitBase??kb))}else if(o)u.kits=Math.max(u.kits,o.kits);return u});this.ui.party?.(this.party)}
   has(...f){return f.every(x=>this.S.flags.has(x))}
   any(...f){return f.some(x=>this.S.flags.has(x))}
-  set(...f){for(const x of f)this.S.flags.add(x)}
+  set(...f){for(const x of f)this.S.flags.add(x);if(f.some(x=>x==='anchor'||x==='act2'||x==='home'))fitHull(this.S)}
   goal(t){if(this.S.goal!==t){if(this.S.log.length&&!this.S.log.includes(t))this.xp(PAY.step);this.settled=false;this.S.goal=t;this.S.log.push(t);this.ui.goal?.(t)}}
   // Say something different each time
   next(k,list){const c=(this.S.said||={}),n=c[k]||0;c[k]=n+1;return list[n%list.length]}
@@ -142,16 +142,17 @@ export class Story{
   async scene(data){const t=newTalk(data);t.rep=k=>rep(this.S,k);await this.say(data.intro);while(!t.end){const left=data.patience-t.strain,o=await this.ui.ask('What do you do?',options(t,this.party),t.strain?`Rusk’s patience: ${left} of ${data.patience}`:''),had=t.flags.has('walked');let own=null;if(o.hack&&this.ui.hack)own=await this.ui.hack(o.hack,o.who,o.text);const res=choose(t,o,own?()=>own.ok?.999:0:this.r);if(own)res.ok=own.ok;if(own)this.who=o.who.id;else if(o.skill){this.who=o.who.id;await this.ui.rolled(o,res);if(res.ok)this.xp(PAY.check)}else this.who='you';await this.say(res.lines);if(!had&&t.flags.has('walked')){this.set('walked');await this.ui.fx?.('walked')}}
     for(const k in t.standing)if(t.standing[k])this.stand(k,t.standing[k]);for(const f of t.flags)this.set('dock-'+f);if(t.end!=='fight')this.xp(PAY.fight);return t.end}
   async join(id,quiet){if(!this.S.crew.includes(id)){this.S.crew.push(id);this.muster(false);if(!quiet)this.ui.note?.(CREW[id].name+' joins you');await this.ui.refresh?.()}}
-  async move(place,x,y,exact){if(!exact)[x,y]=at(place,x,y);if(place!==this.S.place){const h=this.S.hour??=10;this.S.hour=(h+(h<5.5||h>=21?.6:.22))%24}if(this.S.crept!==place)this.S.crept=null;if(place!==this.S.place)sweep(this,this.S.place);this.first=!(this.S.seen||=[]).includes(place);if(this.first)this.S.seen.push(place);this.S.place=place;this.S.x=x;this.S.y=y;this.t=null;if(place==='ship')home(this);await this.ui.travel(place,x,y);if(!this.ui.later)await this.bank()}
+  async move(place,x,y,exact){if(place==='ship')fitHull(this.S);if(!exact)[x,y]=at(place,x,y);if(place!==this.S.place){const h=this.S.hour??=10;this.S.hour=(h+(h<5.5||h>=21?.6:.22))%24}if(this.S.crept!==place)this.S.crept=null;if(place!==this.S.place)sweep(this,this.S.place);this.first=!(this.S.seen||=[]).includes(place);if(this.first)this.S.seen.push(place);this.S.place=place;this.S.x=x;this.S.y=y;this.t=null;if(place==='ship')home(this);await this.ui.travel(place,x,y);if(!this.ui.later)await this.bank()}
   async level(n){n=Math.min(20,n);while(this.S.level<n){const l=++this.S.level;this.S.xp=Math.max(this.S.xp||0,NEED[l]);await this.ui.levelup(l,this.S.hero)}this.muster();await this.ui.refresh?.()}
   // Experience is counted at once. The level it buys waits until nobody’s talking: see bank()
   xp(n){earn(this.S,n);this.ui.xp?.(n)}
-  async bank(){if(this.banking)return;this.banking=true;try{while(due(this.S))await this.level(this.S.level+1)}finally{this.banking=false}}
+  // The first one waits for your first real fight, aboard the ship: nobody should be better at this before they’ve done any of it
+  async bank(){if(this.banking||this.S.level<2&&!this.any('fireout','act2'))return;this.banking=true;try{while(due(this.S))await this.level(this.S.level+1)}finally{this.banking=false}}
   // However little you’ve done, you don’t get to the next part of the story weaker than this
   async floor(){const n=floorOf(this.S);if(this.S.level<n)await this.level(n)}
   rest(full){const S=this.S,cook=has(this.party,'cook');if(!full){if(S.rests<1)return false;S.rests--}else S.rests=2+(S.perks.rests||0);for(const u of this.party){if(full){E.breather(u,1);u.unbreakable=Math.max(u.unbreakable||0,u.unbMax||0);u.hp=u.hpMax;u.charge=u.chargeMax;u.kits=Math.max(u.kits,u.kitBase||1+(S.perks.kits||0));}else E.breather(u,cook?.75:.5);E.fresh(u)}return true}
   save(){const S=this.S,hurt={};for(const u of this.party)hurt[u.id]={hp:u.hp,charge:u.charge,kits:u.kits,kitBase:u.kitBase};return JSON.stringify({...S,flags:[...S.flags],hurt})}
-  load(text){const d=JSON.parse(text);if(d.v!==1)throw new Error('old save');if((d.mv||1)<2){[d.x,d.y]=at(d.place,d.x,d.y);for(const k in d.left||{})for(const q of d.left[k])[q.x,q.y]=at(k,q.x,q.y)}d.mv=2;this.S={...d,flags:new Set(d.flags),money:d.money??60,bag:d.bag??{frag:1}};this.S.hero.look=OLD_LOOK[this.S.hero.look]||this.S.hero.look;this.catchUp();this.party=[];this.muster(false)}
+  load(text){const d=JSON.parse(text);if(d.v!==1)throw new Error('old save');if((d.mv||1)<2){[d.x,d.y]=at(d.place,d.x,d.y);for(const k in d.left||{})for(const q of d.left[k])[q.x,q.y]=at(k,q.x,q.y)}d.mv=2;this.S={...d,flags:new Set(d.flags),money:d.money??60,bag:d.bag??{frag:1}};if(fitHull(this.S)&&!d.flags.includes('anchor')){if(d.place==='ship')[this.S.x,this.S.y]=at('ship',d.x,d.y);for(const q of d.left?.ship||[])[q.x,q.y]=at('ship',q.x,q.y)}this.S.hero.look=OLD_LOOK[this.S.hero.look]||this.S.hero.look;this.catchUp();this.party=[];this.muster(false)}
   // A game saved before a scene was written has already gone past it
   catchUp(){const F=this.S.flags;for(const[later,f]of[['tn-una','tn-out'],['tn-hold','tn-lemon'],['tn-relief','tn-lemon'],['a3-eve','a3-room']])if(F.has(later))F.add(f);if(F.has('mail-marrable')&&!['fr-s','fr-b','fr-f'].some(k=>F.has(k)))F.add('fr-f')}
 }

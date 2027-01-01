@@ -36,6 +36,10 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 
 An `effect` with `kind` `reel` is a short film between two scenes. `with` holds `k` (which one), `cap` (the words, one for each shot, in order) and sometimes `more` (who's standing where when it ends, so the next scene or fight starts without a jump). `k` `hold` means go to black and stay there while the next place loads. What each film shows, shot by shot, is in `game/reel.js`; the words are in `rules/reels.js`. Until a film is built in Unreal (a Level Sequence is the right tool), show its words on black and answer `{}`. Everything still makes sense without the picture.
 
+## Two ships
+
+Until the end of Act 1 the ship is the place called `ship`. After the theft it's `anchor`, in `travel`, `walk` and `fight` alike. Both are in `Data/places.json`. `anchor` has two floors on one grid: rows 0 to 15 are upstairs (what's left of the old ship, cream and teal), and rows 18 on are downstairs (black and red). They never see each other, so build them as far apart as you like, or one above the other. The spots `stair-down` and `stair-up` take you between them: you get an `effect` of kind `climb` with `with` 1 (go dark), then `stand` with the new square, then `climb` with 0 (fade back in). How each room is furnished is in `game/homes.js` (`ABOARD`, `ROOMS`) and `rules/places.js` (`anchor`), and what she looks like outside is in `unreal/Models`.
+
 ## Out, just so you know
 
 `party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, total, dc, ok), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.

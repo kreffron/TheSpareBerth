@@ -78,7 +78,7 @@ const POST={
 // Two of the cabins have their own conversations waiting; whoever’s owed one stays put until you’ve had it
 const OWED={caldis:['ct-1','ct-2'],ledger:['lt-1','lt-2']};
 const owed=($,w)=>OWED[w]&&OWED[w].some(k=>!$.has(k));
-export function post($,w){const S=$.S,l=POST[w].filter(q=>!q[5]||fitted(S,q[5]));if(owed($,w))return POST[w][0];const i=Object.keys(POST).indexOf(w);return l[((S.homes||0)+i)%l.length]}
+export function post($,w){const S=$.S,l=posts(w).filter(q=>!q[5]||fitted(S,q[5]));if(owed($,w))return posts(w)[0];const i=Object.keys(POST).indexOf(w);return l[((S.homes||0)+i)%l.length]}
 export const people=$=>($.S.bench||[]).filter(w=>POST[w]).map(w=>{const[x,y,turn,rest]=post($,w);return{id:w,x,y,turn,rest}});
 // What they say when nobody’s in trouble: [when, words]. Said once each, in order, and then the last few go round.
 const w0=()=>true;
@@ -134,5 +134,7 @@ const SAY={
     [w0,`moru: You are walking like somebody with a stone in the shoe. Sit. Tell me the stone.`],[w0,`moru: I am saying good night to the walls. Nobody else was doing it.`]]};
 export {SAY,POST};
 export async function chat($,w){const l=SAY[w];for(const[i,[when,t]]of l.entries()){const k=`ab-${w}-${i}`;if(!$.has(k)&&when($)){$.set(k);return tell($,t)}}const r=l.filter(q=>q[0]===w0);return tell($,r[$.next('ab-'+w,r.map((_,i)=>i))][1])}
-import {spots as Seat} from './flight.js';
-export const spots={ship($,p){if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());Seat.ship($,p);for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],async $=>$.has('act2')?(await import('./talks.js')).sit($,w):chat($,w))}}};
+import {spots as Seat} from './flight.js';import * as Berth from './berth.js';
+// The list for one of them, on whichever ship you’ve got
+const posts=w=>Berth.split()?POST[w].map((q,i)=>Berth.POST[w]?.[i]||q):POST[w];
+export const spots={ship($,p){Berth.spots($,p);if(!$.has('dockdone')||!$.has('fireout')||$.has('leaving')&&!$.has('act2'))return;p('bench',4,6,'The workbench',$=>$.ui.bench?.());Seat.ship($,p);for(const w of $.S.bench||[])if(POST[w]&&!owed($,w)){const q=post($,w);p(w,q[0],q[1],q[4],async $=>$.has('act2')?(await import('./talks.js')).sit($,w):chat($,w))}}};

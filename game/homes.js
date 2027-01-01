@@ -230,7 +230,26 @@ export const FITTED={
   doc:[['cryo_pod',2.6,14.0,S_,.85],['o_comp',1.95,12.1,0,2],['o_wall1',4.1,11.6,0,2.2,1.35]],
   shop:[['n_comp',5.05,8.95,W_,.62],['u_chest',2,4.95,0,.95],['v_cart',1.95,10.2,S_,.75],['o_gun3',4.98,6.75,1.5,.3,.86],['x_fan',5.4,9,W_,.8,1.9],['u_power',4,4.55,0,1.3,1.4]]};
 // list: what’s been fitted, and who lives here
-export function refit(list){const h=HOMES.ship||={};h.add=[...BERTH,...list.flatMap(k=>FITTED[k]||CREW[k]||[])]}
+// The same, for the rooms the old ship never had. These stand exactly where they say. Nobody’s is the bar until he’s aboard, and so on
+const ABOARD=[
+  // The stairs, top and bottom
+  ['l_ladder',12,14.3,S_,1],['l_ladder',13.35,45,E_,1],['q_lantern_wall',13.5,46,E_,1,1.6],
+  // The long table. None of it matches
+  ['q_table_large',15.7,47,0,1],['q_table_large',17.7,47,0,1],['q_table_large',19.7,47,0,1],['q_table_large',21.7,47,0,1],['q_candlestick_triple',18.6,47,0,1,.8],['q_mug',15.4,46.8,0,1.1,.8],['q_mug',17.2,47.2,1,1.1,.8],['e_loaf-round',16.4,47,.4,.6,.8],['e_honey',20.4,46.9,0,.6,.8],['q_vase_4',21.4,47,0,.35,.8],['e_bowl-cereal',19.6,47.2,0,.55,.8],
+  // Her cells, with the doors off
+  ['z_bed',30.4,39.6,0,.9],['n_bino',28.4,39.2,.4,.9],['q_bucket_metal',31.8,39.1,0,1],['u_gnome',29.3,40.6,2.8,1],
+  // The spare berth. One bed, one lamp, and a great deal of room
+  ['q_bed_twin1',35.1,46.9,0,.9],['q_nightstand_shelf',36.1,48,-1.57,.9],['u_lamp',36.1,48,2.2,1,.66],['q_stool',34.2,46.3,0,1],
+  // Guests
+  ['q_nightstand_shelf',24.3,26.3,E_,1],['u_bag2',29.6,27.6,.6,1],['n_boots',25.4,27.7,2,1],['j_frame2',28,22.55,0,1,1.5],['h_mirror',24.35,25.4,E_,.8,1],
+  // What she’d been looking at, on her bridge
+  ['o_sys',43,41.1,0,1.6],['o_wide',44.4,47.6,S_,1.5],['o_planet',41.4,47.9,S_,1.6]];
+const ROOMS={
+  caldis:[['h_front',21.7,30,0,.8],['k_wine',21.9,28.5,0,1],['q_shelf_small_bottles',20.6,29.2,0,1,1.35],['q_stool',20.4,31.2,0,1.05],['q_stool',21.7,31.25,0,1.05],['q_stool',23,31.2,0,1.05],['e_glass-wine',20.8,30.1,0,.6,.9],['e_glass-wine',22.3,29.9,0,.6,.9],['q_bottle_1',21.3,29.9,0,1,.9],['q_candlestick_triple',23.3,30,.2,.9,.9],['z_daybed',20.2,33.1,E_,.95],['j_frame',24.55,31,-1.57,1.2,1.5],['h_mirror',23.6,28.9,-.7,.9,1],['l_chess',22.2,33.4,.3,.8,.5],['h_coffee',22.2,33.4,0,.7],['q_vase_4',19.1,31.6,0,1]],
+  ledger:[['z_rack',19.1,57.6,E_,1],['z_rack',19.5,55.4,E_,1],['q_bookcase_2',24.5,57.4,-1.57,.9],['z_desk',21.6,58.9,S_,1.05],['q_bookstand',22.9,55,-.4,1],['u_carton',20.4,54.3,.3,1],['u_carton',20.9,54.1,1.1,.9],['u_box1',23.9,58.4,.2,.9],['z_binder',21.1,58.9,.2,1,.8],['q_book_stack_1',22.2,58.9,.8,1,.8],['u_lamp',21.8,59.1,2.6,1,.8],['j_cat',20.1,59,.8,1.1],['n_hat',24.2,56.3,.4,1.1,.9],['n_stool',21.6,57.9,0,1],['z_clock',22,51.6,0,1.4,1.75]],
+  cass:[['n_scope',38.7,29.2,1.2,1],['l_baseball',34.4,23.3,0,1.7,.03],['n_mil',33.3,27.9,.1,.8],['n_boots2',36.1,22.5,0,1],['q_bag',34.9,21.7,.5,1],['n_clip',36,20.6,0,1.3,1.4],['n_bino',38.9,25.4,0,1,.9],['v_mil2',33.2,24.3,E_,.8]],
+  moru:[['y_pachira1',34.5,60.2,.4,.9],['y_calathea',35.6,61,1.2,1],['u_box1',35.1,60.6,0,1],['u_box1',36.2,60.6,0,1],['fm_tomato',36.2,60.6,0,.8,.3],['u_box1',34.2,65.1,0,1],['u_box1',35.3,65.1,0,1],['u_box2',36.3,65.1,0,1],['fm_tomato',35.3,65.1,.6,.8,.3],['fm_tomato',34.2,65.1,1.4,.8,.3],['y_anthurium',36.3,65,2.2,.9,.3],['y_pachira2',38.6,59,1.1,1.1],['y_pachira1',33.4,62.6,2.6,1.1],['fm_corn',33.6,59.4,.3,.8],['fm_corn',34,64.2,1.3,.8],['y_calathea',37.6,60.4,2,1.2],['y_pachira2',33.5,61.2,.4,1],['y_anthurium',38.6,60.6,2,1.2],['y_calathea',32.7,63.6,.6,1.1],['fm_tomato',35.1,60.6,.6,.9,.3],['y_pachira1',38.6,58.3,2,1.2],['n_pot',36.6,58.6,0,1],['u_pot',38.7,62,0,1.3],['y_anthurium',34,58.6,.3,1],['u_can',37.4,64.2,.8,1],['q_cauldron',36.9,58.3,0,.7],['q_lantern_wall',36,56.6,0,1,1.6]]};
+export function refit(list,anchor){const h=HOMES.ship||={};h.add=[...BERTH,...list.flatMap(k=>FITTED[k]||(anchor&&ROOMS[k]?[]:CREW[k])||[])];h.here=anchor?[...ABOARD,...list.flatMap(k=>ROOMS[k]||[])]:[]}
 const hash=(x,y)=>{const a=Math.sin(x*12.9898+y*78.233)*43758.5453;return a-Math.floor(a)};
 for(const id in GIFTS)if(PLACES[id])PLACES[id].fresh=[...(PLACES[id].fresh||[]),...GIFTS[id].map(q=>[...q,'floor'])];
 const PRE=[...KITS,['farm','fm_'],['props','q_'],['kitchen','k_'],['lobby','h_'],['market','m_'],['fish','f_'],['street','s_'],['quay','y_'],['works','x_'],['rooms','z_'],['shed','v_'],['store','n_'],['yard','u_'],['orbit','o_'],['food','e_'],['round','t_'],['round','r_'],['round','d_'],['held','o_tent'],['held','o_log'],['art','j_'],['radio','l_'],['beasts','b_'],['fleet','fl_']];export const kitFor=n=>/^(Luggage|Wheelch|Hospital|Drip|Bedside|Reading_|Writing_)/.test(n)?'extra':/^(hotel_|room_service|housekeep|luggage)/.test(n)?'hotel':/^e_/.test(n)?'food':/^o_(tent|log)/.test(n)?'held':(PRE.find(q=>n.startsWith(q[1]))||[])[0];
@@ -258,7 +277,7 @@ export function lay(p,{put,stage,pos:pos_,TS,piece,anim,open,beast,live}){const 
     if(/^fm_(goat|sheep|pig)$/.test(n)){live.graze(n.slice(3),c.x,up,c.z,r||0,s||1);return}if(n==='fm_hens'){live.hens(c.x,up,c.z);return}
     if(ALIVE.test(n)){const g=new T.Group();for(const m of put(n,[[0,0,0,0,s||1]],g))m.castShadow=true;g.position.set(c.x,up,c.z);g.rotation.y=r||0;stage.add(g);const k=hash(x,y)*50,hen=n==='fm_hens';anim.push(t=>{const w=Math.sin((t+k)*.23)+Math.sin((t+k)*.61);g.rotation.y=(r||0)+w*(hen?.35:.08);g.position.y=up+(hen?Math.max(0,Math.sin((t+k)*5))*.03*(w>.4):Math.sin((t+k)*1.4)*.004);g.scale.y=hen?1:1+Math.sin((t+k)*1.4)*.006})}
     else(L[n]??=[]).push([c.x,up,c.z,r||0,s||1])};
-  for(const[n,x,y,r,s,up,when]of h.add||[])if(due(when)&&(open(...at(p.id,x,y).map(Math.round))||up))set(n,x,y,r,s,up||0);for(const[n,x,y,r,s,up]of p.fresh||[]){pos_(x,y,c);const q=c.clone();setAt(n,q,r,s,up==='floor'?q.y:up)}for(const[n,x,y,r,s]of h.yard||[])set(n,x,y,r,s);for(const n in L)try{put(n,L[n],stage)}catch(e){console.error('nothing called '+n)}
+  for(const[n,x,y,r,s,up,when]of h.add||[])if(due(when)&&(open(...at(p.id,x,y).map(Math.round))||up))set(n,x,y,r,s,up||0);for(const[n,x,y,r,s,up]of p.fresh||[]){pos_(x,y,c);const q=c.clone();setAt(n,q,r,s,up==='floor'?q.y:up)}for(const[n,x,y,r,s]of h.yard||[])set(n,x,y,r,s);for(const[n,x,y,r,s,up]of h.here||[]){pos_(x,y,c);setAt(n,c.clone(),r,s,up||0)}for(const n in L)try{put(n,L[n],stage)}catch(e){console.error('nothing called '+n)}
   // Fish go round in loose rings, nose first, each at its own height
   for(const[n,x,y,up,rad,speed,count]of h.swim||[]){pos(x,y,c);const mid=c.clone();for(let i=0;i<count;i++){const g=new T.Group();put(n,[[0,0,0,0,1]],g,false);stage.add(g);const k=hash(i+x,y)*6.28,R=rad*(.7+hash(y,i)*.6)*TS*.7,hh=up+(hash(i,i+x)-.5)*(up<0?.1:.9),dir=i%3?1:-1;anim.push(t=>{const a=k+t*speed*dir*(.8+hash(i,3)*.4);g.position.set(mid.x+Math.cos(a)*R,hh+(up<0?0:Math.sin(t*.7+k)*.18),mid.z+Math.sin(a)*R*.8);g.rotation.set(0,Math.atan2(-Math.sin(a)*dir,Math.cos(a)*.8*dir)+Math.sin(t*6+k*3)*.13,0)})}}}
 refit([]);

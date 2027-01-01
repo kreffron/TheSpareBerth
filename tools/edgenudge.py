@@ -9,5 +9,5 @@ for i,f in enumerate(sys.argv[1:3]):
         if o['n']:q=T.setdefault(o['place']+'|'+o['lead'],[0,0,[]]);q[0]+=o['w'];q[1]+=o['n'];q[2]+=o['lv']
     for k,(w,n,lv) in T.items():
         l=sorted(lv)[len(lv)//2];b=BIG.search(k);t=((.96,.82) if l<=2 else (.94,.76) if l<=4 else (.84,.62) if b else (.92,.73))[i]
-        p=(w+4*t)/(n+4);d=(L(min(.985,p))-L(t))/.36*.85;e=E.setdefault(k,[2,0]);e[i]=round(max(-10,min(13,e[i]+max(-6,min(5,d))))*2)/2
+        p=(w+4*t)/(n+4);d=(L(min(.985,p))-L(t))/.30*.9;e=E.setdefault(k,[2,0]);e[i]=round(max(-10,min(13,e[i]+max(-6,min(5,d))))*2)/2
 out=dict(sorted(E.items()));open('rules/edges.js','w').write('// Made by tools/edge.mjs, tools/edgefit.py and tools/edgenudge.py. How far each fight is pushed: [Normal, Hard]\nexport const EDGE={\n'+',\n'.join(f' {json.dumps(k,ensure_ascii=False)}:[{v[0]:g},{v[1]:g}]' for k,v in out.items())+'};\n');print(len(out))

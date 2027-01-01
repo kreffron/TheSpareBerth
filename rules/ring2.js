@@ -133,8 +133,8 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    She's looking at the door.
    maren: I haven't got any shoes on.`);if(aboard($,'moru'))await tell($,`moru!: Mine are too big. But they are warm.`)}},
 // ---------- the night before ----------
-{f:'a3-eve',id:'juno3',at:['ship',14,8,'Supper'],who:[['ilune',17,7,-1.5],['maren',10,6,1],['frankie',19,8,-1.5]],goal:'The Assembly will open at first bell. It\'s been a long day. Go back to the Spare Berth.',run:async $=>{
-  await tell($,`Tomas has put a plank across two crates, and he's asked everybody to sit down on it at the same time.
+{f:'a3-eve',id:'juno3',at:['ship',14,8,'Supper'],who:[['ilune',17,7,-1.5],['maren',10,6,1],['frankie',18,8,-1.5]],goal:'The Assembly will open at first bell. It\'s been a long day. Go back to the Spare Berth.',run:async $=>{
+  await tell($,`Tomas has asked everybody to sit down at the long table, at the same time. He's had to put a plank on the end.
    maren: Do you do this every night?
    neve: When there's food.
    caldis: And, with a good deal more conversation, when there isn't. Would you pass the — no, the other — thank you.`,f($,'fr-aboard')&&`Frankie's at the end, next to the door.

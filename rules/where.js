@@ -7,7 +7,7 @@ export function out(place,x,y){const P=PLACES[place],m=P?.moved;if(!m)return[x,y
 // …and back again, for whatever chooses a chair by where it used to be
 export function was(place,x,y){for(const[a,b,c,d,dx,dy]of PLACES[place]?.moved||[]){const p=x-dx,q=y-dy;if(p>=a-.5&&p<c+.5&&q>=b-.5&&q<d+.5)return[p,q]}return[x,y]}
 // Found by looking at the floor itself, so it's in the right spot already
-const LOOSE=/^(bag-|cup-|wire|alarm)/;
+const LOOSE=/^(bag-|cup-|wire|alarm|stair-)/;
 export const shift=(place,l)=>PLACES[place]?.moved?l.map(o=>{if(LOOSE.test(o.id))return o;const[x,y]=at(place,o.x,o.y);return{...o,x,y}}):l;
 // Fights were laid out by distance as much as by place. Anybody who'd now be a long march away stands as far from you as they used to instead.
 const step=(place,x,y,lead)=>{const p=at(place,x,y);if(!lead)return p;const o=was(place,lead.x,lead.y),d0=Math.hypot(x-o[0],y-o[1]),map=PLACES[place].map,d1=lit(map,lead).get(p.map(Math.round)+'')??99;if(d1<=d0*1.35+4)return p;const open=(a,b)=>map[b]?.[a]==='.',seen=lit(map,lead);let best=p,k=1e9;for(let b=0;b<map.length;b++)for(let a=0;a<map[b].length;a++){const w=seen.get(a+','+b);if(w===undefined||!open(a,b))continue;const e=Math.abs(w-d0*1.15)*1.5+Math.hypot(a-p[0],b-p[1])*.35+Math.hypot(a-lead.x-(x-o[0]),b-lead.y-(y-o[1]))*.6;if(e<k){k=e;best=[a,b]}}return best};

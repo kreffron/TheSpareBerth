@@ -217,4 +217,4 @@ after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who is
   await tell($,`you: There's a sock behind the pipe.
    frankie: One night. I'm not unpacking.
    Frankie goes up the ramp, past you, and doesn't look round.`);$.set('fr-aboard')}});
-S3.talk('ship','frankie',19,8,-1.5,'Frankie','fr-aboard',chat('frs',`frankie: I'm not stopping. I'm just sitting down.`,`frankie: Your engineer's asked me how I like my eggs. I don't know what to say to people like that.`,`frankie: Whose is the sock?`));
+S3.talk('ship','frankie',18,8,-1.5,'Frankie','fr-aboard',chat('frs',`frankie: I'm not stopping. I'm just sitting down.`,`frankie: Your engineer's asked me how I like my eggs. I don't know what to say to people like that.`,`frankie: Whose is the sock?`));

@@ -15,6 +15,8 @@ Read `unreal/README.md` and `core/PROTOCOL.md` first. Kevin directs; you build. 
 ## Where things are
 
 - `USpareStory` (SpareStory.h): messages in and out, on its own thread. Everything on screen listens to `OnMessageNative`.
+- The conversation screen is designed, but not built. `unreal/DIALOGUE.md` has every size, color, key and timing. Build it when Kevin asks for it. `ASpareHUD` is only there so that the story can be played in the meantime.
+- There are two ships: `ship` until the end of Act 1, and `anchor` after it. See "Two ships" in `core/PROTOCOL.md`. Her outside is in `unreal/Models`.
 - `ASparePlace` (SparePlace.h): builds a place from `Data/places.json` and `Data/placements.json`. `Square(x, y)` is where somebody on the grid stands.
 - `ASpareHUD` (SpareGameMode.h): the plain test screen. Keep it, behind a key, when the real screens exist: it’s how you check the story when the picture’s wrong.
 - `Data/looks.json`: person id → model, size, tint. `Data/models.json`: model → Kevin’s original file.

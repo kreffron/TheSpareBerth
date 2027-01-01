@@ -6,6 +6,8 @@ The story has 99 different fights in it, as of version 1.55, and nobody meets th
 
 The computer plays your whole crew. It always finds a decent move, but it isn’t clever about barrels or the scenery, and it never saves anything for later. Expect a person to do a little worse to begin with, and better once they know the place. **Below 85% is a hard fight.** Tough comes out at about 80%, and Hard at about 70%: there are more of them, they hit harder, and they work together better.
 
+Since version 1.58 they spread their fire, and don’t gang up in the first two rounds. In testing on Normal, somebody was down by the end of round one in fewer than 1 fight in 100, and by the end of round two in about 7. On Hard it’s about 1 and 14.
+
 ## Ways round a fight
 
 - **Talk, sneak or tinker.** Many story fights offer one try at it before anybody fires. If it works, there’s no fight, and it pays the same.

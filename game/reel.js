@@ -15,7 +15,7 @@ const say=t=>{const p=box.querySelector('p');p.innerHTML=t?hush(t):'';p.classNam
 const reading=t=>t?1500+54*t.length:0;
 // The camera, exactly where it’s told: at a point, this way round, this far off
 function look(v){const c=V.cam;c.mode='shot';c.who=null;c.photo=1;for(const q of[c,c.to]){q.at.set(v.x,0,v.z);q.yaw=v.yaw;q.dist=v.dist;q.pitch=v.pitch;q.lift=v.lift}}
-const spot=v=>{const p=v.at?.isVector3?v.at:Array.isArray(v.at)?V.pos(...v.at).clone():new T.Vector3();return{x:p.x,z:p.z,yaw:v.yaw??PI,dist:(v.dist??5)*(innerWidth<innerHeight?v.tall??1:1),pitch:v.pitch??.12,lift:(v.lift??1.1)+(p.y||0)}};
+const spot=v=>{const p=v.at?.isVector3?v.at:Array.isArray(v.at)?V.pos(...v.at).clone():new T.Vector3();return{x:p.x,z:p.z,yaw:v.yaw??PI,dist:(v.dist??5)*(innerWidth<innerHeight?v.tall??1:1)*(L.big&&V.place.style==='space'?v.near??2:1),pitch:v.pitch??.12,lift:(v.lift??1.1)+(p.y||0)}};
 // One shot. from, to: where the camera starts and finishes. cap: the words. ms: how long at least. run(k, seconds): what happens in it. wait: don’t leave until this is done
 async function shot({from,to=from,ms=2600,cap='',title,run,start,ease=soft}){if(sk)return;nx=false;const a=spot(from),b=spot({...from,...to}),long=Math.max(ms,reading(cap));V.shot(new T.Vector3(a.x,0,a.z),a.yaw,a.dist,a.pitch,a.lift);look(a);start?.();if(lights){lights();lights=null}say(cap);const h=box.querySelector('h1');h.textContent=title||'';h.className=title?'on':'';
   const t0=performance.now();for(;;){const t=performance.now()-t0,k=Math.min(1,t/long),e=SET.calm?1:ease(k),v={};for(const q in a)v[q]=mix(a[q],b[q],e);look(v);run?.(k,t/1000);if(k>=1||nx||sk)break;await frame()}
@@ -67,9 +67,9 @@ const FILMS={
     V.alone(false);const red=new T.PointLight(0xff3a30,0,9,1.4),blue=new T.PointLight(0x3a7aff,0,9,1.4);V.pos(21,6,red.position).setY(2.3);V.pos(21,9,blue.position).setY(2.3);L.add(red);L.add(blue);
     await shot({from:{at:[20,7],yaw:-PI/2+.2,dist:6,pitch:.14,lift:1.3},to:{yaw:-PI/2-.1,dist:4.6},ms:4200,run:both((k,t)=>{const w=t*2.2%1,g=Math.min(1,k*3)*26;red.intensity=w<.5?g:0;blue.intensity=w<.5?0:g},cue([.2,()=>play('ping1',.6)],[.55,()=>play('ping1',.6)]))});L.drop(red);L.drop(blue)},
   // Coming in to Kestrel
-  async approach(cap,K){await K.space('quiet');const c=space(),k_=kestrel();k_.position.set(-5,1,50);L.add(k_);
-    await shot({from:{yaw:PI+.2,dist:13,pitch:.1,lift:1},to:{yaw:PI+.02,dist:10},ms:7000,cap:cap[0],ease:k=>k,run:k=>{c.position.set(mix(2.4,-.6,k),-1,mix(-3,20,soft(k)));c.rotation.y=-.1*k}});
-    await shot({from:{at:at(-5,0,43),yaw:1.25,dist:29,pitch:.1,lift:-1.5},to:{yaw:1.45,dist:22},ms:4200,run:both(k=>{c.position.set(-5,-2.2,mix(20,33.5,1-(1-k)**2));c.rotation.y=0},cue([.8,()=>clang()]))});await K.dark(true)},
+  async approach(cap,K){await K.space('quiet');const c=space(),k_=kestrel();if(L.big)c.scale.setScalar(.4);k_.position.set(-5,1,50);L.add(k_);
+    await shot({from:{yaw:PI+.2,dist:13,near:1,pitch:.1,lift:1},to:{yaw:PI+.02,dist:10},ms:7000,cap:cap[0],ease:k=>k,run:k=>{c.position.set(mix(2.4,-.6,k),-1,mix(-3,20,soft(k)));c.rotation.y=-.1*k}});
+    await shot({from:{at:at(-5,0,43),near:1,yaw:1.25,dist:29,pitch:.1,lift:-1.5},to:{yaw:1.45,dist:22},ms:4200,run:both(k=>{c.position.set(-5,-2.2,mix(20,33.5,1-(1-k)**2));c.rotation.y=0},cue([.8,()=>clang()]))});await K.dark(true)},
   // Through the airlock, and there they all are
   async hall(cap,K){const P=(x,y)=>V.pos(...K.at('kestrel',x,y)).clone(),door=P(1,6),us=K.party.map(u=>V.fig(u)).filter(Boolean),go=us.map((f,i)=>({f,to:f.root.position.clone(),from:f.root.position.clone().add(at(-2.6-i*.5,0,0))}));for(const{f,from}of go){f.root.position.copy(from);f.turn=f.root.rotation.y=PI/2}
     await shot({from:{at:door.clone().add(at(1,0,0)),yaw:1.25,dist:6.2,pitch:.07,lift:1.1},to:{yaw:1.05,dist:5.4},ms:3000,start:()=>{play('door');for(const{f}of go){f.gait(1.3);f.moving=true}},run:k=>{const e=Math.min(1,k*1.25);for(const{f,from,to}of go){f.root.position.lerpVectors(from,to,e);if(e>=1&&f.moving){f.moving=false;f.idle()}}}});
@@ -135,8 +135,25 @@ const FILMS={
   // Away from the dock, with the moon behind
   async liftoff(cap,K){await K.space('quiet');const c=space(),pl=L.gas(26);pl.position.set(-40,2,-74);L.add(pl);const day=new T.DirectionalLight(0xffe2c4,1.7);day.position.set(26,14,40);L.add(day);L.moon();const g=c.parent.children;for(const o of g)if(o.position.z===34||Math.abs(o.position.z-34)<6&&o!==c&&o!==pl)o.position.z-=68;
     await shot({from:{yaw:.55,dist:10,pitch:.05,lift:.4},to:{yaw:.25,dist:13,pitch:.1},ms:5000,cap:cap[0],ease:k=>k,start:()=>{clang(.12);play('blast',.25)},run:k=>{c.position.set(mix(4,0,k),mix(-2,0,k),mix(-16,2,soft(k)));c.rotation.y=-.12*(1-k)}});await K.dark()},
-  // She’s followed you up
-  async grapple(cap,K){const c=space(),g=new T.Group();for(const q of L.put('fl_Challenger',[[0,0,0,PI,1.5]],g,false))q.frustumCulled=false;L.add(g);await shot({from:{yaw:.5,dist:14,pitch:.12,lift:.6},to:{yaw:.9,dist:12},ms:4400,ease:k=>k,run:both(k=>{g.position.set(mix(13,5.6,soft(k)),mix(5,1.1,soft(k)),mix(-46,-1,soft(k)))},cue([.9,()=>{play('crash',.6);V.shake(.3)}]))})},
+  // She’s followed you up, and she isn’t coming alongside. Hers comes up from underneath, and takes hold
+  async grapple(cap,K){await V.need(['anchor-ship']);await K.space('quiet');const c=space(),g=L.anchor({top:false}),old=[],home=at(0,-3.3*L.BIG,4.5*L.BIG),red=new T.PointLight(0xff3a24,0,40,1.3);red.position.set(0,-6,0);L.add(red);L.add(g);g.position.set(0,-40,0);c.traverse(o=>{if(/^Engine/.test(o.name)&&!o.parent?.name.startsWith('Engine'))old.push(o)});
+    await shot({from:{yaw:.75,dist:12,pitch:-.12,lift:.4},to:{yaw:.9,dist:11},ms:3600,cap:cap[0],ease:k=>k,run:k=>{red.intensity=60*k;c.rotation.z=Math.sin(k*30)*.01*k}});
+    await shot({from:{at:at(0,-2,2),yaw:.95,dist:30,pitch:.3,lift:0},to:{yaw:1.2,dist:26,pitch:.38},ms:5600,ease:k=>k,start:()=>play('hum',.5),run:both(k=>{const e=soft(Math.min(1,k*1.12));g.position.set(home.x,mix(-26,home.y,e),mix(-16,home.z,e));g.rotation.x=.16*(1-e)},cue([.88,()=>{clang(.35);play('crash',.7)}]))});g.position.copy(home);g.rotation.x=0;
+    const gone=old.map((o,i)=>({o,p:o.position.clone(),d:at(i%2?1:-1,.2,-1)}));for(const e of c.jets||[])e.visible=false;
+    await shot({from:{at:at(0,0,-1),yaw:PI-.7,dist:17,pitch:.28,lift:.6},to:{yaw:PI-.95,dist:20},ms:3800,ease:k=>k,start:()=>{for(const x of[-2.35,2.35])V.explode(at(x,0,-1.6),1.3);play('blast',.8);V.shake(.4)},run:both(k=>{for(const{o,p}of gone){const s=Math.sign(p.x||.01);o.position.set(p.x+s*k*9,p.y+k*2.4,p.z-k*12);o.rotation.set(k*3,k*2*s,k*4)}},cue([.3,()=>play('metal',.6)]))});await K.dark()},
+  // Down the ladder, and there’s nobody there
+  async below(cap,K){V.alone(true);
+    await shot({from:{at:[14,45],yaw:-2.2,dist:3.2,pitch:-.1,lift:2},to:{at:[17,45],yaw:-1.9,dist:6,pitch:.1,lift:1.3},ms:5200,cap:cap[0],start:()=>play('stomp1',.35),run:cue([.2,()=>play('stomp2',.3)],[.4,()=>play('stomp3',.25)])});
+    await shot({from:{at:[25,43.5],yaw:-PI/2,dist:5,pitch:.08,lift:1.3},to:{at:[36,43.5],dist:4.4},ms:5600,cap:cap[1],ease:k=>k});
+    await shot({from:{at:[29,47.4],yaw:-PI/2-.5,dist:4.5,pitch:.22,lift:1.1},to:{at:[31,48.2],yaw:-PI/2-.62,dist:5.2,pitch:.26},ms:4200});V.alone(false)},
+  // The two of them, from outside
+  async both(cap,K){await K.space('quiet');const c=space(),day=new T.DirectionalLight(0xffe6c8,1.6);day.position.set(20,18,40);L.add(day);
+    await shot({from:{yaw:.5,dist:17,pitch:.34,lift:1},to:{yaw:.15,dist:15,pitch:.44},ms:6200,cap:cap[0],ease:k=>k});
+    await shot({from:{at:at(0,1.4,-3),yaw:-.5,dist:5.5,pitch:.14,lift:1.4},to:{yaw:-.1,dist:7,pitch:.2},ms:4800,cap:cap[1]});await K.dark()},
+  // White paint
+  async named(cap,K){const c=space(),l=[],day=new T.DirectionalLight(0xffe6c8,1.3);day.position.set(-16,20,36);L.add(day);c.traverse(o=>{if(o.isMesh&&/^paint-/.test(o.material.name))l.push(o)});l.sort((a,b)=>'SPAREBTH'.indexOf(a.material.name[6])-'SPAREBTH'.indexOf(b.material.name[6]));for(const o of l)o.visible=false;const show=k=>l.forEach((o,i)=>{const on=k*l.length>i+.4;if(on&&!o.visible)play('click',.25);o.visible=on});
+    await shot({from:{at:at(-5,0,-2),yaw:-.35,dist:5.5,pitch:.62,lift:0},to:{at:at(5,0,-2),yaw:.3,dist:5.5},ms:7000,cap:cap[0],ease:k=>k,run:k=>show(k*1.1)});show(2);
+    await shot({from:{yaw:.5,dist:11,pitch:.3,lift:1},to:{yaw:.1,dist:17,pitch:.46},ms:6500,title:cap[1],start:()=>play('bells',.3),ease:k=>k,run:k=>{c.position.z=mix(0,6,k*k)}});await K.dark()},
   // No ship leaves Inari
   async clamps(cap,K){await shot({from:{at:[9,7],yaw:-PI/2+.75,dist:8.6,pitch:.03,lift:2.2},to:{yaw:-PI/2+.5,dist:7.8},ms:5200,cap:cap[0],run:cue(...[.12,.32,.52,.72].map((t,i)=>[t,()=>{play(i%2?'boom':'vault',.55+i*.1);V.shake(.14+i*.05)}]))})},
 };

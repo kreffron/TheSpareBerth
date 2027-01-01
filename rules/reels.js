@@ -17,7 +17,10 @@ export const WORDS={
   prowl:[],
   sable:['There’s nobody on the dock.','There’s somebody on the dock.'],
   liftoff:['Four clamps let go.'],
-  grapple:[],
+  grapple:['There’s something underneath you.'],
+  below:['She was built for forty. There are four of you.','Every door’s got a number on it, and a lock on the outside.'],
+  both:['There’s a black ship over Inari, with a white one stuck on its back.','The white one’s yours. So’s the black one, now.'],
+  named:['It took them a week, two ropes, and all of the white paint on Halfway Station.','THE SPARE BERTH'],
   boarders:[],
   homeward:['They’ve turned the lights up.'],
 };

@@ -433,4 +433,4 @@ export function summary($){const x=k=>f($,k),o=[`People have a name for you, now
   o.push('The bell rings on the hour. Somebody gets up.');
   for(const k in $.S.quests)if($.S.quests[k].d&&C.titles[k])o.push($.S.quests[k].s);return o}
 export async function begin($){C.begin($);await $.move('ship',18,7)}
-C.talk('ship','frankie',19,8,-1.5,'Frankie','fr-aboard',chat('frc',`frankie: I've had a look at the engine. It pulls to the left. So do you.`,`frankie: I drew one on your dressing gown. You'll find it.`,`frankie: So that's Earth. I thought it'd be bigger.`));
+C.talk('ship','frankie',18,8,-1.5,'Frankie','fr-aboard',chat('frc',`frankie: I've had a look at the engine. It pulls to the left. So do you.`,`frankie: I drew one on your dressing gown. You'll find it.`,`frankie: So that's Earth. I thought it'd be bigger.`));
