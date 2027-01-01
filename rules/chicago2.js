@@ -51,14 +51,14 @@ after(C,'ci-tower',
   await tell($,`One whole wall is brass levers, in rows, and nearly all of them are down.
    tib: You'll have to wait. I'm on my lunch.
    Sleeve garters, and a name badge: TIBBETS, and under it, LANE OFFICE (ACTING).
-   tib: One a day. "To be closed in sequence, for the safety of the colonies." I haven't missed a morning in nine years.
+   tib: One a day, since the spring. Before that it was one a month. "To be closed in sequence, for the safety of the colonies." I haven't missed a morning in nine years.
    cass: Who gave you the order, sir?
    tib: The Protectorate.
    Nobody wants to be the one to say it.`);
   await tell($,`On the wall, in pencil, a list you know. HALFWAY. PELL. KESTREL. TERN. Each has a neat little line through it, and a date.
    There's one left, and it says SECUNDA, and TOMORROW.
    tib: And then I'm done. I get a clock.`);
-  const a=await choose($,'He\'s wrapping up his crusts. He\'s tidy. He\'s closed thirty roads, and he\'s never once been told what was at the end of them.',{tell:['Tell him. One lever at a time. Say who lives there.',`you: They light a lamp for anybody who's out late. And there's a man there called Magnus, who carved cheeses out of wood, so that nobody'd worry.
+  const a=await choose($,'He\'s wrapping up his crusts. He\'s tidy. He\'s closed forty roads, and he\'s never once been told what was at the end of them.',{tell:['Tell him. One lever at a time. Say who lives there.',`you: They light a lamp for anybody who's out late. And there's a man there called Magnus, who carved cheeses out of wood, so that nobody'd worry.
      You tell him about a boy who found a bean on his glove.
      tib: They're just… It only says names. I thought they were only names.
      tib: Is there somebody called Bo? At this one? It says she's six.`,{set:'ti-told',like:['ledger',4]}],
@@ -321,7 +321,7 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
  {f:'dy-neve',at:['nave',21,12,'Neve, with her head right back'],who:[['neve',21,13,.4]],run:async $=>{await tell($,`neve!: Shh. Look up.
    There's a man in it, in blue, and he has a fish.
    neve!: It's just glass. I went right up to it. It's all just bits of broken glass, and somebody's stuck it together with lead, and then you turn the light on behind it, and it's *that*.
-   neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, towards you.`,{like:['neve',5]}]})}},
+   neve!: I didn't know you could do that with bits.`);await choose($,'There\'s a red patch on her cheek, and a green one. She\'s holding still so as not to lose them.',{lie:['Lie down on the floor, so as to see it better.',`After about ten minutes, a small cardinal comes and lies down as well.`,{like:['neve',5]}],bits:['"Forty bits."',`She finds your hand, without looking. All of the colors on the floor lean over, slightly, toward you.`,{like:['neve',5]}]})}},
  {f:'dy-caldis',at:['loop',4,4,'Caldis, in the window of a hat shop'],who:[['caldis',4,3,.2]],run:async $=>{await tell($,`He's wearing a baseball cap. He's wearing it with enormous dignity.
    caldis!: I'm told that it commits me. I'm told that I shall have my heart broken every autumn, for the rest of my life, and that I'm not permitted to stop.
    caldis!: It's four hundred years since my family's been asked to join anything.`);await choose($,'The man in the shop\'s crying a little. He hasn\'t sold a hat since the spring.',{two:['Buy one as well.',`caldis!: No, no. It goes forward. One isn't a barbarian.`,{like:['caldis',5]}],suits:['"It suits you."',`caldis!: Do you know, I believe that it's the first crown that's ever fitted.`,{like:['caldis',4]}]})}},
@@ -344,7 +344,7 @@ after(C,'ci-office',{f:'ci-day',goal:'It\'s hours yet till midnight, and the cre
      *Clink.*`,{set:'dy-elijah',like:['juno',5]}],sit:['Take your boots off, and put your feet in.',`So does she. It's freezing. You sit there until you can't feel your feet, and the bottles are empty, and somebody's turned the street lamps on.`,{like:['juno',4]}]})}},
  {f:'dy-moru',at:['union',15,2,'Moru, holding a door'],who:[['moru',16,2,2.8]],run:async $=>{await tell($,`moru!: It is swinging. There is no catch. Everybody is having to push.
    She's got one hand on it. There's a line of people going in, and a line of people going out. Every one of them says "Thanks." She says "You are welcome" to every single one.
-   moru!: I have been here since breakfast. I only stopped for a minute.`);await choose($,'A small boy goes in. He comes out again. He goes in. "Thanks," he says. "Thanks. Thanks."',{break:['"Do you want a break?"',`moru!: From what?`,{like:['moru',4]}],hold:['Take the other door.',`There are two of them. There's one each.
+   moru!: I am here since breakfast. I am only stopping for a minute.`);await choose($,'A small boy goes in. He comes out again. He goes in. "Thanks," he says. "Thanks. Thanks."',{break:['"Do you want a break?"',`moru!: From what?`,{like:['moru',4]}],hold:['Take the other door.',`There are two of them. There's one each.
      You must say it four hundred times. By the end of it, you find you mean it more than when you began.`,{like:['moru',5]}]})}}],
  run:async $=>{await tell($,`It gets dark. It isn't like the dark on Inari, or the dark on Ombra. It comes up slowly, from the bottom, and there are lights in it.
    One by one, they all turn up at the station steps. One's got mustard on his chin. One's got a library book.`);$.rest(true)}});

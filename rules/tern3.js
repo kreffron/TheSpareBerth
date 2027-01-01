@@ -25,7 +25,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     await choose($,'One line on her list\'s been crossed out so hard that it\'s gone through. It says INTENT, 7.',{seven:['"There were seven of them. They\'d sat down together."',`The pencil's stopped, though.
       ilse: We were told that it was a gunship.
       ilse: I hung the third charge. It was the third one that got her. I've done the angles.
-      ilse: I went in, afterwards. I'm the only one that did. I thought, if I do the lists, then at least somebody will always know how many.`,{set:'ilse-true',like:['neve',1]}],
+      ilse: I went in, afterward. I'm the only one that did. I thought, if I do the lists, then at least somebody will always know how many.`,{set:'ilse-true',like:['neve',1]}],
       food:['"Why\'s the grain up here, and not down there?"',`ilse: Because if they're fed, they'll say thank you, and shut the door. He's right about that. I grew up here too.
       ilse: He's right about nearly everything. It's the ones who're right about nearly everything you want to watch.`,{set:'ilse-doubt'}],
       after:['"What happens after two?"',`ilse: The relief ship. Didn't you know? She's coming in tomorrow. *Constancy*. Two hundred and forty aboard. He's pleased. He's been waiting for one of those.`,{set:'ilse-ship'}]})}}],run:async $=>{await tell($,`At the top there's a tent with a carpet in it, and a green lamp in the window.`)}},

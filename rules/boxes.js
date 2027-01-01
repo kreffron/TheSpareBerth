@@ -11,7 +11,7 @@ const BOXES=[
   ['redoubt','5','14','An officer’s chest. The officer left in a hurry',4,'A clean uniform, a bad poem, and a bottle that’s been saved for the end of the war. You leave the bottle.',$=>{$.gain('long2');$.pay(150);$.charge('frag',1)}],
   ['library','12','3','A reading box, for a book that isn’t to be read',4,'It’s a cookery book. There’s a recipe for a wicked cake. Somebody’s copied out a page on dressing burns, and that’s the part that’s been thumbed.',$=>{$.gain('cell');$.perk('kits')}],
   ['plague','3','1','A surgeon’s case, sealed for a hundred and fifty years',5,'Everything’s in its place. Somebody sharpened it all before they closed the lid. They were expecting to be back.',$=>{$.gain('mesh2');$.find();$.find();$.pay(80)}],
-  ['spine','12','10','A maintenance safe, behind a loose panel',5,'Forty years of lost property, and the key to a door that isn’t there any more. There’s money in one of the gloves.',$=>{$.gain('ion2');$.pay(220);$.charge('spike',2)}],
+  ['spine','12','10','A maintenance safe, behind a loose panel',5,'Forty years of lost property, and the key to a door that isn’t there anymore. There’s money in one of the gloves.',$=>{$.gain('ion2');$.pay(220);$.charge('spike',2)}],
   // These four have a keypad. Same thing, different fingers.
   ['drive','31','6','A parts safe, with a keypad on it',3,'Nobody’s changed the code since it was built. It’s the ship’s birthday. Inside there’s a barrel, wrapped in a birthday card.',$=>{$.gain('ion');$.pay(90)},true],
   ['farlight','21','4','A keeper’s strongbox. It’s asking for a password',4,'The password was the dog’s name. It’s written on the bottom, for when he forgot. There’s a sight in there, and an old biscuit.',$=>{$.gain('heat2');$.pay(120)},true],

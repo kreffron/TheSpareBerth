@@ -15,7 +15,7 @@ When something might go wrong, the game rolls a d20 and adds an ability and any 
 - **Training** adds +2 at level 1, +3 from level 5, +4 from 9, +5 from 13 and +6 from 17. Some classes count it twice for a couple of skills.
 - **Advantage** means rolling twice and keeping the better one. Disadvantage keeps the worse. One of each cancels out.
 - **Help.** When you’re talking, and it’s a long shot (under 60%), somebody else with you who’s good at the same thing will help. That’s advantage. So it’s worth bringing two people who can do the same job.
-- **Stamps.** When a throw comes back, you can put a postage stamp on it and send it again, once. The second answer stands. You start with one, and can hold three. You get one for answering as the person you are (the choices with a label, such as *Once a medic*), for a natural 20, and whenever somebody aboard gets to trust you more.
+- **Stamps.** When a throw comes back, you can put a postage stamp on it and send it again, once. The second answer stands. Nobody offers you this on a throw that couldn’t have worked. You start with one, and can hold three. You get one for answering as the person you are (the choices with a label, such as *Once a medic*), for a natural 20, and whenever somebody aboard gets to trust you more.
 - **Sure things.** If you can’t get it wrong, there’s no throw.
 - **A natural 20 or a 1** is only a number when you’re talking. In a fight, a 20 is a critical hit.
 - **Leverage.** Something you know, or did, takes 5 off the target.

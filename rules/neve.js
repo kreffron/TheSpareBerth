@@ -1,7 +1,7 @@
 // How Neve comes aboard. She fights beside you from the dock, but she isn’t crew: she says so, she checks up on you, and somebody finally asks her at the end of Act 1.
 // Her terms depend on what you’ve done. nv-owes: you gave up Wen. nv-stays: she trusts you. nv-lift: she only wants a ride to Halfway.
 import {tell,choose} from './kit.js';import {PLACES} from './places.js';import {open} from './engine.js';
-export const FOLK={marsh:['Dunstan Marsh, a skipper','n-marsh']};
+export const FOLK={marsh:['Dunstan Calder, a skipper','n-marsh']};
 const f=($,k)=>$.has(k),likes=$=>$.S.likes?.neve||0;
 // Has she got a cabin yet? Until she has, there’s nothing of hers in it, and she keeps her coat on aboard. (Older saved games from after Act 1 never had the scene.)
 export const lodger=$=>['nv-in','act1-done','act2'].some(k=>f($,k));

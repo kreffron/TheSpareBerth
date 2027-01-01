@@ -126,7 +126,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      It's Overseer Rusk. She's bought the last twelve sandwiches on Secunda, and she's got them all in front of her, and she hasn't started one.
      juno?: You've gone up in the world.
      drayman: There wasn't anybody else in it. Head office shut its doors, and there were nine worlds of us with no wages, and I'd got the only key to the safe. So I'm the Company. I'd have sooner had a cold.
-     drayman: I'll tell you what I've found out. Somebody's got to pay for the air. Governments don't, any more. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It'd work by Monday.
+     drayman: I'll tell you what I've found out. Somebody's got to pay for the air. Governments don't, anymore. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It'd work by Monday.
      juno: What's the price?
      drayman: What it's worth.
      juno: It's worth everything. It's air.`);
@@ -186,7 +186,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
      tomas!: Three hours. I wouldn't lean on it.`,won:'cr-plug'}],
     out:['"Get them to the docks. All of them."',`neve!: They'll never fit.
      una: They will if they breathe in.
-     There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking towards them, with prams.
+     There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking toward them, with prams.
      One of them will have to open a door. You'd give a good deal to see whose goes first.`,{set:'cr-out',like:['moru',2]}]});
   await tell($,`ilune: There's a way round. There's always a way round, it's where the pipes go. Through the spine, and up through the Meadow, and in at the back.
    ilune: There are four bulkheads. He'll have shut them. They only open from the other side.
@@ -197,7 +197,7 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
   const ok=any($,'hal-friend','pp-tell','od-tells','stow-cabins');await tell($,`It's eight feet high, and a foot thick. The wheel doesn't turn from this side.`);
   if(ok){await tell($,`There's a little round window, and there's a face in it. It's got a white cap on.
     halb: You took your time, Captain.
-    The *Perpetua*'s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. There's a piano going.`);$.set('d1-open');$.pay(80)}
+    ${f($,'dest-round')?`The *Perpetua*'s in dock. She came straight here.`:`They've come off the *Perpetua*, on anything that was going this way.`} There are four hundred people behind Captain Halloran, and they're in evening dress. They're all pulling on the same rope.`,f($,'pp-tell')?`halb: You told them the truth, once. It turns out that it's habit-forming. Heave!`:`halb: You did me a good turn. I've been looking for somewhere to put it. Heave!`,`It opens. There's a piano going.`);$.set('d1-open');$.pay(80)}
   else{await tell($,`There's a little round window, and there's a face in it. It has a white cap on. It isn't smiling.
     halb: You told my passengers that it was a small adjustment. They found out, in the end. They always do.
     halb: I'm sorry, Captain. They took a vote. It's the first that they've ever had. They'd like you to try the other door.

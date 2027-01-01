@@ -57,7 +57,7 @@ after(S3,'a3-page',
    mn: Seal it. Seal it. Seal it.
    my: What do *you* want.`);
   if(f($,'dk-talk'))await tell($,`mc: …Cold.`);
-  const a=await choose($,'The kids are behind you. There\'s a full tank on Tomas\'s back. Every one of those faces is turned towards it.',{air:['Take the tank off. Put it down in the road. Open it.','',{skill:'insight',dc:f($,'dk-talk')?16:21,win:`It hisses. They come down off the roofs without any noise, and they get round it, in a ring.
+  const a=await choose($,'The kids are behind you. There\'s a full tank on Tomas\'s back. Every one of those faces is turned toward it.',{air:['Take the tank off. Put it down in the road. Open it.','',{skill:'insight',dc:f($,'dk-talk')?16:21,win:`It hisses. They come down off the roofs without any noise, and they get round it, in a ring.
      They don't take it. One of them's got its hands out.
      Something happens to the places where their faces go. They stop looking for anybody else's.
      tomas: That's all that it was. That's all that it ever was. They'd run out. Whoever they were. They'd run out, and they never knew they could stop.
@@ -137,7 +137,7 @@ after(S3,'a3-voices',{f:'a3-guns',id:'ramp',at:['arrivals',4,8,'Eleven thousand 
    drayman: There's children in my cabin. There's jam.
    juno: You all right?
    drayman: Do you know how long it is since anybody asked me for a plate?
-   It takes four hours. Afterwards, it turns out that they'd all got on.`);
+   It takes four hours. Afterward, it turns out that they'd all got on.`);
   await tell($,`There were five ramps, and only four of them came down. The fifth is Meliora's. You go and knock on it.
    hart!: Captain! I'm so sorry. We're Thursday week.
    Through the long window in the side, you can see six hundred beds, all made up, with a folded towel on each.
@@ -165,7 +165,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
  {f:'lb-una',at:['chamber',6,9,'Una, saving a seat'],who:[['una',5,9,1.5],['nasrin',5,10,1.4]],run:async $=>{await tell($,`una: I'll tell you what's wrong with mine. Since nobody else will.
    una: It's slow. You put nineteen people in a room, and they'll take a week to agree on the biscuits. If there's a fire, you don't want us. You want somebody who shouts.
    nasrin: But we'd all still be there in a week.
-   una: Yes. That's the good part.`);await choose($,'There\'s a hat on the seat next to her. She\'s saving it for somebody. You can\'t think who.',{fire:['"And if there is a fire?"',`una: Then somebody'll shout, and we'll all grumble, and we'll pick up a bucket. And afterwards we'll have a meeting about the shouting.`,{like:['tomas',1]}],hat:['"Who\'s that for?"',`una: Whoever's late. There's always one.`,{like:['moru',2]}]})}},
+   una: Yes. That's the good part.`);await choose($,'There\'s a hat on the seat next to her. She\'s saving it for somebody. You can\'t think who.',{fire:['"And if there is a fire?"',`una: Then somebody'll shout, and we'll all grumble, and we'll pick up a bucket. And afterward we'll have a meeting about the shouting.`,{like:['tomas',1]}],hat:['"Who\'s that for?"',`una: Whoever's late. There's always one.`,{like:['moru',2]}]})}},
  {f:'lb-vane',at:['chamber',19,3,'Commander Vane, folding a flag'],who:[['vane',19,2,0]],run:async $=>{await tell($,`vane: It's got moth. I've been carrying it about for twenty years, and I never opened it right out.
    vane: Here's what's wrong with mine. We got used to being thanked. You keep a light on for long enough, and you start to think it's *your* light.
    vane: If you kept us, then somebody'd have to be able to tell us to get out. And they'd have to be able to make it stick.`);await choose($,'You hold the other end. It\'s got a hole in it, right through the middle star.',{mend:['"It could be mended."',`vane: It could. You'd always be able to see where.
@@ -188,7 +188,7 @@ after(S3,'a3-eve',{f:'a3-lobby',goal:'There\'s an hour till first bell, and ever
  run:async $=>{await tell($,`Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`)}});
 // ---------- have you got room? ----------
 after(S3,'a3-guns',{f:'a3-room',id:'frankie',at:['arrivals',7,8,'Somebody who isn\'t in any of the queues'],who:[['frankie',6,8,1.5]],goal:'They\'ve nearly all gone aboard. There\'s one person left, standing by your own ramp.',run:async $=>{const o=$.S.hero.origin;
-  await tell($,`A man with a kitbag is reading the name on the side of your ship.
+  await tell($,`Somebody with a kitbag is reading the name on the side of your ship.
    frankie: The *Spare Berth*. You've got a nerve.
    You've had seven years to think of what to say. None of it's there.
    frankie: I wasn't going to ask. I only came down to see if it was true.`,

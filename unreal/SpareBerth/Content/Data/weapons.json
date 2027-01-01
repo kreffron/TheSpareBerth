@@ -583,8 +583,8 @@
  },
  {
   "Name": "surveyor",
-  "title": "Lund’s Edge",
-  "name": "Lund’s Edge",
+  "title": "Amsel’s Edge",
+  "name": "Amsel’s Edge",
   "dice": "1d8",
   "type": "kinetic",
   "melee": true,

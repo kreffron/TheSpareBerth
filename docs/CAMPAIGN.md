@@ -1,6 +1,6 @@
 # The Spare Berth: setting and campaign
 
-This describes the game as it stands in version 1.55. It has three acts, 82 places, 134 side missions and 99 fights, and it can be played from the first card to the dunes at sunset.
+This describes the game as it stands in version 1.60. It has three acts, 82 places, 134 side missions and 97 fights, and it can be played from the first card to the dunes at sunset.
 
 ## The Hyades, 2847
 
@@ -74,7 +74,7 @@ The captain is looking for Frankie: a sister, a brother or an old friend, as you
 | Act 3: Secunda | About 17 to 18 | 8 | 13 |
 | Act 3: Chicago | About 18 to 20 | 11 | 12 |
 
-Levels come from experience. Each part has a lowest level, so nobody arrives too weak to carry on, and somebody who only follows the main story ends a few short of 20. On top of these there are two stories that run through every world: Mr. Oyelaran and the *Patience*, and Fitch Merriweather’s terrible ballad.
+Levels come from experience. Each part has a lowest level, so nobody arrives too weak to carry on, and somebody who only follows the main story ends at about 16. On top of these there are two stories that run through every world: Mr. Oyelaran and the *Patience*, and Fitch Merriweather’s terrible ballad.
 
 ## Act 1: the Spare Berth
 
@@ -252,7 +252,7 @@ The company’s plate says that it’s never left a ship stranded. Thirty-five y
 | A Man with Two Watches | The *Perpetua* | He asks for nine days’ silence about the lanes |
 | Somebody Asking the Time | Ombra | The wood repeats her voice, and Tomas works out what it means |
 | Seven Hundred Evenings | Tern | Cass’s log, and Oyelaran’s first confession |
-| One Key | Brendan’s Rest | One key left: the *Patience*, a hospital ship with 612 aboard, or give the lane tables away |
+| One Key | Brendan’s Rest | One key left. It can open a lane once: for the *Patience*, or for a hospital ship with 594 aboard. Or he can give the lane tables away |
 | Due In at Three | Secunda | The reunion, or the watch he hands over |
 | The Last Lever | Chicago | The Taygeta lever, and the ships sent to help |
 

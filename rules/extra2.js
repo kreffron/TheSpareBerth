@@ -73,7 +73,7 @@ O2.side('hide','Everybody Hide',['om-thirteen','su-done'],[
       alone:['"She\'s right. One each."',`neve!: You're good at this. I hate that you're good at this.`,{set:'hd-one'}]})}},
   {f:'hd-b',at:['hollow',14,5,'Where not to put your feet'],run:async $=>{await tell($,`neve!: They don't look for people. They look for where people have been. Look. That's a heel. That's another one. That's somebody with a sweet.
     She's right. It's a road.`);
-    await choose($,'How do you make a wood look as though nobody lives in it?',{back:['"Walk backwards."','',{skill:'survival',dc:15,win:`By the time you've finished, there's a trail that goes from nowhere to a pond.`,lose:`You fall in the pond.`,won:'hd-trail'}],
+    await choose($,'How do you make a wood look as though nobody lives in it?',{back:['"Walk backward."','',{skill:'survival',dc:15,win:`By the time you've finished, there's a trail that goes from nowhere to a pond.`,lose:`You fall in the pond.`,won:'hd-trail'}],
       ledger:['"Ledger. How would *you* search it?"',`ledger!: Methodically. In squares. I would begin with the driest ground, because I would be thinking about my shoes.
       neve!: So we'll live in the wet bit.`,{set:'hd-trail',like:['ledger',2]}]})}},
   {f:'hd-c',at:['thirteen',24,9,'A smell of supper'],run:async $=>{await tell($,`neve!: It's the soup.

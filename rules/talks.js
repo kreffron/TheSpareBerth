@@ -323,13 +323,13 @@ moru:[
      moru: Good. Now there are two of us carrying it. You are taking the light end. I am bigger.`,{like:['moru',3],lean:'h1'}],none:['"I sleep fine."',`moru: Mm.
      moru: You are walking up and down outside my door at three in the morning, sleeping fine.`,{lean:'w1',like:['moru',1]}]})}},
  {f:'vw-m2',when:$=>f($,'br-done'),n:'taking the door off',run:async $=>{await tell($,`moru: Sixty years I am opening it, and shutting it. And then you are standing there, and those men are coming up the hill, and I am thinking, if there is no door, then what is there to hold?
-   moru: It came off so easily. Four pins. I am feeling a bit foolish.`);
+   moru: It is coming off so easily. Four pins. I am feeling a bit foolish.`);
   await choose($,'She\'s kept one of the pins. She\'s stirring her tea with it.',{cold:['"It\'ll get cold, in the winter."',`moru: Yes! They have written to me. They are all complaining. They have hung up a *blanket*.
      moru: You see? You are taking away a door, and people are making something softer.`,{like:['moru',2],lean:'p1'}],miss:['"Do you miss it?"',`moru: I am waking up at the same time. I am putting out my hand for the latch.
      There's only you there. She pats you instead.`,{like:['moru',2],lean:'m1'}]})}},
  {f:'vw-m3',when:$=>f($,'a3-land')||f($,'a3-guns'),n:'the five closed doors on Secunda',run:async $=>{await tell($,`moru: Eleven thousand people, and five doors, and everybody has a reason. I am a judge. They were good reasons.
    moru: And you are walking up to them. One, two, three, four. I was counting. I was thinking, that is the small lost person who came up my steps with wet feet.`);
-  await choose($,'She\'s beaming. It\'s a lot of beam.',{you:['"I learned it from you."',`moru: No, no. You are knowing it already. I am only the one who said it out *loud*.`,{like:['moru',2],lean:'p1'}],feet:['"My feet were wet."',`moru: They were *terrible*.`,{like:['moru',2]}]})}}]};
+  await choose($,'She\'s beaming. It\'s a lot of beam.',{you:['"I learned it from you."',`moru: No, no. You are knowing it already. I am only the one who is saying it out *loud*.`,{like:['moru',2],lean:'p1'}],feet:['"My feet were wet."',`moru: They were *terrible*.`,{like:['moru',2]}]})}}]};
 // ---------- what they know ----------
 // Short ones, about the places and the people out here. Any order; each can be asked again.
 export const KNOW={

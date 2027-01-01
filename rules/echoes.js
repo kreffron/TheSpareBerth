@@ -155,7 +155,7 @@ B.side('send3','The Lieutenant Regrets',$=>f($,'br-land')&&(warm($,'protectorate
 B.side('send4','Something for the Garden',$=>f($,'br-door')&&(warm($,'meliora')||cold($,'meliora')),[{f:'sn-4',at:['orchard',14,3,$=>warm($,'meliora')?'A tall woman, with a flowerpot':'A tall woman, with an invoice'],who:[['solheim',15,3,-1.5]],
  text:$=>f($,'sn-pot')?'Director Solheim has given the monks a tree. It\'s the first thing she\'s ever given away. She\'s written to ask how it is.':'Director Solheim came to charge you for the rain. She stayed for lunch.',run:async $=>{
   if(warm($,'meliora')){await tell($,`solheim: I had to sign for it. I'd never seen the form. There isn't a box for why.
-    It's a cutting, four inches high, with two leaves on it, and it's leaning towards Moru.
+    It's a cutting, four inches high, with two leaves on it, and it's leaning toward Moru.
     solheim: It's off the oldest one. It ought to clean the air for about sixty people. I thought… You've got rather more than that. But I thought it'd be a start.
     moru!: It is a good start. What is it called?
     solheim: It has a number.

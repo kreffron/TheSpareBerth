@@ -205,7 +205,7 @@
  },
  {
   "Name": "lund",
-  "title": "Surveyor Lund",
+  "title": "Surveyor Amsel",
   "look": "lund",
   "role": null
  },
@@ -931,7 +931,7 @@
  },
  {
   "Name": "desmond",
-  "title": "Desmond, and a dog",
+  "title": "Clarence, and a dog",
   "look": "coat8",
   "role": null
  },
@@ -955,7 +955,7 @@
  },
  {
   "Name": "marsh",
-  "title": "Dunstan Marsh, a skipper",
+  "title": "Dunstan Calder, a skipper",
   "look": "n-marsh",
   "role": null
  },
@@ -2095,7 +2095,7 @@
  },
  {
   "Name": "masky",
-  "title": "Private Sunniva, without her mask",
+  "title": "Private Ysolde, without her mask",
   "look": "masked",
   "role": null
  },

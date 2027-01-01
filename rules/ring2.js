@@ -105,7 +105,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
   await tell($,`ledger!: "The sea stopped making it. It was ours, and it was free, and it was so very big. We've known for sixty years. There are four billion of us, and there are pumps, and they're old, and we don't really know how they work.
    ledger!: "If we left the roads open, then everybody'd run. You'd have had a billion people at your doors, and you've barely enough for your own. You kept a law for us. *Whoever's out there, you let them in.* We couldn't ask you to keep that one. It would have killed you.
    ledger!: "So we're shutting ourselves in. It seemed the decent thing.
-   ledger!: "This isn't an order. We haven't got any more of those. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
+   ledger!: "This isn't an order. We don't have any more of those. If you've ever got anything to spare, then we're where we always were. We're on the lake. We'll keep a light on.
    ledger!: "Chicago. Soon."`);
   await choose($,'Ledger folds it, along the old crease. It\'s a small kitchen, and all that you can hear is the tap.',{again:['"Read me the last bit again."',`ledger!: "We're where we always were. We're on the lake. We'll keep a light on."
      He doesn't need to look at it.`],when:['"How old is it?"',`maren: Eleven weeks. It came with the ordinary post. It was underneath a seed catalog.`],quiet:['Don\'t say anything.',`Under the table, somebody\'s hand has found somebody else\'s.`]});
@@ -194,11 +194,11 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      "After you."
      "No, no. After *you*."
      una: Oh, for heaven's sake. *Both!*`,{set:'end-league',like:['tomas',3]}],
-    reform:['"Commander Vane! Put your people on the doors. And tell everybody the truth."',`She gets up on a chair. She has her cap under her arm.
+    reform:['"Commander Vane! Put your people on the doors. And tell everybody the truth."',`He gets up on a chair. He has his cap under his arm.
      vane: The air in here is bad. It'll take us eight minutes to get everybody out, and we've got ten. If you'd like to know how I know that, I'll tell you outside.
-     It's what she's like, and they believe her. There's a line of blue coats down each stair, holding hands, so that nobody goes over the edge. Some of them can't be twenty.
+     It's what he's like, and they believe him. There's a line of blue coats down each stair, holding hands, so that nobody goes over the edge. Some of them can't be twenty.
      They're the last ones out. Cass is the very last.
-     cass!: All clear, ma'am. I looked under the seats.`,{set:'end-reform',like:['cass',4]}],
+     cass!: All clear, sir. I looked under the seats.`,{set:'end-reform',like:['cass',4]}],
     charter:['"Rusk! They\'re your fans! How long, and how much?"',`drayman: Four minutes. Two, if nobody asks me for a receipt!
      juno!: I'm asking!
      She's already got her shoes off. She goes up the lighting ladder in her stockings, at sixty, with a wrench in her teeth and the key round her neck. There's a bang, and a lot of feathers.
@@ -217,7 +217,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
      una: I'm not chairing it. I'm seventy. It can go round. Nasrin can have it first.
      nasrin: I can have *what?*`:a.id==='reform'?`maren: Commander? Could you do that again on Monday? All of it. The chair as well.
      vane: I'd want every world to have a key. And I'd want somebody to come round every week, and see that nobody's sitting on the floor.
-     cass!: There could be tea, ma'am. It could go in the oath.`:a.id==='charter'?`drayman: A cap. An *inspector*. You're a wicked woman, Abara.
+     cass!: There could be tea, sir. It could go in the oath.`:a.id==='charter'?`drayman: A cap. An *inspector*. You're a wicked woman, Abara.
      juno!: You got it going in two minutes. I timed you. You could have done that for Kestrel.
      Rusk's looking at her feet. There's a hole in one of her stockings.
      drayman: Give me the pen.`:`voll: That's it, then. No flag. No charter. That's what we *said!*

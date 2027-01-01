@@ -19,7 +19,7 @@ C.side('stray','A Dog Called Halsted',['ci-loop'],[
    He has two halves now. He looks round at all of you, and he puts one of them down on Moru's boot.
    moru: Thank you. I will carry it.
    teach: He goes down to the Pier with them. Every day. We're not allowed that far.`)}},
- {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for nine days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backwards, pulling.
+ {f:'dg4-3',id:'nowak',at:['pier',6,17,'A boat, upside down, with a cough underneath it'],who:[['nowak',6,18,3]],text:'Mr. Nowak drove the L for forty years. He\'d been under a boat for nine days, with a bad chest. He\'d kept every sandwich.',run:async $=>{await tell($,`Somebody's put a tarpaulin over one end of the boat. The dog goes in underneath it, backward, pulling.
    There's a man in there. He's about eighty. He has a row of sandwiches, along the keel, all wrapped up in newspaper. There are seven of them.
    nowak: Is that the inspector?
    nowak: I've been saving them for him. He goes off somewhere, and he comes back without having had a *thing* to eat. He's skin and bone.
@@ -68,7 +68,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
    await choose($,'There are six hundred and twelve on the line. He\'s counted them.',{true:['"What happens when they all turn up at the dock?"',`eddie: I don't sleep. That's what happens. He sleeps, and I don't.
      eddie: I figured I'd be there. I figured I'd stand at the end of the dock with my hat off, and they could each hit me once.`,{lean:'h1',like:['cass',2]}],
     kind:['"It\'s a kind thing to have done. It\'s a terrible thing as well."',`eddie: Yeah. My wife said that. She said it was both my sides coming out at once.
-     moru: You gave him a night's sleep. That is not nothing. But it is morning soon.`,{lean:'m1',like:['moru',3]}],
+     moru: You are giving him a night's sleep. That is not nothing. But it is morning soon.`,{lean:'m1',like:['moru',3]}],
     frank:['"I sold one of those once, more or less. I told somebody that there was a berth."',`eddie: What happened? When they found out?
      "Walked," you say. "Came aboard, in the end. Still hasn't unpacked."
      eddie: …Huh. But came aboard.`,{if:f($,'fr-aboard'),lean:'h2',like:['juno',4]}]})}},
@@ -89,7 +89,7 @@ C.side('pass','Berth 4,117',['ci-tower'],[
      marisol: There's one bed.
      marisol: I've got a mother, and two kids, and my mother's got a bird.
      She tears it, once, across the ship.
-     marisol: Okay. Okay. Now I haven't got to think about it.`,{lean:'d1',set:'ps-torn',like:['juno',3]}]});$.pay(80);$.find()}}]);
+     marisol: Okay. Okay. Now I don't have to think about it.`,{lean:'d1',set:'ps-torn',like:['juno',3]}]});$.pay(80);$.find()}}]);
 // ---------- how it ends ----------
 C.side('film','How It Ends',['ci-winnie'],[
  {f:'lr-1',id:'morrie',at:['union',26,18,'Morrie Blum, and a machine that ticks'],who:[['morrie',27,18,-1.4]],text:'It\'s the only film in Chicago. It\'s called "The Lady from Duluth". Nobody knows how it ends. The last reel\'s been gone for sixty years.',run:async $=>{await tell($,`There's a white screen, on legs, and a machine with two wheels on it. There are three hundred people sitting on the floor.
@@ -253,7 +253,7 @@ T('river','offd',11,8,.6,'A Continuance guard, on her break',['ci-need','!ci-las
    offd: It was funnier when I said it.`,`offd: She's never raised her voice to me. Miss Whitcombe. She knows all our names. She knows my kid's *shoe size*. You keep thinking that somebody who knows that can't be… You keep on thinking it.`])));
 T('nave','nun4',12,4,.8,'A young nun, with a large ladle',['ci-winnie'],$=>{if(f($,'pot-jar')&&!f($,'yn-pot')){$.set('yn-pot');$.like('moru',2);$.rest(true);return tell($,`nun4: It's onion. It's onion again. It's onion that's been *introduced* to an onion.
    Moru undoes her coat. She takes out the jar. It's still warm. She's had it next to her skin for eleven days.
-   moru!: It is from a lady. It has been on the fire for sixty-one years. She says you are to top it up.
+   moru!: It is from a lady. It has been on the fire for sixty-one years. She is saying you are to top it up.
    She tips it in. It goes in slowly, and it's the color of a violin.
    Then somebody lifts their head, on the nearest cot. And then the next one does.
    nun4: What *is* that?`)}return tell($,$.next('ynu4',f($,'yn-pot')?[`nun4: I had a man ask for *seconds*. I didn't know what to say. I'd never had to say it.`,`nun4: I sit up with it. We've got a rota. The Cardinal's on Thursdays. He sings to it.`]:[`nun4: I'm on soup. I've been on soup since I took my vows. There wasn't anything about it in the vows.`,`nun4: There are eleven hundred of them, and I know what they all take in their coffee. We haven't *got* coffee. I ask anyway. I like to know.`]))});

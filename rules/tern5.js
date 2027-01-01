@@ -101,7 +101,7 @@ after('tn-lemon',{f:'tn-hold',goal:'The Constancy has docked at Post Eleven, and
      You tell her. It's eleven people, and a lot of rope, and a berth that you keep empty.
      honor: Empty? Whatever for?
      you: It's for whoever needs it.
-     honor: No. I can't get that to add up. I shall have to come back to it.`,{set:'wh-one'}],
+     honor: No. I can't get that to add up. I'll have to come back to it.`,{set:'wh-one'}],
     why:['"What\'s it for?"',`honor: I'm making a list. I've been making it for thirty-five years. It's terribly dull, and somebody's got to.
      you: What's it a list of?
      honor: Chairs, mostly.`],

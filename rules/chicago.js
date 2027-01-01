@@ -140,7 +140,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
        card: I don't hold with what they're doing. I've told Miss Whitcombe so, to her face, and I'll tell her again on Sunday. But he was cold.`,{set:'na-both',like:['moru',3]}],
       light:['Do the bulb for him.',`It's only a bulb. It takes a moment to warm up. And then there's a whole ceiling up there, blue and gold, that nobody's seen for a year.
        Nine hundred people say "Oh."`,{set:'na-light',like:['caldis',2]}]})}},
-  {f:'ne-river',id:'lockk',at:['river',14,6,'A lock-keeper\'s wheel, stuck'],who:[['kidc',15,8,-1]],run:async $=>{await tell($,`The river runs backwards. A sign says that they did it on purpose.
+  {f:'ne-river',id:'lockk',at:['river',14,6,'A lock-keeper\'s wheel, stuck'],who:[['kidc',15,8,-1]],run:async $=>{await tell($,`The river runs backward. A sign says that they did it on purpose.
      kidc: It used to go *that* way. They turned it round so they wouldn't have to drink their own poop.
      juno: Good. That's sense, that is.
      kidc: It's supposed to be warm. It's supposed to stir up the lake, so stuff grows, so there's air. But the wheel's stuck. It's been stuck since my grandpa.`);
@@ -167,7 +167,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   await tell($,`A hundred and ten floors up, the air's perfect. You'd forgotten. There are lemons, in a bowl.
    You can see the whole city, and it's dark, and there are thirty-one million people in it.
    foss: Captain! What a small galaxy! I'm in tickets, now.
-   whit: Do sit down. I'm Honor. I'm not going to pretend that I'm nice. It wastes such a lot of time.`,f($,'wh-one')?`whit: We've spoken, you know. I rang a ship. You have a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I rang a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
+   whit: Do sit down. I'm Honor. I'm not going to pretend that I'm nice. It wastes so much time.`,f($,'wh-one')?`whit: We've spoken, you know. I called a ship. You have a berth that you keep empty. I never did get it to add up.`:f($,'wh-rang')&&`whit: We've spoken, you know. I called a ship, and it was you. I never forget how a person breathes.`,`   whit: I've got nine ships, under the lake. They'll take a thousand each. I've got doctors in there, and engineers, and a string quartet. I need a road, and you've brought me one.
    whit: The seats are from Meliora. A Miss Hart sent them on ahead, before the lanes went. She's marvelous.`);
   await tell($,`tomas: And what do they run on? Your ships?
    whit: The Lungs. The other two. I'll need them both.
@@ -251,8 +251,8 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
    whit: Captain. She isn't running, is she?`)}},
 {f:'ci-last',id:'huron',at:['lungs',16,8,'Between the engines and everybody else'],who:[['augie',14,9,1.2],['whit',27,8,-1.5]],goal:'Hold the Lungs.',run:async $=>{
   await tell($,`She's come herself, with a lamp, and a long blue coat, buttoned right up to the neck. She has a hundred men, and a machine that was built for lifting ships. It's got Erie's heart in it. You know the sound by now.
-   ${f($,'ni-gone')?`whit: Two of them got away. That's two thousand. I shan't pretend that I'm not glad.
-   whit: Michigan next, please.`:f($,'ni-stuck')?`whit: Somebody's had the screws out of my ships. I've sent for some more. Michigan next, please.`:f($,'ni-told')?`whit: I have nine empty ships, and I find that I've come anyway. One gets into the way of a thing. Michigan next, please.`:`whit: Four hours. I did say. Michigan next, please.`}
+   ${f($,'ni-gone')?`whit: Two of them got away. That's two thousand. I won't pretend that I'm not glad.
+   whit: Michigan next, please.`:f($,'ni-stuck')?`whit: Somebody's had the screws out of my ships. I've sent for some more. Michigan next, please.`:f($,'ni-told')?`whit: I have nine empty ships, and I find that I've come anyway. One gets into the habit. Michigan next, please.`:`whit: Four hours. I did say. Michigan next, please.`}
      you: No.
    moru: No, thank you.
    You hadn't told anybody to line up. They've done it anyway, on either side of you. Juno's cracking her knuckles. Tomas has given Augie his good wrench, and kept the bad one.
@@ -318,7 +318,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
       ask:['"Will you check our sums? Every year?"',`She stops, with one foot on the stairs.
        whit: You'd want me to?
        "You're the only one who'll be hoping that it's wrong."
-       whit: I should need a slide rule.`,{set:'wh-check',lean:'h1',like:['caldis',3]}]})}
+       whit: I'd need a slide rule.`,{set:'wh-check',lean:'h1',like:['caldis',3]}]})}
   else{await tell($,`Honor Whitcombe sits down, on a step. She has her list. She can't seem to find where it goes.
      whit: Thirty-five years. I could have asked somebody.`);
   await choose($,'She isn\'t crying. She\'s just crossing things out.',{firm:['"Get up. There are thirty-one million people upstairs, and you\'re good at lists."',`She looks at you as if you'd slapped her.
@@ -401,10 +401,10 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
     home:['"What do we do tomorrow?"',`caldis!: I'd rather thought breakfast.
      tomas!: I've got a class at nine.
      cass!: There's a light wants keeping, sir. Lupe's going to show me the crank.
-     moru!: There is a door, at the station. It is always open. There is a draft. I thought somebody could sit in it.`,{like:['cass',2]}],
+     moru!: There is a door, at the station. It is always open. There is a draft. I am thinking somebody could sit in it.`,{like:['cass',2]}],
     quiet:['Don\'t say anything.',`Somebody leans on somebody. The fire goes *pop*.
      Along the beach, there's a small bell. It's only the wind.`,{like:['moru',2]}]});
-  if(f($,'fr-aboard'))await tell($,`Frankie's got hold of your arm. She has a needle. That coat's had a hole in the elbow since the Lungs.
+  if(f($,'fr-aboard'))await tell($,`Frankie's got hold of your arm, and a needle. That coat's had a hole in the elbow since the Lungs.
    frankie: Hold still. I'm still cross with you.
    You hold still.`);
   for(const id of['juno','caldis'])if(f($,'love-'+id)){$.ui.mood?.('artemis');await LOVE[id]($);break}

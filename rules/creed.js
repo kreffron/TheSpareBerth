@@ -94,7 +94,7 @@ const RIFT={
    own:['Sit down in the doorway with her.',`There isn't really room. She breathes out.
      After a while she takes your hand, and puts it on the bell, and it's cold, and it goes on being cold for a long time, and then it isn't.
      moru: There. Now you are knowing her as well. It is harder, after that. To be only fair.`,'m'],
-   talk:['"If I let everyone in, there\'ll come a night when there\'s no air for any of them."',`moru: Yes. That is what he said. It is not a stupid thing to say.
+   talk:['"If I let everyone in, there\'ll come a night when there\'s no air for any of them."',`moru: Yes. That is what he is saying. It is not a stupid thing to say.
      moru: So. You are counting the air, and I am counting the people. We will shout at each other. It is how a door is working. It has two sides.`,`moru: Yes. There will be a night. It is always the next night.
      She gets up. She doesn't look round.`],
    stand:['"I can\'t open the door for everybody, Moru."',`moru: No. You are only opening it for the one who is there.

@@ -80,7 +80,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    winnie: What happened in Detroit?`);
   await tell($,`She folds the cardigan. She takes it out, and she folds it again.
    whit: They told people. That's what happened.
-   whit: He was a good man, their mayor. He was rather like yours. He read it out on the radio, with the real numbers in, and he said, "We'll face it together." And there was a shelter. And it had one door, and it opened inwards.
+   whit: He was a good man, their mayor. He was a good deal like yours. He read it out on the radio, with the real numbers in, and he said, "We'll face it together." And there was a shelter. And it had one door, and it opened inward.
    whit: I'd got the list. I knew how many it would hold. So they put me at the top of the stairs, to count.`);
   await tell($,`whit: It took about an hour. It was six thousand people. There was plenty of air, Captain. There was air for *weeks*. It wasn't that. It was knowing.
    Captain Gage is in the doorway. She's heard all of it.
@@ -103,9 +103,9 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
     door:['"It wasn\'t the telling. It was the door."','',{skill:'insight',dc:24,lever:['mo-door'],win:`moru!: I am having a door. I am holding it shut, once. I am thinking for two hundred years that it is the *people* who are the trouble.
        moru!: Then I am taking it off.
        whit: …Off?
-       moru!: It is only a hinge.`,lose:`whit: Yes. It opened inwards. I've had every door in this building changed. You can't change every door in Chicago.`,won:'wh-a1'}],
+       moru!: It is only a hinge.`,lose:`whit: Yes. It opened inward. I've had every door in this building changed. You can't change every door in Chicago.`,won:'wh-a1'}],
     law:['"\'Whoever\'s out there, you let them in.\' Somebody said that here first."','',{skill:'lore',dc:24,lever:['wn-law'],win:`winnie: That was my great-great-somebody. She was only a typist.
-       winnie: Do you know what the door was like, Honor? On the boathouse? It opened inwards. So she stood in it.
+       winnie: Do you know what the door was like, Honor? On the boathouse? It opened inward. So she stood in it.
        whit: You never told me that, either.`,lose:`whit: I know how it goes. I used to have it over my desk. I took it down in the March.`,won:'wh-a1'}]});
   // Two: the sum
   await choose($,'Second: the sum. She gives you the slide rule. "Go on," she says. "Find me the mistake."',{weld:['"You\'ve counted thirty-one million passengers. How many of them can weld?"','',{skill:'science',dc:22,lever:['ra-list'],win:`ledger!: Four hundred, on one train. I have their names. One of them has built three submarines.
@@ -140,7 +140,7 @@ after(C,'ci-day',{f:'ci-early',id:'benny',at:['loop',12,8,'A post, with a word o
    tomas!: Yes. But what if she does? What if all three of them were going, and at the right speed?
    whit: Then I'd have been wrong since I was twenty-six. I'll be four hours, loading. If that engine's running when I get there, I'll stop. It won't be.`,
    won()===3?`She gets as far as the door with her case, and she puts it down.
-     whit: Captain Gage. Send half of them home, would you? I shan't need so many.
+     whit: Captain Gage. Send half of them home, would you? I won't need so many.
      whit: I'd like very much to be wrong. I'd rather that nobody knew I'd said so.`:won()===2?`She's still looking at the slide rule. She's looking at it as though somebody had moved the numbers.`:won()===1?`whit: You've given me one thing to think about. I'll do it on the way.`:`whit: You were patient with me. I'm sorry. I did hope.`);
   if(won()===3)$.set('wh-half');
   await tell($,`winnie: I'd have asked, Honor. If I'd known how you ask a thing like that.

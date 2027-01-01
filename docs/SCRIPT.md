@@ -1,6 +1,6 @@
 # The Spare Berth: the script
 
-Every scene that turned up in six test games of version 1.59, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
+Every scene that turned up in six test games of version 1.60, in the order they first came up. Lines you’ve already read aren’t repeated. `>` marks the answer that was picked. It’s made by a tool, so it always matches the game. Spoilers for everything.
 
 
 ## Kestrel and Inari
@@ -1107,7 +1107,7 @@ _Crane’s sitting on the bottom step with his helmet in his lap. Sefa comes alo
 
 **CRANE** That’s Dov’s. That’s one of the ones he’s not been paid for.
 
-_He gives it back. Nobody can remember, afterwards, which way he went._
+_He gives it back. Nobody can remember, afterward, which way he went._
 
 **WEN** They won’t try that twice. We’ve all seen each other now.
 
@@ -2451,13 +2451,13 @@ _Three knocks from inside, weak and out of rhythm. A living person’s knock._
 
 **JORY** Hello? Is that… Mind the edge, it’s sharp. Sorry. Hello.
 
-**JORY** This is Lund. She’s Dray survey. I found her walking. We’ve been sharing the one tank. Breathe, count ten, swap.
+**JORY** This is Amsel. She’s Dray survey. I found her walking. We’ve been sharing the one tank. Breathe, count ten, swap.
 
 **LUND** He keeps cheating. He keeps counting nine for himself.
 
 _The needle is on the pin. There is air to walk one person back at a run._
 
-**You choose.** They are both looking at you, and both trying not to. [Slow them both down. Half breaths, no talking, carry them. | Take mine. I can hold my breath. | Jory first. His mother is waiting. | Lund first. Jory would say so.]
+**You choose.** They are both looking at you, and both trying not to. [Slow them both down. Half breaths, no talking, carry them. | Take mine. I can hold my breath. | Jory first. His mother is waiting. | Amsel first. Jory would say so.]
 
 > Take mine. I can hold my breath.
 
@@ -5601,7 +5601,7 @@ _You know the young man next to her, in the evening clothes. He held the bootmak
 
 _He has something in his breast pocket, folded up in a clean handkerchief. He gives it to Yusuf. It’s a pair of spectacles._
 
-**LISLE** I didn’t find out until afterwards. It was very well done. Carry on, please, Corporal.
+**LISLE** I didn’t find out until afterward. It was very well done. Carry on, please, Corporal.
 
 _One long, seven short._
 
@@ -6173,7 +6173,7 @@ _Tomas and Ilya are standing a little way off. Tomas has got a flat brown paper 
 
 _She’s sitting on your ramp with her boots off. You’ve seen the boots before. They were on the other side of a window._
 
-**MASKY** I’m Sunniva. I was the third one along. You hit me with a wrench.
+**MASKY** I’m Ysolde. I was the third one along. You hit me with a wrench.
 
 **MASKY** They’ve counted heads, and I’m down as lost. I’d like to stay lost. I heard that you’d got a spare berth.
 
@@ -8381,9 +8381,9 @@ _There’s a crunch. After that, it’s only a wood._
 
 _She’s right. It’s a road._
 
-**You choose.** How do you make a wood look as though nobody lives in it? [“Walk backwards.” | “Ledger. How would *you* search it?”]
+**You choose.** How do you make a wood look as though nobody lives in it? [“Walk backward.” | “Ledger. How would *you* search it?”]
 
-> “Walk backwards.”
+> “Walk backward.”
 
 _You fall in the pond._
 
@@ -11357,7 +11357,7 @@ _The set clicks. It isn’t her._
 
 _It’s so long before there’s an answer that Cass taps the dial._
 
-**OYEL** I used to do it. I did it every night for twenty-six years. Then I found I couldn’t, and I stopped. I hadn’t known that anybody had taken it up.
+**OYEL** I used to do it. I did it every night for thirty-three years. Then I found I couldn’t, and I stopped. I hadn’t known that anybody had taken it up.
 
 **You choose.** Cass has put his hand over the microphone. He’s looking at you. [“Who is she, Mr. Oyelaran?” | “So you did leave a ship stranded.” | Nod to Cass. “Tell him how she is.”]
 
@@ -13587,7 +13587,7 @@ _You get quite a lot of it wrong. She puts you right._
 
 _You’re just getting to the bit with the duke, when you find you’ve been telling it to the chicken._
 
-**JUNO** I think about Sunniva, on that dock, with her boots half off. She’d *got* out. You told her so. I’m glad that it was you that did it.
+**JUNO** I think about Ysolde, on that dock, with her boots half off. She’d *got* out. You told her so. I’m glad that it was you that did it.
 
 **MORU** Dr. Vance is still in the basement. She has a chair there now, and a rug. She has had the *kettle* put in.
 
@@ -13651,7 +13651,7 @@ _One of them’s got a flame on, about an inch from the washing._
 
 **ITA** *Spare Berth*, this is Brendan’s Rest. You’re after leaving a bucket.
 
-**ITA** You’ll have noticed it’s got dark. There are nine lanes gone since this morning. They’ve read your letter on every world that’s got a radio, and nobody’s rioted. They’re all ringing one another up.
+**ITA** You’ll have noticed it’s got dark. There’s another lane gone since this morning. They’ve read your letter on every world that’s got a radio, and nobody’s rioted. They’re all ringing one another up.
 
 **ITA** But there’s a fleet, at Secunda. She’s called it in. And herself sitting in the middle of it with the door shut. I’d say she’s frightened out of her wits.
 
@@ -13773,7 +13773,7 @@ _There’s a click. Then breathing._
 
 ### A man in a small boat
 
-_Sunniva stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front._
+_Ysolde stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front._
 
 **You choose.** He says it the way other people say good morning. [“Yes.” | “No. We’re looking for somebody.” | “Are you?”]
 
@@ -14529,9 +14529,9 @@ _You’ve got sixty-three changes, and there are sixty-four._
 
 _He’s been here for three days. He won’t come in. Moru has brought him three dinners, and he’s eaten the last one._
 
-**MORU** He says he is not ill. I am telling him it is not a rule.
+**MORU** He is saying he is not ill. I am telling him it is not a rule.
 
-**OYEL** There was a fault in the Taygeta gate. It was running back down the lane towards Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I’d got the night desk. It was one lever.
+**OYEL** There was a fault in the Taygeta gate. It was running back down the lane toward Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I’d got the night desk. It was one lever.
 
 **OYEL** I looked at the book, to be sure that the lane was clear. It wasn’t. I had nine seconds.
 
@@ -14631,7 +14631,7 @@ _Neve’s stopped in the doorway._
 
 **K30** You got out. We thought you’d… They said you’d been retired.
 
-_Nobody touches anybody. And you notice that the cups on the table have all started to slide towards the middle._
+_Nobody touches anybody. And you notice that the cups on the table have all started to slide toward the middle._
 
 **K11** Stop it.
 
@@ -14943,7 +14943,7 @@ _You ask where he got it. “My aunt,” he says. “She went away. She’d a lo
 
 ### A trunk of things that nobody collected
 
-_There’s a watch in there. “TO DAD. FROM DANNY MARSH, AGED 8.” Somebody’s been winding it._
+_There’s a watch in there. “TO DAD. FROM DANNY FENN, AGED 8.” Somebody’s been winding it._
 
 _It takes Ledger about a minute. He’s a plumber, on Halfway, with a boy of his own who’s called after his grandad._
 
@@ -16147,7 +16147,7 @@ _There’s half of a hat shop on this side of it. There’s a bowler hat going r
 
 **UNA** They will if they breathe in.
 
-_There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking towards them, with prams._
+_There are five fleets at the bottom of the street, with their guns out. And there are eleven thousand people walking toward them, with prams._
 
 _One of them will have to open a door. You’d give a good deal to see whose goes first._
 
@@ -16169,7 +16169,7 @@ _There’s a little round window, and there’s a face in it. It’s got a white
 
 **HALB** You took your time, Captain.
 
-_The Perpetua’s in dock. She came straight here. There are four hundred people behind Captain Halloran, and they’re in evening dress. They’re all pulling on the same rope._
+_They’ve come off the Perpetua, on anything that was going this way. There are four hundred people behind Captain Halloran, and they’re in evening dress. They’re all pulling on the same rope._
 
 **HALB** You did me a good turn. I’ve been looking for somewhere to put it. Heave!
 
@@ -16425,7 +16425,7 @@ _Everybody’s come in, and there aren’t enough chairs. Una’s on the coal sc
 
 **LEDGER** “So we’re shutting ourselves in. It seemed the decent thing.
 
-**LEDGER** “This isn’t an order. We haven’t got any more of those. If you’ve ever got anything to spare, then we’re where we always were. We’re on the lake. We’ll keep a light on.
+**LEDGER** “This isn’t an order. We don’t have any more of those. If you’ve ever got anything to spare, then we’re where we always were. We’re on the lake. We’ll keep a light on.
 
 **LEDGER** “Chicago. Soon.”
 
@@ -16599,7 +16599,7 @@ _They go up the Company’s ramp, and they go up Landfall’s. There’s a boy w
 
 **DRAYMAN** Do you know how long it is since anybody asked me for a plate?
 
-_It takes four hours. Afterwards, it turns out that they’d all got on._
+_It takes four hours. Afterward, it turns out that they’d all got on._
 
 _There were five ramps, and only four of them came down. The fifth is Meliora’s. You go and knock on it._
 
@@ -16619,7 +16619,7 @@ _You find out later that it was Vane’s sergeant who’d moved first. “I’d 
 
 ### Somebody who isn’t in any of the queues
 
-_A man with a kitbag is reading the name on the side of your ship._
+_Somebody with a kitbag is reading the name on the side of your ship._
 
 **FRANKIE** The *Spare Berth*. You’ve got a nerve.
 
@@ -16981,7 +16981,7 @@ _It’s Overseer Rusk. She’s bought the last twelve sandwiches on Secunda, and
 
 **DRAYMAN** There wasn’t anybody else in it. Head office shut its doors, and there were nine worlds of us with no wages, and I’d got the only key to the safe. So I’m the Company. I’d have sooner had a cold.
 
-**DRAYMAN** I’ll tell you what I’ve found out. Somebody’s got to pay for the air. Governments don’t, any more. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It’d work by Monday.
+**DRAYMAN** I’ll tell you what I’ve found out. Somebody’s got to pay for the air. Governments don’t, anymore. *We* could. Put it all under one charter, Dray and Meliora and the liner people, one price, one schedule. It’d work by Monday.
 
 **YOU** What’s the price?
 
@@ -17759,7 +17759,7 @@ _They aren’t doing anything. They’ve just got their heads on one side._
 
 **MC** …Cold.
 
-**You choose.** The kids are behind you. There’s a full tank on Tomas’s back. Every one of those faces is turned towards it. [Take the tank off. Put it down in the road. Open it. | Take your own mask off. Go and sit down with them. | “Everybody hold your breath. Now walk.” | “Juno. The one in the hat.”]
+**You choose.** The kids are behind you. There’s a full tank on Tomas’s back. Every one of those faces is turned toward it. [Take the tank off. Put it down in the road. Open it. | Take your own mask off. Go and sit down with them. | “Everybody hold your breath. Now walk.” | “Juno. The one in the hat.”]
 
 > Take your own mask off. Go and sit down with them.
 
@@ -18079,7 +18079,7 @@ _It’s a school exercise book. Every page has got one word at the top._
 
 **TOMAS** It’s for words that we haven’t got. I’ve been collecting them for forty years. There’s one here for the sound of a house when everyone in it’s asleep. There’s one for being homesick for a place that you didn’t like.
 
-**TOMAS** There’s a blank one. I’ve had it since Halfway. It’s for whatever it is that we are. The five of us. “Crew” isn’t it. I looked it up.
+**TOMAS** There’s a blank one. I’ve had it since Halfway. It’s for whatever it is that we are. All of us, aboard. “Crew” isn’t it. I looked it up.
 
 **You choose.** He’s holding out the pen. [Write something. | “Leave it blank. We’re not finished.” | “Is there one for the last bowl of soup, when nobody’ll take it?”]
 
@@ -18581,7 +18581,7 @@ _It goes clack-clack. It goes between the buildings, so close that you can see i
 
 ### A lock-keeper’s wheel, stuck
 
-_The river runs backwards. A sign says that they did it on purpose._
+_The river runs backward. A sign says that they did it on purpose._
 
 **KIDC** It used to go *that* way. They turned it round so they wouldn’t have to drink their own poop.
 
@@ -18667,9 +18667,9 @@ _You can see the whole city, and it’s dark, and there are thirty-one million p
 
 **FOSS** Captain! What a small galaxy! I’m in tickets, now.
 
-**WHIT** Do sit down. I’m Honor. I’m not going to pretend that I’m nice. It wastes such a lot of time.
+**WHIT** Do sit down. I’m Honor. I’m not going to pretend that I’m nice. It wastes so much time.
 
-**WHIT** We’ve spoken, you know. I rang a ship, and it was you. I never forget how a person breathes.
+**WHIT** We’ve spoken, you know. I called a ship, and it was you. I never forget how a person breathes.
 
 **WHIT** I’ve got nine ships, under the lake. They’ll take a thousand each. I’ve got doctors in there, and engineers, and a string quartet. I need a road, and you’ve brought me one.
 
@@ -19173,7 +19173,7 @@ _Out on the lake, through the round window, there’s a string of small lights. 
 
 _She’s come herself, with a lamp, and a long blue coat, buttoned right up to the neck. She has a hundred men, and a machine that was built for lifting ships. It’s got Erie’s heart in it. You know the sound by now._
 
-**WHIT** I have nine empty ships, and I find that I’ve come anyway. One gets into the way of a thing. Michigan next, please.
+**WHIT** I have nine empty ships, and I find that I’ve come anyway. One gets into the habit. Michigan next, please.
 
 _You hadn’t told anybody to line up. They’ve done it anyway, on either side of you. Juno’s cracking her knuckles. Tomas has given Augie his good wrench, and kept the bad one._
 
@@ -19319,7 +19319,7 @@ _He has the pencil out, and no book. You’ve never seen the one without the oth
 
 _She’s got one hand on it. There’s a line of people going in, and a line of people going out. Every one of them says “Thanks.” She says “You are welcome” to every single one._
 
-**MORU** I have been here since breakfast. I only stopped for a minute.
+**MORU** I am here since breakfast. I am only stopping for a minute.
 
 **You choose.** A small boy goes in. He comes out again. He goes in. “Thanks,” he says. “Thanks. Thanks.” [“Do you want a break?” | Take the other door.]
 
@@ -19515,7 +19515,7 @@ _It’s out of the drawer in the chart table, the one that sticks._
 
 **CASS** There’s a light wants keeping, sir. Lupe’s going to show me the crank.
 
-**MORU** There is a door, at the station. It is always open. There is a draft. I thought somebody could sit in it.
+**MORU** There is a door, at the station. It is always open. There is a draft. I am thinking somebody could sit in it.
 
 ### Juno
 
@@ -19987,7 +19987,7 @@ _She gives you a spear._
 
 ### A boat, upside down, with a cough underneath it
 
-_Somebody’s put a tarpaulin over one end of the boat. The dog goes in underneath it, backwards, pulling._
+_Somebody’s put a tarpaulin over one end of the boat. The dog goes in underneath it, backward, pulling._
 
 _There’s a man in there. He’s about eighty. He has a row of sandwiches, along the keel, all wrapped up in newspaper. There are seven of them._
 
@@ -20239,7 +20239,7 @@ _It takes Morrie a while to get the lamp turned off. He has something in his eye
 
 _Moru undoes her coat. She takes out the jar. It’s still warm. She’s had it next to her skin for eleven days._
 
-**MORU** It is from a lady. It has been on the fire for sixty-one years. She says you are to top it up.
+**MORU** It is from a lady. It has been on the fire for sixty-one years. She is saying you are to top it up.
 
 _She tips it in. It goes in slowly, and it’s the color of a violin._
 
@@ -20401,7 +20401,7 @@ _One whole wall is brass levers, in rows, and nearly all of them are down._
 
 _Sleeve garters, and a name badge: TIBBETS, and under it, LANE OFFICE (ACTING)._
 
-**TIB** One a day. “To be closed in sequence, for the safety of the colonies.” I haven’t missed a morning in nine years.
+**TIB** One a day, since the spring. Before that it was one a month. “To be closed in sequence, for the safety of the colonies.” I haven’t missed a morning in nine years.
 
 **CASS** Who gave you the order, sir?
 
@@ -20415,7 +20415,7 @@ _There’s one left, and it says SECUNDA, and TOMORROW._
 
 **TIB** And then I’m done. I get a clock.
 
-**You choose.** He’s wrapping up his crusts. He’s tidy. He’s closed thirty roads, and he’s never once been told what was at the end of them. [Tell him. One lever at a time. Say who lives there. | Cass stands up straight. “Mr. Tibbets. You’re relieved.” | Sit down on the step. “What’s in the sandwich?” | Take the sandwich out of his hand. “Which one opens them?”]
+**You choose.** He’s wrapping up his crusts. He’s tidy. He’s closed forty roads, and he’s never once been told what was at the end of them. [Tell him. One lever at a time. Say who lives there. | Cass stands up straight. “Mr. Tibbets. You’re relieved.” | Sit down on the step. “What’s in the sandwich?” | Take the sandwich out of his hand. “Which one opens them?”]
 
 > Sit down on the step. “What’s in the sandwich?”
 
@@ -20519,7 +20519,7 @@ _She folds the cardigan. She takes it out, and she folds it again._
 
 **WHIT** They told people. That’s what happened.
 
-**WHIT** He was a good man, their mayor. He was rather like yours. He read it out on the radio, with the real numbers in, and he said, “We’ll face it together.” And there was a shelter. And it had one door, and it opened inwards.
+**WHIT** He was a good man, their mayor. He was a good deal like yours. He read it out on the radio, with the real numbers in, and he said, “We’ll face it together.” And there was a shelter. And it had one door, and it opened inward.
 
 **WHIT** I’d got the list. I knew how many it would hold. So they put me at the top of the stairs, to count.
 
@@ -20545,7 +20545,7 @@ _She shuts the case. She looks you right in the eye._
 
 > “It wasn’t the telling. It was the door.”
 
-**WHIT** Yes. It opened inwards. I’ve had every door in this building changed. You can’t change every door in Chicago.
+**WHIT** Yes. It opened inward. I’ve had every door in this building changed. You can’t change every door in Chicago.
 
 **You choose.** Second: the sum. She gives you the slide rule. “Go on,” she says. “Find me the mistake.” [“You’ve counted thirty-one million passengers. How many of them can weld?” | “You’ve only counted the engines.” | “What have you got down for your own ships?”]
 
@@ -20841,7 +20841,7 @@ _She’s got her shoes off. She’s standing in the lake, up to her ankles. She 
 
 **JUNO** Hey, Dad.
 
-_Frankie’s got hold of your arm. She has a needle. That coat’s had a hole in the elbow since the Lungs._
+_Frankie’s got hold of your arm, and a needle. That coat’s had a hole in the elbow since the Lungs._
 
 **FRANKIE** Hold still. I’m still cross with you.
 

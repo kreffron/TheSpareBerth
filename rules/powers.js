@@ -90,7 +90,7 @@ T.side('oyel3','Seven Hundred Evenings',['tn-log'],[{f:'oy-3',at:['post',7,4,'Ca
    oyel: Post Eleven, this is Traffic. I have a question for the officer of the watch. It's rather particular. Is it you who tells her the time?
    cass!: Yes, sir. Is that all right?
    It's so long before there's an answer that Cass taps the dial.
-   oyel: I used to do it. I did it every night for twenty-six years. Then I found I couldn't, and I stopped. I hadn't known that anybody had taken it up.`);
+   oyel: I used to do it. I did it every night for thirty-three years. Then I found I couldn't, and I stopped. I hadn't known that anybody had taken it up.`);
   await choose($,'Cass has put his hand over the microphone. He\'s looking at you.',{
    who:['"Who is she, Mr. Oyelaran?"',`oyel: First Officer Folake Oyelaran. She's twenty-nine.
      oyel: She was my older sister.`,{set:'oy-who',like:['cass',2]}],
@@ -109,8 +109,8 @@ B.side('oyel4','One Key',$=>f($,'br-tune')&&B.now($)?.f!=='oy-4',[{f:'oy-4',at:[
  text:$=>f($,'oy-taygeta')?'One key, one lane, four minutes. You told him to spend it on the Patience. The hospital ship behind Merope will have to come the long way round.':f($,'oy-merope')?'One key, one lane, four minutes. You told him to spend it on the hospital ship behind Merope. The Patience is still holding.':'You told him to give the lane tables away, to anybody who can fly. It\'ll be the end of the company. It might just be enough for both.',run:async $=>{
   if(aboard($,'tomas'))await must($,'tomas','Tomas has seen who\'s on the bench. "I\'d like to be there for this one," he says. "If I shout, you\'re to stop me."');
   await tell($,`He's been here for three days. He won't come in. Moru has brought him three dinners, and he's eaten the last one.
-   moru!: He says he is not ill. I am telling him it is not a rule.`,!f($,'oy-1')&&`oyel: Adewale Oyelaran. I make the engines. I believe you'll have seen my name on a great many doors.`,!any($,'oy-2','oy-3')&&`oyel: There's a ship called the *Patience*. She went into the Taygeta lane thirty-five years ago, with sixty-one aboard, and it shut on her. For them, it's been about forty minutes. My sister is the first officer. Nobody's supposed to know that.`);
-  await tell($,`oyel: There was a fault in the Taygeta gate. It was running back down the lane towards Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I'd got the night desk. It was one lever.
+   moru!: He is saying he is not ill. I am telling him it is not a rule.`,!f($,'oy-1')&&`oyel: Adewale Oyelaran. I make the engines. I believe you'll have seen my name on a great many doors.`,!any($,'oy-2','oy-3')&&`oyel: There's a ship called the *Patience*. She went into the Taygeta lane thirty-five years ago, with sixty-one aboard, and it shut on her. For them, it's been about forty minutes. My sister is the first officer. Nobody's supposed to know that.`);
+  await tell($,`oyel: There was a fault in the Taygeta gate. It was running back down the lane toward Halfway, and there were four thousand people asleep on Halfway. I was twenty-six. I'd got the night desk. It was one lever.
    oyel: I looked at the book, to be sure that the lane was clear. It wasn't. I had nine seconds.`,f($,'oy-1')?`He holds out his right wrist. When you saw that watch on the *Perpetua*, it said nineteen minutes to three. It says eighteen.`:`He holds out his right wrist. There's a watch on each. This one says eighteen minutes to three, and you'd swear that it had stopped.`,
    `oyel: That's hers. That's what time it is, where Folake is. She's due in at three.
    oyel: My father wrote "empty" in the minutes. I let him. It looked better on the door.`);

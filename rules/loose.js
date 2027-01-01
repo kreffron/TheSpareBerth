@@ -9,12 +9,12 @@ const say=($,...t)=>{const l=t.filter(Boolean);return l.length?tell($,...l):null
 
 // ---------- the empty bunk ----------
 // One bunk. Every world has a person on the dock who'd like it, and it's the same bunk each time.
-B.cast({masky:['Private Sunniva, without her mask','masked'],hanab:['Hana, eight months gone','hanab'],aksel:['Einar, seventeen','jonas']});
-const WHO={su:'Sunniva',ha:'Hana',ak:'Einar'},berth=$=>['su','ha','ak'].find(k=>f($,'bt-'+k));
+B.cast({masky:['Private Ysolde, without her mask','masked'],hanab:['Hana, eight months gone','hanab'],aksel:['Einar, seventeen','jonas']});
+const WHO={su:'Ysolde',ha:'Hana',ak:'Einar'},berth=$=>['su','ha','ak'].find(k=>f($,'bt-'+k));
 const full=($,k)=>{const b=berth($);return b&&b!==k?b:null};
 export async function askPp($){
   await tell($,`She's sitting on your ramp with her boots off. You've seen the boots before. They were on the other side of a window.
-   masky: I'm Sunniva. I was the third one along. You hit me with a wrench.
+   masky: I'm Ysolde. I was the third one along. You hit me with a wrench.
    masky: They've counted heads, and I'm down as lost. I'd like to stay lost. I heard that you'd got a spare berth.
    neve!: She climbed up the outside of a ship to blow it up.
    masky: Yes. I was quite good at it.`);
@@ -28,9 +28,9 @@ export async function askOm($){const b=full($,'ha');
   await tell($,`Farid walks you to the ramp. He's carrying somebody else's bag.
    hanab: It's turned the wrong way round. Nan Orla's had her hand on it, and she went quiet, and I've never known her go quiet.
    farid: There's no doctor under this rock. There's a hospital on the pilgrim road, at the end of your list. I'm asking. I'll not ask twice.`,
-   b&&`Sunniva's already got her boots on. She's standing by the bunk with the blanket folded.
+   b&&`Ysolde's already got her boots on. She's standing by the bunk with the blanket folded.
    masky: I can sleep in the hold. I've slept on the *outside* of one.`);
-  await choose($,b?'One bunk, and two people being polite about it.':'It\'s Frankie\'s bunk. It\'s been empty for seven years.',{take:[b?'"Hana has the bunk. You have the hold."':'"Mind the step."',`${b?`It's four degrees, in the hold. Tomas finds Sunniva his other coat.
+  await choose($,b?'One bunk, and two people being polite about it.':'It\'s Frankie\'s bunk. It\'s been empty for seven years.',{take:[b?'"Hana has the bunk. You have the hold."':'"Mind the step."',`${b?`It's four degrees, in the hold. Tomas finds Ysolde his other coat.
      `:''}Hana lies on her side with her face to the wall. Ledger reads to the wall, through the wall, in case it helps.
      Nothing else that week is as frightening as being told that a foot's moved.`,{set:['bt-ha','bt-1'],lean:'h2',like:['juno',2]}],
     no:['"We\'re going somewhere people get shot at. She\'s safer here."',`farid: You might be right.
@@ -146,7 +146,7 @@ at(B,'br-land',{first:$=>say($,
  f($,'tk-day')?`There's no sign of her. She said a day, and it's been a day and a half.`:`ledger: There is a ship behind the second moon, with its lamps off. It has been there since we came out of the lane. She is letting us find it for her.`,
  f($,'bt-ha')&&`Hana goes up the stair in Colm's own chair, with four people carrying it, arguing about which way round is the front.
    It's a girl. You can hear how furious she is from the boat.`,
- f($,'bt-su')&&`Sunniva stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
+ f($,'bt-su')&&`Ysolde stops at the bottom of the stair. She takes her mask out of her bag, and she gives it to a child, who puts it on back to front.`,
  f($,'bt-ak')&&`Einar gets off with a bucket. By the time you've tied up, he's found somebody to give it to, and is scrubbing a step.`)});
 at(B,'br-gray0',{first:$=>say($,`fintan: You're the h-hands.
    He takes hold of them, and turns them over, and has a look at them, as if you'd brought him something.

@@ -1,0 +1,10 @@
+// The ship has two floors and no way between them in a fight. Whoever you're fighting has to be on yours.
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Story} from '../rules/story.js';import {PLACES} from '../rules/places.js';import {fitHull,TOP,FOOT} from '../rules/berth.js';
+const make=()=>{const $=new Story({line(){},ask:(p,o)=>o[0],rolled(){},travel(){},levelup(){},refresh(){}},5);$.begin({name:'A',look:'pilot-f',origin:'station',background:'medic',cls:'marshal',path:null});$.S.crew=['juno','tomas','neve'];$.S.level=10;$.S.flags.add('act2');fitHull($.S);$.muster(true);$.S.place='ship';return $};
+const reach=(map,x0,y0)=>{const d=new Set([x0+','+y0]),q=[[x0,y0]];for(let i=0;i<q.length;i++){const[x,y]=q[i];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const c=map[y+b]?.[x+a],k=(x+a)+','+(y+b);if((c==='.'||c==='^')&&!d.has(k)){d.add(k);q.push([x+a,y+b])}}}return d};
+const FOES=[['raider',13,8,'Wrecker 1'],['raider',14,9,'Wrecker 2'],['gunner',9,8,'Wrecker Gunner'],['rogue',12,10,'Man With a Script'],['trooper',9,6,'Wrecker 3'],['mender',7,8,'Wrecker Medic']];
+test('a fight aboard is on the floor the captain is standing on, wherever the party was last',async()=>{const $=make(),map=PLACES.ship.map;
+  for(const[x,y]of[TOP,FOOT,[32,48],[45,41],[20,8]])for(const old of[[0,0],[20,10],[14,45]]){$.S.x=x;$.S.y=y;$.party[0].x=old[0];$.party[0].y=old[1];$.peek=o=>o;const r=await $.fight(FOES.map(f=>[...f]),{scale:.7,goal:{type:'leader',who_:'Man With a Script',text:''}});$.peek=null;
+    const [lx,ly]=$.near(x,y,new Set()),R=reach(map,lx,ly);assert.ok(r.list.length>=6);for(const u of r.list)assert.ok(R.has(u.x+','+u.y),`${u.name} at ${u.x},${u.y} can't be reached from ${x},${y}`);for(const u of $.party)assert.ok(R.has(u.x+','+u.y))}});
+test('a party that is already where the captain is stays put',async()=>{const $=make();$.S.x=20;$.S.y=8;const [a,b]=$.near(20,8,new Set());$.party[0].x=a;$.party[0].y=b;$.party[1].x=a+1;$.party[1].y=b;$.peek=o=>o;await $.fight(FOES.map(f=>[...f]),{scale:.7});$.peek=null;assert.deepEqual([$.party[0].x,$.party[0].y,$.party[1].x],[a,b,a+1])});

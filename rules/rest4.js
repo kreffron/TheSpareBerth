@@ -87,7 +87,7 @@ B.side('wreck','The Other Light',['br-door','tu-stone'],[
    They come in along the rope, one at a time.
    moru: That is eight.
    She stands there until it gets light. Nobody can get her to come out.
-   moru: He is called Jon. She told me. He did the cooking. I am calling him, and he is not answering.`:`Colm's boats are out before you're down the path. By four, there are eight people on the sand.
+   moru: He is called Jon. She is telling me. He is doing the cooking. I am calling him, and he is not answering.`:`Colm's boats are out before you're down the path. By four, there are eight people on the sand.
    greta: Jon. Where's Jon? He was behind me.
    They look until it gets light. Colm finds him. He did the cooking.`)}}},
  {f:'wr-2',at:['causeway',31,3,'A shed full of other people\'s luggage'],wait:'br-under',text:'They were wreckers. They\'d been taking luggage from people on their way to a hospital. Half of them had been patients.',run:async $=>{await tell($,`There are suitcases, stacked up to the roof. They've been opened. Somebody's sorted out the toys, and put them on a shelf.
@@ -150,7 +150,7 @@ B.side('bellsq','Two Hundred and Eleven',['mo-shut','br-under'],[
    There are thirty-four of them. Somebody's put flowers on every one.
    neve: I know some people. I know where people go, when they don't want to be found. I've got lists.`)}},
  {f:'th-2',goal:'Three of the thirty-four, to start with.',text:'Danny Marsh, and Oluwaseun, and a woman who sang. They\'ve got their names back. There are thirty-one to go, and Neve\'s sent out the lists.',parts:[
-  {f:'th-a',at:['wards',29,3,'A trunk of things that nobody collected'],run:async $=>tell($,`There's a watch in there. "TO DAD. FROM DANNY MARSH, AGED 8." Somebody's been winding it.
+  {f:'th-a',at:['wards',29,3,'A trunk of things that nobody collected'],run:async $=>tell($,`There's a watch in there. "TO DAD. FROM DANNY FENN, AGED 8." Somebody's been winding it.
     It takes Ledger about a minute. He's a plumber, on Halfway, with a boy of his own who's called after his grandad.`)},
   {f:'th-b',at:['library',20,11,'A book of everyone who ever came up the Stair'],run:async $=>tell($,`But they write down what people say. There's an entry, thirty years back. "Man, about 50. Asked if we were from the Company. We said no. Said that in that case his name was Oluwaseun, and could he have an egg."
     juno: Oluwaseun Bright. He's on the wall. He's on the wall, in Shaft Two. They put up a lamp for him.`)},

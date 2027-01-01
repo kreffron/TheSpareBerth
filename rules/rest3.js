@@ -214,7 +214,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
      moru!: Sixty years.`,{set:'mo-full',like:['moru',2]}]});$.goal('Say goodbye to Brendan\'s Rest, and lift off from the Spare Berth.')}},
 {f:'br-done',id:'brleave',at:['ship',22,7,'Lift off'],goal:'There\'s a second page, and Maren Achterberg has got it. The Spare Berth is ready.',run:async $=>{
   await tell($,`ita: *Spare Berth*, this is Brendan's Rest. You're after leaving a bucket.
-   ita: You'll have noticed it's got dark. There are nine lanes gone since this morning. They've read your letter on every world that's got a radio, and nobody's rioted. They're all ringing one another up.
+   ita: You'll have noticed it's got dark. There's another lane gone since this morning. They've read your letter on every world that's got a radio, and nobody's rioted. They're all ringing one another up.
    ita: But there's a fleet, at Secunda. She's called it in. And herself sitting in the middle of it with the door shut. I'd say she's frightened out of her wits.
    ita: Go gently. I would.`);
   await tell($,`Caldis has washed up. He's got help with the drying: a woman in a dressing gown, with a duck on it.

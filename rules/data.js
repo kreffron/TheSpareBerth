@@ -57,7 +57,7 @@ Object.assign(WEAPONS,{
   quiet:     named('laspistol',{name:'Quiet Word', plus:1, crit:19, note:'+1. Critical on 19 or 20.'}),
   tooth:     named('maul',{name:'Grinder’s Tooth', push:2, note:'Knocks its target back two tiles.'}),
   harry:     named('monoblade',{name:'Harry’s Knife', crit:19, plus:1, note:'+1. Critical on 19 or 20. It’s been waiting for somebody.'}),
-  surveyor:  named('monoblade',{name:'Lund’s Edge', plus:1, note:'+1. Made for cutting cable.'}),
+  surveyor:  named('monoblade',{name:'Amsel’s Edge', plus:1, note:'+1. Made for cutting cable.'}),
   // From Tikk’s children, who’ve set up shop on nearly every world there is
   lamplight: named('beamrifle',{name:'Lamplighter', plus:1, pierce:true, note:'+1. Finds its way through low cover.'}),
   opinion:   named('laspistol',{name:'Second Opinion', plus:2, note:'+2. For when you’re right.'}),

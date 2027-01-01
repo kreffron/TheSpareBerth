@@ -50,7 +50,7 @@ B.side('forty2','Eleven and Thirty',['br-tune','fu-ward'],[
    neve!: …Eleven?
    k11: Forty. You got tall.
    k30: You got out. We thought you'd… They said you'd been retired.
-   Nobody touches anybody. And you notice that the cups on the table have all started to slide towards the middle.
+   Nobody touches anybody. And you notice that the cups on the table have all started to slide toward the middle.
    k11: Stop it.
    k30: It's not me.
    neve!: It's all of us.`);
