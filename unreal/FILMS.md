@@ -14,7 +14,7 @@ The words live in `rules/reels.js`, so they are in the script. Never write a cap
 
 In the browser these are the words over a slow look at wherever the captain is standing. They are meant to be made properly here. Each row is one shot, in the order of the words.
 
-Two models are needed that nothing else uses: the *Perpetua* and Secunda's ring. Reference pictures, and the page that draws them, are in `unreal/Reference/exteriors/`. Planets are spheres with a surface material and clouds; they need no model.
+Two models are used here that nothing else uses: the *Perpetua* and Secunda's ring. Both are in `unreal/Models/` (`perpetua-upper.glb` with `perpetua-lower.glb`, and `secunda.glb`; read the README there first). The pictures they were made from, and the page that draws them, are in `unreal/Reference/exteriors/`. Planets are spheres with a surface material and clouds; they need no model.
 
 | Film | Plays | Shots |
 |---|---|---|
