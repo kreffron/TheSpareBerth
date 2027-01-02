@@ -20,4 +20,6 @@ P.hull(false);put('places',places);console.log(JSON.stringify(L));
  for(const l of looks){if(!/^fk-/.test(l.model||''))continue;const r=NAMED[l.model.slice(3)];if(!r)continue;n++;const kid=/child|small/.test(r.build||'');
   l.stand_in=kid?(r.sex==='f'?'p-girl':'p-boy'):r.sex==='f'?'p-town-f':'p-town-m';l.sewn={sex:r.sex,build:r.build,skin:hex(r.skin),hair:r.hair,hair_color:hex(r.dye),wear:r.wear.map(([g,c,p])=>({piece:g,color:hex(c),pattern:p})),beard:!!r.beard,hat:HATS[l.model.slice(3)]||null,stout:+(r.shape?.fat??r.fat??0).toFixed(2)}}
  fs.writeFileSync(f,JSON.stringify(looks,null,1));L.sewn_people=n}
+// The side stories that the journal puts first
+{const{PICKS}=await I('picks');put('picks',[...PICKS])}
 console.log(JSON.stringify(L).slice(-60));

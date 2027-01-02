@@ -1,10 +1,10 @@
 # Act 1: what the Unreal build needs
 
-Made by `node tools/act1.mjs` from version 1.64.0: Act 1 was played 24 times with different answers, and this is everything the rules asked the screen for. Run it again after any change to Act 1, and read the numbers at the bottom.
+Made by `node tools/act1.mjs` from version 1.65.0: Act 1 was played 24 times with different answers, and this is everything the rules asked the screen for. Run it again after any change to Act 1, and read the numbers at the bottom.
 
 The story, the words and the dice all come from `core/`. Nothing on this page has to be written in Unreal; it has to be *shown*. `core/PROTOCOL.md` says how each message arrives.
 
-## Confirmed for version 1.64
+## Confirmed for version 1.64 (still true at 1.65)
 
 Act 1 is finished on the story side. Build from it; it is not expected to change.
 

@@ -290,3 +290,5 @@ body.big #reel p{font-size:24px}@media (prefers-reduced-motion:reduce){#reel p.o
 /* how many lanes are left: on the chart, and under the main story in the journal */
 .starmap nav .lanes{align-self:center;margin-left:auto;margin-right:12px;font-size:14px;letter-spacing:.04em;color:#bfe3dc;font-variant-numeric:tabular-nums;white-space:nowrap}
 p.lanes{font-size:13px;opacity:.75;margin-top:-4px}
+
+#pause .job .pick{color:var(--gold)}

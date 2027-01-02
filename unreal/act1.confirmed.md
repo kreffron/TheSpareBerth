@@ -1,4 +1,4 @@
-## Confirmed for version 1.64
+## Confirmed for version 1.64 (still true at 1.65)
 
 Act 1 is finished on the story side. Build from it; it is not expected to change.
 
