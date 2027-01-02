@@ -25,7 +25,7 @@ Nothing here decides what the game does. Every screen shows a message from the s
 | Level up | `levelup` | `unreal/LEVELUP.md` | Trees and skill points, new in 1.67 |
 | Menu | opened from `walk` | Seven pages: Character, Crew, Inventory, Map, Journal, Save, Settings | See below |
 | Chart | `chart` | The worlds, the lanes still open, and a line under each world | Full screen. This is the one place the whole Hyades is seen |
-| Who comes | a `choice` today | Seven faces and three places | Wants its own message. See below |
+| Who comes | `crew` | Seven faces and three places | New in 1.69. See below |
 | Shop | `shop` | Stock on the left, what you carry on the right, money at the top | Buying is one press, and the message comes again |
 | Workbench | `bench` | A weapon or a suit, its slots, and what fits them | |
 | Loot | `loot` | What was found, and who can use it | One press to take everything |
@@ -38,13 +38,14 @@ Nothing here decides what the game does. Every screen shows a message from the s
 - **Crew.** New in 1.67. One row for each person who has joined: face, with you or aboard, how they feel about you and how far to the next rank, the last thing that changed it, and what they do while aboard. Read-only.
 - **Inventory.** What's worn by whom. A thing you can't use says why.
 - **Map.** The place fills the box. Numbered spots, with the main story's marked in red and a followed mission's in blue. One button makes it larger.
-- **Journal.** Main story first, and it always says where to go. Side missions under a heading for each world, with the world you're on first. Anything that leaving for Secunda will end says so.
+- **Where the data comes from.** `core/PROTOCOL.md`, “The menu”: one message for each page, and one for each thing that can be done on it.
+- **Journal.** Main story first, and it always says where to go. Side missions under a heading for each world, with the world you're on first. Anything that leaving for Secunda will end says so. A promise that ran out goes under its own heading, “Too late”, with one line on what happened.
 - **Save.** Three slots and the automatic one.
 - **Settings.** Four sections that open: how hard, how it looks, how it sounds, how it's controlled. The three most used sit above them.
 
 ### Who comes
 
-Today this is two questions in words. It should be one screen.
+New in 1.69. Send `{"t":"screens","has":["crew"]}` once the screen is built, and `crew` arrives instead of two questions in words. `core/PROTOCOL.md` has what's in it. The browser's version is `party` in `game/menu.js`.
 
 - Seven faces in a row. Three frames above them, for who is coming.
 - Confirm on a face moves it into a frame, or out of one.
@@ -52,7 +53,7 @@ Today this is two questions in words. It should be one screen.
 - Somebody the story is holding (Cass on Secunda) is shown in place, grayed, with the reason.
 - It can only be opened at the ramp, aboard the ship.
 
-When this is built, ask for a `crew` message and it will be added to `core/` and the protocol. Until then the two questions keep working.
+Answer with exactly `places` names, in the order they should walk behind the captain. Until you say that you have the screen, the two questions keep working.
 
 ### The chart
 

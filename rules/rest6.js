@@ -123,7 +123,7 @@ B.side('name','What They Called Him',['br-sable'],[
      caldis!: He'll do. Vessin, may I present your prince?`,{set:'nm-give',like:['caldis',4]}]});
    await tell($,`envoy: This is not what I was sent for.
    There are some gentlemen behind the pillars.`);
-   await battle($,[['rogue',8,2,'House Blade Captain'],['rogue',20,8,'House Blade 1'],['trooper',18,10,'Annath Guard 1'],['trooper',6,9,'Annath Guard 2'],['gunner',21,4,'Annath Rifle'],['mender',20,12,'Annath Physician'],['raider',4,4,'Annath Climber']],{scale:.82,goal:{type:"leader",text:"Put the captain down. The rest of them are only here because he is."}},`Somebody tall, in a borrowed dressing gown with a duck on it, is standing over you, with a sword. "I've had an egg," says Ilune. "I'm feeling much better."`);
+   await battle($,[['rogue',8,2,'House Blade Captain'],['rogue',20,8,'House Blade 1'],['trooper',18,10,'Annath Guard 1'],['trooper',6,9,'Annath Guard 2'],['gunner',21,4,'Annath Rifle'],['mender',20,12,'Annath Physician'],['raider',4,4,'Annath Climber']],{scale:.82,way:{q:'They come out from behind the pillars in very good order. Most of them are about twenty. Most of them are looking at Caldis.',text:'“Their wages are four years behind. Ask them who’s paying for this.”',skill:'insight',dc:20,win:'There’s a pause. It has a good deal of arithmetic in it.\n“My mother sold the piano,” says one of them.\ncaldis!: Which one of you is hungry? No, don’t stand up straight. Just put your hand up.\nAll of them do. The captain’s is last.',lose:'“The House pays its debts,” says the captain. It sounds like something that’s on a wall.'},goal:{type:"leader",text:"Put the captain down. The rest of them are only here because he is."}},`Somebody tall, in a borrowed dressing gown with a duck on it, is standing over you, with a sword. "I've had an egg," says Ilune. "I'm feeling much better."`);
    await tell($,`ilune: Vessin. Do go home.
    He goes, and he leaves seven trunks behind, mostly hats.`);if(f($,'nm-claim'))$.stand('protectorate',1);$.pay(90)}}]);
 // ---------- a statue that cries ----------
@@ -158,6 +158,10 @@ B.side('second','A Second Wind',['br-beds'],[
    await choose($,'Tomas has got his hand flat on the bulkhead. He\'s not wiping his eyes. He\'s just leaving them.',{fleet:['"How many other ships have got that coupling?"',`tomas!: All of them. Every one that the Company's scrapped. There must be two hundred.
      ros: I know where most of them are parked.
      You feel as though you ought to stand back.`,{set:'sw-fleet',like:['tomas',4]}],
+     lamp:['Look along the board. See if there\'s anything lit that oughtn\'t to be.','',{skill:'systems',dc:15,win:`There's a whole row of lights, and they're all green. One of them's marked *JETTISON*.
+     tomas: Ah.
+     tomas: Turn that one off. Turn that off *now*, please.
+     ros: I thought that was the kitchen.`,lose:`You find the switch for the toilet. It's the other toilet. That one does work, and there was somebody in it.`,won:'sw-board',like:['tomas',3]}],
      ilya:['"Somebody ought to tell Ilya."',`tomas: He'll say he told me so.
      tomas: He *did* tell me so. Forty years ago. I'm going to ring him up, and let him say it.`,{like:['tomas',4]}]});$.set('sw-flies');$.pay(90)}}]);
 B.talk('library','nov',6,11,-1.4,'Brother Leo','bb-3',chat('xnov',`nov: I'm in May!`,`nov: He's done June. He's drawn a little duck.`));

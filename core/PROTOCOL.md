@@ -18,6 +18,7 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `{"t":"load","data":"…"}` | Carry on from a save |
 | `{"t":"answer","reply":n,"value":{…}}` | Answer whatever is waiting |
 | `{"t":"stamps","on":true}` | “I’ve got the button for stamps.” Send it once, before `begin` or `load`. Until you do, `again` is never asked |
+| `{"t":"screens","has":["crew","lock"]}` | “I’ve built these screens.” Send it once, before `begin` or `load`. `crew`, and the hands-on games: `lock`, `hack`, `sneak`, `race`, `fly`, `bells`, `tables` (all three on the *Perpetua*) and `arcade` (the sock and the chair). Until you say that you have one, it’s a question or a throw of the dice instead, so they can be built one at a time |
 
 ## Out, and waiting for an answer
 
@@ -26,17 +27,62 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `line` | `who` (an id, or null for the narrator), `name`, `text`, `radio` (they’re aboard, not here), `came` (they’ve just walked up). `*Stars*` mean italics | `{}` when the player moves on |
 | `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1), `chance` (0 to 1), `help` (who’s lending a hand, or null) | `{"index":n}` or `{"id":"…"}` |
 | `again` | A throw’s come back, and they’ve got `stamps` to spend. It follows the `rolled` that failed | `{"yes":true}` to put a stamp on it and throw again, or `{}` |
-| `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}` or `{"do":"save"}` |
+| `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}`, `{"do":"save"}`, or anything from the menu: see “The menu” below |
 | `turn` | Somebody’s turn in a fight. See below | See below |
 | `effect` | `kind` and `with`: something to see, such as a door blowing in or rain starting. game/explore.js, `show_`, says what each one looks like | `{}` when it’s been seen |
 | `levelup` | `level`, `hero`, `sheets` | `{choices:{<who>:{…}}}`, or `{}` to take every suggestion. See “Levelling up” below |
+| `crew` | Only if you’ve said that you have it (`screens`). Who comes ashore. `people[]`: `id`, `name`, `cls`, `level`, `with` (coming now), `hp`, `rank` (Crew, Friend, Trusted or Sworn), `aboard` (what they do for the ship if they’re left), `owed` (levels waiting for them). `now[]`, `places` (three, or fewer), `fresh` (somebody who’s just joined, or null) | `{"crew":["juno","neve","cass"]}`, exactly `places` of them, in the order they should walk. `{}` leaves it as it was |
 | `chart` | `worlds[]`: `id`, `name`, `shut`, `here`, `state`. `lanes`: `open` and `all` (how many of the forty-one lanes are left; show it on the chart), or null before Act 2 | `{"id":"…"}` or `{"id":null}` |
-| `shop` | `name`, `text`, `money`, `stock` | `{"buy":"<id>"}`, asked again each time, then `{}` to leave |
-| `loot`, `bench` | What was found; the workbench | `{}` |
+| `shop` | `name`, `text`, `money`, `goods[]` (`id`, `name`, `note`, `price`, `can`), `spare[]` (what you could sell, with `price`), `junk` (how many plain spares), `odds` (what the odds and ends would fetch) | `{"buy":"<id>"}`, `{"sell":"<id>"}`, `{"junk":true}` to sell every plain spare, `{"odds":true}` to sell the odds and ends. It’s asked again each time, until `{}` to leave |
+| `loot` | `name`, `items[]`: `name`, `note`, `rare` | `{}` takes the lot, `{"take":[0,2]}` takes those, `{"leave":true}` leaves it there |
+| `bench` | The workbench aboard. `money`, `scrap`, `ship[]` (changes to the ship), `fittings[]` (each person’s slots, and what would go in them), `make[]`, `work[]` (gear that could be better), `bits[]` (gear that could be scrap), `parts` (scrap in your odds and ends) | `{"ship":id}`, `{"make":id}`, `{"work":id}`, `{"bits":id}`, `{"strip":true}`, or `{"who","slot","id"}` to fit something (`id` null takes it off). Asked again each time, until `{}` |
 
 ## Cutscenes
 
 An `effect` with `kind` `reel` is a short film between two scenes. `with` holds `k` (which one), `cap` (the words, one for each shot, in order) and sometimes `more` (who's standing where when it ends, so the next scene or fight starts without a jump). `k` `hold` means go to black and stay there while the next place loads. What each film shows, shot by shot, is in `game/reel.js`; the words are in `rules/reels.js`. Until a film is built in Unreal (a Level Sequence is the right tool), show its words on black and answer `{}`. Everything still makes sense without the picture. Every film, with what each shot ought to show, is listed in `unreal/FILMS.md`.
+
+## The menu
+
+While `walk` is waiting, answer it with `{"do":"page","id":"journal"}` and the page comes back as news: `{"t":"page","id":"journal",…}`. Then `walk` is asked again, with a new number, so the menu can stay open for as long as you like. Opening a page changes nothing.
+
+| `id` | What’s in it |
+| --- | --- |
+| `character` (with `who`) | Level and `xp` (`got`, `of`, `to`, `part`), the numbers, `abilities[]`, `skills[]`, `trees[]` with every step, `tree` (steps taken), `points`, `knacks[]`, `techniques[]`, `powers[]`. For the captain, `reputation`: a title, three `scales[]`, and what being known does. For anybody else, `friend`: their rank, and the steps of it |
+| `crew` | `crew[]`: `aboard`, `rank`, `next` (how many more good turns, and to what), `last` (the last thing that changed their mind), `heart` (if there’s anything to say), `leaving`, `job`. And `gone[]` |
+| `inventory` (with `who`) | `gear[]`: each slot, what’s `on` (or what was `issued`), its numbers, and `choices[]`, each with the `changes` it would make. `sets[]`, `fittings[]`, `spare[]`, `medkits[]`, `bag[]`, `odds`, `keepsakes[]`, `gifts[]` |
+| `journal` | `goal`, `lanes`, `story[]`, and the side missions in four lists: `now`, `done`, `late` (you promised, and didn’t come in time) and `behind` (you left the world). `now[]` has `worldName`, `starred`, `followed`, and `ends` (it closes when you leave for Secunda). `decided[]`, `standing[]` |
+| `know` | `pages[]`, what you’ve learned about the world, and `help[]`, how the game works |
+| `map` | `travel[]`: where you could go straight to. The plan of the place is in `Data/places.json`, and the markers are `walk`’s `spots[]` |
+
+To do something from a page, answer `walk` with `{"do":"act","act":…}`. The page to draw again comes back, or `refused`.
+
+| `act` | With | |
+| --- | --- | --- |
+| `wear`, `off` | `who`, `id` | Put gear on, or take it off |
+| `best` | `who` | Wear the best of what’s spare |
+| `fit` | `who`, `slot`, `id` | A fitting. `id` null takes it out |
+| `star` | `id` | Keep it out of the junk |
+| `hand` | `from`, `to` | Pass a medkit across |
+| `medkit`, `eat` | `who`; `id` for food | Get some health back |
+| `give` | `who`, `at` | A present, from `gifts[]` |
+| `train` | `who`, and one of `tree`, `ranks`, `boosts`, `knacks`, `stunts`, `powers` | Change your mind about what’s been learned. Send the whole list |
+| `follow` | `id`, or null | The mission with the marker |
+| `decides` | `who`, `on` | Whether they fight by themselves |
+
+`{"do":"travel","to":"<place id>"}` goes to one of the map’s `travel[]`.
+
+## Games you play with your hands
+
+`unreal/MINIGAMES.md` says what each one looks like, what its `state` and `in` hold, and what to build it from. They all go round the same way:
+
+1. `{"t":"game","kind":"lock",…,"state":{…},"reply":n}` opens it. Everything that won't change is in this one.
+2. Each frame, answer with the time gone by and what's being pressed: `{"dt":0.016,"in":{…}}`.
+3. `{"t":"frame","kind":"lock","state":{…},"events":[{"k":"set","pin":2}],"reply":n}` comes back. Draw the state, play a sound for each event, and go to 2.
+4. `{"t":"game-over","kind":"lock","how":"over","state":{…},"events":[…],"result":{…}}` is news. The story carries on by itself.
+
+Answer `{"quit":true}` at any time to walk away. Answer the first message `{"skip":true}` to let the dice do it: put that on a button, for anybody who can't play it or doesn't want to. `dt` can be up to a quarter of a second, and it's cut into sixtieths, so a slow machine gets the same game.
+
+The three `tables` have no clock. Each asks `{"t":"table","kind":"nineteen","money":…,"stakes":[20,60],"state":{…},"moves":["hit","stand"]}`, and the answer is a move: `{"do":"hit"}`.
 
 ## Two ships
 
@@ -77,7 +123,7 @@ Squares are 1.5 m. `x` goes right, `y` goes towards the camera, and 0,0 is the b
 
 ## Not in here yet
 
-The hands-on games (sneaking, locks, hacking, flying, cards, bells) are played as dice rolls through this door, the way they are in the browser with “hands-on” switched off. The level-up, shop and workbench screens need their own messages when somebody builds them. Difficulty is Normal.
+Difficulty is Normal.
 
 ## Levelling up
 

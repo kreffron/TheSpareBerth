@@ -1,6 +1,6 @@
 // Act 2, Tern: a frozen world that stopped paying, and is much too proud to tell anybody how that’s going.
-import {World,tell,choose,chat,crew,aboard} from './kit.js';
-import {join,must} from './perpetua.js';import {port} from './leave.js';
+import {World,tell,choose,chat,crew,aboard,known} from './kit.js';
+import {join,must} from './perpetua.js';import {port,parts} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const T=new World('tern',$=>f($,'tn')&&port($.S)==='tn');
 T.cast({bondc:['Mr. Purdy, of Dray','purdy'],frankie:['Frankie','frankie'],frankm:['Frankie','frankm'],hart:['Clemency Hart, of Meliora','hart'],honor:['A voice on a long line',null],cass:['Cass','cass'],post:['Patrol Post Eleven','cass'],una:['Una Thorsen','una'],ragna:['Ragna, harbormistress','ragna'],magnus:['Magnus Bly, storekeeper','magnus'],pip:['Pipaluk, who dives','pip'],eskil:['Old Eskil','eskil'],rask:['Aksel Rask of Landfall','rask'],ilse:['Ilse, Rask’s second','ilse'],vane:['Commander Vane','vane'],ensign:['An ensign','ensign'],nils:['Nils, aged nine','nils'],gudrun:['Gudrun','gudrun'],birk:['Birk','birk'],lotte:['Lotte','lotte'],solveig:['Sister Solveig','solveig'],recruit:['A boy with a rifle','recruit'],hall2:['Somebody at the back',null],freight:['A man with a cutting torch','raider'],intent:['The Good Intent’s log',null]});
@@ -152,6 +152,10 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
      ragna: Harald had put too much by for them anyway. It was in the way. I'll have him bring it round to you. In about thirty years.`,{if:($.S.money||0)>=120,set:'tn-paid',like:['cass',1]}],
     law:['"Tern\'s left the Protectorate. Whose court is that from?"','',{skill:'lore',dc:19,win:`He opens his mouth. He looks at the letterhead.
       ragna: Is it? We stopped having those.`,lose:`"This one," he says, and taps the thing on his belt.`,won:'tn-law'}],
+    rep:known($,'s')&&['Tell him your name.',`He's writing it down. He gets about halfway, and his pen stops.
+      bondc: Oh. You're *that* one.
+      He has another look at the list. He turns it over, to see if there's anything more helpful on the back.
+      bondc: D'you know, I believe we've got the wrong hull.`,{set:'tn-law'}],
     no:['Stand in the way.','']});
   if(b.id==='pay')$.pay(-120);
   if(!f($,'tn-law')&&b.id!=='pay')for(;;){const w=await $.fight([['enforcer',18,6,'Bailiff Sergeant'],['trooper',20,5,'Bailiff 1'],['trooper',20,8,'Bailiff 2'],['burner',22,6,'Bailiff with a torch'],['spotter',23,9,'Bailiff’s Lookout']],{scale:.86,goal:{type:"stop",text:"He’s got the box under his arm, and he’s off down the hill with it. Stop him."}});if(w)break;await tell($,`ragna: Up you get. They've had the stove. We've another one. We've plenty.
@@ -218,7 +222,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    una: Not the goat.`);
   await tell($,`She's seventy, and straight. She has a face like a good axe. She saw you before you'd got the door open.
    una: We've guests in. Guests can speak. It's only manners.`);
-  await choose($,'Three hundred people turn round. It makes a noise like the sea.',{letter:['"You were sent a letter from Earth. I\'ve got the other three parts."',`una: I was. I didn\'t care for it.
+  await choose($,'Three hundred people turn round. It makes a noise like the sea.',{letter:[parts($.S)>2?'"You were sent a letter from Earth. I\'ve got the other three parts."':parts($.S)===2?'"You were sent part of a letter from Earth. I\'ve got two of the others."':'"You were sent part of a letter from Earth. So was I."',`una: I was. I didn\'t care for it.
      una: It was addressed to "The Governor". We haven't got one of those. I had it for a week, and then it was gone. Somebody'd been in my kitchen. They'd wiped their feet.`,{set:'tn-asked'}],
     thanks:['"Thank you for supper. Everybody."',`It's not what they were expecting. There's a rustle.
      una: You're welcome. We'd too much.

@@ -8,7 +8,9 @@ export const total=S=>Math.max(S.xp||0,NEED[S.level]);
 export const due=S=>S.level<LAST&&total(S)>=NEED[S.level+1];
 // How far along: what’s been earned since the last level, and what the next one takes
 export function toward(S){const l=S.level,x=total(S);if(l>=LAST)return{got:x,of:x,to:0,part:1};const a=NEED[l],b=NEED[l+1];return{got:Math.min(x,b)-a,of:b-a,to:Math.max(0,b-x),part:Math.min(1,(x-a)/(b-a))}}
-export function earn(S,n){S.xp=total(S)+n}
+// In the second act, somebody who's already better than the people there has less to learn from them. It keeps the last few levels for the last part of the story
+export const worth=(S,n)=>{if(!has(S,'act2')||has(S,'ac'))return n;const o=S.level-range(S)[1];return o<0?n:Math.round(n*(o<2?.6:.35))};
+export function earn(S,n){const w=worth(S,n);S.xp=total(S)+w;return w}
 const done=S=>WORLDS.filter(k=>has(S,k+'-done')).length;
 // Nobody gets to a world too weak to carry on
 export const floorOf=S=>!has(S,'act2')?1:has(S,'ch')?16:has(S,'ac')?14:has(S,'br')?12:6+2*done(S);

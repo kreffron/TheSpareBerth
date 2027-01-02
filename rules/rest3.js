@@ -88,7 +88,9 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
  {f:'ni-fin',at:['wards',26,7,'A trolley, with somebody behind it'],who:[['fintan',27,7,-1.4],['vance',25,6,1]],run:async $=>{await tell($,`Fintan's sitting on the floor. Dr. Nwosu is sitting next to him. They have one orange.
     fintan: I'm just having a m-minute. I'm c-coming back. I've told her what time.
     vance: Two-fifteen. It's two-eleven.
-    vance: There were fifty-six. I can tell you all of them. I've not told anybody. I say "the patients".`);await choose($,'There\'s a good solid bit of wall next to them.',{sit:['Sit down as well.',`vance: Anders. He'd got a tattoo of a horse. Aylward. She was a dentist. She said that my teeth were a disgrace…
+    vance: There were fifty-six. I can tell you all of them. I've not told anybody. I say "the patients".`);await choose($,'There\'s a good solid bit of wall next to them.',{socks:['Take your boots off. Go round in your socks.','',{skill:'stealth',dc:17,win:`You do all sixty beds, and the only one you wake up is a cat. You find three blankets on the floor, and you put them back on three people.
+     When you get back, they've moved up. There's a space on the wall between them.`,lose:`There's a tray. It goes the whole length of the ward. Sixty people sit up and say "Good morning."`,won:'ni-socks',like:['moru',1]}],
+    sit:['Sit down as well.',`vance: Anders. He'd got a tattoo of a horse. Aylward. She was a dentist. She said that my teeth were a disgrace…
       It takes longer than four minutes. Nobody looks at the clock.`,{set:'ni-vance',like:['moru',2]}],round:['"You two stay there. I\'ll do the round."',`You do the round. A man in bed thirty calls you Margaret, and you find you don't mind it at all.`,{like:['tomas',1]}]})}},
  {f:'ni-ab',at:['wards',16,8,'Mr. Abernathy, sitting up straight'],who:[['aber',16,7,0],['pilar',18,8,-1.5]],run:async $=>{await tell($,f($,'ab-walk')?`aber: I walked a mile. In the sea. I carried a goat.
      pilar: He hasn't shut up about it.

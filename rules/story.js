@@ -99,9 +99,9 @@ export class Story{
     if(this.spotted){const l=list.filter(o=>!o.creep&&o.skill!=='stealth');if(l.length&&l.length<list.length){list=l;prompt=prompt.replace(/They haven.t noticed you\./,'They’ve seen you.')}}
     const kn=knack(prompt,list,this.S);if(kn.length&&!(this.S.knacks||[]).includes(kn[0].text)){const i=/^(bye|no|done|leave|back|quit)$/.test(list.at(-1)?.id)?list.length-1:list.length;list=[...list.slice(0,i),...kn,...list.slice(i)]}const t=this.t??={used:new Set()};t.flags=this.S.flags;t.rep=k=>rep(this.S,k);const am=o=>[o.as].flat().find(k=>[this.S.hero.cls,this.S.hero.background,this.S.hero.origin,this.S.hero.path].includes(k)),dc=tilt(this.S),os=list.filter(o=>o.if!==false&&(!o.as||am(o))).map(o=>dc&&o.skill&&o.dc?{...o,dc:Math.max(8,o.dc+dc)}:o).map(o=>o.as?{...o,tag:TAG[am(o)]}:o).map(o=>look(t,o,this.party.filter(u=>!u.gone)));const o=await this.ui.ask(prompt,os);let ok=true,sneak=null,lock=null,hack=null;
     // Some of them you do with your own two hands, if the screen’s there to do it on
-    if(o.creep&&this.ui.sneak){this.who=o.who.id;const J=JOBS[o.creep];if(this.S.place!==J.place)await this.move(J.place,...J.start);sneak=await this.ui.sneak(o.creep,o.who);ok=sneak.ok;this.S.crept=ok?J.place:null}
-    else if(o.lock&&this.ui.lock){this.who=o.who.id;lock=await this.ui.lock(o.lock,o.who,prompt);ok=lock.ok}
-    else if(o.hack&&this.ui.hack){this.who=o.who.id;hack=await this.ui.hack(o.hack,o.who,o.text);ok=hack.ok;if(hack.found&&ok){const n=hack.found*(8+this.S.level*3);this.pay(n);this.ui.note?.("Out of an account nobody’s looked at in years")}}
+    if(o.creep&&this.ui.sneak){this.who=o.who.id;const J=JOBS[o.creep];if(this.S.place!==J.place)await this.move(J.place,...J.start);sneak=await this.ui.sneak(o.creep,o.who);ok=sneak?sneak.ok:(await this.toss(o,prompt)).ok;this.S.crept=ok?J.place:null}
+    else if(o.lock&&this.ui.lock){this.who=o.who.id;lock=await this.ui.lock(o.lock,o.who,prompt);ok=lock?lock.ok:(await this.toss(o,prompt)).ok}
+    else if(o.hack&&this.ui.hack){this.who=o.who.id;hack=await this.ui.hack(o.hack,o.who,o.text);ok=hack?hack.ok:(await this.toss(o,prompt)).ok;if(hack?.found&&ok){const n=hack.found*(8+this.S.level*3);this.pay(n);this.ui.note?.("Out of an account nobody’s looked at in years")}}
     else if(o.skill){ok=(await this.toss(o,prompt)).ok;if(o.sense)t.used.add('sense')}else this.who='you';
     if(o.as)stamp(this,key(prompt+o.text));
     // What you manage to do pays once. Talking your way out of a fight pays what the fight would have.
@@ -157,7 +157,7 @@ export class Story{
   async move(place,x,y,exact){if(place==='ship')fitHull(this.S);if(!exact)[x,y]=at(place,x,y);if(place!==this.S.place){const h=this.S.hour??=10;this.S.hour=(h+(h<5.5||h>=21?.6:.22))%24}if(this.S.crept!==place)this.S.crept=null;if(place!==this.S.place)sweep(this,this.S.place);this.first=!(this.S.seen||=[]).includes(place);if(this.first)this.S.seen.push(place);this.S.place=place;this.S.x=x;this.S.y=y;this.t=null;if(place==='ship')home(this);await this.ui.travel(place,x,y);if(!this.ui.later)await this.bank()}
   async level(n){n=Math.min(20,n);while(this.S.level<n){const l=++this.S.level;this.S.xp=Math.max(this.S.xp||0,NEED[l]);for(const id of this.S.bench||[])((this.S.owed||={})[id]||=[]).push(l);await this.ui.levelup(l,this.S.hero)}this.muster();await this.ui.refresh?.()}
   // Experience is counted at once. The level it buys waits until nobody’s talking: see bank()
-  xp(n){earn(this.S,n);this.ui.xp?.(n)}
+  xp(n){const w=earn(this.S,n);this.ui.xp?.(w)}
   // The first one waits for your first real fight, aboard the ship: nobody should be better at this before they’ve done any of it
   async bank(){if(this.banking||this.S.level<2&&!this.any('fireout','act2'))return;this.banking=true;try{while(due(this.S))await this.level(this.S.level+1)}finally{this.banking=false}}
   // However little you’ve done, you don’t get to the next part of the story weaker than this

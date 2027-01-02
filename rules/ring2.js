@@ -134,6 +134,7 @@ S3.chapter({f:'a3-school',id:'kidr',at:['meadow',14,9,'A girl on a pony'],who:[[
    maren: I've been holding it ever since. I don't know what I'm holding it for.
      you: Does anybody ever call?
    maren: There's a Miss Whitcombe, who rings me up. From that end. She only ever wants to know how wide the lane is.`);
+  await(await import('./deepen.js')).was($);
   await choose($,'Every one of them\'s looking at the letter. Nobody\'s looking at one another.',{know:['"\'We don\'t really know how they work.\' But we do."',`tomas!: We do. We've had two hundred years of it. There isn't a breath in the Hyades that somebody didn't make.
      farid!: There are thirty sorts of leaf…
      una: We have the warm water.

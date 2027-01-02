@@ -12,7 +12,7 @@ const shut=(x,z)=>{const c=map[Math.floor(z/TS+H/2)]?.[Math.floor(x/TS+W/2)];ret
 function pieces(free,w,h,diag,least){const seen=new Uint8Array(w*h),q=new Int32Array(w*h);let n=0;for(let i=0;i<w*h;i++){if(!free[i]||seen[i])continue;let a=0,b=0;q[b++]=i;seen[i]=1;while(a<b){const c=q[a++],x=c%w,y=(c/w)|0;for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){if(!j&&!k||!diag&&j&&k)continue;const X=x+k,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;const d=Y*w+X;if(!free[d]||seen[d]||j&&k&&(!free[y*w+X]||!free[Y*w+x]))continue;seen[d]=1;q[b++]=d}}if(b>=least)n++}return n}
 // A chair that's been pushed in
 export function shift(name,x,z,nx,nz,r){for(const l of[about,raw]){const q=l.find(q=>q.name===name&&Math.abs(q.x-x)+Math.abs(q.z-z)<.01);if(q){q.x=nx;q.z=nz;q.r=r}}}
-export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const w=Math.round(W*TS/CELL),h=Math.round(H*TS/CELL),at=(i,j)=>[(i+.5)*CELL-W*TS/2,(j+.5)*CELL-H*TS/2],free=new Uint8Array(w*h),tiles=new Uint8Array(W*H),mid=(x,y)=>[(x+.5-W/2)*TS,(y+.5-H/2)*TS];
+export function settle(p,ts,lumps=[]){TS=ts;map=p.map;W=map[0].length;H=map.length;const w=Math.round(W*TS/CELL),h=Math.round(H*TS/CELL),at=(i,j)=>[(i+.5)*CELL-W*TS/2,(j+.5)*CELL-H*TS/2],free=new Uint8Array(w*h),tiles=new Uint8Array(W*H),mid=(x,y)=>[(x+.5-W/2)*TS,(y+.5-H/2)*TS];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const[x,z]=at(i,j);free[j*w+i]=tight(x,z)?0:1}for(let y=0;y<H;y++)for(let x=0;x<W;x++)tiles[y*W+x]=open(map[y][x])?1:0;
   let n=pieces(free,w,h,false,10),m=pieces(tiles,W,H,true,1);const out=[];
   for(const q of raw.slice().sort((a,b)=>a.a*a.b-b.a*b.b)){const R=Math.hypot(q.a,q.b)+GAP+.05,i0=Math.max(0,Math.floor((q.x-R+W*TS/2)/CELL)),i1=Math.min(w-1,Math.ceil((q.x+R+W*TS/2)/CELL)),j0=Math.max(0,Math.floor((q.z-R+H*TS/2)/CELL)),j1=Math.min(h-1,Math.ceil((q.z+R+H*TS/2)/CELL)),gone=[],lost=[];
@@ -23,6 +23,12 @@ export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const 
     if(!good){for(const k of gone)free[k]=1;out.push(q);continue}kept.push(q);
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++)if(x>=0&&y>=0&&x<W&&y<H&&tiles[y*W+x]){const[a,b]=mid(x,y);if(inside(q,a,b,.14)){tiles[y*W+x]=0;lost.push(y*W+x)}}if(lost.length&&pieces(tiles,W,H,true,1)>m)for(const k of lost)tiles[k]=1;
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const k=y*W+x;(by.get(k)||by.set(k,[]).get(k)).push(q)}}
+  // Scenery that never left an outline (solid.js): a barn, a taxi, a tree trunk, a lump of ice. Each lump’s in quarters of a tile, and counts only if nothing’s cut off by it
+  for(const l of lumps){const gone=[],lost=[],qs=[],near=new Map();for(let n=0;n<l.length;n+=4){const q={name:'solid',x:(l[n]+l[n+2]/2)*TS/4-W*TS/2,z:(l[n+1]+l[n+3]/2)*TS/4-H*TS/2,r:0,a:l[n+2]*TS/8,b:l[n+3]*TS/8};qs.push(q);const i0=Math.max(0,Math.floor((q.x-q.a-.3+W*TS/2)/CELL)),i1=Math.min(w-1,Math.ceil((q.x+q.a+.3+W*TS/2)/CELL)),j0=Math.max(0,Math.floor((q.z-q.b-.3+H*TS/2)/CELL)),j1=Math.min(h-1,Math.ceil((q.z+q.b+.3+H*TS/2)/CELL));
+      for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*w+i;if(free[k]){const[x,z]=at(i,j);if(inside(q,x,z,GAP)){free[k]=0;gone.push(k)}}}
+      for(let y=Math.max(0,Math.floor((l[n+1]-1)/4));y<=Math.min(H-1,(l[n+1]+l[n+3])/4);y++)for(let x=Math.max(0,Math.floor((l[n]-1)/4));x<=Math.min(W-1,(l[n]+l[n+2])/4);x++){const k=y*W+x;(near.get(k)||near.set(k,[]).get(k)).push(q);if(tiles[k]){const[a,b]=mid(x,y);if(inside(q,a,b,.14)){tiles[k]=0;lost.push(k)}}}}
+    if(pieces(free,w,h,false,10)>n||pieces(tiles,W,H,true,1)>m){for(const k of gone)free[k]=1;for(const k of lost)tiles[k]=1;out.push(...qs);continue}
+    kept.push(...qs);for(const[k,v]of near)(by.get(k)||by.set(k,[]).get(k)).push(...v)}
   walk=withUps(map.map((r,y)=>Array.from(r,(c,x)=>open(c)&&!tiles[y*W+x]?'#':c)),map);return{kept,out}}
 export const hit=(x,z)=>{const l=by.get(Math.floor(z/TS+H/2)*W+Math.floor(x/TS+W/2));if(l)for(const q of l)if(inside(q,x,z,GAP))return true;return false};
 // Something's been blown up: whatever stood on this spot isn't in the way any more

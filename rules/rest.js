@@ -40,7 +40,10 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
   await tell($,`Ships, all over the water. A stair goes up out of the sea, and people are sitting on it, all the way to the top, in blankets.
    Nobody's pushing. A monk's going up and down with a kettle.
    colm: Are you hungry?`);
-  await choose($,'He says it the way other people say good morning.',{yes:['"Yes."',`colm: Good man yourself.
+  await choose($,'He says it the way other people say good morning.',{count:['Look up the stair, and count them.','',{skill:'perception',dc:16,win:`There are four hundred and six. There's a stretch halfway up, about eight steps long, that nobody'll sit on.
+     colm: You've an eye on you. That's where the rail went. We tell them it's the draft.
+     He gives you his good rope, to take up with you. He's been meaning to get somebody to do it.`,lose:`You lose your place. They keep getting up to make room for one another.`,won:'br-rail',like:['moru',1]}],
+    yes:['"Yes."',`colm: Good man yourself.
      It's still warm. It has a bite out of it.`],no:['"No. We\'re looking for somebody."',`colm: Sure, everyone's looking for somebody. Are you hungry, I said.`],you:['"Are you?"',`He stops, with his hand in his coat. He laughs so much that the boat goes round.
      colm: Thirty years I've had this boat, and there's only been one other who asked me that. You'll meet her.`,{set:'br-colm',like:['moru',1]}]});
   await tell($,`colm: That's all we ask. "Are you hungry?" We don't ask what's wrong with you, and we don't ask what you've done.
@@ -68,7 +71,11 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
   await tell($,`moru: I am Moru. I keep the door. It is an easy job. It is this.
    She does nothing. She does it beautifully.
    moru: That is all. The hard part is sitting.`);
-  await choose($,'There isn\'t a lock on it. There isn\'t a handle. There\'s a hinge as thick as your body, and it\'s been oiled this morning.',{shut:['"Does it shut?"',`moru: Yes.
+  await choose($,'There isn\'t a lock on it. There isn\'t a handle. There\'s a hinge as thick as your body, and it\'s been oiled this morning.',{hinge:['Have a good look at that hinge.','',{skill:'science',dc:18,win:`It isn't made for a house. It's made so that whatever's on the other side can push as hard as it likes.
+     moru: You are the second one who is noticing. I am telling you about it on a different day.
+     She's very pleased, though. All of her bells say so.`,lose:`It's a big hinge. It's very clean.
+     moru: Yes. It is a hinge.`,won:'br-hinge',like:['moru',2]}],
+    shut:['"Does it shut?"',`moru: Yes.
      It's the shortest thing she's said. She's looking at the hinge.
      moru: It is shutting very well. It is a good door.`,{set:'mo-shut'}],
     bells:['"What are the bells for?"',`moru: They are people. I am sitting with them, and then they are going, and I am getting out my needle.
@@ -95,7 +102,8 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
     oonagh: Can you peel and listen? Because he doesn't stop.
     Brother Anselm's at the sink, with his sleeves rolled up. He's got suds in his beard. He's so pleased to see you that he drops a pot.
     holiday: Captain! You came! Look at this. Look at it. I am having such a rest!`);
-   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think it might be how they get the light bulbs changed.',{peel:['Peel.',`You peel. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
+   await choose($,'There\'s a hill of potatoes. It\'s got a chair on top of it. You think it might be how they get the light bulbs changed.',{bulb:['Climb the hill. Change the bulb.','',{skill:'acrobatics',dc:16,win:`You go up it on your toes, and you don't shift a single potato. The light comes on. The whole kitchen looks at the floor, and then wishes that it hadn't.`,lose:`You come down a good deal faster than you went up, and so do the potatoes. They're quite nice about it. They give you a broom.`,lean:'p1'}],
+    peel:['Peel.',`You peel. Nobody asks you a single thing about yourself, and at the end of it you find you've told Sister Oonagh about your mother.
       oonagh: That's what they're for. You can't tell a person anything across a desk.`,{like:['moru',1]}],
      socks:['Give Anselm the socks.',`He's got tears in his eyes.
       holiday: There is a man in bed forty, he has one foot, he has been so patient. One moment. I will be one moment!
@@ -121,7 +129,10 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
    ita: There, now. Look at the pinholes. That's us. That's a ringing sheet.
    ita: Somebody on Earth wanted to be sure it'd only be read by people who'd bother. So they wrote it across the changes. It's eight bells, in an order. If you ring it right, then you know which hole's which, and it reads like a shopping list.
    ita: There's a tune that goes with it. "Brendan's Voyage." There are sixty-four changes. I know the first nine.`);
-  await choose($,'It\'s still dripping. You\'ve still got the bucket.',{who:['"Who knows the rest?"',`ita: Brother Malachy. A hundred and one, he was, and the whole of it in his head. He wouldn't write it down. He said it was vanity.
+  await choose($,'It\'s still dripping. You\'ve still got the bucket.',{law:['"There\'s a second half to that law. I\'ve seen it carved."','',{skill:'lore',dc:19,win:`She stops wringing out the cloth.
+     "*And nobody's to be thanked for it*," she says. "They leave that off, in the cities. It doesn't look well in gold."
+     She has a proper look at you, for the first time.`,lose:`"Is there?" she says, kindly. "I expect you're thinking of a different one."`,won:'br-half',like:['ledger',1]}],
+    who:['"Who knows the rest?"',`ita: Brother Malachy. A hundred and one, he was, and the whole of it in his head. He wouldn't write it down. He said it was vanity.
      ita: He's dead this week past. He wasn’t ready at all, and he said so.`],
     trust:['"Do you know what it says?"',`ita: I can guess. I'm here a long time, and I can count ships.
      ita: I'll tell you what I tell everyone who comes up that stair with a letter. You'll know a hard thing after you've read it, that you didn't know before. That's all that it can do to you.`,{like:['moru',1]}],

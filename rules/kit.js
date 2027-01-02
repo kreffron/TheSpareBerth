@@ -5,6 +5,8 @@
 import {EXTRA} from './guide.js';import {stranger,together} from './leave.js';
 export {known,famous,top} from './character.js';
 const has=($,k)=>!k||[k].flat().every(x=>x[0]==='!'?!$.has(x.slice(1)):$.has(x));
+// Jobs that won’t keep (deepen.js): what the journal adds while there’s still time
+export const NOTE={};
 export const ok=($,w)=>typeof w==='function'?!!w($):has($,w);
 export class World{
   constructor(id,open){this.id=id;this.open=open;this.story=[];this.sides={};this.titles={};this.talks=[];this.folk=[];this.doors=[];this.things=[];this.names={}}
@@ -33,8 +35,8 @@ export class World{
   begin($){const c=this.now($);if(c?.goal)$.goal(curl(c.goal))}
   async done($,c,p){if(!(c!==p&&$.has(p.f))&&await p.run?.($)===false)return;$.set(p.f);if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99))return $.ui.refresh?.();if(c.meet&&$.S.place!==c.meet[0]){await tell($,c.meet[3]);await $.move(...c.meet.slice(0,3))}if(await c.run?.($)===false)return;$.set(c.f)}if(this.story.includes(c))this.begin($);await $.ui.refresh?.()}
   async sideDone($,id,c,p){const S=this.sides[id],T=this.titles[id];if(!(c!==p&&$.has(p.f))&&await p.run?.($)===false)return;$.set(p.f);
-    if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99)){if(!$.S.quests?.[id])$.quest(id,curl(T),curl(c.goal||c.text||''));return $.ui.refresh?.()}if(await c.run?.($)===false)return;$.set(c.f)}
-    const more=this.left($,S);const txt=(typeof c.text==='function'?c.text($):c.text)||c.goal||$.S.quests?.[id]?.s||'';$.quest(id,curl(T),curl(txt),!more);await $.ui.refresh?.()}
+    if(c!==p){const left=c.parts.filter(q=>!$.has(q.f)&&(!q.if||ok($,q.if))).length,did=c.parts.filter(q=>$.has(q.f)).length;if(left&&did<(c.need||99)){if(!$.S.quests?.[id])$.quest(id,curl(T),curl((c.goal||c.text||'')+(NOTE[id]?.($)||'')));return $.ui.refresh?.()}if(await c.run?.($)===false)return;$.set(c.f)}
+    const more=this.left($,S);const txt=(typeof c.text==='function'?c.text($):c.text)||c.goal||$.S.quests?.[id]?.s||'';$.quest(id,curl(T),curl(txt+(more?NOTE[id]?.($)||'':'')),!more);await $.ui.refresh?.()}
   active($){return Object.keys(this.sides).map(id=>[id,this.step($,id)]).filter(q=>q[1])}
   people($,place){if(!this.open($))return[];const o=[],add=(id,x,y,turn)=>{id=frankie($,id);if(!$.S.crew.includes(id)&&!o.some(q=>q.id===id))o.push({id,x,y,turn:turn||0})};
     const c=this.now($);for(const p of[...(c?.who?[c]:[]),...this.live($,c)])for(const[id,x,y,t,w,q]of p.who||[])if((w||p.at?.[0]||c.at?.[0])===place&&(!q||q($)))add(id,x,y,t);
@@ -71,7 +73,7 @@ export const leans=($,l,at)=>{const p=l[at-1];return !l[at][0]&&!!p&&BAND.includ
 export const tell=($,...t)=>$.say(t.filter(Boolean).flatMap(script).map(l=>l[2]!=='?'?l:here($,l[0])?[l[0],l[1],'']:['you',l[1],'']).map((l,i,a)=>standIn($,a,i)?['you',l[1],'']:leans($,a,i)?null:l).filter(l=>l&&up($,l)).map(l=>[l[0]&&l[2]?l[0]+'!':frankie($,l[0]),l[1]]));
 // {id:[text, reply, {skill,dc,win,lose,if,as,set,like}]}. The reply is a script; win and lose are for when there’s a roll.
 export async function choose($,prompt,o){const list=Object.entries(o).filter(([,v])=>v).map(([id,[text,reply,x={}]])=>({id,text:curl(text),...x,liked:x.like?.[0],say:undefined,set:undefined,like:undefined}));const a=await $.ask(curl(prompt),list),[,reply,x={}]=o[a.id];
-  if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply&&(!a.own||a.more))await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());return a}
+  if(x.set)$.set(...[x.set].flat());if(x.like)$.like(...x.like);if(reply&&(!a.own||a.more))await tell($,reply);if(x.skill)await tell($,a.ok?x.win:x.lose);if(a.ok&&x.won)$.set(...[x.won].flat());if(x.skill&&!a.ok&&x.lost)$.set(x.lost);return a}
 // The same person, a different thing each time
 export const chat=(k,...l)=>$=>tell($,$.next(k,l));
 export const crew=($,k)=>$.S.crew.includes(k);

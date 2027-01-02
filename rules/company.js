@@ -59,6 +59,12 @@ tomas ledger ac-start|They've got the Common Air up on the wall there. In gold. 
 neve caldis ac-done|D'you think there's anybody left? Down there? / On Earth? My dear girl, somebody turned the light on. / That could be a timer. / Then somebody set the timer.
 juno caldis love-juno|You're smiling, Juno. / I'm squinting. / There's no sun. / …Walk in front, Your Highness.
 tomas juno love-juno|Six months I've been telling you to tell them. / You told me to mind the gasket. / It was a figure of speech.
+juno neve love-neve|You're walking on the ground. / Am I? / You always walk on top of things. / …I can't hold hands from up there.
+tomas neve love-neve|I made you both a packed lunch. / It's got a *note* in it. / Has it? How extraordinary.
+juno cass love-cass|You've done your buttons up wrong. / Have I, ma'am? / First time in your life. / Yes, ma'am. I was going to leave it.
+ledger cass love-cass|You have whistled the same tune for two hours. / Sorry. / I did not say that I minded. I have written it down.
+neve moru love-moru|You're jingling. / I am always jingling. / You're jingling *more*. / Yes.
+caldis moru love-moru|I do believe that you're blushing, madam. How does one tell? / The bells are getting warm.
 neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run out of things to hide behind. / Is it nice? / It's appalling. I recommend it.
 `.trim().split('\n').map(l=>{const i=l.indexOf('|'),[a,b,...f]=l.slice(0,i).split(' ');return{who:[a,b],need:f,lines:l.slice(i+1).split(' / ')}});
 export const CHAT=T;

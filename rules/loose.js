@@ -287,8 +287,8 @@ at(T,'tn-call',{first:async $=>{if($.S.place!=='ship')return;const[x,y]=[$.S.x,$
 at(T,'mi-c',{first:$=>say($,any($,'ice-pull','ice-hold','ice-go')&&`It's Thursday. You've got a rope in your hand.`)});
 at(T,'hu-crew',{last:async $=>{await choose($,'Seven people, and an eighth plate.',{sit:['Sit down at the eighth place, while he says it.',`It's a tin plate, with a fork. You're the one that they were waiting for. You're four years late.
      Cass gets to the end. He looks at you, and he goes on for another line, that isn't in the book.`,{set:'hu-sat',lean:'h1',like:['cass',2]}],
-    read:['Find out their names.',`They're on the mugs. You say them, and Cass says them after you, and Ledger says them after him.
-     ledger!: Ruiz. Anand. Bell. Mbeki. Castellan. Hughes. And the cat was called Pudding.`,{set:'hu-names',lean:'p1',like:['ledger',2]}],
+    read:['Find out their names.',`They're on the mugs. ${crew($,'ledger')?'You say them, and Cass says them after you, and Ledger says them after him.':'You say them, and Cass says them after you.'}
+     ${crew($,'ledger')?'ledger':'cass'}!: Ruiz. Anand. Bell. Mbeki. Castellan. Hughes. And the cat was called Pudding.`,{set:'hu-names',lean:'p1',like:['ledger',2]}],
     plate:['Take the eighth plate with you.',`You wash it, that night, in Skerry. Solveig puts it on the shelf with the others. She doesn't ask. She puts it at the front.`,{set:'hu-plate',lean:'m1',like:['moru',1]}]})}});
 at(S3,'a3-coup',{last:async $=>{await choose($,'It\'s quiet, in the Lane Hall. Slade\'s notebook has fallen open on the floor.',{read:['Read it.',`It's the sum. He's done it again, on the last page, this morning. He'd got a different answer.
      It's out by one. He's gone over it so many times that the pencil's gone through the paper. In the margin, he's written: *who is the one?*

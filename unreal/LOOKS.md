@@ -72,6 +72,38 @@ Three rules for all four worlds
 
 Patrol Post Eleven, the *Good Intent* and the *Constancy* on Tern, and the *Second Wind* at Brendan's Rest, are all interiors from the same shipbuilding tradition: rounded bulkheads, painted steel, a colored stripe at waist height. Tell them apart by who lives there. Post Eleven is spotless, with eleven made beds and one slept in. The *Good Intent* is a wreck, dark and iced. The *Constancy* is a working ship of the fleet. The *Second Wind* carries three hundred sick people on one engine, and every flat surface has somebody lying on it.
 
+## Enemies who borrow a body
+
+Seven kinds of enemy use another kind's model. Each has one mark that nobody else has, so that a player can see what's about to hurt them before it does. The browser hangs these on the upper spine (`BADGE` in `game/view.js`). Do the same with static meshes on the `spine_03` socket until they have models of their own.
+
+| Kind | Body | Its mark | What it's telling you |
+|---|---|---|---|
+| Bulwark | trooper | A steel slab across the back, two yellow stripes | Long shots bounce. Get close, or get round |
+| Cutthroat | raider | A red scarf, with a tail | It hides, and it comes back |
+| Lobber | gunner | Three orange charges in a row on its back | Get off the red squares |
+| Damper | trooper | A pack with a glowing blue ring | It drains Charge within five squares |
+| Fencer | raider | A white sash, shoulder to hip | It answers a missed blow |
+| Handler | raider | A gray box, a long aerial, a green light | Its hounds are lost without it |
+| Binder | medic | Three violet coils | It can hold one of you still |
+
+## Weather
+
+- **Tern** has snow going past sideways, out of doors: light at Skerry (it thickens while the storm's up, between the dive and the night in the Keel), heavy on the White Mile.
+- **Brendan's Rest** has sea mist coming in low: thick on the Stair and the causeway, thin in the orchard.
+- **Ombra** has rain, but only once the collar's been settled. Before that, it mustn't look as though it might.
+
+## What the browser can't show you
+
+The reference pictures are taken from above, with the walls cut low and the rooms mostly empty. Unreal has a camera at the captain's shoulder, so it has to add these:
+
+1. **Ceilings and windows.** Every indoor place needs full-height walls and a ceiling. On the *Perpetua*, every outer room has a row of lit windows with stars going slowly past.
+2. **Four ships that aren't the same ship.** Post Eleven, the *Good Intent*, the *Constancy* and the *Second Wind* share one kit. Tell them apart by who lives there. Post Eleven is spotless, and under-supplied. The *Good Intent* is bare: bunks stripped, notices up, biscuits counted. The *Constancy* froze with supper on the table. The *Second Wind* has four thousand people in it, and there's washing on every pipe.
+3. **Five shapes of ice.** The browser repeats one boulder. Use a pressure ridge that runs in a line, a snow-capped boulder, a clear blue slab on edge, a low drift with a lip, and a hull with ice up to its windows. Hulls are the skyline on the Strand and at Skerry.
+4. **A crowd that thins as you go down.** Forty or so on the Promenade in evening dress, thirty seated in the Meridian Room, a full house at the Little Opera. Then a dozen stewards below stairs, half a dozen in the Drive Gallery, and nobody you can see in the Baggage Hold until somebody coughs.
+5. **The Stargazers' Walk is its roof.** Build the dome first and the floor second. Kill most of the room's own light, so that the glass shows the sky instead of the chairs.
+6. **A lantern.** In the wood on Ombra the captain carries one from the Last Step on. It's small and amber, it reaches about ten paces, and it swings. Fungus marks the edge of every path.
+7. **No two stand-ins alike in one room.** Sixty-three small parts in Act 2 share two plain figures. Each has a recipe in `ACT2.md`: use it for color, hat, and what they're holding.
+
 ## Every place
 
 Sizes are in squares of 1.5 m. Sky is the color overhead and then at the horizon; fog is its color and where it starts and ends, in meters. Indoor places have neither.

@@ -1,6 +1,6 @@
 # The Spare Berth: setting and campaign
 
-This describes the game as it stands in version 1.66. It has three acts, 82 places, 142 side missions and 105 fights, and it can be played from the first card to the dunes at sunset.
+This describes the game as it stands in version 1.69. It has three acts, 82 places, 142 side missions and 101 fights, and it can be played from the first card to the dunes at sunset.
 
 ## The Hyades, 2847
 
@@ -98,21 +98,21 @@ Act 1 teaches the game on one ship and one moon, and ends with the way home clos
 | Threes | Cutter’s Dock | Threes: roll as often as you dare, closest to thirteen without going over wins the round. First to two rounds. Beat four different players. |
 | Something Knocking | Cutter’s Dock | The dead hauler Candlemas knocks at night, out on the Slag Flats. Find out why. |
 | A Thumb on the Scale | Cutter’s Row | The weigh clerk’s scales read light, and he can’t be the one to say so. Ferd, at the workbench on Cutter’s Row, never throws anything away. |
-| A Gold Tooth | Cutter’s Row | Somebody’s left a gold tooth in the wash house, and is too embarrassed to ask for it. Who on Cutter’s Row keeps his mouth shut? |
-| What the Dome Hears | Cutter’s Row | Old Mabry has heard a tick in the dome. Climb the ladder on the west side of town and see what’s making it. |
 | Weather | Cutter’s Row | Pax has never seen weather. The dome has a fire-mist line. Find the valve at the Air Works. |
+| What the Dome Hears | Cutter’s Row | Old Mabry has heard a tick in the dome. Climb the ladder on the west side of town and see what’s making it. |
 | Batch Forty | Cutter’s Row | Neve was told that the other children of her batch were placed with families. One of them is dying in the clinic. Search the bond records in Haskin’s office. |
+| A Gold Tooth | Cutter’s Row | Somebody’s left a gold tooth in the wash house, and is too embarrassed to ask for it. Who on Cutter’s Row keeps his mouth shut? |
 | Godmother | Shaft Nine, level two | Juno told Maddox that Imani still asks about her. Look by the canteen in the company town. |
 | Payday | The Air Works | Five weeks of real wages are locked in a safe on the Company Floor. Take the lift from the town, and mind the alarm. |
 | Somebody’s Drone | The Air Works | A survey drone called Biscuit is four days late for dinner. Follow the ping out on the Slag Flats. |
 | Seized Goods | The Lower Row | Oriel’s law-harp was seized and is in the store at the Air Works. Get it back. |
 | The Lamp That Stayed Lit | The Lower Row | Jory’s crawler vanished on the Slag Flats three days ago, but his lamp is still lit. Go out through the surface lock at the dock. |
-| The Common Air, in Three Acts | The Lower Row | The Inari Players have lost their captain an hour before the curtain. Go on in his place. |
 | An Old Promise | The Lower Row | Tikk’s family has owed a miner named Tully a full air tank for eighty-one years. Return it. |
-| The Toll | The Lower Row | Three young men are shaking down the stalls in the Lower Row. Mrs. Pim used to push one of them in a pram. |
 | Thin Air | The Lower Row | Hadda can see the miners fading. Read the regulator at the Air Works and find out where the air is going. |
 | Lights in Row Six | The Lower Row | Row Six has been sealed for a year. There’s light under the door. |
 | The Pawnshop | The Lower Row | Rikk wants to empty the guardhouse strongroom and give everything back. Go in through the guardhouse. |
+| The Toll | The Lower Row | Three young men are shaking down the stalls in the Lower Row. Mrs. Pim used to push one of them in a pram. |
+| The Common Air, in Three Acts | The Lower Row | The Inari Players have lost their captain an hour before the curtain. Go on in his place. |
 | Old Grinder | The Slag Flats | Old Grinder, a mining walker lost for thirty years, is digging straight for the town’s air main. Stop her. |
 
 ## Act 2: the long lanes
@@ -132,24 +132,24 @@ You’re invited to a party, and it turns out that somebody’s cutting the ship
 
 | Mission | Starts at | What it’s about |
 | --- | --- | --- |
-| The Spoon Strike | Below Stairs | The crew haven’t been paid since the spring. They’ve been paid in casino chips. You can only spend them upstairs, and they aren’t allowed upstairs. |
+| The Spoon Strike | Below Stairs | The crew haven’t been paid since the spring. They’ve been paid in casino chips. You can only spend them upstairs, and they aren’t allowed upstairs. It won’t hold for long. The House doesn’t like being looked at politely. |
 | Six Hundred Spoons | Below Stairs | Six hundred crew share two hundred bunks, under nine hundred empty cabins. Odile keeps the keys. |
-| The Captain Will Hear You: Lost Property | Below Stairs | Hetty Pike’s paying for a ring. It’ll take thirty-one months. |
+| The Captain Will Hear You: Lost Property | Below Stairs | Mr. Penhallow had a note under his door. He’s had it framed. |
 | Dead Letters: The Colonel | The Baggage Hold | Six people have stopped answering the door. The first was a colonel, who’d built a fort. It was from her sister. Her sister had been dead for six years when it got there. |
 | Behind the Wall | The Baggage Hold | Twenty-three people from Old Taygeta are living behind a wall in the hold. Father Luca, on the Promenade, has been feeding them. |
 | The Drawer of Charts | The Bridge | Mrs. Pereira wants to unroll one of the Captain’s charts for his birthday. He might give away which one he loves. Ask him, on the bridge, or look in the drawer. |
 | The Understudy | The Little Opera | Celestine Duval has lost her voice. Somebody below stairs is singing her part: try the laundry. |
 | The Piano Tuner | The Little Opera | Something that eats wire has stolen the piano tuner’s strings. It lives in the crew lockers, below stairs. |
-| A Tray With Ideas | The Long Corridor | A serving tray has been walking the Long Corridor for a week. There’s a workbench in the crew locker room, below stairs. |
+| Two Rooms, for the Quiet | The Long Corridor | Odile opened Sir Piers Dunmore’s two empty rooms with her own keys. She was put off at the next port. |
 | Eleven Small Wars | The Long Corridor | Colonel Ashdown, on the Long Corridor, is looking for a man with one glove. Bring Caldis to him. |
+| A Tray With Ideas | The Long Corridor | A serving tray has been walking the Long Corridor for a week. There’s a workbench in the crew locker room, below stairs. |
 | The Man in 212 | The Long Corridor | Mr. Harcourt’s breakfast is delivered every day to an empty chair. The infirmary must have a record. |
-| Two Rooms, for the Quiet | The Long Corridor | You paid Sir Piers Dunmore for his two empty rooms. He counted it. |
 | A Prince’s Debts | The Long Corridor | Advocate Serel has a bill for Caldis. It isn’t for what he’s lost. It’s for what he’s sent. |
 | Nineteen | The Meridian Room | Beat Rafael at Nineteen three times. He says nobody has since the spring. |
 | A Father’s Letter | The Meridian Room | Sione’s daughter hasn’t answered a letter in months. Ask at the purser’s desk, on the Promenade. |
 | Hide and Seek | The Promenade | Cordelia Wren is eight. She’s won hide-and-seek forty-one times in a row. She says that the other children are “so loud.” |
-| Eleven Who Asked | The Promenade | Eleven guests have asked to leave the Perpetua. The last was Nadia Feroz, on the Long Corridor. |
 | A Matter of Honor | The Promenade | Two dukes want to fight a duel by the fountain, and they’d like you to hold the coats. Speak to them when you’re ready. |
+| Eleven Who Asked | The Promenade | Eleven guests have asked to leave the Perpetua. The last was Nadia Feroz, on the Long Corridor. |
 | The Ballad of the Spare Berth | The Promenade | Fitch Merriweather is writing a ballad about you. He hasn’t met you before. It shows. |
 
 ### Ombra
@@ -158,33 +158,33 @@ The rain has been cut to three hours. Under the terraces there’s a forest two 
 
 | Mission | Starts at | What it’s about |
 | --- | --- | --- |
-| Two Thousand, Two Hundred and Six | Lantern Landing | Tomas’s sister Parisa is number 2,206 on Ledger’s list. Ledger has five facts about her. |
 | Thirteen | Lantern Landing | Ledger is looking for thirteen people from a village that Meliora says was never there. |
-| Second-Class Post | Lantern Landing | Harry went out on the Black Mere in the mail boat, twenty-six years ago. Somebody ought to find him, and tell Wick, before she goes to look for herself. |
 | The Landing Cup | Lantern Landing | Three courses on the Black Mere, and Harry’s cup for whoever wins them all. |
-| Something in the Reeds | Lantern Landing | Something in the reeds of the Black Mere has been tearing up Mags’s nets. |
-| Dead Letters: Big Olwen | Lantern Landing | Big Olwen thought they’d come to take the dogs away. It was only somebody asking how they were. |
 | The Smallest One | Lantern Landing | Ama’s baby is coming two months early, at Lantern Landing. |
-| The Verse About the Crab | Lantern Landing | Wick knows one verse of the crab song. There are three more. Len might have one. |
+| Second-Class Post | Lantern Landing | Harry went out on the Black Mere in the mail boat, twenty-six years ago. Somebody ought to find him, and tell Wick, before she goes to look for herself. |
+| Something in the Reeds | Lantern Landing | Something in the reeds of the Black Mere has been tearing up Mags’s nets. |
 | A Thing to Cook | Lantern Landing | Somebody ought to cook a proper supper. It needs mushrooms from the Last Step, a fish from the mere, and one bean from Zahra. |
+| Dead Letters: Big Olwen | Lantern Landing | Big Olwen thought they’d come to take the dogs away. It was only somebody asking how they were. |
+| The Verse About the Crab | Lantern Landing | Wick knows one verse of the crab song. There are three more. Len might have one. |
 | Nineteen | Lantern Landing | Juno never brought up nineteen people. One of them is mending nets at Lantern Landing. |
+| Two Thousand, Two Hundred and Six | Lantern Landing | Tomas’s sister Parisa is number 2,206 on Ledger’s list. Ledger has five facts about her. |
 | Lights for the Landing | Lantern Landing | Three of Wick’s lamps have gone out, on the Black Mere. |
-| Row Six | Terrace Nine | Behind the boilers in the Rain Office there’s a valve for Zahra’s beans. It’s the red one. |
-| Something for the Bees | Terrace Nine | Ibrahim’s bees have nothing to eat on Terrace Nine. There are flowers in the forest, if bees can live in the dark. |
-| Leave of Absence | Terrace Nine | Kip wants to leave Clearance without his mother losing her home. There are lockers in the back of the Rain Office. |
-| I Saw That | Terrace Nine | Somebody on the terrace is taking half an hour of water that isn’t theirs. The wet ground goes toward the tractor. |
+| Row Two | Terrace Nine | Yusra Haddad kept row two on Terrace Nine, and gave away her hour of water to row three. You came to Ombra last. |
 | The Ballad of the Spare Berth, on Ombra | Terrace Nine | Fitch has turned up on Ombra. Somebody at Meliora wants you to be the villain in it. |
-| The Captain Will Hear You: The Top Sluice | Terrace Nine | Every terrace gave Mrs. Hobb a row of beans. She says it’s disgraceful. |
+| The Captain Will Hear You: The Top Sluice | Terrace Nine | Dell Harrow has the top sluice, every night, for a year. |
 | Two Barrels | Terrace Nine | Maud Tansley told Clearance about the village, for two barrels of water. You told the terrace. Half of them already knew. |
+| I Saw That | Terrace Nine | Somebody on the terrace is taking half an hour of water that isn’t theirs. The wet ground goes toward the tractor. |
+| Row Six | Terrace Nine | Behind the boilers in the Rain Office there’s a valve for Zahra’s beans. It’s the red one. |
+| Leave of Absence | Terrace Nine | Kip wants to leave Clearance without his mother losing her home. There are lockers in the back of the Rain Office. |
 | A Page a Night | Terrace Nine | Mr. Hale reads one page of the names every night. He’s asked if somebody would read with him. |
-| The Deaf One | The Hollow Way | The Deaf One has lost her hearing horn. Somebody at the Landing might have something the right shape. |
+| Something for the Bees | Terrace Nine | Ibrahim’s bees have nothing to eat on Terrace Nine. There are flowers in the forest, if bees can live in the dark. |
 | What the Wood Remembers | The Hollow Way | The wood is trying to show you something. |
+| The Deaf One | The Hollow Way | The Deaf One has lost her hearing horn. Somebody at the Landing might have something the right shape. |
+| The Dry Men | The Long Barn | Somebody’s stealing water from Terrace Nine. There are barrel tracks on the Last Step. |
 | Four Meters | The Long Barn | There’s a well under the Long Barn. They dug it in the dry year, and it never reached water. |
 | A Very Small Court | The Long Barn | The valley needs a judge who isn’t anybody’s cousin. Caldis Vo Annath has run away from exactly that chair for twenty years. |
-| The Dry Men | The Long Barn | Somebody’s stealing water from Terrace Nine. There are barrel tracks on the Last Step. |
-| Property of Meliora | The Rain Office | Meliora has sent another audit machine to collect Ledger. She’s newer, and she’s polite, and she’s got a form with his serial number on it. |
 | One of Forty | The Rain Office | There’s a clerk in the Rain Office with Neve’s face. Her contract’s in the staff drawer. |
-| Everybody Hide | The Village That Isn’t There | The village has hidden from the company for twenty-six years. The company’s got better lamps now. Nan Orla wants somebody to give them all lessons. |
+| Everybody Hide | The Village That Isn’t There | The village has hidden from the company for twenty-six years. The company’s got better lamps now. Nan Orla wants somebody to give them all lessons. The lamps are getting nearer every night. |
 | What Orange Looks Like | The Village That Isn’t There | Teo has never seen daylight. He’ll meet you at the top of the forest, on the Last Step. |
 | The Fourteenth House | The Village That Isn’t There | There’s a fourteenth house in the village of Thirteen. Nobody has ever mentioned it. |
 
@@ -196,7 +196,7 @@ A town that says it has plenty, and hasn’t. Cass reads his log out loud every 
 | --- | --- | --- |
 | The Left Half and the Right Half | Farewell Light | Donal and Fitz have kept Farewell Light for thirty years. They haven’t spoken for nine of them. Donal would like you to tell Fitz that he’s a stubborn old goat. |
 | Eleven Hooks | Patrol Post Eleven | Eleven people left Post Eleven. Cass has kept their hooks. He’d like to know they’re all right, and he’d never ask. |
-| The Bear | Skerry | Nils says there’s a bear on the Mile. It’s white, it’s as big as a house, and it hums. |
+| The Bear | Skerry | Nils says there’s a bear on the Mile. It’s white, it’s as big as a house, and it hums. He isn’t very good at waiting. |
 | The Doctor’s Round | Skerry | Tern’s last doctor left in the spring. Sister Solveig has a list of who’s poorly, and a shelf with one bottle on it. |
 | The Green Lamp | Skerry | Hanne Rask hasn’t lit her lamp since her son left. She says she’s run out of oil. |
 | Corporal Finch’s Wedding | Skerry | Birk and Lotte never had a wedding. You’ve got to give everyone a dinner, and neither of them could say why they hadn’t. |
@@ -207,18 +207,18 @@ A town that says it has plenty, and hasn’t. Cass reads his log out loud every 
 | The Slow One | The Keel | The Skerry Band has got a drum, a squeezebox and half a tuba. It hasn’t got a clarinet. |
 | What Tor Knitted | The Kettle | Tor ran the Kettle for thirty years, and never wrote anything down. He knitted it. There are nine scarves, and nobody can read them. |
 | Waiting for Spring | The Store | You can’t dig a grave in forty feet of ice. So Tern’s dead are kept at the back of the Store until there’s a thaw. There hasn’t been one for forty years. |
-| The Captain Will Hear You: Signe’s Share | The Store | All of Skerry went out on the ice with lamps, for Signe Ness. |
-| Somebody from the Company | The Strand | Dray sent a man to buy Juno off the ship. He’s gone home without her. |
+| The Captain Will Hear You: Signe’s Share | The Store | Halvard Ness eats at a different house every night. |
+| Somebody from the Company | The Strand | Dray sent a man to buy Juno off the ship. You paid him to go home. He was relieved. |
 | They Get Dinner | The Strand | Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You moved him along the Strand, out of sight of the ship. |
 | The Eastern Hulls | The Strand | There are people out at the eastern hulls who never come to the Keel. Skerry says they like it that way. Otto says nobody’s asked. |
 | The Warm End | The Strand | Something’s been biting through Pipaluk’s ropes. She doesn’t mind the ropes. She minds about whoever’s on them. |
 | Nine Drawers | The Strand | There’s a bond clerk on the Strand with nine drawers of other people’s debts, and no way home. |
 | Number Seventy-Two | The Strand | Marit Holm’s daughter was number seventy-two at Corrigan Station. Marit has walked across six miles of ice to hit somebody. |
-| The Ballad of the Spare Berth, on Tern | The Strand | Fitch had been telling people on Tern that he was you. They’d given him soup. They’d given him seconds. |
 | Dead Letters: The Professor | The Strand | Professor Quell went out on the ice because nobody would print his paper. They’d printed it fourteen years ago, under his assistant’s name. |
+| The Ballad of the Spare Berth, on Tern | The Strand | Fitch had been telling people on Tern that he was you. They’d given him soup. They’d given him seconds. |
 | A Dry Coat | The White Mile | Landfall leaves dry coats on the White Mile, for whoever needs one. They’ve started leaving yours by name. |
-| Number Twenty-Two | The White Mile | Somebody’s walking about on Tern with no shoes on. |
 | The Breakup Cup | The White Mile | There’s a race on Tern, when the ice breaks up. Pipaluk, Sten and Bertha the snowplow are all in it. There are three courses. |
+| Number Twenty-Two | The White Mile | Somebody’s walking about on Tern with no shoes on. |
 
 ### Brendan’s Rest
 
@@ -236,17 +236,17 @@ Eleven hundred people, one hospice, and a ship nobody else will take. Moru keeps
 | The One About the Priest | The Field of Bells | Ada was ninety-four, and she died laughing. She never got to the end of the joke. Somebody must know it. |
 | We’ll Go and Sit Down | The First Ship | The *Amity* was towed in after the first ship. She’s down there. Nobody’s been aboard for two hundred years. |
 | Brother Anselm’s Day Off | The Kitchen | Brother Anselm’s been on his holidays for six days, and he hasn’t had one yet. Sister Oonagh wants him off the premises. |
-| The Captain Will Hear You: Bed Nineteen | The Long Ward | Nell Osk nursed bed nineteen until he could stand. |
+| The Captain Will Hear You: Bed Nineteen | The Long Ward | He asked. She gave him the water. It didn’t make it all right. |
 | Thirty Trees | The Long Ward | The man in bed twenty-two was in Brother Fintan’s tent, on Pell. He’s known Fintan since the day he got here. He hasn’t said. |
 | The Man Who Signed | The Long Ward | Mr. Quillon was a bond officer, on Inari, for forty years. He signed eleven thousand of them. He signed Juno’s. |
 | Eleven and Thirty | The Long Ward | Two more of Batch Forty have turned up on the Long Ward. They walked here. They’d heard there was a door. |
 | Something for the Garden | The Orchard | Director Solheim came to charge you for the rain. The sum came out the other way: Meliora owed them. She sent the bill as it was. |
-| One Line Each | The Scriptorium | Everybody who’s ever come through the Door gets one line in the Book. Brother Leo is four thousand lines behind. |
 | Ninety-One Years Overdue | The Scriptorium | There’s a book missing from the Scriptorium. It was borrowed ninety-one years ago. The fine’s got large. |
+| One Line Each | The Scriptorium | Everybody who’s ever come through the Door gets one line in the Book. Brother Leo is four thousand lines behind. |
 | A Second Wind | The Second Wind | The Second Wind got three hundred and twelve people here on one engine. Captain Tovar would like her to go home on two. |
-| It’s Free at the Top | The Stair | Lorcan sells tickets on the Stair for beds that are free. You went down and told everybody. About half had already paid. |
+| It’s Free at the Top | The Stair | Lorcan sells tickets on the Stair for beds that are free. You bought the book. He had another. |
+| If Somebody Calls | The Stair | Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says there’s a boat calling, on the old channel. Nobody else can hear it. He’s talking about going down to have a look for himself. |
 | The Lieutenant Regrets | The Stair | You’ve got a letter of safe conduct. It’s signed by a commander, and it’s got tea on it. |
-| If Somebody Calls | The Stair | Sergeant Dahl had the watch here for the Protectorate, until they forgot about him. He says there’s a boat calling, on the old channel. Nobody else can hear it. |
 | The Ballad of the Spare Berth, on the Stair | The Stair | Fitch had come to play for the Long Ward. He’d got as far as the bottom of the Stair. |
 
 ### Mr. Oyelaran and the Patience
@@ -277,19 +277,19 @@ The ring station where the Protectorate governs, with all five powers in dock an
 | Mission | Starts at | What it’s about |
 | --- | --- | --- |
 | Is He Spoken For? | Secunda, Arrivals | Mrs. Pruett would like to have tea with Ledger. She’s filled in a form about it. So has he. |
-| Forty Coats | Secunda, Arrivals | There are forty order guards hiding in a sick bay on Arrivals. They’ve taken off their coats, and they haven’t got anything else to put on. |
 | Are You Sure? | Secunda, Arrivals | Lieutenant Lisle, who tried to take the Perpetua into the lane, is on a bench in Arrivals. Halloran brought him in, and then nobody knew who to give him to. |
+| Forty Coats | Secunda, Arrivals | There are forty order guards hiding in a sick bay on Arrivals. They’ve taken off their coats, and they haven’t got anything else to put on. |
 | Lost Twice | Secunda, Arrivals | Mrs. Pruett keeps losing Ludmila’s form, and Mrs. Pruett has never lost anything in her life. Ask her about question nine. |
 | Stand By | The Lane Hall | You took the chair in Secunda Control, so that Wilf could lie down for ten minutes. He slept for six hours. |
 | With Good Wishes | The Long Parade | A shop on the Long Parade is selling air filters, in lovely white boxes. You’ve seen the boxes before. |
 | Not Since My Grandmother | The Long Parade | Auntie Soon’s pot has been on the boil for sixty-one years. A flame eats air, so flames aren’t allowed. |
-| Every Sandwich on the Ring | The Long Parade | Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal. |
 | Dead Letters: The Under-Secretary | The Long Parade | Mr. Pym hadn’t opened his mail for seven years. He’d been sure it was all complaints. All but fourteen were. |
 | The Captain Will Hear You: The Bottom Drawer | The Long Parade | It’s locked up for twenty years. There are two keys. |
 | The Ballad of the Spare Berth, on the Parade | The Long Parade | The Resident’s office wanted Fitch to sing that everything was all right. |
+| Every Sandwich on the Ring | The Long Parade | Mrs. Farrant owns every sandwich on Secunda. Her storeroom was emptied onto the Parade. She was insured, and it’s gone on the price. |
 | Until Countermanded | The Residency | Slade ran out of the back door last night. There was a new order this morning. It had his name on it. |
-| A Pair of Sensible Shoes | The dark piece | Mr. Grumm had the shoe shop in the dark piece. Maren Achterberg turned his lights off. She remembers his name. |
 | Until the Last Page | The dark piece | The Secunda Quintet were on the last page when the lights went out. There were five of them. They’re in five different fleets now. |
+| A Pair of Sensible Shoes | The dark piece | Mr. Grumm had the shoe shop in the dark piece. Maren Achterberg turned his lights off. She remembers his name. |
 
 ### Chicago
 
@@ -310,14 +310,14 @@ The letter was typed at Union Station by six people, and one of them’s still t
 | Since Christmas | The Brown Line | Mrs. Delacroix has been going round on the Brown Line since Christmas. She’s got her key in her glove. |
 | Dead Letters: The Ninth Postman | The Chicago River | The last one was for a postman. He’d been carrying it himself for eighteen years. |
 | One Duck | The Chicago River | Ottoline feeds the ducks on the Chicago River. There aren’t any ducks. |
-| Dragged Through the Garden | The Loop | Mr. Papadakis hasn’t made a true Chicago dog in his life. He’s got the dog. He’s missing the other eight things. Nobody’s ever to mention ketchup. |
 | A Dog Called Halsted | The Loop | There’s a dog in the Loop. He’s got a sandwich in his mouth, and he isn’t eating it. |
+| Dragged Through the Garden | The Loop | Mr. Papadakis hasn’t made a true Chicago dog in his life. He’s got the dog. He’s missing the other eight things. Nobody’s ever to mention ketchup. |
 | Berth 4,117 | The Loop | There are passes for Honor Whitcombe’s ships, for sale on the street. They’ve all got the same number. |
 | Near the Top | Union Station | Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one. |
+| The Captain Will Hear You: The Mail | Union Station | They wrote back. |
 | There’s Always Next Year | Union Station | The Union Station Cubs haven’t won a game since anybody can remember. It isn’t clear who they’ve been playing. |
 | How It Ends | Union Station | It’s the only film in Chicago. It’s called “The Lady from Duluth”. Nobody knows how it ends. The last reel’s been gone for sixty years. |
 | There Were Six of Us | Union Station | There were six of them who wrote the letter. Miss Okafor would like the others to know somebody answered. |
-| The Captain Will Hear You: The Mail | Union Station | They wrote back. |
 | The Ballad of the Spare Berth, All of It | Union Station | Fitch finished it. He sang the whole thing, in Union Station, to forty thousand people. |
 
 ## People who run through the whole story
@@ -339,4 +339,14 @@ The letter was typed at Union Station by six people, and one of them’s still t
   2. Whichever of the three you leave till last is already hurt when you come back to it. On the *Perpetua*, the lane to Pell has shut, and nobody can choose it.
   3. On Secunda, Secretary Slade arrests Cass for leaving Post Eleven without being relieved. Cass won’t resist a lawful arrest. You’re one short until the Residency, where the Resident relieves him properly.
   4. Brother Anselm dies on Secunda.
+- Levelling, as of 1.67:
+  1. **Paths are subclasses.** Three for each class, chosen once at level 3 and locked. The choice shows what each will bring at levels 7, 11, 15 and 19.
+  2. **Skill trees** replace talents and habits. Three trees of five steps for each class, a point at every even level: ten of fifteen by level 20. The fifth step of a tree is its mastery.
+  3. **Skill points** at every odd level from 3: two, and half the Intelligence modifier on top. No more than five in one skill.
+  4. **Knacks** stay at 2, 10 and 16.
+  5. The player levels everybody by hand unless they press “Choose for me,” which is offered for every person at every level. Somebody left aboard is levelled the next time they come ashore.
+- Whoever stays aboard does a job that can be felt ashore (`rules/bonds.js JOB`).
+- Every big choice costs one of the crew’s good opinion, and whoever it is says so (`rules/voices.js COSTS`).
+- Rolls get harder with each world already finished, so the order of Act 2 is felt in conversation as well as in fights.
+- Agreed, and still to build: people join on good or poor terms, depending on what you did on their world. Somebody who stops trusting you asks for a word, and then leaves. Romance with Juno, Caldis, Neve, Cass or Moru, where every step lets the player choose how far it goes; a friendship of the same weight with Tomas and Ledger.
 - The voices are placeholders until the script stops changing.

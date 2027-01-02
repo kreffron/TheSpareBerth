@@ -133,8 +133,11 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
   const a=await choose($,'He’s gray in the face, with a darn in his glove. Not a wicked man. He’s been handed a piece of paper.',{page:['"Page one, Commander. What does your oath say the post is?"','',{skill:'lore',dc:21,lever:'co-wept',win:`cass: "The watch shall be kept wheresoever there be persons in want of it." It's on page one, sir. I used to think it was about the station.
       Vane takes the book. He's not opened one in years. He reads it, with his lips moving.
       vane: Well, blast.`,lose:`vane: It says a lot of things, son. I had it by heart, once.`,won:'va-turned',like:['cass',2]}],
-    letter:['Show him the letter. All four parts.','',{skill:'insight',dc:20,win:`He reads the first page, and he sits down on somebody's bunk. It hasn't been sat on for two years.
-      vane: "Look to your own defense, and your own bread." Eleven weeks. They've had this for eleven weeks. And they sent me out here for some bottles of air.`,lose:`vane: Good Lord. That's above my grade. Turn it over, would you? I haven't seen it.`,won:'va-turned'}],
+    letter:[parts($.S)===4?'Show him the letter. All four parts.':'Show him the letter, as much of it as you\'ve got.','',{skill:'insight',dc:20,win:`He reads the first page, and he sits down on somebody's bunk. It hasn't been sat on for two years.
+      vane: ${f($,'letter-3')?'"Look to your own defense, and to your own bread."':f($,'letter-2')?'"It is not the weather, and it is not temporary."':'"We have all found it useful." Useful to *what*?'} Eleven weeks. They've had this for eleven weeks. And they sent me out here for some bottles of air.`,lose:`vane: Good Lord. That's above my grade. Turn it over, would you? I haven't seen it.`,won:'va-turned'}],
+    rep:known($,'d')&&['"You\'ll have heard how I do things, Commander. If that were an order, I\'d carry it out."',`vane: Yes. I have heard that.
+      He reads his piece of paper again. He holds it a bit further off.
+      vane: It hasn\'t got a name on it, has it? I did notice. I thought that if I didn\'t say so, then it wouldn\'t count.`,{set:'va-turned',like:['cass',2]}],
     cass:['"It isn\'t my post. Cass?"',`He'd very much like it if they didn't.
       cass: I can't be relieved, sir. I'm sorry. I've looked it up. It's got to be "properly". And I don't think that this is properly.
       cass: I'd like to stay on watch. You can put it down as mutiny. I've got the form.`,{set:'ca-refused',like:['cass',3]}]});

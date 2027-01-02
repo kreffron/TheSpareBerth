@@ -135,9 +135,9 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
       rules:['"With an inspector. And a cap."',`drayman: Whose inspector?
        ledger: I have some availability.
        It's the first time you've ever seen her worried.`,{set:'ru-cap',like:['ledger',2]}]})}},
-  {f:'po-mel',at:['long',12,7,'A folding table, with a clean cloth on it'],who:[['hart',12,6,0]],run:async $=>{await tell($,`hart: Captain! Clemency Hart. I do the scheduling, for Meliora. I've so looked forward to this.
-     You know the voice. *It isn't cruelty, it's scheduling.*
-     hart: We've a lovely ship in. Six hundred berths. I'm just taking names, for Thursday week.
+  {f:'po-mel',at:['long',12,7,'A folding table, with a clean cloth on it'],who:[['hart',12,6,0]],run:async $=>{await tell($,f($,'ht-met')?`hart: Captain! You've dried out. I *am* glad.${f($,'ht-sign')?`
+     hart: I've had your signature copied. It's gone to all nine worlds. They've found it *so* reassuring.`:''}`:`hart: Captain! Clemency Hart. I do the scheduling, for Meliora. I've so looked forward to this.
+     You know the voice. *It isn't cruelty, it's scheduling.*`,`hart: We've a lovely ship in. Six hundred berths. I'm just taking names, for Thursday week.
      queue: The air's going to be gone by Monday.
      hart: I know. Isn't it dreadful? But if I let people on before the day, there's nobody to meet them at the other end, and then the whole month goes.`);
      await choose($,'There\'s a boy next to her, doing the stamps. He\'s about sixteen.',{ombra:['"You turned off the rain on Ombra."',`hart: The dry year. Yes. That was one of my first.
@@ -148,6 +148,10 @@ S3.chapter({f:'a3-call',at:['ship',22,7,'Nobody, on every channel'],goal:'Nine d
        hart: That was beautiful. I do mean that. I'll see that it's passed on.
        She's written it down. The boy looks at what she's written, and he gets up, and he walks off down the street without his coat.
        hart: Oh, what a pity. He had such a neat hand.`,lose:`hart: I do understand. I'll make a note of it.`,won:'ha-boy'}],
+      tues:f($,'ht-slade')&&['"Is it still coming on a Tuesday?"',`hart: It's Mondays, now. And Wednesdays.
+       She squares up the cards in front of her. They were square already.
+       hart: I did ask, you know. After you'd gone. I rang up the Secretary's office, and I said, "What's it *for*?" He said that it was only temporary.
+       hart: I've had it in the diary ever since. I keep on moving it.`,{set:'ht-asked',like:['tomas',1]}],
       take:['Take a timetable.',`It's beautifully printed.`]});
      await tell($,`hart: Do take a pen. They're free.`)}},
   {f:'po-tern',at:['long',9,3,'Una Thorsen, on a suitcase'],who:[['una',9,2,0],['nasrin',11,2,-.6]],run:async $=>{await tell($,`una: We came. There was a radio, and there was a letter on it. It said, "Look to one another." So I got my hat.

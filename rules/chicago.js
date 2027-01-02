@@ -407,7 +407,7 @@ C.chapter({f:'ci-down',at:['ship',22,7,'A blue light'],goal:'That\'s Earth.',run
   if(f($,'fr-aboard'))await tell($,`Frankie's got hold of your arm, and a needle. That coat's had a hole in the elbow since the Lungs.
    frankie: Hold still. I'm still cross with you.
    You hold still.`);
-  for(const id of['juno','caldis'])if(f($,'love-'+id)){$.ui.mood?.('artemis');await LOVE[id]($);break}
+  for(const id of['juno','caldis','neve','cass','moru'])if(f($,'love-'+id)){$.ui.mood?.('artemis');await LOVE[id]($);break}
   await tell($,`You'd have to know where to look. It's six or seven stars, in the shape of a V. It's the face of a bull.
    winnie: Is that you? Is that where you're from?
    you: That one’s Tern. And that one, there, has a bell on it.
@@ -420,7 +420,16 @@ const LOVE={juno:$=>tell($,`She comes back up the sand. She sits down against yo
    juno: I'm going to spend it on you. Every minute. It's going to be awful.`),
  caldis:$=>tell($,`caldis: I've been trying to think of something devastating.
    He opens his mouth. He shuts it.
-   caldis: No. It's gone. I'm afraid that I'm simply happy. How perfectly mortifying. Do keep hold of my hand.`)};
+   caldis: No. It's gone. I'm afraid that I'm simply happy. How perfectly mortifying. Do keep hold of my hand.`),
+ neve:$=>tell($,`She comes and sits down in front of you, and leans back, and pulls your arms round her like a coat.
+   neve: There's no doors. Have you noticed? It's just a beach. It doesn't shut.
+   neve: I've stopped doing sums. I did one this morning, and it came out as you.`),
+ cass:$=>tell($,`cass: I've got the log here, sir. I thought I'd do it out here, while there's light.
+   He writes the date. He writes one word. He looks at it, and then he looks at you, and he puts his pencil away.
+   cass: Present, ${$.S.hero?.name||'sir'}.`),
+ moru:$=>tell($,`She sits down behind you, and the wind stops.
+   moru: I am looking at your thread. It is wearing a little.
+   She's already got another one in her hand. It's blue, like the lake.`)};
 export function summary($){const x=k=>f($,k),o=[`People have a name for you, now. It’s “${title($.S)}.”`,...portrait($.S)];
   o.push(x('end-league')?'Nineteen worlds meet on the first Tuesday, in a room with a kettle. Nobody can speak twice.':x('end-reform')?'The flag’s still there. Every world has a key to it. There’s weekly tea, and it’s in the oath.':x('end-charter')?'The air’s run by the companies, under a cap. Ledger is the inspector. They’re terrified.':'Every world went its own way. Una Thorsen rings round on Sundays, to see who’s all right.');
   o.push(x('an-both')?'The road’s open, both ways. There are twenty-six thousand Chicagoans on Tern. They’ve started a baseball team.':x('an-know')?'Tomas had four hundred in his first class. By the spring there were nine cities on the waiting list.':x('an-berth')?'The board at Union Station hasn’t stopped moving since.':'You told them no, to their faces. And then you missed your ship, all nine of you, and nobody ever mentioned it again.');

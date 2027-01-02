@@ -156,6 +156,11 @@ T.side('papers','Nine Drawers',['tn-strand','tn-dive'],[
    await choose($,'There\'s a stove going, thirty feet away, in a barrel.',{burn:['Look at the drawers. Look at the barrel.',`He looks for quite a long time.
      bond: They'd say I'd lost them.
      bond: It is, isn't it? It's shocking.`,{set:'pa-burn',like:['juno',2]}],
+     name:['"Who left you behind? I want his name."','',{skill:'intimidation',dc:16,win:`He gives you the name. He gives you the rank, and the cabin number, and what he has on his toast.
+     bond: You won't *do* anything to him?
+     you: I'm going to write him a letter.
+     He thinks about that. Then he picks up the first drawer, and looks at the barrel, and looks at you. You nod.`,lose:`bond: Please don't shout. I've had such a day.
+     Ragna's heard you. She comes across, with a spoon, and stands in between.`,won:'pa-burn',lost:'pa-cake'}],
      cake:['"Come and have some supper."',`bond: I can't. I've got a paper on the table.
      But he comes. It's Ragna who gives him the good plate. She knows just who he is.
      ragna: He's nobody to do his buttons up. Look at him.`,{set:'pa-cake',like:['cass',1]}]})}},

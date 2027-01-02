@@ -17,6 +17,15 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
      pip: Underneath, there's the Kettle. There's a hole in the world, up behind the town, and it's hot, and somebody clever put a pump on it. It warms the houses, and then it goes down there and it warms the sea. That's why there is a sea.`],
     tell:['"Magnus says you won\'t say what you saw."',`pip: I said I'd seen nothing. That's just what I saw. Not a fish. Not a weed growing.
      pip: And there was something with a light on it, going up and down. It isn't ours.`,{like:['cass',1]}],
+    ear:['Lie down, and put your ear to the ice.','',{skill:'perception',dc:16,win:`It takes a minute. It isn't a whistle. It goes round, and round, and then it stops, as if it had seen you.
+     you: There's a motor.
+     pip: You got that through *that?* …Sixty years Magnus has been telling me it's his hip.`,lose:`You can't hear anything. You can't get up, either. Your ear's stuck.
+     pip: Hold still. Everybody does it once.
+     She breathes on it until it comes off.`,won:'pip-ear',like:['cass',1]}],
+    ice:['Look at the side of the hole. Look at the lines in it.','',{skill:'science',dc:15,win:`There's a line for every night, like the rings in a tree. They start off as thin as paper. The one at the bottom's as thick as your hand.
+     you: It's getting quicker.
+     pip: I know. I've been trying not to do the sum. You've got a pencil, haven't you? I can see you've got a pencil.`,lose:`It's blue. It's very pretty. You say so.
+     pip: It is, isn't it? I hate it.`,won:'pip-ice'}],
     go:['Take a suit off the hook.',`She's got ice in her eyebrows.
      pip: Have you done it before?
      you: I've been in space.
@@ -124,7 +133,7 @@ T.chapter({f:'tn-dive0',id:'pip',at:['strand',21,12,'A woman, looking down a hol
       Two of the others put theirs down too.`,lose:`recruit: It's not for the town. It's for the fight. Aksel says that if they get it, then they'll never… Sarge? Sarge!`,won:'hu-boys',like:['cass',1]}],
     quiet:['Put out the lamp.','',{skill:'stealth',dc:19,win:`It's dark, all of a sudden. You know where the door is, and they don't.`,lose:`There's a crash. It was the mess lamp.`,won:'hu-dark'}],
     fight:['"Put it down."',`"Make me," says somebody at the back, who isn't seventeen.`]});
-  await battle($,[['enforcer',5,7,'Landfall Sergeant'],['raider',3,6,'Landfall Hauler 1'],['trooper',6,6,'Landfall Rifle 1'],['spotter',4,7,'Landfall Lookout'],...(f($,'hu-boys')?[]:[['raider',2,7,'Landfall Hauler 2'],['burner',7,7,'Landfall Welder']])],{scale:f($,'hu-boys')||f($,'hu-dark')?.8:.92,goal:{type:"alarm",who_:"Landfall Rifle 1",text:"One of them’s off up the ladder, to fetch the others. Stop him."}},`The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
+  await battle($,[['enforcer',5,7,'Landfall Sergeant'],['raider',3,6,'Landfall Hauler 1'],['trooper',6,6,'Landfall Rifle 1'],['spotter',4,7,'Landfall Lookout'],...(f($,'hu-boys')?[]:[['raider',2,7,'Landfall Hauler 2'],['burner',7,7,'Landfall Welder']])],{scale:f($,'hu-boys')||f($,'hu-dark')?.8:.92,way:f($,'hu-dark')?null:[{q:'The sergeant hasn’t got his rifle off his shoulder yet. He’s reading the side of a sack.',text:'“There are two hundred tons of it. Go up the ladder, and leave the hatch open behind you.”',skill:'persuasion',dc:f($,'hu-boys')?16:19,win:'“And if somebody asks who let you in?” he says.\n“Nobody asks here,” you say. “You’ve just got too much.”\nHe looks at GOOD WISHES for a long time. He props the hatch open with his own boot.',lose:'“We’ve had five years of being told to leave things open,” he says.'},{text:'“Who told you it was bought? Which of you saw the receipt?”',skill:'insight',dc:19,win:'They all look at one another. It goes round twice. It ends up on a small man at the back, with a clipboard, who’d like to be somewhere else.\n“Right,” says the sergeant. “You’re explaining that to my mother.”',lose:'“I’ve seen it,” says a small man at the back. He’s got a clipboard. People believe a clipboard.'}],goal:{type:"alarm",who_:"Landfall Rifle 1",text:"One of them’s off up the ladder, to fetch the others. Stop him."}},`The boy's left his knife where you can reach it. He's looking hard at the ceiling.`);
   await tell($,`They've gone up the ladder, faster than they came down. They've left the sledge.
    cass: They mined the food. And then they let everyone go hungry next to it.
    cass!: Sir, I'd like to be angry. I don't think I've got the hang of it.
