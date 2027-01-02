@@ -34,9 +34,9 @@ export class Fight{
     for(const id of unused(me)){const q=STUNT[id],a=aimFor(s,me,id),on=!!me[q[2]]&&!!a&&!(Array.isArray(a)&&!a.length),b={kind:'technique',cost:q[2],on,tell:q[1]};if(q[3]==='self')B('stunt:'+id,q[0],b);else if(q[3]==='place'){const r=id==='blink'?8:1;B('stunt:'+id,q[0],{...b,aim:'tile',radius:0,range:r,tiles:this.tilesIn(r,c=>id==='blink'?canLand(s,me,c):E.open(E.at(s,c.x,c.y))&&!E.occupied(s,c.x,c.y))})}else B('stunt:'+id,q[0],{...b,aim:'unit',targets:(Array.isArray(a)?a:[]).map(u=>({unit:this.ref(u)}))})}
     const pick=(id,name,l,o)=>B(id,name,{aim:'unit',cost:'bonus',...o,on:(o.on??!!me.bonus)&&l.length>0,targets:l.map(u=>({unit:this.ref(u)}))});
     if(me.markDice)pick('mark','Mark',E.foes(s,me).filter(t=>dist(t,me)<=24&&E.sees(s,me,t)&&t.cond.marked!==me),{on:!!(me.bonus||me.freeMark),tell:`+${me.markDice}d6 a hit`});
-    if(me.poolMax)pick('touch','Healing touch',E.friends(s,me).filter(a=>dist(a,me)<=2&&(a.down||a.hp<a.hpMax)),{on:!!me.bonus&&me.pool>0,tell:`${E.touchSize(me)} of ${me.pool} hit points`});
+    if(me.poolMax)pick('touch','Healing touch',E.friends(s,me).filter(a=>dist(a,me)<=E.touchReach(me)&&(a.down||a.hp<a.hpMax)),{on:!!me.bonus&&me.pool>0,tell:`${E.touchSize(me)} of ${me.pool} hit points`});
     if(me.command){pick('order','Order',E.foes(s,me).filter(t=>E.answer(s,me,t).length),{tell:'An ally attacks'});B('rally','Rally',{cost:'bonus',on:!!me.bonus&&me.rallies>0,tell:'Shields back, 6 tiles'})}
-    if(me.rift)B('step','Rift step',{cost:'bonus',aim:'tile',radius:0,range:6,on:!!me.bonus&&me.charge>=E.stepCost(me),tiles:this.tilesIn(6,c=>E.canStep(s,me,c))});
+    if(me.rift)B('step','Rift step',{cost:'bonus',aim:'tile',radius:0,range:6,on:E.freeStep(me)||!!me.bonus&&me.charge>=E.stepCost(me),free:E.freeStep(me),tiles:this.tilesIn(6,c=>E.canStep(s,me,c))});
     if(me.weapons.some(g=>g.suppress||me.path==='gunner'&&g.twoHanded))B('suppress','Suppress',{aim:'tile',radius:me.supR||1,range:14,on:!!me.action,tiles:this.tilesIn(14,c=>E.sees(s,me,c))});
     if(me.weapons.some(g=>!g.melee&&!g.power))B('overwatch','Overwatch',{on:!!me.action,tell:'Waits, then fires'});
     B('dash','Dash',{on:!!(me.action||quick),cost:quick?'bonus':'action'});if(E.foes(s,me).some(f=>dist(f,me)<=1))B('disengage','Disengage',{on:!!(me.action||quick)&&!me.disengaged,cost:quick?'bonus':'action'});
@@ -48,7 +48,7 @@ export class Fight{
     for(const k of Object.keys(GRENADES))if(s.bag[k])B('throw:'+k,GRENADES[k].name,{kind:'bag',aim:'tile',radius:GRENADES[k].radius,range:GRENADES[k].range,on:!!me.action,left:s.bag[k],tell:GRENADES[k].note,tiles:this.tilesIn(GRENADES[k].range,c=>E.sees(s,me,c))});
     for(const k of Object.keys(STIM))if(s.bag[k]){const l=E.friends(s,me).filter(a=>!a.ward&&(a===me||k!=='shot'&&k!=='smoke'&&k!=='quick'&&dist(a,me)<=1)&&useful(k,a));pick('use:'+k,stimName(k),l,{kind:'bag',left:s.bag[k],tell:bagNote(k)})}
     if(canAsk(s,me))B('ask','“Give it up”',{on:!!me.action,chance:askPct(s,me)});if(me.windMax)B('second','Second Wind',{cost:'bonus',on:!!(me.wind&&me.bonus&&me.hp<me.hpMax)});
-    pick('medkit','Medkit',E.friends(s,me).filter(a=>dist(a,me)<=1&&(a.down||a.hp<a.hpMax)),{on:!!me.bonus&&me.kits>0,left:me.kits||0});
+    pick('medkit','Medkit',E.friends(s,me).filter(a=>dist(a,me)<=E.kitReach(me)&&(a.down||a.hp<a.hpMax)),{on:!!me.bonus&&me.kits>0,left:me.kits||0});
     out.push({id:'end',name:'End turn',on:true,cost:'free',aim:'none'});return out}
   // Where they could go, and what it would mean to be there
   moves(){const s=this.s,me=this.me,F=E.foes(s,me);this.map=E.reach(s,me,Math.max(0,me.move-me.moved));return[...this.map.values()].filter(t=>t.d).map(t=>{const see=F.filter(f=>E.sees(s,f,t));return{x:t.x,y:t.y,d:t.d,seenBy:see.length,coveredFrom:see.filter(f=>E.cover(s,f,t)>0).length,threat:Math.round(F.reduce((q,f)=>q+E.threat(s,f,me,t),0)),red:!!Tricks.inDanger(s,t.x,t.y,me)}})}

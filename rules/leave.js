@@ -16,19 +16,21 @@ export const parts=S=>1+THREE.filter(k=>F(S).has(MAP[k].part)).length;
 export const COUNT=['none','one','two','three','four'],Count=n=>COUNT[n][0].toUpperCase()+COUNT[n].slice(1);
 // Somebody who hasn’t joined you yet can only be met where they live
 const HOME={caldis:'pp',ledger:'om',cass:'tn',moru:'br'};
-export const stranger=(S,w)=>!!HOME[w]&&!S.crew.includes(w)&&!(S.bench||[]).includes(w)&&F(S).has('act2')&&port(S)!==HOME[w];
+// …and somebody who has left the ship isn’t anywhere (stakes.js)
+export const stranger=(S,w)=>(S.gone||[]).includes(w)||!!HOME[w]&&!S.crew.includes(w)&&!(S.bench||[]).includes(w)&&F(S).has('act2')&&port(S)!==HOME[w];
 // The first three were always all there on the liner, before there was anybody to swap with
 export const TRIO=['juno','tomas','neve'];
-export const together=(S,w)=>TRIO.includes(w)&&F(S).has('act2')&&port(S)==='pp'&&!F(S).has('pp-table');
+export const together=(S,w)=>TRIO.includes(w)&&!(S.gone||[]).includes(w)&&F(S).has('act2')&&port(S)==='pp'&&!F(S).has('pp-table');
 // What it says at the top of the screen when there’s nowhere that you have to be
 export const chartGoal=S=>{const n=doneOf(S);return over(S,'br')?'Secunda has page two. It’s on the chart, in the cockpit.':n===3?'Four parts, and no way to read them. Brendan’s Rest is on the chart, in the cockpit.':n?`${Count(parts(S))} parts of four. Choose where to look next, on the chart in the cockpit.`:'Three more letters like yours went out: to the Perpetua, to Ombra and to Tern. Choose one on the chart, in the cockpit.'};
 // Which side missions go when a place is left for good: the flag that says so, and the missions. Whoever writes the missions says so.
 export const CLOSES={};
 export const closes=(flag,...titles)=>{const was=CLOSES[flag];CLOSES[flag]=()=>[...(was?was():[]),...titles.flatMap(t=>Object.keys(t))]};
 export const lapsed=(S,id)=>Object.keys(CLOSES).some(k=>S.flags.has(k)&&CLOSES[k]().includes(id));
-// Fights grow with you by themselves. This does the same for anything that’s a roll: how far off you are from who it was written for
-const MADE={pp:7.5,om:10.5,tn:13.5};
-export const tilt=S=>{const m=F(S).has('act2')&&MADE[port(S)];return m&&!F(S).has('ac')?Math.max(-2,Math.min(2,Math.round((S.level-m)/3.5))):0};
+// Fights grow with you by themselves. This does the same for anything that’s a roll. The liner and Ombra were written to be first, and Tern to be third:
+// every world you’ve already finished makes the next one’s rolls 2 harder, and Tern starts 4 easier to make up for it. The Rest is always fourth, and is as written.
+const FIRST={pp:0,om:0,tn:-4};
+export const tilt=S=>{const k=F(S).has('act2')&&!F(S).has('ac')?port(S):null;return k in FIRST?FIRST[k]+2*THREE.filter(w=>w!==k&&over(S,w)).length:0};
 // The last way out of somewhere: says what you’d be leaving unfinished, and lets you think again
 export async function goodbye($,flag,where){const l=Object.entries($.S.quests||{}).filter(([k,q])=>!q.d&&CLOSES[flag]().includes(k)).map(([,q])=>q.t);if(!l.length)return true;
   return(await $.ask(`There’s no coming back ${where} after this. Unfinished: ${l.join(', ')}.`,[{id:'go',text:'“We’re done here.”'},{id:'no',text:'“Not yet.”'}])).id==='go'}

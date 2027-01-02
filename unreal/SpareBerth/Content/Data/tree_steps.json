@@ -1,0 +1,608 @@
+[
+ {
+  "Name": "tough",
+  "title": "Tough",
+  "tell": "+2 hit points per level",
+  "kind": "talent",
+  "icon": "tough",
+  "classes": [
+   "vanguard",
+   "keeper"
+  ]
+ },
+ {
+  "Name": "dig",
+  "title": "Dig In",
+  "tell": "+2 more armor whenever something’s covering you.",
+  "kind": "habit",
+  "icon": "dig",
+  "classes": [
+   "vanguard",
+   "infiltrator",
+   "fieldtech",
+   "adept",
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "mendself",
+  "title": "Walk It Off",
+  "tell": "If nobody’s hurt you since your last turn, you get back hit points equal to twice your level.",
+  "kind": "habit",
+  "icon": "mendself",
+  "classes": [
+   "vanguard",
+   "fieldtech",
+   "adept",
+   "keeper",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "wind",
+  "title": "Second Wind",
+  "tell": "Once a fight, get back a third of your hit points as a bonus action",
+  "kind": "talent",
+  "icon": "wind",
+  "classes": [
+   "vanguard",
+   "adept",
+   "marshal",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "immovable",
+  "title": "Immovable",
+  "tell": "You can’t be shoved or knocked flat, and you have +2 armor while you’re below half your hit points.",
+  "kind": "mastery",
+  "icon": "immovable",
+  "classes": [
+   "vanguard"
+  ]
+ },
+ {
+  "Name": "running",
+  "title": "Running Start",
+  "tell": "If you’ve moved 4 tiles or more, your first hit does extra damage equal to your level.",
+  "kind": "habit",
+  "icon": "running",
+  "classes": [
+   "vanguard",
+   "infiltrator",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "cleave",
+  "title": "Follow Through",
+  "tell": "When you hit somebody up close, somebody else who’s beside both of you takes three quarters as much.",
+  "kind": "habit",
+  "icon": "cleave",
+  "classes": [
+   "vanguard",
+   "keeper",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "nail",
+  "title": "Heads Down",
+  "tell": "Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again.",
+  "kind": "habit",
+  "icon": "nail",
+  "classes": [
+   "vanguard",
+   "pathfinder",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "closer",
+  "title": "Last Word",
+  "tell": "+2 to hit, and extra damage equal to half your level, against anybody below half their hit points.",
+  "kind": "habit",
+  "icon": "closer",
+  "classes": [
+   "vanguard",
+   "infiltrator",
+   "adept",
+   "pathfinder",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "breakthem",
+  "title": "Break Them",
+  "tell": "When you put somebody down, one of their friends nearby loses heart: −2 to hit until your next turn.",
+  "kind": "mastery",
+  "icon": "breakthem",
+  "classes": [
+   "vanguard"
+  ]
+ },
+ {
+  "Name": "guard",
+  "title": "Bodyguard",
+  "tell": "You, and anyone right beside you, have +1 armor",
+  "kind": "talent",
+  "icon": "guard",
+  "classes": [
+   "vanguard"
+  ]
+ },
+ {
+  "Name": "tuner",
+  "title": "Shield Tuner",
+  "tell": "Extra shield points equal to your level",
+  "kind": "talent",
+  "icon": "tuner",
+  "classes": [
+   "vanguard",
+   "fieldtech",
+   "adept",
+   "keeper"
+  ]
+ },
+ {
+  "Name": "riposte",
+  "title": "Give and Take",
+  "tell": "Once a round, when somebody beside you hits you, you hit them back.",
+  "kind": "habit",
+  "icon": "riposte",
+  "classes": [
+   "vanguard",
+   "keeper",
+   "marshal",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "notoday",
+  "title": "Not Today",
+  "tell": "Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points.",
+  "kind": "habit",
+  "icon": "notoday",
+  "classes": [
+   "vanguard",
+   "fieldtech",
+   "adept",
+   "keeper",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "standbehind",
+  "title": "Stand Behind Me",
+  "tell": "Once a fight, when a friend within 2 tiles would go down, you take the blow instead.",
+  "kind": "mastery",
+  "icon": "standbehind",
+  "classes": [
+   "vanguard"
+  ]
+ },
+ {
+  "Name": "vanish",
+  "title": "Out of Sight",
+  "tell": "You start every fight hidden.",
+  "kind": "habit",
+  "icon": "vanish",
+  "classes": [
+   "infiltrator",
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "quick",
+  "title": "Quick Draw",
+  "tell": "You act much sooner in a fight, and have +2 movement in the first round",
+  "kind": "talent",
+  "icon": "quick",
+  "classes": [
+   "infiltrator",
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "swift",
+  "title": "Swift",
+  "tell": "+2 movement",
+  "kind": "talent",
+  "icon": "swift",
+  "classes": [
+   "infiltrator",
+   "pathfinder",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "opener",
+  "title": "First Word",
+  "tell": "Your first hit each turn does extra damage equal to your level, if they haven’t been hurt yet.",
+  "kind": "habit",
+  "icon": "opener",
+  "classes": [
+   "infiltrator",
+   "adept",
+   "pathfinder",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "goneagain",
+  "title": "Gone Again",
+  "tell": "The first time you put somebody down in a fight, you’re hidden again.",
+  "kind": "mastery",
+  "icon": "goneagain",
+  "classes": [
+   "infiltrator"
+  ]
+ },
+ {
+  "Name": "trip",
+  "title": "Low Blow",
+  "tell": "Your first hit each turn can knock them flat.",
+  "kind": "habit",
+  "icon": "trip",
+  "classes": [
+   "infiltrator",
+   "keeper",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "press",
+  "title": "Press On",
+  "tell": "Once a turn, when you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack.",
+  "kind": "habit",
+  "icon": "press",
+  "classes": [
+   "infiltrator",
+   "pathfinder",
+   "marshal",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "critical",
+  "title": "Killer Instinct",
+  "tell": "Critical hits on 19 and 20",
+  "kind": "talent",
+  "icon": "critical",
+  "classes": [
+   "infiltrator",
+   "adept",
+   "pathfinder",
+   "marshal",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "nowitness",
+  "title": "No Witnesses",
+  "tell": "A hit from hiding rolls its precision dice twice, and keeps the better.",
+  "kind": "mastery",
+  "icon": "nowitness",
+  "classes": [
+   "infiltrator"
+  ]
+ },
+ {
+  "Name": "breath",
+  "title": "Breathe Out",
+  "tell": "If you haven’t moved this turn, your guns have +2 to hit, and extra damage equal to half your level.",
+  "kind": "habit",
+  "icon": "breath",
+  "classes": [
+   "infiltrator",
+   "fieldtech",
+   "pathfinder",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "marksman",
+  "title": "Sharpshooter",
+  "tell": "Ignore low cover, and no penalty at long range",
+  "kind": "talent",
+  "icon": "marksman",
+  "classes": [
+   "infiltrator",
+   "pathfinder",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "cleanshot",
+  "title": "One Clean Shot",
+  "tell": "Once a fight, your first shot at somebody behind cover or a shield ignores both.",
+  "kind": "mastery",
+  "icon": "cleanshot",
+  "classes": [
+   "infiltrator"
+  ]
+ },
+ {
+  "Name": "medic",
+  "title": "Field Medic",
+  "tell": "Your medkits restore extra hit points equal to twice your level",
+  "kind": "talent",
+  "icon": "medic",
+  "classes": [
+   "fieldtech",
+   "keeper"
+  ]
+ },
+ {
+  "Name": "hands",
+  "title": "Field Hands",
+  "tell": "Your medkits, and anything else you heal with, put back shields equal to your level as well.",
+  "kind": "habit",
+  "icon": "hands",
+  "classes": [
+   "fieldtech",
+   "keeper"
+  ]
+ },
+ {
+  "Name": "nobodyleft",
+  "title": "Nobody Left Behind",
+  "tell": "Your medkits work from 3 tiles away, and clear whatever else is wrong with the person.",
+  "kind": "mastery",
+  "icon": "nobodyleft",
+  "classes": [
+   "fieldtech"
+  ]
+ },
+ {
+  "Name": "cell",
+  "title": "Spare Cell",
+  "tell": "You get 2 Charge back whenever you roll a critical, or put somebody down.",
+  "kind": "habit",
+  "icon": "cell",
+  "classes": [
+   "fieldtech",
+   "adept",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "chain",
+  "title": "Arc Jump",
+  "tell": "Shock, thermal and force shots, and your Pulse or Arc Bolt, jump to one more enemy within 3 tiles, for just as much.",
+  "kind": "habit",
+  "icon": "chain",
+  "classes": [
+   "fieldtech",
+   "adept"
+  ]
+ },
+ {
+  "Name": "reserves",
+  "title": "Deep Reserves",
+  "tell": "Extra Charge equal to half your level",
+  "kind": "talent",
+  "icon": "reserves",
+  "classes": [
+   "fieldtech",
+   "adept"
+  ]
+ },
+ {
+  "Name": "overload",
+  "title": "Overload",
+  "tell": "The first power you use in each fight costs nothing, and rolls twice the dice.",
+  "kind": "mastery",
+  "icon": "overload",
+  "classes": [
+   "fieldtech"
+  ]
+ },
+ {
+  "Name": "shields",
+  "title": "Shields Up",
+  "tell": "Your whole crew starts every fight with extra shields equal to half your level.",
+  "kind": "habit",
+  "icon": "shields",
+  "classes": [
+   "fieldtech",
+   "adept",
+   "keeper",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "breaker",
+  "title": "Shield Breaker",
+  "tell": "Your hits on a shielded foe do extra damage equal to your level",
+  "kind": "talent",
+  "icon": "breaker",
+  "classes": [
+   "fieldtech"
+  ]
+ },
+ {
+  "Name": "tuned",
+  "title": "Tuned",
+  "tell": "The first time each friend’s shield breaks in a fight, half of it comes straight back.",
+  "kind": "mastery",
+  "icon": "tuned",
+  "classes": [
+   "fieldtech"
+  ]
+ },
+ {
+  "Name": "stillwater",
+  "title": "Still Water",
+  "tell": "You get 1 Charge back on any turn when you don’t use a gift.",
+  "kind": "mastery",
+  "icon": "stillwater",
+  "classes": [
+   "adept"
+  ]
+ },
+ {
+  "Name": "saidtwice",
+  "title": "Said Twice",
+  "tell": "Once a fight, a gift you aim at one enemy lands on a second, within 3 tiles of the first.",
+  "kind": "mastery",
+  "icon": "saidtwice",
+  "classes": [
+   "adept"
+  ]
+ },
+ {
+  "Name": "thinplace",
+  "title": "Thin Place",
+  "tell": "The first hit on each of your friends in a fight does half.",
+  "kind": "mastery",
+  "icon": "thinplace",
+  "classes": [
+   "adept"
+  ]
+ },
+ {
+  "Name": "calledit",
+  "title": "Called It",
+  "tell": "Once a fight, a shot at your marked foe that would have missed hits instead.",
+  "kind": "mastery",
+  "icon": "calledit",
+  "classes": [
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "cleanfinish",
+  "title": "Clean Finish",
+  "tell": "Putting down your marked foe gives you back a technique you’ve used.",
+  "kind": "mastery",
+  "icon": "cleanfinish",
+  "classes": [
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "shoulder",
+  "title": "Shoulder to Shoulder",
+  "tell": "+1 to hit for each friend beside you, up to 2.",
+  "kind": "habit",
+  "icon": "shoulder",
+  "classes": [
+   "pathfinder",
+   "keeper",
+   "marshal"
+  ]
+ },
+ {
+  "Name": "onwatch",
+  "title": "On Watch",
+  "tell": "Once a round, you shoot the first enemy that moves where you can see it, in good range.",
+  "kind": "mastery",
+  "icon": "onwatch",
+  "classes": [
+   "pathfinder"
+  ]
+ },
+ {
+  "Name": "opendoor",
+  "title": "Open Door",
+  "tell": "Your healing touch reaches 3 tiles, and the first one in each fight costs nothing.",
+  "kind": "mastery",
+  "icon": "opendoor",
+  "classes": [
+   "keeper"
+  ]
+ },
+ {
+  "Name": "everybodyin",
+  "title": "Everybody In",
+  "tell": "Friends inside your shelter shake off being pinned or knocked flat as their turn starts.",
+  "kind": "mastery",
+  "icon": "everybodyin",
+  "classes": [
+   "keeper"
+  ]
+ },
+ {
+  "Name": "grit",
+  "title": "Backs to the Wall",
+  "tell": "+2 to hit and damage while below half your hit points",
+  "kind": "talent",
+  "icon": "grit",
+  "classes": [
+   "keeper",
+   "marshal",
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "sitdown",
+  "title": "Sit Down",
+  "tell": "Once a fight, your heavy blow costs whoever it lands on their next turn.",
+  "kind": "mastery",
+  "icon": "sitdown",
+  "classes": [
+   "keeper"
+  ]
+ },
+ {
+  "Name": "allofyou",
+  "title": "All of You",
+  "tell": "Rally gives back hit points as well as shields, equal to your level.",
+  "kind": "mastery",
+  "icon": "allofyou",
+  "classes": [
+   "marshal"
+  ]
+ },
+ {
+  "Name": "onthebeat",
+  "title": "On the Beat",
+  "tell": "The attacks you order have +2 to hit, and pin whoever they hit.",
+  "kind": "mastery",
+  "icon": "onthebeat",
+  "classes": [
+   "marshal"
+  ]
+ },
+ {
+  "Name": "salute",
+  "title": "Salute",
+  "tell": "When a fight starts you challenge their best. They have −2 to hit you, and worse aim at anyone else, until one of you falls.",
+  "kind": "mastery",
+  "icon": "salute",
+  "classes": [
+   "marshal"
+  ]
+ },
+ {
+  "Name": "threedoors",
+  "title": "Three Doors",
+  "tell": "Your first two rift steps in each fight cost nothing: no Charge, and not your bonus action.",
+  "kind": "mastery",
+  "icon": "threedoors",
+  "classes": [
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "through",
+  "title": "Through and Through",
+  "tell": "A critical hit with a blade carries on, for just as much, into another enemy beside them.",
+  "kind": "mastery",
+  "icon": "through",
+  "classes": [
+   "riftblade"
+  ]
+ },
+ {
+  "Name": "folded",
+  "title": "Folded Away",
+  "tell": "Once a fight, when you’d go down, you’re somewhere else instead, with 1 hit point.",
+  "kind": "mastery",
+  "icon": "folded",
+  "classes": [
+   "riftblade"
+  ]
+ }
+]

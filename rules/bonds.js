@@ -24,7 +24,18 @@ export const BOND={
     {pick:'moru-vow',a:['mo2-ring','One Each',{all:{ac:1}},'Everyone in the crew has +1 armor.'],b:['mo2-rest','In the Morning',{me:{ac:1,sp:10},you:{unbreakable:1}},'Moru has +1 armor and +10 shields, and once per full rest you stay up at 1 hit point.']}]};
 const add=(o,x)=>{for(const k in x)if(k==='skill')for(const s in x.skill)(o.skill||={})[s]=(o.skill[s]||0)+x.skill[s];else o[k]=(o[k]||0)+x[k]};
 // Everything somebody gains from who they’re standing next to. S: the saved story, id: whose sheet.
-export function gains(S,id){const o={};for(const c of S.crew||[]){if(cool(S,c))continue;const r=rank(S.likes?.[c]||0,c),B=BOND[c]||[];for(let i=0;i<r;i++){let g=B[i];if(!g)continue;if(g.pick){g=[g.a,g.b].find(x=>S.flags.has(x[0]))?.[2];if(!g)continue}if(g.all)add(o,g.all);if(id===c&&g.me)add(o,g.me);if(id==='you'&&g.you)add(o,g.you)}}for(const g of gifts(S)){if(g.all)add(o,g.all);if(id==='you'&&g.you)add(o,g.you)}return o}
+// What somebody does for you while they’re aboard and you’re ashore. Leaving a person behind isn’t leaving them out.
+//   all: for everybody who went. you: for the captain. pay and rest are read by the story (story.js)
+export const JOB={
+  juno:{all:{sp:4},say:'Juno’s been over everybody’s seals before you left. +4 shields.'},
+  tomas:{you:{kits:1},say:'Tomas has put a spare medkit in your bag. He says not to look at the label.'},
+  neve:{all:{skill:{stealth:1,perception:1}},say:'Neve’s listening to their radio, and telling you what’s round the corner. +1 to Stealth and Perception.'},
+  caldis:{pay:.1,say:'Caldis is keeping the books. Whatever you’re paid, it comes to a tenth more.'},
+  ledger:{all:{dmg:1},say:'Ledger has read up on who you’re likely to meet. +1 damage.'},
+  cass:{all:{speed:1},say:'Cass is on the radio, calling the ground ahead. +1 movement.'},
+  moru:{rest:.15,say:'Moru has the kettle on. A breather gives back more.'}};
+export const jobs=S=>(S.bench||[]).filter(c=>JOB[c]&&S.flags.has('act2'));
+export function gains(S,id){const o={};for(const c of jobs(S)){if(JOB[c].all)add(o,JOB[c].all);if(id==='you'&&JOB[c].you)add(o,JOB[c].you)}for(const c of S.crew||[]){if(cool(S,c))continue;const r=rank(S.likes?.[c]||0,c),B=BOND[c]||[];for(let i=0;i<r;i++){let g=B[i];if(!g)continue;if(g.pick){g=[g.a,g.b].find(x=>S.flags.has(x[0]))?.[2];if(!g)continue}if(g.all)add(o,g.all);if(id===c&&g.me)add(o,g.me);if(id==='you'&&g.you)add(o,g.you)}}for(const g of gifts(S)){if(g.all)add(o,g.all);if(id==='you'&&g.you)add(o,g.you)}return o}
 export function apply(u,g){u.ac+=g.ac||0;u.speed+=g.speed||0;u.kits+=g.kits||0;u.spMax=u.sp+=g.sp||0;if(g.charge&&u.chargeMax)u.charge=u.chargeMax+=g.charge;if(g.unbreakable)u.unbreakable=(u.unbreakable||0)+1;if(g.crit)u.critOn-=g.crit;if(g.hit||g.dmg)for(const w of u.weapons){w.atk+=g.hit||0;w.bonus+=g.dmg||0}for(const k in g.skill)u.skill[k]+=g.skill[k];return u}
 // For the character page: what each rank brings, and whether you have it yet
 export const ladder=(S,id)=>{const r=rank(S.likes?.[id]||0,id);return(BOND[id]||[]).map((g,i)=>{const p=g.pick&&[g.a,g.b].find(x=>S.flags.has(x[0]));return{name:RANKS[i+1],have:i<r,text:g.say||(p?`${p[1]}. ${p[3]}`:i<r?'There’s something to say to each other, aboard the ship.':'Something neither of you has said yet.')}})};

@@ -50,11 +50,6 @@
   "tell": "You act much sooner in a fight, and have +2 movement in the first round"
  },
  {
-  "Name": "arm",
-  "title": "Good Arm",
-  "tell": "Your grenades throw two more dice, and are harder to dodge"
- },
- {
   "Name": "medic",
   "title": "Field Medic",
   "tell": "Your medkits restore extra hit points equal to twice your level"
@@ -63,15 +58,5 @@
   "Name": "wind",
   "title": "Second Wind",
   "tell": "Once a fight, get back a third of your hit points as a bonus action"
- },
- {
-  "Name": "silver",
-  "title": "Silver Tongue",
-  "tell": "+2 to Persuasion, Deception, Insight and Intimidation"
- },
- {
-  "Name": "study",
-  "title": "Quick Study",
-  "tell": "+2 to Engineering, Systems, Science, Medicine and Lore"
  }
 ]

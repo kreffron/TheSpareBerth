@@ -7,6 +7,8 @@ p:arcbolt lightning-arc|p:patch healing|p:recharge energy-shield|p:jam robot-ant
 s:sweep sword-spin|s:triple triple-shells|s:bash door|s:disarm drop-weapon|s:opener opened-food-can|s:finish decapitation|s:aim target-shot|s:taunt angry-eyes|s:bolster armor-upgrade|s:vanish hidden|s:snare hunting-bolas|s:cover shield-reflect|s:through bullet-impacts|s:watch eye-target|s:guard sword-clash|s:bleed bleeding-wound|s:burst heavy-bullets|s:second heart-plus|s:mark compass|s:blink teleport|s:pact shaking-hands|s:shout megaphone
 mark crosshair|touch hand|order backward-time|rally rally-the-troops|step portal|suppress bullets|over watchtower|dash run|dis dodging|hide hood|rush sprint|plant land-mine|surge heart-beats|drive overdrive|lever lever|work wrench|ask conversation|bag knapsack|second heart-plus|kit first-aid-kit|undo return-arrow|end player-next
 `.trim().split(/[|\n]/).map(l=>l.trim().split(' '));
+// The trees and their steps (rules/trees.js): t:<id>
+for(const[k,n]of Object.entries((await import('../rules/trees.js')).SYMBOL))M.push(['t:'+k,n]);
 const ALT={'heart-beats':'heart-organ','drop-weapon':'drop-weapon',order:'pointing',foam:'fire-extinguisher','backward-time':'pointing','plasma-bolt':'plasma-bolt'};
 const out={},miss=[];for(const[k,n]of M){const i=J.icons[n]||J.icons[ALT[n]]||J.icons[J.aliases?.[n]?.parent];if(!i){miss.push(k+'='+n);continue}out[k]=i.body.replace(/ ?fill="currentColor"/g,'').replace(/<path /g,'<path ')}
 if(miss.length)console.log('missing',miss.join(' '));

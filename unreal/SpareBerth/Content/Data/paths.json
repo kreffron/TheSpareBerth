@@ -1,0 +1,698 @@
+[
+ {
+  "Name": "gunner",
+  "cls": "vanguard",
+  "title": "Gunner",
+  "tell": "Suppress with any two-handed gun, and pinned foes have a harder time resisting.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Wider",
+    "tell": "You suppress five tiles across instead of three."
+   },
+   {
+    "level": 11,
+    "title": "Bigger Belt",
+    "tell": "+3 damage with every gun you carry."
+   },
+   {
+    "level": 15,
+    "title": "Dug In",
+    "tell": "+1 armor, and 6 more shields."
+   },
+   {
+    "level": 19,
+    "title": "Weather",
+    "tell": "+2 to hit, and critical hits one number sooner."
+   }
+  ]
+ },
+ {
+  "Name": "shock",
+  "cls": "vanguard",
+  "title": "Shock",
+  "tell": "Rush: as a bonus action, run at a foe.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Shoulder First",
+    "tell": "+2 movement, and +1 armor."
+   },
+   {
+    "level": 11,
+    "title": "Through Them",
+    "tell": "+3 damage, and critical hits one number sooner."
+   },
+   {
+    "level": 15,
+    "title": "Momentum",
+    "tell": "+2 movement, and +2 to hit."
+   },
+   {
+    "level": 19,
+    "title": "Landslide",
+    "tell": "+5 damage, and once a rest you stay up at 1 hit point."
+   }
+  ]
+ },
+ {
+  "Name": "bulwark",
+  "cls": "vanguard",
+  "title": "Bulwark",
+  "tell": "If you didn’t move on your turn, you have +2 armor until your next one.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Plate",
+    "tell": "8 more shields."
+   },
+   {
+    "level": 11,
+    "title": "Set",
+    "tell": "+1 armor, and +2 to hit."
+   },
+   {
+    "level": 15,
+    "title": "Rooted",
+    "tell": "Once a rest, you stay up at 1 hit point."
+   },
+   {
+    "level": 19,
+    "title": "The Last Wall",
+    "tell": "+2 armor, and +4 damage."
+   }
+  ]
+ },
+ {
+  "Name": "ghost",
+  "cls": "infiltrator",
+  "title": "Ghost",
+  "tell": "Stay hidden while moving up to half your speed.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Nobody There",
+    "tell": "+3 to Stealth, and +1 movement."
+   },
+   {
+    "level": 11,
+    "title": "Between Heartbeats",
+    "tell": "+2 to hit, and +2 to Stealth."
+   },
+   {
+    "level": 15,
+    "title": "Cold Trail",
+    "tell": "Another d6 of precision damage."
+   },
+   {
+    "level": 19,
+    "title": "Rumor",
+    "tell": "Critical hits one number sooner, and +2 movement."
+   }
+  ]
+ },
+ {
+  "Name": "saboteur",
+  "cls": "infiltrator",
+  "title": "Saboteur",
+  "tell": "Plant a mine: 3d6 thermal to the first foe that steps on it.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Bigger Bang",
+    "tell": "Your mines do 6d6."
+   },
+   {
+    "level": 11,
+    "title": "Fingers in Everything",
+    "tell": "+2 to hit, and +3 to Systems and Engineering."
+   },
+   {
+    "level": 15,
+    "title": "Short Fuse",
+    "tell": "+2 movement, and critical hits one number sooner."
+   },
+   {
+    "level": 19,
+    "title": "Chain Reaction",
+    "tell": "Your mines do 9d6, and you have +3 damage."
+   }
+  ]
+ },
+ {
+  "Name": "scout",
+  "cls": "infiltrator",
+  "title": "Scout",
+  "tell": "You act sooner in every fight, and have +1 movement.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Eyes On",
+    "tell": "+2 to hit."
+   },
+   {
+    "level": 11,
+    "title": "Soft Ground",
+    "tell": "+2 movement, and +2 to Stealth."
+   },
+   {
+    "level": 15,
+    "title": "First Blood",
+    "tell": "Another d6 of precision damage."
+   },
+   {
+    "level": 19,
+    "title": "Already Gone",
+    "tell": "Critical hits one number sooner, and +3 damage."
+   }
+  ]
+ },
+ {
+  "Name": "medic",
+  "cls": "fieldtech",
+  "title": "Medic",
+  "tell": "Your healing restores extra hit points equal to your level.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Steady Hands",
+    "tell": "Two more medkits, and +3 to Medicine."
+   },
+   {
+    "level": 11,
+    "title": "House Calls",
+    "tell": "+2 movement, and 8 more shields."
+   },
+   {
+    "level": 15,
+    "title": "Triage",
+    "tell": "4 more Charge, and +1 armor."
+   },
+   {
+    "level": 19,
+    "title": "Last Resort",
+    "tell": "Once a rest, you stay up at 1 hit point. And 4 more Charge."
+   }
+  ]
+ },
+ {
+  "Name": "droneop",
+  "cls": "fieldtech",
+  "title": "Drone Operator",
+  "tell": "Your Sentry Drone no longer needs to be sustained.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Two Pairs of Eyes",
+    "tell": "Your drone hits half as hard again."
+   },
+   {
+    "level": 11,
+    "title": "Hardened Link",
+    "tell": "+1 armor, and 4 more Charge."
+   },
+   {
+    "level": 15,
+    "title": "Second Rotor",
+    "tell": "Your drone hits harder again by half."
+   },
+   {
+    "level": 19,
+    "title": "Swarm",
+    "tell": "Your drone hits harder still, and you have 6 more Charge."
+   }
+  ]
+ },
+ {
+  "Name": "overclocker",
+  "cls": "fieldtech",
+  "title": "Overclocker",
+  "tell": "3 more Charge, and your powers are harder to resist.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Bigger Cell",
+    "tell": "4 more Charge."
+   },
+   {
+    "level": 11,
+    "title": "Clean Signal",
+    "tell": "Your powers are harder still to resist."
+   },
+   {
+    "level": 15,
+    "title": "Heat Sink",
+    "tell": "6 more shields, and 2 more Charge."
+   },
+   {
+    "level": 19,
+    "title": "Redline",
+    "tell": "Your powers are much harder to resist, and 4 more Charge."
+   }
+  ]
+ },
+ {
+  "Name": "warden",
+  "cls": "adept",
+  "title": "Warden",
+  "tell": "Use Ward to protect an ally within 2 tiles.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Wider Arms",
+    "tell": "You can Ward a friend 4 tiles away."
+   },
+   {
+    "level": 11,
+    "title": "Thick Air",
+    "tell": "+2 armor."
+   },
+   {
+    "level": 15,
+    "title": "Long Arms",
+    "tell": "You can Ward a friend 6 tiles away, and +1 armor."
+   },
+   {
+    "level": 19,
+    "title": "Held Breath",
+    "tell": "6 more Charge, and 6 more shields."
+   }
+  ]
+ },
+ {
+  "Name": "reader",
+  "cls": "adept",
+  "title": "Reader",
+  "tell": "Advantage on every Insight roll, and you see it coming: +1 armor in a fight.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "One Step Ahead",
+    "tell": "+1 armor, and +2 to hit."
+   },
+   {
+    "level": 11,
+    "title": "Deep Water",
+    "tell": "6 more Charge."
+   },
+   {
+    "level": 15,
+    "title": "Second Sight",
+    "tell": "+2 to hit, and +2 to Insight and Perception."
+   },
+   {
+    "level": 19,
+    "title": "Said Aloud",
+    "tell": "Critical hits two numbers sooner."
+   }
+  ]
+ },
+ {
+  "Name": "kinetic",
+  "cls": "adept",
+  "title": "Kinetic",
+  "tell": "Your Pulse does +3 damage.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Heavier",
+    "tell": "Your Pulse does another +2 damage."
+   },
+   {
+    "level": 11,
+    "title": "Deep Breath",
+    "tell": "4 more Charge."
+   },
+   {
+    "level": 15,
+    "title": "Shear",
+    "tell": "Critical hits one number sooner, and your Pulse does another +2 damage."
+   },
+   {
+    "level": 19,
+    "title": "Avalanche",
+    "tell": "Your Pulse does another +4 damage."
+   }
+  ]
+ },
+ {
+  "Name": "longshot",
+  "cls": "pathfinder",
+  "title": "Longshot",
+  "tell": "+2 to hit with guns if you moved no more than half your speed.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Settle",
+    "tell": "+3 damage with every gun you carry."
+   },
+   {
+    "level": 11,
+    "title": "Patience",
+    "tell": "+3 damage."
+   },
+   {
+    "level": 15,
+    "title": "Windage",
+    "tell": "+2 to hit, and +1 armor."
+   },
+   {
+    "level": 19,
+    "title": "Once",
+    "tell": "Critical hits two numbers sooner."
+   }
+  ]
+ },
+ {
+  "Name": "spotter",
+  "cls": "pathfinder",
+  "title": "Spotter",
+  "tell": "Everyone gets +2 to hit your marked foe.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Call It Out",
+    "tell": "+2 to hit."
+   },
+   {
+    "level": 11,
+    "title": "Everybody See That?",
+    "tell": "Your mark does another 2d6."
+   },
+   {
+    "level": 15,
+    "title": "Good Ground",
+    "tell": "+2 movement, and 6 more shields."
+   },
+   {
+    "level": 19,
+    "title": "All Together",
+    "tell": "Your mark does another 2d6, and you have +2 to hit."
+   }
+  ]
+ },
+ {
+  "Name": "stalker",
+  "cls": "pathfinder",
+  "title": "Stalker",
+  "tell": "You hunt on the move: +2 movement, and +1 to hit.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Scent",
+    "tell": "Your mark does another d6."
+   },
+   {
+    "level": 11,
+    "title": "Long Legs",
+    "tell": "+1 movement, and +2 damage."
+   },
+   {
+    "level": 15,
+    "title": "Patient",
+    "tell": "Critical hits one number sooner."
+   },
+   {
+    "level": 19,
+    "title": "The Kill",
+    "tell": "Your mark does another 2d6, and you have +2 to hit."
+   }
+  ]
+ },
+ {
+  "Name": "hearth",
+  "cls": "keeper",
+  "title": "Hearth",
+  "tell": "Heal half as much again, and your touch restores shields too.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Banked",
+    "tell": "A third more healing in your touch."
+   },
+   {
+    "level": 11,
+    "title": "Room at the Fire",
+    "tell": "+1 armor, and 10 more shields."
+   },
+   {
+    "level": 15,
+    "title": "Warm Hands",
+    "tell": "Two more medkits, and +2 movement."
+   },
+   {
+    "level": 19,
+    "title": "Never Out",
+    "tell": "Half as much healing again."
+   }
+  ]
+ },
+ {
+  "Name": "bastion",
+  "cls": "keeper",
+  "title": "Bastion",
+  "tell": "Your shelter reaches 3 tiles instead of 2.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Planted",
+    "tell": "+1 armor, and 6 more shields."
+   },
+   {
+    "level": 11,
+    "title": "Wider Eaves",
+    "tell": "Your shelter reaches 4 tiles."
+   },
+   {
+    "level": 15,
+    "title": "Footing",
+    "tell": "8 more shields, and +2 damage."
+   },
+   {
+    "level": 19,
+    "title": "Nobody Gets Through",
+    "tell": "+2 armor, and once a rest you stay up at 1 hit point."
+   }
+  ]
+ },
+ {
+  "Name": "reckoner",
+  "cls": "keeper",
+  "title": "Reckoner",
+  "tell": "Your heavy blow does another d8.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Weight",
+    "tell": "+2 damage."
+   },
+   {
+    "level": 11,
+    "title": "Again",
+    "tell": "Your heavy blow does another d8."
+   },
+   {
+    "level": 15,
+    "title": "Stride",
+    "tell": "Critical hits one number sooner, and +1 movement."
+   },
+   {
+    "level": 19,
+    "title": "Judgment",
+    "tell": "Your heavy blow does another 2d8, and you have +3 damage."
+   }
+  ]
+ },
+ {
+  "Name": "tactician",
+  "cls": "marshal",
+  "title": "Tactician",
+  "tell": "Attacks you order have advantage.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "On My Word",
+    "tell": "The attacks you order do another d6."
+   },
+   {
+    "level": 11,
+    "title": "In Step",
+    "tell": "+1 armor, and 6 more shields."
+   },
+   {
+    "level": 15,
+    "title": "Clear Voice",
+    "tell": "Rally once more between breathers."
+   },
+   {
+    "level": 19,
+    "title": "As One",
+    "tell": "The attacks you order do another 2d6."
+   }
+  ]
+ },
+ {
+  "Name": "duelist",
+  "cls": "marshal",
+  "title": "Duelist",
+  "tell": "Once a round, turn aside a hit that only just landed, and strike back if they are close.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Measure",
+    "tell": "+2 to hit, and +1 armor."
+   },
+   {
+    "level": 11,
+    "title": "Feather",
+    "tell": "+2 armor."
+   },
+   {
+    "level": 15,
+    "title": "Footwork",
+    "tell": "+2 movement, and +3 damage."
+   },
+   {
+    "level": 19,
+    "title": "The Last Lesson",
+    "tell": "Critical hits two numbers sooner, and +3 damage."
+   }
+  ]
+ },
+ {
+  "Name": "banner",
+  "cls": "marshal",
+  "title": "Banner",
+  "tell": "Rally once more between breathers, and you have 4 more shields.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Louder",
+    "tell": "The attacks you order do another d6."
+   },
+   {
+    "level": 11,
+    "title": "Once More",
+    "tell": "Rally once more between breathers."
+   },
+   {
+    "level": 15,
+    "title": "Colors",
+    "tell": "+1 armor, and 6 more shields."
+   },
+   {
+    "level": 19,
+    "title": "Hold the Line",
+    "tell": "The attacks you order do another d6, and you have +2 to hit."
+   }
+  ]
+ },
+ {
+  "Name": "edge",
+  "cls": "riftblade",
+  "title": "Edge",
+  "tell": "Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Arrive",
+    "tell": "+3 damage."
+   },
+   {
+    "level": 11,
+    "title": "Cut Twice",
+    "tell": "+1d8 rift damage."
+   },
+   {
+    "level": 15,
+    "title": "Thin Air",
+    "tell": "+1 armor, and 3 more Charge."
+   },
+   {
+    "level": 19,
+    "title": "No Distance",
+    "tell": "+2d8 rift damage, and +2 movement."
+   }
+  ]
+ },
+ {
+  "Name": "mirror",
+  "cls": "riftblade",
+  "title": "Mirror",
+  "tell": "Once a round, spend 1 Charge to send a shot back at whoever fired it.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Polish",
+    "tell": "3 more Charge, and 6 more shields."
+   },
+   {
+    "level": 11,
+    "title": "Silvered",
+    "tell": "+1 armor, and 4 more Charge."
+   },
+   {
+    "level": 15,
+    "title": "Glint",
+    "tell": "+2 to hit, and +3 damage."
+   },
+   {
+    "level": 19,
+    "title": "Both of You",
+    "tell": "+2 armor, and critical hits one number sooner."
+   }
+  ]
+ },
+ {
+  "Name": "wayfarer",
+  "cls": "riftblade",
+  "title": "Wayfarer",
+  "tell": "3 more Charge, and +1 movement.",
+  "locked": true,
+  "grows": [
+   {
+    "level": 7,
+    "title": "Farther",
+    "tell": "+1d8 rift damage."
+   },
+   {
+    "level": 11,
+    "title": "Deeper",
+    "tell": "3 more Charge."
+   },
+   {
+    "level": 15,
+    "title": "Lighter",
+    "tell": "+1 armor, and critical hits one number sooner."
+   },
+   {
+    "level": 19,
+    "title": "No Road",
+    "tell": "+1d8 rift damage, and 3 more Charge."
+   }
+  ]
+ }
+]

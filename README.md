@@ -16,6 +16,7 @@ Turn-based, party-based sci-fi RPG on fifth-edition style rules. The whole story
 - `rules/clock.js` is the time of day, and `World.fork` in `rules/kit.js` is a choice of what to do first that changes something.
 - `rules/hero.js` holds what the character builder allows (points, the fixed six, dice, skills, starting kit), and `game/sheets.js` draws it. `rules/roles.js` is the few words under somebody's name when you first meet them.
 - A place whose map has `indoors` gets roofs on its houses (`lids` in `game/view.js`). Exits open by walking into them (`threshold` in `game/explore.js`).
+- `rules/trees.js` is the skill trees and the skill points, `moves.js` what every level asks and the paths (subclasses), and `levelup.js` the whole of a level-up as plain data, for a screen that isn't a browser. `game/grow.js` draws the trees. `rules/voices.js` is what the later crew say on the earlier worlds, what one world hears of another, and what the big choices cost.
 - `rules/leave.js` knows where the ship is and which worlds are finished, `chart.js` is the planet map (`game/chart.js` draws it), and `back.js` is what each world is like when you go back. The first three worlds of Act 2 can be done in any order, and left halfway. Levels follow how many you've finished, not which.
 - `rules/talks.js` is life aboard: the pot of tea and who's got something on their mind, each companion's past, the suppers, and the cat.
 - `rules/ring4.js` and `chicago3.js` are the later side missions of Act 3.

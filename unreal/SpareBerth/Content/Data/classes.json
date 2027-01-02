@@ -33,6 +33,10 @@
    "shock": [
     "Shock",
     "Rush: as a bonus action, run at a foe."
+   ],
+   "bulwark": [
+    "Bulwark",
+    "If you didn’t move on your turn, you have +2 armor until your next one."
    ]
   }
  },
@@ -76,6 +80,10 @@
    "saboteur": [
     "Saboteur",
     "Plant a mine: 3d6 thermal to the first foe that steps on it."
+   ],
+   "scout": [
+    "Scout",
+    "You act sooner in every fight, and have +1 movement."
    ]
   }
  },
@@ -113,6 +121,10 @@
    "droneop": [
     "Drone Operator",
     "Your Sentry Drone no longer needs to be sustained."
+   ],
+   "overclocker": [
+    "Overclocker",
+    "3 more Charge, and your powers are harder to resist."
    ]
   }
  },
@@ -150,6 +162,10 @@
    "reader": [
     "Reader",
     "Advantage on every Insight roll, and you see it coming: +1 armor in a fight."
+   ],
+   "kinetic": [
+    "Kinetic",
+    "Your Pulse does +3 damage."
    ]
   }
  },
@@ -189,6 +205,10 @@
    "spotter": [
     "Spotter",
     "Everyone gets +2 to hit your marked foe."
+   ],
+   "stalker": [
+    "Stalker",
+    "You hunt on the move: +2 movement, and +1 to hit."
    ]
   }
  },
@@ -226,6 +246,10 @@
    "bastion": [
     "Bastion",
     "Your shelter reaches 3 tiles instead of 2."
+   ],
+   "reckoner": [
+    "Reckoner",
+    "Your heavy blow does another d8."
    ]
   }
  },
@@ -263,6 +287,10 @@
    "duelist": [
     "Duelist",
     "Once a round, turn aside a hit that only just landed, and strike back if they are close."
+   ],
+   "banner": [
+    "Banner",
+    "Rally once more between breathers, and you have 4 more shields."
    ]
   }
  },
@@ -300,6 +328,10 @@
    "mirror": [
     "Mirror",
     "Once a round, spend 1 Charge to send a shot back at whoever fired it."
+   ],
+   "wayfarer": [
+    "Wayfarer",
+    "3 more Charge, and +1 movement."
    ]
   }
  }

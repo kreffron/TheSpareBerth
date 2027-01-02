@@ -1,11 +1,11 @@
 // Somebody, set out on one sheet: what they're made of, what they carry into a fight, and everything they've learned.
 // It's what you look at while you decide what they learn next, so anything your choice would change is shown changing.
-import {ABILITIES,CLASS,TALENT,BACKGROUNDS,ORIGINS,build} from '../rules/hero.js';import {POWERS} from '../rules/data.js';
+import {ABILITIES,CLASS,step,BACKGROUNDS,ORIGINS,build} from '../rules/hero.js';import {POWERS} from '../rules/data.js';
 import {MOVE,KNACK,LAST,powerLine} from '../rules/moves.js';import {STUNT} from '../rules/arts.js';import {SKILL_NAME} from '../rules/talk.js';import * as V from './view.js';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},plus=n=>(n<0?'−':'+')+Math.abs(n),mod=n=>Math.floor((n-10)/2);
 const was=(a,b,f=String)=>a===b||a===undefined?[f(b),'']:[f(b),f(a)];
 // Each thing somebody has learned: [heading, id, name, what it does]
-const learned=(u,cls)=>{const k=u.know||{},o=[],c=CLASS[cls];if(u.path)o.push(['Path',u.path,...c.paths[u.path]]);for(const g of k.grow||[])o.push(['Path',g[0],g[0],g[1]]);for(const t of u.talents||[])o.push(['Talents',t,...TALENT[t]]);for(const m of k.moves||[])o.push(['Moves',m,...MOVE[m]]);for(const m of k.knacks||[])o.push(['Knacks',m,KNACK[m][0],KNACK[m][1]]);for(const m of k.stunts||[])o.push(['Techniques, once a fight each',m,STUNT[m][0],STUNT[m][1]]);for(const m of k.powers||[])o.push(['Powers',m,POWERS[m].name,powerLine(m)]);if(k.last)o.push(['The last word',k.last,LAST[k.last][0],LAST[k.last][1]]);return o};
+const learned=(u,cls)=>{const k=u.know||{},o=[],c=CLASS[cls];if(u.path)o.push(['Path',u.path,...c.paths[u.path]]);for(const g of k.grow||[])o.push(['Path',g[0],g[0],g[1]]);for(const m of k.tree||[])o.push(['Trees',m,...step(m)]);for(const m of k.knacks||[])o.push(['Knacks',m,KNACK[m][0],KNACK[m][1]]);for(const m of k.stunts||[])o.push(['Techniques, once a fight each',m,STUNT[m][0],STUNT[m][1]]);for(const m of k.powers||[])o.push(['Powers',m,POWERS[m].name,powerLine(m)]);if(k.last)o.push(['The last word',k.last,LAST[k.last][0],LAST[k.last][1]]);return o};
 const gun=u=>u.weapons.find(w=>!w.power&&!w.melee),blade=u=>u.weapons.find(w=>!w.power&&w.melee);
 // box: where it goes. Returns a function to call whenever a choice changes something
 export function profile(box,p,l,extra={}){const make=n=>build(p,n,extra),c=CLASS[p.cls],a=make(l-1),d=el('div','profile');box.append(d);let shut=matchMedia('(max-width:899px)').matches;

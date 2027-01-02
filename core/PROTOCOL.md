@@ -29,7 +29,7 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 | `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}` or `{"do":"save"}` |
 | `turn` | Somebody’s turn in a fight. See below | See below |
 | `effect` | `kind` and `with`: something to see, such as a door blowing in or rain starting. game/explore.js, `show_`, says what each one looks like | `{}` when it’s been seen |
-| `levelup` | `level`, `hero` | `{}` (choices are filled in for you until the screen is built) |
+| `levelup` | `level`, `hero`, `sheets` | `{choices:{<who>:{…}}}`, or `{}` to take every suggestion. See “Levelling up” below |
 | `chart` | `worlds[]`: `id`, `name`, `shut`, `here`, `state`. `lanes`: `open` and `all` (how many of the forty-one lanes are left; show it on the chart), or null before Act 2 | `{"id":"…"}` or `{"id":null}` |
 | `shop` | `name`, `text`, `money`, `stock` | `{"buy":"<id>"}`, asked again each time, then `{}` to leave |
 | `loot`, `bench` | What was found; the workbench | `{}` |
@@ -73,3 +73,28 @@ Squares are 1.5 m. `x` goes right, `y` goes towards the camera, and 0,0 is the b
 ## Not in here yet
 
 The hands-on games (sneaking, locks, hacking, flying, cards, bells) are played as dice rolls through this door, the way they are in the browser with “hands-on” switched off. The level-up, shop and workbench screens need their own messages when somebody builds them. Difficulty is Normal.
+
+## Levelling up
+
+Everybody goes up together. One `levelup` message carries a sheet for the captain (`who: "you"`) and one for each of the three people with them. `unreal/LEVELUP.md` describes the screen.
+
+**Who decides.** The player levels everybody by hand unless they ask otherwise, and they are asked afresh at every level and for every person. So each sheet needs two ways out: the choices made by hand, or a “suggested” button that sends nothing for that person (`choices` without their id, or an empty object), in which case every `suggest` is taken. Show afterwards what was chosen for them.
+
+**Somebody left aboard** isn't in the message. Their levels wait. The first time they're taken ashore, one `levelup` message arrives for each level they missed, oldest first, with `late: true` and only their sheet.
+
+Each sheet: `who`, `name`, `cls`, `className`, `level`, `gains` (lines to show, hit points first), `grown` (what their path gave them this level, or null), and `asks`, a list of questions. Every question has `what`, `ask` (the words for the heading) and `suggest` (what would be chosen if nobody answered).
+
+| `what` | When | Also carries | Answer with |
+| --- | --- | --- | --- |
+| `path` | level 3 | `locked: true`, and `from`: three of `{id,name,text,grows:[{level,name,text}]}`. `grows` is what the path will bring at 7, 11, 15 and 19 | `path: id` |
+| `abilities` | 4, 7, 10, 13, 16, 19 | `points` (2), `max` (20), `main`, `scores`: `[{id,name,now}]` | `abilities: [id, id]` (the same one twice is allowed) |
+| `tree` | every even level | `need` (how many steps to take), `have`, `free`, `trees`: three of `{id,name,text,symbol,steps:[{id,name,text,symbol,state}]}`. `state` is `have`, `open` (can be taken now) or `shut` (`free` is no longer used: paths and trees share nothing) | `tree: [step ids]`, in the order taken. A step only counts if the one before it is held |
+| `ranks` | every odd level from 3 | `points`, `cap` (5), `skills`: sixteen of `{id,name,ability,use,often,bonus,from_points}` | `ranks: {skill id: how many to add}` |
+| `knacks` | 2, 10, 16 | `from` | `knacks: id` |
+| `stunts` | technique levels, for six classes | `from` | `stunts: id` |
+| `powers` | when a Fieldtech or Adept can carry more | `many`, `from` | `powers: [ids]`, exactly `many` of them |
+| `last` | 20 | `from` | `last: id` |
+
+Anything left out, or not allowed, is filled in with the suggestion, so a half-built screen still plays. `symbol` names a picture in `unreal/Icons/trees/<id>.png`; the `id` of a tree or step is the file name.
+
+Skill points use Intelligence as it stood before the level, so the number in `points` doesn't change while somebody is moving ability points about.

@@ -36,9 +36,9 @@ export async function gate($){if(!$.S.crew.includes('neve')||f($,'fn-neve'))retu
       neve: I'm not saying anything, Captain. I'm just counting.`);
   await choose($,'She hasn’t touched the soup. She’s waiting to see what you do with your face.',{
     same:['"I’d count as well."',`neve: Would you?
-      She has some of the soup.`,{like:['neve',1]}],
-    knock:['"We heard somebody knocking. That’s all it was."',`neve: Yeah. See, people don't, though. They hear it, and they turn the radio down. That's what's bothering me.`,{like:['neve',1]}],
-    hurt:f($,'dock-end-won')&&['"I got shot at for those people."',`neve: I saw. You were really good. I'm only saying that if I was working for her, I'd have been really good as well.`]});
+      She has some of the soup.`,{like:['neve',1],set:'fn-same'}],
+    knock:['"We heard somebody knocking. That’s all it was."',`neve: Yeah. See, people don't, though. They hear it, and they turn the radio down. That's what's bothering me.`,{like:['neve',1],set:'fn-knock'}],
+    hurt:f($,'dock-end-won')&&['"I got shot at for those people."',`neve: I saw. You were really good. I'm only saying that if I was working for her, I'd have been really good as well.`,{set:'fn-hurt'}]});
   await tell($,`neve: I'm good at this. I don't usually have to ask for help on an open channel.
       She gives you the bowl back. It's been wiped round with the bread.`);
   await back($,place,x,y)}
@@ -68,6 +68,24 @@ export async function caught($){if(!$.S.crew.includes('neve')||f($,'nv-caught')|
     `neve: Your lock's rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.`);
   await back($,place,x,y)}
 
+// What she's kept count of since the dock. She doesn't forget any of it, and when somebody finally asks her, she says which.
+const KEPT=[
+  ['nv-room',`neve: You got out of the doorway. You were cross, and you still got out of the doorway. I've been turning that over for days.`],
+  ['nv-told',`neve: You've had that letter under your mattress the whole time, and you've never steamed it. I'd have steamed it. I'd got the kettle on.`],
+  ['nv-asked',`neve: You asked what I'd have done. Nobody asks me that. They ask what I took.`],
+  ['fn-knock',`neve: "We heard somebody knocking." You said it as if it was nothing. I've been at this a long time, and it's never once been nothing.`],
+  ['fn-same',`neve: That first night, you said you'd count as well. People say that. Only you'd gone a bit gray when you said it.`],
+  ['fn-hurt',`neve: You did get shot at for them. I said I'd have been good as well, if I was hers. I've gone off that idea.`]],
+ AGAINST=[
+  ['nv-out',`neve: You put me out of your cabin. That's fair. I'd have done it quicker.`],
+  ['late',`neve: And it's twenty-seven, not thirty-one. I've not forgotten whose watch that was. It was mine as well.`]];
+export const kept=$=>KEPT.filter(q=>f($,q[0])),against=$=>AGAINST.filter(q=>f($,q[0]));
+const NUM=['no','one','two','three','four','five','six'];
+async function tally($,t){const k=kept($),a=against($);
+  if(t==='owes'){if(k.length)await tell($,`neve: And the same week you gave them Wen, you ${f($,'nv-room')?'stood out of a doorway for me':f($,'nv-told')?'left a letter shut because it wasn\'t yours':'were decent to me over a bowl of soup'}. I can't make the two of you add up.`);return}
+  if(t==='stays'){await tell($,...k.slice(0,3).map(q=>q[1]),...a.slice(0,1).map(q=>q[1]),k.length>1?`neve: That's ${NUM[Math.min(3,k.length)]} things${a.length?', and one against':''}. I keep a list. It's usually the other sort of list.`:k.length?`neve: That's one thing. It's more than I've usually got.`:`neve: I haven't got a single thing to point at. That's what's so annoying. It's just been you, all week, not doing anything wrong.`);return}
+  await tell($,...a.map(q=>q[1]),k.length?k[0][1]:`neve: You've not done anything wrong. You've not done anything, really. I've been watching for it.`,k.length>1?`neve: That's ${NUM[Math.min(6,k.length)]} things, and I've counted them. I'd want more than that before I unpacked.`:k.length?`neve: That's one thing. I'd want more than one.`:null)}
+
 // ---------- Before you cast off: somebody asks her ----------
 export async function berth($){if(!$.S.crew.includes('neve')||f($,'nv-in'))return;const t=terms($);$.set('nv-in','nv-'+t);
   await tell($,`Neve's in the airlock, with her bag on. It isn't a big bag.`,
@@ -78,10 +96,11 @@ export async function berth($){if(!$.S.crew.includes('neve')||f($,'nv-in'))retur
       neve: Oh, you know. Away. It's usually away.`);
   if(t==='owes'){await tell($,`neve: I'd got as far as the stairs. Only Wen's down a shaft tonight, because of you. Somebody's got to get her out of it, and you're the one who owes her.
       neve: So I'm not coming *with* you. I want that to be clear. I'm coming because you owe somebody, and I want to be there when you pay.`);
+    await tally($,t);
     await choose($,'She’s got both hands on the strap of the bag.',{yes:['"I do owe her."',`neve: Good. Say it again some time when it isn't easy.`,{like:['neve',2],set:'nv-said'}],sum:['"It was thirty for one."',`neve: I know what it was. I can count. I do it all night.`],room:['"There’s a cabin. It’s got a pump in it."',`neve: I didn't ask if it was nice.`,{like:['neve',1]}]});
     await tell($,`She goes past you. She doesn't touch the sides.`)}
-  else if(t==='stays'){await tell($,`neve: I've been through your things. I've been through your crew. I've had the back off the cooker. I can't find what's wrong with you, and it's driving me *mad*.
-      neve: Anyway. I thought that Juno had the spare berth.`);
+  else if(t==='stays'){await tell($,`neve: I've been through your things. I've been through your crew. I've had the back off the cooker. I can't find what's wrong with you, and it's driving me *mad*.`);
+    await tally($,t);await tell($,`neve: Anyway. I thought that Juno had the spare berth.`);
     await choose($,'She says it to the airlock.',{two:['"She’s crew. It’s yours. It’s got a pump in it."',`neve: Is it a good one?
       tomas: No.
       neve: Does it hum?
@@ -91,8 +110,8 @@ export async function berth($){if(!$.S.crew.includes('neve')||f($,'nv-in'))retur
       neve: You're supposed to make me an offer. I'd got a whole list. I was going to ask for ${f($,'nv-door')?'the door off, and you\'ve *done* that':'a room with the door off'}.`,{like:['neve',2]}],drop:['"We can drop you somewhere. Where’s away?"',`neve: Halfway would do.
       tomas: That's a week, to Halfway.
       neve: I know how far it is. I'm only saying that I'm a slow packer. It might be a few weeks.`,{like:['neve',1]}]})}
-  else{await tell($,`neve: You're going by Halfway. That ship I'd booked, the one that didn't come, he'd have been coming from Halfway. So either he sold me, or something stopped him, and I'm going to go and ask him which.
-      neve: I'd like a lift. I'll pay. I'm not saying that I trust you. I'm saying you're going the right way.`);
+  else{await tell($,`neve: You're going by Halfway. That ship I'd booked, the one that didn't come, he'd have been coming from Halfway. So either he sold me, or something stopped him, and I'm going to go and ask him which.`);
+    await tally($,t);await tell($,`neve: I'd like a lift. I'll pay. I'm not saying that I trust you. I'm saying you're going the right way.`);
     await choose($,'She’s got the money out already. It’s in a sock.',{free:['"Nobody pays. There’s a cabin. It’s got a pump in it."',`neve: I'd sooner pay.
       tomas: You haven't heard the pump.`,{like:['neve',1]}],work:['"You can pay by looking out of the back window."',`neve: I'd be doing that anyway.
       you: I know.`,{like:['neve',2]}],after:['"And after Halfway?"',`neve: Ask me after Halfway.`]})}

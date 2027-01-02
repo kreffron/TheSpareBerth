@@ -184,4 +184,14 @@ The letter was typed at Union Station by six people, and one of them’s still t
   2. Whichever of the three you leave till last is already hurt when you come back to it. On the *Perpetua*, the lane to Pell has shut, and nobody can choose it.
   3. On Secunda, Secretary Slade arrests Cass for leaving Post Eleven without being relieved. Cass won’t resist a lawful arrest. You’re one short until the Residency, where the Resident relieves him properly.
   4. Brother Anselm dies on Secunda.
+- Levelling, as of 1.67:
+  1. **Paths are subclasses.** Three for each class, chosen once at level 3 and locked. The choice shows what each will bring at levels 7, 11, 15 and 19.
+  2. **Skill trees** replace talents and habits. Three trees of five steps for each class, a point at every even level: ten of fifteen by level 20. The fifth step of a tree is its mastery.
+  3. **Skill points** at every odd level from 3: two, and half the Intelligence modifier on top. No more than five in one skill.
+  4. **Knacks** stay at 2, 10 and 16.
+  5. The player levels everybody by hand unless they press “Choose for me,” which is offered for every person at every level. Somebody left aboard is levelled the next time they come ashore.
+- Whoever stays aboard does a job that can be felt ashore (`rules/bonds.js JOB`).
+- Every big choice costs one of the crew’s good opinion, and whoever it is says so (`rules/voices.js COSTS`).
+- Rolls get harder with each world already finished, so the order of Act 2 is felt in conversation as well as in fights.
+- Agreed, and still to build: people join on good or poor terms, depending on what you did on their world. Somebody who stops trusting you asks for a word, and then leaves. Romance with Juno, Caldis, Neve, Cass or Moru, where every step lets the player choose how far it goes; a friendship of the same weight with Tomas and Ledger.
 - The voices are placeholders until the script stops changing.

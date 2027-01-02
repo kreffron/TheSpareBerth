@@ -158,7 +158,7 @@ function refresh(){if(!me)return;plans();if(!busy)giveBack();moves=E.reach(s,me,
   if(me.markDice)add('mark','Mark',`+${me.markDice}d6 a hit`,me.bonus||me.freeMark,()=>choose({mode:'mark'}),'bonus');
   if(me.poolMax)add('touch','Healing touch',`${E.touchSize(me)} of ${me.pool} HP`,me.bonus&&me.pool>0,()=>choose({mode:'touch'}),'bonus');
   if(me.command){add('order','Order',`Ally hits, +${me.command}d6`,me.bonus,()=>choose({mode:'order'}),'bonus');add('rally','Rally',`Shields back, 6 tiles`,me.bonus&&me.rallies>0,()=>choose({mode:'rally'}),'bonus')}
-  if(me.rift)add('step','Rift step',`${E.stepCost(me)?'1 Charge':'Free'} · 6 tiles`,me.bonus&&me.charge>=E.stepCost(me),()=>choose({mode:'step'}),'bonus');
+  if(me.rift)add('step','Rift step',`${E.stepCost(me)&&!E.freeStep(me)?'1 Charge':'Free'} · 6 tiles`,E.freeStep(me)||me.bonus&&me.charge>=E.stepCost(me),()=>choose({mode:'step'}),'bonus');
   if(me.weapons.some(g=>g.suppress||me.path==='gunner'&&g.twoHanded))add('suppress','Suppress',me.supR>1?'Pin foes, 5×5':'Pin foes, 3×3',me.action,()=>choose({mode:'suppress'}));
   if(me.weapons.some(g=>!g.melee&&!g.power))add('over','Overwatch','Waits, then fires',me.action,()=>choose({mode:'over'}));
   const quick=me.cls==='infiltrator'&&me.bonus;
@@ -208,8 +208,8 @@ function targets(){if(sel.mode==='weapon'){const w=me.weapons.find(x=>x.id===sel
   if(sel.mode==='mark')return E.foes(s,me).filter(t=>dist(t,me)<=24&&E.sees(s,me,t)&&t.cond.marked!==me);
   if(sel.mode==='order')return E.foes(s,me).filter(t=>E.answer(s,me,t).length);
   if(sel.mode==='stim')return Cards.targets(s,me,sel.id);
-  if(sel.mode==='touch')return E.friends(s,me).filter(a=>dist(a,me)<=2&&(a.down||a.hp<a.hpMax));
-  if(sel.mode==='kit')return E.friends(s,me).filter(a=>dist(a,me)<=1&&(a.down||a.hp<a.hpMax));
+  if(sel.mode==='touch')return E.friends(s,me).filter(a=>dist(a,me)<=E.touchReach(me)&&(a.down||a.hp<a.hpMax));
+  if(sel.mode==='kit')return E.friends(s,me).filter(a=>dist(a,me)<=E.kitReach(me)&&(a.down||a.hp<a.hpMax));
   if(sel.mode==='stunt'){const a=aimFor(s,me,sel.id);return Array.isArray(a)?a:[]}
   if(sel.mode==='power'){const p=POWERS[sel.id],by=p.on,R=t=>dist(t,me)<=p.range,A=()=>E.friends(s,me).filter(a=>!a.ward&&R(a));if(by==='friend')return A().filter(a=>!a.down);if(by==='other')return A().filter(a=>!a.down&&a!==me&&!a.cond.held);if(by==='fallen')return A().filter(a=>a.down);if(by==='anybody')return s.units.filter(t=>t!==me&&!t.dead&&!t.down&&!t.ward&&t.kind!=='walker'&&t.kind!=='turret'&&R(t)&&E.sees(s,me,t));if(by==='place'||by==='mates'||by==='self')return[];if(by==='machine')return E.foes(s,me).filter(t=>t.machine&&R(t)&&E.sees(s,me,t));if(sel.id==='patch')return E.friends(s,me).filter(a=>dist(a,me)<=p.range&&(a.down||a.hp<a.hpMax));if(sel.id==='recharge')return E.friends(s,me).filter(a=>!a.down&&dist(a,me)<=p.range&&a.sp<a.spMax);if(p.radius||id0(sel.id))return[];return E.foes(s,me).filter(t=>dist(t,me)<=p.range&&E.sees(s,me,t)&&!(p.livingOnly&&t.machine))}
   return[]}

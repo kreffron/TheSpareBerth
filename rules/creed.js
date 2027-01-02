@@ -1,7 +1,7 @@
 // What your crew make of the captain you’re turning into: the word they want with you when you’ve gone too far for them,
 // and the questions they ask when it’s all over and the kettle’s on.
 import {tell,choose} from './kit.js';
-import {VALUES,OPP,chill,shift,of_} from './character.js';
+import {VALUES,OPP,chill,shift,of_} from './character.js';import {strike} from './stakes.js';
 const f=($,...x)=>$.has(...x);
 const NAME={juno:'Juno',tomas:'Tomas',neve:'Neve',caldis:'Caldis',ledger:'Ledger',cass:'Cass',moru:'Moru'};
 const near=($,id)=>$.S.crew.includes(id)||($.S.bench||[]).includes(id);
@@ -107,7 +107,7 @@ export const rift=id=>async $=>{const v=of_($),R=RIFT[id],good=R.own[2],side=OPP
     else if(a.id==='talk'){await tell($,a.ok?R.talk[1]:R.talk[2]);if(a.ok){$.like(id,2);$.set('rift-heard-'+id)}else chill($,id,3)}
     else{await tell($,R.stand[1]);shift($,side,2);$.like(id,-2);chill($,id,5);$.set('rift-stood-'+id)}
     await $.ui.fx?.('private')}
-  else{await tell($,`${NAME[id]} doesn't say anything this time. That's the trouble.`);chill($,id,4)}
+  else{await tell($,`${NAME[id]} doesn't say anything this time. That's the trouble.`);chill($,id,4);strike($,id)}
   v.sore[id]=0;await $.ui.refresh?.()};
 const curled=t=>t.replace(/(^|[\s(—])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’');
 

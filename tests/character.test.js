@@ -6,5 +6,5 @@ test('every kind of captain has a name, a portrait and something to show for it'
 test('the crew mind',()=>{const $=fresh();$.S.crew=['tomas','juno'];$.S.likes={tomas:18,juno:3};K.weigh($,'x',{text:'Send her a bill.',lean:'s2'});assert.equal($.S.likes.tomas,16);assert.equal($.S.likes.juno,4)});
 test('people whisper once in each place',()=>{const $=fresh();K.of_($).mercy=20;assert.ok(K.overheard($,'prom'));assert.equal(K.overheard($,'prom'),null)});
 test('a saved game keeps it',()=>{const $=fresh();K.of_($).heart=12;const q=new Story({},1);q.load($.save());assert.equal(q.S.soul.heart,12)});
-import {build,TALENT} from '../rules/hero.js';
-test('a captain who starts late, and picks one talent, still has a full set',()=>{const t=[];t[3]='grit';for(const talents of[t,JSON.parse(JSON.stringify(t))]){const u=build({name:'T',look:'pilot-f',cls:'marshal',origin:'station',background:'envoy',path:'tactician',boosts:[],talents},15,{});assert.ok(u.talents.every(x=>TALENT[x]));assert.equal(u.talents.length,4);assert.ok(u.talents.includes('grit'))}});
+import {build,step} from '../rules/hero.js';
+test('a captain who starts late, and takes one step, still has a full set',()=>{for(const tree of[['riposte'],JSON.parse(JSON.stringify(['riposte']))]){const u=build({name:'T',look:'pilot-f',cls:'marshal',origin:'station',background:'envoy',path:'tactician',boosts:[],tree},15,{});assert.equal(u.know.tree.length,7);assert.equal(u.know.tree[0],'riposte');assert.ok(u.t.riposte);assert.ok(u.know.tree.every(x=>step(x)))}});

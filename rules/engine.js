@@ -15,7 +15,7 @@ export const d20=(r,adv=0)=>dice20(r,adv).roll;
 export function check(r,{bonus=0,dc,adv=0}){const roll=d20(r,adv),total=roll+bonus;return{roll,total,success:total>=dc,margin:total-dc}}
 export const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
 
-export function makeHero({name,cls,level,scores,armor,shield='light',weapons,mk=0,skills=[],style,expertise=[],talents=[],amk=0,path=null}){
+export function makeHero({name,cls,level,scores,armor,shield='light',weapons,mk=0,skills=[],style,expertise=[],talents=[],amk=0,path=null,ranks=null}){
   const T=t=>talents.includes(t),atWill=level>=17?4:level>=11?3:level>=5?2:1;
   const c=CLASSES[cls],m=Object.fromEntries(Object.entries(scores).map(([k,v])=>[k,mod(v)]));
   const pb=prof(level),a=ARMOR[armor];
@@ -31,7 +31,7 @@ export function makeHero({name,cls,level,scores,armor,shield='light',weapons,mk=
   const pw=c.power?m[c.power]:0;
   if(cls==='adept')arms.push({id:'pulse',name:'Pulse',dice:atWill+'d10',type:'force',range:[12,12],close:true,atk:pb+pw,bonus:pw,power:true});
   if(cls==='fieldtech')arms.push({id:'arcbolt',name:'Arc Bolt',dice:atWill+'d10',type:'shock',range:[12,12],atk:pb+pw,bonus:0,power:true});
-  const skill=Object.fromEntries(Object.entries(SKILLS).map(([s,ab])=>[s,(s==='stealth'?a.quiet||0:0)+m[ab]+(expertise.includes(s)?2*pb:skills.includes(s)?pb:0)+(T('silver')&&/persuasion|deception|insight|intimidation/.test(s)||T('study')&&/engineering|systems|science|medicine|lore/.test(s)?2:0)]));
+  const skill=Object.fromEntries(Object.entries(SKILLS).map(([s,ab])=>[s,(ranks?.[s]||0)+(s==='stealth'?a.quiet||0:0)+m[ab]+(expertise.includes(s)?2*pb:skills.includes(s)?pb:0)+(T('silver')&&/persuasion|deception|insight|intimidation/.test(s)||T('study')&&/engineering|systems|science|medicine|lore/.test(s)?2:0)]));
   return base({name,cls,level,side:'hero',hp,ac:a.base+(a.plus||0)+Math.min(m.dex,a.dexMax)+(style==='bulwark'?1:0)+(cls==='adept'&&level>=11?2:0)+amk,sp:SHIELDS[shield].max+(T('tuner')?level:0),rec:SHIELDS[shield].rec,
     speed:(T('swift')?8:6)+(a.fast||0),armor,mods:m,talents,path,critOn:T('critical')?19:20,sharp:T('marksman'),saves:Object.fromEntries(Object.keys(m).map(k=>[k,m[k]+(c.saves.includes(k)?pb:0)])),weapons:arms,pb,skill,
     attacks:cls==='vanguard'?(level>=20?4:level>=11?3:level>=5?2:1):cls==='infiltrator'||cls==='marshal'?(level>=11?2:1):['pathfinder','keeper','riftblade'].includes(cls)?(level>=5?2:1):1,chargeMax:c.power?1+2*level+(T('reserves')?Math.ceil(level/2):0):c.charge?3+Math.floor(level/2)+(T('reserves')?Math.ceil(level/2):0):0,
@@ -51,12 +51,12 @@ function extras(cls,level,path){
 export function makeEnemy(id,n=1,rank=1){const b=ENEMIES[id],R=RANKS[rank],mods=Object.fromEntries(Object.entries(b.mods).map(([k,v])=>[k,v+R.save]));
   const e={...b,hp:Math.round(b.hp*R.hp),ac:b.ac+R.ac,sp:Math.round((b.sp||0)*R.sp),rec:Math.round((b.rec||0)*R.sp),mods,weapons:b.weapons.map(w=>{const[c,d]=parse(w.dice);return{...w,dice:`${c+R.dice}d${d}`,atk:w.atk+R.atk,bonus:w.bonus+R.dmg}})};
   return base({pb:1+rank,...e,kind:id,rank,name:`${R.name?R.name+' ':''}${e.name} ${n}`,side:'enemy',saves:e.mods,skill:{perception:e.mods.wis},attacks:e.attacks||1,rec:e.rec||0,sp:e.sp||0,chargeMax:0})}
-function base(u){return{...u,hpMax:u.hp,spMax:u.sp,charge:u.chargeMax||0,x:0,y:0,down:false,dead:false,fails:0,succ:0,hit:false,react:true,cond:{},sustain:null,stats:{dmg:0,downs:0,taken:0}}}
+function base(u){return{once:{},...u,hpMax:u.hp,spMax:u.sp,charge:u.chargeMax||0,x:0,y:0,down:false,dead:false,fails:0,succ:0,hit:false,react:true,cond:{},sustain:null,stats:{dmg:0,downs:0,taken:0}}}
 
 // Map cells: . floor  o low cover  P high cover  # wall  ^ raised floor
 export const at=(s,x,y)=>s.map[y]?.[x]??'#';
 // Ready a hero for a new fight, or pick everyone up after one.
-export function fresh(u){if(u.know&&u.t)for(const k of['notoday'])if(k in u.t)u.t[k]=1;u.done=null;if(u.perfectMax)u.perfect=u.perfectMax;Object.assign(u,{sly:false,eager:0,brew:null,gun:null,cond:{},sustain:null,droneOn:false,droneReady:false,overwatch:false,down:false,dead:false,fails:0,succ:0,hit:false,react:true,wind:u.windMax||0,sp:u.spMax,stats:{dmg:0,downs:0,taken:0},missed:false,verse:0});if(u.hp<1)u.hp=1}
+export function fresh(u){if(u.know&&u.t)for(const k of['notoday'])if(k in u.t)u.t[k]=1;u.done=null;u.once={};if(u.perfectMax)u.perfect=u.perfectMax;Object.assign(u,{sly:false,eager:0,brew:null,gun:null,cond:{},sustain:null,droneOn:false,droneReady:false,overwatch:false,down:false,dead:false,fails:0,succ:0,hit:false,react:true,wind:u.windMax||0,sp:u.spMax,stats:{dmg:0,downs:0,taken:0},missed:false,verse:0});if(u.hp<1)u.hp=1}
 export const open=c=>c==='.'||c==='^';
 // Height, in meters. A map that has any carries it along with it. You can walk up or down a step, but not a ledge.
 export const LEDGE=.8;export const up=(s,x,y)=>{const u=s.map.ups;return u?u[y]?.[x]||0:s.map[y]?.[x]==='^'?.7:0};
@@ -103,17 +103,17 @@ export function oddHurt(s,a,t,w){switch(w.odd){case'fresh':return t.hp===t.hpMax
 const low=t=>t.hp<t.hpMax/2;
 function knack(s,a,t,w,from){let n=0;if(a.t.closer&&low(t))n+=2;if(a.t.breath&&!w.melee&&!a.moved&&from.x===a.x&&from.y===a.y)n+=2;if(a.t.shoulder)n+=Math.min(2,s.units.filter(f=>f!==a&&f.side===a.side&&!f.dead&&!f.down&&dist(f,from)<=1).length);return n}
 // Armor that comes and goes: something out of a pocket, or having only just arrived
-const guardOf=(s,t)=>(t.brew?.ac||0)+(t.cond.covered?4:0)+(t.brew?.slip>=s.round-1&&t.brew.slip<=s.round?2:0)+(t.path==='reader'&&!t.down?1:0);
+const guardOf=(s,t)=>(t.brew?.ac||0)+(t.cond.covered?4:0)+(t.brew?.slip>=s.round-1&&t.brew.slip<=s.round?2:0)+(t.path==='reader'&&!t.down?1:0)+(t.t?.immovable&&t.hp<t.hpMax/2?2:0)+(t.path==='bulwark'&&!t.moved&&!t.down?2:0);
 export function attackMods(s,a,t,w,from=a){w=loaded(a,w);
   let adv=0,dis=0;const d=dist(from,t);
   if(!w.melee){if(d>w.range[0]&&!a.sharp&&!w.far&&!a.brew?.sure)dis++;if(!w.close&&foes(s,a).some(f=>dist(f,from)<=1&&level(s,f,from)&&!f.cond.held))dis++;if(w.braced&&a.moved>a.speed/2)dis++}
-  if(a.cond.jammed||a.cond.pinned||a.cond.prone)dis++;if(a.cond.taunted&&a.cond.taunted!==t&&!a.cond.taunted.down&&!a.cond.taunted.dead)dis++;
+  if(a.cond.jammed||a.cond.pinned||a.cond.prone)dis++;if(a.cond.taunted&&a.cond.taunted!==t&&!a.cond.taunted.down&&!a.cond.taunted.dead)dis++;const dare=a.cond.dared&&!a.cond.dared.down&&!a.cond.dared.dead?a.cond.dared:null;if(dare&&dare!==t)dis++;
   if(a.cond.hidden)adv++;if(t.cond.held)adv++;if(t.cond.hidden&&!a.brew?.sure)dis++;
   if(t.cond.prone){if(d<=1)adv++;else dis++}
-  if(t.wide)adv++;let cov=w.melee?0:cover(s,from,t);const shield=t.role==='wall'&&!w.melee&&w.type!=='force'&&d>3&&!t.cond.prone&&!t.cond.held;if((a.sharp||w.pierce)&&cov===2)cov=0;if(a.brew?.sure)cov=0;if(cov&&t.t?.dig)cov+=2;if(shield)cov+=4;
+  if(t.wide)adv++;let cov=w.melee?0:cover(s,from,t);const shield=t.role==='wall'&&!w.melee&&w.type!=='force'&&d>3&&!t.cond.prone&&!t.cond.held;if((a.sharp||w.pierce)&&cov===2)cov=0;if(a.brew?.sure)cov=0;if(cov&&t.t?.dig)cov+=2;if(shield)cov+=4;if(cov&&a.t?.cleanshot&&!a.once?.clean&&!w.melee)cov=0;
   const high=!w.melee&&over_(s,from,t)?2:0;
   if(a.edge)adv++;
-  const mk=t.cond.marked,aid=(mk?.path==='spotter'&&mk.side===a.side?2:0)+(a.path==='longshot'&&!w.melee&&a.moved<=a.speed/2?2:0)+(a.grit&&a.hp<a.hpMax/2?2:0)+(a.t?knack(s,a,t,w,from):0)+(t.cond.lit?2:0)+(w.still&&!a.moved&&from.x===a.x&&from.y===a.y?w.still:0)+leading(s,a)+(w.odd?oddAim(s,a,t,w):0);
+  const mk=t.cond.marked,aid=(mk?.path==='spotter'&&mk.side===a.side?2:0)+(a.path==='longshot'&&!w.melee&&a.moved<=a.speed/2?2:0)+(a.grit&&a.hp<a.hpMax/2?2:0)+(a.t?knack(s,a,t,w,from):0)+(t.cond.lit?2:0)+(w.still&&!a.moved&&from.x===a.x&&from.y===a.y?w.still:0)+leading(s,a)+(w.odd?oddAim(s,a,t,w):0)-(a.cond.shaken?2:0)-(dare===t?2:0);
   let aura=0;for(const k of s.units)if(k.aura&&k.side===t.side&&!k.down&&!k.dead&&!k.cond.held&&k.aura>aura&&dist(k,t)<=k.auraR)aura=k.aura;
   return{adv:adv&&dis?0:adv?1:dis?-1:0,cov,high,aid,aura}}
 // The same sum, said out loud: where the chance starts, and everything that's moved it. Each is [words, how many points]
@@ -134,14 +134,20 @@ export const minders=(s,t)=>t.linked?s.units.filter(u=>t.linked.includes(u.id)&&
 export function damage(s,t,n,type,src){ // returns HP lost
   if(n<=0||t.dead)return 0;if(t.linked&&minders(s,t).length){n=Math.max(1,n>>1);say(s,'note',{u:t,text:'Covered'})}if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
   const ms=type==='shock'?2:type==='kinetic'?.5:1;
-  if(t.sp>0){const toShield=Math.floor(n*ms);if(toShield<=t.sp){t.sp=Math.max(0,t.sp-Math.max(1,toShield));say(s,'hurt',{u:t,lost:0,shield:sp0-t.sp,hp:t.hp,sp:t.sp});return 0}n-=Math.ceil(t.sp/ms);t.sp=0}
+  if(t.sp>0&&!s.pierce){const toShield=Math.floor(n*ms);if(toShield<=t.sp){t.sp=Math.max(0,t.sp-Math.max(1,toShield));say(s,'hurt',{u:t,lost:0,shield:sp0-t.sp,hp:t.hp,sp:t.sp});retune(s,t,sp0);return 0}n-=Math.ceil(t.sp/ms);t.sp=0}
   if(type==='shock')n=t.machine?n*2:Math.floor(n/2);
   if(t.down){t.fails++;if(t.fails>=3)t.dead=true;say(s,'fails',{u:t,fails:t.fails,dead:t.dead});return 0}
-  const lost=Math.min(n,t.hp);t.stats.taken+=lost;t.hp-=n;if(t.hp<=0&&t.cond.pact){t.hp=1;say(s,'note',{u:t,text:'Not one step'})}if(t.hp<=0&&t.unbreakable){t.unbreakable--;t.hp=1;say(s,'note',{u:t,text:'Unbreakable'})}if(src)src.stats.dmg+=lost;say(s,'hurt',{u:t,lost,shield:sp0-t.sp,hp:Math.max(0,t.hp),sp:t.sp});
+  if(n>=t.hp&&t.side==='hero'&&!t.cond.pact&&!t.unbreakable&&!s.stood){const v=s.units.find(v=>v!==t&&v.side===t.side&&v.t?.standbehind&&!v.once?.stand&&!v.down&&!v.dead&&!v.cond.held&&v.hp>n&&dist(v,t)<=2);if(v){(v.once||={}).stand=1;say(s,'note',{u:v,text:'Stand behind me!'});s.stood=true;damage(s,v,n,'thermal',src);s.stood=false;return 0}}
+  const lost=Math.min(n,t.hp);t.stats.taken+=lost;t.hp-=n;if(t.hp<=0&&t.t?.folded&&!t.once?.fold&&s.map){(t.once||={}).fold=1;t.hp=1;say(s,'note',{u:t,text:'Folded away'});away(s,t)}if(t.hp<=0&&t.cond.pact){t.hp=1;say(s,'note',{u:t,text:'Not one step'})}if(t.hp<=0&&t.unbreakable){t.unbreakable--;t.hp=1;say(s,'note',{u:t,text:'Unbreakable'})}if(src)src.stats.dmg+=lost;say(s,'hurt',{u:t,lost,shield:sp0-t.sp,hp:Math.max(0,t.hp),sp:t.sp});retune(s,t,sp0);
   if(t.sustain&&n>0&&t.hp>0){const dc=Math.max(10,Math.floor(n/2));if(d20(s.r)+(t.saves.con)<dc)endSustain(s,t)}
   if(t.hp<=0){t.hp=0;endSustain(s,t);t.cond={};if(t.side==='hero'){t.down=true;t.fails=0;t.succ=0;t.stats.downs++}else t.dead=true;say(s,'drop',{u:t,dead:t.dead});if(t.dead)for(const u of s.units)if(u.linked?.includes(t.id)&&!u.dead&&!minders(s,u).length){u.sp=0;say(s,'note',{u,text:'Nobody’s covering them now'})}if(t.dead)dying(s,t);
     if(t.down){const h=s.units.find(v=>v!==t&&v.side===t.side&&v.t?.notoday&&!v.down&&!v.dead&&!v.cond.held&&dist(v,t)<=4);if(h){h.t.notoday=0;say(s,'note',{u:h,text:'Not today!'});heal(t,2*h.level,s)}}}
   return lost}
+// Masteries (trees.js). Tuned: a shield that has just broken comes half back, once a fight for each of you
+function retune(s,t,sp0){if(sp0>0&&t.sp<=0&&t.hp>0&&t.side==='hero'&&!t.once?.tuned&&s.units.some(v=>v.side===t.side&&v.t?.tuned&&!v.down&&!v.dead)){(t.once||={}).tuned=1;t.sp=Math.ceil(t.spMax/2);say(s,'note',{u:t,text:'Tuned'});say(s,'shield',{u:t,sp:t.sp})}}
+// Folded Away: the open tile within 6 that’s furthest from all of them
+function away(s,t){let b=null;for(let y=t.y-6;y<=t.y+6;y++)for(let x=t.x-6;x<=t.x+6;x++){const p={x,y};if(!open(at(s,x,y))||occupied(s,x,y,t)||!sees(s,t,p))continue;const v=Math.min(99,...foes(s,t).map(f=>dist(f,p)));if(!b||v>b.v)b={v,p}}if(b){t.x=b.p.x;t.y=b.p.y;say(s,'blink',{u:t,x:t.x,y:t.y})}}
+export const kitReach=u=>u.t?.nobodyleft?3:1,touchReach=u=>u.t?.opendoor?3:2;
 export function heal(t,n,s){if(t.dead)return;const was=t.down;if(was){t.down=false;t.fails=t.succ=0;t.cond.prone=true;if(s?.map&&occupied(s,t.x,t.y,t))aside(s,t)}const h0=t.hp;t.hp=Math.min(t.hpMax,t.hp+n);if(s)say(s,'heal',{u:t,n:t.hp-h0,hp:t.hp,up:was})}
 // Somebody is standing where they fell: come up on the nearest free tile
 function aside(s,t){for(let d=1;d<5;d++)for(let y=t.y-d;y<=t.y+d;y++)for(let x=t.x-d;x<=t.x+d;x++)if(Math.max(Math.abs(x-t.x),Math.abs(y-t.y))===d&&open(at(s,x,y))&&!occupied(s,x,y,t)&&sees(s,t,{x,y})){t.x=x;t.y=y;say(s,'slide',{u:t,x,y});return}}
@@ -149,8 +155,9 @@ export function endSustain(s,u){if(!u.sustain)return;const id=u.sustain;u.sustai
 
 export function attack(s,a,t,w,{reaction=false,order=null}={}){w=loaded(a,w);
   let{adv,cov,high,aid,aura}=attackMods(s,a,t,w);const unseen=a.cond.hidden;delete a.cond.hidden;a.edge=false;if(order?.path==='tactician')adv=adv<0?0:1;
-  const roll=d20(s.r,adv);let total=roll+w.atk+high+aid+(a.cond.steady?die(s.r,4):0),ac=t.ac+guardOf(s,t)+cov+aura;
-  const sure=a.brew?.sure||0,once=a.brew?.once||20;if(a.brew)a.brew.sure=a.brew.once=0;let crit=roll>=Math.min(a.critOn||20,w.crit||20,once)||(t.cond.held&&dist(a,t)<=1&&total>=ac);if(w.odd==='seven'&&roll===7)crit=true;if(t.brew?.nerve)crit=false;let ward=false,hit=roll!==1&&(roll===20||total>=ac||w.odd==='seven'&&roll===7);if(w.odd){a.missed=!hit;if(!hit)a.verse=0}
+  const beat=order?.t?.onthebeat,clean=a.t?.cleanshot&&!a.once?.clean&&!w.melee&&(t.sp>0||cover(s,a,t)>0);if(clean)a.once.clean=1;
+  const roll=d20(s.r,adv);let total=roll+w.atk+high+aid+(a.cond.steady?die(s.r,4):0)+(beat?2:0),ac=t.ac+guardOf(s,t)+cov+aura;
+  const sure=a.brew?.sure||0,once=a.brew?.once||20;if(a.brew)a.brew.sure=a.brew.once=0;let crit=roll>=Math.min(a.critOn||20,w.crit||20,once)||(t.cond.held&&dist(a,t)<=1&&total>=ac);if(w.odd==='seven'&&roll===7)crit=true;if(t.brew?.nerve)crit=false;let ward=false,hit=roll!==1&&(roll===20||total>=ac||w.odd==='seven'&&roll===7);if(!hit&&a.t?.calledit&&!a.once?.called&&t.cond.marked===a&&!w.melee){a.once.called=1;hit=true;say(s,'note',{u:a,text:'Called it'})}if(w.odd){a.missed=!hit;if(!hit)a.verse=0}
   const guard=hit&&roll!==20&&total<ac+5&&[t,...friends(s,t).filter(v=>v.path==='warden'&&dist(v,t)<=(v.wardR||2))].find(v=>v.cls==='adept'&&v.react&&!v.down&&(v.charge>=1||v.level>=8)&&!v.cond.held);
   if(guard){guard.react=false;if(guard.level<8)guard.charge--;hit=false;ward=true}
   // A duelist turns a blow aside and answers it; a mirror sends a shot back.
@@ -162,26 +169,29 @@ export function attack(s,a,t,w,{reaction=false,order=null}={}){w=loaded(a,w);
   if(!hit){say(s,'attack',{a,u:t,w,hit,ward,reaction,roll,total,ac});if(w.odd==='argue'&&!ward){say(s,'note',{u:t,text:'Near enough'});damage(s,t,4,w.type,a)}if(t.cond.garde&&w.melee&&!reaction&&!t.down&&!t.dead&&!t.cond.held&&dist(a,t)<=1){const m=t.weapons.find(x=>x.melee&&!x.power);if(m){say(s,'note',{u:t,text:'En garde!'});attack(s,t,a,m,{reaction:true})}}return{hit:false,roll,total,ac}}
   let evade=false,n=rollDice(s.r,w.dice,crit?2:1)+w.bonus+(w.ion&&(t.sp>0||t.machine)?w.ion:0)+sure+(w.odd?oddHurt(s,a,t,w):0);if(w.odd){a.verse=(a.verse||0)+1;if(w.odd==='dawn')a.dawned=true;if(w.odd==='stitch')t.sewn=(t.sewn||0)+1}if(w.odd==='scold'&&t.react){t.react=false;say(s,'note',{u:t,text:'Told off'})}
   if(a.precision&&!a.usedPrecision&&adv>=0&&(w.finesse||!w.melee)&&(adv>0||cov===0&&!w.melee||friends(s,a).some(f=>f!==a&&!f.down&&dist(f,t)<=1))){
-    a.usedPrecision=true;n+=rollDice(s.r,a.precision+'d6',crit?2:1)}
+    a.usedPrecision=true;const pr=()=>rollDice(s.r,a.precision+'d6',crit?2:1);n+=a.t?.nowitness&&unseen?Math.max(pr(),pr()):pr()}
   const T=a.t,first=T&&!a.usedMove;if(T&&!reaction&&!order){a.usedMove=true;if(T.opener&&first&&t.hp===t.hpMax)n+=a.level;if(T.running&&first&&a.moved>=4)n+=a.level;if(T.breath&&!w.melee&&!a.moved)n+=Math.ceil(a.level/2)}if(T?.closer&&low(t))n+=Math.ceil(a.level/2);
   if(a.grit&&a.hp<a.hpMax/2)n+=2;if(a.breaker&&t.sp>0)n+=a.level;const mk=t.cond.marked;if(mk&&mk.side===a.side)n+=mk===a?rollDice(s.r,a.markDice+'d6',crit?2:1):mk.pb;
-  if(a.smite&&w.melee&&!a.usedSmite){a.usedSmite=true;n+=rollDice(s.r,a.smite+'d8',crit?2:1)}
+  let sit=false;if(a.smite&&w.melee&&!a.usedSmite){a.usedSmite=true;n+=rollDice(s.r,a.smite+'d8',crit?2:1);if(a.t?.sitdown&&!a.once?.sit&&!/walker|turret|pylon/.test(t.kind||'')){a.once.sit=1;sit=true}}
   if(a.rift&&w.melee&&!a.usedSmite){a.usedSmite=true;n+=rollDice(s.r,a.rift+'d8',crit?2:1)}
   if(order)n+=rollDice(s.r,order.command+'d6',crit?2:1);
   if(w.twice)n*=2;
   if(t.cls==='infiltrator'&&t.level>=5&&t.react&&!t.cond.held){t.react=false;n=Math.floor(n/2);evade=true}
   if(t.brew?.mirrordust>0){t.brew.mirrordust--;n=Math.ceil(n/2);say(s,'note',{u:t,text:'Glitter'})}
-  say(s,'attack',{a,u:t,w,hit,crit,evade,reaction,roll,total,ac});
-  s.single=true;const lost=damage(s,t,n,w.type,a);s.single=false;if(!t.dead&&!t.down&&(w.push&&!save(s,t,'str',12+a.pb)||(w.base||w.id)==='maul'&&(crit||a.path==='shock')))push(s,a,t,Math.max(w.push||0,crit&&w.melee?2:1));if(!t.down&&!t.dead)leave(s,a,t,w,crit);if(w.split&&!(w.split==='once'&&a.splat===s.round)){a.splat=s.round;const f=foes(s,a).filter(f=>f!==t&&dist(f,t)<=1).sort((x,y)=>x.hp-y.hp)[0];if(f){say(s,'note',{u:f,text:'Caught it too'});damage(s,f,n>>1,w.type,a)}}if(w.leech&&!a.down&&!a.dead&&a.hp<a.hpMax)heal(a,w.leech,s);if(t.dead&&w.odd==='warm')for(const f of[a,...beside(s,a)])if(f.hp<f.hpMax&&!f.down)heal(f,5,s);if(t.dead&&w.odd==='stay'&&unseen){a.cond.hidden=unseen;say(s,'note',{u:a,text:'Still hidden'})}if(t.dead&&mk&&mk.level>=2)mk.freeMark=true;if(T)after(s,a,t,w,n,{crit,first:first&&!reaction&&!order,reaction});
+  if(t.side==='hero'&&!t.once?.thin&&s.units.some(v=>v.side===t.side&&v.t?.thinplace&&!v.down&&!v.dead)){(t.once||={}).thin=1;n=Math.ceil(n/2);say(s,'note',{u:t,text:'Thin place'})}
+  say(s,'attack',{a,u:t,w,hit,crit,evade,reaction,roll,total,ac});if(clean)say(s,'note',{u:a,text:'One clean shot'});
+  s.single=true;s.pierce=!!clean;const lost=damage(s,t,n,w.type,a);s.single=false;s.pierce=false;if(sit&&!t.dead&&!t.down){t.caught=true;say(s,'note',{u:t,text:'Sit down'})}if(beat&&!t.dead&&!t.down&&!t.cond.pinned){t.cond.pinned=order;say(s,'note',{u:t,text:'Pinned'})}if(!t.dead&&!t.down&&(w.push&&!save(s,t,'str',12+a.pb)||(w.base||w.id)==='maul'&&(crit||a.path==='shock')))push(s,a,t,Math.max(w.push||0,crit&&w.melee?2:1));if(!t.down&&!t.dead)leave(s,a,t,w,crit);if(w.split&&!(w.split==='once'&&a.splat===s.round)){a.splat=s.round;const f=foes(s,a).filter(f=>f!==t&&dist(f,t)<=1).sort((x,y)=>x.hp-y.hp)[0];if(f){say(s,'note',{u:f,text:'Caught it too'});damage(s,f,n>>1,w.type,a)}}if(w.leech&&!a.down&&!a.dead&&a.hp<a.hpMax)heal(a,w.leech,s);if(t.dead&&w.odd==='warm')for(const f of[a,...beside(s,a)])if(f.hp<f.hpMax&&!f.down)heal(f,5,s);if(t.dead&&w.odd==='stay'&&unseen){a.cond.hidden=unseen;say(s,'note',{u:a,text:'Still hidden'})}if(t.dead&&mk&&mk.level>=2)mk.freeMark=true;if(T)after(s,a,t,w,n,{crit,first:first&&!reaction&&!order,reaction,mine:mk===a});
   if(t.t?.riposte&&t.react&&!reaction&&!t.down&&!t.dead&&!t.cond.held&&dist(a,t)<=1&&!a.dead){const m=t.weapons.find(x=>x.melee)||t.weapons.find(x=>x.close);if(m){t.react=false;say(s,'note',{u:t,text:'Give and take!'});attack(s,t,a,m,{reaction:true})}}return{hit:true,crit,n,lost,roll,total,ac}}
 
 // What a weapon leaves behind it
 function leave(s,a,t,w,crit){if(w.pull){for(let i=0;i<w.pull&&!t.brew?.anchor&&t.kind!=='walker'&&t.kind!=='turret'&&t.kind!=='pylon';i++){const x=t.x+Math.sign(a.x-t.x),y=t.y+Math.sign(a.y-t.y);if(x===a.x&&y===a.y||!open(at(s,x,y))||occupied(s,x,y,t))break;t.x=x;t.y=y;say(s,'slide',{u:t,x,y});trip(s,t);if(t.dead||t.down)return}}
   if(w.chill)t.cond.slowed=Math.max(t.cond.slowed||0,w.chill);if(w.flare){t.cond.lit=Math.max(t.cond.lit||0,w.flare);delete t.cond.hidden}if(w.bleed&&!t.machine)t.cond.bleeding={n:2,d:w.bleed,by:a};if(w.ember&&(crit||w.ember>1))alight(s,t,1+Math.floor((a.level||4)/6));if(w.acid&&(t.eaten||0)<4){t.eaten=(t.eaten||0)+1;t.ac--;say(s,'note',{u:t,text:'−1 armor'})}}
 // …and what they do once it’s landed
-function after(s,a,t,w,n,{crit,first,reaction}){const T=a.t,near=(r,ok=()=>true)=>foes(s,a).filter(f=>f!==t&&dist(f,t)<=r&&ok(f)).sort((x,y)=>x.hp-y.hp)[0];
+function after(s,a,t,w,n,{crit,first,reaction,mine}){const T=a.t,near=(r,ok=()=>true)=>foes(s,a).filter(f=>f!==t&&dist(f,t)<=r&&ok(f)).sort((x,y)=>x.hp-y.hp)[0];
   if(T.cleave&&w.melee){const f=near(1,f=>dist(f,a)<=1);if(f){say(s,'note',{u:f,text:'Follow through'});damage(s,f,Math.ceil(n*.75),w.type,a)}}
   if(T.chain&&/shock|thermal|force/.test(w.type)&&!w.melee){const f=near(3,f=>sees(s,t,f));if(f){say(s,'note',{u:f,text:'Arc jump'});damage(s,f,n,w.type,a)}}
+  if(T.through&&crit&&w.melee){const f=near(1);if(f){say(s,'note',{u:f,text:'Through and through'});damage(s,f,n,w.type,a)}}
+  if((t.dead||t.down)&&!a.down&&!a.dead){if(T.breakthem){const f=near(6);if(f){f.cond.shaken=a;say(s,'note',{u:f,text:'Shaken'})}}if(T.goneagain&&!a.once?.gone){(a.once||={}).gone=1;a.cond.hidden=true;say(s,'note',{u:a,text:'Gone again'})}if(T.cleanfinish&&mine){const k=Object.keys(a.done||{})[0];if(k){delete a.done[k];say(s,'note',{u:a,text:'Clean finish'})}}}
   const down=t.dead||t.down;if(T.cell&&a.chargeMax&&(crit||down)&&a.charge<a.chargeMax){a.charge=Math.min(a.chargeMax,a.charge+2);say(s,'note',{u:a,text:'+2 Charge'})}
   if(down){if(T.press&&!reaction&&!a.pressed){a.pressed=true;a.bonus=1;a.edge=true;a.move=(a.move??a.speed)+3;say(s,'note',{u:a,text:'Press on!'})}return}
   if(first&&T.nail&&!w.melee&&!t.cond.pinned){t.cond.pinned=a;say(s,'note',{u:t,text:'Pinned'})}
@@ -192,8 +202,8 @@ export function move(s,u,path){ // path: list of tiles after the start. Triggers
     for(const f of foes(s,u)){if(!f.react||f.cond.held)continue;const m=f.weapons.find(w=>w.melee);
       if(m&&!u.disengaged&&dist(f,u)<=1&&level(s,f,u)&&dist(f,p)>1){f.react=false;attack(s,f,u,m,{reaction:true})}}
     if(u.down||u.dead)return false;u.x=p.x;u.y=p.y;u.moved++;if(u.path!=='ghost'||u.moved>u.speed/2)delete u.cond.hidden;say(s,'step',{u,x:p.x,y:p.y});
-    for(const f of foes(s,u)){if(!f.overwatch||!f.react||f.cond.held)continue;const w=f.weapons.find(w=>!w.melee);
-      if(w&&dist(f,u)<=w.range[0]&&sees(s,f,u)){f.react=false;f.overwatch=false;attack(s,f,u,w,{reaction:true})}}
+    for(const f of foes(s,u)){const keen=f.t?.onwatch&&!f.watched&&!f.down;if(!f.overwatch&&!keen||!f.react||f.cond.held)continue;const w=f.weapons.find(w=>!w.melee);
+      if(w&&dist(f,u)<=w.range[0]&&sees(s,f,u)){f.react=false;if(f.overwatch)f.overwatch=false;else{f.watched=true;say(s,'note',{u:f,text:'On watch'})}attack(s,f,u,w,{reaction:true})}}
     trip(s,u,true);
     if(u.down||u.dead)return false;if(u.snared){u.snared=false;return true}}
   return true}
@@ -201,9 +211,11 @@ export function move(s,u,path){ // path: list of tiles after the start. Triggers
 export function save(s,t,ab,dc){if(t.cond.held&&(ab==='str'||ab==='dex'))return false;return d20(s.r)+Math.max(t.saves[ab]??0,ab==='str'?Math.max(t.skill?.athletics??-9,t.skill?.acrobatics??-9):-9)+(t.brew?.save||0)+(t.cond.steady?die(s.r,4):0)>=dc}
 
 // boost: extra Charge spent. Each point adds two dice, up to the highest tier you know.
-export function power(s,u,id,target,boost=0){ // target: unit, tile, or list of units for Steady
-  const p=POWERS[id];boost=Math.min(boost,maxTier(u.level)-p.tier);const cost=u.level>=14&&p.tier===1&&!boost?0:p.cost+boost;if(p.tier>maxTier(u.level))throw new Error('Tier not known yet');if(u.charge<cost)throw new Error('Not enough Charge');u.charge-=cost;
-  const up=d=>{const[c,f]=parse(d);return`${c+2*boost}d${f}`};
+export function power(s,u,id,target,boost=0){const p=POWERS[id],twice=u.t?.saidtwice&&!u.once?.twice&&p.tier&&!p.sustained&&(p.dice||p.save)&&target?.side&&target.side!==u.side?foes(s,u).filter(f=>f!==target&&dist(f,target)<=3).sort((a,b)=>dist(a,target)-dist(b,target))[0]:null;
+  const r=power1(s,u,id,target,boost);if(twice&&!twice.dead&&!u.down&&!u.dead){u.once.twice=1;say(s,'note',{u:twice,text:'Said twice'});const c=u.charge;power1(s,u,id,twice,boost,true);u.charge=c}return r}
+function power1(s,u,id,target,boost=0,again=false){ // target: unit, tile, or list of units for Steady
+  const p=POWERS[id];boost=Math.min(boost,maxTier(u.level)-p.tier);const over=!again&&!!u.t?.overload&&!u.once?.over&&p.tier>0,cost=again||over||u.level>=14&&p.tier===1&&!boost?0:p.cost+boost;if(p.tier>maxTier(u.level))throw new Error('Tier not known yet');if(u.charge<cost)throw new Error('Not enough Charge');u.charge-=cost;if(p.tier)u.cast=true;if(over){u.once.over=1;say(s,'note',{u,text:'Overload'})}
+  const up=d=>{const[c,f]=parse(d);return`${(c+2*boost)*(over?2:1)}d${f}`};
   if(id==='drone'&&u.path==='droneop')u.droneOn=true;else if(p.sustained){endSustain(s,u);u.sustain=id}
   if(p.dice||p.save)delete u.cond.hidden;
   if(p.tier)say(s,'power',{u,id,target});
@@ -225,8 +237,8 @@ export function power(s,u,id,target,boost=0){ // target: unit, tile, or list of 
 // Somebody’s put a foot on one. You’ve seen the wires, so you step over them, unless you’re being thrown about.
 function trip(s,u,own){const mine=s.mines?.find(m=>m.side!==u.side&&m.x===u.x&&m.y===u.y);if(!mine||own&&u.side==='hero'&&mine.side==='wire')return;s.mines=s.mines.filter(m=>m!==mine);if(mine.snare){say(s,'snap',{u,x:u.x,y:u.y});if(u.kind!=='walker'){flat(u);u.cond.pinned=mine.by;u.moved=Math.max(u.moved,u.move||0);u.snared=!!own}return}say(s,'boom',{x:u.x,y:u.y});const n=rollDice(s.r,(mine.by.mineDice||3)+'d6'),ok=save(s,u,'dex',mine.dc);damage(s,u,ok?n>>1:n,'thermal',mine.by)}
 // Knocked back. Hitting something solid hurts, and so does falling off a ledge.
-export const flat=t=>{if(!t.brew?.anchor)t.cond.prone=true};
-export function push(s,u,t,n,src=u){if(t.kind==='walker'||t.kind==='pylon'||t.kind==='turret'||t.brew?.anchor)return;const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);if(!dx&&!dy)return;while(n--){const x=t.x+dx,y=t.y+dy,b=s.barrels?.find(b=>b.x===x&&b.y===y);if(!open(at(s,x,y))||occupied(s,x,y,t)||up(s,x,y)-up(s,t.x,t.y)>LEDGE){say(s,'slam',{u:t,x,y});damage(s,t,rollDice(s.r,(n+1)+'d6'),'force',src);const o=s.units.find(v=>v!==t&&!v.dead&&!v.down&&v.x===x&&v.y===y);if(o)damage(s,o,rollDice(s.r,'1d4'),'force',src);if(b)detonate(s,src,b);return}
+export const flat=t=>{if(!t.brew?.anchor&&!t.t?.immovable)t.cond.prone=true};
+export function push(s,u,t,n,src=u){if(t.kind==='walker'||t.kind==='pylon'||t.kind==='turret'||t.brew?.anchor||t.t?.immovable)return;const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);if(!dx&&!dy)return;while(n--){const x=t.x+dx,y=t.y+dy,b=s.barrels?.find(b=>b.x===x&&b.y===y);if(!open(at(s,x,y))||occupied(s,x,y,t)||up(s,x,y)-up(s,t.x,t.y)>LEDGE){say(s,'slam',{u:t,x,y});damage(s,t,rollDice(s.r,(n+1)+'d6'),'force',src);const o=s.units.find(v=>v!==t&&!v.dead&&!v.down&&v.x===x&&v.y===y);if(o)damage(s,o,rollDice(s.r,'1d4'),'force',src);if(b)detonate(s,src,b);return}
     const drop=up(s,t.x,t.y)-up(s,x,y),fall=drop>.6;t.x=x;t.y=y;say(s,'slide',{u:t,x,y});trip(s,t);if(t.dead||t.down)return;if(fall){say(s,'note',{u:t,text:'Falls!'});damage(s,t,rollDice(s.r,drop>1.2?'2d6':'1d6'),'force',src);if(!t.dead&&!t.down)flat(t)}if(t.dead||t.down)return}}
 // Barrels: orange ones burn everyone beside them, blue ones freeze them to the spot. They set each other off.
 export const barrelDice=l=>(2+Math.ceil(l/3))+'d6';
@@ -238,19 +250,20 @@ export function shootBarrel(s,u,b){delete u.cond.hidden;say(s,'shot',{u,x:b.x,y:
 export function suppress(s,u,tile){say(s,'suppress',{u,target:tile});for(const t of foes(s,u))if(dist(t,tile)<=(u.supR||1)){const ok=save(s,t,'wis',8+(u.pb??2)+u.mods.str+(u.path==='gunner'?2:0));if(!ok)t.cond.pinned=u;say(s,'note',{u:t,text:ok?'Unshaken':'Pinned'})}}
 
 export function startTurn(s,u){ // returns false if the unit cannot act
-  u.action=1;u.bonus=1;u.react=true;u.moved=0;u.usedPrecision=false;u.usedSmite=false;u.usedMove=false;u.pressed=false;u.edge=false;u.disengaged=false;u.overwatch=false;
+  u.action=1;u.bonus=1;u.react=true;u.moved=0;u.usedPrecision=false;u.usedSmite=false;u.usedMove=false;u.pressed=false;u.edge=false;u.disengaged=false;u.overwatch=false;u.watched=false;u.cast=false;
   if(!u.hit&&!u.down&&u.sp<u.spMax){u.sp=Math.min(u.spMax,u.sp+u.rec);say(s,'shield',{u,sp:u.sp})}if(u.t?.mendself&&!u.hit&&!u.down&&u.hp<u.hpMax&&s.round>1)heal(u,2*u.level,s);u.hit=false;
   // A pin lasts until whoever did it acts again, or can’t
-  for(const v of s.units){const by=v.cond.pinned;if(by&&(by===u||by.dead||by.down))delete v.cond.pinned;for(const k of['taunted','covered','pact']){const q=v.cond[k];if(q&&(q===u||q.dead||q.down))delete v.cond[k]}}delete u.cond.garde;u.snared=false;
+  for(const v of s.units){const by=v.cond.pinned;if(by&&(by===u||by.dead||by.down))delete v.cond.pinned;for(const k of['taunted','covered','pact','shaken']){const q=v.cond[k];if(q&&(q===u||q.dead||q.down))delete v.cond[k]}}delete u.cond.garde;u.snared=false;
   if(u.down){if(u.succ>=3)return false;const r=die(s.r,20);if(r===20){heal(u,1,s)}else{if(r===1)u.fails+=2;else r>=10?u.succ++:u.fails++;if(u.fails>=3)u.dead=true;say(s,'fails',{u,fails:u.fails,succ:u.succ,dead:u.dead});return false}}
   if(u.caught){u.caught=false;say(s,'note',{u,text:'Caught out!'});return false}if(u.cond.held)return false;
   if(u.cond.burning){const b=u.cond.burning;say(s,'note',{u,text:'Burning'});if(--b.n<=0)delete u.cond.burning;damage(s,u,rollDice(s.r,b.dice),'thermal',null);if(u.down||u.dead)return false}
   if(u.cond.bleeding){const b=u.cond.bleeding;say(s,'note',{u,text:'Bleeding'});if(--b.n<=0)delete u.cond.bleeding;{const sp=u.sp;u.sp=0;damage(s,u,b.d,'force',b.by);if(!u.dead&&!u.down)u.sp=sp}if(u.down||u.dead)return false}
+  if(u.side==='hero'&&(u.cond.pinned||u.cond.prone)&&s.units.some(k=>k.t?.everybodyin&&k.side===u.side&&!k.down&&!k.dead&&dist(k,u)<=(k.auraR||2))){delete u.cond.pinned;delete u.cond.prone;say(s,'note',{u,text:'Everybody in'})}
   if(u.regen&&u.hp<u.hpMax&&!u.down)heal(u,u.regen,s);u.move=u.speed+(u.brew?.speed||0)+(u.quick&&s.round===1?2:0);if(u.cond.slowed){u.move-=u.cond.slowed;delete u.cond.slowed}if(u.cond.pinned)u.move=u.move>>1;if(u.cond.prone){delete u.cond.prone;u.move-=Math.ceil(u.speed/2)}u.move=Math.max(0,u.move);
   return true}
 // Bonus actions and tricks shared by the player's buttons and the computer.
 export const kitDice=l=>2*Math.ceil(l/5); // medkits improve with the party: 2d4+2, 4d4+4, 6d4+6, 8d4+8
-export function medkit(s,u,t=u){u.kits--;u.bonus=0;const n=kitDice(u.level);heal(t,rollDice(s.r,n+'d4')+n+(u.path==='medic'?u.level:0)+(u.fmed?2*u.level:0)+Math.max(0,u.skill?.medicine||0),s);hands(s,u,t)}
+export function medkit(s,u,t=u){u.kits--;u.bonus=0;const n=kitDice(u.level);heal(t,rollDice(s.r,n+'d4')+n+(u.path==='medic'?u.level:0)+(u.fmed?2*u.level:0)+Math.max(0,u.skill?.medicine||0),s);hands(s,u,t);if(u.t?.nobodyleft)for(const k of['burning','bleeding','pinned','jammed','slowed','lit','prone'])delete t.cond[k]}
 export const hands=(s,u,t)=>{if(u.t?.hands&&t.sp<t.spMax){t.sp=Math.min(t.spMax,t.sp+u.level);say(s,'shield',{u:t,sp:t.sp})}};
 export function second(s,u){u.wind--;u.bonus=0;heal(u,Math.ceil(u.hpMax/3),s)}
 // Tricks that belong to the other side: a burner sprays fire over a small area, a mender patches its friends up.
@@ -262,24 +275,27 @@ export function adrenal(s,u){u.surge--;u.bonus=0;heal(u,rollDice(s.r,(1+Math.flo
 // Pathfinder: every hit on the marked foe hurts more. Keeper: heal by touch. Marshal: orders and rallies. Riftblade: step through space.
 export function mark(s,u,t){if(u.freeMark)u.freeMark=false;else u.bonus=0;for(const v of s.units)if(v.cond.marked===u)delete v.cond.marked;t.cond.marked=u;say(s,'note',{u:t,text:'Marked'})}
 export const touchSize=u=>Math.min(u.pool,Math.max(5,Math.ceil(u.poolMax/3)));
-export function touch(s,u,t){u.bonus=0;const n=Math.min(touchSize(u),t.hpMax-t.hp);u.pool-=n;heal(t,n,s);hands(s,u,t);if(u.path==='hearth'&&t.sp<t.spMax){t.sp=Math.min(t.spMax,t.sp+(u.pb+u.level>>1));say(s,'shield',{u:t,sp:t.sp})}}
+export function touch(s,u,t){u.bonus=0;const n=Math.min(touchSize(u),t.hpMax-t.hp);if(u.t?.opendoor&&!u.once?.door){(u.once||={}).door=1;say(s,'note',{u,text:'Open door'})}else u.pool-=n;heal(t,n,s);hands(s,u,t);if(u.path==='hearth'&&t.sp<t.spMax){t.sp=Math.min(t.spMax,t.sp+(u.pb+u.level>>1));say(s,'shield',{u:t,sp:t.sp})}}
 const worth=(s,a,t,w)=>hitChance(s,a,t,w)*((avg(w.dice)+w.bonus)*(w.type==='shock'?(t.sp||t.machine?1.8:.5):w.type==='kinetic'&&t.sp?.7:1));
 // Who would answer an order to attack this foe, best first
 export function answer(s,u,t){return friends(s,u).filter(a=>a!==u&&!a.down&&!a.cond.held&&dist(a,u)<=8).map(a=>{const w=a.weapons.filter(w=>canHit(s,a,t,w)).sort((x,y)=>worth(s,a,t,y)-worth(s,a,t,x))[0];return w&&{a,w,v:worth(s,a,t,w)}}).filter(Boolean).sort((x,y)=>y.v-x.v).slice(0,u.level>=11?2:1)}
 export function order(s,u,t){u.bonus=0;const g=answer(s,u,t);say(s,'note',{u,text:'Now!'});for(const o of g)if(!t.dead)attack(s,o.a,t,o.w,{order:u})}
-export function rally(s,u){u.bonus=0;u.rallies--;say(s,'note',{u,text:'Rally!'});for(const a of friends(s,u))if(!a.down&&dist(a,u)<=6){a.sp=Math.min(a.spMax,a.sp+rollDice(s.r,'1d8')+u.level);say(s,'shield',{u:a,sp:a.sp})}}
+export function rally(s,u){u.bonus=0;u.rallies--;say(s,'note',{u,text:'Rally!'});for(const a of friends(s,u))if(!a.down&&dist(a,u)<=6){a.sp=Math.min(a.spMax,a.sp+rollDice(s.r,'1d8')+u.level);say(s,'shield',{u:a,sp:a.sp});if(u.t?.allofyou&&a.hp<a.hpMax)heal(a,u.level,s)}}
 export const stepCost=u=>u.level>=14?0:1;
 export const canStep=(s,u,p)=>dist(u,p)<=6&&dist(u,p)>0&&open(at(s,p.x,p.y))&&!occupied(s,p.x,p.y,u)&&sees(s,u,p);
-export function step(s,u,p){u.bonus=0;u.charge-=stepCost(u);u.x=p.x;u.y=p.y;say(s,'blink',{u,x:p.x,y:p.y});if(u.cls==='riftblade'&&u.level>=11)u.sp=Math.max(u.sp,Math.min(u.spMax,u.sp+u.level));if(u.path==='edge'){u.edge=true;(u.brew||={hit:0,dmg:0,edge:0,ac:0,save:0,crit:0}).slip=s.round}}
+export const freeStep=u=>!!u.t?.threedoors&&(u.once?.doors||0)<2;
+export function step(s,u,p){if(freeStep(u)){u.once.doors=(u.once.doors||0)+1}else{u.bonus=0;u.charge-=stepCost(u)}u.x=p.x;u.y=p.y;say(s,'blink',{u,x:p.x,y:p.y});if(u.cls==='riftblade'&&u.level>=11)u.sp=Math.max(u.sp,Math.min(u.spMax,u.sp+u.level));if(u.path==='edge'){u.edge=true;(u.brew||={hit:0,dmg:0,edge:0,ac:0,save:0,crit:0}).slip=s.round}}
 export function canHide(s,u){return foes(s,u).every(f=>dist(f,u)>1&&(!sees(s,f,u)||cover(s,f,u)>0))}
 export function hide(s,u){const need=Math.max(...foes(s,u).map(f=>10+f.mods.wis)),ok=Math.max(d20(s.r),u.level>=8?10:1)+u.skill.stealth>=need;if(ok)u.cond.hidden=true;say(s,'note',{u,text:ok?'Hidden':'Spotted'})}
 export const hasDrone=u=>!u.down&&(u.sustain==='drone'||!!u.droneOn);
 export const droneSees=(s,u)=>foes(s,u).filter(f=>dist(u,f)<=12&&sees(s,u,f)).sort((a,b)=>a.hp-b.hp)[0];
 export function droneShot(s,u){if(hasDrone(u)&&u.droneReady){const f=droneSees(s,u);if(!f)say(s,'note',{u,text:'Drone: nobody in sight'});if(f)attack(s,u,f,{id:'sentry',name:'Sentry Drone',dice:'1d8',type:'thermal',range:[99,99],close:true,atk:u.powAtk,bonus:Math.round(u.powMod*(u.droneX||1)+(u.droneX>1?4.5*(u.droneX-1):0))})}u.droneReady=hasDrone(u)}
-export function endTurn(s,u){if(u.cond.jammed&&--u.cond.jammed<=0)delete u.cond.jammed;if(u.cond.lit&&--u.cond.lit<=0)delete u.cond.lit;
+export function endTurn(s,u){if(u.t?.stillwater&&!u.cast&&!u.down&&!u.dead&&u.charge<u.chargeMax){u.charge++;say(s,'note',{u,text:'+1 Charge'})}
+  if(u.cond.jammed&&--u.cond.jammed<=0)delete u.cond.jammed;if(u.cond.lit&&--u.cond.lit<=0)delete u.cond.lit;
   if(u.cond.held){const src=u.cond.held;if(save(s,u,'wis',src.powDC)){delete u.cond.held;if(!s.units.some(v=>v.cond.held===src))endSustain(s,src)}}}
 export function newFight({map,units,seed,barrels=[],goal=null,bag=null,mines=[]}){if(goal?.who)units=[...units,goal.who];const s={map,units:[...units],goal:goal&&{...goal,left:goal.points?.map(p=>({...p}))||[],waves:[...(goal.waves||[])]},bag:bag||{},mines:[...mines],barrels:barrels.map(b=>({...b})),r:rng(seed),round:1,on:null,many:units.filter(u=>u.side==='enemy').length};for(const u of units)u.init=d20(s.r)+u.mods.dex+(u.quick?8:0)+(u.sling||0)+(u.eager||0)-(u.slow||0)+s.r()*.01;s.order=[...units].sort((a,b)=>b.init-a.init);
-  const up=units.filter(u=>u.side==='hero'&&u.t).filter(u=>u.t.shields)[0];if(up)for(const u of units)if(u.side==='hero')u.sp+=Math.ceil(up.level/2);for(const u of units)if(u.t?.vanish||u.lurk||u.sly)u.cond.hidden=true;return s}
+  const up=units.filter(u=>u.side==='hero'&&u.t).filter(u=>u.t.shields)[0];if(up)for(const u of units)if(u.side==='hero')u.sp+=Math.ceil(up.level/2);for(const u of units)if(u.t?.vanish||u.lurk||u.sly)u.cond.hidden=true;
+  for(const u of units)if(u.t?.salute&&!u.down){const f=units.filter(f=>f.side!==u.side&&!f.dead&&!f.cond.dared).sort((a,b)=>(b.chief?1:0)-(a.chief?1:0)||b.hpMax-a.hpMax)[0];if(f)f.cond.dared=u}return s}
 // Who has won, if anyone. Some fights are about more than being the last one standing. goal.type:
 //   hold: last this many rounds.  reach: get someone (or "need" of you) onto a marked tile.
 //     from: the way out only opens in this round.

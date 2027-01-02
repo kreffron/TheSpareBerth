@@ -1,5 +1,5 @@
 # The Spare Berth: rulebook
-These are the rules as they stand in version 1.59. Every table comes straight out of the game’s own numbers.
+These are the rules as they stand in version 1.67.0. Every table comes straight out of the game’s own numbers.
 
 ## The game in a minute
 You play a ship’s captain, with up to three of your crew beside you. You walk about, you talk, and now and then you fight, one turn at a time, on a grid of squares, called tiles. The rules underneath are fifth edition, with four big changes:
@@ -14,10 +14,6 @@ When something might go wrong, the game rolls a d20 and adds an ability and any 
 
 - **Training** adds +2 at level 1, +3 from level 5, +4 from 9, +5 from 13 and +6 from 17. Some classes count it twice for a couple of skills.
 - **Advantage** means rolling twice and keeping the better one. Disadvantage keeps the worse. One of each cancels out.
-- **Help.** When you’re talking, and it’s a long shot (under 60%), somebody else with you who’s good at the same thing will help. That’s advantage. So it’s worth bringing two people who can do the same job.
-- **Stamps.** When a throw comes back, you can put a postage stamp on it and send it again, once. The second answer stands. Nobody offers you this on a throw that couldn’t have worked. You start with one, and can hold three. You get one for answering as the person you are (the choices with a label, such as *Once a medic*), for a natural 20, and whenever somebody aboard gets to trust you more.
-- **Sure things.** If you can’t get it wrong, there’s no throw.
-- **A natural 20 or a 1** is only a number when you’re talking. In a fight, a 20 is a critical hit.
 - **Leverage.** Something you know, or did, takes 5 off the target.
 - **Failing** never ends the story. It goes round the other way.
 - **In conversation, whoever’s best at it does the talking.** The button shows the chance.
@@ -70,7 +66,7 @@ Choose where you’re from, what you used to do, and a class. Then spend 27 poin
 Each companion has a class of their own: Juno is a Vanguard (Shock), Neve is an Infiltrator (Ghost), Tomas is a Fieldtech (Medic), Caldis is a Marshal (Duelist), Ledger is an Adept (Reader), Cass is a Pathfinder (Spotter), and Moru is a Keeper (Hearth). Only the captain can be a Riftblade.
 
 ## Experience and levels
-The whole crew shares one total, and nobody falls behind by staying aboard. Talking your way out of a fight pays the same as winning it. The first level comes after the first fight, however much you’ve done by then.
+The whole crew shares one total, and nobody falls behind by staying aboard. Talking your way out of a fight pays the same as winning it.
 
 | What you do | XP |
 | --- | --- |
@@ -93,66 +89,152 @@ The whole crew shares one total, and nobody falls behind by staying aboard. Talk
 | 10 | 8,150 | 20 | 30,500 |
 
 - Each world has a lowest level, so you’re never too weak to carry on.
-- Somebody who only follows the main story ends at about 16. Somebody who does nearly everything gets to 20 partway through the last act.
+- Somebody who only follows the main story ends a few levels short of 20.
 - Enemies keep to a range on each world. Come back late, and you’ll notice.
 
 ### What a level gives you
-When a level is due, a screen opens with the whole person on it: picture, abilities, skills, saves, attacks, talents and powers. You pick on the left, and the numbers change on the right. By default you level the captain and the crew manage themselves; a setting lets you do it for everybody.
+When a level is due, a screen opens with the whole person on it: picture, abilities, skills, saves, attacks, trees and powers. You pick on the left, and the numbers change on the right. By default you level the captain and the crew manage themselves; a setting lets you do it for everybody.
 
 | Levels | What you choose |
 | --- | --- |
-| 3 | Your path, one of two |
+| 3 | Your path, one of three. It’s for good |
 | 4, 7, 10, 13, 16, 19 | Two points of ability. Put both on one if you like, up to 20 |
-| 6, 9, 12, 15, 18 | A talent |
-| 5, 8, 11, 14, 17 | A habit: something you now do in every fight |
-| 7, 13, 19 | Your path grows (this one isn’t a choice) |
+| 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 | A step on one of your class’s three trees |
+| 3, 5, 7, 9, 11, 13, 15, 17, 19 | Skill points: 2, and half your Intelligence modifier on top, rounded up |
+| 7, 11, 15, 19 | Your path grows (this one isn’t a choice) |
 | 2, 10, 16 | A knack, mostly for outside fights |
 | 3, 6, 10, 14, 18 | A technique, for Vanguards, Infiltrators, Pathfinders, Keepers, Marshals and Riftblades |
 | Every third level | One more power, for Fieldtechs and Adepts, on top of the five you start with |
 | 20 | One last thing |
 
-### Talents
+### Trees
+Every class has three trees of five steps. A step needs the one before it. There are ten points, so nobody finishes more than two trees of the three. Paths are separate: nothing a path gives is on a tree. The fifth step of each tree, in bold, is its mastery.
 
-| Talent | What it does |
-| --- | --- |
-| Tough | +2 hit points per level |
-| Killer Instinct | Critical hits on 19 and 20 |
-| Sharpshooter | Ignore low cover, and no penalty at long range |
-| Shield Tuner | Extra shield points equal to your level |
-| Deep Reserves | Extra Charge equal to half your level |
-| Swift | +2 movement |
-| Backs to the Wall | +2 to hit and damage while below half your hit points |
-| Shield Breaker | Your hits on a shielded foe do extra damage equal to your level |
-| Bodyguard | You, and anyone right beside you, have +1 armor |
-| Quick Draw | You act much sooner in a fight, and have +2 movement in the first round |
-| Good Arm | Your grenades throw two more dice, and are harder to dodge |
-| Field Medic | Your medkits restore extra hit points equal to twice your level |
-| Second Wind | Once a fight, get back a third of your hit points as a bonus action |
-| Silver Tongue | +2 to Persuasion, Deception, Insight and Intimidation |
-| Quick Study | +2 to Engineering, Systems, Science, Medicine and Lore |
+**Vanguard**
 
-### Habits
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Wall | staying up | Tough | Dig In | Walk It Off | Second Wind | **Immovable** |
+| The Hammer | hitting hard | Running Start | Follow Through | Heads Down | Last Word | **Break Them** |
+| The Shield-mate | keeping the others up | Bodyguard | Shield Tuner | Give and Take | Not Today | **Stand Behind Me** |
 
-| Habit | What it does | Who can learn it |
+**Infiltrator**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unseen | never being where they look | Out of Sight | Quick Draw | Swift | First Word | **Gone Again** |
+| The Knife | close work | Low Blow | Running Start | Press On | Killer Instinct | **No Witnesses** |
+| The Patient One | the long shot | Breathe Out | Dig In | Sharpshooter | Last Word | **One Clean Shot** |
+
+**Fieldtech**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Mender | keeping people alive | Field Medic | Field Hands | Walk It Off | Not Today | **Nobody Left Behind** |
+| The Spark | powers | Spare Cell | Arc Jump | Deep Reserves | Breathe Out | **Overload** |
+| The Shieldwright | shields, yours and theirs | Shield Tuner | Shields Up | Dig In | Shield Breaker | **Tuned** |
+
+**Adept**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Deep Well | never running dry | Deep Reserves | Spare Cell | Walk It Off | Second Wind | **Still Water** |
+| The Storm | hurting people | First Word | Arc Jump | Killer Instinct | Last Word | **Said Twice** |
+| The Veil | protecting people | Shield Tuner | Shields Up | Dig In | Not Today | **Thin Place** |
+
+**Pathfinder**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Long Eye | one perfect shot | Breathe Out | Sharpshooter | Dig In | Killer Instinct | **Called It** |
+| The Hunter | finishing what’s marked | First Word | Swift | Press On | Last Word | **Clean Finish** |
+| The Picket | holding ground with the others | Heads Down | Shoulder to Shoulder | Out of Sight | Quick Draw | **On Watch** |
+
+**Keeper**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Hearth | healing | Field Medic | Field Hands | Walk It Off | Not Today | **Open Door** |
+| The Long Wall | sheltering | Tough | Shoulder to Shoulder | Shield Tuner | Shields Up | **Everybody In** |
+| The Heavy Hand | the blow | Low Blow | Follow Through | Give and Take | Backs to the Wall | **Sit Down** |
+
+**Marshal**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Voice | holding a crew together | Shields Up | Shoulder to Shoulder | Second Wind | Not Today | **All of You** |
+| The Baton | orders that land | Heads Down | Breathe Out | Sharpshooter | Last Word | **On the Beat** |
+| The Blade | doing it yourself | Give and Take | Press On | Killer Instinct | Backs to the Wall | **Salute** |
+
+**Riftblade**
+
+| Tree | For | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Edge | being everywhere | Running Start | First Word | Swift | Press On | **Three Doors** |
+| The Cut | the blade | Low Blow | Follow Through | Killer Instinct | Backs to the Wall | **Through and Through** |
+| The Fold | coming back | Spare Cell | Walk It Off | Give and Take | Second Wind | **Folded Away** |
+
+### What each step does
+
+| Step | What it does | Who can learn it |
 | --- | --- | --- |
-| Follow Through | When you hit somebody up close, somebody else who’s beside both of you takes three quarters as much. | Vanguard, Keeper, Riftblade |
-| First Word | Your first hit each turn does extra damage equal to your level, if they haven’t been hurt yet. | Infiltrator, Adept, Pathfinder, Riftblade |
-| Last Word | +2 to hit, and extra damage equal to half your level, against anybody below half their hit points. | Vanguard, Infiltrator, Adept, Pathfinder, Marshal |
 | Arc Jump | Shock, thermal and force shots, and your Pulse or Arc Bolt, jump to one more enemy within 3 tiles, for just as much. | Fieldtech, Adept |
-| Press On | Once a turn, when you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack. | Infiltrator, Pathfinder, Marshal, Riftblade |
-| Low Blow | Your first hit each turn can knock them flat. | Infiltrator, Keeper, Riftblade |
-| Heads Down | Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again. | Vanguard, Pathfinder, Marshal |
+| Backs to the Wall | +2 to hit and damage while below half your hit points | Keeper, Marshal, Riftblade |
+| Bodyguard | You, and anyone right beside you, have +1 armor | Vanguard |
 | Breathe Out | If you haven’t moved this turn, your guns have +2 to hit, and extra damage equal to half your level. | Infiltrator, Fieldtech, Pathfinder, Marshal |
-| Running Start | If you’ve moved 4 tiles or more, your first hit does extra damage equal to your level. | Vanguard, Infiltrator, Riftblade |
+| Deep Reserves | Extra Charge equal to half your level | Fieldtech, Adept |
 | Dig In | +2 more armor whenever something’s covering you. | Vanguard, Infiltrator, Fieldtech, Adept, Pathfinder |
-| Give and Take | Once a round, when somebody beside you hits you, you hit them back. | Vanguard, Keeper, Marshal, Riftblade |
-| Not Today | Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points. | Vanguard, Fieldtech, Adept, Keeper, Marshal |
-| Shoulder to Shoulder | +1 to hit for each friend beside you, up to 2. | Pathfinder, Keeper, Marshal |
-| Walk It Off | If nobody’s hurt you since your last turn, you get back hit points equal to twice your level. | Vanguard, Fieldtech, Adept, Keeper, Riftblade |
-| Spare Cell | You get 2 Charge back whenever you roll a critical, or put somebody down. | Fieldtech, Adept, Riftblade |
-| Shields Up | Your whole crew starts every fight with extra shields equal to half your level. | Fieldtech, Adept, Keeper, Marshal |
-| Out of Sight | You start every fight hidden. | Infiltrator, Pathfinder |
 | Field Hands | Your medkits, and anything else you heal with, put back shields equal to your level as well. | Fieldtech, Keeper |
+| Field Medic | Your medkits restore extra hit points equal to twice your level | Fieldtech, Keeper |
+| First Word | Your first hit each turn does extra damage equal to your level, if they haven’t been hurt yet. | Infiltrator, Adept, Pathfinder, Riftblade |
+| Follow Through | When you hit somebody up close, somebody else who’s beside both of you takes three quarters as much. | Vanguard, Keeper, Riftblade |
+| Give and Take | Once a round, when somebody beside you hits you, you hit them back. | Vanguard, Keeper, Marshal, Riftblade |
+| Heads Down | Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again. | Vanguard, Pathfinder, Marshal |
+| Killer Instinct | Critical hits on 19 and 20 | Infiltrator, Adept, Pathfinder, Marshal, Riftblade |
+| Last Word | +2 to hit, and extra damage equal to half your level, against anybody below half their hit points. | Vanguard, Infiltrator, Adept, Pathfinder, Marshal |
+| Low Blow | Your first hit each turn can knock them flat. | Infiltrator, Keeper, Riftblade |
+| Not Today | Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points. | Vanguard, Fieldtech, Adept, Keeper, Marshal |
+| Out of Sight | You start every fight hidden. | Infiltrator, Pathfinder |
+| Press On | Once a turn, when you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack. | Infiltrator, Pathfinder, Marshal, Riftblade |
+| Quick Draw | You act much sooner in a fight, and have +2 movement in the first round | Infiltrator, Pathfinder |
+| Running Start | If you’ve moved 4 tiles or more, your first hit does extra damage equal to your level. | Vanguard, Infiltrator, Riftblade |
+| Second Wind | Once a fight, get back a third of your hit points as a bonus action | Vanguard, Adept, Marshal, Riftblade |
+| Sharpshooter | Ignore low cover, and no penalty at long range | Infiltrator, Pathfinder, Marshal |
+| Shield Breaker | Your hits on a shielded foe do extra damage equal to your level | Fieldtech |
+| Shield Tuner | Extra shield points equal to your level | Vanguard, Fieldtech, Adept, Keeper |
+| Shields Up | Your whole crew starts every fight with extra shields equal to half your level. | Fieldtech, Adept, Keeper, Marshal |
+| Shoulder to Shoulder | +1 to hit for each friend beside you, up to 2. | Pathfinder, Keeper, Marshal |
+| Spare Cell | You get 2 Charge back whenever you roll a critical, or put somebody down. | Fieldtech, Adept, Riftblade |
+| Swift | +2 movement | Infiltrator, Pathfinder, Riftblade |
+| Tough | +2 hit points per level | Vanguard, Keeper |
+| Walk It Off | If nobody’s hurt you since your last turn, you get back hit points equal to twice your level. | Vanguard, Fieldtech, Adept, Keeper, Riftblade |
+| **All of You** | Rally gives back hit points as well as shields, equal to your level. | Marshal |
+| **Break Them** | When you put somebody down, one of their friends nearby loses heart: −2 to hit until your next turn. | Vanguard |
+| **Called It** | Once a fight, a shot at your marked foe that would have missed hits instead. | Pathfinder |
+| **Clean Finish** | Putting down your marked foe gives you back a technique you’ve used. | Pathfinder |
+| **Everybody In** | Friends inside your shelter shake off being pinned or knocked flat as their turn starts. | Keeper |
+| **Folded Away** | Once a fight, when you’d go down, you’re somewhere else instead, with 1 hit point. | Riftblade |
+| **Gone Again** | The first time you put somebody down in a fight, you’re hidden again. | Infiltrator |
+| **Immovable** | You can’t be shoved or knocked flat, and you have +2 armor while you’re below half your hit points. | Vanguard |
+| **No Witnesses** | A hit from hiding rolls its precision dice twice, and keeps the better. | Infiltrator |
+| **Nobody Left Behind** | Your medkits work from 3 tiles away, and clear whatever else is wrong with the person. | Fieldtech |
+| **On the Beat** | The attacks you order have +2 to hit, and pin whoever they hit. | Marshal |
+| **On Watch** | Once a round, you shoot the first enemy that moves where you can see it, in good range. | Pathfinder |
+| **One Clean Shot** | Once a fight, your first shot at somebody behind cover or a shield ignores both. | Infiltrator |
+| **Open Door** | Your healing touch reaches 3 tiles, and the first one in each fight costs nothing. | Keeper |
+| **Overload** | The first power you use in each fight costs nothing, and rolls twice the dice. | Fieldtech |
+| **Said Twice** | Once a fight, a gift you aim at one enemy lands on a second, within 3 tiles of the first. | Adept |
+| **Salute** | When a fight starts you challenge their best. They have −2 to hit you, and worse aim at anyone else, until one of you falls. | Marshal |
+| **Sit Down** | Once a fight, your heavy blow costs whoever it lands on their next turn. | Keeper |
+| **Stand Behind Me** | Once a fight, when a friend within 2 tiles would go down, you take the blow instead. | Vanguard |
+| **Still Water** | You get 1 Charge back on any turn when you don’t use a gift. | Adept |
+| **Thin Place** | The first hit on each of your friends in a fight does half. | Adept |
+| **Three Doors** | Your first two rift steps in each fight cost nothing: no Charge, and not your bonus action. | Riftblade |
+| **Through and Through** | A critical hit with a blade carries on, for just as much, into another enemy beside them. | Riftblade |
+| **Tuned** | The first time each friend’s shield breaks in a fight, half of it comes straight back. | Fieldtech |
+
+### Skill points
+At every odd level from 3 to 19 you get 2 points, plus half your Intelligence modifier, rounded up, if it’s above nothing. Intelligence 8 to 11 gives 2 a level, 12 to 15 gives 3, 16 to 19 gives 4, and 20 gives 5. Your Intelligence as it stood before the level is what counts. A point is +1 to any skill, for good, and no skill can hold more than 5. The best of the four of you makes each roll. Under Character, you can take points back and spend them again.
 
 ### Knacks
 
@@ -168,6 +250,9 @@ When a level is due, a screen opens with the whole person on it: picture, abilit
 | Haggler | Everything’s a quarter cheaper, and every fight you win pays a quarter more. |
 | Scrounger | One fight in three that you win, you find something: a medkit, or a charge to throw. |
 | Good Cook | A breather gives everybody back three quarters of what they’ve lost, instead of half. |
+| Silver Tongue | +2 to Persuasion, Deception, Insight and Intimidation. |
+| Quick Study | +2 to Engineering, Systems, Science, Medicine and Lore. |
+| Good Arm | Your grenades throw two more dice, and are harder to dodge. |
 
 ### The last level
 
@@ -184,8 +269,9 @@ Heavy armor, heavy guns. Stands where the others can’t. Vanguards start with 1
 
 - **From the start.** Adrenal Surge: heal yourself once in a while, without using your turn.
 - **From the start.** +2 to hit with guns.
-- **Path: Gunner.** Suppress with any two-handed gun, and pinned foes have a harder time resisting. Later: Wider (You suppress five tiles across instead of three); Bigger Belt (+3 damage with every gun you carry); Weather (+2 to hit, and critical hits one number sooner).
-- **Path: Shock.** Rush: as a bonus action, run at a foe. Later: Shoulder First (+2 movement, and +1 armor); Low Blow (Your first hit each turn can knock them flat); Landslide (+5 damage, and once a rest you stay up at 1 hit point).
+- **Path: Gunner.** Suppress with any two-handed gun, and pinned foes have a harder time resisting. Later: Wider (You suppress five tiles across instead of three); Bigger Belt (+3 damage with every gun you carry); Dug In (+1 armor, and 6 more shields); Weather (+2 to hit, and critical hits one number sooner).
+- **Path: Shock.** Rush: as a bonus action, run at a foe. Later: Shoulder First (+2 movement, and +1 armor); Through Them (+3 damage, and critical hits one number sooner); Momentum (+2 movement, and +2 to hit); Landslide (+5 damage, and once a rest you stay up at 1 hit point).
+- **Path: Bulwark.** If you didn’t move on your turn, you have +2 armor until your next one. Later: Plate (8 more shields); Set (+1 armor, and +2 to hit); Rooted (Once a rest, you stay up at 1 hit point); The Last Wall (+2 armor, and +4 damage).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -204,8 +290,9 @@ Precise shots, quiet feet. Deadly when the target has no cover. Infiltrators sta
 
 - **From the start.** Precision: 1d6 more damage when they’ve no cover, or a friend is beside them.
 - **From the start.** Stealth and Sleight count double.
-- **Path: Ghost.** Stay hidden while moving up to half your speed. Later: Nobody There (You start every fight hidden); Between Heartbeats (+2 to hit, and +2 to Stealth); Rumor (Critical hits one number sooner, and +2 movement).
-- **Path: Saboteur.** Plant a mine: 3d6 thermal to the first foe that steps on it. Later: Bigger Bang (Your mines do 6d6); Fingers in Everything (+2 to hit, and +3 to Systems and Engineering); Chain Reaction (Your mines do 9d6, and you have +3 damage).
+- **Path: Ghost.** Stay hidden while moving up to half your speed. Later: Nobody There (+3 to Stealth, and +1 movement); Between Heartbeats (+2 to hit, and +2 to Stealth); Cold Trail (Another d6 of precision damage); Rumor (Critical hits one number sooner, and +2 movement).
+- **Path: Saboteur.** Plant a mine: 3d6 thermal to the first foe that steps on it. Later: Bigger Bang (Your mines do 6d6); Fingers in Everything (+2 to hit, and +3 to Systems and Engineering); Short Fuse (+2 movement, and critical hits one number sooner); Chain Reaction (Your mines do 9d6, and you have +3 damage).
+- **Path: Scout.** You act sooner in every fight, and have +1 movement. Later: Eyes On (+2 to hit); Soft Ground (+2 movement, and +2 to Stealth); First Blood (Another d6 of precision damage); Already Gone (Critical hits one number sooner, and +3 damage).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -229,8 +316,9 @@ Heals, repairs, breaks machines. Always has a tool for it. Fieldtechs start with
 
 - **From the start.** Arc Bolt: ruins shields and machines.
 - **From the start.** Tech powers: heal, jam a gun, send up a drone.
-- **Path: Medic.** Your healing restores extra hit points equal to your level. Later: Field Hands (Whatever you heal with puts back shields, too); House Calls (+2 movement, and two more medkits); Not Today (Once a fight, a friend who goes down near you gets straight back up).
-- **Path: Drone Operator.** Your Sentry Drone no longer needs to be sustained. Later: Two Pairs of Eyes (Your drone hits half as hard again); Arc Jump (Shock, thermal and force shots jump to one more enemy); Swarm (Your drone hits twice as hard, and you have 6 more Charge).
+- **Path: Medic.** Your healing restores extra hit points equal to your level. Later: Steady Hands (Two more medkits, and +3 to Medicine); House Calls (+2 movement, and 8 more shields); Triage (4 more Charge, and +1 armor); Last Resort (Once a rest, you stay up at 1 hit point. And 4 more Charge).
+- **Path: Drone Operator.** Your Sentry Drone no longer needs to be sustained. Later: Two Pairs of Eyes (Your drone hits half as hard again); Hardened Link (+1 armor, and 4 more Charge); Second Rotor (Your drone hits harder again by half); Swarm (Your drone hits harder still, and you have 6 more Charge).
+- **Path: Overclocker.** 3 more Charge, and your powers are harder to resist. Later: Bigger Cell (4 more Charge); Clean Signal (Your powers are harder still to resist); Heat Sink (6 more shields, and 2 more Charge); Redline (Your powers are much harder to resist, and 4 more Charge).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -242,8 +330,9 @@ Has a gift nobody can explain. Moves things, and people, without touching them. 
 
 - **From the start.** Pulse: a blast that never runs out.
 - **From the start.** Gifts: throw people, hold them still, turn a shot aside.
-- **Path: Warden.** Use Ward to protect an ally within 2 tiles. Later: Wider Arms (You can Ward a friend 4 tiles away); Thick Air (+2 armor); Not Today (Once a fight, a friend who goes down near you gets straight back up).
-- **Path: Reader.** Advantage on every Insight roll, and you see it coming: +1 armor in a fight. Later: One Step Ahead (+1 armor, and +2 to hit); Deep Water (6 more Charge); Said Aloud (Critical hits two numbers sooner).
+- **Path: Warden.** Use Ward to protect an ally within 2 tiles. Later: Wider Arms (You can Ward a friend 4 tiles away); Thick Air (+2 armor); Long Arms (You can Ward a friend 6 tiles away, and +1 armor); Held Breath (6 more Charge, and 6 more shields).
+- **Path: Reader.** Advantage on every Insight roll, and you see it coming: +1 armor in a fight. Later: One Step Ahead (+1 armor, and +2 to hit); Deep Water (6 more Charge); Second Sight (+2 to hit, and +2 to Insight and Perception); Said Aloud (Critical hits two numbers sooner).
+- **Path: Kinetic.** Your Pulse does +3 damage. Later: Heavier (Your Pulse does another +2 damage); Deep Breath (4 more Charge); Shear (Critical hits one number sooner, and your Pulse does another +2 damage); Avalanche (Your Pulse does another +4 damage).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -256,8 +345,9 @@ A patient shot from a long way off. Marks one foe so that everyone’s hits on i
 
 - **From the start.** Mark: pick a foe, and hit it for 1d6 more each time.
 - **From the start.** +2 to hit with guns, and the longest reach there is.
-- **Path: Longshot.** +2 to hit with guns if you moved no more than half your speed. Later: Breathe Out (If you haven’t moved, +2 to hit, and more damage); Patience (+3 damage); Once (Critical hits two numbers sooner).
-- **Path: Spotter.** Everyone gets +2 to hit your marked foe. Later: Heads Down (Your first shot to hit each turn pins them); Everybody See That? (Your mark does another 2d6); All Together (Your mark does another 2d6, and you have +2 to hit).
+- **Path: Longshot.** +2 to hit with guns if you moved no more than half your speed. Later: Settle (+3 damage with every gun you carry); Patience (+3 damage); Windage (+2 to hit, and +1 armor); Once (Critical hits two numbers sooner).
+- **Path: Spotter.** Everyone gets +2 to hit your marked foe. Later: Call It Out (+2 to hit); Everybody See That? (Your mark does another 2d6); Good Ground (+2 movement, and 6 more shields); All Together (Your mark does another 2d6, and you have +2 to hit).
+- **Path: Stalker.** You hunt on the move: +2 movement, and +1 to hit. Later: Scent (Your mark does another d6); Long Legs (+1 movement, and +2 damage); Patient (Critical hits one number sooner); The Kill (Your mark does another 2d6, and you have +2 to hit).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -274,8 +364,9 @@ A shelter that walks. Allies who stand close are harder to hurt, and your touch 
 
 - **From the start.** Heavy blow: 1d8 more damage, once a turn, close up.
 - **From the start.** A touch that heals, and +1 armor for whoever stands near you.
-- **Path: Hearth.** Heal half as much again, and your touch restores shields too. Later: Banked (A third more healing in your touch); Room at the Fire (+1 armor, and 10 more shields); Never Out (Half as much healing again).
-- **Path: Bastion.** Your shelter reaches 3 tiles instead of 2. Later: Planted (+1 armor, and 6 more shields); The Long Wall (Your shelter reaches 4 tiles); Nobody Gets Through (+2 armor, and once a rest you stay up at 1 hit point).
+- **Path: Hearth.** Heal half as much again, and your touch restores shields too. Later: Banked (A third more healing in your touch); Room at the Fire (+1 armor, and 10 more shields); Warm Hands (Two more medkits, and +2 movement); Never Out (Half as much healing again).
+- **Path: Bastion.** Your shelter reaches 3 tiles instead of 2. Later: Planted (+1 armor, and 6 more shields); Wider Eaves (Your shelter reaches 4 tiles); Footing (8 more shields, and +2 damage); Nobody Gets Through (+2 armor, and once a rest you stay up at 1 hit point).
+- **Path: Reckoner.** Your heavy blow does another d8. Later: Weight (+2 damage); Again (Your heavy blow does another d8); Stride (Critical hits one number sooner, and +1 movement); Judgment (Your heavy blow does another 2d8, and you have +3 damage).
 
 The healing touch is a pool of 5 points a level. A breather gives half of it back.
 
@@ -296,8 +387,9 @@ Wins through other people. Your orders let an ally attack at once, and you can r
 
 - **From the start.** Order: one of your crew attacks at once, for 1d6 more.
 - **From the start.** Rally: give everybody’s shields back.
-- **Path: Tactician.** Attacks you order have advantage. Later: On My Word (The attacks you order do another d6); Shields Up (Your crew starts every fight with extra shields); As One (The attacks you order do another 2d6).
-- **Path: Duelist.** Once a round, turn aside a hit that only just landed, and strike back if they are close. Later: Give and Take (When somebody beside you hits you, you hit them back); Feather (+2 armor); The Last Lesson (Critical hits two numbers sooner, and +3 damage).
+- **Path: Tactician.** Attacks you order have advantage. Later: On My Word (The attacks you order do another d6); In Step (+1 armor, and 6 more shields); Clear Voice (Rally once more between breathers); As One (The attacks you order do another 2d6).
+- **Path: Duelist.** Once a round, turn aside a hit that only just landed, and strike back if they are close. Later: Measure (+2 to hit, and +1 armor); Feather (+2 armor); Footwork (+2 movement, and +3 damage); The Last Lesson (Critical hits two numbers sooner, and +3 damage).
+- **Path: Banner.** Rally once more between breathers, and you have 4 more shields. Later: Louder (The attacks you order do another d6); Once More (Rally once more between breathers); Colors (+1 armor, and 6 more shields); Hold the Line (The attacks you order do another d6, and you have +2 to hit).
 
 | Level | What comes by itself |
 | --- | --- |
@@ -313,8 +405,9 @@ A blade and a gift. Steps through space to reach a foe, and hits hard on arrival
 
 - **From the start.** Rift step: be somewhere else, up to 6 tiles away.
 - **From the start.** 1d8 more damage, once a turn, with a blade.
-- **Path: Edge.** Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends. Later: Running Start (Move 4 tiles, and your first hit does more); Cut Twice (+1d8 rift damage); No Distance (+2d8 rift damage, and +2 movement).
-- **Path: Mirror.** Once a round, spend 1 Charge to send a shot back at whoever fired it. Later: Give and Take (When somebody beside you hits you, you hit them back); Silvered (+1 armor, and 4 more Charge); Both of You (+2 armor, and critical hits one number sooner).
+- **Path: Edge.** Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends. Later: Arrive (+3 damage); Cut Twice (+1d8 rift damage); Thin Air (+1 armor, and 3 more Charge); No Distance (+2d8 rift damage, and +2 movement).
+- **Path: Mirror.** Once a round, spend 1 Charge to send a shot back at whoever fired it. Later: Polish (3 more Charge, and 6 more shields); Silvered (+1 armor, and 4 more Charge); Glint (+2 to hit, and +3 damage); Both of You (+2 armor, and critical hits one number sooner).
+- **Path: Wayfarer.** 3 more Charge, and +1 movement. Later: Farther (+1d8 rift damage); Deeper (3 more Charge); Lighter (+1 armor, and critical hits one number sooner); No Road (+1d8 rift damage, and 3 more Charge).
 
 | Level | What comes by itself |
 | --- | --- |

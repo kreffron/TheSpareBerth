@@ -61,8 +61,8 @@ export function takeTurn(s,u,begun=false){
       else if(u.action&&u.cls==='adept'&&u.level>=3&&u.charge>=2&&!u.sustain&&knows(u,'hold')){const t=E.foes(s,u).filter(f=>!f.machine&&f.hp>=20&&dist(u,f)<=10&&E.sees(s,u,f)).sort((a,b)=>b.hp-a.hp)[0];if(t){E.power(s,u,'hold',t);u.action=0}}
       if(u.action&&u.cls==='adept'&&!u.sustain&&u.charge>=1&&knows(u,'steady')&&E.foes(s,u).length>1&&s.round<3){const g=allies.filter(a=>!a.down&&dist(a,u)<=6).slice(0,3);if(g.length>1){E.power(s,u,'steady',g);u.action=0}}
     }
-    if(u.cls==='keeper'&&u.pool>0&&u.bonus){const t=allies.filter(a=>dist(a,u)<=2&&(a.down||a.hp<a.hpMax*.5)).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax)[0];if(t)E.touch(s,u,t)}
-    if(u.cls==='riftblade'&&u.bonus&&u.charge>=E.stepCost(u)){const b=best(s,u);if(!b||!b.w.melee||u.path==='edge'&&u.charge>1){let g=null;for(const f of E.foes(s,u))for(let x=f.x-1;x<=f.x+1;x++)for(let y=f.y-1;y<=f.y+1;y++){const p={x,y};if(!E.canStep(s,u,p))continue;const v=(f.sp+f.hp)*.2+3*E.foes(s,u).filter(e=>dist(e,p)<=1).length;if(!g||v<g.v)g={v,p}}if(g)E.step(s,u,g.p)}}
+    if(u.cls==='keeper'&&u.pool>0&&u.bonus){const t=allies.filter(a=>dist(a,u)<=E.touchReach(u)&&(a.down||a.hp<a.hpMax*.5)).sort((a,b)=>b.down-a.down||a.hp/a.hpMax-b.hp/b.hpMax)[0];if(t)E.touch(s,u,t)}
+    if(u.cls==='riftblade'&&(E.freeStep(u)||u.bonus&&u.charge>=E.stepCost(u))){const b=best(s,u);if(!b||!b.w.melee||u.path==='edge'&&u.charge>1){let g=null;for(const f of E.foes(s,u))for(let x=f.x-1;x<=f.x+1;x++)for(let y=f.y-1;y<=f.y+1;y++){const p={x,y};if(!E.canStep(s,u,p))continue;const v=(f.sp+f.hp)*.2+3*E.foes(s,u).filter(e=>dist(e,p)<=1).length;if(!g||v<g.v)g={v,p}}if(g)E.step(s,u,g.p)}}
     if(u.cls==='infiltrator'&&u.level>=2&&u.bonus&&E.canHide(s,u)){E.hide(s,u);u.bonus=0}
     wise(s,u);if(E.over(s)||u.down||u.dead)return;
   }

@@ -23,5 +23,5 @@ export const nervous=u=>u.wit>1&&u.hp<u.hpMax*.35?.25:0;
 // They don’t all go for the same one of you. Everybody who’s already had somebody’s attention this round is worth less to the next, and for the first two rounds
 // anybody who’s hurt is worth less still: a fight where a friend’s on the floor before they’ve had a turn isn’t clever, it’s only over
 export const aimed=(s,t)=>s.aim?.r===s.round&&s.aim.n[t.id]||0;
-export const crowding=(s,t,e)=>{const early=s.round<3,hurt=1-(t.hp+t.sp)/Math.max(1,t.hpMax+t.spMax);return-e*((early?.5:.22)*aimed(s,t)+(early?.7*hurt:0))};
+export const crowding=(s,t,e)=>{const early=s.round<3,hurt=1-(t.hp+t.sp)/Math.max(1,t.hpMax+t.spMax);return-e*((early?.7:.22)*aimed(s,t)+(early?.95*hurt:0))};
 export const marked=(s,u,t)=>{if(!t)return;if(s.aim?.r!==s.round)s.aim={r:s.round,n:{}};s.aim.n[t.id]=(s.aim.n[t.id]||0)+1};

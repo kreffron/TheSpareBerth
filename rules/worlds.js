@@ -3,8 +3,8 @@ import * as Tern from './tern3.js';import {T} from './tern.js';import './tern4.j
 import * as Rest_ from './rest3.js';import {B} from './rest.js';import './rest2.js';import './rest4.js';import './rest5.js';
 import './tern6.js';import './rest6.js';import {L} from './extra1.js';import {O2} from './extra2.js';
 import * as Ring_ from './ring.js';import {S3} from './ring.js';import './ring2.js';import './ring3.js';import './ring4.js';import './chicago3.js';import './chicago4.js';import './chicago5.js';import {C} from './chicago.js';import './chicago2.js';import './ballad.js';import './petition.js';import './powers.js';import './echoes.js';
-import './arrivals.js';import './setbacks.js';import './loose.js';import './hers.js';import './hard.js';import * as Wanted from './wanted.js';import {aboard} from './company.js';import {tell,choose} from './kit.js';import * as P from './perpetua.js';import * as O from './ombra.js';import * as Chart from './chart.js';import {ACT2} from './guide.js';import {closes,port,over} from './leave.js';import * as Talks from './talks.js';import {supper} from './talks.js';
-const f=($,k)=>$.has(k);
+import './arrivals.js';import './setbacks.js';import * as Stakes from './stakes.js';import './loose.js';import './hers.js';import './hard.js';import * as Wanted from './wanted.js';import {aboard} from './company.js';import {tell,choose} from './kit.js';import * as P from './perpetua.js';import * as O from './ombra.js';import * as Chart from './chart.js';import {ACT2} from './guide.js';import {closes,port,over} from './leave.js';import * as Talks from './talks.js';import {supper} from './talks.js';
+const f=($,k)=>$.has(k);Stakes.wire(S3);
 export {Tern};export const Rest={...Rest_,sample:($,base)=>Rest_.sample($,base,Tern.sample)};
 export const Ring={...Ring_,sample:($,base)=>Ring_.sample($,base,Rest.sample)};
 // L and O2 have no story of their own: they add missions to the liner and to Ombra
@@ -21,4 +21,4 @@ ACT2.main=$=>{if(now($))return now($).w.aim($);if(f($,'chi-done'))return[];const
 ACT2.route=($,to)=>{const n=now($);if(n)return n.w.route($,to);return SHORE[port($.S)]?.route($,to)||null};
 // A place that’s over closes for good only in Act 3. The three worlds stay open until you leave them for Secunda.
 for(const o of ACT3){const open=o.w.open;o.w.open=$=>open($)&&!f($,o.off)}
-{const s=T.spots;T.spots=function($,id,p){if(id==='ship'){Chart.spots($,p);Talks.spots($,p);Wanted.spot($,p);aboard($,p,tell,choose)}return s.call(this,$,id,p)}}
+{const s=T.spots;T.spots=function($,id,p){if(id==='ship'){Chart.spots($,p);Talks.spots($,p);Wanted.spot($,p);aboard($,p,tell,choose);Stakes.spots($,p)}return s.call(this,$,id,p)}}

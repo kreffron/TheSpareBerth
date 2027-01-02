@@ -4,48 +4,55 @@
   "name": "Juno",
   "cls": "vanguard",
   "path": "shock",
-  "look": "juno"
+  "look": "juno",
+  "aboard": "Juno’s been over everybody’s seals before you left. +4 shields."
  },
  {
   "Name": "neve",
   "name": "Neve",
   "cls": "infiltrator",
   "path": "ghost",
-  "look": "neve"
+  "look": "neve",
+  "aboard": "Neve’s listening to their radio, and telling you what’s round the corner. +1 to Stealth and Perception."
  },
  {
   "Name": "tomas",
   "name": "Tomas",
   "cls": "fieldtech",
   "path": "medic",
-  "look": "tomas"
+  "look": "tomas",
+  "aboard": "Tomas has put a spare medkit in your bag. He says not to look at the label."
  },
  {
   "Name": "caldis",
   "name": "Caldis",
   "cls": "marshal",
   "path": "duelist",
-  "look": "caldis"
+  "look": "caldis",
+  "aboard": "Caldis is keeping the books. Whatever you’re paid, it comes to a tenth more."
  },
  {
   "Name": "ledger",
   "name": "Ledger",
   "cls": "adept",
   "path": "reader",
-  "look": "ledger"
+  "look": "ledger",
+  "aboard": "Ledger has read up on who you’re likely to meet. +1 damage."
  },
  {
   "Name": "cass",
   "name": "Cass",
   "cls": "pathfinder",
   "path": "spotter",
-  "look": "cass"
+  "look": "cass",
+  "aboard": "Cass is on the radio, calling the ground ahead. +1 movement."
  },
  {
   "Name": "moru",
   "name": "Moru",
   "cls": "keeper",
   "path": "hearth",
-  "look": "moru"
+  "look": "moru",
+  "aboard": "Moru has the kettle on. A breather gives back more."
  }
 ]

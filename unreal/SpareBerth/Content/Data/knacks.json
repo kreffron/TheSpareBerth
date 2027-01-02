@@ -48,5 +48,20 @@
   "Name": "cook",
   "title": "Good Cook",
   "tell": "A breather gives everybody back three quarters of what they’ve lost, instead of half."
+ },
+ {
+  "Name": "silver",
+  "title": "Silver Tongue",
+  "tell": "+2 to Persuasion, Deception, Insight and Intimidation."
+ },
+ {
+  "Name": "study",
+  "title": "Quick Study",
+  "tell": "+2 to Engineering, Systems, Science, Medicine and Lore."
+ },
+ {
+  "Name": "arm",
+  "title": "Good Arm",
+  "tell": "Your grenades throw two more dice, and are harder to dodge."
  }
 ]

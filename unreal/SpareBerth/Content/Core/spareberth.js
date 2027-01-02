@@ -17,9 +17,9 @@ var SpareBerth = (() => {
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
-      for (let key2 of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key2) && key2 !== except)
-          __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+      for (let key3 of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key3) && key3 !== except)
+          __defProp(to, key3, { get: () => from[key3], enumerable: !(desc = __getOwnPropDesc(from, key3)) || desc.enumerable });
     }
     return to;
   };
@@ -149,7 +149,7 @@ var SpareBerth = (() => {
     if (!l.length) return true;
     return (await $.ask(`There’s no coming back ${where} after this. Unfinished: ${l.join(", ")}.`, [{ id: "go", text: "“We’re done here.”" }, { id: "no", text: "“Not yet.”" }])).id === "go";
   }
-  var MAP, THREE, F, port, over, doneOf, parts, COUNT, Count, HOME, stranger, TRIO, together, chartGoal, CLOSES, closes, MADE, tilt;
+  var MAP, THREE, F, port, over, doneOf, parts, COUNT, Count, HOME, stranger, TRIO, together, chartGoal, CLOSES, closes, FIRST, tilt;
   var init_leave = __esm({
     "rules/leave.js"() {
       MAP = {
@@ -169,9 +169,9 @@ var SpareBerth = (() => {
       COUNT = ["none", "one", "two", "three", "four"];
       Count = (n) => COUNT[n][0].toUpperCase() + COUNT[n].slice(1);
       HOME = { caldis: "pp", ledger: "om", cass: "tn", moru: "br" };
-      stranger = (S, w2) => !!HOME[w2] && !S.crew.includes(w2) && !(S.bench || []).includes(w2) && F(S).has("act2") && port(S) !== HOME[w2];
+      stranger = (S, w2) => (S.gone || []).includes(w2) || !!HOME[w2] && !S.crew.includes(w2) && !(S.bench || []).includes(w2) && F(S).has("act2") && port(S) !== HOME[w2];
       TRIO = ["juno", "tomas", "neve"];
-      together = (S, w2) => TRIO.includes(w2) && F(S).has("act2") && port(S) === "pp" && !F(S).has("pp-table");
+      together = (S, w2) => TRIO.includes(w2) && !(S.gone || []).includes(w2) && F(S).has("act2") && port(S) === "pp" && !F(S).has("pp-table");
       chartGoal = (S) => {
         const n = doneOf(S);
         return over(S, "br") ? "Secunda has page two. It’s on the chart, in the cockpit." : n === 3 ? "Four parts, and no way to read them. Brendan’s Rest is on the chart, in the cockpit." : n ? `${Count(parts(S))} parts of four. Choose where to look next, on the chart in the cockpit.` : "Three more letters like yours went out: to the Perpetua, to Ombra and to Tern. Choose one on the chart, in the cockpit.";
@@ -181,10 +181,10 @@ var SpareBerth = (() => {
         const was2 = CLOSES[flag];
         CLOSES[flag] = () => [...was2 ? was2() : [], ...titles.flatMap((t) => Object.keys(t))];
       };
-      MADE = { pp: 7.5, om: 10.5, tn: 13.5 };
+      FIRST = { pp: 0, om: 0, tn: -4 };
       tilt = (S) => {
-        const m2 = F(S).has("act2") && MADE[port(S)];
-        return m2 && !F(S).has("ac") ? Math.max(-2, Math.min(2, Math.round((S.level - m2) / 3.5))) : 0;
+        const k = F(S).has("act2") && !F(S).has("ac") ? port(S) : null;
+        return k in FIRST ? FIRST[k] + 2 * THREE.filter((w2) => w2 !== k && over(S, w2)).length : 0;
       };
     }
   });
@@ -720,9 +720,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       has = ($, k) => !k || [k].flat().every((x) => x[0] === "!" ? !$.has(x.slice(1)) : $.has(x));
       ok = ($, w2) => typeof w2 === "function" ? !!w2($) : has($, w2);
       World = class {
-        constructor(id, open4) {
+        constructor(id, open5) {
           this.id = id;
-          this.open = open4;
+          this.open = open5;
           this.story = [];
           this.sides = {};
           this.titles = {};
@@ -742,9 +742,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
           return this;
         }
         // A mission on the side: open when, then its steps in order. Each step’s text is what the journal says once it’s behind you.
-        side(id, title3, when, steps2) {
+        side(id, title3, when, steps3) {
           this.titles[id] = curl(title3);
-          this.sides[id] = { when, steps: steps2 };
+          this.sides[id] = { when, steps: steps3 };
           EXTRA[id] = ($) => {
             const s = this.step($, id);
             if (!s) return null;
@@ -773,9 +773,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
         }
         // A fork: two leads, and you say which one comes first. ways: {name:[chapters]}, in the order that they’re written. Whatever’s left till
         // second has had time to go wrong. A game that was already past it never sees it.
-        fork(after8, c, ways) {
-          const i = this.story.findIndex((q13) => q13.f === after8), all2 = Object.values(ways).flat();
-          if (i < 0) throw new Error("No chapter " + after8);
+        fork(after9, c, ways) {
+          const i = this.story.findIndex((q13) => q13.f === after9), all2 = Object.values(ways).flat();
+          if (i < 0) throw new Error("No chapter " + after9);
           c.if = ($) => !all2.some((k) => $.has(k));
           this.story.splice(i + 1, 0, c);
           (this.forks ||= []).push({ f: c.f, ways });
@@ -873,8 +873,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
         spots($, place, p0) {
           const p = (id, x, y, label, ...r) => p0(id, x, y, curl(typeof label === "function" ? label($) : label), ...r);
           for (const d of this.doors) if (d.a === place) {
-            const open4 = ok($, d.when) && this.open($);
-            if (open4) p("to" + d.b, d.x, d.y, d.label, ($2) => $2.move(d.b, ...d.to), true);
+            const open5 = ok($, d.when) && this.open($);
+            if (open5) p("to" + d.b, d.x, d.y, d.label, ($2) => $2.move(d.b, ...d.to), true);
             else if (d.shut && this.open($)) p("to" + d.b, d.x, d.y, d.label, d.shut, true);
           }
           if (!this.open($)) return;
@@ -1118,6 +1118,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
   // rules/bonds.js
   function gains(S, id) {
     const o = {};
+    for (const c of jobs(S)) {
+      if (JOB[c].all) add(o, JOB[c].all);
+      if (id === "you" && JOB[c].you) add(o, JOB[c].you);
+    }
     for (const c of S.crew || []) {
       if (cool(S, c)) continue;
       const r = rank(S.likes?.[c] || 0, c), B2 = BOND[c] || [];
@@ -1154,7 +1158,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     for (const k in g.skill) u.skill[k] += g.skill[k];
     return u;
   }
-  var RANKS, STEPS, LATE, steps, roof, limit, rank, BOND, add, OWNER, ownerOf, fair;
+  var RANKS, STEPS, LATE, steps, roof, limit, rank, BOND, add, JOB, jobs, OWNER, ownerOf, fair;
   var init_bonds = __esm({
     "rules/bonds.js"() {
       init_character();
@@ -1209,6 +1213,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
         for (const k in x) if (k === "skill") for (const s in x.skill) (o.skill ||= {})[s] = (o.skill[s] || 0) + x.skill[s];
         else o[k] = (o[k] || 0) + x[k];
       };
+      JOB = {
+        juno: { all: { sp: 4 }, say: "Juno’s been over everybody’s seals before you left. +4 shields." },
+        tomas: { you: { kits: 1 }, say: "Tomas has put a spare medkit in your bag. He says not to look at the label." },
+        neve: { all: { skill: { stealth: 1, perception: 1 } }, say: "Neve’s listening to their radio, and telling you what’s round the corner. +1 to Stealth and Perception." },
+        caldis: { pay: 0.1, say: "Caldis is keeping the books. Whatever you’re paid, it comes to a tenth more." },
+        ledger: { all: { dmg: 1 }, say: "Ledger has read up on who you’re likely to meet. +1 damage." },
+        cass: { all: { speed: 1 }, say: "Cass is on the radio, calling the ground ahead. +1 movement." },
+        moru: { rest: 0.15, say: "Moru has the kettle on. A breather gives back more." }
+      };
+      jobs = (S) => (S.bench || []).filter((c) => JOB[c] && S.flags.has("act2"));
       OWNER = { dray: /^(town|works|under|mine|floor|office|guard|six|intake|flats)$/, meliora: /^rain$/, landfall: /^(terrace|eleven|moot|lantern|laststep|hollow|thirteen)$/, oyelaran: /^(prom|casino|suites|opera|crew|drive|baggage|helm|garden)$/ };
       ownerOf = (p) => Object.keys(OWNER).find((k) => OWNER[k].test(p));
       fair = (S, n) => {
@@ -1741,9 +1755,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function loaded(a, w2) {
     const b = a.brew;
     if (!b || w2.id === "sentry") return w2;
-    const l = !w2.melee && !w2.power ? LOAD[b.load] : null, key2 = [b.load, b.hit, b.dmg, b.edge, b.crit, b.acid].join();
+    const l = !w2.melee && !w2.power ? LOAD[b.load] : null, key3 = [b.load, b.hit, b.dmg, b.edge, b.crit, b.acid].join();
     let m2 = seen.get(w2);
-    if (m2?.key === key2) return m2.w;
+    if (m2?.key === key3) return m2.w;
     const o = { ...w2, atk: w2.atk + (b.hit || 0) + (l?.hit || 0), bonus: w2.bonus + (b.dmg || 0) + (w2.melee && !w2.power ? b.edge || 0 : 0) + (l?.dmg || 0) };
     if (b.crit) o.crit = Math.max(15, Math.min(a.critOn || 20, w2.crit || 20) - b.crit);
     if (l?.type) o.type = l.type;
@@ -1751,7 +1765,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (l?.push) o.push = Math.max(o.push || 0, l.push);
     for (const k of ["bleed", "chill", "flare"]) if (l?.[k]) o[k] = Math.max(o[k] || 0, l[k]);
     if (b.acid && w2.melee && !w2.power) o.acid = 1;
-    seen.set(w2, { key: key2, w: o });
+    seen.set(w2, { key: key3, w: o });
     return o;
   }
   var STIM, isStim, inBag, stimName, bagNote, stimCost, brew, MEAL, ILL, say, LOAD, seen;
@@ -2497,6 +2511,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     flat: () => flat,
     floor: () => floor,
     foes: () => foes,
+    freeStep: () => freeStep,
     fresh: () => fresh,
     friends: () => friends,
     grenade: () => grenade,
@@ -2507,6 +2522,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     hitChance: () => hitChance,
     inZone: () => inZone,
     kitDice: () => kitDice,
+    kitReach: () => kitReach,
     level: () => level,
     line: () => line,
     makeEnemy: () => makeEnemy,
@@ -2545,6 +2561,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     suppress: () => suppress,
     threat: () => threat,
     touch: () => touch,
+    touchReach: () => touchReach,
     touchSize: () => touchSize,
     up: () => up2,
     whyHit: () => whyHit,
@@ -2576,7 +2593,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const roll = d20(r, adv), total2 = roll + bonus;
     return { roll, total: total2, success: total2 >= dc2, margin: total2 - dc2 };
   }
-  function makeHero({ name, cls, level: level2, scores, armor, shield = "light", weapons, mk = 0, skills = [], style, expertise = [], talents = [], amk = 0, path: path2 = null }) {
+  function makeHero({ name, cls, level: level2, scores, armor, shield = "light", weapons, mk = 0, skills = [], style, expertise = [], talents = [], amk = 0, path: path2 = null, ranks: ranks2 = null }) {
     const T7 = (t) => talents.includes(t), atWill = level2 >= 17 ? 4 : level2 >= 11 ? 3 : level2 >= 5 ? 2 : 1;
     const c = CLASSES[cls], m2 = Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, mod(v)]));
     const pb = prof(level2), a = ARMOR[armor];
@@ -2595,7 +2612,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const pw = c.power ? m2[c.power] : 0;
     if (cls === "adept") arms2.push({ id: "pulse", name: "Pulse", dice: atWill + "d10", type: "force", range: [12, 12], close: true, atk: pb + pw, bonus: pw, power: true });
     if (cls === "fieldtech") arms2.push({ id: "arcbolt", name: "Arc Bolt", dice: atWill + "d10", type: "shock", range: [12, 12], atk: pb + pw, bonus: 0, power: true });
-    const skill = Object.fromEntries(Object.entries(SKILLS).map(([s, ab]) => [s, (s === "stealth" ? a.quiet || 0 : 0) + m2[ab] + (expertise.includes(s) ? 2 * pb : skills.includes(s) ? pb : 0) + (T7("silver") && /persuasion|deception|insight|intimidation/.test(s) || T7("study") && /engineering|systems|science|medicine|lore/.test(s) ? 2 : 0)]));
+    const skill = Object.fromEntries(Object.entries(SKILLS).map(([s, ab]) => [s, (ranks2?.[s] || 0) + (s === "stealth" ? a.quiet || 0 : 0) + m2[ab] + (expertise.includes(s) ? 2 * pb : skills.includes(s) ? pb : 0) + (T7("silver") && /persuasion|deception|insight|intimidation/.test(s) || T7("study") && /engineering|systems|science|medicine|lore/.test(s) ? 2 : 0)]));
     return base2({
       name,
       cls,
@@ -2657,13 +2674,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
     return base2({ pb: 1 + rank2, ...e, kind: id, rank: rank2, name: `${R.name ? R.name + " " : ""}${e.name} ${n}`, side: "enemy", saves: e.mods, skill: { perception: e.mods.wis }, attacks: e.attacks || 1, rec: e.rec || 0, sp: e.sp || 0, chargeMax: 0 });
   }
   function base2(u) {
-    return { ...u, hpMax: u.hp, spMax: u.sp, charge: u.chargeMax || 0, x: 0, y: 0, down: false, dead: false, fails: 0, succ: 0, hit: false, react: true, cond: {}, sustain: null, stats: { dmg: 0, downs: 0, taken: 0 } };
+    return { once: {}, ...u, hpMax: u.hp, spMax: u.sp, charge: u.chargeMax || 0, x: 0, y: 0, down: false, dead: false, fails: 0, succ: 0, hit: false, react: true, cond: {}, sustain: null, stats: { dmg: 0, downs: 0, taken: 0 } };
   }
   function fresh(u) {
     if (u.know && u.t) {
       for (const k of ["notoday"]) if (k in u.t) u.t[k] = 1;
     }
     u.done = null;
+    u.once = {};
     if (u.perfectMax) u.perfect = u.perfectMax;
     Object.assign(u, { sly: false, eager: 0, brew: null, gun: null, cond: {}, sustain: null, droneOn: false, droneReady: false, overwatch: false, down: false, dead: false, fails: 0, succ: 0, hit: false, react: true, wind: u.windMax || 0, sp: u.spMax, stats: { dmg: 0, downs: 0, taken: 0 }, missed: false, verse: 0 });
     if (u.hp < 1) u.hp = 1;
@@ -2724,11 +2742,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
     floors.set(map2, best5);
     return best5;
   }
-  function reach(s, u, steps2) {
+  function reach(s, u, steps3) {
     const k = (x, y) => y * 100 + x, m2 = /* @__PURE__ */ new Map([[k(u.x, u.y), { x: u.x, y: u.y, d: 0, prev: null }]]), q13 = [m2.get(k(u.x, u.y))];
     for (let i = 0; i < q13.length; i++) {
       const p = q13[i];
-      if (p.d >= steps2) continue;
+      if (p.d >= steps3) continue;
       for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
         if (!dx && !dy) continue;
         const x = p.x + dx, y = p.y + dy;
@@ -2814,6 +2832,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (a.cond.jammed || a.cond.pinned || a.cond.prone) dis++;
     if (a.cond.taunted && a.cond.taunted !== t && !a.cond.taunted.down && !a.cond.taunted.dead) dis++;
+    const dare = a.cond.dared && !a.cond.dared.down && !a.cond.dared.dead ? a.cond.dared : null;
+    if (dare && dare !== t) dis++;
     if (a.cond.hidden) adv++;
     if (t.cond.held) adv++;
     if (t.cond.hidden && !a.brew?.sure) dis++;
@@ -2828,9 +2848,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (a.brew?.sure) cov = 0;
     if (cov && t.t?.dig) cov += 2;
     if (shield) cov += 4;
+    if (cov && a.t?.cleanshot && !a.once?.clean && !w2.melee) cov = 0;
     const high = !w2.melee && over_(s, from, t) ? 2 : 0;
     if (a.edge) adv++;
-    const mk = t.cond.marked, aid = (mk?.path === "spotter" && mk.side === a.side ? 2 : 0) + (a.path === "longshot" && !w2.melee && a.moved <= a.speed / 2 ? 2 : 0) + (a.grit && a.hp < a.hpMax / 2 ? 2 : 0) + (a.t ? knack2(s, a, t, w2, from) : 0) + (t.cond.lit ? 2 : 0) + (w2.still && !a.moved && from.x === a.x && from.y === a.y ? w2.still : 0) + leading(s, a) + (w2.odd ? oddAim(s, a, t, w2) : 0);
+    const mk = t.cond.marked, aid = (mk?.path === "spotter" && mk.side === a.side ? 2 : 0) + (a.path === "longshot" && !w2.melee && a.moved <= a.speed / 2 ? 2 : 0) + (a.grit && a.hp < a.hpMax / 2 ? 2 : 0) + (a.t ? knack2(s, a, t, w2, from) : 0) + (t.cond.lit ? 2 : 0) + (w2.still && !a.moved && from.x === a.x && from.y === a.y ? w2.still : 0) + leading(s, a) + (w2.odd ? oddAim(s, a, t, w2) : 0) - (a.cond.shaken ? 2 : 0) - (dare === t ? 2 : 0);
     let aura = 0;
     for (const k of s.units) if (k.aura && k.side === t.side && !k.down && !k.dead && !k.cond.held && k.aura > aura && dist(k, t) <= k.auraR) aura = k.aura;
     return { adv: adv && dis ? 0 : adv ? 1 : dis ? -1 : 0, cov, high, aid, aura };
@@ -2840,19 +2861,19 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const m2 = attackMods(s, a, t, w2, from), d = dist(from, t), clip = (x) => Math.min(0.95, Math.max(0.05, x)), P = (n) => Math.round(clip((21 - n) / 20) * 100);
     let need = t.ac - w2.atk, p = P(need);
     const out = [];
-    const start7 = p, step3 = (name, n) => {
+    const start7 = p, step4 = (name, n) => {
       if (!n) return;
       need -= n;
       const q13 = P(need);
       out.push([name, q13 - p]);
       p = q13;
     };
-    step3("high ground", m2.high);
-    step3("your training and orders", m2.aid);
-    step3("steadied", a.cond.steady ? 2.5 : 0);
-    step3(m2.cov >= 5 ? "behind high cover" : "behind cover", -m2.cov);
-    step3("dug in", -guardOf(s, t));
-    step3("shelter nearby", -m2.aura);
+    step4("high ground", m2.high);
+    step4("your training and orders", m2.aid);
+    step4("steadied", a.cond.steady ? 2.5 : 0);
+    step4(m2.cov >= 5 ? "behind high cover" : "behind cover", -m2.cov);
+    step4("dug in", -guardOf(s, t));
+    step4("shelter nearby", -m2.aura);
     const pro = [], con = [];
     if (!w2.melee) {
       if (d > w2.range[0] && !a.sharp && !w2.far && !a.brew?.sure) con.push(`too far (best within ${w2.range[0]})`);
@@ -2904,11 +2925,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
     t.hit = true;
     const sp0 = t.sp;
     const ms = type === "shock" ? 2 : type === "kinetic" ? 0.5 : 1;
-    if (t.sp > 0) {
+    if (t.sp > 0 && !s.pierce) {
       const toShield = Math.floor(n * ms);
       if (toShield <= t.sp) {
         t.sp = Math.max(0, t.sp - Math.max(1, toShield));
         say3(s, "hurt", { u: t, lost: 0, shield: sp0 - t.sp, hp: t.hp, sp: t.sp });
+        retune(s, t, sp0);
         return 0;
       }
       n -= Math.ceil(t.sp / ms);
@@ -2921,9 +2943,26 @@ p1|We’ve got a ship. We’ll take them ourselves.
       say3(s, "fails", { u: t, fails: t.fails, dead: t.dead });
       return 0;
     }
+    if (n >= t.hp && t.side === "hero" && !t.cond.pact && !t.unbreakable && !s.stood) {
+      const v = s.units.find((v2) => v2 !== t && v2.side === t.side && v2.t?.standbehind && !v2.once?.stand && !v2.down && !v2.dead && !v2.cond.held && v2.hp > n && dist(v2, t) <= 2);
+      if (v) {
+        (v.once ||= {}).stand = 1;
+        say3(s, "note", { u: v, text: "Stand behind me!" });
+        s.stood = true;
+        damage(s, v, n, "thermal", src);
+        s.stood = false;
+        return 0;
+      }
+    }
     const lost4 = Math.min(n, t.hp);
     t.stats.taken += lost4;
     t.hp -= n;
+    if (t.hp <= 0 && t.t?.folded && !t.once?.fold && s.map) {
+      (t.once ||= {}).fold = 1;
+      t.hp = 1;
+      say3(s, "note", { u: t, text: "Folded away" });
+      away(s, t);
+    }
     if (t.hp <= 0 && t.cond.pact) {
       t.hp = 1;
       say3(s, "note", { u: t, text: "Not one step" });
@@ -2935,6 +2974,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (src) src.stats.dmg += lost4;
     say3(s, "hurt", { u: t, lost: lost4, shield: sp0 - t.sp, hp: Math.max(0, t.hp), sp: t.sp });
+    retune(s, t, sp0);
     if (t.sustain && n > 0 && t.hp > 0) {
       const dc2 = Math.max(10, Math.floor(n / 2));
       if (d20(s.r) + t.saves.con < dc2) endSustain(s, t);
@@ -2967,6 +3007,28 @@ p1|We’ve got a ship. We’ll take them ourselves.
       }
     }
     return lost4;
+  }
+  function retune(s, t, sp0) {
+    if (sp0 > 0 && t.sp <= 0 && t.hp > 0 && t.side === "hero" && !t.once?.tuned && s.units.some((v) => v.side === t.side && v.t?.tuned && !v.down && !v.dead)) {
+      (t.once ||= {}).tuned = 1;
+      t.sp = Math.ceil(t.spMax / 2);
+      say3(s, "note", { u: t, text: "Tuned" });
+      say3(s, "shield", { u: t, sp: t.sp });
+    }
+  }
+  function away(s, t) {
+    let b = null;
+    for (let y = t.y - 6; y <= t.y + 6; y++) for (let x = t.x - 6; x <= t.x + 6; x++) {
+      const p = { x, y };
+      if (!open(at2(s, x, y)) || occupied(s, x, y, t) || !sees(s, t, p)) continue;
+      const v = Math.min(99, ...foes(s, t).map((f58) => dist(f58, p)));
+      if (!b || v > b.v) b = { v, p };
+    }
+    if (b) {
+      t.x = b.p.x;
+      t.y = b.p.y;
+      say3(s, "blink", { u: t, x: t.x, y: t.y });
+    }
   }
   function heal(t, n, s) {
     if (t.dead) return;
@@ -3005,14 +3067,21 @@ p1|We’ve got a ship. We’ll take them ourselves.
     delete a.cond.hidden;
     a.edge = false;
     if (order2?.path === "tactician") adv = adv < 0 ? 0 : 1;
+    const beat = order2?.t?.onthebeat, clean = a.t?.cleanshot && !a.once?.clean && !w2.melee && (t.sp > 0 || cover2(s, a, t) > 0);
+    if (clean) a.once.clean = 1;
     const roll = d20(s.r, adv);
-    let total2 = roll + w2.atk + high + aid + (a.cond.steady ? die(s.r, 4) : 0), ac = t.ac + guardOf(s, t) + cov + aura;
+    let total2 = roll + w2.atk + high + aid + (a.cond.steady ? die(s.r, 4) : 0) + (beat ? 2 : 0), ac = t.ac + guardOf(s, t) + cov + aura;
     const sure = a.brew?.sure || 0, once = a.brew?.once || 20;
     if (a.brew) a.brew.sure = a.brew.once = 0;
     let crit = roll >= Math.min(a.critOn || 20, w2.crit || 20, once) || t.cond.held && dist(a, t) <= 1 && total2 >= ac;
     if (w2.odd === "seven" && roll === 7) crit = true;
     if (t.brew?.nerve) crit = false;
     let ward = false, hit = roll !== 1 && (roll === 20 || total2 >= ac || w2.odd === "seven" && roll === 7);
+    if (!hit && a.t?.calledit && !a.once?.called && t.cond.marked === a && !w2.melee) {
+      a.once.called = 1;
+      hit = true;
+      say3(s, "note", { u: a, text: "Called it" });
+    }
     if (w2.odd) {
       a.missed = !hit;
       if (!hit) a.verse = 0;
@@ -3077,7 +3146,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (a.precision && !a.usedPrecision && adv >= 0 && (w2.finesse || !w2.melee) && (adv > 0 || cov === 0 && !w2.melee || friends(s, a).some((f58) => f58 !== a && !f58.down && dist(f58, t) <= 1))) {
       a.usedPrecision = true;
-      n += rollDice(s.r, a.precision + "d6", crit ? 2 : 1);
+      const pr = () => rollDice(s.r, a.precision + "d6", crit ? 2 : 1);
+      n += a.t?.nowitness && unseen ? Math.max(pr(), pr()) : pr();
     }
     const T7 = a.t, first2 = T7 && !a.usedMove;
     if (T7 && !reaction && !order2) {
@@ -3091,9 +3161,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (a.breaker && t.sp > 0) n += a.level;
     const mk = t.cond.marked;
     if (mk && mk.side === a.side) n += mk === a ? rollDice(s.r, a.markDice + "d6", crit ? 2 : 1) : mk.pb;
+    let sit2 = false;
     if (a.smite && w2.melee && !a.usedSmite) {
       a.usedSmite = true;
       n += rollDice(s.r, a.smite + "d8", crit ? 2 : 1);
+      if (a.t?.sitdown && !a.once?.sit && !/walker|turret|pylon/.test(t.kind || "")) {
+        a.once.sit = 1;
+        sit2 = true;
+      }
     }
     if (a.rift && w2.melee && !a.usedSmite) {
       a.usedSmite = true;
@@ -3111,10 +3186,26 @@ p1|We’ve got a ship. We’ll take them ourselves.
       n = Math.ceil(n / 2);
       say3(s, "note", { u: t, text: "Glitter" });
     }
+    if (t.side === "hero" && !t.once?.thin && s.units.some((v) => v.side === t.side && v.t?.thinplace && !v.down && !v.dead)) {
+      (t.once ||= {}).thin = 1;
+      n = Math.ceil(n / 2);
+      say3(s, "note", { u: t, text: "Thin place" });
+    }
     say3(s, "attack", { a, u: t, w: w2, hit, crit, evade, reaction, roll, total: total2, ac });
+    if (clean) say3(s, "note", { u: a, text: "One clean shot" });
     s.single = true;
+    s.pierce = !!clean;
     const lost4 = damage(s, t, n, w2.type, a);
     s.single = false;
+    s.pierce = false;
+    if (sit2 && !t.dead && !t.down) {
+      t.caught = true;
+      say3(s, "note", { u: t, text: "Sit down" });
+    }
+    if (beat && !t.dead && !t.down && !t.cond.pinned) {
+      t.cond.pinned = order2;
+      say3(s, "note", { u: t, text: "Pinned" });
+    }
     if (!t.dead && !t.down && (w2.push && !save(s, t, "str", 12 + a.pb) || (w2.base || w2.id) === "maul" && (crit || a.path === "shock"))) push(s, a, t, Math.max(w2.push || 0, crit && w2.melee ? 2 : 1));
     if (!t.down && !t.dead) leave(s, a, t, w2, crit);
     if (w2.split && !(w2.split === "once" && a.splat === s.round)) {
@@ -3134,7 +3225,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       say3(s, "note", { u: a, text: "Still hidden" });
     }
     if (t.dead && mk && mk.level >= 2) mk.freeMark = true;
-    if (T7) after2(s, a, t, w2, n, { crit, first: first2 && !reaction && !order2, reaction });
+    if (T7) after2(s, a, t, w2, n, { crit, first: first2 && !reaction && !order2, reaction, mine: mk === a });
     if (t.t?.riposte && t.react && !reaction && !t.down && !t.dead && !t.cond.held && dist(a, t) <= 1 && !a.dead) {
       const m2 = t.weapons.find((x) => x.melee) || t.weapons.find((x) => x.close);
       if (m2) {
@@ -3170,7 +3261,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       say3(s, "note", { u: t, text: "−1 armor" });
     }
   }
-  function after2(s, a, t, w2, n, { crit, first: first2, reaction }) {
+  function after2(s, a, t, w2, n, { crit, first: first2, reaction, mine }) {
     const T7 = a.t, near3 = (r, ok2 = () => true) => foes(s, a).filter((f58) => f58 !== t && dist(f58, t) <= r && ok2(f58)).sort((x, y) => x.hp - y.hp)[0];
     if (T7.cleave && w2.melee) {
       const f58 = near3(1, (f59) => dist(f59, a) <= 1);
@@ -3184,6 +3275,34 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (f58) {
         say3(s, "note", { u: f58, text: "Arc jump" });
         damage(s, f58, n, w2.type, a);
+      }
+    }
+    if (T7.through && crit && w2.melee) {
+      const f58 = near3(1);
+      if (f58) {
+        say3(s, "note", { u: f58, text: "Through and through" });
+        damage(s, f58, n, w2.type, a);
+      }
+    }
+    if ((t.dead || t.down) && !a.down && !a.dead) {
+      if (T7.breakthem) {
+        const f58 = near3(6);
+        if (f58) {
+          f58.cond.shaken = a;
+          say3(s, "note", { u: f58, text: "Shaken" });
+        }
+      }
+      if (T7.goneagain && !a.once?.gone) {
+        (a.once ||= {}).gone = 1;
+        a.cond.hidden = true;
+        say3(s, "note", { u: a, text: "Gone again" });
+      }
+      if (T7.cleanfinish && mine) {
+        const k = Object.keys(a.done || {})[0];
+        if (k) {
+          delete a.done[k];
+          say3(s, "note", { u: a, text: "Clean finish" });
+        }
       }
     }
     const down3 = t.dead || t.down;
@@ -3227,11 +3346,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (u.path !== "ghost" || u.moved > u.speed / 2) delete u.cond.hidden;
       say3(s, "step", { u, x: p.x, y: p.y });
       for (const f58 of foes(s, u)) {
-        if (!f58.overwatch || !f58.react || f58.cond.held) continue;
+        const keen = f58.t?.onwatch && !f58.watched && !f58.down;
+        if (!f58.overwatch && !keen || !f58.react || f58.cond.held) continue;
         const w2 = f58.weapons.find((w3) => !w3.melee);
         if (w2 && dist(f58, u) <= w2.range[0] && sees(s, f58, u)) {
           f58.react = false;
-          f58.overwatch = false;
+          if (f58.overwatch) f58.overwatch = false;
+          else {
+            f58.watched = true;
+            say3(s, "note", { u: f58, text: "On watch" });
+          }
           attack(s, f58, u, w2, { reaction: true });
         }
       }
@@ -3249,15 +3373,32 @@ p1|We’ve got a ship. We’ll take them ourselves.
     return d20(s.r) + Math.max(t.saves[ab] ?? 0, ab === "str" ? Math.max(t.skill?.athletics ?? -9, t.skill?.acrobatics ?? -9) : -9) + (t.brew?.save || 0) + (t.cond.steady ? die(s.r, 4) : 0) >= dc2;
   }
   function power(s, u, id, target, boost = 0) {
+    const p = POWERS[id], twice2 = u.t?.saidtwice && !u.once?.twice && p.tier && !p.sustained && (p.dice || p.save) && target?.side && target.side !== u.side ? foes(s, u).filter((f58) => f58 !== target && dist(f58, target) <= 3).sort((a, b) => dist(a, target) - dist(b, target))[0] : null;
+    const r = power1(s, u, id, target, boost);
+    if (twice2 && !twice2.dead && !u.down && !u.dead) {
+      u.once.twice = 1;
+      say3(s, "note", { u: twice2, text: "Said twice" });
+      const c = u.charge;
+      power1(s, u, id, twice2, boost, true);
+      u.charge = c;
+    }
+    return r;
+  }
+  function power1(s, u, id, target, boost = 0, again2 = false) {
     const p = POWERS[id];
     boost = Math.min(boost, maxTier(u.level) - p.tier);
-    const cost2 = u.level >= 14 && p.tier === 1 && !boost ? 0 : p.cost + boost;
+    const over3 = !again2 && !!u.t?.overload && !u.once?.over && p.tier > 0, cost2 = again2 || over3 || u.level >= 14 && p.tier === 1 && !boost ? 0 : p.cost + boost;
     if (p.tier > maxTier(u.level)) throw new Error("Tier not known yet");
     if (u.charge < cost2) throw new Error("Not enough Charge");
     u.charge -= cost2;
+    if (p.tier) u.cast = true;
+    if (over3) {
+      u.once.over = 1;
+      say3(s, "note", { u, text: "Overload" });
+    }
     const up4 = (d) => {
       const [c, f58] = parse(d);
-      return `${c + 2 * boost}d${f58}`;
+      return `${(c + 2 * boost) * (over3 ? 2 : 1)}d${f58}`;
     };
     if (id === "drone" && u.path === "droneop") u.droneOn = true;
     else if (p.sustained) {
@@ -3374,7 +3515,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     damage(s, u, ok2 ? n >> 1 : n, "thermal", mine.by);
   }
   function push(s, u, t, n, src = u) {
-    if (t.kind === "walker" || t.kind === "pylon" || t.kind === "turret" || t.brew?.anchor) return;
+    if (t.kind === "walker" || t.kind === "pylon" || t.kind === "turret" || t.brew?.anchor || t.t?.immovable) return;
     const dx = Math.sign(t.x - u.x), dy = Math.sign(t.y - u.y);
     if (!dx && !dy) return;
     while (n--) {
@@ -3448,6 +3589,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     u.edge = false;
     u.disengaged = false;
     u.overwatch = false;
+    u.watched = false;
+    u.cast = false;
     if (!u.hit && !u.down && u.sp < u.spMax) {
       u.sp = Math.min(u.spMax, u.sp + u.rec);
       say3(s, "shield", { u, sp: u.sp });
@@ -3457,7 +3600,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     for (const v of s.units) {
       const by = v.cond.pinned;
       if (by && (by === u || by.dead || by.down)) delete v.cond.pinned;
-      for (const k of ["taunted", "covered", "pact"]) {
+      for (const k of ["taunted", "covered", "pact", "shaken"]) {
         const q13 = v.cond[k];
         if (q13 && (q13 === u || q13.dead || q13.down)) delete v.cond[k];
       }
@@ -3502,6 +3645,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
       }
       if (u.down || u.dead) return false;
     }
+    if (u.side === "hero" && (u.cond.pinned || u.cond.prone) && s.units.some((k) => k.t?.everybodyin && k.side === u.side && !k.down && !k.dead && dist(k, u) <= (k.auraR || 2))) {
+      delete u.cond.pinned;
+      delete u.cond.prone;
+      say3(s, "note", { u, text: "Everybody in" });
+    }
     if (u.regen && u.hp < u.hpMax && !u.down) heal(u, u.regen, s);
     u.move = u.speed + (u.brew?.speed || 0) + (u.quick && s.round === 1 ? 2 : 0);
     if (u.cond.slowed) {
@@ -3522,6 +3670,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const n = kitDice(u.level);
     heal(t, rollDice(s.r, n + "d4") + n + (u.path === "medic" ? u.level : 0) + (u.fmed ? 2 * u.level : 0) + Math.max(0, u.skill?.medicine || 0), s);
     hands(s, u, t);
+    if (u.t?.nobodyleft) for (const k of ["burning", "bleeding", "pinned", "jammed", "slowed", "lit", "prone"]) delete t.cond[k];
   }
   function second(s, u) {
     u.wind--;
@@ -3572,7 +3721,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function touch(s, u, t) {
     u.bonus = 0;
     const n = Math.min(touchSize(u), t.hpMax - t.hp);
-    u.pool -= n;
+    if (u.t?.opendoor && !u.once?.door) {
+      (u.once ||= {}).door = 1;
+      say3(s, "note", { u, text: "Open door" });
+    } else u.pool -= n;
     heal(t, n, s);
     hands(s, u, t);
     if (u.path === "hearth" && t.sp < t.spMax) {
@@ -3599,11 +3751,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
     for (const a of friends(s, u)) if (!a.down && dist(a, u) <= 6) {
       a.sp = Math.min(a.spMax, a.sp + rollDice(s.r, "1d8") + u.level);
       say3(s, "shield", { u: a, sp: a.sp });
+      if (u.t?.allofyou && a.hp < a.hpMax) heal(a, u.level, s);
     }
   }
   function step(s, u, p) {
-    u.bonus = 0;
-    u.charge -= stepCost(u);
+    if (freeStep(u)) {
+      u.once.doors = (u.once.doors || 0) + 1;
+    } else {
+      u.bonus = 0;
+      u.charge -= stepCost(u);
+    }
     u.x = p.x;
     u.y = p.y;
     say3(s, "blink", { u, x: p.x, y: p.y });
@@ -3630,6 +3787,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
     u.droneReady = hasDrone(u);
   }
   function endTurn(s, u) {
+    if (u.t?.stillwater && !u.cast && !u.down && !u.dead && u.charge < u.chargeMax) {
+      u.charge++;
+      say3(s, "note", { u, text: "+1 Charge" });
+    }
     if (u.cond.jammed && --u.cond.jammed <= 0) delete u.cond.jammed;
     if (u.cond.lit && --u.cond.lit <= 0) delete u.cond.lit;
     if (u.cond.held) {
@@ -3640,9 +3801,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       }
     }
   }
-  function newFight({ map: map2, units, seed, barrels: barrels2 = [], goal: goal3 = null, bag: bag2 = null, mines = [] }) {
+  function newFight({ map: map2, units, seed, barrels: barrels2 = [], goal: goal3 = null, bag: bag3 = null, mines = [] }) {
     if (goal3?.who) units = [...units, goal3.who];
-    const s = { map: map2, units: [...units], goal: goal3 && { ...goal3, left: goal3.points?.map((p) => ({ ...p })) || [], waves: [...goal3.waves || []] }, bag: bag2 || {}, mines: [...mines], barrels: barrels2.map((b) => ({ ...b })), r: rng(seed), round: 1, on: null, many: units.filter((u) => u.side === "enemy").length };
+    const s = { map: map2, units: [...units], goal: goal3 && { ...goal3, left: goal3.points?.map((p) => ({ ...p })) || [], waves: [...goal3.waves || []] }, bag: bag3 || {}, mines: [...mines], barrels: barrels2.map((b) => ({ ...b })), r: rng(seed), round: 1, on: null, many: units.filter((u) => u.side === "enemy").length };
     for (const u of units) u.init = d20(s.r) + u.mods.dex + (u.quick ? 8 : 0) + (u.sling || 0) + (u.eager || 0) - (u.slow || 0) + s.r() * 0.01;
     s.order = [...units].sort((a, b) => b.init - a.init);
     const up4 = units.filter((u) => u.side === "hero" && u.t).filter((u) => u.t.shields)[0];
@@ -3650,6 +3811,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
       for (const u of units) if (u.side === "hero") u.sp += Math.ceil(up4.level / 2);
     }
     for (const u of units) if (u.t?.vanish || u.lurk || u.sly) u.cond.hidden = true;
+    for (const u of units) if (u.t?.salute && !u.down) {
+      const f58 = units.filter((f59) => f59.side !== u.side && !f59.dead && !f59.cond.dared).sort((a, b) => (b.chief ? 1 : 0) - (a.chief ? 1 : 0) || b.hpMax - a.hpMax)[0];
+      if (f58) f58.cond.dared = u;
+    }
     return s;
   }
   function over2(s) {
@@ -3806,7 +3971,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (u.poolMax) u.pool = Math.min(u.poolMax, u.pool + Math.ceil(u.poolMax / 2));
     if (u.rallyMax) u.rallies = u.rallyMax;
   }
-  var say3, mod, prof, die, parse, avg, d20, dist, TUNE, at2, open, LEDGE, up2, level, over_, climbs, withUps, memo, sees, cover2, BESIDE, floors, foes, friends, occupied, beside, oddAim, low, guardOf, minders, flat, barrelDice, canBurst, kitDice, hands, touchSize, worth, stepCost, canStep, hasDrone, droneSees, inZone, coming, canWork;
+  var say3, mod, prof, die, parse, avg, d20, dist, TUNE, at2, open, LEDGE, up2, level, over_, climbs, withUps, memo, sees, cover2, BESIDE, floors, foes, friends, occupied, beside, oddAim, low, guardOf, minders, kitReach, touchReach, flat, barrelDice, canBurst, kitDice, hands, touchSize, worth, stepCost, canStep, freeStep, hasDrone, droneSees, inZone, coming, canWork;
   var init_engine = __esm({
     "rules/engine.js"() {
       init_tricks();
@@ -3857,10 +4022,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
       beside = (s, u, p = u) => s.units.filter((f58) => f58 !== u && f58.side === u.side && !f58.dead && !f58.down && dist(f58, p) <= 1);
       oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f58) => f58 !== a && !f58.down && !f58.dead && dist(f58, t) <= 1) ? 3 : 0 : 0;
       low = (t) => t.hp < t.hpMax / 2;
-      guardOf = (s, t) => (t.brew?.ac || 0) + (t.cond.covered ? 4 : 0) + (t.brew?.slip >= s.round - 1 && t.brew.slip <= s.round ? 2 : 0) + (t.path === "reader" && !t.down ? 1 : 0);
+      guardOf = (s, t) => (t.brew?.ac || 0) + (t.cond.covered ? 4 : 0) + (t.brew?.slip >= s.round - 1 && t.brew.slip <= s.round ? 2 : 0) + (t.path === "reader" && !t.down ? 1 : 0) + (t.t?.immovable && t.hp < t.hpMax / 2 ? 2 : 0) + (t.path === "bulwark" && !t.moved && !t.down ? 2 : 0);
       minders = (s, t) => t.linked ? s.units.filter((u) => t.linked.includes(u.id) && !u.dead && !u.down) : [];
+      kitReach = (u) => u.t?.nobodyleft ? 3 : 1;
+      touchReach = (u) => u.t?.opendoor ? 3 : 2;
       flat = (t) => {
-        if (!t.brew?.anchor) t.cond.prone = true;
+        if (!t.brew?.anchor && !t.t?.immovable) t.cond.prone = true;
       };
       barrelDice = (l) => 2 + Math.ceil(l / 3) + "d6";
       canBurst = (s, u, b) => {
@@ -3878,6 +4045,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       worth = (s, a, t, w2) => hitChance(s, a, t, w2) * ((avg(w2.dice) + w2.bonus) * (w2.type === "shock" ? t.sp || t.machine ? 1.8 : 0.5 : w2.type === "kinetic" && t.sp ? 0.7 : 1));
       stepCost = (u) => u.level >= 14 ? 0 : 1;
       canStep = (s, u, p) => dist(u, p) <= 6 && dist(u, p) > 0 && open(at2(s, p.x, p.y)) && !occupied(s, p.x, p.y, u) && sees(s, u, p);
+      freeStep = (u) => !!u.t?.threedoors && (u.once?.doors || 0) < 2;
       hasDrone = (u) => !u.down && (u.sustain === "drone" || !!u.droneOn);
       droneSees = (s, u) => foes(s, u).filter((f58) => dist(u, f58) <= 12 && sees(s, u, f58)).sort((a, b) => a.hp - b.hp)[0];
       inZone = (s, u) => s.goal?.zone?.some((z) => z.x === u.x && z.y === u.y);
@@ -4268,7 +4436,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function clever(s, u, blast2) {
     const F2 = foes(s, u);
     if (!F2.length) return;
-    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f58) => dist3(f58, u) <= r && sees(s, u, f58)), val = (f58) => f58.hp + f58.sp, big = (l) => l.sort((a, b) => val(b) - val(a))[0], go4 = (k, t) => {
+    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f58) => dist3(f58, u) <= r && sees(s, u, f58)), val = (f58) => f58.hp + f58.sp, big = (l) => l.sort((a, b) => val(b) - val(a))[0], go5 = (k, t) => {
       const p = POWERS[k];
       u[p.cast] = 0;
       power(s, u, k, t);
@@ -4276,83 +4444,83 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }, hitter = near3(A.filter((a) => a !== u && !a.down && !a.cond.held), 6).sort((a, b) => avg(b.weapons[0].dice) * b.attacks - avg(a.weapons[0].dice) * a.attacks)[0], ch = (k) => u.chargeMax * k;
     if (u.bonus) {
       const b = big(see(14));
-      if (can("borrow", 2) && hitter && F2.length) go4("borrow", hitter);
-      else if (can("overclock", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.dmg) go4("overclock", hitter);
-      else if (can("skin", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.skin) go4("skin", hitter);
-      else if (can("tag", ch(0.5)) && b && val(b) >= 8 * u.level && !b.cond.lit && !b.boss?.lit) go4("tag", b);
+      if (can("borrow", 2) && hitter && F2.length) go5("borrow", hitter);
+      else if (can("overclock", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.dmg) go5("overclock", hitter);
+      else if (can("skin", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.skin) go5("skin", hitter);
+      else if (can("tag", ch(0.5)) && b && val(b) >= 8 * u.level && !b.cond.lit && !b.boss?.lit) go5("tag", b);
       else if (can("mines", ch(0.6)) && s.round === 1 && F2.length > 2) {
         const f58 = see(8)[0];
-        if (f58) go4("mines", { x: f58.x, y: f58.y });
+        if (f58) go5("mines", { x: f58.x, y: f58.y });
       }
     }
     if (over2(s) || !u.action) return;
     if (can("reboot")) {
       const d = near3(A.filter((a) => a.down), 6)[0];
-      if (d) return go4("reboot", d);
+      if (d) return go5("reboot", d);
     }
     if (can("blackout")) {
       const b = blast2(s, u, "blackout");
-      if (b?.n > 2) return go4("blackout", b.c);
+      if (b?.n > 2) return go5("blackout", b.c);
     }
-    if (can("shelter") && near3(A.filter((a) => !a.down && a.hp < a.hpMax * 0.55), 3).length > 1) return go4("shelter");
+    if (can("shelter") && near3(A.filter((a) => !a.down && a.hp < a.hpMax * 0.55), 3).length > 1) return go5("shelter");
     if (can("bubble", 1) && near3(A, 10).filter((a) => a.sp < a.spMax * 0.3 && !a.down).length > 2) {
       const c = A.find((a) => dist3(a, u) <= 10 && A.filter((b) => dist3(a, b) <= 2).length > 2);
-      if (c) return go4("bubble", { x: c.x, y: c.y });
+      if (c) return go5("bubble", { x: c.x, y: c.y });
     }
     if (can("unmake")) {
       const t = big(see(10));
-      if (t && val(t) > 70) return go4("unmake", t);
+      if (t && val(t) > 70) return go5("unmake", t);
     }
     if (can("tear", 2)) {
       const b = blast2(s, u, "tear");
-      if (b?.n > 1) return go4("tear", b.c);
+      if (b?.n > 1) return go5("tear", b.c);
     }
     if (can("hijack") && F2.length > 1) {
       const t = big(see(12).filter((f58) => f58.machine));
-      if (t && val(t) > 12) return go4("hijack", t);
+      if (t && val(t) > 12) return go5("hijack", t);
     }
     if (can("dread") && !u.sustain) {
       const b = blast2(s, u, "dread");
-      if (b?.n > 2) return go4("dread", b.c);
+      if (b?.n > 2) return go5("dread", b.c);
     }
     if (can("rail", 2)) {
       const t = big(see(24));
-      if (t && t.hp >= 35) return go4("rail", t);
+      if (t && t.hp >= 35) return go5("rail", t);
     }
     if (can("drink", 1) && u.hp < u.hpMax * 0.6) {
       const t = big(see(8));
-      if (t && t.hp > 15) return go4("drink", t);
+      if (t && t.hp > 15) return go5("drink", t);
     }
     if (top2 < 3 && can("zap", 1)) {
       const t = see(6).sort((a, b) => b.sp + (b.machine ? 9 : 0) - (a.sp + (a.machine ? 9 : 0)))[0];
-      if (t && (t.sp > 3 || t.machine)) return go4("zap", t);
+      if (t && (t.sp > 3 || t.machine)) return go5("zap", t);
     }
     if (can("foam", ch(0.6)) && !u.sustain) {
       const b = blast2(s, u, "foam");
-      if (b?.n > 2) return go4("foam", b.c);
+      if (b?.n > 2) return go5("foam", b.c);
     }
   }
   function wise(s, u) {
     const L2 = left(u), F2 = foes(s, u);
     if (!L2.length || !F2.length) return;
-    const near3 = F2.filter((f59) => dist3(f59, u) <= 1), go4 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
+    const near3 = F2.filter((f59) => dist3(f59, u) <= 1), go5 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
     if (u.bonus) {
       const down3 = L2.includes("second") && aimFor(s, u, "second")[0];
-      if (down3) go4("second", down3);
-      else if (L2.includes("bolster") && A.filter((a) => !a.down && dist3(a, u) <= 4 && a.hp < a.hpMax * 0.6).length > 1) go4("bolster");
-      else if (L2.includes("pact") && A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35)) go4("pact", A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35));
-      else if (L2.includes("guard") && near3.length > 1) go4("guard");
-      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f59) => dist3(f59, u) <= 6).length > 1) go4("taunt");
-      else if (L2.includes("shout") && A.filter((a) => chorus(s, u, a)).length > 1) go4("shout");
+      if (down3) go5("second", down3);
+      else if (L2.includes("bolster") && A.filter((a) => !a.down && dist3(a, u) <= 4 && a.hp < a.hpMax * 0.6).length > 1) go5("bolster");
+      else if (L2.includes("pact") && A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35)) go5("pact", A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35));
+      else if (L2.includes("guard") && near3.length > 1) go5("guard");
+      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f59) => dist3(f59, u) <= 6).length > 1) go5("taunt");
+      else if (L2.includes("shout") && A.filter((a) => chorus(s, u, a)).length > 1) go5("shout");
       else if (L2.includes("cover")) {
         const a = A.filter((a2) => a2 !== u && !a2.down && dist3(a2, u) <= 8 && a2.hp < a2.hpMax * 0.5).sort((a2, b) => a2.hp - b.hp)[0];
-        if (a) go4("cover", a);
-      } else if (L2.includes("aim") && u.action) go4("aim");
-      else if (L2.includes("mark") && u.action) go4("mark");
+        if (a) go5("cover", a);
+      } else if (L2.includes("aim") && u.action) go5("aim");
+      else if (L2.includes("mark") && u.action) go5("mark");
     }
     if (over2(s) || !u.action) return;
     const val = (f59) => f59.hp + f59.sp;
-    if (L2.includes("sweep") && near3.length > 1 && aimFor(s, u, "sweep")) return go4("sweep");
+    if (L2.includes("sweep") && near3.length > 1 && aimFor(s, u, "sweep")) return go5("sweep");
     if (L2.includes("blink") && F2.length > 1) {
       let b = null;
       for (const f59 of F2) for (let y = f59.y - 1; y <= f59.y + 1; y++) for (let x = f59.x - 1; x <= f59.x + 1; x++) {
@@ -4361,20 +4529,20 @@ p1|We’ve got a ship. We’ll take them ourselves.
         const n = F2.filter((e) => dist3(e, p) <= 1).length;
         if (!b || n > b.n) b = { ...p, n };
       }
-      if (b?.n > 1) return go4("blink", b);
+      if (b?.n > 1) return go5("blink", b);
     }
     const f58 = aimFor(s, u, "finish");
-    if (L2.includes("finish") && f58?.length && f58.some((t) => val(t) > 10)) return go4("finish", f58.sort((a, b) => val(b) - val(a))[0]);
+    if (L2.includes("finish") && f58?.length && f58.some((t) => val(t) > 10)) return go5("finish", f58.sort((a, b) => val(b) - val(a))[0]);
     const big = F2.filter((t) => best(s, u, t)).sort((a, b) => val(b) - val(a))[0];
     if (!big) return;
     const tough = val(big) > avg("2d8") + u.level * 2;
-    if (L2.includes("opener") && big.sp > 8 && tough) return go4("opener", big);
-    if (L2.includes("burst") && tough && best(s, u, big, (w2) => !w2.melee)) return go4("burst", big);
-    if (L2.includes("triple") && F2.filter((t) => best(s, u, t, (w2) => !w2.melee)).length > 2) return go4("triple");
-    if (L2.includes("bleed") && tough && !big.machine) return go4("bleed", big);
-    if (L2.includes("disarm") && tough && u.attacks < 2) return go4("disarm", big);
+    if (L2.includes("opener") && big.sp > 8 && tough) return go5("opener", big);
+    if (L2.includes("burst") && tough && best(s, u, big, (w2) => !w2.melee)) return go5("burst", big);
+    if (L2.includes("triple") && F2.filter((t) => best(s, u, t, (w2) => !w2.melee)).length > 2) return go5("triple");
+    if (L2.includes("bleed") && tough && !big.machine) return go5("bleed", big);
+    if (L2.includes("disarm") && tough && u.attacks < 2) return go5("disarm", big);
   }
-  var say4, note, dist3, brew2, T2, MORE2, SAYS, pull, pen, LIST, count, FIRST, tierAt, learnable, knows, STUNT, SCHOOL, STUNT_AT, stunts, left, best, beside2, landing, chorus, canLand;
+  var say4, note, dist3, brew2, T2, MORE2, SAYS, pull, pen, LIST, count, FIRST2, tierAt, learnable, knows, STUNT, SCHOOL, STUNT_AT, stunts, left, best, beside2, landing, chorus, canLand;
   var init_arts = __esm({
     "rules/arts.js"() {
       init_engine();
@@ -4472,9 +4640,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       pen = (s, u, t, dc2, ab) => save(s, t, ab, dc2);
       LIST = { fieldtech: "tech", adept: "gift" };
       count = (l) => 5 + Math.floor((l - 1) / 3);
-      FIRST = { tech: ["patch", "recharge", "jam", "emp", "drone", "plasma", "swarm", "lance", "zap", "overclock", "hijack", "rail", "foam", "tag", "bubble", "mines", "reboot", "blackout", "cloak"], gift: ["steady", "shove", "hold", "well", "sunder", "still", "drink", "tug", "quiet", "skin", "tear", "borrow", "whisper", "dread", "unmake", "shelter", "trade"] };
+      FIRST2 = { tech: ["patch", "recharge", "jam", "emp", "drone", "plasma", "swarm", "lance", "zap", "overclock", "hijack", "rail", "foam", "tag", "bubble", "mines", "reboot", "blackout", "cloak"], gift: ["steady", "shove", "hold", "well", "sunder", "still", "drink", "tug", "quiet", "skin", "tear", "borrow", "whisper", "dread", "unmake", "shelter", "trade"] };
       tierAt = (l) => l >= 17 ? 5 : l >= 11 ? 4 : l >= 5 ? 3 : l >= 3 ? 2 : 1;
-      learnable = (cls, l, P) => FIRST[LIST[cls]]?.filter((k) => P[k].tier <= tierAt(l)) || [];
+      learnable = (cls, l, P) => FIRST2[LIST[cls]]?.filter((k) => P[k].tier <= tierAt(l)) || [];
       knows = (u, k) => !u.powers || u.powers.includes(k);
       STUNT = {
         sweep: ["Swing Wide", "Hit everybody beside you with your blade.", "action", "self"],
@@ -4527,15 +4695,480 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   });
 
+  // rules/trees.js
+  function open2(cls, have = [], free2 = []) {
+    const o = [];
+    for (const t of TREES[cls]) {
+      const s = t[3].find((id) => !have.includes(id) && !free2.includes(id));
+      if (s) o.push(s);
+    }
+    return o;
+  }
+  function fair2(cls, list, n, free2 = []) {
+    const o = [];
+    for (const id of list || []) {
+      if (o.length >= n) break;
+      if (!o.includes(id) && open2(cls, o, free2).includes(id)) o.push(id);
+    }
+    return o;
+  }
+  function fill(cls, list, n, free2 = [], road = ROAD[cls]) {
+    const o = fair2(cls, list, n, free2);
+    for (const k of road) {
+      const t = TREES[cls].find((t2) => t2[0] === k);
+      for (const id of t?.[3] || []) if (o.length < n && !o.includes(id) && !free2.includes(id)) o.push(id);
+    }
+    return o;
+  }
+  function oldRoad(cls, had = []) {
+    return [...TREES[cls]].map((t, i) => [t[0], t[3].filter((id) => had.includes(id)).length, ROAD[cls].indexOf(t[0])]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((t) => t[0]);
+  }
+  function view(cls, have = [], free2 = []) {
+    const op = open2(cls, have, free2);
+    return TREES[cls].map((t) => ({ id: t[0], name: t[1], text: t[2], steps: t[3].map((id) => ({ id, state: free2.includes(id) ? "free" : have.includes(id) ? "have" : op.includes(id) ? "open" : "shut" })) }));
+  }
+  function fairRanks(ranks2, n, skills) {
+    const o = {};
+    let left3 = n;
+    for (const k of skills) {
+      const v = Math.min(RANK_CAP, left3, Math.max(0, Math.floor(ranks2?.[k] || 0)));
+      if (v) {
+        o[k] = v;
+        left3 -= v;
+      }
+    }
+    return o;
+  }
+  function fillRanks(ranks2, n, skills, first2 = []) {
+    const o = fairRanks(ranks2, n, skills);
+    let left3 = n - Object.values(o).reduce((a, b) => a + b, 0);
+    for (const list of [...first2, skills]) while (left3 > 0) {
+      let any18 = false;
+      for (const k of list) {
+        if (left3 > 0 && (o[k] || 0) < RANK_CAP) {
+          o[k] = (o[k] || 0) + 1;
+          left3--;
+          any18 = true;
+        }
+      }
+      if (!any18) break;
+    }
+    return o;
+  }
+  var TREE_AT, SKILL_AT, RANK_CAP, TREES, MASTERY, ROAD, SYMBOL, points, pointsFor, skillPoints;
+  var init_trees = __esm({
+    "rules/trees.js"() {
+      TREE_AT = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20];
+      SKILL_AT = [3, 5, 7, 9, 11, 13, 15, 17, 19];
+      RANK_CAP = 5;
+      TREES = {
+        vanguard: [["wall", "The Wall", "For staying up", ["tough", "dig", "mendself", "wind", "immovable"]], ["hammer", "The Hammer", "For hitting hard", ["running", "cleave", "nail", "closer", "breakthem"]], ["shieldmate", "The Shield-mate", "For keeping the others up", ["guard", "tuner", "riposte", "notoday", "standbehind"]]],
+        infiltrator: [["unseen", "Unseen", "For never being where they look", ["vanish", "quick", "swift", "opener", "goneagain"]], ["knife", "The Knife", "For close work", ["trip", "running", "press", "critical", "nowitness"]], ["patient", "The Patient One", "For the long shot", ["breath", "dig", "marksman", "closer", "cleanshot"]]],
+        fieldtech: [["mender", "The Mender", "For keeping people alive", ["medic", "hands", "mendself", "notoday", "nobodyleft"]], ["spark", "The Spark", "For powers", ["cell", "chain", "reserves", "breath", "overload"]], ["shieldwright", "The Shieldwright", "For shields, yours and theirs", ["tuner", "shields", "dig", "breaker", "tuned"]]],
+        adept: [["well", "The Deep Well", "For never running dry", ["reserves", "cell", "mendself", "wind", "stillwater"]], ["storm", "The Storm", "For hurting people", ["opener", "chain", "critical", "closer", "saidtwice"]], ["veil", "The Veil", "For protecting people", ["tuner", "shields", "dig", "notoday", "thinplace"]]],
+        pathfinder: [["longeye", "The Long Eye", "For one perfect shot", ["breath", "marksman", "dig", "critical", "calledit"]], ["hunter", "The Hunter", "For finishing what’s marked", ["opener", "swift", "press", "closer", "cleanfinish"]], ["picket", "The Picket", "For holding ground with the others", ["nail", "shoulder", "vanish", "quick", "onwatch"]]],
+        keeper: [["hearth", "The Hearth", "For healing", ["medic", "hands", "mendself", "notoday", "opendoor"]], ["longwall", "The Long Wall", "For sheltering", ["tough", "shoulder", "tuner", "shields", "everybodyin"]], ["heavyhand", "The Heavy Hand", "For the blow", ["trip", "cleave", "riposte", "grit", "sitdown"]]],
+        marshal: [["voice", "The Voice", "For holding a crew together", ["shields", "shoulder", "wind", "notoday", "allofyou"]], ["baton", "The Baton", "For orders that land", ["nail", "breath", "marksman", "closer", "onthebeat"]], ["blade", "The Blade", "For doing it yourself", ["riposte", "press", "critical", "grit", "salute"]]],
+        riftblade: [["edge", "The Edge", "For being everywhere", ["running", "opener", "swift", "press", "threedoors"]], ["cut", "The Cut", "For the blade", ["trip", "cleave", "critical", "grit", "through"]], ["fold", "The Fold", "For coming back", ["cell", "mendself", "riposte", "wind", "folded"]]]
+      };
+      MASTERY = {
+        immovable: ["Immovable", "You can’t be shoved or knocked flat, and you have +2 armor while you’re below half your hit points."],
+        breakthem: ["Break Them", "When you put somebody down, one of their friends nearby loses heart: −2 to hit until your next turn."],
+        standbehind: ["Stand Behind Me", "Once a fight, when a friend within 2 tiles would go down, you take the blow instead."],
+        goneagain: ["Gone Again", "The first time you put somebody down in a fight, you’re hidden again."],
+        nowitness: ["No Witnesses", "A hit from hiding rolls its precision dice twice, and keeps the better."],
+        cleanshot: ["One Clean Shot", "Once a fight, your first shot at somebody behind cover or a shield ignores both."],
+        nobodyleft: ["Nobody Left Behind", "Your medkits work from 3 tiles away, and clear whatever else is wrong with the person."],
+        overload: ["Overload", "The first power you use in each fight costs nothing, and rolls twice the dice."],
+        tuned: ["Tuned", "The first time each friend’s shield breaks in a fight, half of it comes straight back."],
+        stillwater: ["Still Water", "You get 1 Charge back on any turn when you don’t use a gift."],
+        saidtwice: ["Said Twice", "Once a fight, a gift you aim at one enemy lands on a second, within 3 tiles of the first."],
+        thinplace: ["Thin Place", "The first hit on each of your friends in a fight does half."],
+        calledit: ["Called It", "Once a fight, a shot at your marked foe that would have missed hits instead."],
+        cleanfinish: ["Clean Finish", "Putting down your marked foe gives you back a technique you’ve used."],
+        onwatch: ["On Watch", "Once a round, you shoot the first enemy that moves where you can see it, in good range."],
+        opendoor: ["Open Door", "Your healing touch reaches 3 tiles, and the first one in each fight costs nothing."],
+        everybodyin: ["Everybody In", "Friends inside your shelter shake off being pinned or knocked flat as their turn starts."],
+        sitdown: ["Sit Down", "Once a fight, your heavy blow costs whoever it lands on their next turn."],
+        allofyou: ["All of You", "Rally gives back hit points as well as shields, equal to your level."],
+        onthebeat: ["On the Beat", "The attacks you order have +2 to hit, and pin whoever they hit."],
+        salute: ["Salute", "When a fight starts you challenge their best. They have −2 to hit you, and worse aim at anyone else, until one of you falls."],
+        threedoors: ["Three Doors", "Your first two rift steps in each fight cost nothing: no Charge, and not your bonus action."],
+        through: ["Through and Through", "A critical hit with a blade carries on, for just as much, into another enemy beside them."],
+        folded: ["Folded Away", "Once a fight, when you’d go down, you’re somewhere else instead, with 1 hit point."]
+      };
+      ROAD = { vanguard: ["hammer", "wall", "shieldmate"], infiltrator: ["unseen", "knife", "patient"], fieldtech: ["mender", "shieldwright", "spark"], adept: ["well", "veil", "storm"], pathfinder: ["longeye", "picket", "hunter"], keeper: ["hearth", "longwall", "heavyhand"], marshal: ["blade", "voice", "baton"], riftblade: ["edge", "cut", "fold"] };
+      SYMBOL = {
+        wall: "stone-wall",
+        hammer: "thor-hammer",
+        shieldmate: "shield-bash",
+        unseen: "hood",
+        knife: "plain-dagger",
+        patient: "spyglass",
+        mender: "first-aid-kit",
+        spark: "electric",
+        shieldwright: "shield-reflect",
+        well: "well",
+        storm: "lightning-storm",
+        veil: "magic-shield",
+        longeye: "eye-target",
+        hunter: "wolf-trap",
+        picket: "watchtower",
+        hearth: "campfire",
+        longwall: "brick-wall",
+        heavyhand: "fist",
+        voice: "megaphone",
+        baton: "musical-notes",
+        blade: "crossed-swords",
+        edge: "portal",
+        cut: "saber-slash",
+        fold: "return-arrow",
+        tough: "heart-plus",
+        dig: "stakes-fence",
+        mendself: "healing",
+        wind: "lungs",
+        immovable: "mountaintop",
+        running: "run",
+        cleave: "sword-spin",
+        nail: "bullets",
+        closer: "skull-crack",
+        breakthem: "broken-skull",
+        guard: "guards",
+        tuner: "energy-shield",
+        riposte: "sword-clash",
+        notoday: "angel-wings",
+        standbehind: "shield-echoes",
+        vanish: "hidden",
+        quick: "fast-arrow",
+        swift: "wingfoot",
+        opener: "striking-arrows",
+        goneagain: "ghost",
+        trip: "tripwire",
+        press: "sprint",
+        critical: "bullseye",
+        nowitness: "blindfold",
+        breath: "meditation",
+        marksman: "crosshair",
+        cleanshot: "headshot",
+        medic: "medical-pack",
+        hands: "hand-bandage",
+        nobodyleft: "ambulance",
+        cell: "battery-pack",
+        chain: "chain-lightning",
+        reserves: "battery-100",
+        overload: "power-lightning",
+        shields: "rally-the-troops",
+        breaker: "cracked-shield",
+        tuned: "settings-knobs",
+        stillwater: "water-drop",
+        saidtwice: "double-face-mask",
+        thinplace: "aura",
+        calledit: "targeted",
+        cleanfinish: "cut-diamond",
+        shoulder: "two-shadows",
+        onwatch: "binoculars",
+        opendoor: "open-gate",
+        everybodyin: "habitat-dome",
+        grit: "muscle-up",
+        sitdown: "wooden-chair",
+        allofyou: "team-upgrade",
+        onthebeat: "drum",
+        salute: "duel",
+        threedoors: "doorway",
+        through: "pierced-body",
+        folded: "paper-crane"
+      };
+      points = (l) => TREE_AT.filter((x) => x <= l).length;
+      pointsFor = (int) => 2 + Math.ceil(Math.max(0, Math.floor((int - 10) / 2)) / 2);
+      skillPoints = (level2, intAt) => SKILL_AT.filter((l) => l <= level2).reduce((t, l) => t + pointsFor(intAt(l)), 0);
+    }
+  });
+
+  // rules/party.js
+  var gear;
+  var init_party = __esm({
+    "rules/party.js"() {
+      init_engine();
+      gear = (l) => ({ shield: l >= 16 ? "aegis" : l >= 11 ? "fleet" : l >= 6 ? "heavy" : l >= 3 ? "standard" : "light", mk: l >= 15 ? 3 : l >= 10 ? 2 : l >= 5 ? 1 : 0, amk: l >= 15 ? 2 : l >= 10 ? 1 : 0 });
+    }
+  });
+
+  // rules/hero.js
+  function apart2(sc, rolled) {
+    const K = Object.keys(ABILITIES);
+    if (!sc || K.some((k) => !Number.isInteger(sc[k]))) return null;
+    let best5 = null;
+    for (const a of K) for (const b of K) {
+      if (a === b) continue;
+      const base3 = Object.fromEntries(K.map((k) => [k, sc[k] - (k === a ? 2 : 0) - (k === b ? 1 : 0)])), c = spent(base3);
+      if (rolled ? sorted(base3) === [...rolled].sort((x, y) => y - x).join() : c <= POINTS) {
+        if (!best5 || c > best5.c) best5 = { base: base3, plus: [a, b], c };
+      }
+    }
+    return best5;
+  }
+  function scoresAt(p, level2) {
+    const c = CLASS[p.cls], sc = { ...p.scores || c.scores }, n = Math.floor((level2 - 1) / 3), b = p.boosts || [];
+    for (let i = 0; i < n; i++) {
+      let left3 = 2;
+      const own3 = b[i]?.length === 2;
+      for (const k of [...b[i] || [], c.main, ...c.grow]) if (left3 && sc[k] < 20 && !(own3 && !b[i].includes(k))) {
+        sc[k]++;
+        left3--;
+      }
+    }
+    return sc;
+  }
+  function build(p, level2, extra = {}) {
+    const c = CLASS[p.cls], sc = scoresAt(p, level2), K = known2(p, level2);
+    const o = ORIGINS[p.origin], g = BACKGROUNDS[p.background], talents = K.talents;
+    const u = makeHero({ name: p.name, cls: p.cls, level: level2, scores: sc, armor: (extra.arms || []).find((x) => ARMOR[x] && wears(p.cls, sc, x)) || [c.armor(level2), "marineplate", "composite", "weave"].find((x) => wears(p.cls, sc, x)), ...gear(level2), mk: gear(level2).mk + (extra.mk || 0), weapons: arm2(arm2(c.weapons, (p.kit || []).filter((k) => KIT[p.cls]?.flat().includes(k))), (extra.arms || []).filter((x) => !WEAPONS[x] || FITS2[p.cls].includes(WEAPONS[x].base || x))), style: c.style, skills: [...p.skills?.length ? p.skills : c.skills, ...o?.skills || [], ...g?.skills || []], expertise: c.expertise?.filter((k) => !p.skills?.length || [...p.skills, ...o?.skills || [], ...g?.skills || []].includes(k)), talents, ranks: K.ranks, path: level2 >= 3 ? p.path : null });
+    if (p.origin === "vat") u.unbreakable = (u.unbreakable || 0) + 1;
+    if (p.origin === "station") u.speed++;
+    if (p.origin === "ground") {
+      u.hpMax += level2;
+      u.hp += level2;
+    }
+    if (p.origin === "synth") u.ac++;
+    u.spMax = u.sp += extra.sp || 0;
+    u.kits = 1 + (extra.kits || 0);
+    u.look = p.look;
+    u.origin = p.origin;
+    u.background = p.background;
+    u.id = p.id;
+    u.scores = sc;
+    u.gear = (extra.arms || []).filter((x) => !WEAPONS[x]);
+    learn(u, K, apply);
+    u.sp = u.spMax;
+    u.odMax = u.overdrive || 0;
+    u.unbShort = (u.unbreakable || 0) - (p.origin === "vat" ? 1 : 0);
+    if (extra.bond) apply(u, extra.bond);
+    u.unbMax = u.unbreakable || 0;
+    dress(u, extra.arms);
+    if (extra.fit) fitUp(u, extra.fit);
+    return u;
+  }
+  function arm2(list, arms2 = []) {
+    const o = [...list];
+    for (const id of arms2 || []) {
+      if (!WEAPONS[id]) continue;
+      const i = o.findIndex((w2) => !!WEAPONS[w2].melee === !!WEAPONS[id].melee);
+      if (i >= 0) o[i] = id;
+    }
+    return o;
+  }
+  function news(cls, l) {
+    const o = [];
+    if (NEWS[cls]?.[l]) o.push(NEWS[cls][l]);
+    const k = KNOWS[cls];
+    if (k && maxTier(l) > maxTier(l - 1)) {
+      for (const p of Object.values(POWERS)) if (p.list === k && p.tier === maxTier(l)) o.push("New power: " + p.name);
+    }
+    if (cls === "infiltrator" && l % 2) o.push(`Precision damage ${Math.ceil(l / 2)}d6`);
+    if (cls === "pathfinder" && TUNE.mark(l) > TUNE.mark(l - 1)) o.push(`Mark damage ${TUNE.mark(l)}d6`);
+    if (cls === "keeper") {
+      if (TUNE.smite(l) > TUNE.smite(l - 1)) o.push(`Heavy blow ${TUNE.smite(l)}d8`);
+      o.push(`${TUNE.pool(l)} points of healing touch`);
+    }
+    if (cls === "marshal" && TUNE.command(l) > TUNE.command(l - 1)) o.push(`Ordered attacks deal +${TUNE.command(l)}d6`);
+    if (cls === "riftblade" && TUNE.rift(l) > TUNE.rift(l - 1)) o.push(`Rift damage ${TUNE.rift(l)}d8`);
+    return o;
+  }
+  var ABILITIES, OLD_LOOK, ORIGINS, USE, BACKGROUNDS, CLASS, TALENT, step2, CREW, wears, COST, POINTS, spent, sorted, fairScores, LEARN, KIT, trained, KNOWS, NEWS, FITS2, kindOf, canCarry;
+  var init_hero = __esm({
+    "rules/hero.js"() {
+      init_items();
+      init_mods();
+      init_engine();
+      init_party();
+      init_bonds();
+      init_moves();
+      init_trees();
+      init_data();
+      ABILITIES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
+      OLD_LOOK = { pilot: "pilot-m", scout: "scout-f", helm: "armor-m" };
+      ORIGINS = {
+        station: { name: "Stationborn", text: "You grew up in spin and recycled air. You’re quick on your feet.", skills: ["piloting"], gives: ["+1 movement in every fight"] },
+        ground: { name: "Groundborn", text: "You were raised under a real sky, or something sold as one. You’re hard to wear down.", skills: ["survival"], gives: ["+1 hit point at every level"] },
+        vat: { name: "Vatgrown", text: "You were designed. Somebody thought about what would happen if you were shot.", skills: [], gives: ["The first time you’d drop, you stay up on 1 hit point. It comes back with a full rest"] },
+        synth: { name: "Synthetic", text: "You were built, and you’ve got the paperwork. You were built well.", skills: ["systems"], gives: ["+1 armor, always", "You need no air. Now and then, that’s a choice nobody else gets"] }
+      };
+      USE = { persuasion: ["Talk people round", "Very often"], deception: ["Lie, and be believed", "Often"], insight: ["Tell what somebody really means", "Often"], intimidation: ["Frighten people into it", "Sometimes"], sleight: ["Pick locks, and pockets", "Often"], systems: ["Hack doors, cameras and machines", "Often"], engineering: ["Mend things, build things, break things", "Often"], athletics: ["Climb, lift, and force things open", "Often"], stealth: ["Sneak past, and hide in a fight", "Often"], perception: ["Notice things before they notice you", "Sometimes"], survival: ["Read a trail, weather, or a bad place", "Sometimes"], medicine: ["Treat people who are ill or hurt", "Sometimes"], science: ["Work out what something is", "Sometimes"], lore: ["Old laws, old books, old stories", "Sometimes"], piloting: ["Fly the ship when it matters", "Sometimes"], acrobatics: ["Balance, and land on your feet", "Seldom"] };
+      BACKGROUNDS = {
+        soldier: { name: "Soldier", skills: ["athletics", "intimidation"], text: "Soldiers still answer when you use the right voice." },
+        smuggler: { name: "Smuggler", skills: ["deception", "piloting"], text: "You know what a guard is paid, and what he’d rather be paid." },
+        dockhand: { name: "Dockhand", skills: ["engineering", "survival"], text: "Working people tell you things." },
+        envoy: { name: "Envoy", skills: ["insight", "persuasion"], text: "You can hear what a room wants before it asks." },
+        scholar: { name: "Scholar", skills: ["lore", "science"], text: "You have read the old law, not just the poster of it." },
+        medic: { name: "Medic", skills: ["medicine", "perception"], text: "You see who is ill before they say so." }
+      };
+      CLASS = {
+        vanguard: {
+          name: "Vanguard",
+          text: "Heavy armor, heavy guns. Stands where the others can’t.",
+          main: "str",
+          scores: { str: 17, dex: 12, con: 15, int: 8, wis: 13, cha: 10 },
+          grow: ["con", "dex"],
+          armor: (l) => l >= 3 ? "siege" : "assault",
+          weapons: ["autocannon", "maul"],
+          style: "marksman",
+          skills: ["athletics", "intimidation"],
+          paths: { gunner: ["Gunner", "Suppress with any two-handed gun, and pinned foes have a harder time resisting."], shock: ["Shock", "Rush: as a bonus action, run at a foe."], bulwark: ["Bulwark", "If you didn’t move on your turn, you have +2 armor until your next one."] }
+        },
+        infiltrator: {
+          name: "Infiltrator",
+          text: "Precise shots, quiet feet. Deadly when the target has no cover.",
+          main: "dex",
+          scores: { str: 8, dex: 17, con: 14, int: 13, wis: 12, cha: 11 },
+          grow: ["wis", "con"],
+          armor: () => "weave",
+          weapons: ["smg", "monoblade", "longrifle"],
+          skills: ["stealth", "sleight", "perception", "deception"],
+          expertise: ["stealth", "sleight"],
+          paths: { ghost: ["Ghost", "Stay hidden while moving up to half your speed."], saboteur: ["Saboteur", "Plant a mine: 3d6 thermal to the first foe that steps on it."], scout: ["Scout", "You act sooner in every fight, and have +1 movement."] }
+        },
+        fieldtech: {
+          name: "Fieldtech",
+          text: "Heals, repairs, breaks machines. Always has a tool for it.",
+          main: "int",
+          scores: { str: 8, dex: 14, con: 14, int: 17, wis: 12, cha: 10 },
+          grow: ["wis", "con"],
+          armor: () => "composite",
+          weapons: ["laspistol", "baton"],
+          skills: ["systems", "engineering", "medicine"],
+          paths: { medic: ["Medic", "Your healing restores extra hit points equal to your level."], droneop: ["Drone Operator", "Your Sentry Drone no longer needs to be sustained."], overclocker: ["Overclocker", "3 more Charge, and your powers are harder to resist."] }
+        },
+        adept: {
+          name: "Adept",
+          text: "Has a gift nobody can explain. Moves things, and people, without touching them.",
+          main: "wis",
+          scores: { str: 10, dex: 14, con: 14, int: 8, wis: 17, cha: 12 },
+          grow: ["cha", "con"],
+          armor: () => "weave",
+          weapons: ["monoblade", "laspistol"],
+          skills: ["insight", "persuasion", "perception"],
+          paths: { warden: ["Warden", "Use Ward to protect an ally within 2 tiles."], reader: ["Reader", "Advantage on every Insight roll, and you see it coming: +1 armor in a fight."], kinetic: ["Kinetic", "Your Pulse does +3 damage."] }
+        },
+        pathfinder: {
+          name: "Pathfinder",
+          text: "A patient shot from a long way off. Marks one foe so that everyone’s hits on it hurt more.",
+          main: "dex",
+          scores: { str: 12, dex: 17, con: 14, int: 8, wis: 14, cha: 10 },
+          grow: ["wis", "con"],
+          armor: () => "composite",
+          weapons: ["longrifle", "carbine", "monoblade"],
+          style: "marksman",
+          skills: ["perception", "survival", "stealth"],
+          paths: { longshot: ["Longshot", "+2 to hit with guns if you moved no more than half your speed."], spotter: ["Spotter", "Everyone gets +2 to hit your marked foe."], stalker: ["Stalker", "You hunt on the move: +2 movement, and +1 to hit."] }
+        },
+        keeper: {
+          name: "Keeper",
+          text: "A shelter that walks. Allies who stand close are harder to hurt, and your touch heals.",
+          main: "wis",
+          scores: { str: 15, dex: 8, con: 14, int: 10, wis: 16, cha: 12 },
+          grow: ["con", "cha"],
+          armor: (l) => l >= 3 ? "siege" : "assault",
+          weapons: ["maul", "pistol"],
+          skills: ["medicine", "insight", "athletics"],
+          paths: { hearth: ["Hearth", "Heal half as much again, and your touch restores shields too."], bastion: ["Bastion", "Your shelter reaches 3 tiles instead of 2."], reckoner: ["Reckoner", "Your heavy blow does another d8."] }
+        },
+        marshal: {
+          name: "Marshal",
+          text: "Wins through other people. Your orders let an ally attack at once, and you can rally broken shields.",
+          main: "cha",
+          scores: { str: 8, dex: 14, con: 14, int: 12, wis: 10, cha: 17 },
+          grow: ["dex", "con"],
+          armor: () => "composite",
+          weapons: ["carbine", "monoblade"],
+          skills: ["persuasion", "intimidation", "lore"],
+          paths: { tactician: ["Tactician", "Attacks you order have advantage."], duelist: ["Duelist", "Once a round, turn aside a hit that only just landed, and strike back if they are close."], banner: ["Banner", "Rally once more between breathers, and you have 4 more shields."] }
+        },
+        riftblade: {
+          name: "Riftblade",
+          text: "A blade and a gift. Steps through space to reach a foe, and hits hard on arrival. Nobody taught you this.",
+          main: "wis",
+          scores: { str: 10, dex: 14, con: 14, int: 8, wis: 17, cha: 12 },
+          grow: ["dex", "con"],
+          armor: () => "composite",
+          weapons: ["riftblade", "laspistol"],
+          skills: ["acrobatics", "insight", "perception"],
+          paths: { edge: ["Edge", "Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends."], mirror: ["Mirror", "Once a round, spend 1 Charge to send a shot back at whoever fired it."], wayfarer: ["Wayfarer", "3 more Charge, and +1 movement."] }
+        }
+      };
+      TALENT = {
+        tough: ["Tough", "+2 hit points per level"],
+        critical: ["Killer Instinct", "Critical hits on 19 and 20"],
+        marksman: ["Sharpshooter", "Ignore low cover, and no penalty at long range"],
+        tuner: ["Shield Tuner", "Extra shield points equal to your level"],
+        reserves: ["Deep Reserves", "Extra Charge equal to half your level"],
+        swift: ["Swift", "+2 movement"],
+        grit: ["Backs to the Wall", "+2 to hit and damage while below half your hit points"],
+        breaker: ["Shield Breaker", "Your hits on a shielded foe do extra damage equal to your level"],
+        guard: ["Bodyguard", "You, and anyone right beside you, have +1 armor"],
+        quick: ["Quick Draw", "You act much sooner in a fight, and have +2 movement in the first round"],
+        medic: ["Field Medic", "Your medkits restore extra hit points equal to twice your level"],
+        wind: ["Second Wind", "Once a fight, get back a third of your hit points as a bonus action"]
+      };
+      step2 = (id) => TALENT[id] || MOVE[id] || MASTERY[id];
+      CREW = { juno: { name: "Juno", cls: "vanguard", path: "shock", look: "juno" }, neve: { name: "Neve", cls: "infiltrator", path: "ghost", look: "neve" }, tomas: { name: "Tomas", cls: "fieldtech", path: "medic", look: "tomas" }, caldis: { name: "Caldis", cls: "marshal", path: "duelist", look: "caldis" }, ledger: { name: "Ledger", cls: "adept", path: "reader", look: "ledger" }, cass: { name: "Cass", cls: "pathfinder", path: "spotter", look: "cass" }, moru: { name: "Moru", cls: "keeper", path: "hearth", look: "moru" } };
+      wears = (cls, sc, x) => CLASSES[cls].armor.includes(ARMOR[x].tier) && !(ARMOR[x].str > sc.str);
+      COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+      POINTS = 27;
+      spent = (b) => Object.values(b).reduce((a, n) => a + (COST[n] ?? 99), 0);
+      sorted = (o) => Object.values(o).sort((a, b) => b - a).join();
+      fairScores = (cls, sc, rolled) => !!apart2(sc, rolled);
+      LEARN = { vanguard: [2, ["athletics", "intimidation", "acrobatics", "perception", "survival", "insight", "engineering"]], infiltrator: [4, ["stealth", "sleight", "perception", "deception", "acrobatics", "athletics", "insight", "systems", "persuasion", "intimidation"]], fieldtech: [3, ["systems", "engineering", "medicine", "science", "lore", "piloting", "perception", "insight"]], adept: [3, ["insight", "persuasion", "perception", "lore", "medicine", "science", "deception", "survival"]], pathfinder: [3, ["perception", "survival", "stealth", "athletics", "acrobatics", "piloting", "insight", "medicine"]], keeper: [3, ["medicine", "insight", "athletics", "persuasion", "lore", "intimidation", "survival"]], marshal: [3, ["persuasion", "intimidation", "lore", "insight", "deception", "perception", "piloting", "athletics"]], riftblade: [3, ["acrobatics", "insight", "perception", "athletics", "stealth", "lore", "survival", "intimidation"]] };
+      KIT = { vanguard: [["autocannon", "scattergun", "carbine"], ["maul", "axe"]], infiltrator: [["smg", "carbine", "laspistol"], ["monoblade", "baton"]], fieldtech: [["laspistol", "smg", "carbine"], ["baton", "axe"]], adept: [["laspistol", "smg", "carbine"], ["monoblade", "baton"]], pathfinder: [["longrifle", "beamrifle"], ["monoblade", "axe"]], keeper: [["pistol", "scattergun", "carbine"], ["maul", "axe"]], marshal: [["carbine", "smg", "laspistol"], ["monoblade", "baton"]], riftblade: [["laspistol", "smg", "carbine"], ["riftblade", "monoblade"]] };
+      trained = (p) => [[.../* @__PURE__ */ new Set([...p.skills?.length ? p.skills : CLASS[p.cls].skills, ...ORIGINS[p.origin]?.skills || [], ...BACKGROUNDS[p.background]?.skills || []])], LEARN[p.cls][1]];
+      KNOWS = { fieldtech: "tech", adept: "gift" };
+      NEWS = {
+        vanguard: { 2: "Overdrive: one extra action, back after a breather", 5: "Attack twice with each action", 8: "Unbreakable: the first time you would drop, you stay at 1 hit point", 11: "Attack three times", 14: "Adrenal Surge twice between breathers", 17: "Overdrive twice", 20: "Attack four times" },
+        infiltrator: { 2: "Dash, Disengage or Hide as a bonus action", 5: "Evade: halve one hit each round", 8: "You never roll below 10 on Stealth in a fight", 11: "Attack twice with each action", 20: "One attack each fight is a sure critical" },
+        fieldtech: { 8: "Your Sentry Drone shoots twice", 14: "First-tier powers are free" },
+        adept: { 8: "Ward costs nothing", 11: "The air’s a little thicker round you: +2 armor", 14: "First-tier powers are free" },
+        pathfinder: { 2: "When your marked foe falls, your next mark is free", 5: "Attack twice with each action" },
+        keeper: { 5: "Attack twice with each action", 7: "Your shelter gives +2 armor", 13: "Your shelter gives +3 armor" },
+        marshal: { 11: "Attack twice, and orders move two allies at once", 14: "Rally twice between breathers" },
+        riftblade: { 5: "Attack twice with each action", 11: "Each rift step puts back shields equal to your level", 14: "Rift steps are free" }
+      };
+      FITS2 = { vanguard: ["autocannon", "arcgun", "beamrifle", "carbine", "scattergun", "burstrifle", "torch", "railrifle", "sawnoff", "harpoon", "shouter", "prism", "maul", "pike", "arcmaul", "axe", "gloves"], infiltrator: ["baton", "smg", "longrifle", "beamrifle", "carbine", "laspistol", "needler", "handcannon", "railrifle", "sawnoff", "chatter", "flarepistol", "prism", "monoblade", "heatknife", "cutlass", "sickle", "cable"], fieldtech: ["laspistol", "arcgun", "carbine", "beamrifle", "smg", "needler", "burstrifle", "torch", "handcannon", "chatter", "flarepistol", "chiller", "harpoon", "baton", "heatknife", "cable", "axe"], adept: ["baton", "laspistol", "smg", "carbine", "needler", "riftgun", "flarepistol", "chiller", "monoblade", "heatknife", "fork", "gloves", "sickle"], pathfinder: ["longrifle", "beamrifle", "carbine", "arcgun", "railrifle", "burstrifle", "handcannon", "harpoon", "prism", "flarepistol", "monoblade", "cutlass", "heatknife", "sickle", "axe"], keeper: ["scattergun", "carbine", "laspistol", "riftgun", "torch", "handcannon", "sawnoff", "shouter", "chiller", "maul", "pike", "arcmaul", "fork", "axe", "gloves"], marshal: ["baton", "carbine", "beamrifle", "smg", "laspistol", "arcgun", "burstrifle", "handcannon", "needler", "chatter", "sawnoff", "harpoon", "monoblade", "cutlass", "heatknife", "cable"], riftblade: ["laspistol", "smg", "carbine", "needler", "riftgun", "flarepistol", "sawnoff", "chiller", "fork", "cutlass", "monoblade", "sickle", "cable", "gloves"] };
+      for (const c in FITS2) for (const w2 of CLASS[c].weapons) if (!FITS2[c].includes(w2)) FITS2[c].push(w2);
+      kindOf = slotFor;
+      canCarry = (cls, id) => worn(id) ? !(worn(id)[5].charge && !CLASSES[cls].power && !CLASSES[cls].charge && Object.keys(worn(id)[5]).length < 2) : ARMOR[id] ? CLASSES[cls].armor.includes(ARMOR[id].tier) && (!ARMOR[id].str || CLASS[cls].scores.str >= ARMOR[id].str) && (ARMOR[id].tier !== "light" || !CLASSES[cls].armor.includes("medium")) : FITS2[cls].includes(WEAPONS[id].base || id) && CLASS[cls].weapons.some((w2) => !!WEAPONS[w2].melee === !!WEAPONS[id].melee);
+    }
+  });
+
   // rules/moves.js
+  function steps2(p, level2, own3) {
+    const free2 = taught(p, level2), n = points(level2);
+    if (own3) return fair2(p.cls, p.tree, n, free2);
+    const old = !p.tree && (p.moves || p.talents) ? [...p.talents || [], ...p.moves || []] : null;
+    return fill(p.cls, p.tree, n, free2, old ? oldRoad(p.cls, old) : ROAD[p.cls]);
+  }
   function known2(p, level2, friend = p.id && p.id !== "you") {
-    const fill2 = (have, n, list) => {
+    const fill3 = (have, n, list) => {
       const o = (have || []).slice(0, n).filter(Boolean);
       for (const x of list) if (o.length < n && !o.includes(x)) o.push(x);
       return o;
     };
-    const path2 = level2 >= 3 ? p.path : null, grow = (GROW[path2] || []).slice(0, count2(GROW_AT, level2)), given = grow.map((g) => g[2].move).filter(Boolean);
-    return { moves: fill2(p.moves, count2(MOVE_AT, level2), OFFER[p.cls].filter((k) => !given.includes(k))), stunts: stunts(p, level2), powers: carried(p, level2, POWERS), knacks: friend ? fill2(p.knacks, count2(KNACK_AT, level2), FRIEND_KNACK[p.cls]) : (p.knacks || []).slice(0, count2(KNACK_AT, level2)).filter(Boolean), grow, last: level2 >= 20 ? LAST[p.last] ? p.last : friend || p.last !== void 0 ? LAST_FOR[p.cls] : null : null };
+    const path2 = level2 >= 3 ? p.path : null, grow = (GROW[path2] || []).slice(0, count2(GROW_AT, level2)), tree2 = p.exact ? [...p.exact.talents || [], ...p.exact.moves || []] : steps2(p, level2);
+    return { tree: tree2, moves: tree2.filter((k) => MOVE[k] || MASTERY[k]), talents: tree2.filter((k) => !MOVE[k] && !MASTERY[k]), ranks: ranks(p, level2), stunts: stunts(p, level2), powers: carried(p, level2, POWERS), knacks: friend ? fill3(p.knacks, count2(KNACK_AT, level2), FRIEND_KNACK[p.cls]) : (p.knacks || []).slice(0, count2(KNACK_AT, level2)).filter(Boolean), grow, last: level2 >= 20 ? LAST[p.last] ? p.last : friend || p.last !== void 0 ? LAST_FOR[p.cls] : null : null };
+  }
+  function asks(p, l, charge3) {
+    const k = known2(p, l - 1), o = [];
+    if (KNACK_AT.includes(l)) o.push({ what: "knacks", slot: count2(KNACK_AT, l) - 1, ask: "Choose a knack", from: Object.entries(KNACK2).filter(([id]) => !k.knacks.includes(id)).map(([id, v]) => [id, v[0], v[1]]) });
+    {
+      const free2 = taught(p, l), base3 = p.tree || steps2(p, l - 1), have = fair2(p.cls, base3, points(l), free2), need = points(l) - have.length;
+      if (need > 0) o.push({ what: "tree", need, have, free: free2, ask: need > 1 ? `Take ${need} steps on your trees` : "Take a step on one of your trees", trees: view(p.cls, have, free2) });
+    }
+    if (SKILL_AT.includes(l)) {
+      const base3 = p.ranks ? ranks(p, l, true) : ranks(p, l - 1), due2 = ranksDue(p, l), left3 = due2 - Object.values(base3).reduce((a, b) => a + b, 0);
+      if (left3 > 0) o.push({ what: "ranks", points: left3, have: base3, ask: left3 > 1 ? `${left3} skill points to spend` : "A skill point to spend" });
+    }
+    if (STUNT_AT.includes(l) && SCHOOL[p.cls]) o.push({ what: "stunts", slot: count2(STUNT_AT, l) - 1, ask: "Learn a technique. Once a fight", from: SCHOOL[p.cls].filter((id) => !k.stunts.includes(id)).map((id) => [id, STUNT[id][0], STUNT[id][1]]) });
+    if (LIST[p.cls] && l > 1 && (count(l) > count(l - 1) || tierAt(l) > tierAt(l - 1)) && learnable(p.cls, l, POWERS).length > count(l) || LIST[p.cls] && l > 1 && tierAt(l) > tierAt(l - 1)) o.push(powerAsk(p, l));
+    if (l === 20) o.push({ what: "last", ask: "The last word", from: Object.entries(LAST).map(([id, v]) => [id, v[0], v[1]]) });
+    return o;
   }
   function learn(u, k, give) {
     const t = u.t = {};
@@ -4543,7 +5176,23 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (k.stunts?.length) u.stunts = k.stunts;
     for (const m2 of k.moves) t[m2] = 1;
     const put = (g) => {
-      const { gdmg, move: move2, sup, mine, drone, ward, mark: mark5, pool, aura, command, rift: rift2, overdrive, perfect, unbreakable2, ...rest2 } = g;
+      const { gdmg, move: move2, sup, mine, drone, ward, mark: mark5, pool, aura, command, rift: rift2, overdrive, perfect, unbreakable2, arm: arm3, init, prec, pow, pulse, smite, rally: rally2, ...rest2 } = g;
+      if (arm3) u.arm = true;
+      if (init) u.sling = (u.sling || 0) + init;
+      if (prec && u.precision) u.precision += prec;
+      if (pow) {
+        u.powDC += pow;
+        u.powAtk += pow;
+        for (const w2 of u.weapons) if (w2.power) w2.atk += pow;
+      }
+      if (pulse) {
+        for (const w2 of u.weapons) if (w2.id === "pulse") w2.bonus += pulse;
+      }
+      if (smite && u.smite) u.smite += smite;
+      if (rally2 && u.rallyMax) {
+        u.rallyMax += rally2;
+        u.rallies = u.rallyMax;
+      }
       if (gdmg) {
         for (const w2 of u.weapons) if (!w2.melee && !w2.power) w2.bonus += gdmg;
       }
@@ -4568,25 +5217,38 @@ p1|We’ve got a ship. We’ll take them ourselves.
       put(KNACK2[n][2]);
       t["k-" + n] = 1;
     }
+    if (START[u.path]) put(START[u.path]);
     for (const g of k.grow) put(g[2]);
     if (k.last) put(LAST[k.last][2]);
     u.know = k;
     return u;
   }
-  var OFFER, KNACK2, FRIEND_KNACK, GROW, LAST, LAST_FOR, MOVE_AT, KNACK_AT, GROW_AT, count2, has2;
+  var MOVE, KNACK2, FRIEND_KNACK, START, GROW, LAST, LAST_FOR, KNACK_AT, GROW_AT, count2, taught, ALL, ranksDue, ranks, powerLine, powerAsk, gift, has2;
   var init_moves = __esm({
     "rules/moves.js"() {
       init_arts();
       init_data();
-      OFFER = {
-        vanguard: ["cleave", "closer", "nail", "notoday", "running", "riposte", "mendself", "dig"],
-        infiltrator: ["opener", "press", "vanish", "closer", "breath", "running", "trip", "dig"],
-        fieldtech: ["chain", "hands", "cell", "shields", "notoday", "dig", "breath", "mendself"],
-        adept: ["chain", "cell", "shields", "opener", "notoday", "mendself", "closer", "dig"],
-        pathfinder: ["breath", "opener", "nail", "closer", "vanish", "press", "dig", "shoulder"],
-        keeper: ["cleave", "notoday", "hands", "shoulder", "riposte", "mendself", "shields", "trip"],
-        marshal: ["shoulder", "shields", "closer", "notoday", "nail", "riposte", "press", "breath"],
-        riftblade: ["running", "cleave", "cell", "press", "riposte", "trip", "opener", "mendself"]
+      init_trees();
+      init_hero();
+      MOVE = {
+        cleave: ["Follow Through", "When you hit somebody up close, somebody else who’s beside both of you takes three quarters as much."],
+        opener: ["First Word", "Your first hit each turn does extra damage equal to your level, if they haven’t been hurt yet."],
+        closer: ["Last Word", "+2 to hit, and extra damage equal to half your level, against anybody below half their hit points."],
+        chain: ["Arc Jump", "Shock, thermal and force shots, and your Pulse or Arc Bolt, jump to one more enemy within 3 tiles, for just as much."],
+        press: ["Press On", "Once a turn, when you put somebody down, you get your bonus action back, 3 more tiles, and advantage on your next attack."],
+        trip: ["Low Blow", "Your first hit each turn can knock them flat."],
+        nail: ["Heads Down", "Your first shot to hit each turn pins them: half the movement, and worse aim, until you act again."],
+        breath: ["Breathe Out", "If you haven’t moved this turn, your guns have +2 to hit, and extra damage equal to half your level."],
+        running: ["Running Start", "If you’ve moved 4 tiles or more, your first hit does extra damage equal to your level."],
+        dig: ["Dig In", "+2 more armor whenever something’s covering you."],
+        riposte: ["Give and Take", "Once a round, when somebody beside you hits you, you hit them back."],
+        notoday: ["Not Today", "Once a fight, when a friend within 4 tiles goes down, they get straight back up, with twice your level in hit points."],
+        shoulder: ["Shoulder to Shoulder", "+1 to hit for each friend beside you, up to 2."],
+        mendself: ["Walk It Off", "If nobody’s hurt you since your last turn, you get back hit points equal to twice your level."],
+        cell: ["Spare Cell", "You get 2 Charge back whenever you roll a critical, or put somebody down."],
+        shields: ["Shields Up", "Your whole crew starts every fight with extra shields equal to half your level."],
+        vanish: ["Out of Sight", "You start every fight hidden."],
+        hands: ["Field Hands", "Your medkits, and anything else you heal with, put back shields equal to your level as well."]
       };
       KNACK2 = {
         fingers: ["Light Fingers", "+3 to Sleight of Hand. Locks forgive you more.", { skill: { sleight: 3 } }],
@@ -4598,26 +5260,38 @@ p1|We’ve got a ship. We’ll take them ourselves.
         books: ["Read Everything", "+3 to Lore, Science and Medicine.", { skill: { lore: 3, science: 3, medicine: 3 } }],
         haggle: ["Haggler", "Everything’s a quarter cheaper, and every fight you win pays a quarter more.", {}],
         scrounge: ["Scrounger", "One fight in three that you win, you find something: a medkit, or a charge to throw.", {}],
-        cook: ["Good Cook", "A breather gives everybody back three quarters of what they’ve lost, instead of half.", {}]
+        cook: ["Good Cook", "A breather gives everybody back three quarters of what they’ve lost, instead of half.", {}],
+        silver: ["Silver Tongue", "+2 to Persuasion, Deception, Insight and Intimidation.", { skill: { persuasion: 2, deception: 2, insight: 2, intimidation: 2 } }],
+        study: ["Quick Study", "+2 to Engineering, Systems, Science, Medicine and Lore.", { skill: { engineering: 2, systems: 2, science: 2, medicine: 2, lore: 2 } }],
+        arm: ["Good Arm", "Your grenades throw two more dice, and are harder to dodge.", { arm: 1 }]
       };
       FRIEND_KNACK = { vanguard: ["back", "ear", "fingers"], infiltrator: ["fingers", "soft", "ear"], fieldtech: ["tinker", "books", "back"], adept: ["ear", "books", "gab"], pathfinder: ["ear", "soft", "back"], keeper: ["books", "ear", "back"], marshal: ["gab", "ear", "books"], riftblade: ["back", "ear", "soft"] };
+      START = { scout: { init: 5, speed: 1 }, overclocker: { charge: 3, pow: 1 }, kinetic: { pulse: 3 }, stalker: { speed: 2, hit: 1 }, reckoner: { smite: 1 }, banner: { rally: 1, sp: 4 }, wayfarer: { charge: 3, speed: 1 } };
       GROW = {
-        gunner: [["Wider", "You suppress five tiles across instead of three.", { sup: 1 }], ["Bigger Belt", "+3 damage with every gun you carry.", { gdmg: 3 }], ["Weather", "+2 to hit, and critical hits one number sooner.", { hit: 2, crit: 1 }]],
-        shock: [["Shoulder First", "+2 movement, and +1 armor.", { speed: 2, ac: 1 }], ["Low Blow", "Your first hit each turn can knock them flat.", { move: "trip" }], ["Landslide", "+5 damage, and once a rest you stay up at 1 hit point.", { dmg: 5, unbreakable: 1 }]],
-        ghost: [["Nobody There", "You start every fight hidden.", { move: "vanish" }], ["Between Heartbeats", "+2 to hit, and +2 to Stealth.", { hit: 2, skill: { stealth: 2 } }], ["Rumor", "Critical hits one number sooner, and +2 movement.", { crit: 1, speed: 2 }]],
-        saboteur: [["Bigger Bang", "Your mines do 6d6.", { mine: 6 }], ["Fingers in Everything", "+2 to hit, and +3 to Systems and Engineering.", { hit: 2, skill: { systems: 3, engineering: 3 } }], ["Chain Reaction", "Your mines do 9d6, and you have +3 damage.", { mine: 9, dmg: 3 }]],
-        medic: [["Field Hands", "Whatever you heal with puts back shields, too.", { move: "hands" }], ["House Calls", "+2 movement, and two more medkits.", { speed: 2, kits: 2 }], ["Not Today", "Once a fight, a friend who goes down near you gets straight back up.", { move: "notoday" }]],
-        droneop: [["Two Pairs of Eyes", "Your drone hits half as hard again.", { drone: 0.5 }], ["Arc Jump", "Shock, thermal and force shots jump to one more enemy.", { move: "chain" }], ["Swarm", "Your drone hits twice as hard, and you have 6 more Charge.", { drone: 0.5, charge: 6 }]],
-        warden: [["Wider Arms", "You can Ward a friend 4 tiles away.", { ward: 4 }], ["Thick Air", "+2 armor.", { ac: 2 }], ["Not Today", "Once a fight, a friend who goes down near you gets straight back up.", { move: "notoday" }]],
-        reader: [["One Step Ahead", "+1 armor, and +2 to hit.", { ac: 1, hit: 2 }], ["Deep Water", "6 more Charge.", { charge: 6 }], ["Said Aloud", "Critical hits two numbers sooner.", { crit: 2 }]],
-        longshot: [["Breathe Out", "If you haven’t moved, +2 to hit, and more damage.", { move: "breath" }], ["Patience", "+3 damage.", { dmg: 3 }], ["Once", "Critical hits two numbers sooner.", { crit: 2 }]],
-        spotter: [["Heads Down", "Your first shot to hit each turn pins them.", { move: "nail" }], ["Everybody See That?", "Your mark does another 2d6.", { mark: 2 }], ["All Together", "Your mark does another 2d6, and you have +2 to hit.", { mark: 2, hit: 2 }]],
-        hearth: [["Banked", "A third more healing in your touch.", { pool: 0.34 }], ["Room at the Fire", "+1 armor, and 10 more shields.", { ac: 1, sp: 10 }], ["Never Out", "Half as much healing again.", { pool: 0.5 }]],
-        bastion: [["Planted", "+1 armor, and 6 more shields.", { ac: 1, sp: 6 }], ["The Long Wall", "Your shelter reaches 4 tiles.", { aura: 1 }], ["Nobody Gets Through", "+2 armor, and once a rest you stay up at 1 hit point.", { ac: 2, unbreakable: 1 }]],
-        tactician: [["On My Word", "The attacks you order do another d6.", { command: 1 }], ["Shields Up", "Your crew starts every fight with extra shields.", { move: "shields" }], ["As One", "The attacks you order do another 2d6.", { command: 2 }]],
-        duelist: [["Give and Take", "When somebody beside you hits you, you hit them back.", { move: "riposte" }], ["Feather", "+2 armor.", { ac: 2 }], ["The Last Lesson", "Critical hits two numbers sooner, and +3 damage.", { crit: 2, dmg: 3 }]],
-        edge: [["Running Start", "Move 4 tiles, and your first hit does more.", { move: "running" }], ["Cut Twice", "+1d8 rift damage.", { rift: 1 }], ["No Distance", "+2d8 rift damage, and +2 movement.", { rift: 2, speed: 2 }]],
-        mirror: [["Give and Take", "When somebody beside you hits you, you hit them back.", { move: "riposte" }], ["Silvered", "+1 armor, and 4 more Charge.", { ac: 1, charge: 4 }], ["Both of You", "+2 armor, and critical hits one number sooner.", { ac: 2, crit: 1 }]]
+        gunner: [["Wider", "You suppress five tiles across instead of three.", { sup: 1 }], ["Bigger Belt", "+3 damage with every gun you carry.", { gdmg: 3 }], ["Dug In", "+1 armor, and 6 more shields.", { ac: 1, sp: 6 }], ["Weather", "+2 to hit, and critical hits one number sooner.", { hit: 2, crit: 1 }]],
+        shock: [["Shoulder First", "+2 movement, and +1 armor.", { speed: 2, ac: 1 }], ["Through Them", "+3 damage, and critical hits one number sooner.", { dmg: 3, crit: 1 }], ["Momentum", "+2 movement, and +2 to hit.", { speed: 2, hit: 2 }], ["Landslide", "+5 damage, and once a rest you stay up at 1 hit point.", { dmg: 5, unbreakable: 1 }]],
+        bulwark: [["Plate", "8 more shields.", { sp: 8 }], ["Set", "+1 armor, and +2 to hit.", { ac: 1, hit: 2 }], ["Rooted", "Once a rest, you stay up at 1 hit point.", { unbreakable: 1 }], ["The Last Wall", "+2 armor, and +4 damage.", { ac: 2, dmg: 4 }]],
+        ghost: [["Nobody There", "+3 to Stealth, and +1 movement.", { skill: { stealth: 3 }, speed: 1 }], ["Between Heartbeats", "+2 to hit, and +2 to Stealth.", { hit: 2, skill: { stealth: 2 } }], ["Cold Trail", "Another d6 of precision damage.", { prec: 1 }], ["Rumor", "Critical hits one number sooner, and +2 movement.", { crit: 1, speed: 2 }]],
+        saboteur: [["Bigger Bang", "Your mines do 6d6.", { mine: 6 }], ["Fingers in Everything", "+2 to hit, and +3 to Systems and Engineering.", { hit: 2, skill: { systems: 3, engineering: 3 } }], ["Short Fuse", "+2 movement, and critical hits one number sooner.", { speed: 2, crit: 1 }], ["Chain Reaction", "Your mines do 9d6, and you have +3 damage.", { mine: 9, dmg: 3 }]],
+        scout: [["Eyes On", "+2 to hit.", { hit: 2 }], ["Soft Ground", "+2 movement, and +2 to Stealth.", { speed: 2, skill: { stealth: 2 } }], ["First Blood", "Another d6 of precision damage.", { prec: 1 }], ["Already Gone", "Critical hits one number sooner, and +3 damage.", { crit: 1, dmg: 3 }]],
+        medic: [["Steady Hands", "Two more medkits, and +3 to Medicine.", { kits: 2, skill: { medicine: 3 } }], ["House Calls", "+2 movement, and 8 more shields.", { speed: 2, sp: 8 }], ["Triage", "4 more Charge, and +1 armor.", { charge: 4, ac: 1 }], ["Last Resort", "Once a rest, you stay up at 1 hit point. And 4 more Charge.", { unbreakable: 1, charge: 4 }]],
+        droneop: [["Two Pairs of Eyes", "Your drone hits half as hard again.", { drone: 0.5 }], ["Hardened Link", "+1 armor, and 4 more Charge.", { ac: 1, charge: 4 }], ["Second Rotor", "Your drone hits harder again by half.", { drone: 0.5 }], ["Swarm", "Your drone hits harder still, and you have 6 more Charge.", { drone: 0.5, charge: 6 }]],
+        overclocker: [["Bigger Cell", "4 more Charge.", { charge: 4 }], ["Clean Signal", "Your powers are harder still to resist.", { pow: 1 }], ["Heat Sink", "6 more shields, and 2 more Charge.", { sp: 6, charge: 2 }], ["Redline", "Your powers are much harder to resist, and 4 more Charge.", { pow: 2, charge: 4 }]],
+        warden: [["Wider Arms", "You can Ward a friend 4 tiles away.", { ward: 4 }], ["Thick Air", "+2 armor.", { ac: 2 }], ["Long Arms", "You can Ward a friend 6 tiles away, and +1 armor.", { ward: 6, ac: 1 }], ["Held Breath", "6 more Charge, and 6 more shields.", { charge: 6, sp: 6 }]],
+        reader: [["One Step Ahead", "+1 armor, and +2 to hit.", { ac: 1, hit: 2 }], ["Deep Water", "6 more Charge.", { charge: 6 }], ["Second Sight", "+2 to hit, and +2 to Insight and Perception.", { hit: 2, skill: { insight: 2, perception: 2 } }], ["Said Aloud", "Critical hits two numbers sooner.", { crit: 2 }]],
+        kinetic: [["Heavier", "Your Pulse does another +2 damage.", { pulse: 2 }], ["Deep Breath", "4 more Charge.", { charge: 4 }], ["Shear", "Critical hits one number sooner, and your Pulse does another +2 damage.", { crit: 1, pulse: 2 }], ["Avalanche", "Your Pulse does another +4 damage.", { pulse: 4 }]],
+        longshot: [["Settle", "+3 damage with every gun you carry.", { gdmg: 3 }], ["Patience", "+3 damage.", { dmg: 3 }], ["Windage", "+2 to hit, and +1 armor.", { hit: 2, ac: 1 }], ["Once", "Critical hits two numbers sooner.", { crit: 2 }]],
+        spotter: [["Call It Out", "+2 to hit.", { hit: 2 }], ["Everybody See That?", "Your mark does another 2d6.", { mark: 2 }], ["Good Ground", "+2 movement, and 6 more shields.", { speed: 2, sp: 6 }], ["All Together", "Your mark does another 2d6, and you have +2 to hit.", { mark: 2, hit: 2 }]],
+        stalker: [["Scent", "Your mark does another d6.", { mark: 1 }], ["Long Legs", "+1 movement, and +2 damage.", { speed: 1, dmg: 2 }], ["Patient", "Critical hits one number sooner.", { crit: 1 }], ["The Kill", "Your mark does another 2d6, and you have +2 to hit.", { mark: 2, hit: 2 }]],
+        hearth: [["Banked", "A third more healing in your touch.", { pool: 0.34 }], ["Room at the Fire", "+1 armor, and 10 more shields.", { ac: 1, sp: 10 }], ["Warm Hands", "Two more medkits, and +2 movement.", { kits: 2, speed: 2 }], ["Never Out", "Half as much healing again.", { pool: 0.5 }]],
+        bastion: [["Planted", "+1 armor, and 6 more shields.", { ac: 1, sp: 6 }], ["Wider Eaves", "Your shelter reaches 4 tiles.", { aura: 1 }], ["Footing", "8 more shields, and +2 damage.", { sp: 8, dmg: 2 }], ["Nobody Gets Through", "+2 armor, and once a rest you stay up at 1 hit point.", { ac: 2, unbreakable: 1 }]],
+        reckoner: [["Weight", "+2 damage.", { dmg: 2 }], ["Again", "Your heavy blow does another d8.", { smite: 1 }], ["Stride", "Critical hits one number sooner, and +1 movement.", { crit: 1, speed: 1 }], ["Judgment", "Your heavy blow does another 2d8, and you have +3 damage.", { smite: 2, dmg: 3 }]],
+        tactician: [["On My Word", "The attacks you order do another d6.", { command: 1 }], ["In Step", "+1 armor, and 6 more shields.", { ac: 1, sp: 6 }], ["Clear Voice", "Rally once more between breathers.", { rally: 1 }], ["As One", "The attacks you order do another 2d6.", { command: 2 }]],
+        duelist: [["Measure", "+2 to hit, and +1 armor.", { hit: 2, ac: 1 }], ["Feather", "+2 armor.", { ac: 2 }], ["Footwork", "+2 movement, and +3 damage.", { speed: 2, dmg: 3 }], ["The Last Lesson", "Critical hits two numbers sooner, and +3 damage.", { crit: 2, dmg: 3 }]],
+        banner: [["Louder", "The attacks you order do another d6.", { command: 1 }], ["Once More", "Rally once more between breathers.", { rally: 1 }], ["Colors", "+1 armor, and 6 more shields.", { ac: 1, sp: 6 }], ["Hold the Line", "The attacks you order do another d6, and you have +2 to hit.", { command: 1, hit: 2 }]],
+        edge: [["Arrive", "+3 damage.", { dmg: 3 }], ["Cut Twice", "+1d8 rift damage.", { rift: 1 }], ["Thin Air", "+1 armor, and 3 more Charge.", { ac: 1, charge: 3 }], ["No Distance", "+2d8 rift damage, and +2 movement.", { rift: 2, speed: 2 }]],
+        mirror: [["Polish", "3 more Charge, and 6 more shields.", { charge: 3, sp: 6 }], ["Silvered", "+1 armor, and 4 more Charge.", { ac: 1, charge: 4 }], ["Glint", "+2 to hit, and +3 damage.", { hit: 2, dmg: 3 }], ["Both of You", "+2 armor, and critical hits one number sooner.", { ac: 2, crit: 1 }]],
+        wayfarer: [["Farther", "+1d8 rift damage.", { rift: 1 }], ["Deeper", "3 more Charge.", { charge: 3 }], ["Lighter", "+1 armor, and critical hits one number sooner.", { ac: 1, crit: 1 }], ["No Road", "+1d8 rift damage, and 3 more Charge.", { rift: 1, charge: 3 }]]
       };
       LAST = {
         again: ["Once More", "Once between breathers, take a whole extra action.", { overdrive: 1 }],
@@ -4625,10 +5299,22 @@ p1|We’ve got a ship. We’ll take them ourselves.
         still: ["Still Here", "Twice between rests, you stay up at 1 hit point. And +1 armor.", { unbreakable: 1, unbreakable2: 1, ac: 1 }]
       };
       LAST_FOR = { vanguard: "still", infiltrator: "again", fieldtech: "again", adept: "again", pathfinder: "sure", keeper: "still", marshal: "again", riftblade: "again" };
-      MOVE_AT = [5, 8, 11, 14, 17];
       KNACK_AT = [2, 10, 16];
-      GROW_AT = [7, 13, 19];
+      GROW_AT = [7, 11, 15, 19];
       count2 = (L2, l) => L2.filter((x) => x <= l).length;
+      taught = () => [];
+      ALL = Object.keys(SKILLS);
+      ranksDue = (p, level2) => skillPoints(level2, (l) => scoresAt(p, l - 1).int);
+      ranks = (p, level2, own3) => own3 ? fairRanks(p.ranks, ranksDue(p, level2), ALL) : fillRanks(p.ranks, ranksDue(p, level2), ALL, trained(p));
+      powerLine = (k) => {
+        const p = POWERS[k];
+        return `${p.cost ? p.cost + " Charge" : "Free"}, ${p.cast === "bonus" ? "bonus action" : "action"}. ${p.long || p.tell || ""}`;
+      };
+      powerAsk = (p, l) => {
+        const n = Math.min(count(l), learnable(p.cls, l, POWERS).length);
+        return { what: "powers", many: n, ask: `Choose the ${n} powers you carry`, have: carried(p, l, POWERS), from: learnable(p.cls, l, POWERS).map((id) => [id, POWERS[id].name, powerLine(id)]) };
+      };
+      gift = (p, l) => GROW_AT.includes(l) && p.path ? GROW[p.path][count2(GROW_AT, l) - 1] : null;
       has2 = (party, n) => party.some((u) => u.t?.["k-" + n]);
     }
   });
@@ -4776,8 +5462,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
           this.bite = 1 + gun * 0.05;
           this.spMax = this.shield = 30 + eng * 2.5;
           this.back = 5 + eng * 0.55;
-          const L2 = this.things = [], open4 = 80;
-          for (let s = open4; s < C2.length - 60; s += C2.every * 0.78 * (0.7 + r() * 0.6)) {
+          const L2 = this.things = [], open5 = 80;
+          for (let s = open5; s < C2.length - 60; s += C2.every * 0.78 * (0.7 + r() * 0.6)) {
             let q13 = r();
             for (const k in C2.mix) {
               if ((q13 -= C2.mix[k]) > 0) continue;
@@ -4789,7 +5475,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           const n = C2.sacks || 12, clear2 = (s, x, y) => !L2.some((o) => Math.abs(o.s - s) < 9 && Math.hypot(o.x - x, o.y - y) < o.r + 2.2);
           for (let i = 0; i < n; i++) {
             for (let k = 0; k < 20; k++) {
-              const s = open4 + 40 + (C2.length - 200) * (i + r() * 0.8) / n, x = (r() * 2 - 1) * (W - 1.5), y = (r() * 2 - 1) * (H - 1.2);
+              const s = open5 + 40 + (C2.length - 200) * (i + r() * 0.8) / n, x = (r() * 2 - 1) * (W - 1.5), y = (r() * 2 - 1) * (H - 1.2);
               if (k < 19 && !clear2(s, x, y)) continue;
               for (const z of L2) if (Math.abs(z.s - s) < 9 && z.hp && Math.hypot(z.x - x, z.y - y) < z.r + 2.2) z.off = true;
               L2.push({ k: C2.sacks ? "sack" : "crate", s, x, y, r: 1.5 });
@@ -4852,10 +5538,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
           this.safe = Math.max(0, this.safe - dt);
           this.cool -= dt;
           if (this.cool < 0 && this.shield < this.spMax) this.shield = Math.min(this.spMax, this.shield + this.back * dt);
-          const go4 = boost && this.boost > 0.03;
-          this.boost = clamp(this.boost + (go4 ? -0.34 : 0.1) * dt, 0, 1);
-          this.fast = go4;
-          const v = C2.speed * (go4 ? 1.55 : 1);
+          const go5 = boost && this.boost > 0.03;
+          this.boost = clamp(this.boost + (go5 ? -0.34 : 0.1) * dt, 0, 1);
+          this.fast = go5;
+          const v = C2.speed * (go5 ? 1.55 : 1);
           this.v = (this.v ?? C2.speed) + (v - (this.v ?? C2.speed)) * Math.min(1, dt * 3);
           const s0 = this.s;
           this.s += this.v * dt;
@@ -7882,8 +8568,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
   });
 
   // rules/berth.js
-  async function climb($, go4) {
-    const [x, y] = go4 === "up" ? TOP : FOOT;
+  async function climb($, go5) {
+    const [x, y] = go5 === "up" ? TOP : FOOT;
     await $.ui.fx?.("climb", 1);
     $.S.x = x;
     $.S.y = y;
@@ -8437,8 +9123,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   async function table_($) {
     const l = WHO.filter((w2) => aboard($, w2));
-    const news = (w2) => (fresh2($, w2) && past($, w2) ? 1 : 0) + (VIEW[w2].some((q13) => !f3($, q13.f) && q13.when($)) ? 1 : 0);
-    const a = await $.ask("There’s a pot of something on, and there’s a bench. Who’s about?", [...l.map((w2) => ({ id: w2, text: NAME2[w2] + (news(w2) ? `, who’s got something on ${["tomas", "caldis", "ledger", "cass"].includes(w2) ? "his" : "her"} mind` : "") })), { id: "no", text: "Nobody, just now." }]);
+    const news2 = (w2) => (fresh2($, w2) && past($, w2) ? 1 : 0) + (VIEW[w2].some((q13) => !f3($, q13.f) && q13.when($)) ? 1 : 0);
+    const a = await $.ask("There’s a pot of something on, and there’s a bench. Who’s about?", [...l.map((w2) => ({ id: w2, text: NAME2[w2] + (news2(w2) ? `, who’s got something on ${["tomas", "caldis", "ledger", "cass"].includes(w2) ? "his" : "her"} mind` : "") })), { id: "no", text: "Nobody, just now." }]);
     if (a.id !== "no") await sit($, a.id);
   }
   async function eat($) {
@@ -9303,7 +9989,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (leader(u)) {
       o.push(cash(S, r, 15, 40));
       if (r() < 0.6) o.push(mod2(S, r));
-      o.push(r() < 0.25 ? gear(S, r) : plain2(S, r, u.kind));
+      o.push(r() < 0.25 ? gear2(S, r) : plain2(S, r, u.kind));
     } else {
       if (r() < 0.17) o.push(plain2(S, r, u.kind));
       if (r() < 0.05) o.push(mod2(S, r));
@@ -9366,7 +10052,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     for (const o of [...l].sort((a, b) => rank2(a) - rank2(b) || h2(a) - h2(b))) if (out.length < 5 && !out.some((q13) => Math.hypot(q13.x - o.x, q13.y - o.y) < 4)) out.push({ id: `cup-${place}-${o.x}-${o.y}`, x: o.x, y: o.y, name: KIND[o.n], n: o.n });
     return memo2[place] = out;
   }
-  function fill(S, r) {
+  function fill2(S, r) {
     const o = [];
     if (r() < 0.6) o.push(cash(S, r, 6, 20));
     if (r() < 0.5) o.push(curio(r));
@@ -9375,7 +10061,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (r() < 0.38) o.push(stim(S, r));
     if (r() < 0.09) o.push(mod2(S, r));
     if (r() < 0.16) o.push(plain2(S, r, ["raider", "trooper", "thug", "mender"][Math.floor(r() * 4)]));
-    if (r() < 0.035) o.push(gear(S, r));
+    if (r() < 0.035) o.push(gear2(S, r));
     if (!o.length) o.push(curio(r));
     return o;
   }
@@ -9394,7 +10080,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       p(id, D5[0], D5[1], D5[2] + (o && !o.length ? " (empty)" : ""), async ($2) => {
         const C2 = S.cups ||= {};
         if (!C2[id]) await tell($2, D5[4]);
-        const box3 = { items: C2[id] ??= [...fill(S, $2.r), stim(S, $2.r)] };
+        const box3 = { items: C2[id] ??= [...fill2(S, $2.r), stim(S, $2.r)] };
         await search($2, D5[2], box3);
         C2[id] = box3.items;
       });
@@ -9404,13 +10090,13 @@ p1|We’ve got a ship. We’ll take them ourselves.
       const o = S.cups?.[c.id];
       p(c.id, c.x, c.y, c.name + (o && !o.length ? " (empty)" : ""), async ($2) => {
         const C2 = S.cups ||= {};
-        const box3 = { items: C2[c.id] ??= fill(S, $2.r) };
+        const box3 = { items: C2[c.id] ??= fill2(S, $2.r) };
         await search($2, c.name, box3);
         C2[c.id] = box3.items;
       });
     }
   }
-  var pick, tier, CURIO, PART, BITS, curio, mod2, q, plain2, gear, cash, charge, stim, kit, machine, leader, poss, RAID, KIND, memo2;
+  var pick, tier, CURIO, PART, BITS, curio, mod2, q, plain2, gear2, cash, charge, stim, kit, machine, leader, poss, RAID, KIND, memo2;
   var init_loot = __esm({
     "rules/loot.js"() {
       init_data();
@@ -9528,7 +10214,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       };
       q = (S, r) => Math.min(3, Math.max(1, tier(S.level) + (r() < 0.25 ? 1 : 0) + (tier(S.level) < 1 ? 1 : 0))) || 1;
       plain2 = (S, r, kind) => r() < 0.62 ? { k: "g", id: ((id) => r() < 0.45 ? seenTo(id, r) : id)(armsOf(kind, q(S, r), r)) } : { k: "g", id: wearOf(tier(S.level), r) };
-      gear = (S, r) => {
+      gear2 = (S, r) => {
         const cap = [190, 470, 700, 9999][tier(S.level)], l = Object.keys(PRICE).filter((i) => (WEAPONS[i] || ARMOR[i]) && !(WEAPONS[i] || ARMOR[i]).common && PRICE[i] <= cap && PRICE[i] >= cap * 0.3 && !(S.armory || []).includes(i));
         return l.length ? { k: "g", id: pick(r, l) } : mod2(S, r);
       };
@@ -9548,8 +10234,228 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   });
 
+  // rules/stakes.js
+  async function settle3($) {
+    if (!$.has("act2")) return;
+    const J2 = $.S.joined ||= {};
+    for (const c of ["juno", "tomas", "neve"]) if (aboard2($, c) && J2[c] === void 0) J2[c] = 0;
+    for (const c in TERMS) {
+      if (!aboard2($, c) || termsOf($, c)) continue;
+      const t = TERMS[c]($), n = likes($, c), k = t === "good" || n >= 6 ? "good" : t === "poor" && n < 3 ? "poor" : "fair";
+      $.set(`terms-${c}-${k}`);
+      J2[c] = doneOf($.S);
+      if (k === "good") {
+        $.like(c, 3);
+        await tell($, WELCOME[c].good);
+        $.ui.note?.(`${NAME3[c]} has come aboard gladly`);
+      } else if (k === "poor") {
+        $.like(c, -2);
+        await tell($, WELCOME[c].poor);
+        chill($, c, 6);
+      }
+    }
+    for (const c in NAME3) if (aboard2($, c) && likes($, c) <= -4) strike($, c);
+  }
+  function strike($, c) {
+    if (!$.has("bag-" + c) && canGo($, c)) {
+      $.set("bag-" + c);
+      $.ui.note?.(`${NAME3[c]} has packed a bag. It’s by the ramp`);
+    }
+  }
+  function spots7($, p) {
+    for (const c of packing($)) p("bag-" + c, AT[c][0], AT[c][1], `${NAME3[c]}, with a bag`, bag(c));
+  }
+  async function go($, c) {
+    const S = $.S;
+    if ((S.walked || 0) >= 2) {
+      $.set("stay-" + c);
+      return tell($, `${NAME3[c]} looks at the ramp, and then at how few of you are left. The bag goes back where it came from. Nobody says anything about it.`);
+    }
+    await tell($, BAG[c].gone);
+    S.crew = S.crew.filter((x) => x !== c);
+    S.bench = (S.bench || []).filter((x) => x !== c);
+    (S.gone ||= []).push(c);
+    S.walked = (S.walked || 0) + 1;
+    $.set("gone-" + c);
+    $.muster(false);
+    $.ui.note?.(`${NAME3[c]} has left the ship`);
+  }
+  async function parting($) {
+    for (const c of packing($)) await go($, c);
+  }
+  async function back($) {
+    const S = $.S;
+    if (!S.gone?.length) return;
+    for (const w2 of [...S.gone]) {
+      S.gone = S.gone.filter((x) => x !== w2);
+      (S.bench ||= []).push(w2);
+      $.set("back-" + w2);
+      await tell($, `${NAME3[w2]} is on the dock, ${w2 === "ledger" ? "with no hat" : "with the bag"}.`, BAG[w2].back);
+      chill($, w2, 6);
+    }
+    $.muster(false);
+  }
+  function wire2(S32) {
+    const c = find(S32, "a3-land");
+    if (!c) throw new Error("No chapter a3-land");
+    if (c.wired) return;
+    c.wired = true;
+    const run2 = c.run;
+    c.run = async ($) => {
+      if (await run2?.($) === false) return false;
+      await back($);
+    };
+  }
+  var NAME3, AT, aboard2, likes, TERMS, WELCOME, termsOf, canGo, packing, BAG, bag, find;
+  var init_stakes = __esm({
+    "rules/stakes.js"() {
+      init_kit();
+      init_character();
+      init_leave();
+      NAME3 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
+      AT = { juno: [11, 3], tomas: [4, 6], neve: [7, 12], caldis: [13, 12], ledger: [3, 3], cass: [16, 14], moru: [20, 13] };
+      aboard2 = ($, c) => $.S.crew.includes(c) || ($.S.bench || []).includes(c);
+      likes = ($, c) => $.S.likes?.[c] || 0;
+      TERMS = {
+        caldis: ($) => $.has("pp-tell") ? "good" : $.has("pp-cover") ? "poor" : "fair",
+        ledger: ($) => $.has("om-off") ? "good" : $.has("om-hale") ? "poor" : "fair",
+        cass: ($) => $.has("tn-earth") ? "good" : $.has("tn-league") ? "poor" : "fair",
+        moru: ($) => $.has("ha-law") && $.has("me-land") ? "good" : $.has("ha-sums") ? "poor" : "fair"
+      };
+      WELCOME = {
+        caldis: {
+          good: `caldis!: You told them. Four thousand people, and you told them. I've waited a long time to be on a side that I didn't have to apologize for.`,
+          poor: `caldis!: You covered it up very well, Captain. I've seen it done worse by professionals. I'll come. I'd like it understood that I'm coming for the ship.`
+        },
+        ledger: {
+          good: `ledger!: Nobody owns the rain. I have written that down. I find that I should like to see what else you do.`,
+          poor: `ledger!: You gave the key to one man. I have known a number of keys. I will come with you, and I will keep a second set of books.`
+        },
+        cass: {
+          good: `cass!: "As equals," sir. You said it to them, and they wrote it down. I'd follow that anywhere. Permission to say so.`,
+          poor: `cass!: You put my town in with Landfall, sir. I'll serve. I want it noted that I asked for a transfer, and that there wasn't anywhere to transfer to.`
+        },
+        moru: {
+          good: `moru!: You are keeping the law, and you are landing them. I am coming with you. I am not needing to be asked twice.`,
+          poor: `moru!: You are being right about the sums. I am coming, because the door is open now and somebody is having to go through it. I am not yet liking you.`
+        }
+      };
+      termsOf = ($, c) => ["good", "fair", "poor"].find((k) => $.has(`terms-${c}-${k}`)) || null;
+      canGo = ($, c) => $.has("act2") && !$.has("ac") && !$.has("br") && aboard2($, c) && ($.S.walked || 0) < 2 && !$.has("stay-" + c) && doneOf($.S) > (($.S.joined || {})[c] ?? 99) && (likes($, c) <= -3 || $.has("rift-stood-" + c));
+      packing = ($) => Object.keys(BAG).filter((c) => $.has("bag-" + c) && !$.has("stay-" + c) && !$.has("gone-" + c) && aboard2($, c));
+      BAG = {
+        juno: {
+          open: `There's a kit bag by the ramp. It's been packed the way you pack when you've done it a lot.
+      juno!: I said I'd come as far as I could stand. This is it. This is as far.
+      juno!: Say something true, and I'll put it back under the bunk. I'm not asking for nice.`,
+          ask: "She’s got her coat on. She hasn’t done it up.",
+          own: ["“I’ve been wrong, and you told me, and I didn’t listen. I’m listening.”", `juno!: …Right.
+      She kicks the bag under the bench with the side of her boot.
+      juno!: You're on the washing-up. For a month.`],
+          talk: ["“We’re nearly there, Juno. Don’t get off before the end.”", `juno!: That's not an answer. It's a good reason, though. I'll take a good reason. For now.`, `juno!: That's what he used to say. "Nearly there."`],
+          gone: `Juno goes down the ramp with the bag on her shoulder. She counts you all past, out of habit. She gets to the end, and she's one short, and it's her.`,
+          back: `juno!: Don't. I'm not back for you. There's half a world in that queue, and I can lift things.
+      juno!: …I kept the fare. I'll want it stamped.`
+        },
+        tomas: {
+          open: `Tomas has the kettle in a box. It's the first thing he'd pack.
+      tomas!: I followed a bad order once, my dear, for two years. I promised myself that I'd notice sooner the next time.
+      tomas!: I've noticed. I'd like very much to be talked out of it.`,
+          ask: "He’s holding the box the way you’d hold somebody else’s baby.",
+          own: ["“You noticed right. I’ve been turning into the man you’re thinking of. Help me not to.”", `tomas!: Oh, my dear. That's all I wanted.
+      He unpacks the kettle. He has to look for somewhere to put the box.`],
+          talk: ["“The ship doesn’t run without you, Tomas. You know it doesn’t.”", `tomas!: That's true, and it's flattery, and I'm going to let it work. Put the kettle on.`, `tomas!: It'll run. I've written it all down. It's in the drawer with the fuses.`],
+          gone: `Tomas shakes hands with everybody, twice. He's labeled the fuses. The last one says: "This one was you. Mind it."`,
+          back: `tomas!: I heard that the lanes were closing, and I thought: well, I know a little about that.
+      tomas!: I'm not staying, my dear. I'm only here until it's mended.`
+        },
+        neve: {
+          open: `Neve isn't packing. She never unpacked. She's sitting on the bag.
+      neve!: I've left a lot of places. You get a feel for the day before. It's today.
+      neve!: You get one go. Don't be charming.`,
+          ask: "She’s looking at the airlock, not at you.",
+          own: ["“I’ve made you keep things you didn’t want to keep. I won’t ask again.”", `neve!: …That's the one.
+      She gets off the bag. She doesn't unpack it. She puts it where she can see it.`],
+          talk: ["“Where would you go? There isn’t anywhere that isn’t this.”", `neve!: That's a horrible thing to say to somebody. It's true, though. All right. One more world.`, `neve!: There's always somewhere. It's the only thing I'm good at.`],
+          gone: `You don't see Neve go. There's a space where the bag was, and somebody's put your cabin door straight.`,
+          back: `neve!: I was passing. I wasn't. I saw the queue, and I thought, I know how to open a gate.
+      neve!: We're not all right. We're just here.`
+        },
+        caldis: {
+          open: `Caldis has one glove on, and his sword across his knees. Neve has given it back to him. That ought to worry you.
+      caldis!: I have been on a great many sides, Captain. I can tell when one of them has stopped deserving to win. There's a smell.
+      caldis!: Tell me that I'm wrong. I should so like to be.`,
+          ask: "He hasn’t made a joke yet. You keep waiting for it.",
+          own: ["“You’re not wrong. I’d sooner be told by you than find out from the wreckage.”", `caldis!: Good heavens. Humility. I shall have to sit down.
+      He is sitting down. He takes the glove off, and puts it with the other one.`],
+          talk: ["“You wanted to win once, on a side that was worth it. It’s still this one.”", `caldis!: It may be. I'll stay until I can tell. That's a longer commitment than my engagement was.`, `caldis!: It was. That's the trouble with sides, Captain. They move, and you're left standing where one used to be.`],
+          gone: `Caldis bows to each of you, and lowest to whoever's cooking. He goes down the ramp whistling, which he only does when he minds.`,
+          back: `caldis!: I find that I couldn't stay away. It's most annoying.
+      caldis!: Don't read anything into it, Captain. I'm here for everybody else.`
+        },
+        ledger: {
+          open: `Ledger has put its pencils in the box, points down.
+      ledger!: I came with you until the count was finished. Then I found another reason. I have looked for a third, and I have not found it.
+      ledger!: If you have one, I should be glad to write it down.`,
+          ask: "It has taken its hat off. You’ve never seen it do that indoors.",
+          own: ["“Then stay to keep the count on me. Somebody ought to.”", `ledger!: That is a reason. It is not a comfortable one. I will take it.
+      It takes the pencils out again, one at a time, and sharpens the first.`],
+          talk: ["“There are more names to come, Ledger. You know there are.”", `ledger!: There are. I had hoped that you would not say so. I will stay for them.`, `ledger!: There are. I do not wish to be standing next to the reason for them.`],
+          gone: `Ledger leaves its hat on the hook. It says that a hat is for people who are going somewhere they will be seen.`,
+          back: `ledger!: I have been counting this queue. Somebody ought to.
+      ledger!: I will stand with you while I do it. That is all that it means.`
+        },
+        cass: {
+          open: `Cass is at attention by the ramp, with his kit at his feet and the clarinet case on top.
+      cass!: Sir. I request to be relieved.
+      cass!: I swore to something. I don't think it's here anymore, sir. I'd be glad to be told where it's gone.`,
+          ask: "He’s looking at a point just over your shoulder.",
+          own: ["“It’s gone because I put it down. Help me pick it up, Patrolman.”", `cass!: Sir. …Yes, sir.
+      He doesn't move for a moment. Then he picks up the kit, and carries it back in, in step.`],
+          talk: ["“Request denied. I need you at your post.”", `cass!: Sir. That's an order I can follow, sir. I'd only like it logged that I asked.`, `cass!: With respect, sir, you aren't properly in my chain of command. I looked it up.`],
+          gone: `Cass salutes, and holds it until the ramp's shut. You can hear the clarinet for a while, from the dock. It's a march. He's playing it slowly.`,
+          back: `cass!: Reporting, sir. Not to you, sir. To this.
+      cass!: I'll take your orders while it lasts.`
+        },
+        moru: {
+          open: `Moru is standing in the airlock. She isn't going out of it, and she isn't coming in.
+      moru!: I am keeping doors open. You are closing them. I am not knowing which of us is on the wrong ship.
+      moru!: I am asking you to tell me.`,
+          ask: "She has one hand flat on the frame.",
+          own: ["“I’ve been closing them. Stand there and stop me.”", `moru!: Yes. I am doing that.
+      She comes in, and she leaves the inner door open behind her. Nobody shuts it for the rest of the day.`],
+          talk: ["“A ship has to close its doors, Moru, or there’s no air.”", `moru!: That is true. I am not liking it. I am staying, and I am watching the doors.`, `moru!: That is what they are all saying. It is why I am having a hinge and no door.`],
+          gone: `Moru goes out, and she doesn't close the airlock behind her. You have to do it yourself.`,
+          back: `moru!: The door here is being very big, and nobody is keeping it. I am keeping it.
+      moru!: You may be standing next to me.`
+        }
+      };
+      bag = (c) => async ($) => {
+        const B2 = BAG[c];
+        await $.ui.fx?.("private", c);
+        await tell($, B2.open);
+        const a = await $.ask(B2.ask, [{ id: "own", text: B2.own[0] }, { id: "talk", text: B2.talk[0], skill: "persuasion", dc: 15 }, { id: "let", text: "Say nothing." }]);
+        if (a.id === "own") {
+          await tell($, B2.own[1]);
+          $.like(c, 3);
+          $.set("stay-" + c);
+        } else if (a.id === "talk" && a.ok) {
+          await tell($, B2.talk[1]);
+          $.like(c, 1);
+          $.set("stay-" + c);
+        } else {
+          if (a.id === "talk") await tell($, B2.talk[2]);
+          await go($, c);
+        }
+        await $.ui.fx?.("private");
+        await $.ui.refresh?.();
+      };
+      find = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+    }
+  });
+
   // rules/company.js
-  function aboard2($, p, tell3, choose3) {
+  function aboard3($, p, tell3, choose3) {
     const S = $.S;
     if (!S.flags.has("act2")) return;
     const D5 = (k) => S.flags.has(k);
@@ -9631,7 +10537,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     });
     $.set("fr-wood");
   }
-  var T3, ALL, TABLE, table2, TUNES, heard, TWO;
+  var T3, ALL2, TABLE, table2, TUNES, heard, TWO;
   var init_company = __esm({
     "rules/company.js"() {
       init_kit();
@@ -9697,7 +10603,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const i = l.indexOf("|"), [a, b, ...f58] = l.slice(0, i).split(" ");
         return { who: [a, b], need: f58, lines: l.slice(i + 1).split(" / ") };
       });
-      ALL = [...CURIO, ...PART].map((c) => c[0]);
+      ALL2 = [...CURIO, ...PART].map((c) => c[0]);
       TABLE = [["act1-done", "A plate from the canteen on Inari. It isn’t one of the thirty-one. They sent a spare."], ["pp-done", "A little vase from the Perpetua. It’s got a small crown on the bottom. Somebody’s been keeping teaspoons in it."], ["om-done", "A bean, in a pot, from Terrace Nine. It’s doing better than any of you."], ["tn-done", "A lamp from Skerry. It’s for the window. You haven’t got a window, so it’s for the table."], ["br-done", "A candle from Brendan’s Rest, half gone. Brother Anselm said it was for if you were frightened, and then he said, “Or if you’re not.”"], ["ac-done", "A model of Secunda. It’s from the gift shop. The ring comes off."], ["wl-all", "A postman’s cap. It was in the bottom of the bag."], ["ring-10", "A piece of chalk. Nobody’s allowed to use it."]];
       table2 = (S) => TABLE.filter((t) => S.flags.has(t[0]));
       TUNES = [["werest", "And Then We Rest", "ship"], ["home2", "Etirwer", "ship"], ["fire", "A Small Fire Will Do", "ship"], ["inari", "Shadows And Dust", "town"], ["hands", "With These Hands", "kestrel"], ["candle", "Eyes In The Void", "candle"], ["perpetua", "Winter Waltz", "prom"], ["casino", "Origami", "casino"], ["converge", "Convergence", "crew"], ["ombra", "Incantation", "terrace"], ["ana1", "Anabasis I", "thirteen"], ["tern", "Permafrost", "skerry"], ["kata1", "Katabasis I", "seabed"], ["rest", "Memories Of Stone", "door"], ["unravel", "Unraveling", "wards"], ["secunda", "Legacy", "long"], ["aphelion", "Aphelion", "spine"], ["chicago", "Solecism", "loop"], ["phoenix", "Phoenix (for Strings)", "nave"], ["polka", "Pumpkin Polka", "union"]];
@@ -10210,13 +11116,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await $.say([[W2, "You’ve got hands. Can you use a pole?"], [W2, "There’s a cup. It’s a cup, it’s got a handle on it, it’s Harry’s. They used to race for it, every month, before. And then they stopped, and I think it’s about time they didn’t."], [W2, (W2 === "wick" ? "Mags cheats. " : "I cheat. I’ll say so now. ") + "Dacre’s only been in a boat for a week, he goes at it like a man chopping wood. And there’s Teo. He’s got the cat. She does the steering."]]);
       q3($, "punts", "Three courses on the Black Mere, and Harry’s cup for whoever wins them all.");
     }
-    const open4 = Object.keys(COURSES).filter((k, i, l) => i === 0 || R.won[l[i - 1]]), money = $.S.money || 0;
-    const a = await $.ask(R.won.dark ? "The cup’s on your chart table. They’d still like to beat you." : f6($, "wick-gone") ? "There’s a tin with a slot in the lid." : "Wick’s got a tin with a slot in the lid.", [...open4.map((k) => ({ id: k, text: `${COURSES[k].name}. ${COURSES[k].text} ${COURSES[k].stake} marks to enter, ${COURSES[k].purse} to the winner.${R.best[k] ? ` Your best: ${(+R.best[k]).toFixed(1)} seconds.` : ""}`, if: money >= COURSES[k].stake })), { id: "free", text: "Just for practice. No money." }, { id: "no", text: "Not today." }]);
+    const open5 = Object.keys(COURSES).filter((k, i, l) => i === 0 || R.won[l[i - 1]]), money = $.S.money || 0;
+    const a = await $.ask(R.won.dark ? "The cup’s on your chart table. They’d still like to beat you." : f6($, "wick-gone") ? "There’s a tin with a slot in the lid." : "Wick’s got a tin with a slot in the lid.", [...open5.map((k) => ({ id: k, text: `${COURSES[k].name}. ${COURSES[k].text} ${COURSES[k].stake} marks to enter, ${COURSES[k].purse} to the winner.${R.best[k] ? ` Your best: ${(+R.best[k]).toFixed(1)} seconds.` : ""}`, if: money >= COURSES[k].stake })), { id: "free", text: "Just for practice. No money." }, { id: "no", text: "Not today." }]);
     if (a.id === "no") return;
     let id = a.id, paid = true;
     if (id === "free") {
       paid = false;
-      id = open4.length > 1 ? (await $.ask("Which one?", open4.map((k) => ({ id: k, text: COURSES[k].name })))).id : open4[0];
+      id = open5.length > 1 ? (await $.ask("Which one?", open5.map((k) => ({ id: k, text: COURSES[k].name })))).id : open5[0];
     }
     const C2 = COURSES[id];
     if (paid) $.pay(-C2.stake);
@@ -10238,7 +11144,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       } else if (first2) q3($, "punts", id === "loop" ? "You’ve won the Loop. The Elbow’s next." : "You’ve won the Elbow. That only leaves the Long Dark.");
     } else await $.say([[{ 2: "mags2", 3: "dacre", 4: f6($, "wick-gone") ? "mags2" : "wick" }[r.place], { 2: $.next("p2", ["By a nose, that was. My nose.", "You take the bends too wide, you do. I’m not telling you why."]), 3: $.next("p3", ["I beat somebody! I never beat anybody!", "I just shut my eyes and think about the boot."]), 4: $.next("p4", ["You were ever so graceful. You were just ever so slow.", "You want to pick up more of the lamps. That’s what they’re for. They put the heart back in you."]) }[r.place]], ["", `${(+r.time).toFixed(1)} seconds.`]]);
   }
-  var f6, TITLES2, q3, FOLK3, NEXT2, spots9;
+  var f6, TITLES2, q3, FOLK3, NEXT2, spots10;
   var init_play = __esm({
     "rules/play.js"() {
       init_race();
@@ -10248,7 +11154,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       q3 = ($, id, text, done5) => $.quest(id, TITLES2[id], text, done5);
       FOLK3 = { bookie: ["Wick, holding the money", "wick"] };
       NEXT2 = { punts: ($) => ["lantern", "punts"], luck: ($) => ["casino", "slots"] };
-      spots9 = {
+      spots10 = {
         casino($, p) {
           p("slots", 21, 2, "Miss Fortune, a machine", machines);
         },
@@ -10558,7 +11464,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.loot("harness");
     $.charge("cryo", 2);
   }
-  var f7, FOLK4, TITLES3, q4, NEXT3, shop, spots10, STAKES, stake, WORLDS2;
+  var f7, FOLK4, TITLES3, q4, NEXT3, shop, spots11, STAKES, stake, WORLDS2;
   var init_perpetua2 = __esm({
     "rules/perpetua2.js"() {
       init_play();
@@ -10568,7 +11474,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       q4 = ($, id, text, done5) => $.quest(id, TITLES3[id], text, done5);
       NEXT3 = { widow: ($) => !f7($, "har-asked") ? ["suites", "harcourt"] : !f7($, "har-chief") ? ["crew", "percybook"] : ["suites", "harcourt"], letters: ($) => f7($, "sio-post") ? ["casino", "sione"] : ["prom", "purser"], stow: ($) => !f7($, "stow-luca") ? ["prom", "luca"] : !f7($, "stow-end") ? ["baggage", "yusuf"] : null, under: ($) => !f7($, "und-mina") ? ["crew", "mina"] : ["opera", "celeste"], table19: ($) => ["casino", "rafael"], below: ($) => !f7($, "bel-count") ? ["crew", "spoons"] : ["prom", "odile2"], percy: ($) => !f7($, "per-found") ? ["suites", "percy"] : ["crew", "percyfix"] };
       shop = ($, name, text, stock) => $.ui.shop?.(name, text, stock);
-      spots10 = {
+      spots11 = {
         prom($, p) {
           p("luca", 3, 12, "A small chapel", luca);
           p("tailor", 7, 12, "The bootmaker", ($2) => shop($2, "The bootmaker", "“Everything’s made to last forever, sir. It’s that sort of ship.”", ["medkit", "ration", "frag", "cryo", "spike", "coat", "harness", "quiet", "bulkhead", "dot", "glass", "keen", "long", "ion", "steady", "hone", "cell", "mesh"]));
@@ -10621,7 +11527,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     held: () => held,
     junoStop: () => junoStop,
     ledgerStay: () => ledgerStay,
-    spots: () => spots11,
+    spots: () => spots12,
     sword: () => sword
   });
   async function junoStop($) {
@@ -10754,7 +11660,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       ledger: I should like to be in the room again. I should like to say something else.
       tomas: There's a hook behind you. It'll take a hat.`);
   }
-  var f8, up3, worlds, held, spots11;
+  var f8, up3, worlds, held, spots12;
   var init_stay = __esm({
     "rules/stay.js"() {
       init_kit();
@@ -10763,7 +11669,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       up3 = ($, id) => $.S.crew.includes(id) || ($.S.bench || []).includes(id);
       worlds = ($) => ["pp-done", "om-done", "tn-done", "br-done"].filter((k) => $.has(k)).length;
       held = ($) => f8($, "cal-sword") && !f8($, "cal-back") && up3($, "neve");
-      spots11 = { ship($, p) {
+      spots12 = { ship($, p) {
         if (!f8($, "act2")) return;
         const n = worlds($);
         if (up3($, "juno") && n >= 1 && !f8($, "ju-form")) p("ju-form", 10, 8, "Juno, with a form", junoForm);
@@ -10790,7 +11696,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     limp: () => limp,
     main: () => main2,
     people: () => people4,
-    spots: () => spots12,
+    spots: () => spots13,
     summary: () => summary
   });
   async function fork($) {
@@ -10874,7 +11780,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", "They’ve pushed three tables together. Sione’s taking up one side by himself. Rafael’s got his gloves off" + (f9($, "pp-fork-hold") ? ", and two of his fingers tied to a teaspoon" : "") + ". Father Luca’s buttering bread. Mina’s drawn the whole of the Ninth Deck on the back of a tablecloth, from the collars."], ["mina", "That’s the hall. That’s where they stand, that’s starch. That’s her room. That’s his, he bites his cuffs."], ["luca", "Nobody need be hurt. They’re good lads, up there. I’ve buried two of their mothers. They’ve been told that there’s a madman coming up the stairs."], ["sione", "Three jobs. The lamps, the lads, and the hatch. And then you, Captain, up the middle, with a key."]]);
     let score2 = 0;
     const free2 = $.S.crew.slice();
-    for (const [id, ask2, res] of JOB) {
+    for (const [id, ask2, res] of JOB2) {
       const list = free2.filter((k) => res[k]);
       if (!list.length) {
         await $.say([["sione", "That’s mine, then."], ["", "He cracks his knuckles. It sounds like a shelf coming down."]]);
@@ -11017,7 +11923,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const x = (k) => f9($, k);
     if (below($)) return Object.keys(LISTEN).filter((k) => !x(k)).map((k) => [LISTEN[k][0], k]);
     if (drilling($)) return [["baggage", "drill"]];
-    if (jobs($)) return [["crew", "plan"]];
+    if (jobs2($)) return [["crew", "plan"]];
     return null;
   }
   function summary($) {
@@ -11028,7 +11934,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (f9($, "esc-clean")) o.push("Ilya left Suite Twelve under a potted fern, or something like it.");
     return o;
   }
-  var f9, has6, FOLK5, TITLES4, q5, LISTEN, below, drilling, jobs, people4, spots12, HEARD, listen, WHO2, JOB, NEXT4;
+  var f9, has6, FOLK5, TITLES4, q5, LISTEN, below, drilling, jobs2, people4, spots13, HEARD, listen, WHO2, JOB2, NEXT4;
   var init_perpetua4 = __esm({
     "rules/perpetua4.js"() {
       init_stay();
@@ -11040,7 +11946,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       LISTEN = { ls1: ["prom", "A wall that hums flat"], ls2: ["suites", "A wall that knocks"], ls3: ["opera", "A pipe behind the curtain"], ls4: ["crew", "A pipe with a sock on it"] };
       below = ($) => f9($, "pp-chief") && !f9($, "ls-done");
       drilling = ($) => f9($, "esc-done") && !f9($, "dl-done") && !f9($, "pp-truth") && !(f9($, "pp-fork-table") && !f9($, "kn-done"));
-      jobs = ($) => f9($, "kn-done") && !(drilling($) && f9($, "pp-fork-table")) && !f9($, "pp-truth") && !f9($, "job-done");
+      jobs2 = ($) => f9($, "kn-done") && !(drilling($) && f9($, "pp-fork-table")) && !f9($, "pp-truth") && !f9($, "job-done");
       people4 = {
         prom($) {
           return [...!f9($, "pp-told") && f9($, "dressed") && !f9($, "duel-done") ? [{ id: "duke1", x: 24, y: 5, turn: 1.4 }, { id: "duke2", x: 26, y: 5, turn: -1.4 }] : []];
@@ -11049,7 +11955,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return [...!f9($, "war-done") ? [{ id: "colonel", x: 20, y: 2, turn: 0 }] : [], ...f9($, "el-list") && !f9($, "el-done") ? [{ id: "nadia", x: 24, y: 9, turn: 3 }] : []];
         },
         crew($) {
-          return jobs($) ? [{ id: "sione", x: 6, y: 9, turn: 0.6 }, { id: "rafael", x: 4, y: 10, turn: 1.2 }, { id: "luca", x: 8, y: 10, turn: -1 }] : f9($, "esc-done") && !f9($, "pp-table") ? [{ id: "ilya", x: 18, y: 2, turn: 0 }] : [];
+          return jobs2($) ? [{ id: "sione", x: 6, y: 9, turn: 0.6 }, { id: "rafael", x: 4, y: 10, turn: 1.2 }, { id: "luca", x: 8, y: 10, turn: -1 }] : f9($, "esc-done") && !f9($, "pp-table") ? [{ id: "ilya", x: 18, y: 2, turn: 0 }] : [];
         },
         baggage: () => [],
         opera($) {
@@ -11060,7 +11966,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         },
         casino: () => []
       };
-      spots12 = {
+      spots13 = {
         prom($, p) {
           if (below($) && !f9($, "ls1")) p("ls1", 9, 2, LISTEN.ls1[1], listen("ls1"));
           if (!f9($, "pp-told") && f9($, "dressed") && !f9($, "duel-done")) p("duel", 25, 5, "Two dukes, not speaking", duel);
@@ -11079,7 +11985,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         },
         crew($, p) {
           if (below($) && !f9($, "ls4")) p("ls4", 12, 6, LISTEN.ls4[1], listen("ls4"));
-          if (jobs($)) p("plan", 6, 10, "A table full of friends", plan);
+          if (jobs2($)) p("plan", 6, 10, "A table full of friends", plan);
           if ($.active("tuner") && !f9($, "tun-moth")) p("moths", 12, 8, "Something in the lockers", moths);
         },
         casino($, p) {
@@ -11109,7 +12015,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         await $.ui.refresh?.();
       };
       WHO2 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis" };
-      JOB = [
+      JOB2 = [
         ["lights", "Somebody has to put the Ninth Deck’s lamps out, for exactly ninety seconds.", { tomas: [2, "He does it with a fork. He counts to ninety out loud, slowly, and he apologizes to the fuse."], neve: [1, "She’s in and out of the panel in no time. It’s eighty-eight seconds. She says that the other two were hers."], juno: [0, "She pulls the whole box off the wall. It’s dark, all right. It’s going to be dark until March."], caldis: [0, "He persuades an under-footman to do it, with a story about a bet. The under-footman does it early."] }],
         ["guards", "Somebody has to give forty men a reason to look the other way.", { caldis: [2, "He goes and loses to them. He sits down on the stairs with a pack of cards, and by the end of it, forty men have got two months’ wages each, and they’d die for him."], juno: [1, "She asks them who’s owed back pay. That’s all. It takes them twenty minutes to stop shouting."], neve: [0, "She lets them chase her. It works very well, right up until it doesn’t."], tomas: [0, "He tells them about valves. A dozen of them are still there, an hour later, asking questions. The rest got bored."] }],
         ["hatch", "Somebody has to go up the laundry lift, and open the hatch from the inside.", { neve: [2, "She folds up. You hear her go: a rattle, and a hum, and then one soft knock, from four decks up."], juno: [1, "She doesn’t fit. She goes anyway. When she comes out at the top, she’s got a lift door round her neck."], tomas: [1, "He gets stuck between Six and Seven. He fixes the lift, while he’s in there, because it was squeaking."], caldis: [0, "He gets in with his sword on. You’d rather not talk about it. He’d rather not talk about it."] }]
@@ -11127,7 +12033,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     main: () => main3,
     mainAll: () => mainAll,
     people: () => people5,
-    spots: () => spots13,
+    spots: () => spots14,
     summary: () => summary2,
     voyage_: () => voyage_
   });
@@ -11266,7 +12172,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (x("pp-truth") && !x("sab-room") && !x("pp-hold")) return [["suites", "sab-room"]];
     return main0($);
   }
-  var f10, has7, FOLK6, dark, voyage, LAMP, people5, spots13, breaker, seen2, DAYS, main0;
+  var f10, has7, FOLK6, dark, voyage, LAMP, people5, spots14, breaker, seen2, DAYS, main0;
   var init_perpetua5 = __esm({
     "rules/perpetua5.js"() {
       init_perpetua4();
@@ -11285,7 +12191,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return dark($) || f10($, "seat-ok") && !f10($, "gd-done") ? [{ id: "varma", x: 12, y: 11, turn: 0 }] : [];
         }
       };
-      spots13 = {
+      spots14 = {
         prom($, p) {
           if (f10($, "seat-ok") && !f10($, "pp-table")) p("togarden", 22, 1, "The Winter Garden", ($2) => $2.move("garden", 13, 12), true);
           if (voyage($)) {
@@ -11325,8 +12231,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       seen2 = ($) => ["vd1", "vd2", "vd3", "vd4", "vd5"].filter((k) => f10($, k)).length;
       DAYS = ($) => [["vd1", 7, 5, "The Captain, at the window", dPereira], ["vd2", 12, 10, "Odile, with a mop", dOdile], ["vd3", 18, 10, "Mina, sitting down", dMina], ["vd4", 20, 4, "Ilya, writing", dIlya], ["vd5", 3, 5, "Madam Varma, by herself", dVarma]];
       {
-        const s = spots13.suites;
-        spots13.suites = ($, p) => {
+        const s = spots14.suites;
+        spots14.suites = ($, p) => {
           s?.($, p);
           if (f10($, "dressed") && !f10($, "own-suite")) p("own-suite", 28, 5, "Cabin 28, with your name on it", suite);
           if (f10($, "pp-truth") && !f10($, "sab-room")) p("sab-room", 16, 6, "Cabin 16: Miss I. Grey", sableRoom);
@@ -11347,7 +12253,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     noSeat: () => noSeat,
     people: () => people6,
     seats: () => seats,
-    spots: () => spots14,
+    spots: () => spots15,
     summary: () => summary3,
     voice: () => voice
   });
@@ -11430,14 +12336,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (!f11($, "gl-seen")) {
       $.set("gl-seen");
       await $.say([["", "The bootmaker’s on his knees, with a mouthful of tacks. He just takes down a rack of dancing shoes, and there’s a ladder behind it."]]);
-      await go($, "glass", 2, 6);
+      await go2($, "glass", 2, 6);
       await $.say([["", "You come up through a brass hatch into the night."], ["", "Every few steps there’s a gold rib, and between them, a long way down, the whole Promenade: little lamps, and the fountain, and people in silk going round and round it."], ["", "And over you there’s nothing. You can feel the air stop, about a hand above your head."], ["juno", "Don’t look down. Look at your next hold. That’s all there is. The next one."], ["neve", "Nobody jump. I’m serious. There isn’t much here to bring you back."], ["", "One of them’s looked up. It’s a small boy, in a bow tie. He waves."]]);
       {
         const a = await $.ask("He’s pulling at his mother’s sleeve.", [{ id: "wave", text: "Wave back." }, { id: "hush", text: "Put your finger to your lips." }, { id: "go", text: "Point at the doors. “Out.”" }]);
         $.set("gl-" + a.id);
         await $.say(a.id === "wave" ? [["", "He’s delighted. He gets his mother to look. She looks up, and she sees what you’re standing next to, and she picks him up without a word, and walks."]] : a.id === "hush" ? [["", "He puts his to his. It’s the best secret that he’s ever had. He doesn’t tell anyone. He goes and stands right underneath you, so as not to miss any."]] : [["", "He looks at the doors. He looks at you. He takes hold of the sleeve of the girl next to him, and she takes hold of the next. By the time you’ve got to the first charge there’s a line of eleven of them, walking out, quietly, in their best shoes."]]);
       }
-    } else await go($, "glass", 2, 6);
+    } else await go2($, "glass", 2, 6);
   }
   async function glint($) {
     await $.say([["", "It’s a black disk, as big as a dinner plate, stuck to the pane. And another. Four of them, in a line, all the way down to the bow."], ["tomas~", "They’re in series. You’ll have to take them in order, from this end. If you skip one, it’ll think it’s been insulted."], ["lisle", "Step off the glass, please, Captain. I’d rather not do this over their heads."], [$.S.crew.includes("juno") ? "juno" : "you", "Then don’t."], ["lisle", "The Commander said you’d say that."], ["", "He’s looking down, between his boots."], ["lisle", "There are thirty-one children. I went round this morning and said hello. I thought it only polite."]]);
@@ -11496,7 +12402,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (a.id !== "lock") $.set("kir-works");
     await done2($, "af-crew", a.id !== "lock");
   }
-  async function strike($) {
+  async function strike2($) {
     await $.say([["", "Nobody’s shouting. They’re sitting down. All along the corridor, on both sides, with their backs against the wall and their hands in their laps."], ["tamsin", "We heard it through the pipes. The clapping."], ["grigor", "I have worked for liars. It’s steady work. But you, I thought you went up there to say it."], ["mina", "I’d ironed my apron."]]);
     const a = await $.ask("Six hundred people look at you. They’ve had a great deal of practice at not being looked at.", [{ id: "why", text: "Tell them why. All of it: the yards, the ships, the price.", skill: "persuasion", dc: 15, lever: ["bel-done", "ar-done"] }, { id: "sorry", text: "“You’re right. I was frightened.”" }, { id: "order", text: "“This ship’s in danger. Get up.”", skill: "intimidation", dc: 16 }]);
     const good2 = a.id === "sorry" || a.ok;
@@ -11543,7 +12449,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (arresting($)) return [["crew", "arrest"]];
     if (seating($) && seats($) < 2) return [["prom", "v-aub"], ["opera", "v-cel"], ["suites", "v-har"]].filter((q13) => !x(q13[1]));
     if (x("pp-bomb") && !x("gl-done")) return x("gl-seen") && $.S.place === "glass" ? [["glass", "glint"]] : [["prom", "ladder"], ["glass", "glint"]];
-    if (after3($) && !x("af-done")) return AFTER($).filter((k) => !x(k)).map((k) => [{ "af-prom": "prom", "af-casino": "casino", "af-crew": "crew", "af-suites": "suites" }[k], k]);
+    if (after4($) && !x("af-done")) return AFTER($).filter((k) => !x(k)).map((k) => [{ "af-prom": "prom", "af-casino": "casino", "af-crew": "crew", "af-suites": "suites" }[k], k]);
     if (x("af-done") && !x("bdg-done")) return [["helm", "bridge"]];
     return null;
   }
@@ -11600,57 +12506,57 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     await $.say([["", "The bell stops."]]);
   }
-  var f11, FOLK7, go, people6, arresting, after3, seats, seating, spots14, AFTER;
+  var f11, FOLK7, go2, people6, arresting, after4, seats, seating, spots15, AFTER;
   var init_perpetua3 = __esm({
     "rules/perpetua3.js"() {
       init_perpetua4();
       init_perpetua5();
       f11 = ($, ...x) => $.has(...x);
       FOLK7 = { lisle: ["Lieutenant Lisle", "lisle"], halloran: ["Guard Captain Halloran", "halloran"], sablev: ["Commander Sable, on every speaker", null], row4: ["A woman from the fourth row", "n-row4"] };
-      go = ($, id, x, y) => $.move(id, x, y);
+      go2 = ($, id, x, y) => $.move(id, x, y);
       people6 = {
         crew($) {
-          return arresting($) ? [{ id: "tamsin", x: 19, y: 6, turn: 1.4 }, { id: "halloran", x: 18, y: 5, turn: 1.4 }] : after3($) && f11($, "pp-tell") && !f11($, "af-crew") ? [{ id: "kiran", x: 21, y: 5, turn: -1.2 }, { id: "tamsin", x: 23, y: 6, turn: -1.4 }] : [];
+          return arresting($) ? [{ id: "tamsin", x: 19, y: 6, turn: 1.4 }, { id: "halloran", x: 18, y: 5, turn: 1.4 }] : after4($) && f11($, "pp-tell") && !f11($, "af-crew") ? [{ id: "kiran", x: 21, y: 5, turn: -1.2 }, { id: "tamsin", x: 23, y: 6, turn: -1.4 }] : [];
         },
         prom($) {
-          return after3($) && !f11($, "af-prom") ? f11($, "pp-tell") ? [{ id: "auberon", x: 16, y: 2, turn: -2.6 }, { id: "halloran", x: 14, y: 2, turn: 0.2 }] : [{ id: "row4", x: 5, y: 7, turn: 1.5 }] : [];
+          return after4($) && !f11($, "af-prom") ? f11($, "pp-tell") ? [{ id: "auberon", x: 16, y: 2, turn: -2.6 }, { id: "halloran", x: 14, y: 2, turn: 0.2 }] : [{ id: "row4", x: 5, y: 7, turn: 1.5 }] : [];
         },
         casino($) {
-          return after3($) && f11($, "pp-tell") && !f11($, "af-casino") ? [{ id: "auberon", x: 10, y: 6, turn: 1 }] : [];
+          return after4($) && f11($, "pp-tell") && !f11($, "af-casino") ? [{ id: "auberon", x: 10, y: 6, turn: 1 }] : [];
         },
         suites($) {
-          return after3($) && f11($, "pp-cover") && !f11($, "af-suites") ? [{ id: "ilya", x: 16, y: 5, turn: 1.4 }] : [];
+          return after4($) && f11($, "pp-cover") && !f11($, "af-suites") ? [{ id: "ilya", x: 16, y: 5, turn: 1.4 }] : [];
         },
         glass: () => [],
         helm: () => []
       };
       arresting = ($) => f11($, "pp-drive") && !f11($, "ar-done");
-      after3 = ($) => f11($, "pp-told") && !f11($, "bdg-done");
+      after4 = ($) => f11($, "pp-told") && !f11($, "bdg-done");
       seats = ($) => ["v-aub", "v-cel", "v-har"].filter((k) => f11($, k)).length;
       seating = ($) => f11($, "pp-ilya") && !f11($, "pp-table") && f11($, "seat-told");
-      spots14 = {
+      spots15 = {
         crew($, p) {
           if (arresting($)) p("arrest", 19, 5, "They’ve come for Tamsin", arrest);
-          if (after3($) && !f11($, "af-crew")) p("af-crew", 22, 5, f11($, "pp-tell") ? "Kiran, in the wrong corridor" : "Nobody’s working", f11($, "pp-tell") ? mendKiran : strike);
+          if (after4($) && !f11($, "af-crew")) p("af-crew", 22, 5, f11($, "pp-tell") ? "Kiran, in the wrong corridor" : "Nobody’s working", f11($, "pp-tell") ? mendKiran : strike2);
         },
         prom($, p) {
           if (!f11($, "dressed")) p("fitting", 8, 12, "The bootmaker, with pins", fitting);
           if (seating($) && !f11($, "v-aub")) p("v-aub", 19, 6, "Ask Auberon to speak for you", vAuberon);
           if (f11($, "pp-bomb") && !f11($, "gl-done")) p("ladder", 8, 13, "A ladder behind the bootmaker’s", climb2);
-          if (after3($) && !f11($, "af-prom")) p("af-prom", f11($, "pp-tell") ? 15 : 5, f11($, "pp-tell") ? 2 : 7, f11($, "pp-tell") ? "The queue for the boats" : "A woman who watched the lamps", f11($, "pp-tell") ? boats : row4);
+          if (after4($) && !f11($, "af-prom")) p("af-prom", f11($, "pp-tell") ? 15 : 5, f11($, "pp-tell") ? 2 : 7, f11($, "pp-tell") ? "The queue for the boats" : "A woman who watched the lamps", f11($, "pp-tell") ? boats : row4);
         },
         opera($, p) {
           if (seating($) && !f11($, "v-cel")) p("v-cel", 12, 3, "Ask Celestine to speak for you", vCeleste);
         },
         suites($, p) {
           if (seating($) && !f11($, "v-har")) p("v-har", 11, 9, "Ask Mrs. Harcourt to speak for you", vHarcourt);
-          if (after3($) && f11($, "pp-cover") && !f11($, "af-suites")) p("af-suites", 16, 5, "Ilya, with an armful of paper", notices);
+          if (after4($) && f11($, "pp-cover") && !f11($, "af-suites")) p("af-suites", 16, 5, "Ilya, with an armful of paper", notices);
         },
         casino($, p) {
-          if (after3($) && f11($, "pp-tell") && !f11($, "af-casino")) p("af-casino", 11, 7, "Four hundred people with chips", run);
+          if (after4($) && f11($, "pp-tell") && !f11($, "af-casino")) p("af-casino", 11, 7, "Four hundred people with chips", run);
         },
         glass($, p) {
-          p("down", 1, 6, "The ladder, going down", ($2) => go($2, "prom", 8, 12), true);
+          p("down", 1, 6, "The ladder, going down", ($2) => go2($2, "prom", 8, 12), true);
           if (!f11($, "gl-done")) p("glint", 9, 6, "Something black, stuck to the glass", glint);
           else p("scope", 24, 6, "A brass telescope", ($2) => $2.say([["", $2.next("scope", ["It’s pointed at Pell. Somebody’s polished the eyepiece so often that it’s gone thin.", "It costs a mark to look. There’s a jar. There are seven marks in the jar, and a button."])]]));
         },
@@ -11663,20 +12569,21 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   });
 
   // rules/creed.js
-  async function asks($, w2) {
+  async function asks2($, w2) {
     $.set(w2.f);
     await $.ui.fx?.("private", w2.who);
     await w2.run($);
     await $.ui.fx?.("private");
     await $.ui.refresh?.();
   }
-  var f12, NAME3, near, RIFT2, rift, curled, WHY, why, wants;
+  var f12, NAME4, near, RIFT2, rift, curled, WHY, why, wants;
   var init_creed = __esm({
     "rules/creed.js"() {
       init_kit();
       init_character();
+      init_stakes();
       f12 = ($, ...x) => $.has(...x);
-      NAME3 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
+      NAME4 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
       near = ($, id) => $.S.crew.includes(id) || ($.S.bench || []).includes(id);
       RIFT2 = {
         juno: {
@@ -11821,8 +12728,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
           await $.ui.fx?.("private");
         } else {
-          await tell($, `${NAME3[id]} doesn't say anything this time. That's the trouble.`);
+          await tell($, `${NAME4[id]} doesn't say anything this time. That's the trouble.`);
           chill($, id, 4);
+          strike($, id);
         }
         v.sore[id] = 0;
         await $.ui.refresh?.();
@@ -11901,7 +12809,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var hearts_exports = {};
   __export(hearts_exports, {
     FOLK: () => FOLK8,
-    spots: () => spots15
+    spots: () => spots16
   });
   async function mail($) {
     const l = post2($).slice(0, 3);
@@ -11923,7 +12831,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", post2($).length ? "There’s more in the bundle. It’ll keep until after supper." : "You put them in the drawer under the chart table. It didn’t use to have anything in it."]]);
     await $.ui.refresh?.();
   }
-  var f13, rk, aboard3, NAME4, AT, FOLK8, spots15, NEAR, close, VOW, vow, FAR, far, POST3, stage, post2;
+  var f13, rk, aboard4, NAME5, AT2, FOLK8, spots16, NEAR, close, VOW, vow, FAR, far, POST3, stage, post2;
   var init_hearts = __esm({
     "rules/hearts.js"() {
       init_kit();
@@ -11932,21 +12840,21 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_creed();
       f13 = ($, ...x) => $.has(...x);
       rk = ($, id) => rank($.S.likes?.[id] || 0, id);
-      aboard3 = ($, id) => $.S.crew.includes(id) || ($.S.bench || []).includes(id);
-      NAME4 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
-      AT = { juno: [11, 3], tomas: [4, 6], neve: [7, 12], caldis: [13, 12], ledger: [3, 3], cass: [16, 14], moru: [20, 13] };
+      aboard4 = ($, id) => $.S.crew.includes(id) || ($.S.bench || []).includes(id);
+      NAME5 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
+      AT2 = { juno: [11, 3], tomas: [4, 6], neve: [7, 12], caldis: [13, 12], ledger: [3, 3], cass: [16, 14], moru: [20, 13] };
       FOLK8 = { postbag: ["A letter", null] };
-      spots15 = { ship($, p) {
+      spots16 = { ship($, p) {
         if (!f13($, "act2")) return;
-        for (const id in AT) {
-          if (!aboard3($, id)) continue;
-          const [x, y] = AT[id], n = $.S.likes?.[id] || 0, r = rk($, id);
+        for (const id in AT2) {
+          if (!aboard4($, id)) continue;
+          const [x, y] = AT2[id], n = $.S.likes?.[id] || 0, r = rk($, id);
           const w2 = why($);
-          if (wants($, id)) p("word-" + id, x, y, `${NAME4[id]} wants a word`, rift(id));
-          else if (r >= 3 && !f13($, "vow-" + id) && !(id === "caldis" && held($))) p("vow-" + id, x, y, `${NAME4[id]}, waiting for you`, vow(id));
-          else if (r >= 2 && !f13($, "near-" + id)) p("near-" + id, x, y, `${NAME4[id]} has something to say`, close(id));
-          else if (n <= -3 && !f13($, "far-" + id) && FAR[id]) p("far-" + id, x, y, `${NAME4[id]}, not looking at you`, far(id));
-          else if (w2?.who === id) p(w2.f, x, y, `${NAME4[id]} has a question`, ($2) => asks($2, w2));
+          if (wants($, id)) p("word-" + id, x, y, `${NAME5[id]} wants a word`, rift(id));
+          else if (r >= 3 && !f13($, "vow-" + id) && !(id === "caldis" && held($))) p("vow-" + id, x, y, `${NAME5[id]}, waiting for you`, vow(id));
+          else if (r >= 2 && !f13($, "near-" + id)) p("near-" + id, x, y, `${NAME5[id]} has something to say`, close(id));
+          else if (n <= -3 && !f13($, "far-" + id) && FAR[id]) p("far-" + id, x, y, `${NAME5[id]}, not looking at you`, far(id));
+          else if (w2?.who === id) p(w2.f, x, y, `${NAME5[id]} has a question`, ($2) => asks2($2, w2));
         }
         if (post2($).length) p("post", 15, 6, "Post from Halfway", mail);
       } };
@@ -12167,13 +13075,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       neve: I'm not saying anything, Captain. I'm just counting.`);
     await choose($, "She hasn’t touched the soup. She’s waiting to see what you do with your face.", {
       same: ['"I’d count as well."', `neve: Would you?
-      She has some of the soup.`, { like: ["neve", 1] }],
-      knock: ['"We heard somebody knocking. That’s all it was."', `neve: Yeah. See, people don't, though. They hear it, and they turn the radio down. That's what's bothering me.`, { like: ["neve", 1] }],
-      hurt: f14($, "dock-end-won") && ['"I got shot at for those people."', `neve: I saw. You were really good. I'm only saying that if I was working for her, I'd have been really good as well.`]
+      She has some of the soup.`, { like: ["neve", 1], set: "fn-same" }],
+      knock: ['"We heard somebody knocking. That’s all it was."', `neve: Yeah. See, people don't, though. They hear it, and they turn the radio down. That's what's bothering me.`, { like: ["neve", 1], set: "fn-knock" }],
+      hurt: f14($, "dock-end-won") && ['"I got shot at for those people."', `neve: I saw. You were really good. I'm only saying that if I was working for her, I'd have been really good as well.`, { set: "fn-hurt" }]
     });
     await tell($, `neve: I'm good at this. I don't usually have to ask for help on an open channel.
       She gives you the bowl back. It's been wiped round with the bread.`);
-    await back($, place, x, y);
+    await back2($, place, x, y);
   }
   async function caught($) {
     if (!$.S.crew.includes("neve") || f14($, "nv-caught") || f14($, "leaving")) return;
@@ -12205,7 +13113,19 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       neve: You've got four pairs of socks and a library book that's fourteen years late. That's all I've got on you.`,
       `neve: Your lock's rubbish, by the way. A child could do it. I know, because I was one the first time I did that sort.`
     );
-    await back($, place, x, y);
+    await back2($, place, x, y);
+  }
+  async function tally($, t) {
+    const k = kept($), a = against($);
+    if (t === "owes") {
+      if (k.length) await tell($, `neve: And the same week you gave them Wen, you ${f14($, "nv-room") ? "stood out of a doorway for me" : f14($, "nv-told") ? "left a letter shut because it wasn't yours" : "were decent to me over a bowl of soup"}. I can't make the two of you add up.`);
+      return;
+    }
+    if (t === "stays") {
+      await tell($, ...k.slice(0, 3).map((q13) => q13[1]), ...a.slice(0, 1).map((q13) => q13[1]), k.length > 1 ? `neve: That's ${NUM[Math.min(3, k.length)]} things${a.length ? ", and one against" : ""}. I keep a list. It's usually the other sort of list.` : k.length ? `neve: That's one thing. It's more than I've usually got.` : `neve: I haven't got a single thing to point at. That's what's so annoying. It's just been you, all week, not doing anything wrong.`);
+      return;
+    }
+    await tell($, ...a.map((q13) => q13[1]), k.length ? k[0][1] : `neve: You've not done anything wrong. You've not done anything, really. I've been watching for it.`, k.length > 1 ? `neve: That's ${NUM[Math.min(6, k.length)]} things, and I've counted them. I'd want more than that before I unpacked.` : k.length ? `neve: That's one thing. I'd want more than one.` : null);
   }
   async function berth($) {
     if (!$.S.crew.includes("neve") || f14($, "nv-in")) return;
@@ -12223,11 +13143,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (t === "owes") {
       await tell($, `neve: I'd got as far as the stairs. Only Wen's down a shaft tonight, because of you. Somebody's got to get her out of it, and you're the one who owes her.
       neve: So I'm not coming *with* you. I want that to be clear. I'm coming because you owe somebody, and I want to be there when you pay.`);
+      await tally($, t);
       await choose($, "She’s got both hands on the strap of the bag.", { yes: ['"I do owe her."', `neve: Good. Say it again some time when it isn't easy.`, { like: ["neve", 2], set: "nv-said" }], sum: ['"It was thirty for one."', `neve: I know what it was. I can count. I do it all night.`], room: ['"There’s a cabin. It’s got a pump in it."', `neve: I didn't ask if it was nice.`, { like: ["neve", 1] }] });
       await tell($, `She goes past you. She doesn't touch the sides.`);
     } else if (t === "stays") {
-      await tell($, `neve: I've been through your things. I've been through your crew. I've had the back off the cooker. I can't find what's wrong with you, and it's driving me *mad*.
-      neve: Anyway. I thought that Juno had the spare berth.`);
+      await tell($, `neve: I've been through your things. I've been through your crew. I've had the back off the cooker. I can't find what's wrong with you, and it's driving me *mad*.`);
+      await tally($, t);
+      await tell($, `neve: Anyway. I thought that Juno had the spare berth.`);
       await choose($, "She says it to the airlock.", { two: ['"She’s crew. It’s yours. It’s got a pump in it."', `neve: Is it a good one?
       tomas: No.
       neve: Does it hum?
@@ -12238,8 +13160,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       tomas: That's a week, to Halfway.
       neve: I know how far it is. I'm only saying that I'm a slow packer. It might be a few weeks.`, { like: ["neve", 1] }] });
     } else {
-      await tell($, `neve: You're going by Halfway. That ship I'd booked, the one that didn't come, he'd have been coming from Halfway. So either he sold me, or something stopped him, and I'm going to go and ask him which.
-      neve: I'd like a lift. I'll pay. I'm not saying that I trust you. I'm saying you're going the right way.`);
+      await tell($, `neve: You're going by Halfway. That ship I'd booked, the one that didn't come, he'd have been coming from Halfway. So either he sold me, or something stopped him, and I'm going to go and ask him which.`);
+      await tally($, t);
+      await tell($, `neve: I'd like a lift. I'll pay. I'm not saying that I trust you. I'm saying you're going the right way.`);
       await choose($, "She’s got the money out already. It’s in a sock.", { free: ['"Nobody pays. There’s a cabin. It’s got a pump in it."', `neve: I'd sooner pay.
       tomas: You haven't heard the pump.`, { like: ["neve", 1] }], work: ['"You can pay by looking out of the back window."', `neve: I'd be doing that anyway.
       you: I know.`, { like: ["neve", 2] }], after: ['"And after Halfway?"', `neve: Ask me after Halfway.`] });
@@ -12278,7 +13201,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       neve: I think that's why, actually.`, { like: ["neve", 2] }] });
     }
   }
-  var FOLK9, f14, likes, terms, back;
+  var FOLK9, f14, likes2, terms, back2, KEPT, AGAINST, kept, against, NUM;
   var init_neve = __esm({
     "rules/neve.js"() {
       init_kit();
@@ -12286,12 +13209,27 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_engine();
       FOLK9 = { marsh: ["Dunstan Calder, a skipper", "n-marsh"] };
       f14 = ($, k) => $.has(k);
-      likes = ($) => $.S.likes?.neve || 0;
-      terms = ($) => f14($, "dock-end-give") ? "owes" : likes($) >= 4 ? "stays" : "lift";
-      back = ($, place, x, y) => {
+      likes2 = ($) => $.S.likes?.neve || 0;
+      terms = ($) => f14($, "dock-end-give") ? "owes" : likes2($) >= 4 ? "stays" : "lift";
+      back2 = ($, place, x, y) => {
         const at9 = PLACES[place].map.flatMap((r, j) => [...r].map((c, i) => open(c) ? [i, j, (i - x) ** 2 + (j - y) ** 2] : null)).filter(Boolean).sort((a, b) => a[2] - b[2])[0];
         return $.move(place, at9[0], at9[1], true);
       };
+      KEPT = [
+        ["nv-room", `neve: You got out of the doorway. You were cross, and you still got out of the doorway. I've been turning that over for days.`],
+        ["nv-told", `neve: You've had that letter under your mattress the whole time, and you've never steamed it. I'd have steamed it. I'd got the kettle on.`],
+        ["nv-asked", `neve: You asked what I'd have done. Nobody asks me that. They ask what I took.`],
+        ["fn-knock", `neve: "We heard somebody knocking." You said it as if it was nothing. I've been at this a long time, and it's never once been nothing.`],
+        ["fn-same", `neve: That first night, you said you'd count as well. People say that. Only you'd gone a bit gray when you said it.`],
+        ["fn-hurt", `neve: You did get shot at for them. I said I'd have been good as well, if I was hers. I've gone off that idea.`]
+      ];
+      AGAINST = [
+        ["nv-out", `neve: You put me out of your cabin. That's fair. I'd have done it quicker.`],
+        ["late", `neve: And it's twenty-seven, not thirty-one. I've not forgotten whose watch that was. It was mine as well.`]
+      ];
+      kept = ($) => KEPT.filter((q13) => f14($, q13[0]));
+      against = ($) => AGAINST.filter((q13) => f14($, q13[0]));
+      NUM = ["no", "one", "two", "three", "four", "five", "six"];
     }
   });
 
@@ -12789,7 +13727,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   });
 
   // rules/rest5.js
-  var f17, after4;
+  var f17, after5;
   var init_rest5 = __esm({
     "rules/rest5.js"() {
       init_kit();
@@ -12798,11 +13736,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_tern2();
       f17 = ($, ...x) => $.has(...x);
       B.cast({ toll: ["A toll buoy", null], proctor: ["A proctor from Secunda", "proctor"], mirela: ["Mirela", "x-mirela"], tav: ["Tavish, a father", "tavish"], clerk9: ["Mr. Quillon, bed thirty", "quillon"], smith: ["Sergeant Dahl, retired", "dahl"], voice3: ["A voice on the water", null], kidb: ["A small boy with a boot", "bootboy"] });
-      after4 = (flag, ...c) => {
+      after5 = (flag, ...c) => {
         const i = B.story.findIndex((q13) => q13.f === flag);
         B.story.splice(i + 1, 0, ...c);
       };
-      after4("br-mother", { f: "br-fog", goal: "The fog's come down, and there are forty boats out in it. Colm wants anybody who can row.", parts: [
+      after5("br-mother", { f: "br-fog", goal: "The fog's come down, and there are forty boats out in it. Colm wants anybody who can row.", parts: [
         { f: "fg-horn", at: ["stair", 8, 10, "The foghorn, which has got a bird in it"], who: [["colm", 7, 10, 1.2]], run: async ($) => {
           await tell($, `colm: She's nesting in it. She has five. I can't sound it now, I'd deafen the lot of them.
     You can't see the end of your own arm. There are people, though, all calling out, and all in different places.`);
@@ -12851,7 +13789,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      He goes along the row, and he starts to pull the beds away from the left-hand wall. He gets twelve done before he has to sit down on one.`, { set: "br-fork-ship", like: ["moru", 2] }]
         });
       } }, { isle: ["br-under", "br-scrub"], ship: ["br-coal", "br-lift"] });
-      after4(
+      after5(
         "br-scrub",
         { f: "br-coal", meet: ["refectory", 15, 8, `You all carry it back to the kitchen. It takes four trips.`], goal: "There are fourteen hundred clean filters to make by nightfall. That means charcoal, and charcoal means wood: try the orchard, the Scriptorium and the kitchen.", need: 3, parts: [
           { f: "cl-tree", at: ["orchard", 12, 11, "Brother Cuddy, with a saw, not using it"], who: [["cuddy", 12, 10, 0.4]], run: async ($) => {
@@ -12919,7 +13857,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (late6) await tell($, `ros: You said tonight, and it was tonight. I'm not cross. I'd just like you to know it was ten hours.`);
         } }
       );
-      after4("br-cause", { f: "br-beds", goal: "Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.", need: 4, parts: [
+      after5("br-cause", { f: "br-beds", goal: "Three hundred and twelve people are standing in the cloister, dripping. Try the cloister, the Door and the headland.", need: 4, parts: [
         { f: "bd-one", at: ["cloister", 6, 10, "A family of nine, being no trouble"], who: [["tav", 5, 10, 1.2]], run: async ($) => {
           await tell($, `tav: We'll be all right here. Honestly. There's a wall. We'll have half of the wall.
     They've sat down in a row, in order of size.`);
@@ -14749,7 +15687,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     extraRoute: () => extraRoute,
     main: () => main5,
     people: () => people7,
-    spots: () => spots16,
+    spots: () => spots17,
     summary: () => summary5
   });
   async function vote($) {
@@ -15015,7 +15953,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (x("ha-name")) o.push("The wood knows whose tune it is.");
     return o;
   }
-  var f22, has8, only, CREW2, FOLK10, people7, meeting, court, SIGN, LOG, spots16, sign, log, extraRoute;
+  var f22, has8, only, CREW2, FOLK10, people7, meeting, court, SIGN, LOG, spots17, sign, log, extraRoute;
   var init_ombra2 = __esm({
     "rules/ombra2.js"() {
       init_company();
@@ -15048,7 +15986,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       court = ($) => f22($, "fl-done") && !f22($, "rk-done");
       SIGN = { h1: [5, 8, "A boot, standing up"], h2: [11, 4, "A lamp, still warm"], h3: [15, 10, "Scratches on a tree"], h4: [19, 4, "Five masks in a row"] };
       LOG = { s1: [4, 3, "A desk with a plant growing out of it"], s2: [13, 3, "A wall of little drawers"], s3: [22, 3, "A bed, neatly made"] };
-      spots16 = {
+      spots17 = {
         terrace($, p) {
           p("tomoot", 5, 12, "The Long Barn", ($2) => $2.move("moot", 13, 12), true);
           if (f22($, "mo-done") && !f22($, "ra-done") && !(f22($, "om-fork-hale") && !f22($, "py-done"))) p("rail", 14, 14, "The rail, at night", rail);
@@ -15131,7 +16069,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     TITLES: () => TITLES5,
     main: () => main6,
     people: () => people8,
-    spots: () => spots17,
+    spots: () => spots18,
     summary: () => summary6
   });
   async function pylon($) {
@@ -15474,7 +16412,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (x("fo-done")) o.push("In the Rain Office, there’s a clerk called Toast.");
     return o;
   }
-  var f23, has9, CREW3, only2, near2, FOLK11, TITLES5, q6, down, NEXT5, people8, spots17, SW, sw, boatEnd, every2, PG, page, wreck, late2, post3, verse;
+  var f23, has9, CREW3, only2, near2, FOLK11, TITLES5, q6, down, NEXT5, people8, spots18, SW, sw, boatEnd, every2, PG, page, wreck, late2, post3, verse;
   var init_ombra3 = __esm({
     "rules/ombra3.js"() {
       f23 = ($, ...x) => $.has(...x);
@@ -15511,7 +16449,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return [{ id: "mags", x: 16, y: 13, turn: 2.6 }, { id: "adeyo", x: 20, y: 13, turn: -2 }, ...$.active("small") && !f23($, "sm-done") ? [{ id: "ama", x: 22, y: 14, turn: -1 }] : []];
         }
       };
-      spots17 = {
+      spots18 = {
         ship($, p) {
         },
         terrace($, p) {
@@ -15656,7 +16594,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     NEXT: () => NEXT6,
     TITLES: () => TITLES6,
     people: () => people9,
-    spots: () => spots18
+    spots: () => spots19
   });
   async function sunniva($) {
     if (!$.S.quests.bailiffs) {
@@ -15800,7 +16738,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.perk("rests");
     q7($, "stew", "Nobody got shot until after pudding.", true);
   }
-  var f24, has10, CREW4, only3, FOLK12, TITLES6, q7, LOST, FOOD, left2, NEXT6, people9, spots18, GD, gard, lost3, food, get;
+  var f24, has10, CREW4, only3, FOLK12, TITLES6, q7, LOST, FOOD, left2, NEXT6, people9, spots19, GD, gard, lost3, food, get;
   var init_ombra4 = __esm({
     "rules/ombra4.js"() {
       f24 = ($, ...x) => $.has(...x);
@@ -15836,7 +16774,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return $.active("kip") || f24($, "mo-done") && f24($, "sd-done") && !f24($, "kp-done") ? [{ id: "kip", x: 27, y: 6, turn: -1.6 }] : [];
         }
       };
-      spots18 = {
+      spots19 = {
         terrace($, p) {
           if (f24($, "dr-met")) p("toeleven", 29, 6, "Along the wall, to Terrace Eleven", ($2) => $2.move("eleven", 1, 8), true);
           if (f24($, "sd-done") && !f24($, "kp-done")) {
@@ -15922,7 +16860,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     people: () => people10,
     route: () => route2,
     sample: () => sample2,
-    spots: () => spots19,
+    spots: () => spots20,
     start: () => start2,
     summary: () => summary7
   });
@@ -15935,7 +16873,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     else await $.say([["", "Tomas has come up from the engine room with a cup in his hand. He’s stopped in the doorway. “That’s my valley,” he says."]]);
     await $.say([["tomas", "Twenty-six years ago, Meliora turned off the rain over an unpaid bill. We call it the dry year. They reckon there were four thousand of us. They reckon. Nobody was ever paid to count."]]);
     $.goal("Land on Terrace Nine. Tomas’s brother keeps the farmers’ band there.");
-    await go2($, "terrace");
+    await go3($, "terrace");
     await $.say([["", "The light’s the color of honey. There are beans in rows, and a stone wall that somebody has loved, and it all just stops: there’s a rail, and then there’s a dark green nothing, going down."], ["", "The leaves are curling at the edges."], [has11($, "juno") ? "juno" : "you", "How long’s it been since it rained?"], ["farid", "Nine days, four hours. Who’s calling?"]]);
   }
   async function farid($) {
@@ -16252,7 +17190,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     Object.assign($.S, { level: 9, place: "ship", x: 18, y: 7, crew: ["juno", "tomas", "neve"], bench: ["caldis"], money: 420 });
     $.muster();
   }
-  var f25, rise, FOLK13, TITLES7, q8, has11, NEXT7, AT2, go2, people10, spots19, zahraNote, lamp, COUNTED, LINK2, route2, here2, ENTRY;
+  var f25, rise, FOLK13, TITLES7, q8, has11, NEXT7, AT3, go3, people10, spots20, zahraNote, lamp, COUNTED, LINK2, route2, here2, ENTRY;
   var init_ombra = __esm({
     "rules/ombra.js"() {
       init_reels();
@@ -16275,8 +17213,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const k = ["l1", "l2", "l3"].find((k2) => !f25($, k2));
         return k ? ["mere", k] : ["lantern", "wick"];
       }, sun: ($) => f25($, "sun-go") ? ["laststep", "light"] : ["thirteen", "teo"], beans: ($) => f25($, "valve6") ? ["terrace", "zahra"] : ["rain", "valve6"], count: ($) => !f25($, "om-thirteen") ? ["thirteen", "houses"] : ["thirteen", "orla"] };
-      AT2 = { terrace: [1, 6], rain: [1, 5], laststep: [1, 2], lantern: [1, 4], mere: [1, 4], thirteen: [1, 6], choir: [1, 7] };
-      for (const L2 of [ombra2_exports, ombra3_exports, ombra4_exports, { people: {}, spots: { lantern: spots9.lantern } }]) queueMicrotask(() => {
+      AT3 = { terrace: [1, 6], rain: [1, 5], laststep: [1, 2], lantern: [1, 4], mere: [1, 4], thirteen: [1, 6], choir: [1, 7] };
+      for (const L2 of [ombra2_exports, ombra3_exports, ombra4_exports, { people: {}, spots: { lantern: spots10.lantern } }]) queueMicrotask(() => {
         for (const id in L2.people) {
           const a = people10[id];
           people10[id] = ($) => {
@@ -16285,14 +17223,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           };
         }
         for (const id in L2.spots) {
-          const a = spots19[id];
-          spots19[id] = ($, p) => {
+          const a = spots20[id];
+          spots20[id] = ($, p) => {
             L2.spots[id]($, p);
             a?.($, p);
           };
         }
       });
-      go2 = ($, id) => $.move(id, ...AT2[id]);
+      go3 = ($, id) => $.move(id, ...AT3[id]);
       people10 = {
         terrace($) {
           return [{ id: "farid", x: 13, y: 8, turn: -1.5 }, { id: "zahra", x: 9, y: 10, turn: 0.4 }];
@@ -16314,9 +17252,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return f25($, "om-choice") ? [] : f25($, "om-voice") ? [{ id: "hale", x: 4, y: 7, turn: 1.5 }] : [];
         }
       };
-      spots19 = {
+      spots20 = {
         ship($, p) {
-          if (f25($, "om") && port($.S) === "om") p("tender", 20, 2, "Down to Ombra", ($2) => go2($2, "terrace"));
+          if (f25($, "om") && port($.S) === "om") p("tender", 20, 2, "Down to Ombra", ($2) => go3($2, "terrace"));
           if (!f25($, "om")) return;
           if (has11($, "ledger") || ($.S.bench || []).includes("ledger")) p("ledgercabin", 3, 2, "Ledger, in the hold", ledgerTalk);
           if (f25($, "ep-done") && !f25($, "om-done") && port($.S) === "om") p("leave", 22, 7, "Lift off", ending2);
@@ -16325,8 +17263,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           p("toship", 0, 6, "Your ship", ($2) => $2.move("ship", 20, 2), true);
           p("farid", 13, 8, "Farid Reyhani", farid);
           p("zahra", 9, 10, "Zahra, at row six", zahra);
-          p("torain", 19, 4, "The Rain Office", ($2) => go2($2, "rain"), true);
-          if (f25($, "py-done", "sd-done")) p("down", 29, 9, "The Last Step, going down", ($2) => go2($2, "laststep"), true);
+          p("torain", 19, 4, "The Rain Office", ($2) => go3($2, "rain"), true);
+          if (f25($, "py-done", "sd-done")) p("down", 29, 9, "The Last Step, going down", ($2) => go3($2, "laststep"), true);
           if (!f25($, "te-board")) p("board", 5, 14, "A slate on the barn wall", slate);
           p("store", 25, 13, "The seed store", ($2) => $2.ui.shop?.("The seed store", "“Take what you need. Write it down. We all know where you live.”", ["medkit", "ration", "frag", "spike", "marrow", "coat", "harness"]));
         },
@@ -16346,13 +17284,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           p("wick", 6, 7, f25($, "wick-gone") ? "Len, with a taper behind each ear" : "Wick, who keeps the lamps", f25($, "wick-gone") ? lampLen : wick);
           if (!f25($, "om-ledger")) p("ledger", 18, 8, "A machine in a straw hat", ledger);
           if (!f25($, "wick-gone") || $.active("nineteen")) p("len", 25, 6, "A man mending nets", len);
-          p("tomere", 29, 10, "The Black Mere", ($2) => f25($2, "bo-done") ? go2($2, "mere") : f25($2, "la-done") ? $2.say([["wick", "You’ll want the boat, love. It’s that lump under the tarpaulin."]]) : f25($2, "om-ledger") ? $2.say([["wick", "Not yet. One of my lamps has just gone out, and I didn’t do it."]]) : $2.say([["wick", "Not without somebody who can count, love. There’s two hundred and nine stepping places, and eleven of them aren’t."]]), true);
+          p("tomere", 29, 10, "The Black Mere", ($2) => f25($2, "bo-done") ? go3($2, "mere") : f25($2, "la-done") ? $2.say([["wick", "You’ll want the boat, love. It’s that lump under the tarpaulin."]]) : f25($2, "om-ledger") ? $2.say([["wick", "Not yet. One of my lamps has just gone out, and I didn’t do it."]]) : $2.say([["wick", "Not without somebody who can count, love. There’s two hundred and nine stepping places, and eleven of them aren’t."]]), true);
         },
         mere($, p) {
           p("back", 0, 4, "Back to Lantern Landing", ($2) => $2.move("lantern", 28, 10), true);
           for (const [k, x, y] of [["l1", 20, 3], ["l2", 13, 11], ["l3", 27, 8]]) if ($.active("lamps") && !f25($, k)) p(k, x, y, "A lamp that’s gone out", lamp(k));
           if (f25($, "dg-done") && !f25($, "me-pump")) p("pump", 13, 9, "The feed pump", pump);
-          p("to13", 29, 11, "A path that isn’t on the map", ($2) => f25($2, "me-pump") ? go2($2, "thirteen") : $2.say([["ledger~", "May I? The pump is the reason we were sent. I should like to know what is wrong with it before I am surprised by it."]]), true);
+          p("to13", 29, 11, "A path that isn’t on the map", ($2) => f25($2, "me-pump") ? go3($2, "thirteen") : $2.say([["ledger~", "May I? The pump is the reason we were sent. I should like to know what is wrong with it before I am surprised by it."]]), true);
         },
         thirteen($, p) {
           p("back", 0, 6, "Back across the mere", ($2) => $2.move("mere", 28, 11), true);
@@ -16360,7 +17298,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           else {
             p("orla", 14, 6, "Nan Orla", orla);
             if (!f25($, "sun-go") || f25($, "sun-done")) p("teo", 9, 8, "Teo", teo);
-            if (f25($, "ki-done")) p("tochoir", 27, 13, "Where the singing is", ($2) => go2($2, "choir"), true);
+            if (f25($, "ki-done")) p("tochoir", 27, 13, "Where the singing is", ($2) => go3($2, "choir"), true);
           }
         },
         choir($, p) {
@@ -17193,12 +18131,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (!f58("act2")) return null;
     let n = 29 - 2 * WORLDS3.filter(f58).length;
     for (const [k, v] of STEPS2) if (f58(k)) n = Math.min(n, v);
-    return { open: n, all: ALL2 };
+    return { open: n, all: ALL3 };
   }
-  var ALL2, STEPS2, WORLDS3, lanesLine;
+  var ALL3, STEPS2, WORLDS3, lanesLine;
   var init_lanes = __esm({
     "rules/lanes.js"() {
-      ALL2 = 41;
+      ALL3 = 41;
       STEPS2 = [["act2", 29], ["ac", 19], ["a3-lanes", 18], ["a3-page", 15], ["a3-session", 12], ["ac-done", 9], ["ch", 1]];
       WORLDS3 = ["pp-done", "om-done", "tn-done", "br-done"];
       lanesLine = (S) => {
@@ -17381,18 +18319,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   });
 
   // rules/ring3.js
-  var f30, after5;
+  var f30, after6;
   var init_ring3 = __esm({
     "rules/ring3.js"() {
       init_kit();
       init_tern2();
       init_ring();
       f30 = ($, ...x) => $.has(...x);
-      after5 = (w2, k, ...l) => w2.story.splice(w2.story.findIndex((c) => c.f === k) + 1, 0, ...l);
+      after6 = (w2, k, ...l) => w2.story.splice(w2.story.findIndex((c) => c.f === k) + 1, 0, ...l);
       S3.cast({ mia: ["A girl who can count", "kc1"], grumm: ["Mr. Grumm, shoes", "n-grumm"], celli: ["Ottilie, with a cello", "n-celli"] });
       S3.door("residence", "dark", 25, 6, "The dark piece", [1, 7], "a3-page", ($) => tell($, `At the end of the hall there's a gray door, with a chair against it.`));
       S3.door("dark", "residence", 0, 7, "Back into the light", [24, 6]);
-      after5(
+      after6(
         S3,
         "a3-page",
         { f: "a3-chair", id: "chair", at: ["residence", 22, 7, "A chair, up against a door"], who: [["maren", 21, 6, 1.4]], goal: "Maren's stopped in the hall. She's looking at a chair.", run: async ($) => {
@@ -17553,7 +18491,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         } }
       ]);
       S3.talk("dark", "celli", 20, 8, -1.5, "Ottilie, with a cello", "a3-voices", chat("xcel", `celli: It has a wonderful echo. Sorry. That was in poor taste.`, `celli: I'm doing requests. Somebody asked for *anything that isn't a lullaby*.`));
-      after5(S3, "a3-voices", { f: "a3-guns", id: "ramp", at: ["arrivals", 4, 8, "Eleven thousand people, and five closed doors"], who: [["voll", 5, 8, 1.2], ["drayman", 10, 8, -1.5], ["vane", 4, 10, 1.6], ["halb", 13, 8, -1.4]], goal: "The crack's getting longer. They're all down at the docks, and nobody's opened a door.", run: async ($) => {
+      after6(S3, "a3-voices", { f: "a3-guns", id: "ramp", at: ["arrivals", 4, 8, "Eleven thousand people, and five closed doors"], who: [["voll", 5, 8, 1.2], ["drayman", 10, 8, -1.5], ["vane", 4, 10, 1.6], ["halb", 13, 8, -1.4]], goal: "The crack's getting longer. They're all down at the docks, and nobody's opened a door.", run: async ($) => {
         await tell($, `They've got prams. There's a man with a bath on his back.
    There are five ramps, and there's a line of guns at the bottom of every one. They're all pointing them at each other.
    voll: You open yours, Maddox, and I'll open mine.
@@ -17655,7 +18593,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const a = await choose($, "The board's lit up again. It's always lit up.", { sit: ["Sit down.", ""], no: ["Not now.", ""] });
         if (a.id === "sit" && $.ui.play3) await $.ui.play3("standby");
       });
-      after5(S3, "a3-eve", {
+      after6(S3, "a3-eve", {
         f: "a3-lobby",
         goal: "There's an hour till first bell, and everybody in Secunda wants a word. Hear three of them out.",
         need: 3,
@@ -17700,7 +18638,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await tell($, `Somewhere under the seats, there's a boy going round with a broom, whistling. He's sweeping up eleven weeks of nothing.`);
         }
       });
-      after5(S3, "a3-guns", { f: "a3-room", id: "frankie", at: ["arrivals", 7, 8, "Somebody who isn't in any of the queues"], who: [["frankie", 6, 8, 1.5]], goal: "They've nearly all gone aboard. There's one person left, standing by your own ramp.", run: async ($) => {
+      after6(S3, "a3-guns", { f: "a3-room", id: "frankie", at: ["arrivals", 7, 8, "Somebody who isn't in any of the queues"], who: [["frankie", 6, 8, 1.5]], goal: "They've nearly all gone aboard. There's one person left, standing by your own ramp.", run: async ($) => {
         const o = $.S.hero.origin;
         await tell(
           $,
@@ -18190,7 +19128,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.refresh?.();
     return true;
   }
-  var f32, find, at4;
+  var f32, find2, at4;
   var init_hers = __esm({
     "rules/hers.js"() {
       init_kit();
@@ -18207,9 +19145,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_ring3();
       init_ring4();
       f32 = ($, ...x) => $.has(...x);
-      find = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+      find2 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
       at4 = (w2, k, o) => {
-        const c = find(w2, k);
+        const c = find2(w2, k);
         if (!c) throw new Error("No chapter " + k);
         const run2 = c.run;
         c.run = async ($) => {
@@ -18292,7 +19230,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await tell($, `juno: So that's one. There were three.
    Nobody asks her which one's next.`);
   }
-  var f33, find2, at5, HURT, LATE2, UNDONE, QUEUE;
+  var f33, find3, at5, HURT, LATE2, UNDONE, QUEUE;
   var init_setbacks = __esm({
     "rules/setbacks.js"() {
       init_kit();
@@ -18303,9 +19241,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_chicago();
       init_remarks();
       f33 = ($, ...x) => $.has(...x);
-      find2 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+      find3 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
       at5 = (w2, k, o) => {
-        const c = find2(w2, k);
+        const c = find3(w2, k);
         if (!c) throw new Error("No chapter " + k);
         const run2 = c.run;
         c.run = async ($) => {
@@ -18908,7 +19846,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     free: () => free,
     hot: () => hot,
     rise: () => rise2,
-    spots: () => spots20
+    spots: () => spots21,
+    worldOfQuest: () => worldOfQuest
   });
   function hot($) {
     const x = (a, b) => f36($, a) && !f36($, b), k = port($.S);
@@ -18922,7 +19861,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     for (const k of [...THREE, "br", "ac"]) {
       const shut = k === "br" ? n < 3 : k === "ac" ? !over(S, "br") : false, b = begun($, k), d = over(S, k);
       if (k === "ac" && shut) continue;
-      o.push({ id: k, name: MAP[k].name, here: k === here3, shut, state: shut ? "shut" : d ? "done" : b ? "going" : "new", main: !shut && !d, note: shut ? "You’ll need all four parts of the letter first." : NOTE[k][b ? 1 : 0] || NOTE[k][0], left: b ? unfinished($, k) : [] });
+      o.push({ id: k, name: MAP[k].name, here: k === here3, shut, state: shut ? "shut" : d ? "done" : b ? "going" : "new", main: !shut && !d, note: (shut ? "You’ll need all four parts of the letter first." : NOTE[k][b ? 1 : 0] || NOTE[k][0]) + (n === 2 && !d && THREE.includes(k) ? " This one has waited longest, and it’ll show." : n === 1 && !d && !b && THREE.includes(k) ? " Whichever you leave till last will have waited." : ""), left: b ? unfinished($, k) : [] });
     }
     o.lanes = lanes(S);
     return o;
@@ -18930,7 +19869,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   async function rise2($) {
     await $.floor();
   }
-  async function open2($) {
+  async function open3($) {
     const l = chart($), ui = $.ui.chart;
     let k;
     if (ui) k = await ui(l);
@@ -18944,6 +19883,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const S = $.S, was2 = port(S);
     if (k === was2) return;
     if (hot($)) return tell($, STAY[was2]);
+    await parting($);
     if (k === "ac") {
       if (!await goodbye($, "ac", "to any of them")) return;
       S.port = "ac";
@@ -18994,7 +19934,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ledger!: There is a mark in the corner. It is a ship with a cross on the sail. I have seen it once before, on a parcel of socks.
     juno!: That's Brendan's Rest. That's the hospice. They take anybody.`);
   }
-  var f36, begun, NOTNOW, STAY, NOTE, own2, unfinished, STATE, BEGIN, spots20, free;
+  var f36, begun, NOTNOW, STAY, NOTE, own2, worldOfQuest, unfinished, STATE, BEGIN, spots21, free;
   var init_chart = __esm({
     "rules/chart.js"() {
       init_perpetua();
@@ -19003,6 +19943,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_tern();
       init_rest3();
       init_rest();
+      init_stakes();
       init_ring();
       init_extra1();
       init_extra2();
@@ -19035,6 +19976,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         ac: ["The Resident has page two. Once you leave for Secunda, there’s no coming back to the others.", ""]
       };
       own2 = (k) => Object.keys({ ...{ pp: TITLES8, om: TITLES7 }[k] || {}, ...{ pp: L, om: O2, tn: T4, br: B }[k]?.titles || {} });
+      worldOfQuest = (id) => ["pp", "om", "tn", "br"].find((k) => own2(k).includes(id)) || null;
       unfinished = ($, k) => {
         const ids = own2(k);
         return Object.entries($.S.quests || {}).filter(([id, q13]) => !q13.d && ids.includes(id)).map(([, q13]) => q13.t);
@@ -19044,9 +19986,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.goal("Take the tender across to the Perpetua. Ilya Marsh is somewhere aboard, and so is a part of the letter.");
         await $.ui.refresh?.();
       }, om: start2, tn: start4, br: start3 };
-      spots20 = ($, p) => {
+      spots21 = ($, p) => {
         if (!f36($, "pp") || f36($, "ac") || f36($, "ch")) return;
-        p("chart", 22, 5, "The chart", open2);
+        p("chart", 22, 5, "The chart", open3);
       };
       free = ($) => port($.S) && !f36($, "ac") && !hot($);
     }
@@ -19767,7 +20709,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     for (const [k] of pick3) seen4.push(k);
     await tell($, ...pick3.map((r) => r[1]));
   }
-  var f39, any13, find3, at7, say6, WHO3, berth2, full, TIN, tins;
+  var f39, any13, find4, at7, say6, WHO3, berth2, full, TIN, tins;
   var init_loose = __esm({
     "rules/loose.js"() {
       init_kit();
@@ -19786,9 +20728,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       init_echoes();
       f39 = ($, ...x) => $.has(...x);
       any13 = ($, ...x) => $.any(...x);
-      find3 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+      find4 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
       at7 = (w2, k, o) => {
-        const c = find3(w2, k);
+        const c = find4(w2, k);
         if (!c) throw new Error("No chapter " + k);
         const run2 = c.run;
         c.run = async ($) => {
@@ -19858,7 +20800,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.set("tk-done");
       } });
       B.cast({ maska: ["A boy with a camera", "masked"], maskb: ["Masked Trooper", "maskgun"] });
-      after5(B, "br-call", { f: "br-knife", id: "tomas-hurt", at: ["ship", 9, 7, "Tomas, sitting down"], goal: "Tomas has been sitting down for an hour. That isn't like him.", run: async ($) => {
+      after6(B, "br-call", { f: "br-knife", id: "tomas-hurt", at: ["ship", 9, 7, "Tomas, sitting down"], goal: "Tomas has been sitting down for an hour. That isn't like him.", run: async ($) => {
         await tell($, `He's in the galley, holding the kettle. He's trying to work out if it can be mended.
    tomas!: I didn't like to say while you were on the radio.
    He opens his coat. He has a tea towel in there, folded over twice. It used to be a white one.
@@ -19933,7 +20875,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    ${f39($, "tk-hand") ? `fintan: How's his grip? The l-last two? …Yes. That's where I'd have lost it, too. Don't you dare. You kept the rest.` : `fintan: Twelve stitches. On a kitchen t-table. I'd have had you, you know. In the tent. I could have *done* with you.`}`) });
       at7(B, "br-last", { last: ($) => say6($, berth2($) && `There's a note on the bed, under the pillow. The blanket's been folded so that you can see it.
    ${f39($, "bt-su") ? `*I never slept in it, really. I only lay there. Thank you for the lamp. S.*` : f39($, "bt-ha") ? `*Her name's Bell. We thought you'd like that. The bed's a good one. It wants a softer pillow. N.*` : `*I scrubbed behind the stove. You don't want to know. A.*`}`) });
-      after5(S3, "a3-powers", { f: "a3-bench", id: "lunch", at: ["long", 18, 11, "A bench, and a man eating a sandwich"], who: [["slade", 18, 12, 3.1]], goal: "There's an hour until anybody can see you. Have a sit down, on the Parade.", run: async ($) => {
+      after6(S3, "a3-powers", { f: "a3-bench", id: "lunch", at: ["long", 18, 11, "A bench, and a man eating a sandwich"], who: [["slade", 18, 12, 3.1]], goal: "There's an hour until anybody can see you. Have a sit down, on the Parade.", run: async ($) => {
         await tell($, `He has a gray suit, and a tidy beard, and half an egg sandwich in greaseproof paper. He moves along without being asked.
    slade: I come out for eleven minutes. It's all there is, between the two o'clock and the quarter past.
    He has a notebook on his knee. It's all figures, in columns, in the smallest writing you've ever seen. He's done the sum twice, and it's come out the same, and he's drawn a line under it.
@@ -20183,7 +21125,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     roster: () => roster,
     route: () => route3,
     sample: () => sample5,
-    spots: () => spots21,
+    spots: () => spots22,
     start: () => start5,
     summary: () => summary10
   });
@@ -20229,7 +21171,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.fx?.("space", "perpetua");
     await reel($, "perpetua");
     await $.say([["neve", "Four thousand people. It’s got the same number of people as Inari, and it’s got a fountain."]]);
-    await go3($, "prom");
+    await go4($, "prom");
     await $.say([["odile", "Welcome home. We say that to everyone. After a while it’s true."], ["odile", "Odile Marchand. Chief Steward. You’ll be the Captain with the interesting coat. Weapons may be worn, provided they’re worn beautifully. I’ll have somebody tie a ribbon on that."], ["juno", "A ribbon."], ["odile", "Gray, I think. For the maul."], ["odile", "There are three rules aboard. One: nobody is hurried. Two: nobody is told what it costs. Three: nobody says anything sad before dinner."], ["neve", "What about after dinner?"]]);
     $.goal("Odile won’t let you into the casino dressed like that. See the bootmaker, on the Promenade.");
   }
@@ -20292,7 +21234,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("pp-want-below");
   }
   async function service($) {
-    if (f40($, "pp-below")) return go3($, "crew");
+    if (f40($, "pp-below")) return go4($, "crew");
     if (!f40($, "pp-want-below")) return $.say([["", "STAFF. It has a small brass plate that says, “Thank you.”"]]);
     await $.say([["", "There’s a slot for a card, and a smell of soap."]]);
     const a = await $.ask("A steward goes past with a tray, and doesn’t see you, politely.", [{ id: "lift", text: "Lift his pass as he goes by.", skill: "sleight", dc: 14 }, { id: "pick", text: "Pick the lock, when nobody’s looking.", skill: "sleight", dc: 14, creep: "staff" }, { id: "fix", text: "Persuade the lock.", skill: "systems", dc: 14, hack: 3 }, { id: "ask", text: "Knock. Ask to be let in.", skill: "persuasion", dc: 12, lever: ["luca-friend", "mina-friend"] }, { id: "no", text: "Not now." }]);
@@ -20300,7 +21242,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say(a.ok ? a.id === "lift" ? [["", "He’s got four trays, two passes, and eyes for neither."]] : a.id === "pick" ? [["", "It’s an old lock. You don’t think that anybody’s ever tried to get in."]] : a.id === "fix" ? [["tomas", "It isn’t even locked. It’s only been told that it is. Poor thing."]] : [["", "A long pause. Then the door opens four inches, and a tired face looks out of it."], ["mina", "Are you lost? You’re not lost. Oh, just come in, before somebody sees you being polite."]] : [["", "An alarm goes off. It’s a harp. A large steward arrives, and apologizes to you, and opens the door for you himself, and writes your name down in a book."], ["juno", "I think we just got thrown in."]]);
     if (!a.ok) $.set("pp-noted");
     $.set("pp-below");
-    await go3($, "crew");
+    await go4($, "crew");
     await $.say([["", "The carpet stops. It stops in a perfectly straight line. After that it’s steel, and steam, and a cook shouting for more spoons."], ["juno", "There it is. There’s always one of these."], ["", "There’s a blackboard by the laundry door. It’s got thirty years of names on it, and nobody’s ever wiped it. You’re halfway past when you see the one near the bottom. FRANKIE. Somebody’s drawn a duck next to it, in a hat."], ["", "Nobody else draws a duck like that."]]);
     $.goal("Find out what’s wrong with the drive. Somebody has been hurt: try the infirmary.");
   }
@@ -20697,9 +21639,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     S.bench ||= [];
     if (!S.bench.length) return $.say([["", "Everyone you have is already coming."]]);
     for (; ; ) {
-      const all2 = [...S.crew, ...S.bench], a = await $.ask(fresh3 ? `Three can come with you. ${NAME5[fresh3]} would make four. Who minds the ship?` : `With you: ${S.crew.map((k) => NAME5[k]).join(", ")}. Aboard: ${S.bench.map((k) => NAME5[k]).join(", ")}. Who stays behind this time?`, [...S.crew.map((k) => ({ id: k, text: `${NAME5[k]} minds the ship.` })), { id: "done", text: fresh3 ? `${NAME5[fresh3]} does, for now.` : "Leave it as it is." }]);
+      const all2 = [...S.crew, ...S.bench], a = await $.ask(fresh3 ? `Three can come with you. ${NAME6[fresh3]} would make four. Who minds the ship?` : `With you: ${S.crew.map((k) => NAME6[k]).join(", ")}. Aboard: ${S.bench.map((k) => NAME6[k]).join(", ")}. Who stays behind this time?`, [...S.crew.map((k) => ({ id: k, text: `${NAME6[k]} minds the ship.` })), { id: "done", text: fresh3 ? `${NAME6[fresh3]} does, for now.` : "Leave it as it is." }]);
       if (a.id === "done") return;
-      const b = S.bench.length === 1 ? { id: S.bench[0] } : await $.ask(`Who comes instead of ${NAME5[a.id]}?`, S.bench.map((k) => ({ id: k, text: NAME5[k] })));
+      const b = S.bench.length === 1 ? { id: S.bench[0] } : await $.ask(`Who comes instead of ${NAME6[a.id]}?`, S.bench.map((k) => ({ id: k, text: NAME6[k] })));
       S.crew = S.crew.map((k) => k === a.id ? b.id : k);
       S.bench = S.bench.map((k) => k === b.id ? a.id : k);
       $.muster(false);
@@ -20748,7 +21690,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.set("metjuno", "mettomas", "kestrel", "fire", "fireout", "told", "answered", "dockdone", "dock-end-air", "imani-done", "imani-free", "imani-aboard", "free", "leaving", "home", "home-done", "letter-crew", "posted");
     $.muster();
   }
-  var FOLK14, rise3, TITLES8, f40, LL, AT3, go3, people11, spots21, dining, HAVE, NAME5, LINK3, route3;
+  var FOLK14, rise3, TITLES8, f40, LL, AT4, go4, people11, spots22, dining, HAVE, NAME6, LINK3, route3;
   var init_perpetua = __esm({
     "rules/perpetua.js"() {
       init_company();
@@ -20770,8 +21712,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       closes("ac", TITLES8);
       f40 = ($, ...x) => $.has(...x);
       LL = perpetua3_exports;
-      AT3 = { prom: [15, 2], casino: [26, 7], suites: [1, 5], opera: [13, 13], crew: [1, 5], drive: [1, 6], baggage: [1, 6], glass: [2, 6], garden: [13, 12], helm: [11, 10], ninth: [13, 11] };
-      go3 = ($, id) => $.move(id, ...AT3[id]);
+      AT4 = { prom: [15, 2], casino: [26, 7], suites: [1, 5], opera: [13, 13], crew: [1, 5], drive: [1, 6], baggage: [1, 6], glass: [2, 6], garden: [13, 12], helm: [11, 10], ninth: [13, 11] };
+      go4 = ($, id) => $.move(id, ...AT4[id]);
       people11 = {
         prom($) {
           const o = [{ id: "odile", x: 12, y: 10, turn: 0.3 }, { id: "luca", x: 3, y: 12, turn: 0.4 }];
@@ -20813,23 +21755,23 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           return [...n, ...o.filter((q13) => !n.some((z) => z.id === q13.id))];
         };
       }
-      spots21 = {
+      spots22 = {
         ship($, p) {
           if (!f40($, "act2")) return;
-          if (f40($, "pp") && port($.S) === "pp") p("tender", 20, 2, f40($, "pp-in") ? "Back to the Perpetua" : "The tender to the Perpetua", f40($, "pp-in") ? ($2) => go3($2, "prom") : board);
+          if (f40($, "pp") && port($.S) === "pp") p("tender", 20, 2, f40($, "pp-in") ? "Back to the Perpetua" : "The tender to the Perpetua", f40($, "pp-in") ? ($2) => go4($2, "prom") : board);
           p("crewpick", 11, 9, "Who comes with you", roster);
           if ($.S.crew.includes("caldis") || ($.S.bench || []).includes("caldis")) p("caldiscabin", 12, 13, "Caldis’s cabin", caldisTalk);
         },
         prom($, p) {
           p("odile", 12, 10, "Odile, Chief Steward", odile);
-          p("tocasino", 0, 6, "The Meridian Room", ($2) => f40($2, "dressed") ? go3($2, "casino") : $2.say([["odile", "In those boots? Captain. The bootmaker’s just across the way. I’ve told him it’s an emergency."]]), true);
-          p("tosuites", 29, 6, "The Long Corridor", ($2) => go3($2, "suites"), true);
-          p("toopera", 15, 14, "The Little Opera", ($2) => go3($2, "opera"), true);
+          p("tocasino", 0, 6, "The Meridian Room", ($2) => f40($2, "dressed") ? go4($2, "casino") : $2.say([["odile", "In those boots? Captain. The bootmaker’s just across the way. I’ve told him it’s an emergency."]]), true);
+          p("tosuites", 29, 6, "The Long Corridor", ($2) => go4($2, "suites"), true);
+          p("toopera", 15, 14, "The Little Opera", ($2) => go4($2, "opera"), true);
           p("service", 20, 13, "A door marked STAFF", service);
-          if (f40($, "job-done")) p("lift9", 12, 12, "The lift to the Ninth Deck", ($2) => go3($2, "ninth"));
-          if (f40($, "pp-bomb")) p("liftb", 12, 13, "The lift to the bridge", ($2) => go3($2, "helm"));
+          if (f40($, "job-done")) p("lift9", 12, 12, "The lift to the Ninth Deck", ($2) => go4($2, "ninth"));
+          if (f40($, "pp-bomb")) p("liftb", 12, 13, "The lift to the bridge", ($2) => go4($2, "helm"));
           p("totender", 15, 1, "The tender, back to your ship", ($2) => $2.move("ship", 20, 2), true);
-          spots10.prom($, p);
+          spots11.prom($, p);
         },
         casino($, p) {
           p("toprom", 27, 7, "The Promenade", ($2) => $2.move("prom", 1, 6), true);
@@ -20837,26 +21779,26 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             p("caldis", 13, 5, "A Vashenti prince, losing", caldis);
             p("varma", 22, 16, "The high table", varma);
           }
-          spots10.casino($, p);
+          spots11.casino($, p);
         },
         suites($, p) {
           p("toprom", 0, 5, "The Promenade", ($2) => $2.move("prom", 28, 6), true);
           if (!f40($, "esc-done")) p("ilya", 11, 5, "Suite Twelve", ilya);
-          spots10.suites($, p);
+          spots11.suites($, p);
         },
         opera($, p) {
           p("toprom", 13, 14, "The Promenade", ($2) => $2.move("prom", 15, 13), true);
           if (f40($, "pp-gala") && !f40($, "pp-told")) p("stage", 13, 4, "The stage", stage2);
-          spots10.opera($, p);
+          spots11.opera($, p);
         },
         crew($, p) {
           p("up", 0, 5, "Up to the Promenade", ($2) => $2.move("prom", 20, 12), true);
-          p("todrive", 27, 5, "The Drive Gallery", ($2) => f40($2, "ls-done") ? go3($2, "drive") : $2.say([["tomas", f40($2, "pp-chief") ? "He said four walls first. I’d do what he says. I’ve worked for men like that. They’re generally right, and they’re always cross." : "Somebody’s hurt in there. Let’s ask before we go poking at what did it."]]), true);
-          p("tohold", 27, 10, "The Baggage Hold", ($2) => go3($2, "baggage"), true);
+          p("todrive", 27, 5, "The Drive Gallery", ($2) => f40($2, "ls-done") ? go4($2, "drive") : $2.say([["tomas", f40($2, "pp-chief") ? "He said four walls first. I’d do what he says. I’ve worked for men like that. They’re generally right, and they’re always cross." : "Somebody’s hurt in there. Let’s ask before we go poking at what did it."]]), true);
+          p("tohold", 27, 10, "The Baggage Hold", ($2) => go4($2, "baggage"), true);
           if (f40($, "esc-done") && !f40($, "pp-table")) p("ilya", 18, 2, "Ilya, among the trousers", ilya);
           p("grigor", 24, 2, "The infirmary", grigor);
           if (!f40($, "pp-drive")) p("tamsin", 7, 10, "An engineer, not eating", tamsin);
-          spots10.crew($, p);
+          spots11.crew($, p);
         },
         drive($, p) {
           p("back", 0, 6, "Below Stairs", ($2) => $2.move("crew", 26, 5), true);
@@ -20870,7 +21812,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         baggage($, p) {
           p("back", 0, 6, "Below Stairs", ($2) => $2.move("crew", 26, 10), true);
           if (f40($, "sab-room") && !f40($, "pp-hold")) p("trunks", 12, 6, "Eleven identical trunks", trunks);
-          spots10.baggage($, p);
+          spots11.baggage($, p);
         },
         helm($, p) {
           p("back", 11, 11, "Down to the Promenade", ($2) => $2.move("prom", 12, 12), true);
@@ -20887,16 +21829,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
         }
       };
-      for (const L2 of [perpetua4_exports, LL, perpetua5_exports, hearts_exports, { spots: { casino: spots9.casino } }]) for (const id in L2.spots) {
-        const a = spots21[id];
-        spots21[id] = ($, p) => {
+      for (const L2 of [perpetua4_exports, LL, perpetua5_exports, hearts_exports, { spots: { casino: spots10.casino } }]) for (const id in L2.spots) {
+        const a = spots22[id];
+        spots22[id] = ($, p) => {
           L2.spots[id]($, p);
           a?.($, p);
         };
       }
       dining = ($) => f40($, "din-on") && !f40($, "din-done");
       HAVE = { 2: "Two parts. That’s half a letter.", 3: "Three parts. That’s most of a letter.", 4: "Four. That’s all of it. That’s the whole letter, that is." };
-      NAME5 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
+      NAME6 = { juno: "Juno", tomas: "Tomas", neve: "Neve", caldis: "Caldis", ledger: "Ledger", cass: "Cass", moru: "Moru" };
       LINK3 = { ship: { "*": "tender" }, prom: { casino: "tocasino", suites: "tosuites", opera: "toopera", crew: "service", drive: "service", baggage: "service", ninth: "lift9", glass: "ladder", garden: "togarden", helm: "liftb", ship: "totender" }, casino: { "*": "toprom" }, suites: { "*": "toprom" }, opera: { "*": "toprom" }, crew: { drive: "todrive", baggage: "tohold", "*": "up" }, drive: { "*": "back" }, baggage: { "*": "back" }, helm: { "*": "back" }, ninth: { "*": "back" }, glass: { "*": "down" }, garden: { "*": "back" } };
       route3 = ($, to) => {
         const l = LINK3[$.S.place];
@@ -21587,7 +22529,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function laid(S, level2) {
     return wires(S.place).filter((w2) => /seen|ours/.test(state(S, w2) || "")).map((w2) => ({ x: w2.x, y: w2.y, id: w2.id, across: w2.across, side: state(S, w2) === "ours" ? "hero" : "wire", dc: 12 + Math.floor(level2 / 3), by: { mineDice: 2 + Math.ceil(level2 / 4), stats: { dmg: 0 }, level: level2, side: "wire" } }));
   }
-  var spent = (S, mines) => {
+  var spent2 = (S, mines) => {
     for (const w2 of wires(S.place)) if (/seen|ours/.test(state(S, w2) || "") && !mines.some((m2) => m2.id === w2.id)) mark2(S, w2, "gone");
   };
 
@@ -21853,202 +22795,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/story.js
   init_kit();
   init_engine();
-
-  // rules/hero.js
-  init_items();
-  init_mods();
-  init_engine();
-
-  // rules/party.js
-  init_engine();
-  var gear2 = (l) => ({ shield: l >= 16 ? "aegis" : l >= 11 ? "fleet" : l >= 6 ? "heavy" : l >= 3 ? "standard" : "light", mk: l >= 15 ? 3 : l >= 10 ? 2 : l >= 5 ? 1 : 0, amk: l >= 15 ? 2 : l >= 10 ? 1 : 0 });
-
-  // rules/hero.js
-  init_bonds();
-  init_moves();
-  init_data();
-  var ABILITIES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };
-  var OLD_LOOK = { pilot: "pilot-m", scout: "scout-f", helm: "armor-m" };
-  var ORIGINS = {
-    station: { name: "Stationborn", text: "You grew up in spin and recycled air. You’re quick on your feet.", skills: ["piloting"], gives: ["+1 movement in every fight"] },
-    ground: { name: "Groundborn", text: "You were raised under a real sky, or something sold as one. You’re hard to wear down.", skills: ["survival"], gives: ["+1 hit point at every level"] },
-    vat: { name: "Vatgrown", text: "You were designed. Somebody thought about what would happen if you were shot.", skills: [], gives: ["The first time you’d drop, you stay up on 1 hit point. It comes back with a full rest"] },
-    synth: { name: "Synthetic", text: "You were built, and you’ve got the paperwork. You were built well.", skills: ["systems"], gives: ["+1 armor, always", "You need no air. Now and then, that’s a choice nobody else gets"] }
-  };
-  var BACKGROUNDS = {
-    soldier: { name: "Soldier", skills: ["athletics", "intimidation"], text: "Soldiers still answer when you use the right voice." },
-    smuggler: { name: "Smuggler", skills: ["deception", "piloting"], text: "You know what a guard is paid, and what he’d rather be paid." },
-    dockhand: { name: "Dockhand", skills: ["engineering", "survival"], text: "Working people tell you things." },
-    envoy: { name: "Envoy", skills: ["insight", "persuasion"], text: "You can hear what a room wants before it asks." },
-    scholar: { name: "Scholar", skills: ["lore", "science"], text: "You have read the old law, not just the poster of it." },
-    medic: { name: "Medic", skills: ["medicine", "perception"], text: "You see who is ill before they say so." }
-  };
-  var CLASS = {
-    vanguard: {
-      name: "Vanguard",
-      text: "Heavy armor, heavy guns. Stands where the others can’t.",
-      main: "str",
-      scores: { str: 17, dex: 12, con: 15, int: 8, wis: 13, cha: 10 },
-      grow: ["con", "dex"],
-      armor: (l) => l >= 3 ? "siege" : "assault",
-      weapons: ["autocannon", "maul"],
-      style: "marksman",
-      skills: ["athletics", "intimidation"],
-      paths: { gunner: ["Gunner", "Suppress with any two-handed gun, and pinned foes have a harder time resisting."], shock: ["Shock", "Rush: as a bonus action, run at a foe."] }
-    },
-    infiltrator: {
-      name: "Infiltrator",
-      text: "Precise shots, quiet feet. Deadly when the target has no cover.",
-      main: "dex",
-      scores: { str: 8, dex: 17, con: 14, int: 13, wis: 12, cha: 11 },
-      grow: ["wis", "con"],
-      armor: () => "weave",
-      weapons: ["smg", "monoblade", "longrifle"],
-      skills: ["stealth", "sleight", "perception", "deception"],
-      expertise: ["stealth", "sleight"],
-      paths: { ghost: ["Ghost", "Stay hidden while moving up to half your speed."], saboteur: ["Saboteur", "Plant a mine: 3d6 thermal to the first foe that steps on it."] }
-    },
-    fieldtech: {
-      name: "Fieldtech",
-      text: "Heals, repairs, breaks machines. Always has a tool for it.",
-      main: "int",
-      scores: { str: 8, dex: 14, con: 14, int: 17, wis: 12, cha: 10 },
-      grow: ["wis", "con"],
-      armor: () => "composite",
-      weapons: ["laspistol", "baton"],
-      skills: ["systems", "engineering", "medicine"],
-      paths: { medic: ["Medic", "Your healing restores extra hit points equal to your level."], droneop: ["Drone Operator", "Your Sentry Drone no longer needs to be sustained."] }
-    },
-    adept: {
-      name: "Adept",
-      text: "Has a gift nobody can explain. Moves things, and people, without touching them.",
-      main: "wis",
-      scores: { str: 10, dex: 14, con: 14, int: 8, wis: 17, cha: 12 },
-      grow: ["cha", "con"],
-      armor: () => "weave",
-      weapons: ["monoblade", "laspistol"],
-      skills: ["insight", "persuasion", "perception"],
-      paths: { warden: ["Warden", "Use Ward to protect an ally within 2 tiles."], reader: ["Reader", "Advantage on every Insight roll, and you see it coming: +1 armor in a fight."] }
-    },
-    pathfinder: {
-      name: "Pathfinder",
-      text: "A patient shot from a long way off. Marks one foe so that everyone’s hits on it hurt more.",
-      main: "dex",
-      scores: { str: 12, dex: 17, con: 14, int: 8, wis: 14, cha: 10 },
-      grow: ["wis", "con"],
-      armor: () => "composite",
-      weapons: ["longrifle", "carbine", "monoblade"],
-      style: "marksman",
-      skills: ["perception", "survival", "stealth"],
-      paths: { longshot: ["Longshot", "+2 to hit with guns if you moved no more than half your speed."], spotter: ["Spotter", "Everyone gets +2 to hit your marked foe."] }
-    },
-    keeper: {
-      name: "Keeper",
-      text: "A shelter that walks. Allies who stand close are harder to hurt, and your touch heals.",
-      main: "wis",
-      scores: { str: 15, dex: 8, con: 14, int: 10, wis: 16, cha: 12 },
-      grow: ["con", "cha"],
-      armor: (l) => l >= 3 ? "siege" : "assault",
-      weapons: ["maul", "pistol"],
-      skills: ["medicine", "insight", "athletics"],
-      paths: { hearth: ["Hearth", "Heal half as much again, and your touch restores shields too."], bastion: ["Bastion", "Your shelter reaches 3 tiles instead of 2."] }
-    },
-    marshal: {
-      name: "Marshal",
-      text: "Wins through other people. Your orders let an ally attack at once, and you can rally broken shields.",
-      main: "cha",
-      scores: { str: 8, dex: 14, con: 14, int: 12, wis: 10, cha: 17 },
-      grow: ["dex", "con"],
-      armor: () => "composite",
-      weapons: ["carbine", "monoblade"],
-      skills: ["persuasion", "intimidation", "lore"],
-      paths: { tactician: ["Tactician", "Attacks you order have advantage."], duelist: ["Duelist", "Once a round, turn aside a hit that only just landed, and strike back if they are close."] }
-    },
-    riftblade: {
-      name: "Riftblade",
-      text: "A blade and a gift. Steps through space to reach a foe, and hits hard on arrival. Nobody taught you this.",
-      main: "wis",
-      scores: { str: 10, dex: 14, con: 14, int: 8, wis: 17, cha: 12 },
-      grow: ["dex", "con"],
-      armor: () => "composite",
-      weapons: ["riftblade", "laspistol"],
-      skills: ["acrobatics", "insight", "perception"],
-      paths: { edge: ["Edge", "Your first attack after a rift step has advantage, and you’re 2 armor harder to hit until your next turn ends."], mirror: ["Mirror", "Once a round, spend 1 Charge to send a shot back at whoever fired it."] }
-    }
-  };
-  var PLAN = { vanguard: ["tough", "critical", "breaker", "guard", "grit", "quick"], infiltrator: ["critical", "marksman", "quick", "breaker", "tough", "swift"], fieldtech: ["reserves", "tuner", "medic", "study", "tough", "quick"], adept: ["reserves", "tuner", "silver", "tough", "quick", "swift"], pathfinder: ["marksman", "critical", "breaker", "quick", "tough", "swift"], keeper: ["tough", "tuner", "medic", "grit", "swift", "quick"], marshal: ["tuner", "tough", "silver", "critical", "quick", "medic"], riftblade: ["tough", "critical", "swift", "grit", "tuner", "quick"] };
-  var CREW = { juno: { name: "Juno", cls: "vanguard", path: "shock", look: "juno" }, neve: { name: "Neve", cls: "infiltrator", path: "ghost", look: "neve" }, tomas: { name: "Tomas", cls: "fieldtech", path: "medic", look: "tomas" }, caldis: { name: "Caldis", cls: "marshal", path: "duelist", look: "caldis" }, ledger: { name: "Ledger", cls: "adept", path: "reader", look: "ledger" }, cass: { name: "Cass", cls: "pathfinder", path: "spotter", look: "cass" }, moru: { name: "Moru", cls: "keeper", path: "hearth", look: "moru" } };
-  var wears = (cls, sc, x) => CLASSES[cls].armor.includes(ARMOR[x].tier) && !(ARMOR[x].str > sc.str);
-  var COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
-  var POINTS = 27;
-  var spent2 = (b) => Object.values(b).reduce((a, n) => a + (COST[n] ?? 99), 0);
-  var sorted = (o) => Object.values(o).sort((a, b) => b - a).join();
-  function apart2(sc, rolled) {
-    const K = Object.keys(ABILITIES);
-    if (!sc || K.some((k) => !Number.isInteger(sc[k]))) return null;
-    let best5 = null;
-    for (const a of K) for (const b of K) {
-      if (a === b) continue;
-      const base3 = Object.fromEntries(K.map((k) => [k, sc[k] - (k === a ? 2 : 0) - (k === b ? 1 : 0)])), c = spent2(base3);
-      if (rolled ? sorted(base3) === [...rolled].sort((x, y) => y - x).join() : c <= POINTS) {
-        if (!best5 || c > best5.c) best5 = { base: base3, plus: [a, b], c };
-      }
-    }
-    return best5;
-  }
-  var fairScores = (cls, sc, rolled) => !!apart2(sc, rolled);
-  var KIT = { vanguard: [["autocannon", "scattergun", "carbine"], ["maul", "axe"]], infiltrator: [["smg", "carbine", "laspistol"], ["monoblade", "baton"]], fieldtech: [["laspistol", "smg", "carbine"], ["baton", "axe"]], adept: [["laspistol", "smg", "carbine"], ["monoblade", "baton"]], pathfinder: [["longrifle", "beamrifle"], ["monoblade", "axe"]], keeper: [["pistol", "scattergun", "carbine"], ["maul", "axe"]], marshal: [["carbine", "smg", "laspistol"], ["monoblade", "baton"]], riftblade: [["laspistol", "smg", "carbine"], ["riftblade", "monoblade"]] };
-  function build(p, level2, extra = {}) {
-    const c = CLASS[p.cls], sc = { ...p.scores || c.scores }, n = Math.floor((level2 - 1) / 3), b = p.boosts || [];
-    for (let i = 0; i < n; i++) {
-      let left3 = 2;
-      const own3 = b[i]?.length === 2;
-      for (const k of [...b[i] || [], c.main, ...c.grow]) if (left3 && sc[k] < 20 && !(own3 && !b[i].includes(k))) {
-        sc[k]++;
-        left3--;
-      }
-    }
-    const o = ORIGINS[p.origin], g = BACKGROUNDS[p.background], t = Math.max(0, Math.floor(level2 / 3) - 1), talents = [...p.talents || []].filter(Boolean);
-    for (const x of PLAN[p.cls]) if (talents.length < t && !talents.includes(x)) talents.push(x);
-    const u = makeHero({ name: p.name, cls: p.cls, level: level2, scores: sc, armor: (extra.arms || []).find((x) => ARMOR[x] && wears(p.cls, sc, x)) || [c.armor(level2), "marineplate", "composite", "weave"].find((x) => wears(p.cls, sc, x)), ...gear2(level2), mk: gear2(level2).mk + (extra.mk || 0), weapons: arm2(arm2(c.weapons, (p.kit || []).filter((k) => KIT[p.cls]?.flat().includes(k))), (extra.arms || []).filter((x) => !WEAPONS[x] || FITS2[p.cls].includes(WEAPONS[x].base || x))), style: c.style, skills: [...p.skills?.length ? p.skills : c.skills, ...o?.skills || [], ...g?.skills || []], expertise: c.expertise?.filter((k) => !p.skills?.length || [...p.skills, ...o?.skills || [], ...g?.skills || []].includes(k)), talents: talents.slice(0, t), path: level2 >= 3 ? p.path : null });
-    if (p.origin === "vat") u.unbreakable = (u.unbreakable || 0) + 1;
-    if (p.origin === "station") u.speed++;
-    if (p.origin === "ground") {
-      u.hpMax += level2;
-      u.hp += level2;
-    }
-    if (p.origin === "synth") u.ac++;
-    u.spMax = u.sp += extra.sp || 0;
-    u.kits = 1 + (extra.kits || 0);
-    u.look = p.look;
-    u.origin = p.origin;
-    u.background = p.background;
-    u.id = p.id;
-    u.scores = sc;
-    u.gear = (extra.arms || []).filter((x) => !WEAPONS[x]);
-    learn(u, known2(p, level2), apply);
-    u.sp = u.spMax;
-    u.odMax = u.overdrive || 0;
-    u.unbShort = (u.unbreakable || 0) - (p.origin === "vat" ? 1 : 0);
-    if (extra.bond) apply(u, extra.bond);
-    u.unbMax = u.unbreakable || 0;
-    dress(u, extra.arms);
-    if (extra.fit) fitUp(u, extra.fit);
-    return u;
-  }
-  function arm2(list, arms2 = []) {
-    const o = [...list];
-    for (const id of arms2 || []) {
-      if (!WEAPONS[id]) continue;
-      const i = o.findIndex((w2) => !!WEAPONS[w2].melee === !!WEAPONS[id].melee);
-      if (i >= 0) o[i] = id;
-    }
-    return o;
-  }
-  var FITS2 = { vanguard: ["autocannon", "arcgun", "beamrifle", "carbine", "scattergun", "burstrifle", "torch", "railrifle", "sawnoff", "harpoon", "shouter", "prism", "maul", "pike", "arcmaul", "axe", "gloves"], infiltrator: ["baton", "smg", "longrifle", "beamrifle", "carbine", "laspistol", "needler", "handcannon", "railrifle", "sawnoff", "chatter", "flarepistol", "prism", "monoblade", "heatknife", "cutlass", "sickle", "cable"], fieldtech: ["laspistol", "arcgun", "carbine", "beamrifle", "smg", "needler", "burstrifle", "torch", "handcannon", "chatter", "flarepistol", "chiller", "harpoon", "baton", "heatknife", "cable", "axe"], adept: ["baton", "laspistol", "smg", "carbine", "needler", "riftgun", "flarepistol", "chiller", "monoblade", "heatknife", "fork", "gloves", "sickle"], pathfinder: ["longrifle", "beamrifle", "carbine", "arcgun", "railrifle", "burstrifle", "handcannon", "harpoon", "prism", "flarepistol", "monoblade", "cutlass", "heatknife", "sickle", "axe"], keeper: ["scattergun", "carbine", "laspistol", "riftgun", "torch", "handcannon", "sawnoff", "shouter", "chiller", "maul", "pike", "arcmaul", "fork", "axe", "gloves"], marshal: ["baton", "carbine", "beamrifle", "smg", "laspistol", "arcgun", "burstrifle", "handcannon", "needler", "chatter", "sawnoff", "harpoon", "monoblade", "cutlass", "heatknife", "cable"], riftblade: ["laspistol", "smg", "carbine", "needler", "riftgun", "flarepistol", "sawnoff", "chiller", "fork", "cutlass", "monoblade", "sickle", "cable", "gloves"] };
-  for (const c in FITS2) for (const w2 of CLASS[c].weapons) if (!FITS2[c].includes(w2)) FITS2[c].push(w2);
-  var kindOf = slotFor;
-  var canCarry = (cls, id) => worn(id) ? !(worn(id)[5].charge && !CLASSES[cls].power && !CLASSES[cls].charge && Object.keys(worn(id)[5]).length < 2) : ARMOR[id] ? CLASSES[cls].armor.includes(ARMOR[id].tier) && (!ARMOR[id].str || CLASS[cls].scores.str >= ARMOR[id].str) && (ARMOR[id].tier !== "light" || !CLASSES[cls].armor.includes("medium")) : FITS2[cls].includes(WEAPONS[id].base || id) && CLASS[cls].weapons.some((w2) => !!WEAPONS[w2].melee === !!WEAPONS[id].melee);
+  init_hero();
 
   // rules/talk.js
   init_engine();
@@ -22078,6 +22825,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
 
   // rules/talk.js
+  var SKILL_NAME = { athletics: "Athletics", acrobatics: "Acrobatics", piloting: "Piloting", sleight: "Sleight", stealth: "Stealth", engineering: "Engineering", lore: "Lore", science: "Science", systems: "Systems", insight: "Insight", medicine: "Medicine", perception: "Perception", survival: "Survival", deception: "Deception", intimidation: "Intimidation", persuasion: "Persuasion" };
   var newTalk = (scene) => ({ scene, flags: /* @__PURE__ */ new Set(), used: /* @__PURE__ */ new Set(), strain: 0, standing: {}, end: null });
   var has5 = (t, f58) => (Array.isArray(f58) ? f58 : [f58]).some((x) => t.flags.has(x));
   function look(t, o, heroes) {
@@ -22115,104 +22863,104 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/edges.js
   var EDGE2 = {
-    "arrivals|Masked Order Captain": [0.5, -3.5],
-    "baggage|House Blade Oren": [4.5, -2],
-    "baggage|Masked Corporal": [4.5, 1],
-    "baggage|Porter, paid in jam": [3, -0.5],
-    "bay|Commander Sable": [8, 3],
-    "bay|Overseer Maddox": [9, 6],
-    "casino|A Guest With a Knife": [-5, -2.5],
-    "causeway|Captain Merrily Hogg": [3, 0],
-    "causeway|Cordon Cleanser": [11, 12.5],
-    "causeway|The Street Sweeper": [12, 9],
-    "causeway|Wrecker Chief": [3, -0.5],
-    "cells|Wrecker Mate": [3, 6],
-    "choir|Chief Harker": [1.5, -0.5],
-    "cloister|House Blade Captain": [10.5, 7],
-    "crew|Guard Captain Halloran": [5.5, 1.5],
-    "cutter|Cutter Sergeant": [6.5, 2.5],
-    "dark|The Twelfth": [7.5, 2.5],
-    "deep|Shaft Stalker": [10.5, 1.5, 2],
-    "door|Cordon Cleanser": [5.5, 4.5],
-    "door|Masked Adept": [11, 5],
-    "drive|Hull Mender": [-1.5, -2],
-    "drive|Masked Rearguard": [0.5, -1.5],
-    "el|Continuance Sergeant": [-0.5, 8],
-    "floor|Sock Guard": [7.5, 2],
-    "gallery|Gallery Stalker": [11, 2],
-    "glass|Lieutenant Lisle": [-1, -4],
-    "guard|Guard": [8.5, 7.5],
-    "helm|Lieutenant Lisle": [5.5, 1],
-    "hollow|Old Gardener, the Deaf One": [12, 8.5],
-    "hulk|Landfall Sergeant": [0.5, -3],
-    "hulk|The Night Nurse": [9, 2.5],
-    "intake|The Sweeper": [5, 3],
-    "kestrel|Desperate Pilot": [3, 2.5],
-    "kestrel|Varo": [1, -1],
-    "kettle|Bailiff Boilerman": [5.5, 2],
-    "kettle|Landfall Welder": [-2, -4],
-    "kettle|The Digger’s Left Hand": [9, 5.5],
-    "lanes|Landfall Captain Voll": [3.5, -4.5],
-    "lanes|Masked Adept": [3, -0.5],
-    "lanes|Masked Colonel": [6, 1],
-    "lanes|Masked Sergeant": [0, -2.5],
-    "lantern|Big Olwen": [4.5, 5],
-    "lantern|Old Gardener": [6.5, 1],
-    "laststep|Pruner": [11, 11.5],
-    "long|Masked Order Captain": [-1.5, -2.5],
-    "long|Office Guard with a filing cabinet": [-5.5, -2.5],
-    "loop|Meter Man Doyle": [4.5, 3.5],
-    "lungs|The Ship-Lifter": [1, -6],
-    "meadow|Masked Handler": [0.5, -2],
-    "mere|Lily Skimmer": [10.5, 3.5],
-    "mere|The Dredger": [0.5, -3.5],
-    "mere|Warden Brandt": [6.5, 2],
-    "mile|Bailiff Collector": [2, -3.5],
-    "mile|Ice Hunter": [-1, -2],
-    "mile|Landfall Outrider": [5, 4],
-    "mile|The Bear": [12, 10],
-    "mile|The Digger": [11.5, 5.5],
-    "mile|The Old Plow": [1, -2],
-    "mine|Shaft Gunner": [13, 9.5],
-    "ninth|House Captain": [7, 1],
-    "pier|Meter Captain": [-4.5, -1.5],
-    "plague|Cordon Cleanser": [9, 11],
-    "post|Freight Cutter": [1.5, -1],
-    "post|Marine Sergeant": [2.5, -2.5],
-    "prom|House Butler, assisting": [-0.5, -5],
-    "prom|Masked Breaker": [7, 4],
-    "redoubt|Landfall Captain Voll": [3.5, 0],
-    "redoubt|Landfall Jonas": [3, 2.5],
-    "refectory|Cordon Proctor Chief": [7, 7],
-    "residence|Masked Colonel": [6.5, 2],
-    "river|Continuance Sergeant": [9, 7],
-    "river|Sorting Machine": [0.5, -3],
-    "seabed|Pipe Claw": [5, 2.5],
-    "seabed|The Trawler": [1.5, -1],
-    "ship|Boarding Sergeant": [3.5, 0],
-    "ship|Stowaway Drone": [4, -1.5],
-    "ship|Wrecker": [10.5, 5],
-    "skerry|Bailiff Rifle": [1, -1.5],
-    "skerry|Bailiff Sergeant": [4, 2.5],
-    "skerry|Landfall Rifle": [4, 0],
-    "slips|Continuance Dockmaster": [10, -0.5],
-    "spine|Masked Breacher": [6, 0],
-    "stair|Bailiff Chief": [0, -1.5],
-    "stair|Man with the Matches": [9, 3.5],
-    "stones|Masked Handler": [12, 11.5],
-    "strand|Bailiff Sergeant": [11.5, 5],
-    "strand|Mr. Stubbs, from Dray": [6, 3],
-    "strand|Professor Quell": [11, 6],
-    "suites|Academy Porter": [5, 11.5],
-    "suites|House Butler": [4, 4.5],
-    "suites|House Valet": [1, -3],
-    "terrace|Clearance Sergeant": [-4, -4.5],
-    "thirteen|Chief Harker": [3, -3],
+    "arrivals|Masked Order Captain": [-0.5, -3.5, -2.5],
+    "baggage|House Blade Oren": [7, 0, 4.5],
+    "baggage|Masked Corporal": [6.5, 0.5, 3.5],
+    "baggage|Porter, paid in jam": [4.5, 0, 3],
+    "bay|Commander Sable": [9.5, 3.5, 4.5],
+    "bay|Overseer Maddox": [10.5, 6.5],
+    "casino|A Guest With a Knife": [-7.5, -0.5, 0],
+    "causeway|Captain Merrily Hogg": [3.5, -0.5, 1],
+    "causeway|Cordon Cleanser": [10, 12, 10.5],
+    "causeway|The Street Sweeper": [12.5, 8.5, 11.5],
+    "causeway|Wrecker Chief": [5.5, 1, 7],
+    "cells|Wrecker Mate": [3, 5, 4.5],
+    "choir|Chief Harker": [3, -1.5, 3],
+    "cloister|House Blade Captain": [10, 7, 9.5],
+    "crew|Guard Captain Halloran": [6, 2, 6],
+    "cutter|Cutter Sergeant": [0, 0.5, 0.5],
+    "dark|The Twelfth": [9, 4],
+    "deep|Shaft Stalker": [6, 2.5, 4],
+    "door|Cordon Cleanser": [1, 1, 2],
+    "door|Masked Adept": [9, 4.5, 9.5],
+    "drive|Hull Mender": [-1, -2, 2.5],
+    "drive|Masked Rearguard": [2.5, -0.5, 2],
+    "el|Continuance Sergeant": [1, 10, 7],
+    "floor|Sock Guard": [4.5, 3, 4.5],
+    "gallery|Gallery Stalker": [9.5, 3, 7.5],
+    "glass|Lieutenant Lisle": [0.5, -5.5, -2.5],
+    "guard|Guard": [7.5, 7, 9.5],
+    "helm|Lieutenant Lisle": [6, 0.5, 6],
+    "hollow|Old Gardener, the Deaf One": [12, 10, 13],
+    "hulk|Landfall Sergeant": [2.5, -2, 0],
+    "hulk|The Night Nurse": [10.5, 2.5],
+    "intake|The Sweeper": [5.5, 4, 3.5],
+    "kestrel|Desperate Pilot": [3.5, 1, 4],
+    "kestrel|Varo": [1, -2, -1.5],
+    "kettle|Bailiff Boilerman": [3.5, 0, 2.5],
+    "kettle|Landfall Welder": [-3.5, -4.5, -6],
+    "kettle|The Digger’s Left Hand": [7, 5, 5],
+    "lanes|Landfall Captain Voll": [-2.5, -5, -6.5],
+    "lanes|Masked Adept": [2.5, -2.5, -1.5],
+    "lanes|Masked Colonel": [2, -1, -3.5],
+    "lanes|Masked Sergeant": [-1.5, -3.5, -3],
+    "lantern|Big Olwen": [4, 5.5, 6],
+    "lantern|Old Gardener": [9, 4, 8],
+    "laststep|Pruner": [11.5, 10.5],
+    "long|Masked Order Captain": [-0.5, -3, -0.5],
+    "long|Office Guard with a filing cabinet": [-2.5, -1.5, -1.5],
+    "loop|Meter Man Doyle": [1.5, -1, -1],
+    "lungs|The Ship-Lifter": [-0.5, -5.5, -1.5],
+    "meadow|Masked Handler": [-1.5, -3, -2],
+    "mere|Lily Skimmer": [8, 4, 4],
+    "mere|The Dredger": [3, -3, 2],
+    "mere|Warden Brandt": [3.5, 1, 2.5],
+    "mile|Bailiff Collector": [2.5, -2, 1],
+    "mile|Ice Hunter": [-3.5, -5.5, -7.5],
+    "mile|Landfall Outrider": [4, 5.5, 7.5],
+    "mile|The Bear": [12.5, 11.5],
+    "mile|The Digger": [11, 4.5, 9],
+    "mile|The Old Plow": [4, -1.5, 0.5],
+    "mine|Shaft Gunner": [12.5, 13],
+    "ninth|House Captain": [4.5, 1, 6],
+    "pier|Meter Captain": [-2.5, -4.5, -7.5],
+    "plague|Cordon Cleanser": [8, 10.5, 9.5],
+    "post|Freight Cutter": [-0.5, -2, -0.5],
+    "post|Marine Sergeant": [0.5, -2.5, -4.5],
+    "prom|House Butler, assisting": [1, -3.5],
+    "prom|Masked Breaker": [9, 3.5, 4],
+    "redoubt|Landfall Captain Voll": [4, 0.5],
+    "redoubt|Landfall Jonas": [-1.5, 1.5, 1],
+    "refectory|Cordon Proctor Chief": [3, 4.5, 3],
+    "residence|Masked Colonel": [6, 3, 3.5],
+    "river|Continuance Sergeant": [7.5, 9, 9.5],
+    "river|Sorting Machine": [-6.5, -5.5, -8.5],
+    "seabed|Pipe Claw": [3.5, -1, 0.5],
+    "seabed|The Trawler": [4, -1, 2],
+    "ship|Boarding Sergeant": [4, 0.5, 0],
+    "ship|Stowaway Drone": [-0.5, -0.5, -0.5],
+    "ship|Wrecker": [8.5, 6, 6],
+    "skerry|Bailiff Rifle": [4, -2, 0],
+    "skerry|Bailiff Sergeant": [6, 2, 5.5],
+    "skerry|Landfall Rifle": [5.5, -1, 2],
+    "slips|Continuance Dockmaster": [10, -1],
+    "spine|Masked Breacher": [10, 4.5, 8],
+    "stair|Bailiff Chief": [-4.5, -5, -6.5],
+    "stair|Man with the Matches": [3.5, 1.5, 1.5],
+    "stones|Masked Handler": [11, 10, 8.5],
+    "strand|Bailiff Sergeant": [11, 9, 11.5],
+    "strand|Mr. Stubbs, from Dray": [7, 1.5],
+    "strand|Professor Quell": [8, 4, 5.5],
+    "suites|Academy Porter": [11, 12, 12.5],
+    "suites|House Butler": [3, 6.5, 6],
+    "suites|House Valet": [0.5, -4, -2],
+    "terrace|Clearance Sergeant": [-3.5, -4.5],
+    "thirteen|Chief Harker": [3, -2.5, 0],
     "thirteen|Clearance Sergeant": [2, -1],
-    "tunnel|Scrubber, off its lead": [11, 2.5],
-    "undercroft|Steward": [12, 12.5],
-    "undercroft|The Lung": [12, 7.5],
-    "under|Deputy Crane": [4.5, 3]
+    "tunnel|Scrubber, off its lead": [6.5, 0.5, -1],
+    "undercroft|Steward": [11, 12],
+    "undercroft|The Lung": [12, 9.5, 12],
+    "under|Deputy Crane": [7, 2.5, 5]
   };
 
   // rules/edge.js
@@ -22286,7 +23034,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var aimed = (s, t) => s.aim?.r === s.round && s.aim.n[t.id] || 0;
   var crowding = (s, t, e) => {
     const early = s.round < 3, hurt2 = 1 - (t.hp + t.sp) / Math.max(1, t.hpMax + t.spMax);
-    return -e * ((early ? 0.5 : 0.22) * aimed(s, t) + (early ? 0.7 * hurt2 : 0));
+    return -e * ((early ? 0.7 : 0.22) * aimed(s, t) + (early ? 0.95 * hurt2 : 0));
   };
   var marked = (s, u, t) => {
     if (!t) return;
@@ -22317,16 +23065,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const [x, y] = at3(place, o.x, o.y);
     return { ...o, x, y };
   }) : l;
-  var step2 = (place, x, y, lead4) => {
+  var step3 = (place, x, y, lead4) => {
     const p = at3(place, x, y);
     if (!lead4) return p;
     const o = was(place, lead4.x, lead4.y), d0 = Math.hypot(x - o[0], y - o[1]), map2 = PLACES[place].map, d1 = lit(map2, lead4).get(p.map(Math.round) + "") ?? 99;
     if (d1 <= d0 * 1.35 + 4) return p;
-    const open4 = (a, b) => map2[b]?.[a] === ".", seen4 = lit(map2, lead4);
+    const open5 = (a, b) => map2[b]?.[a] === ".", seen4 = lit(map2, lead4);
     let best5 = p, k = 1e9;
     for (let b = 0; b < map2.length; b++) for (let a = 0; a < map2[b].length; a++) {
       const w2 = seen4.get(a + "," + b);
-      if (w2 === void 0 || !open4(a, b)) continue;
+      if (w2 === void 0 || !open5(a, b)) continue;
       const e = Math.abs(w2 - d0 * 1.15) * 1.5 + Math.hypot(a - p[0], b - p[1]) * 0.35 + Math.hypot(a - lead4.x - (x - o[0]), b - lead4.y - (y - o[1])) * 0.6;
       if (e < k) {
         k = e;
@@ -22353,35 +23101,35 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     memo4 = { map: map2, id, d };
     return d;
   }
-  var foes2 = (place, l, lead4) => PLACES[place]?.moved ? l.map(([k, x, y, ...r]) => [k, ...step2(place, x, y, lead4), ...r]) : l;
-  var goal = (place, g, lead4) => !g || !PLACES[place]?.moved ? g : { ...g, zone: g.zone?.map(([x, y]) => at3(place, x, y)), points: g.points?.map(([x, y, ...r]) => [...step2(place, x, y, lead4), ...r]), waves: g.waves?.map((w2) => ({ ...w2, foes: foes2(place, w2.foes, lead4) })), ward: g.ward && foes2(place, [g.ward], lead4)[0] };
+  var foes2 = (place, l, lead4) => PLACES[place]?.moved ? l.map(([k, x, y, ...r]) => [k, ...step3(place, x, y, lead4), ...r]) : l;
+  var goal = (place, g, lead4) => !g || !PLACES[place]?.moved ? g : { ...g, zone: g.zone?.map(([x, y]) => at3(place, x, y)), points: g.points?.map(([x, y, ...r]) => [...step3(place, x, y, lead4), ...r]), waves: g.waves?.map((w2) => ({ ...w2, foes: foes2(place, w2.foes, lead4) })), ward: g.ward && foes2(place, [g.ward], lead4)[0] };
   function clear(map2, from, zone, far2 = 17) {
     if (!zone?.length) return zone;
-    const open4 = (x, y) => {
+    const open5 = (x, y) => {
       const c = map2[y]?.[x];
       return c === "." || c === "^";
-    }, key2 = (x, y) => x + "," + y, back2 = /* @__PURE__ */ new Map([[key2(from.x, from.y), null]]), q13 = [[from.x, from.y]], goal3 = new Set(zone.map(([x, y]) => key2(x, y)));
+    }, key3 = (x, y) => x + "," + y, back3 = /* @__PURE__ */ new Map([[key3(from.x, from.y), null]]), q13 = [[from.x, from.y]], goal3 = new Set(zone.map(([x, y]) => key3(x, y)));
     let end = null;
     for (let i = 0; i < q13.length && !end; i++) {
       const [x, y] = q13[i];
-      if (goal3.has(key2(x, y))) {
+      if (goal3.has(key3(x, y))) {
         end = [x, y];
         break;
       }
       for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-        const k = key2(x + a, y + b);
-        if (!back2.has(k) && open4(x + a, y + b) && (!a || !b || open4(x + a, y) && open4(x, y + b))) {
-          back2.set(k, [x, y]);
+        const k = key3(x + a, y + b);
+        if (!back3.has(k) && open5(x + a, y + b) && (!a || !b || open5(x + a, y) && open5(x, y + b))) {
+          back3.set(k, [x, y]);
           q13.push([x + a, y + b]);
         }
       }
     }
     if (!end) return zone;
     const way = [end];
-    while (back2.get(key2(...way[0]))) way.unshift(back2.get(key2(...way[0])));
+    while (back3.get(key3(...way[0]))) way.unshift(back3.get(key3(...way[0])));
     if (way.length <= far2 + 3) return zone;
     const [cx, cy] = way[far2], near3 = [];
-    for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) if (open4(x, y) && Math.hypot(x - cx, y - cy) < 2.3) near3.push([x, y]);
+    for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) if (open5(x, y) && Math.hypot(x - cx, y - cy) < 2.3) near3.push([x, y]);
     return near3;
   }
 
@@ -22538,14 +23286,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     // The journal. done: true when a mission is finished, whatever the outcome.
     quest(id, title3, text, done5 = false) {
-      const q13 = this.S.quests ||= {}, was2 = q13[id];
+      const q13 = this.S.quests ||= {}, was2 = q13[id], n = (was2?.n || 0) + (done5 ? 0 : 1), size = n <= 1 ? 0 : n <= 3 ? 1 : 2;
       if (done5 && !was2?.d) {
-        this.pay(this.has("act2") ? 35 : 50);
-        this.xp(PAY.job);
+        this.pay(this.has("act2") ? [25, 35, 50][size] : 50);
+        this.xp(Math.round(PAY.job * (this.has("act2") ? [0.7, 1, 1.4][size] : 1)));
       }
       if (!was2 && !done5) this.S.track = id;
       if (done5 && this.S.track === id) this.S.track = null;
-      q13[id] = { t: title3, s: text, d: done5 };
+      q13[id] = { t: title3, s: text, d: done5, n };
       this.ui.note?.(done5 ? `Finished: ${title3}` : was2 ? `Journal: ${title3}` : `New mission: ${title3}`);
     }
     active(id) {
@@ -22641,6 +23389,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     // Money, and what it buys
     pay(n) {
       const S = this.S;
+      if (n > 0 && jobs(S).includes("caldis")) n = Math.round(n * (1 + JOB.caldis.pay));
       S.money = Math.max(0, (S.money || 0) + n);
       if (n > 0) this.ui.note?.(`+${n} marks`);
       this.ui.sound?.("coins");
@@ -22685,7 +23434,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         t.cls = c;
         t.path = S.level >= 3 ? Object.keys(CLASS[c].paths)[0] : null;
       }
-      Object.assign(t, { scores: scores || null, boosts: [], talents: [], moves: [], knacks: [], last: null });
+      Object.assign(t, { scores: scores || null, boosts: [], tree: [], ranks: {}, talents: null, moves: null, knacks: [], last: null });
       const A = S.arms?.[id];
       if (A) S.arms[id] = A.filter((x) => canCarry(c, x));
       this.muster(false);
@@ -22744,6 +23493,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     like(id, n) {
       if (stranger(this.S, id)) return;
+      if (n) (this.S.turned ||= {})[id] = [n > 0 ? 1 : -1, this.S.place];
       const r0 = rank(this.S.likes[id] || 0, id);
       if (n > 0 && this.S.soul?.cool?.[id]) n = Math.ceil(n / 2);
       this.S.likes[id] = Math.min(limit(this.S, id), (this.S.likes[id] || 0) + n);
@@ -23024,7 +23774,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       this.S.fought = true;
       for (const u of list) (this.S.foes ||= {})[u.kind] = (this.S.foes[u.kind] || 0) + 1;
       const mines = [...laid(this.S, LV), ...how.mines || []], won = await this.ui.fight(this.party, list, PLACES[this.S.place], g, this.S.bag ||= {}, { mines, how });
-      spent(this.S, mines.left || mines);
+      spent2(this.S, mines.left || mines);
       if (this.S.quiet) delete this.S.quiet[this.S.place];
       if (this.S.loud) delete this.S.loud[this.S.place];
       for (const u of nv?.quick || []) delete u.quick;
@@ -23035,7 +23785,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const up4 = this.party.filter((u) => !u.down && !u.dead);
         if (up4.length === 1 && this.party.length > 1) this.S.lone = 1;
         if (this.party.every((u) => !u.stats?.taken)) this.S.clean = 1;
-      } else this.S.beaten = (this.S.beaten || 0) + 1;
+      } else {
+        this.S.beaten = (this.S.beaten || 0) + 1;
+        const fee = Math.min(this.S.money || 0, Math.max(5, Math.min(50, Math.round((this.S.money || 0) * 0.05))));
+        if (fee > 0) {
+          this.S.money -= fee;
+          this.ui.note?.(`Patched up, and ${fee} marks poorer.`);
+        }
+      }
       if (list.some((u) => u.missed)) this.S.missed = 1;
       if (won) {
         if (!this.settled) this.xp(PAY.fight);
@@ -23183,6 +23940,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       while (this.S.level < n) {
         const l = ++this.S.level;
         this.S.xp = Math.max(this.S.xp || 0, NEED2[l]);
+        for (const id of this.S.bench || []) ((this.S.owed ||= {})[id] ||= []).push(l);
         await this.ui.levelup(l, this.S.hero);
       }
       this.muster();
@@ -23221,7 +23979,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           u.hp = u.hpMax;
           u.charge = u.chargeMax;
           u.kits = Math.max(u.kits, u.kitBase || 1 + (S.perks.kits || 0));
-        } else breather(u, cook ? 0.75 : 0.5);
+        } else breather(u, Math.min(0.95, (cook ? 0.75 : 0.5) + (jobs(S).includes("moru") ? JOB.moru.rest : 0)));
         fresh(u);
       }
       return true;
@@ -23363,6 +24121,154 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/act1.js
   init_character();
+
+  // rules/voices.js
+  var along2 = ($, w2) => $.S.crew.includes(w2);
+  var VOICES = [
+    // ---------- Neve, who keeps count: what you did on Inari, before anybody had asked her aboard ----------
+    ["pp", "pp-in", "neve", "I’ll have the bed by the door. You’d only put me out of any other one.", ($) => $.has("nv-out")],
+    ["pp", "pp-below", "neve", "There’s one way off this deck, and it’s got a man standing in it. You moved out of a doorway for me once. Nobody’s moving for them.", ($) => $.has("nv-room")],
+    ["om", "om-farid", "neve", "They’ve been knocking here for a year. You can tell by how polite they’ve got. You said once that knocking was all it took. I’m holding you to that.", ($) => $.has("fn-knock")],
+    ["om", "om-choice", "neve", "It’s one for a lot again, isn’t it? I was there the last time you did that sum.", ($) => $.has("dock-end-give")],
+    ["tn", "tn-meet1", "neve", "There’s a letter here as well, and everybody knows what’s in it but them. You never opened yours. I used to think that was the annoying part.", ($) => $.has("nv-told")],
+    // ---------- The Perpetua: Ledger (from Ombra) and Cass (from Tern) ----------
+    ["pp", "pp-in", "ledger", "There are four beds, and four of you. I do not sleep. It is the first time that a room has come out even."],
+    ["pp", "pp-in", "cass", "There are oranges, sir. In a bowl. Nobody’s guarding them. …I’ve put one in my pocket. I’ll put it back if it’s an offense."],
+    ["pp", "pp-flicker", "ledger", "The lights went out for a little under two seconds. Nobody at the tables looked up. I have made a note of who did not."],
+    ["pp", "pp-flicker", "cass", "That was the mains, sir. Two seconds. At the Post I’d have had to log that. I don’t think anybody here’s got a log."],
+    ["pp", "pp-below", "cass", "They’re paid in chips, sir, and they can’t go upstairs to spend them. We had a word for that at home. It wasn’t a polite one."],
+    ["pp", "pp-below", "ledger", "Six hundred crew, and two hundred bunks. I did not ask. It is written on the back of a door, in pencil, with the working shown."],
+    ["pp", "pp-chief", "ledger", "He listens to the engine through the wall. I have seen people do that at a bedside. I did not know that it was done for machines."],
+    ["pp", "pp-chief", "cass", "He got burned keeping her running, and they’ve propped him up on the laundry’s pillows. I’d like to salute him, sir. I don’t know if it’s done."],
+    ["pp", "pp-drive", "cass", "Somebody filed that on purpose, sir, and then swept up after. That’s not a wrecker. That’s somebody who’s been given an order and hates it."],
+    ["pp", "pp-drive", "ledger", "Three teeth, filed, and the filings taken away. Whoever it was kept a tidy account. I find that I cannot dislike them properly."],
+    ["pp", "din-done", "ledger", "He cut the fish into thirty pieces and ate none of them. I counted. It seemed rude to do anything else with the time."],
+    ["pp", "din-done", "cass", "I didn’t know which fork, sir. Mrs. Pereira moved the right one an inch toward me, every course. She never once looked."],
+    ["pp", "pp-ilya", "cass", "Two men on the door of somebody who lives on toast. That’s a guard detail, sir. You don’t guard toast."],
+    ["pp", "pp-ilya", "ledger", "Mr. Marsh’s hand is very good. It gets better toward the end of the pile. That is generally where people stop believing what they are writing."],
+    ["pp", "pp-truth", "cass", "“Nobody’s fault.” That’s what the report said about the *Good Intent*, sir. Word for word."],
+    ["pp", "pp-truth", "ledger", "“It will be nobody’s fault.” I have that sentence written down a great many times, from Ombra. It was not true there either."],
+    ["pp", "pp-bomb", "cass", "Four pins, sir, and she did it with a spanner and her teeth. I’d follow that stoker anywhere."],
+    ["pp", "pp-bomb", "ledger", "They gave it a clock. I think that was meant kindly. It is hard to be sure, with people who all wear the same face."],
+    ["pp", "pp-told", "cass", "They’re queuing, sir. Six deep, and saying “after you.” At home they walked out on the ice in their slippers. It’s the same thing. It’s only got better shoes.", ($) => $.has("pp-tell")],
+    ["pp", "pp-told", "cass", "They’re dancing, sir. All of them. I keep looking at the doors. I know which ones I’d want open.", ($) => !$.has("pp-tell")],
+    ["pp", "pp-told", "ledger", "I have not seen so long a queue behave so well. I am keeping the count, in case one of them should ask afterward whether they were in it.", ($) => $.has("pp-tell")],
+    ["pp", "pp-told", "ledger", "Four thousand people are dancing, and not one of them has been told. I have written that down. I have not decided which column it belongs in.", ($) => !$.has("pp-tell")],
+    ["pp", "pp-end", "ledger", "Captain Pereira asked me what it is like to arrive. I said that I had only done it the once, and that I recommended it."],
+    ["pp", "pp-end", "cass", "There’s a light ahead, sir, and it isn’t going past. I’ve never seen a captain so pleased to be somewhere."],
+    // ---------- Ombra: Caldis (from the Perpetua) and Cass ----------
+    ["om", "om-farid", "caldis", "All those years, and the old man put down his hoe to say so. My father would have sent a note. Through a secretary. In verse."],
+    ["om", "om-farid", "cass", "It’s warm, sir. All the time. I keep undoing my collar and doing it up again. …Mr. Reyhani’s father looked at my boots. I think they’re wrong for here."],
+    ["om", "om-hale", "caldis", "A factor in a suit that’s too big for him, with an umbrella where it doesn’t rain. I’ve been that young man, Captain. I had a better tailor, and no more idea."],
+    ["om", "om-hale", "cass", "He’s got an umbrella stand, sir. With an umbrella in it. I think it’s the saddest thing I’ve seen since I left home."],
+    ["om", "ls-fight", "caldis", "They gave a receipt. I do admire that. My people only ever gave a speech."],
+    ["om", "ls-fight", "cass", "They said “sorry,” sir, and they were careful with the sacks. It was still next year’s seed. Being polite about it doesn’t make it an order you ought to follow."],
+    ["om", "om-ledger", "caldis", "A machine in a straw hat has asked me whether I knew anybody who died here. I said no. It wrote that down as though it were an answer worth having.", ($) => !along2($, "ledger")],
+    ["om", "om-ledger", "cass", "It asked me if I knew anybody who died here, sir. I said seven, but not here. It said that it would keep them on a separate sheet."],
+    ["om", "me-pump", "caldis", "It’s saying their names, Captain. I’ve stood in a great many halls where the dead were read out. It was always to make a point. Nobody ever did it just to keep count."],
+    ["om", "me-pump", "cass", "It’s reading out a list, sir. All night, by the sound of it. I did that for five years and thought nobody heard. …Somebody ought to tell it they’re listening."],
+    ["om", "om-thirteen", "caldis", "Mushroom soup, mushroom bread, and a third thing. I have eaten at a great many courts, Captain, and been less well looked after at every one."],
+    ["om", "om-thirteen", "cass", "They say who isn’t here first, sir, and then who is. We only ever did the second part at home. I think we’d got it the wrong way round."],
+    ["om", "om-voice", "caldis", "That’s the whole trick, then. One collar, on one tree, with a company’s name on it. You could hold a planet with less. People have."],
+    ["om", "om-voice", "cass", "“Do not adjust.” That’s a regulation plate, sir, the same as ours. It’s even got the same screws."],
+    ["om", "om-choice", "caldis", "Whatever you’d chosen, somebody was going to call it theft. I’d stand next to you for this one. I don’t say that about many."],
+    ["om", "om-choice", "cass", "Sir, I’d have asked for orders. I want you to know that. And I’m glad that there wasn’t anybody to ask."],
+    ["om", "om-done", "cass", "It’s rain, sir. I’ve read about it. It gets in your ears. …Permission to stand in it a bit longer."],
+    ["om", "om-done", "caldis", "They’ve stopped work to stand in it. Every one of them. I’ve seen coronations that got less attention."],
+    // ---------- Tern: Caldis and Ledger ----------
+    ["tn", "tn-post1", "caldis", "A garrison of one, with flour on his ear, and he saluted as if there were a parade behind him. I’ve commanded regiments with less conviction in them."],
+    ["tn", "tn-post1", "ledger", "He said that everyone else was on their rounds. I have looked at the board. The rounds have been a long time."],
+    ["tn", "tn-log", "ledger", "Twelve bunks, and one that has been slept in. He has made the others every day regardless. I recognize the method."],
+    ["tn", "tn-strand", "caldis", "She met us with a shotgun and a cake. That’s a whole foreign policy, Captain. I’ve known ministers who never managed either."],
+    ["tn", "tn-strand", "ledger", "There are ships here that nobody has dug out, and people are living in them. I should like to know who decided that they had stopped being ships. I do not think that anybody did."],
+    ["tn", "tn-houses", "caldis", "Five chairs and five people, so they all stood. The soup was mostly hot water and good manners. I know an empty larder from the front, Captain. I was brought up in one, with gilding on."],
+    ["tn", "tn-houses", "ledger", "I have been given a bowl in every house. I do not eat. I hold it until it is cold, and then somebody says that I have hardly touched it."],
+    ["tn", "tn-meet1", "caldis", "Anybody can speak, and nobody can stop them. My grandmother would have had the building burned. I’d have liked to watch her try it on Mrs. Thorsen."],
+    ["tn", "tn-store", "caldis", "Sand, in flour sacks, on a world without any sand. He had to import his own disgrace. You almost have to respect the freight bill."],
+    ["tn", "tn-store", "ledger", "One herring, on the top of each barrel of ice. He gave it a face. I have found that people who are lying in a ledger will often decorate it."],
+    ["tn", "tn-dive", "ledger", "The net has a tag. “Recovery of assets in lieu.” It is a mile of fish. Somebody wrote that down as a sum, and the sum came out to a town."],
+    ["tn", "tn-hulk", "caldis", "Eight places laid, and seven of them sat down. I’ve been to state funerals, Captain. Nobody ever thought to lay a place for whoever came to find them."],
+    ["tn", "tn-hulk", "ledger", "Seven. I have written them down, with where each one sat. I was asked once what the use of that is. It is so that the eighth place is not the only record."],
+    ["tn", "tn-out", "caldis", "They came out in slippers. One of them brought a table. I’ve seen armies march with less idea of what they were for, and none that I’d sooner have been in."],
+    ["tn", "tn-out", "ledger", "I counted the lamps as they came. I stopped at three hundred, because one of them was a child carrying a saucepan, and I did not know what to put."],
+    ["tn", "tn-rask", "caldis", "He has a carpet, and the lad wiped his feet on it. That’s how it’s done, Captain. You don’t need a crown. You need one carpet, and a cold street outside."],
+    ["tn", "tn-truth", "ledger", "Landfall knew, and used it. That is two entries, Captain. Most people will only want to read the first."],
+    ["tn", "tn-hold", "caldis", "They’re on a third of rations, and they’d painted the Post’s name on those tanks while they were still hungry. That isn’t an enemy. That’s another cold house, with better uniforms."],
+    ["tn", "tn-hold", "ledger", "They are on a third. I have checked their stores against their log. Their log is honest. That is rarer than their bread."],
+    ["tn", "tn-meet2", "caldis", "Nobody voted. It was settled by who could carry what. I’ve sat through a hundred councils that took longer and decided less."],
+    ["tn", "tn-meet2", "ledger", "Thirty tons of oats, in the street, and no list. I offered to make one. A woman said that she had it already, in her head, and that I might hold the pencil."],
+    // ---------- Moru joins last, and so only ever sees these three when it's over. One thing each, the first time she's taken back ----------
+    ["pp", ($) => along2($, "moru"), "moru", "There is a door on this ship marked STAFF. I am standing in front of it. I am finding that I do not know which side of it I am for."],
+    ["om", ($) => along2($, "moru"), "moru", "It is raining, and nobody is going indoors. I am thinking that this is what a door is for, when you are not needing one."],
+    ["tn", ($) => along2($, "moru"), "moru", "They are hanging a sheet where the front door was. They are saying that they had too much door. I am liking these people very much."],
+    // ---------- What one world has heard about another ----------
+    ["pp", "pp-in", "", "In the corridor two stewards are talking with their heads together. “It rained,” one says. “On Ombra. All day. My cousin stood in it.” They stop when they see you, and one of them nearly curtsies.", ($) => $.has("om-done")],
+    ["pp", "pp-flicker", "", "At the next table a man’s laying odds on whether Tern will last the winter. Somebody tells him that they’ve got oats now, thirty tons, and he looks put out and pays up.", ($) => $.has("tn-done")],
+    ["pp", "din-done", "", "As the plates go out, a steward says, very quietly, “Is it true about the ship in the ice, Captain? Only my brother was on the relief run before that one.” He doesn’t wait to be told.", ($) => $.has("tn-done")],
+    ["pp", "pp-told", "", "Somebody near the back says, “It’s the ones who did the rain.” It goes along the row. People who wouldn’t move for a steward move up for you.", ($) => $.has("om-done")],
+    ["om", "om-farid", "", "There’s a newspaper on the rail, a month old, from Halfway. LINER SAFE, it says, and underneath, smaller: *Guests told the lanes are closing.* Somebody’s drawn a ring round the second part.", ($) => $.has("pp-end") && $.has("pp-tell")],
+    ["om", "om-farid", "", "There’s a newspaper on the rail, a month old, from Halfway. LINER SAFE, it says. *A small fault in the drive. Guests were not disturbed.* Somebody’s drawn a ring round “not disturbed,” and put a question mark.", ($) => $.has("pp-end") && !$.has("pp-tell")],
+    ["om", "om-hale", "", "Mr. Hale has a memorandum pinned up over his desk. *Re: the liner.* *Staff are reminded that the* Perpetua *affair was a matter for the Houses, and is not to be discussed with growers.* He’s underlined “not” himself. Twice.", ($) => $.has("pp-end")],
+    ["om", "om-thirteen", "", "One of the old men has heard about Tern. “Walked out on the ice,” he says. “In their slippers. For oats.” He thinks about it. “We’d have had to take our boots off first,” he says. “Out of respect.”", ($) => $.has("tn-done")],
+    ["tn", "tn-strand", "", "There’s a picture of the *Perpetua* on the wall of the first hull, cut out of a magazine. Somebody’s written on it, in pencil: *they told them.* It’s been put where the children can read it.", ($) => $.has("pp-end") && $.has("pp-tell")],
+    ["tn", "tn-strand", "", "There’s a picture of the *Perpetua* on the wall of the first hull, cut out of a magazine. All those lit windows. Somebody’s written on it, in pencil: *and us with one lamp.*", ($) => $.has("pp-end") && !$.has("pp-tell")],
+    ["tn", "tn-meet1", "", "Before it starts, a man two rows back says that there’s water on Ombra again, and nobody’s charging for it. Nobody answers. You can hear three hundred people deciding not to ask how.", ($) => $.has("om-done")],
+    ["tn", "tn-hold", "", "The ensign’s heard of you. “You’re the ones from the liner,” he says. “They said you’d told four thousand people the truth, and they queued.” He looks at the empty tanks. “I’d wondered what that would be like.”", ($) => $.has("pp-end") && $.has("pp-tell")],
+    ["br", "br-land", "", "There’s a list chalked up by the stair, of where people have come from. It’s mostly Pell. At the bottom, in a different hand: *Ombra, 2. They say it’s raining. They came anyway, to tell us.*", ($) => $.has("om-done")],
+    ["br", "br-full", "", "In the kitchen there are sacks with GOOD WISHES stenciled on the side. “Tern sent them,” says the nun. “A sledge, a tug, and a man with a cough. They’d got thirty tons, and they sent us two. I’ve not had the heart to work out what that is as a share.”", ($) => $.has("tn-done")],
+    ["br", "br-mother", "", "Mother Ita has a postcard of the *Perpetua* propped on the ladder. “Nine hundred empty cabins, I’m told,” she says. “I’ve written. I’ve not had an answer. I’ve written again, in bigger letters.”", ($) => $.has("pp-end")],
+    // ---------- The captain’s own search, on the one world that had nothing of it ----------
+    ["pp", "pp-ilya", "", "On the purser’s desk the passage book’s open at an old page. One line has a ship’s name in the margin, in pencil: yours. A berth through to Kestrel, booked the week after you said that you were full. Paid for, and never taken. The initial’s an F."]
+  ];
+  var COSTS = [
+    ["pp-tell", "neve", -1, "And if the yards go dark, that’s on us as well. I’d still sooner know. I only want it written down that I said so."],
+    ["om-off", "caldis", -1, "You’ve given away the only lever on this planet, Captain. I’d have kept it in a drawer. I’d have hated myself, and I’d have kept it."],
+    ["om-farm", "neve", -1, "A key’s a key. Somebody uses it in the end. It’s only ever a question of whose turn it is."],
+    ["om-hale", "tomas", -2, "That’s my father’s rain, Captain. You’ve hung it round the neck of a man in a company suit. He’s a nice man. They were all nice men."],
+    ["tn-earth", "neve", -1, "You’ve pointed them at a government, Captain. A kind one. They all start kind."],
+    ["tn-league", "cass", -1, "It’s their street, sir. I know it is. It’s only that I swore to the other one."],
+    ["tn-trade", "juno", -1, "So they’re landlords now. Two hundred hulls, and people with no beds. I’ve seen how that goes. So have you."],
+    ["tn-own", "tomas", -1, "On their own. Yes. I was on my own for a good while. You get very good at it, and then one winter you aren’t."],
+    ["ha-law", "juno", -1, "That’s everybody in those wards you’ve just bet, Captain, on a law. I hope it’s a good one."],
+    ["ha-sums", "moru", -2, "I am not arguing with the sums. I am remembering them."],
+    ["me-land", "neve", -1, "If the cordon comes, they’re all inside together. I’m not saying don’t. I’m saying that I counted the doors, and there’s the one."],
+    ["me-tents", "moru", -1, "Outside. Yes. I am minding it. I am saying so once."],
+    ["me-swap", "tomas", -1, "Sixty sick people, in boats, to places that have only just got on their feet. I’d have liked to ask them first."]
+  ];
+  async function settle2($) {
+    for (const [flag, who, n, line3] of COSTS) {
+      if (!$.has(flag) || $.has("co:" + flag)) continue;
+      $.set("co:" + flag);
+      $.like(who, n);
+      if (along2($, who)) await $.say([[who, line3]]);
+    }
+  }
+  var key2 = (w2, flag, by) => `vo:${w2}:${typeof flag === "string" ? flag : "here"}:${by || "_"}`;
+  async function after3($, here3) {
+    if (!$.has("act2") || $.has("ac")) return;
+    await settle2($);
+    if (!here3) return;
+    let n = 0;
+    const who = /* @__PURE__ */ new Set(), now2 = /* @__PURE__ */ new Set();
+    for (const [w2, flag, by, line3, ok2] of VOICES) {
+      if (w2 !== here3) continue;
+      const k = key2(w2, flag, by);
+      if ($.has(k) && !now2.has(k) || now2.has(k + "!")) continue;
+      if (!(typeof flag === "function" ? flag($) : $.has(flag))) continue;
+      $.set(k);
+      now2.add(k);
+      if (ok2 && !ok2($)) continue;
+      if (by !== "" && (!along2($, by) || who.has(by) || n >= 2)) continue;
+      if (by === "" && who.has("")) continue;
+      who.add(by);
+      now2.add(k + "!");
+      n++;
+      await $.say([[by, line3]]);
+    }
+  }
+
+  // rules/act1.js
+  init_stakes();
 
   // rules/dock.js
   var DOCK = {
@@ -23733,7 +24639,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var LOOK = { "st-stone": sluice, "st-cairn2": tent };
   var PUT = { door: [["rory", "A sheep, on its own", 61, 32, ($) => $.active("sheep"), sheep, "sit"]], arrivals: [["", "The bottom drawer, at Mrs. Pruett's counter", 18, 9, ($) => f5($, "a3-land") && $.active("lost") && !f5($, "er-pru"), pruett, "folded"]] };
   var people2 = ($, id) => (PUT[id] || []).filter((p) => p[0] && p[4]($)).map((p) => ({ id: p[0], x: p[2], y: p[3], turn: 0, rest: p[6] }));
-  var spots7 = ($, id, p) => {
+  var spots8 = ($, id, p) => {
     for (const o of PUT[id] || []) if (o[4]($)) p({ id: "er-" + (o[0] || "drawer"), x: o[2], y: o[3], label: o[1], run: o[5] });
   };
   var NEXT = { thumb: ($) => ["town", f5($, "er-slips") ? "ansgar" : "ferd"], tooth: ($) => ["town", f5($, "er-lim") ? "berit" : "lim"], halfhour: () => ["terrace", "samir"], move: ($) => f5($, "er-gud") ? ["skerry", "torvald"] : ["strand", "gudmund"], sheep: () => ["door", "er-rory"], lost: ($) => ["arrivals", f5($, "er-pru") ? "ludmila" : "er-drawer"], duck: () => ["river", "ottoline"] };
@@ -24027,7 +24933,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ottoline: ["Ottoline, with a paper bag", "coat3"]
   };
   var people3 = ($, id) => [...ABOUT.filter((a) => a[0] === id && a[1]($)).map(([, , k, x, y, turn, rest2]) => ({ id: k, x: Math.round(x), y: Math.round(y), turn, rest: rest2 })), ...people2($, id)];
-  var spots8 = ($, id, p) => {
+  var spots9 = ($, id, p) => {
     for (const [pl, when, k, x, y, , , l] of ABOUT) if (pl === id && when($)) p({ id: k, x: Math.round(x), y: Math.round(y), label: FOLK2[k][0], run: async ($2) => {
       if (TALK2[k] && await TALK2[k]($2) !== false) return $2.ui.refresh?.();
       const t = $2.next("st-" + k, l);
@@ -24037,7 +24943,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await LOOK[k]($2);
       await $2.ui.refresh?.();
     } : ($2) => tell($2, t) });
-    spots7($, id, p);
+    spots8($, id, p);
   };
 
   // rules/bands.js
@@ -24250,7 +25156,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.ui.note?.("They never knew you were there");
     }
   }
-  function spots22($, place, p) {
+  function spots23($, place, p) {
     for (const b of Object.values(BANDS)) {
       if (b.at !== place) continue;
       const live = !done3($, b.id) && b.when($);
@@ -24270,7 +25176,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     people: () => people16,
     plateEnd: () => plateEnd,
     plateStart: () => plateStart,
-    spots: () => spots27,
+    spots: () => spots28,
     tankTo: () => tankTo,
     theft: () => theft
   });
@@ -24287,7 +25193,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     dice: () => dice2,
     godStart: () => godStart,
     people: () => people12,
-    spots: () => spots23,
+    spots: () => spots24,
     tag: () => tag
   });
   init_leave();
@@ -24303,7 +25209,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return [{ id: "rikk", x: 16, y: 12, turn: 0 }, { id: "pim", x: 22, y: 6, turn: 3 }, ...$.active("toll") && !$.has("toll-done") ? [{ id: "nib", x: 24, y: 8, turn: -1.5 }] : []];
     }
   };
-  var spots23 = {
+  var spots24 = {
     town($, p) {
       p("pax", 15, 7, "A boy looking up", pax);
       p("ferris", 19, 3, "A patient", ferris);
@@ -24611,7 +25517,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     paper: () => paper,
     people: () => people13,
     pumps: () => pumps,
-    spots: () => spots24,
+    spots: () => spots25,
     tellAll: () => tellAll
   });
   init_reels();
@@ -24632,7 +25538,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return $.has("six-in") ? [{ id: "moll", x: 14, y: 11, turn: 0 }, { id: "kit6", x: 17, y: 11, turn: -1 }, { id: "s6", x: 19, y: 10, turn: -1.5 }] : [];
     }
   };
-  var spots24 = {
+  var spots25 = {
     works($, p) {
       if ($.has("white-fouled") && !$.has("intake-done")) p("hatch", 22, 9, "Intake hatch", async () => {
         await $.move("intake", 1, 3);
@@ -24937,7 +25843,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   async function vault($) {
     let heat = 0;
-    const step3 = async (p, o, good2, bad) => {
+    const step4 = async (p, o, good2, bad) => {
       const a2 = await $.ask(p, o);
       const ok2 = !a2.skillFailed && a2.ok;
       if (!ok2) heat++;
@@ -24949,9 +25855,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       heat = way.sneak.ok ? way.sneak.forced || way.sneak.slips > 2 ? 2 : 0 : 2;
       if (!way.sneak.ok) await $.say([["serge", "What was that?"], ["rikk", "MY KNEE. HAPPY BIRTHDAY!"]]);
     } else {
-      await step3("The floor squeaks. All of it.", [{ id: "a", text: "Walk on the joists.", skill: "acrobatics", dc: 13 }, { id: "b", text: "Step in time with the singing.", skill: "perception", dc: 12 }, { id: "c", text: "Take your boots off.", skill: "stealth", dc: 13 }], (a2) => [["", a2.id === "b" ? "Hap-py. Birth-day. You arrive at the door on “you.”" : "Not a sound. Neve gives you a small, sincere nod."]], () => [["", "SQUEAK."], ["serge", "What was that?"], ["rikk", "MY KNEE. HAPPY BIRTHDAY!"]]);
-      await step3("The alarm’s on the hinge.", [{ id: "a", text: "Freeze it with the fire extinguisher.", skill: "science", dc: 13 }, { id: "b", text: "Wire round it.", skill: "systems", dc: 13 }, { id: "c", text: "Ask Tomas to talk to it.", skill: "engineering", dc: 12 }], () => [["", "The little red light thinks about it, and goes green."], ["tomas", "There. It was only frightened."]], () => [["", "It gives one single, indignant beep."], ["rikk", "THAT’S THE CAKE. IT BEEPS."]]);
-      await step3("Dray Model Six. Four tumblers.", [{ id: "a", text: "Feel for it.", skill: "sleight", dc: 14 }, { id: "b", text: "Listen for it.", skill: "perception", dc: 13 }, { id: "c", text: "Lift the door off.", skill: "athletics", dc: 15 }], () => [], () => [["", "The handle comes off in your hand. You put it in your pocket, for some reason."]]);
+      await step4("The floor squeaks. All of it.", [{ id: "a", text: "Walk on the joists.", skill: "acrobatics", dc: 13 }, { id: "b", text: "Step in time with the singing.", skill: "perception", dc: 12 }, { id: "c", text: "Take your boots off.", skill: "stealth", dc: 13 }], (a2) => [["", a2.id === "b" ? "Hap-py. Birth-day. You arrive at the door on “you.”" : "Not a sound. Neve gives you a small, sincere nod."]], () => [["", "SQUEAK."], ["serge", "What was that?"], ["rikk", "MY KNEE. HAPPY BIRTHDAY!"]]);
+      await step4("The alarm’s on the hinge.", [{ id: "a", text: "Freeze it with the fire extinguisher.", skill: "science", dc: 13 }, { id: "b", text: "Wire round it.", skill: "systems", dc: 13 }, { id: "c", text: "Ask Tomas to talk to it.", skill: "engineering", dc: 12 }], () => [["", "The little red light thinks about it, and goes green."], ["tomas", "There. It was only frightened."]], () => [["", "It gives one single, indignant beep."], ["rikk", "THAT’S THE CAKE. IT BEEPS."]]);
+      await step4("Dray Model Six. Four tumblers.", [{ id: "a", text: "Feel for it.", skill: "sleight", dc: 14 }, { id: "b", text: "Listen for it.", skill: "perception", dc: 13 }, { id: "c", text: "Lift the door off.", skill: "athletics", dc: 15 }], () => [], () => [["", "The handle comes off in your hand. You put it in your pocket, for some reason."]]);
     }
     await $.say([["", way.sneak?.ok ? "You don’t look in the sacks until you’re three streets away. Rings, hundreds of them, each with a paper tag. Somebody’s medals. A wooden leg. You don’t remember picking up the child’s bicycle." : "Shelves. Rings on hooks, hundreds of them, each with a paper tag. A child’s bicycle. Somebody’s medals. A wooden leg."], ["juno", "Those are my mother’s. That’s my mother’s earrings. They told us they’d been sold."]]);
     $.like("juno", 2);
@@ -25006,7 +25912,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return o;
     }
   };
-  var spots25 = {
+  var spots26 = {
     kestrel($, p) {
       if ($.has("home")) {
         if (!$.has("home-told")) p("marrable", 3, 3, "Stationmaster", tellAll);
@@ -25375,14 +26281,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     enter: () => enter,
     people: () => people15,
     sample: () => sample6,
-    spots: () => spots26
+    spots: () => spots27
   });
   init_guide();
   var FOLK18 = { mj: ["Juno", "echo"], mt: ["Tomas", "echo"], mn: ["Neve", "echo"], my: ["You", "echo"], mc: ["Eleven voices", "echo"], twelve: ["The twelfth", "echo"], ...Object.fromEntries(Array.from({ length: 11 }, (_, i) => ["dead" + (i + 1), ["Crew of the Candlemas", "frozen" + [1, 2, 3, 1, 4, 2, 1, 3, 2, 1, 4][i]]])) };
   var TITLES11 = {};
   var row = ($) => [...Array.from({ length: 11 }, (_, i) => ({ id: "dead" + (i + 1), x: 3 + i, y: 7, turn: Math.PI })), ...!$.has("echo-opened") ? [{ id: "twelve", x: 14, y: 7, turn: Math.PI }] : []];
   var people15 = { candle: row };
-  var spots26 = { candle($, p) {
+  var spots27 = { candle($, p) {
     p("out", 0, 5, "Back through the hatch", async () => {
       if ($.has("echo-opened")) return $.move("flats", 9, 7);
       await $.say([["neve", $.next("cout", ["Oh, thank God.", "Good. Yes. Out is good. I like out."])]]);
@@ -25539,7 +26445,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   };
   var CACHE = { bay: [[15, 11, "Coat on a hook", "Somebody left this dock in a hurry, years ago. There’s a medkit in one pocket. In the other is a very well-kept pistol.", "quiet"]], deep: [[4, 13, "Survey locker", "A medkit, a coil of cable, and the blade somebody cut it with.", "surveyor"]], town: [[26, 2, "Loose panel", "Behind it: a medkit, and a child’s drawing of a ship. Yours, nearly."]], under: [[10, 2, "Storeroom shelf", "Tinned beans, a medkit, and a ledger of who owes whom a favor."]], works: [[22, 12, "Safety cabinet", "Everything has been taken except the poster and one medkit."]], mine: [[13, 1, "Old lunch tin", "Six years closed. The medkit is still sealed. So is the sandwich."]], flats: [[27, 11, "Frozen crate", "Survey supplies. Whoever packed them wrote “for whoever finds this” on the lid."]], ship: [[2, 2, "Mail crates", "Twenty letters for Inari. You sort them by street. There’s a medkit with no name on it."]] };
-  var spots27 = {
+  var spots28 = {
     add($, place, p) {
       for (const u of people16[place]?.($) || []) if (/^a\d/.test(u.id)) p(u.id, u.x, u.y, FOLK19[u.id][0], bark(u.id));
       (CACHE[place] || []).forEach(([x, y, label, text, arm3], i) => {
@@ -25805,14 +26711,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const a = await $.ask("The hatch has been welded shut. From the outside.", [{ id: "knock", text: "Knock back. But change it: two, one, two." }, { id: "sci", text: "Listen properly. Time the gaps.", skill: "science", dc: 13 }, { id: "open", text: "Nobody’s refused. Cut it open." }]);
     if (a.id === "knock") await $.say([["", "Two. One. Two."], ["", "Then, from the other side, at exactly the height of your hand: two. One. Two."], ["", "Then, further along: two, one, two. Then above you. Then all along the hull, forty meters of it, two, one, two, two, one, two."], ["juno", "That isn’t people."]]);
     if (a.id === "sci") await $.say(a.ok ? [["@", "It’s perfect. Same gap every time, to the hundredth. People get tired. People get frightened. This doesn’t."], ["@", "It isn’t calling for help. It’s playing it back."]] : [["@", "It sounds like the call. It sounds exactly like the call."], ["", "It’s Neve who says it. “Exactly. Every time. Who knocks exactly?”"]]);
-    let open4 = a.id === "open";
-    if (!open4) {
+    let open5 = a.id === "open";
+    if (!open5) {
       const b = await $.ask("It has started again, from the beginning.", [{ id: "leave", text: "Leave it welded." }, { id: "open", text: "What if we’re wrong? Open it." }]);
-      open4 = b.id === "open";
+      open5 = b.id === "open";
     }
     $.set("echo-met");
     if (a.id === "knock") $.set("echo-knocked");
-    if (open4) {
+    if (open5) {
       await $.say([["", "The air that comes out is eleven years old."], ["", "Inside, the knocking stops."]]);
       return enter($);
     } else await $.say([["", "You take your hand away. Behind you, all the way back to the lock, it goes on. It has your rhythm now."]]);
@@ -26053,7 +26959,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     FOLK: () => FOLK21,
     nightfall: () => nightfall,
     people: () => people18,
-    spots: () => spots29,
+    spots: () => spots30,
     summons: () => summons
   });
   init_reels();
@@ -26065,7 +26971,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     TITLES: () => TITLES13,
     orderRound: () => orderRound,
     people: () => people17,
-    spots: () => spots28
+    spots: () => spots29
   });
   init_leave();
   init_guide();
@@ -26096,7 +27002,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     gallery: () => [],
     skin: () => []
   };
-  var spots28 = {
+  var spots29 = {
     town($, p) {
       if (onFloor($) || $.active("payday")) p("lift", 16, 10, "Lift to the Company Floor", () => $.has("floor-in") ? $.move("floor", 1, 6) : floorIn($), true);
       p("mabry", 24, 10, "An old woman with a glass", mabry);
@@ -26519,7 +27425,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return $.has("in-session") && !$.has("hearing-done") ? [...crowd([[8, 4], [9, 4], [10, 4], [11, 4], [13, 4], [15, 4], [16, 4], [8, 3], [16, 3]], 3.1), { id: "thorne", x: 9, y: 3, turn: 1.2 }, { id: "rusk", x: 15, y: 3, turn: -1.2 }, { id: "wen", x: 14, y: 4, turn: 3.1 }] : $.has("summoned") && !$.has("hearing-done") ? [{ id: "thorne", x: 16, y: 7, turn: -1.5 }] : [];
     }
   };
-  var spots29 = {
+  var spots30 = {
     town($, p) {
       if (!$.has("summoned") || $.has("hearing-done")) return;
       p("thorne", 16, 7, "Counsel Thorne", thorne);
@@ -26812,7 +27718,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     late: () => late4,
     people: () => people19,
     shelf: () => shelf,
-    spots: () => spots30
+    spots: () => spots31
   });
   init_kit();
   var KIDS = [
@@ -26888,7 +27794,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.set("kid-" + id);
       await tell($, hi);
     } else await tell($, again2);
-    await open3($, name, "“That’s what’s on the crate today. It’ll be something else next time.”", shelf($, id, stock));
+    await open4($, name, "“That’s what’s on the crate today. It’ll be something else next time.”", shelf($, id, stock));
   }
   var ALWAYS = /^(medkit|ration|frag|cryo|spike|booster)$/;
   function shelf($, id, stock, n = 20) {
@@ -26898,20 +27804,20 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const by = rest2.map((k) => [r() + (own3.has(k) ? 1 : 0), k]).sort((a, b) => a[0] - b[0]).slice(0, n).map((q13) => q13[1]);
     return [...out, ...rest2.filter((k) => by.includes(k))];
   }
-  var open3 = ($, name, text, stock) => $.ui.shop?.(name, text, stock);
-  var spots30 = {
+  var open4 = ($, name, text, stock) => $.ui.shop?.(name, text, stock);
+  var spots31 = {
     kestrel($, p) {
       if ($.has("mail-marrable") && !$.has("home-done")) p("lost", 5, 3, "Lost property", kestrel);
     },
     under($, p) {
       if ($.has("rowcall") && !$.has("rowdone")) return;
-      p("stall", 4, 9, "Tikk’s stall", ($2) => open3($2, "Tikk’s stall", "“Everything’s used. Everything works. I’ve got nine children, and they’ve all sat on it.”", ["medkit", "ration", "frag", "cryo", "spike", "bun", "booster", "gel", "whetoil", "coat", "marrow", "surveyor", "w.hardhat", "w.pouch", "w.soft", "w.string", "w.headlamp", "sawnoff.1", "sickle.1", "smg.1", "baton.1", "dot", "steady", "weight", "pad"]));
+      p("stall", 4, 9, "Tikk’s stall", ($2) => open4($2, "Tikk’s stall", "“Everything’s used. Everything works. I’ve got nine children, and they’ve all sat on it.”", ["medkit", "ration", "frag", "cryo", "spike", "bun", "booster", "gel", "whetoil", "coat", "marrow", "surveyor", "w.hardhat", "w.pouch", "w.soft", "w.string", "w.headlamp", "sawnoff.1", "sickle.1", "smg.1", "baton.1", "dot", "steady", "weight", "pad"]));
     },
     town($, p) {
-      p("store", 8, 8, "Company store", ($2) => open3($2, "The company store", $2.has("hearing-won") ? "A miner is behind the counter now. She has crossed out half of every price, and then crossed out the price." : "“Company prices. Company measures. No credit. No complaints.”", ["medkit", "frag", "spike", "ration9", "quick", "arcrounds", "runner", "burner", "bulkhead", "w.hardhat", "w.tuned", "w.welder", "pistol.1", "handcannon.1", "chatter.1", "axe.1", "w.paper", "tea", "jacks", "glass", "plate"]));
+      p("store", 8, 8, "Company store", ($2) => open4($2, "The company store", $2.has("hearing-won") ? "A miner is behind the counter now. She has crossed out half of every price, and then crossed out the price." : "“Company prices. Company measures. No credit. No complaints.”", ["medkit", "frag", "spike", "ration9", "quick", "arcrounds", "runner", "burner", "bulkhead", "w.hardhat", "w.tuned", "w.welder", "pistol.1", "handcannon.1", "chatter.1", "axe.1", "w.paper", "tea", "jacks", "glass", "plate"]));
     }
   };
-  var kestrel = ($) => open3($, "Marrable’s back room", "“Lost property. Six years of it. If nobody’s come for it by now, then it’s waiting for you.”", ["medkit", "ration", "cryo", "antidote", "brandy", "quiet", "runner", "w.picks", "w.cap", "w.loupe", "w.patched", "w.bowler", "w.typist", "flarepistol.1", "cable.1", "anchor", "chocolate", "needler.1", "sling", "hush"]);
+  var kestrel = ($) => open4($, "Marrable’s back room", "“Lost property. Six years of it. If nobody’s come for it by now, then it’s waiting for you.”", ["medkit", "ration", "cryo", "antidote", "brandy", "quiet", "runner", "w.picks", "w.cap", "w.loupe", "w.patched", "w.bowler", "w.typist", "flarepistol.1", "cable.1", "anchor", "chocolate", "needler.1", "sling", "hush"]);
 
   // rules/canteen.js
   var FOLK23 = { amal: ["Amal", "amal"] };
@@ -26957,7 +27863,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var OPEN2 = /^(fn-supper|reyes|dov|amal|voss|pia|imani|store|a1|a3)$|^(cache|cup|box|wire)/;
   var GATE = { stairs: "The stairs are shut off for the night, with a chain, and a sign that says BACK AT SIX.", dock: "The dock gate’s shut. There’s nobody on it. There’s a stool, and half a cup of tea." };
   var people20 = ($, l) => eve($) ? l.filter((q13) => !/^(haskin|orlan|pax|ferris|mabry|a2|bfile)$/.test(q13.id) && !($.has("fn-night") && /^(dov|amal|bram|a3)$/.test(q13.id))) : l;
-  function spots31($, l) {
+  function spots32($, l) {
     if (!eve($)) return l;
     const o = l.filter((q13) => OPEN2.test(q13.id));
     for (const k in GATE) {
@@ -27455,11 +28361,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_tern2();
   var f44 = ($, ...x) => $.has(...x);
   T4.cast({ ane: ["Ane, from the eastern hulls", "ane"], otto: ["Otto, from the eastern hulls", "otto"], berth: ["Bertha", "plow"], siv: ["Siv, who left a hat", "siv"], jonas: ["Jonas, who kept his", "jonas"], pell2: ["Quartermaster Dunn", "dunn"], kid: ["A child", "kc2"], machine: ["The machine", null] });
-  var after6 = (flag, ...c) => {
+  var after7 = (flag, ...c) => {
     const i = T4.story.findIndex((q13) => q13.f === flag);
     T4.story.splice(i + 1, 0, ...c);
   };
-  after6("tn-store", { f: "tn-storm", meet: ["skerry", 16, 10, `You come up out of the Larder with your arms full.`], goal: "The wind's got up in Skerry. Somebody's banging a pan. That means everybody out.", parts: [
+  after7("tn-store", { f: "tn-storm", meet: ["skerry", 16, 10, `You come up out of the Larder with your arms full.`], goal: "The wind's got up in Skerry. Somebody's banging a pan. That means everybody out.", parts: [
     { f: "sm-roof", at: ["skerry", 11, 11, "A roof, thinking about leaving"], who: [["gudrun", 12, 10, -1.4]], run: async ($) => {
       await tell($, `The green hull's been upside down for sixty years, and tonight it's remembered it's a boat. It's lifting. They have a rope over it, and Gudrun's on the end of the rope, and her feet aren't always on the ground.
     gudrun: Lovely evening!`);
@@ -27518,7 +28424,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      pip: I'll go and tell them, then.`, { set: "tn-fork-kettle" }]
     });
   } }, { sea: ["tn-dive0", "tn-dive"], kettle: ["tn-kettle", "tn-mile"] });
-  after6("tn-una", { f: "tn-chase", at: ["mile", 15, 9, "Pipaluk, holding a rope with a sail on the end of it"], who: [["pip", 17, 10, -1.4]], goal: "The quarry's across the White Mile. Pipaluk's got something quicker than walking.", run: async ($) => {
+  after7("tn-una", { f: "tn-chase", at: ["mile", 15, 9, "Pipaluk, holding a rope with a sail on the end of it"], who: [["pip", 17, 10, -1.4]], goal: "The quarry's across the White Mile. Pipaluk's got something quicker than walking.", run: async ($) => {
     await tell($, `pip: You'll not walk it. They've got a lookout on the ridge. He'll see you in about a day and a half, and he'll have time to finish his book.
    pip: So we'll go fast. Sit there. Hold that. If it goes tight, let go of it. If it goes loose, then don't.
    juno: Which one's this?
@@ -27538,7 +28444,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await tell($, `One of them's got a book in his pocket. He asks if he can have it back.
    pip: Quarry's down there. I'll wait. If you hear me whistle, then run. If you don't hear me whistle, then I'd run.`);
   } });
-  after6("tn-heat", { f: "tn-lemon", id: "sable", at: ["kettle", 14, 3, "Somebody, by the lemon trees"], who: [["sable", 15, 4, -0.8]], goal: "Everybody's gone outside to look at the drip. There's one person who hasn't.", run: async ($) => {
+  after7("tn-heat", { f: "tn-lemon", id: "sable", at: ["kettle", 14, 3, "Somebody, by the lemon trees"], who: [["sable", 15, 4, -0.8]], goal: "Everybody's gone outside to look at the drip. There's one person who hasn't.", run: async ($) => {
     await tell($, `She's standing by the lemon trees, with her hands held out to the pipe.
    sable: You can put that away, Captain. I'm not working.
    She's still got the mask on. There's frost in the corners of it.
@@ -27562,7 +28468,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    She has one glove. She puts it on her right hand, and she takes the back way out.`);
     $.set("sb-met");
   } });
-  after6("tn-lemon", { f: "tn-hold", goal: "The Constancy has docked at Post Eleven, and nobody's come out. Go aboard and see what she's carrying.", parts: [
+  after7("tn-lemon", { f: "tn-hold", goal: "The Constancy has docked at Post Eleven, and nobody's come out. Go aboard and see what she's carrying.", parts: [
     { f: "co-crates", at: ["relief", 5, 6, "Crates, stacked to the roof"], run: async ($) => tell($, `Air tanks, the big gray ones, all empty, with POST ELEVEN, AIR, stenciled on the side in wet paint. There's space for the kettle.
    ledger: They have brought two hundred and forty people, and nothing at all to give anybody. I would not call it a relief ship. I would call it a bucket.`) },
     { f: "co-sick", at: ["relief", 12, 4, "The sick bay"], who: [["ensign", 13, 4, -1.5]], run: async ($) => {
@@ -29070,7 +29976,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   C.door("el", "loop", 0, 3, "Down to Wabash", [30, 9]);
   C.door("river", "tunnel", 3, 3, "A manhole, with a ladder", [1, 6], "ci-el", ($) => tell($, `It's a manhole. It says DEEP TUNNEL, 1975. Somebody's chalked underneath, *You don't want to*.`));
   C.door("tunnel", "river", 0, 6, "Up the ladder", [4, 3]);
-  after5(
+  after6(
     C,
     "ci-tower",
     { f: "ci-el", id: "train", at: ["el", 5, 3, "The Brown Line, going much too fast"], who: [["motor", 4, 2, 1.2], ["sub", 6, 4, -1]], goal: "Darnell's on the radio. Something's wrong with the Brown Line. Get up to the platform at Wabash.", run: async ($) => {
@@ -29217,7 +30123,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
   );
-  after5(C, "ci-last", { f: "ci-steps", id: "steps", at: ["lungs", 5, 9, "The stairs, and everyone sitting on them"], who: [["juno", 4, 10, 1.2], ["tomas", 6, 8, -1], ["neve", 3, 9, 1.4], ["caldis", 8, 9, -1.5], ["cass", 5, 12, 2.8], ["ledger", 9, 11, -2], ["moru", 7, 12, -2.8], ["augie", 7, 10, -1], ["sub", 3, 11, 0.6]], goal: "It's over. Everybody's sitting on the stairs.", run: async ($) => {
+  after6(C, "ci-last", { f: "ci-steps", id: "steps", at: ["lungs", 5, 9, "The stairs, and everyone sitting on them"], who: [["juno", 4, 10, 1.2], ["tomas", 6, 8, -1], ["neve", 3, 9, 1.4], ["caldis", 8, 9, -1.5], ["cass", 5, 12, 2.8], ["ledger", 9, 11, -2], ["moru", 7, 12, -2.8], ["augie", 7, 10, -1], ["sub", 3, 11, 0.6]], goal: "It's over. Everybody's sitting on the stairs.", run: async ($) => {
     await tell($, `Nobody wants to be the first to stand up. *Hoom*, goes the floor.
    sub: Sixty on the button. You could set a watch by her.
    caldis!: I've remembered it. What I was going to say.
@@ -29330,19 +30236,19 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      hotdog: This is Mrs. Stavros. She's the last person alive who's had a real one.
      judge: I was six. I'll know.`);
       let good2 = 0;
-      const step3 = async (q13, o, right) => {
+      const step4 = async (q13, o, right) => {
         const a = await choose($, q13, o);
         if (a.id === right) good2++;
       };
-      await step3("The dog's in the bun. It's all-beef, and it snaps. What goes on first?", { must: ["Yellow mustard. In a zigzag.", `judge: Mm-hm.`], onion: ["The onions.", `There's an intake of breath. The tuba goes flat.
+      await step4("The dog's in the bun. It's all-beef, and it snaps. What goes on first?", { must: ["Yellow mustard. In a zigzag.", `judge: Mm-hm.`], onion: ["The onions.", `There's an intake of breath. The tuba goes flat.
      judge: …Go on.`], ketch: [`The man in the long coat leans over. He opens his coat. There's a little red bottle. "Psst," he says.`, `ketch: Nobody's looking. Just a drop. Kids like it.
      juno?: Walk away.
      ketch: It's sweet —
      juno: Walk. Away.
      He goes. You put the mustard on.`] }, "must");
-      await step3("Next. It glows. The whole crowd's gone faintly green.", { relish: ["Relish, all the way along. And then the onions.", `judge: Somebody's been practicing.`], peppers: ["The peppers.", `hotdog: Relish! It's relish, and then onion, it's in the SONG!`] }, "relish");
-      await step3("Now it's the big three. Tomato, pickle, peppers. Where?", { wedge: ["Tomato down one side, tucked in against the bun. Pickle down the other. The peppers on the top.", `It's a wonderful thing to see. It's like watching somebody hang a small picture.`], pile: ["Pile them on.", `One of the tomatoes gets away. It rolls down State Street. A boy chases it for two blocks, and brings it back in his hat.`] }, "wedge");
-      await step3("There's one thing left. There's about a spoonful of it in the world.", { dash: ["A dash. Just a dash. From up high.", `It comes down like snow.
+      await step4("Next. It glows. The whole crowd's gone faintly green.", { relish: ["Relish, all the way along. And then the onions.", `judge: Somebody's been practicing.`], peppers: ["The peppers.", `hotdog: Relish! It's relish, and then onion, it's in the SONG!`] }, "relish");
+      await step4("Now it's the big three. Tomato, pickle, peppers. Where?", { wedge: ["Tomato down one side, tucked in against the bun. Pickle down the other. The peppers on the top.", `It's a wonderful thing to see. It's like watching somebody hang a small picture.`], pile: ["Pile them on.", `One of the tomatoes gets away. It rolls down State Street. A boy chases it for two blocks, and brings it back in his hat.`] }, "wedge");
+      await step4("There's one thing left. There's about a spoonful of it in the world.", { dash: ["A dash. Just a dash. From up high.", `It comes down like snow.
      An old man's taken his hat off.`], all: ["All of it.", `judge: Whoa, whoa, whoa. It's a hot dog. It's not a driveway.`] }, "dash");
       if (good2 >= 4) $.set("do-perfect");
       await tell($, `She picks it up. She doesn't cut it. She'd never cut it. She leans over, with her elbows out.
@@ -29461,7 +30367,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   });
   C.talk("river", "ketch", 18, 3, 0.4, "A man in a long coat", ["do-1", "!do-3"], chat("xket", `ketch: You want ketchup? I got ketchup. I got mayo.`, `ketch: Everybody says they don't. They come and see me at night.`));
   C.talk("union", "teach", 29, 13, -1.5, "A teacher with thirty kids", ["ci-union", "dg-bun"], chat("xtea", `teach: They want to know if Gerald was brave.`, `teach: We're doing fractions. It's going fine. It's three-quarters of the way to fine.`));
-  after5(C, "ci-need", { f: "ci-car", id: "car", at: ["loop", 22, 9, "A long black car, and Captain Gage"], who: [["gage", 21, 9, 1.5], ["benny", 18, 9, 1.4], ["cop", 24, 9, -1.5]], goal: "There's a long black car in the Loop, and it's waiting for you.", run: async ($) => {
+  after6(C, "ci-need", { f: "ci-car", id: "car", at: ["loop", 22, 9, "A long black car, and Captain Gage"], who: [["gage", 21, 9, 1.5], ["benny", 18, 9, 1.4], ["cop", 24, 9, -1.5]], goal: "There's a long black car in the Loop, and it's waiting for you.", run: async ($) => {
     await tell($, `gage: It's six blocks. I thought you'd like to see it.
    You go slowly, without any headlights. They tell you things, through the window: here's where the theaters were. Here's where they had the parade.`);
     await tell($, `You go past a school. You go past a line. It goes right round the block, and then it goes round again. It's all people with coins in their hands, and there's one post at the front.
@@ -29486,7 +30392,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    gage: She's waiting.
      She doesn't get out.`);
   } });
-  after5(C, "ci-office", {
+  after6(C, "ci-office", {
     f: "ci-day",
     goal: "It's hours yet till midnight, and the crew have never been on Earth. Go and find some of them.",
     need: 4,
@@ -29556,7 +30462,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/chicago4.js
   init_ring3();
   var f50 = ($, ...x) => $.has(...x);
-  after5(
+  after6(
     C,
     "ci-day",
     { f: "ci-early", id: "benny", at: ["loop", 12, 8, "A post, with a word on it that you've never seen"], who: [["benny", 13, 8, -1.5], ["hotdog", 10, 5, 0.4], ["cop", 17, 10, -1.2]], goal: "Something's stopped. Go out into the Loop.", run: async ($) => {
@@ -29738,7 +30644,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   C.cast({ foss: ["Sir Peregrine Foss, in tickets", "n-foss"], dee: ["Dee Gage, aged nine, seat 2,204", "kc3"], ty: ["Ty, aged ten", "kc2"], docn: ["Dr. Ross, with one suitcase", "n-docn"], hal: ["The pilot of Ship One", "n-hal"] });
   C.door("tunnel", "slips", 16, 6, "Rosemary's boat, to the slips", [2, 10], "ci-ni1");
   C.door("slips", "tunnel", 0, 10, "Rosemary's boat", [16, 5]);
-  after5(
+  after6(
     C,
     "ci-top2",
     { f: "ci-ni1", id: "gageb", at: ["loop", 26, 3, "Captain Gage, with her cap off"], who: [["gage", 26, 2, 0], ["sub", 24, 4, 1.4]], goal: "Captain Gage has followed you out into the street. She wants a word.", run: async ($) => {
@@ -30656,9 +31562,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring();
   init_ring2();
   init_chicago();
-  var find4 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
+  var find5 = (w2, k) => [...w2.story, ...w2.story.flatMap((c) => c.parts || [])].find((c) => c.f === k);
   var before2 = (w2, k, film) => {
-    const c = find4(w2, k);
+    const c = find5(w2, k);
     if (!c) throw new Error("No chapter " + k);
     const run2 = c.run;
     c.run = async ($) => {
@@ -30671,6 +31577,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/worlds.js
   init_setbacks();
+  init_stakes();
   init_loose();
   init_hers();
 
@@ -30864,9 +31771,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var f56 = ($, ...x) => $.has(...x);
   var lv = ($, a) => a + Math.round($.S.level * 0.55);
   for (const w2 of [L, O2, T4, B, S3, C]) w2.cast({ fairw: ["Colonel Augusta Fairweather, retired", "edda"], olwen: ["Big Olwen", "raider-f"], quell: ["Professor Quell, who’s in", "n-quell"], hogg: ["Captain Merrily Hogg", "landfall-f"], pym: ["Under-Secretary Pym", "inspector"], ninth2: ["The Ninth Postman", "n-ninth2"], bag: ["A mailbag, on a nail", null] });
-  var after7 = ($, n) => tell($, n === 1 && `You cross it off. There are five left.`, n > 1 && n < 6 && `You cross ${["", "", "that", "that", "that", "that"][n]} one off. ${["", "", "Four", "Three", "Two", "One"][n]} left.`);
+  var after8 = ($, n) => tell($, n === 1 && `You cross it off. There are five left.`, n > 1 && n < 6 && `You cross ${["", "", "that", "that", "that", "that"][n]} one off. ${["", "", "Four", "Three", "Two", "One"][n]} left.`);
   var count4 = ($) => ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f56($, k)).length + 1;
-  var bag = async ($) => {
+  var bag2 = async ($) => {
     if (f56($, "wl-bag")) return;
     $.set("wl-bag");
     await tell($, `There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.
@@ -30877,7 +31784,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
    neve: Oh, can we? Please? I've never been a postman.`);
   };
   L.side("letters1", "Dead Letters: The Colonel", ["pp-table"], [{ f: "wl-1", at: ["baggage", 28, 4, "A fort, made out of trunks"], who: [["fairw", 31, 4, -1.5]], text: "Six people have stopped answering the door. The first was a colonel, who'd built a fort. It was from her sister. Her sister had been dead for six years when it got there.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `The first one's for a Colonel A. She's in the corner of the Baggage Hold. She's built a wall out of hatboxes, and she's got a rifle through the gap where the handle goes.
    fairw: That's far enough! I know a writ when I see one! I've had thirty!
    Two large porters step out from behind a wardrobe.`);
@@ -30902,10 +31809,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.pay(60 + $.S.level * 8);
     $.loot("w.duel");
     await tell($, `She gives you her gloves. She says that a lady doesn't hold a grudge without them, and she's left it too late to put this one down properly.`);
-    await after7($, 1);
+    await after8($, 1);
   } }]);
   O2.side("letters2", "Dead Letters: Big Olwen", ["om-thirteen"], [{ f: "wl-2", at: ["lantern", 14, 8, "A barge, with teeth"], who: [["olwen", 16, 8, -1.5]], text: "Big Olwen thought they'd come to take the dogs away. It was only somebody asking how they were.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `There's a barge pulled up in the reeds. It has four dogs on it. They aren't, when you look, altogether dogs. Somebody's welded the ears on.
    olwen: You're from the Kennel. You can tell the Kennel they can come and get them. They can come one at a time, and bring a bucket.
    The letter says, "To Whoever's Got My Boys."`);
@@ -30927,10 +31834,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.pay(80 + $.S.level * 8);
     $.gain("leech2");
     $.loot("w.sash");
-    await after7($, count4($) - 1 || 2);
+    await after8($, count4($) - 1 || 2);
   } }]);
   T4.side("letters3", "Dead Letters: The Professor", ["tn-rask"], [{ f: "wl-3", at: ["strand", 16, 14, "A tent, a long way from the others"], who: [["quell", 17, 12, 0]], text: "Professor Quell went out on the ice because nobody would print his paper. They'd printed it fourteen years ago, under his assistant's name.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `There's a tent on the ice, a good half a mile from anybody. It's got a stovepipe, and a nameplate. The nameplate says OUT.
    quell: There's nobody here!
    There's a harpoon in the snow, by your foot.
@@ -30953,10 +31860,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.gain("glass2");
     $.loot("harpoon.3~cold");
     await tell($, `He says you'd better have the harpoon. He says that he can't think what he was keeping it for.`);
-    await after7($, count4($) - 1);
+    await after8($, count4($) - 1);
   } }]);
   B.side("letters4", "Dead Letters: Captain Hogg", ["br-full"], [{ f: "wl-4", at: ["causeway", 10, 7, "A lady pirate, looking tired"], who: [["hogg", 12, 5, -1.2]], text: "Captain Hogg's been running for twenty-two years. She owed a library four marks. The library's gone. She still owes it.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `She's sitting on an anchor, with her boots off. She has a fine hat, and her crew are round the back of the rocks, breathing.
    hogg: I know who you are. You're the Law. You've got that walk.
    hogg: Twenty-two years, you've been after me. Thirty ships. I've never slept in the same bed twice. I'll be honest with you. I'm shattered.
@@ -30985,10 +31892,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (f56($, "wl-paid")) $.pay(-4);
     $.pay(150 + $.S.level * 9);
     $.loot("w.tricorne");
-    await after7($, count4($) - 1);
+    await after8($, count4($) - 1);
   } }]);
   S3.side("letters5", "Dead Letters: The Under-Secretary", ["a3-powers"], [{ f: "wl-5", at: ["long", 25, 11, "An office, with the blinds down"], who: [["pym", 27, 9, -1]], text: "Mr. Pym hadn't opened his mail for seven years. He'd been sure it was all complaints. All but fourteen were.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `There's a desk at the end of the Long Parade, behind some tall plants. It has a sign that says NO.
    Behind the desk there's a hill. It's envelopes.
    pym: Put it with the others. Don't tell me who it's from. I approve things. I approved the water. Do you know what people write to a man who approves the water?
@@ -31011,10 +31918,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.pay(200 + $.S.level * 10);
     $.gain("spring2");
     $.loot("inkwell");
-    await after7($, count4($) - 1);
+    await after8($, count4($) - 1);
   } }]);
   C.side("letters6", "Dead Letters: The Ninth Postman", ($) => f56($, "ci-winnie") && ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f56($, k)).length > 1, [{ f: "wl-6", at: ["river", 22, 6, "A hut under the bridge, with a mail slot"], who: [["ninth2", 24, 5, -1.2]], text: "The last one was for a postman. He'd been carrying it himself for eighteen years.", run: async ($) => {
-    await bag($);
+    await bag2($);
     await tell($, `The last one hasn't got a name on it. It's only got a drawing of a bridge.
    There's a hut under the bridge, with a mail slot, and a gun in the slot.
    ninth2: We don't want any!
@@ -31068,7 +31975,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     S.ringed = 1;
     const a = await $.ask(best5 ? `The best you’ve ever done is ${best5} in a row.` : "Nothing in here counts. You get everything back at the end.", [{ id: "m", text: "“Give me machines.”" }, { id: "p", text: "“Give me people.”" }, { id: "a", text: "“Surprise me.”" }, { id: "go", text: "“Keep them coming until I fall over.”" }, { id: "no", text: "“Not now.”" }].filter((o) => !PALS[o.id] || met($, PALS[o.id][1]).length));
     if (a.id === "no") return;
-    const kept = $.save(), x = 3, y = 8;
+    const kept2 = $.save(), x = 3, y = 8;
     let n = 0, won = true;
     const size = S.crew.length + 1;
     if (a.id !== "go") won = await $.fight(side($, PALS[a.id][1], size + 1));
@@ -31080,7 +31987,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       $.ui.note?.(`${n} in a row`);
       if (n >= 25) break;
     }
-    $.load(kept);
+    $.load(kept2);
     if (n > ($.S.ringBest || 0)) $.S.ringBest = n;
     await $.ui.travel?.("ship", x, y);
     if (a.id !== "go") return tell($, who && $.next("ring" + won, won ? [`juno: Not bad. You dropped your left.`, `juno: That'll do. Again tomorrow.`, `juno: Now you're getting it. Drink some water.`] : [`juno: You're all right. Up you get. What did we learn?`, `juno: That's what it's for. Better in here.`, `juno: I've seen worse. I've *been* worse.`]));
@@ -31106,6 +32013,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_talks();
   init_talks();
   var f57 = ($, k) => $.has(k);
+  wire2(S3);
   var Rest = { ...rest3_exports, sample: ($, base3) => sample3($, base3, sample4) };
   var Ring2 = { ...ring_exports, sample: ($, base3) => sample($, base3, Rest.sample) };
   var WORLDS4 = [T4, B, S3, C, L, O2];
@@ -31130,17 +32038,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     return SHORE[port($.S)]?.route($, to) || null;
   };
   for (const o of ACT3) {
-    const open4 = o.w.open;
-    o.w.open = ($) => open4($) && !f57($, o.off);
+    const open5 = o.w.open;
+    o.w.open = ($) => open5($) && !f57($, o.off);
   }
   {
     const s = T4.spots;
     T4.spots = function($, id, p) {
       if (id === "ship") {
-        spots20($, p);
+        spots21($, p);
         spots3($, p);
         spot($, p);
-        aboard2($, p, tell, choose);
+        aboard3($, p, tell, choose);
+        spots7($, p);
       }
       return s.call(this, $, id, p);
     };
@@ -31184,12 +32093,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ...FOLK13,
     ...Object.assign({}, ...WORLDS4.map((w2) => w2.names))
   };
-  var wire2 = ($) => {
+  var wire3 = ($) => {
     $.dice = (who, lines) => dice2($, who, lines);
     $.after = { kestrel: afterKestrel, hearing: nightfall };
   };
   async function start6($) {
-    wire2($);
+    wire3($);
     const S = $.S;
     await reel($, "open");
     await $.move("ship", 21, 7);
@@ -31294,23 +32203,49 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     space: () => []
   };
-  var ALL3 = Object.keys(PLACES);
+  var ALL4 = Object.keys(PLACES);
   var late5 = ($) => $.has("dockdone");
   var MODS = [inari_exports, hearing_exports, favors_exports, more_exports, deeper_exports, shops_exports, candle_exports, perpetua_exports, ombra_exports];
   var more2 = ($, id, l, k = []) => {
     const e = [...EXTRAS.flatMap((w2) => w2.people($, id)), ...k];
     return e.length ? [...l.filter((q13) => !e.some((z) => z.id === q13.id)), ...e] : l;
   };
-  var people21 = Object.fromEntries(ALL3.map((id) => [id, ($) => [...shift2(id, id === "town" ? people20($, people_[id]($)) : people_[id]($)), ...people3($, id)]]));
-  var spots32 = Object.fromEntries(ALL3.map((id) => [id, ($) => {
-    const l = shift2(id, id === "town" ? spots31($, spots_[id]($)) : spots_[id]($));
-    spots8($, id, (q13) => {
+  var spread = (id, l) => {
+    const m2 = PLACES[id]?.map, used = /* @__PURE__ */ new Set();
+    if (!m2) return l;
+    return l.map((p) => {
+      const x0 = Math.round(p.x), y0 = Math.round(p.y);
+      if (!used.has(x0 + "," + y0)) {
+        used.add(x0 + "," + y0);
+        return p;
+      }
+      for (let d = 1; d < 5; d++) for (let y = y0 - d; y <= y0 + d; y++) for (let x = x0 - d; x <= x0 + d; x++) {
+        if (Math.max(Math.abs(x - x0), Math.abs(y - y0)) !== d) continue;
+        const c = m2[y]?.[x];
+        if ((c === "." || c === "^") && !used.has(x + "," + y)) {
+          used.add(x + "," + y);
+          return { ...p, x, y };
+        }
+      }
+      return p;
+    });
+  };
+  var people21 = Object.fromEntries(ALL4.map((id) => [id, ($) => spread(id, [...shift2(id, id === "town" ? people20($, people_[id]($)) : people_[id]($)), ...people3($, id)])]));
+  var spots33 = Object.fromEntries(ALL4.map((id) => [id, ($) => {
+    const l = shift2(id, id === "town" ? spots32($, spots_[id]($)) : spots_[id]($));
+    spots9($, id, (q13) => {
       if (!l.some((o) => o.id === q13.id)) l.push(q13);
     });
-    spots22($, id, (q13) => l.push(q13));
-    return l;
+    spots23($, id, (q13) => l.push(q13));
+    return heard2($, id, l);
   }]));
-  var people_ = Object.fromEntries(ALL3.map((id) => [id, ($) => {
+  var heard2 = ($, id, l) => !$.has("act2") || $.has("ac") ? l : l.map((s) => s.run && !s.exit ? { ...s, run: async (q13) => {
+    const r = await s.run(q13);
+    if (id !== "ship") await after3(q13, q13.S.port || (["br", "tn", "om"].find((k) => q13.has(k)) || "pp"));
+    await settle3(q13);
+    return r;
+  } } : s);
+  var people_ = Object.fromEntries(ALL4.map((id) => [id, ($) => {
     if ($.has("act2")) return gone($, id, more2($, id, people11[id]?.($) || people10[id]?.($) || id !== "ship" && WORLDS4.find((w2) => w2.open($) && w2.doors.some((d) => d.a === id))?.people($, id) || (id === "ship" ? [...$.has("imani-aboard") ? [{ id: "imani", x: 12, y: 3, turn: 0 }] : [], ...people($)] : []), late4.people[id]?.($)));
     const o = [...folk2[id]?.($) || [], ...people14[id]?.($) || []];
     if (late5($)) {
@@ -31318,8 +32253,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     return o;
   }]));
-  var spots_ = Object.fromEntries(ALL3.map((id) => [id, ($) => {
-    wire2($);
+  var spots_ = Object.fromEntries(ALL4.map((id) => [id, ($) => {
+    wire3($);
     if ($.has("act2")) {
       const l = act2Spots($, id);
       if (l.length) add2($, id, (id2, x, y, label, run2) => l.push({ id: id2, x, y, label, run: run2 }));
@@ -31328,10 +32263,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const o = baseSpots[id]?.($) || [], p = (id2, x, y, label, run2, exit) => {
       if (!o.some((q13) => q13.id === id2)) o.push({ id: id2, x, y, label, run: run2, exit });
     };
-    spots25[id]?.($, p);
+    spots26[id]?.($, p);
     if (late5($)) {
       for (const m2 of MODS) m2.spots[id]?.($, p);
-      spots27.add($, id, p);
+      spots28.add($, id, p);
       add2($, id, p);
     }
     if (id === "ship") spots4.ship($, p);
@@ -31351,8 +32286,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const o = [], p = (id2, x, y, label, run2, exit) => {
       if (!o.some((q13) => q13.id === id2)) o.push({ id: id2, x, y, label, run: run2, exit });
     };
-    spots21[id]?.($, p);
-    spots19[id]?.($, p);
+    spots22[id]?.($, p);
+    spots20[id]?.($, p);
     for (const w2 of WORLDS4) w2.spots($, id, p);
     late4.spots[id]?.($, p);
     if (id === "ship") {
@@ -31859,7 +32794,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.move("ship", 20, 2);
   }
   async function cast2($) {
-    const open4 = Object.values($.S.quests || {}).filter((q14) => !q14.d).map((q14) => q14.t);
+    const open5 = Object.values($.S.quests || {}).filter((q14) => !q14.d).map((q14) => q14.t);
     if ($.has("letter-gone") && !$.has("letter-back")) return $.say([["tomas", "I’m not leaving without that letter. I never thought I’d say it. I’m not."]]);
     if ($.has("summoned") && !$.has("hearing-done")) return $.say([["juno", "The hall’s sitting for those people at second bell. We’re their witness. We can’t be their witness from orbit."]]);
     if ($.has("rowcall") && !$.has("rowdone")) {
@@ -31872,7 +32807,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       await $.say([["juno", "Then I’ll remember you said it. You go on and fly."]]);
       return breakIn($);
     }
-    const a = await $.ask(open4.length ? `There is no coming back to Inari for a while. Unfinished: ${open4.join(", ")}.` : "There is no coming back to Inari for a while.", [{ id: "go", text: "Cast off." }, { id: "no", text: "Not yet." }]);
+    const a = await $.ask(open5.length ? `There is no coming back to Inari for a while. Unfinished: ${open5.join(", ")}.` : "There is no coming back to Inari for a while.", [{ id: "go", text: "Cast off." }, { id: "no", text: "Not yet." }]);
     if (a.id === "no") return;
     if (!$.has("breakin")) return breakIn($);
     await junoStop($);
@@ -32022,9 +32957,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     return floorOnly(s, o);
   };
-  var line2 = (along2, wide, far2 = 8) => (s) => {
+  var line2 = (along3, wide, far2 = 8) => (s) => {
     const l = alive2(s), u = l[Math.floor(s.r() * l.length)], m2 = mid(s);
-    return floorOnly(s, along2 === "x" ? box2(m2.x - far2, u.y, m2.x + far2, u.y + wide - 1) : box2(u.x, m2.y - far2, u.x + wide - 1, m2.y + far2));
+    return floorOnly(s, along3 === "x" ? box2(m2.x - far2, u.y, m2.x + far2, u.y + wide - 1) : box2(u.x, m2.y - far2, u.x + wide - 1, m2.y + far2));
   };
   var names = (s, re) => s.units.some((u) => u.side === "enemy" && re.test(u.name));
   var STAGE2 = {
@@ -32056,7 +32991,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   function tick(s) {
     const g = s.stage;
-    for (const d of (s.danger || []).filter((d2) => d2.place)) strike2(s, d);
+    for (const d of (s.danger || []).filter((d2) => d2.place)) strike3(s, d);
     if (!over2(s) && g.every && s.round >= g.at) mark4(s);
   }
   function mark4(s) {
@@ -32067,7 +33002,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     say7(s, "warn", { kind: g.kind, tiles, text: g.warn });
   }
   var TYPE = { steam: "thermal", arc: "shock", wave: "force", ice: "force" };
-  function strike2(s, d, who = null) {
+  function strike3(s, d, who = null) {
     s.danger = (s.danger || []).filter((x) => x !== d);
     const L2 = lv2(s), dc2 = 12 + Math.floor(L2 / 3), k = d.kind, n0 = Math.max(2, Math.round((2 + Math.ceil(L2 / 3)) * (d.big || 1)));
     say7(s, "strike", { kind: k, tiles: d.tiles });
@@ -32123,7 +33058,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     u.action = 0;
     l.left--;
     say7(s, "lever", { u, l });
-    strike2(s, { kind: l.kind, tiles: reachOf(s, l), big: l.big, shove: l.shove }, u);
+    strike3(s, { kind: l.kind, tiles: reachOf(s, l), big: l.big, shove: l.shove }, u);
   }
 
   // rules/ai.js
@@ -32189,7 +33124,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     return o;
   };
-  function strike3(s, u, b) {
+  function strike4(s, u, b) {
     if (u.side === "enemy") marked(s, u, b.t);
     const gentle = u.side === "enemy" && s.round < 3, others = () => foes(s, u).filter((f58) => canHit(s, u, f58, b.w));
     for (let i = 0; i < u.attacks; i++) {
@@ -32393,10 +33328,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
       }
       if (u.cls === "keeper" && u.pool > 0 && u.bonus) {
-        const t = allies.filter((a) => dist5(a, u) <= 2 && (a.down || a.hp < a.hpMax * 0.5)).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
+        const t = allies.filter((a) => dist5(a, u) <= touchReach(u) && (a.down || a.hp < a.hpMax * 0.5)).sort((a, b2) => b2.down - a.down || a.hp / a.hpMax - b2.hp / b2.hpMax)[0];
         if (t) touch(s, u, t);
       }
-      if (u.cls === "riftblade" && u.bonus && u.charge >= stepCost(u)) {
+      if (u.cls === "riftblade" && (freeStep(u) || u.bonus && u.charge >= stepCost(u))) {
         const b2 = best4(s, u);
         if (!b2 || !b2.w.melee || u.path === "edge" && u.charge > 1) {
           let g2 = null;
@@ -32451,7 +33386,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       const want = g.type === "seize" ? inZone(s, u) ? [] : g.zone : g.type === "reach" ? s.round >= (g.from || 1) - 1 ? g.zone : [] : g.left.slice(0, 2), mine = want.filter((p) => g.type !== "touch" || friends(s, u).filter((a) => a !== u && !a.down && !a.ward && dist5(a, p) < dist5(u, p)).length < 2);
       if (mine.length && !canWork(s, u)) {
         const F2 = field(s, mine);
-        const go4 = () => {
+        const go5 = () => {
           let b2 = null;
           for (const p of reach(s, u, Math.max(0, u.move - u.moved)).values()) {
             const v = F2.get(p.y * 100 + p.x) ?? 999;
@@ -32464,7 +33399,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           u.action = 0;
           u.move += u.speed;
         }
-        go4();
+        go5();
         if (over2(s) || u.down || u.dead) return;
         if (canWork(s, u) && u.action) {
           work(s, u);
@@ -32486,12 +33421,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (b && u.action) {
       if (move(s, u, path(b.p))) {
         if (b.p.d > u.move) u.bonus = 0;
-        if (!b.t.dead && !b.t.down && canHit(s, u, b.t, b.w)) strike3(s, u, b);
+        if (!b.t.dead && !b.t.down && canHit(s, u, b.t, b.w)) strike4(s, u, b);
         for (let k = 0; k < 2 && u.overdrive && !over2(s); k++) {
           u.overdrive--;
           const c = best4(s, { ...u, move: u.moved });
           const again2 = foes(s, u).filter((f58) => canHit(s, u, f58, b.w))[0];
-          if (c && again2) strike3(s, u, { t: again2, w: b.w });
+          if (c && again2) strike4(s, u, { t: again2, w: b.w });
         }
       }
     } else if (!b) {
@@ -32684,12 +33619,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       const pick3 = (id, name, l, o) => B2(id, name, { aim: "unit", cost: "bonus", ...o, on: (o.on ?? !!me.bonus) && l.length > 0, targets: l.map((u) => ({ unit: this.ref(u) })) });
       if (me.markDice) pick3("mark", "Mark", foes(s, me).filter((t) => dist6(t, me) <= 24 && sees(s, me, t) && t.cond.marked !== me), { on: !!(me.bonus || me.freeMark), tell: `+${me.markDice}d6 a hit` });
-      if (me.poolMax) pick3("touch", "Healing touch", friends(s, me).filter((a) => dist6(a, me) <= 2 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.pool > 0, tell: `${touchSize(me)} of ${me.pool} hit points` });
+      if (me.poolMax) pick3("touch", "Healing touch", friends(s, me).filter((a) => dist6(a, me) <= touchReach(me) && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.pool > 0, tell: `${touchSize(me)} of ${me.pool} hit points` });
       if (me.command) {
         pick3("order", "Order", foes(s, me).filter((t) => answer(s, me, t).length), { tell: "An ally attacks" });
         B2("rally", "Rally", { cost: "bonus", on: !!me.bonus && me.rallies > 0, tell: "Shields back, 6 tiles" });
       }
-      if (me.rift) B2("step", "Rift step", { cost: "bonus", aim: "tile", radius: 0, range: 6, on: !!me.bonus && me.charge >= stepCost(me), tiles: this.tilesIn(6, (c) => canStep(s, me, c)) });
+      if (me.rift) B2("step", "Rift step", { cost: "bonus", aim: "tile", radius: 0, range: 6, on: freeStep(me) || !!me.bonus && me.charge >= stepCost(me), free: freeStep(me), tiles: this.tilesIn(6, (c) => canStep(s, me, c)) });
       if (me.weapons.some((g) => g.suppress || me.path === "gunner" && g.twoHanded)) B2("suppress", "Suppress", { aim: "tile", radius: me.supR || 1, range: 14, on: !!me.action, tiles: this.tilesIn(14, (c) => sees(s, me, c)) });
       if (me.weapons.some((g) => !g.melee && !g.power)) B2("overwatch", "Overwatch", { on: !!me.action, tell: "Waits, then fires" });
       B2("dash", "Dash", { on: !!(me.action || quick), cost: quick ? "bonus" : "action" });
@@ -32717,7 +33652,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       if (canAsk(s, me)) B2("ask", "“Give it up”", { on: !!me.action, chance: askPct(s, me) });
       if (me.windMax) B2("second", "Second Wind", { cost: "bonus", on: !!(me.wind && me.bonus && me.hp < me.hpMax) });
-      pick3("medkit", "Medkit", friends(s, me).filter((a) => dist6(a, me) <= 1 && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.kits > 0, left: me.kits || 0 });
+      pick3("medkit", "Medkit", friends(s, me).filter((a) => dist6(a, me) <= kitReach(me) && (a.down || a.hp < a.hpMax)), { on: !!me.bonus && me.kits > 0, left: me.kits || 0 });
       out.push({ id: "end", name: "End turn", on: true, cost: "free", aim: "none" });
       return out;
     }
@@ -32909,9 +33844,9 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         this.flush();
       }
     }
-    async run(heroes, foes3, place, goal3, bag2, { mines = [], how = null } = {}, seed = 1) {
+    async run(heroes, foes3, place, goal3, bag3, { mines = [], how = null } = {}, seed = 1) {
       this.events = [];
-      const s = this.s = newFight({ map: place.map, barrels: place.barrels || [], units: [...heroes, ...foes3], seed, goal: goal3, bag: bag2 || {}, mines: [...mines] });
+      const s = this.s = newFight({ map: place.map, barrels: place.barrels || [], units: [...heroes, ...foes3], seed, goal: goal3, bag: bag3 || {}, mines: [...mines] });
       for (const u of s.units) this.ref(u);
       const set2 = set(s, place.id);
       s.on = (e) => this.events.push(this.plain(e));
@@ -32978,6 +33913,84 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   };
 
   // core/host.js
+  init_hero();
+
+  // rules/levelup.js
+  init_hero();
+  init_moves();
+  init_trees();
+  init_data();
+  var crewlike = (p) => ({ ...p, id: p.id === "you" || !p.id ? "friend" : p.id });
+  var abil = (l) => l >= 4 && (l - 1) % 3 === 0;
+  function usual(p, l) {
+    const sc = scoresAt(p, l - 1), c = CLASS[p.cls], o = [];
+    for (const k of [c.main, ...c.grow]) if (o.length < 2 && sc[k] < 20) o.push(k);
+    return o;
+  }
+  var stepOut = (id, state2) => ({ id, name: step2(id)[0], text: step2(id)[1], state: state2, symbol: SYMBOL[id] });
+  function sheet(p, l) {
+    const was2 = build(p, l - 1), c = CLASS[p.cls], want = known2(crewlike(p), l, true), out = [];
+    if (l === 3) out.push({ what: "path", ask: `Choose your ${c.name.toLowerCase()} path`, locked: true, from: Object.entries(c.paths).map(([id, v]) => ({ id, name: v[0], text: v[1], grows: GROW[id].map((g2, i) => ({ level: GROW_AT[i], name: g2[0], text: g2[1] })) })), suggest: p.path && c.paths[p.path] ? p.path : Object.keys(c.paths)[0] });
+    if (abil(l)) {
+      const sc = scoresAt(p, l - 1);
+      out.push({ what: "abilities", ask: "Two points to spend: both on one, or one each on two", points: 2, max: 20, main: c.main, scores: Object.keys(ABILITIES).map((id) => ({ id, name: ABILITIES[id], now: sc[id] })), suggest: usual(p, l) });
+    }
+    for (const q13 of asks(p, l, was2.chargeMax)) {
+      if (q13.what === "tree") out.push({ what: "tree", ask: q13.ask, need: q13.need, have: q13.have, free: q13.free, trees: q13.trees.map((t) => ({ id: t.id, name: t.name, text: t.text, symbol: SYMBOL[t.id], steps: t.steps.map((s) => stepOut(s.id, s.state)) })), suggest: want.tree.filter((k) => !q13.have.includes(k)).slice(0, q13.need) });
+      else if (q13.what === "ranks") {
+        const add3 = {};
+        for (const k in want.ranks) {
+          const n = (want.ranks[k] || 0) - (q13.have[k] || 0);
+          if (n > 0) add3[k] = n;
+        }
+        out.push({ what: "ranks", ask: q13.ask, points: q13.points, cap: RANK_CAP, skills: Object.keys(SKILLS).map((id) => ({ id, name: SKILL_NAME[id], ability: SKILLS[id], use: USE[id][0], often: USE[id][1], bonus: was2.skill[id], from_points: q13.have[id] || 0 })), suggest: add3 });
+      } else if (q13.many) out.push({ what: "powers", ask: q13.ask, many: q13.many, from: q13.from.map(([id, name, text]) => ({ id, name, text })), suggest: q13.have });
+      else out.push({ what: q13.what, ask: q13.ask, from: q13.from.map(([id, name, text]) => ({ id, name, text })), suggest: q13.what === "last" ? want.last : want[q13.what][q13.slot] ?? q13.from[0][0] });
+    }
+    const g = gift(p, l), now2 = build({ ...p, ...take3(p, l, {}) }, l);
+    return { who: p.id || "you", name: p.name, cls: p.cls, className: c.name, level: l, gains: [`Hit points ${was2.hpMax} to ${now2.hpMax}`, ...now2.chargeMax > was2.chargeMax ? [`Charge ${was2.chargeMax} to ${now2.chargeMax}`] : [], ...now2.spMax > was2.spMax ? [`Shield ${was2.spMax} to ${now2.spMax}`] : [], ...news(p.cls, l)], grown: g && p.path ? { path: c.paths[p.path][0], name: g[0], text: g[1] } : null, asks: out };
+  }
+  function take3(p, l, a = {}) {
+    const c = CLASS[p.cls], o = {}, me = { ...p }, was2 = build(p, l - 1);
+    if (l === 3) {
+      o.path = me.path = c.paths[a.path] ? a.path : p.path && c.paths[p.path] ? p.path : Object.keys(c.paths)[0];
+    }
+    if (abil(l)) {
+      const i = (l - 1) / 3 - 1, sc = scoresAt(p, l - 1), ok2 = Array.isArray(a.abilities) && a.abilities.length === 2 && a.abilities.every((k) => ABILITIES[k] && sc[k] + a.abilities.filter((x) => x === k).length <= 20), b = [...Array(i)].map((_, j) => (p.boosts || [])[j] || []);
+      b[i] = ok2 ? [...a.abilities] : usual(p, l);
+      o.boosts = me.boosts = b;
+    }
+    for (const q13 of asks(me, l, was2.chargeMax)) {
+      const want = known2(crewlike(me), l, true);
+      if (q13.what === "tree") {
+        const got = fair2(p.cls, [...q13.have, ...Array.isArray(a.tree) ? a.tree : []], points(l), q13.free);
+        o.tree = me.tree = known2({ ...me, tree: got }, l).tree;
+      } else if (q13.what === "ranks") {
+        const put = { ...q13.have };
+        let left3 = q13.points;
+        for (const k in a.ranks || {}) {
+          if (!SKILLS[k]) continue;
+          const n = Math.min(left3, RANK_CAP - (put[k] || 0), Math.max(0, Math.floor(a.ranks[k]) || 0));
+          if (n > 0) {
+            put[k] = (put[k] || 0) + n;
+            left3 -= n;
+          }
+        }
+        o.ranks = me.ranks = known2({ ...me, ranks: put }, l).ranks;
+      } else if (q13.many) {
+        const ok2 = Array.isArray(a.powers) && a.powers.length === q13.many && new Set(a.powers).size === q13.many && a.powers.every((k) => q13.from.some((f58) => f58[0] === k));
+        o.powers = me.powers = ok2 ? [...a.powers] : q13.have;
+      } else if (q13.what === "last") o.last = me.last = q13.from.some((f58) => f58[0] === a.last) ? a.last : want.last;
+      else {
+        const have = known2(crewlike(me), l - 1, true)[q13.what], v = a[q13.what], list = [...Array(q13.slot)].map((_, i) => (p[q13.what] || [])[i] || have[i]);
+        list[q13.slot] = q13.from.some((f58) => f58[0] === v) ? v : want[q13.what][q13.slot] && q13.from.some((f58) => f58[0] === want[q13.what][q13.slot]) ? want[q13.what][q13.slot] : q13.from[0][0];
+        o[q13.what] = me[q13.what] = list;
+      }
+    }
+    return o;
+  }
+
+  // core/host.js
   var plainUnit = (u) => ({ id: u.id, name: u.name, look: u.look || u.cls, cls: u.cls, path: u.path || null, level: u.level, hp: u.hp, hpMax: u.hpMax, shield: u.sp, shieldMax: u.spMax, armor: u.ac, charge: u.charge ?? null, chargeMax: u.chargeMax ?? null, medkits: u.kits ?? 0, skill: u.skill, mods: u.mods, weapons: (u.weapons || []).map((w2) => w2.name) });
   function create(post4, { stamps: stamps2 = false } = {}) {
     let offer = stamps2, n = 0, fights = 1, seed0 = 1, over3 = false, S, at9 = "";
@@ -32988,7 +34001,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     });
     const where = (id) => id === "ship" && PLACES.ship.hull ? PLACES.ship.hull : id;
     const here3 = () => {
-      const $ = S.S, p = PLACES[$.place], sp = spots32[$.place]?.(S) || [], mk = new Map((markers(S) || []).map((m2) => [m2.id, m2.kind]));
+      const $ = S.S, p = PLACES[$.place], sp = spots33[$.place]?.(S) || [], mk = new Map((markers(S) || []).map((m2) => [m2.id, m2.kind]));
       return {
         place: where($.place),
         name: p.name,
@@ -33072,27 +34085,42 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         await ask2({ t: "bench" });
       },
       async levelup(l, hero) {
-        await ask2({ t: "levelup", level: l, hero: JSON.parse(JSON.stringify(hero || {})) });
+        const who = [{ ...S.S.hero, id: "you" }, ...S.S.crew.filter((id) => CREW[id]).map((id) => ({ ...CREW[id], ...S.S.train?.[id] || {}, id }))], a = await ask2({ t: "levelup", level: l, hero: JSON.parse(JSON.stringify(hero || {})), sheets: who.map((p) => sheet(p, l)) });
+        for (const p of who) S.train(p.id, take3(p, l, a?.choices?.[p.id] || {}));
       },
       async end(list, card) {
         send({ t: "summary", lines: (list || []).map((q13) => typeof q13 === "string" ? q13 : JSON.parse(JSON.stringify(q13))), card: card ? JSON.parse(JSON.stringify(card)) : null });
       },
-      async fight(us, foes3, place, goal3, bag2, extra) {
+      async fight(us, foes3, place, goal3, bag3, extra) {
         const taken2 = new Set([...foes3, ...goal3?.who ? [goal3.who] : []].map((u) => u.x + "," + u.y));
         for (const u of us) {
           [u.x, u.y] = S.near(S.S.x, S.S.y, taken2);
           taken2.add(u.x + "," + u.y);
         }
-        return new Fight(send, ask2).run(us, foes3, place, goal3, bag2, extra, fights++ * 977 + seed0);
+        return new Fight(send, ask2).run(us, foes3, place, goal3, bag3, extra, fights++ * 977 + seed0);
       }
     };
+    async function caughtUp() {
+      const owed2 = S.S.owed || {};
+      for (const id of [...S.S.crew]) {
+        const l = owed2[id];
+        if (!l?.length || !CREW[id]) continue;
+        while (l.length) {
+          const lv3 = l.shift();
+          if (lv3 > S.S.level) continue;
+          const p = { ...CREW[id], ...S.S.train?.[id] || {}, id }, a = await ask2({ t: "levelup", level: lv3, late: true, sheets: [sheet(p, lv3)] });
+          S.train(id, take3(p, lv3, a?.choices?.[id] || {}));
+        }
+        delete owed2[id];
+      }
+    }
     async function loop() {
       while (!over3) {
         if (S.has("act1-done") && !S.has("act2")) {
           await start5(S);
           continue;
         }
-        const L2 = spots32[S.S.place](S);
+        const L2 = spots33[S.S.place](S);
         const a = await ask2({ t: "walk", ...here3() });
         if (!a) return;
         if (a.do === "rest") {
@@ -33116,6 +34144,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           send({ t: "fault", at: S.S.place + "/" + s.id, why: String(e && e.message || e) });
         }
         await S.bank?.();
+        await caughtUp();
         if (S.has("chi-done")) {
           send({ t: "the-end" });
           over3 = true;

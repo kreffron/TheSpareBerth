@@ -1,0 +1,386 @@
+[
+ {
+  "Name": "vanguard.wall",
+  "cls": "vanguard",
+  "id": "wall",
+  "order": 0,
+  "title": "The Wall",
+  "tell": "For staying up",
+  "icon": "wall",
+  "steps": [
+   "tough",
+   "dig",
+   "mendself",
+   "wind",
+   "immovable"
+  ]
+ },
+ {
+  "Name": "vanguard.hammer",
+  "cls": "vanguard",
+  "id": "hammer",
+  "order": 1,
+  "title": "The Hammer",
+  "tell": "For hitting hard",
+  "icon": "hammer",
+  "steps": [
+   "running",
+   "cleave",
+   "nail",
+   "closer",
+   "breakthem"
+  ]
+ },
+ {
+  "Name": "vanguard.shieldmate",
+  "cls": "vanguard",
+  "id": "shieldmate",
+  "order": 2,
+  "title": "The Shield-mate",
+  "tell": "For keeping the others up",
+  "icon": "shieldmate",
+  "steps": [
+   "guard",
+   "tuner",
+   "riposte",
+   "notoday",
+   "standbehind"
+  ]
+ },
+ {
+  "Name": "infiltrator.unseen",
+  "cls": "infiltrator",
+  "id": "unseen",
+  "order": 0,
+  "title": "Unseen",
+  "tell": "For never being where they look",
+  "icon": "unseen",
+  "steps": [
+   "vanish",
+   "quick",
+   "swift",
+   "opener",
+   "goneagain"
+  ]
+ },
+ {
+  "Name": "infiltrator.knife",
+  "cls": "infiltrator",
+  "id": "knife",
+  "order": 1,
+  "title": "The Knife",
+  "tell": "For close work",
+  "icon": "knife",
+  "steps": [
+   "trip",
+   "running",
+   "press",
+   "critical",
+   "nowitness"
+  ]
+ },
+ {
+  "Name": "infiltrator.patient",
+  "cls": "infiltrator",
+  "id": "patient",
+  "order": 2,
+  "title": "The Patient One",
+  "tell": "For the long shot",
+  "icon": "patient",
+  "steps": [
+   "breath",
+   "dig",
+   "marksman",
+   "closer",
+   "cleanshot"
+  ]
+ },
+ {
+  "Name": "fieldtech.mender",
+  "cls": "fieldtech",
+  "id": "mender",
+  "order": 0,
+  "title": "The Mender",
+  "tell": "For keeping people alive",
+  "icon": "mender",
+  "steps": [
+   "medic",
+   "hands",
+   "mendself",
+   "notoday",
+   "nobodyleft"
+  ]
+ },
+ {
+  "Name": "fieldtech.spark",
+  "cls": "fieldtech",
+  "id": "spark",
+  "order": 1,
+  "title": "The Spark",
+  "tell": "For powers",
+  "icon": "spark",
+  "steps": [
+   "cell",
+   "chain",
+   "reserves",
+   "breath",
+   "overload"
+  ]
+ },
+ {
+  "Name": "fieldtech.shieldwright",
+  "cls": "fieldtech",
+  "id": "shieldwright",
+  "order": 2,
+  "title": "The Shieldwright",
+  "tell": "For shields, yours and theirs",
+  "icon": "shieldwright",
+  "steps": [
+   "tuner",
+   "shields",
+   "dig",
+   "breaker",
+   "tuned"
+  ]
+ },
+ {
+  "Name": "adept.well",
+  "cls": "adept",
+  "id": "well",
+  "order": 0,
+  "title": "The Deep Well",
+  "tell": "For never running dry",
+  "icon": "well",
+  "steps": [
+   "reserves",
+   "cell",
+   "mendself",
+   "wind",
+   "stillwater"
+  ]
+ },
+ {
+  "Name": "adept.storm",
+  "cls": "adept",
+  "id": "storm",
+  "order": 1,
+  "title": "The Storm",
+  "tell": "For hurting people",
+  "icon": "storm",
+  "steps": [
+   "opener",
+   "chain",
+   "critical",
+   "closer",
+   "saidtwice"
+  ]
+ },
+ {
+  "Name": "adept.veil",
+  "cls": "adept",
+  "id": "veil",
+  "order": 2,
+  "title": "The Veil",
+  "tell": "For protecting people",
+  "icon": "veil",
+  "steps": [
+   "tuner",
+   "shields",
+   "dig",
+   "notoday",
+   "thinplace"
+  ]
+ },
+ {
+  "Name": "pathfinder.longeye",
+  "cls": "pathfinder",
+  "id": "longeye",
+  "order": 0,
+  "title": "The Long Eye",
+  "tell": "For one perfect shot",
+  "icon": "longeye",
+  "steps": [
+   "breath",
+   "marksman",
+   "dig",
+   "critical",
+   "calledit"
+  ]
+ },
+ {
+  "Name": "pathfinder.hunter",
+  "cls": "pathfinder",
+  "id": "hunter",
+  "order": 1,
+  "title": "The Hunter",
+  "tell": "For finishing what’s marked",
+  "icon": "hunter",
+  "steps": [
+   "opener",
+   "swift",
+   "press",
+   "closer",
+   "cleanfinish"
+  ]
+ },
+ {
+  "Name": "pathfinder.picket",
+  "cls": "pathfinder",
+  "id": "picket",
+  "order": 2,
+  "title": "The Picket",
+  "tell": "For holding ground with the others",
+  "icon": "picket",
+  "steps": [
+   "nail",
+   "shoulder",
+   "vanish",
+   "quick",
+   "onwatch"
+  ]
+ },
+ {
+  "Name": "keeper.hearth",
+  "cls": "keeper",
+  "id": "hearth",
+  "order": 0,
+  "title": "The Hearth",
+  "tell": "For healing",
+  "icon": "hearth",
+  "steps": [
+   "medic",
+   "hands",
+   "mendself",
+   "notoday",
+   "opendoor"
+  ]
+ },
+ {
+  "Name": "keeper.longwall",
+  "cls": "keeper",
+  "id": "longwall",
+  "order": 1,
+  "title": "The Long Wall",
+  "tell": "For sheltering",
+  "icon": "longwall",
+  "steps": [
+   "tough",
+   "shoulder",
+   "tuner",
+   "shields",
+   "everybodyin"
+  ]
+ },
+ {
+  "Name": "keeper.heavyhand",
+  "cls": "keeper",
+  "id": "heavyhand",
+  "order": 2,
+  "title": "The Heavy Hand",
+  "tell": "For the blow",
+  "icon": "heavyhand",
+  "steps": [
+   "trip",
+   "cleave",
+   "riposte",
+   "grit",
+   "sitdown"
+  ]
+ },
+ {
+  "Name": "marshal.voice",
+  "cls": "marshal",
+  "id": "voice",
+  "order": 0,
+  "title": "The Voice",
+  "tell": "For holding a crew together",
+  "icon": "voice",
+  "steps": [
+   "shields",
+   "shoulder",
+   "wind",
+   "notoday",
+   "allofyou"
+  ]
+ },
+ {
+  "Name": "marshal.baton",
+  "cls": "marshal",
+  "id": "baton",
+  "order": 1,
+  "title": "The Baton",
+  "tell": "For orders that land",
+  "icon": "baton",
+  "steps": [
+   "nail",
+   "breath",
+   "marksman",
+   "closer",
+   "onthebeat"
+  ]
+ },
+ {
+  "Name": "marshal.blade",
+  "cls": "marshal",
+  "id": "blade",
+  "order": 2,
+  "title": "The Blade",
+  "tell": "For doing it yourself",
+  "icon": "blade",
+  "steps": [
+   "riposte",
+   "press",
+   "critical",
+   "grit",
+   "salute"
+  ]
+ },
+ {
+  "Name": "riftblade.edge",
+  "cls": "riftblade",
+  "id": "edge",
+  "order": 0,
+  "title": "The Edge",
+  "tell": "For being everywhere",
+  "icon": "edge",
+  "steps": [
+   "running",
+   "opener",
+   "swift",
+   "press",
+   "threedoors"
+  ]
+ },
+ {
+  "Name": "riftblade.cut",
+  "cls": "riftblade",
+  "id": "cut",
+  "order": 1,
+  "title": "The Cut",
+  "tell": "For the blade",
+  "icon": "cut",
+  "steps": [
+   "trip",
+   "cleave",
+   "critical",
+   "grit",
+   "through"
+  ]
+ },
+ {
+  "Name": "riftblade.fold",
+  "cls": "riftblade",
+  "id": "fold",
+  "order": 2,
+  "title": "The Fold",
+  "tell": "For coming back",
+  "icon": "fold",
+  "steps": [
+   "cell",
+   "mendself",
+   "riposte",
+   "wind",
+   "folded"
+  ]
+ }
+]
