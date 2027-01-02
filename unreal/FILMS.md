@@ -16,6 +16,8 @@ These are no longer placeholders. `game/reel.js` has every one, under "Act 2, sh
 
 **How they're directed.** One idea to a film, and every shot adds something the last one didn't have. Our ship is there for size: small, clear of the thing you're meant to look at, and never across it. The camera moves slowly and once. The picture carries the meaning, and the caption says what the picture can't. Each goodbye answers its arrival.
 
+**On a tall, narrow screen** our ship must still be wholly in the picture, except when she's coming in or going out on purpose. The browser slides her back in from the side (`inside` in `game/reel.js`), and stands further off for the flight. Worth doing the same for any screen narrower than 4:3.
+
 Worlds are spheres with the painted surfaces in `unreal/Reference/planets/`. Light them from one side, always. No speed streaks when something's meant to be still.
 
 ### From orbit

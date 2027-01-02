@@ -100,6 +100,8 @@ From 1.71 the Winter Garden on the Perpetua does the same with `gloom`. When the
 
 **A crate laid for tea** (Ombra, the mere, from 1.71). Chief Harker's upturned crate, at 25,10: a flask, three steel cups, and his helmet on the ground beside it.
 
+**Three small things that scenes are about** (from 1.72). A telephone on the wall of the Rain Office, at 18,5, under a card that says COMPLAINTS. A gray speaking box in the crew corridor on the Perpetua, at 15,6. And a goat in the meeting hall on Tern, near 15,6, loose, from the first time you go in.
+
 ## Who's who in a fight, at a glance
 
 Seven sorts of enemy do one particular thing, and each carries a mark after its name, on the tag over its head. The browser draws them as plain characters, each in its own color. Use them as they are, or draw your own to match: what matters is that the same sort always has the same mark.

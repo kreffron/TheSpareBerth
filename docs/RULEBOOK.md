@@ -1,5 +1,5 @@
 # The Spare Berth: rulebook
-These are the rules as they stand in version 1.71.0. Every table comes straight out of the game’s own numbers.
+These are the rules as they stand in version 1.72.0. Every table comes straight out of the game’s own numbers.
 
 ## The game in a minute
 You play a ship’s captain, with up to three of your crew beside you. You walk about, you talk, and now and then you fight, one turn at a time, on a grid of squares, called tiles. The rules underneath are fifth edition, with four big changes:

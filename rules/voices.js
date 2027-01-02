@@ -77,6 +77,16 @@ export const VOICES=[
  ['tn','tn-hold','ledger','They are on a third. I have checked their stores against their log. Their log is honest. That is rarer than their bread.'],
  ['tn','tn-meet2','caldis','Nobody voted. It was settled by who could carry what. I’ve sat through a hundred councils that took longer and decided less.'],
  ['tn','tn-meet2','ledger','Thirty tons of oats, in the street, and no list. I offered to make one. A woman said that she had it already, in her head, and that I might hold the pencil.'],
+ // ---------- Brendan's Rest: Cass and Caldis ----------
+ ['br','br-land','cass','They don’t ask for papers, sir. I had mine out. He asked me if I’d eaten.'],
+ ['br','br-land','caldis','I’ve been received by four emperors, Captain. Not one of them ever thought to ask me if I was hungry.'],
+ ['br','br-mother','cass','I saluted, sir, and she saluted back, with the headset on upside down. I don’t think she was making fun.'],
+ ['br','br-meet','cass','They put their hands up for half a bed, sir. We had a meeting like that at home. It goes very quiet, just before.'],
+ ['br','br-meet','caldis','Half a bed each, and it took them a minute. I know two great houses that went to war over a spoon.'],
+ ['br','br-cause','cass','I’d had sixteen, sir, in all my time at the Post. I thought that was a lot. …I’m going to need another book.'],
+ ['br','br-cause','caldis','I was going to offer somebody my arm. There was a queue of people offering theirs.'],
+ ['br','br-letter','cass','“From this end,” sir. That’s a watch. Somebody’s stayed on the wrong side of the door, so that it’d shut.'],
+ ['br','br-stand','cass','She took the door *off*, sir. I’ve spent five years keeping one shut. It never once crossed my mind.'],
  // ---------- Moru joins last, and so only ever sees these three when it's over. One thing each, the first time she's taken back ----------
  ['pp',$=>along($,'moru'),'moru','There is a door on this ship marked STAFF. I am standing in front of it. I am finding that I do not know which side of it I am for.'],
  ['om',$=>along($,'moru'),'moru','It is raining, and nobody is going indoors. I am thinking that this is what a door is for, when you are not needing one.'],

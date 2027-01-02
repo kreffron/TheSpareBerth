@@ -194,6 +194,12 @@ const day=(v,i=2.6,c=0xfff0dc)=>{const d=new T.DirectionalLight(c,i);d.position.
   still=()=>{const q=L.craft.parent;for(const o of[...q.children,...(q.parent?.children||[])])if(o.isLineSegments)o.visible=false},
   // Our ship in something's hand, so that it can be put anywhere, any size. She goes on bobbing by herself
   ours=(k=1)=>{const c=space(),h=new T.Group();c.parent.add(h);h.add(c);h.scale.setScalar(k);L.used=true;return h},
+  // An upright phone is a third as wide as the picture was drawn for. Slide her back in from the side, by as much as she's out, so that all of her shows.
+  // k: how firmly, from 0 (let her come and go as she likes) to 1
+  tall=()=>innerHeight>innerWidth,box_=new T.Box3(),c_=new T.Vector3(),r_=new T.Vector3(),
+  inside=(h,k=1)=>{if(!tall()||k<=0)return;const C=V.camera;h.updateMatrixWorld(true);if(!h.userData.box){const inv=h.matrixWorld.clone().invert(),b=new T.Box3();h.traverse(o=>{if(!o.isMesh||!o.visible)return;o.geometry.boundingBox||o.geometry.computeBoundingBox();b.union(box_.copy(o.geometry.boundingBox).applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld)))});h.userData.box=b}
+    const b=h.userData.box;let lo=9,hi=-9;for(let i=0;i<8;i++){c_.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(h.matrixWorld);if(c_.clone().applyMatrix4(C.matrixWorldInverse).z>-.5)return;c_.project(C);lo=Math.min(lo,c_.x);hi=Math.max(hi,c_.x)}
+    const m=.93,go=hi-lo>2*m?-(lo+hi)/2:hi>m?m-hi:lo<-m?-m-lo:0;if(!go)return;const d=-h.getWorldPosition(c_).applyMatrix4(C.matrixWorldInverse).z;r_.setFromMatrixColumn(C.matrixWorld,0);h.position.addScaledVector(r_,go*k*d*Math.tan(C.fov*PI/360)*C.aspect)},
   // Other people's ships, a long way off: points of light that go where f says
   fleet=(n,f,size=.9)=>{const l=[];for(let i=0;i<n;i++){const o=glow(i%4?0xffdca8:0xbfe2ff,size*(.7+((i*7)%5)*.16));L.add(o);l.push(o)}const go=t=>l.forEach((o,i)=>f(o,i,t));go(0);L.every(go);return l},
   line=(a,b,k)=>at(mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k));
@@ -220,8 +226,8 @@ Object.assign(FILMS,{
     await K.dark()},
   // The liner. A bright thing, a long way off, that's too big; then from underneath, with us going by for size; then her windows, close enough to count
   async perpetua(cap,K){await K.space('quiet');const h=ours(.5),l=L.liner(),far=L.gas(40);l.position.set(6,7,78);l.rotation.set(.08,.42,.05);L.add(l);far.position.set(-92,-30,165);L.add(far);const key=new T.PointLight(0xffd8a0,1100,80,1.6);key.position.set(4,-5,62);L.add(key);day(at(-1,.5,-.4),1.1,0xffe6c8);
-    await shot({from:eye([-7,2.5,-22],[3,4.5,60]),to:eye([-3,2,-12],[4,5.5,70]),ms:6000,cap:cap[0],ease:even,start:()=>{music('calm')},run:k=>{h.position.set(mix(-8,-1,k),mix(-3.5,-1.5,k),mix(-8,12,k))}});
-    await shot({from:eye([-9,-15,46],[4,6,78]),to:eye([8,-11,45],[7,6.5,78]),ms:8000,cap:cap[1],ease:even,start:()=>{still();h.scale.setScalar(.11);h.rotation.y=-1.1},run:k=>{h.position.set(mix(13,0,k),mix(-9.2,-7.4,k),mix(58,62,k))}});
+    await shot({from:eye([-7,2.5,-22],[3,4.5,60]),to:eye([-3,2,-12],[4,5.5,70]),ms:6000,cap:cap[0],ease:even,start:()=>{music('calm')},run:k=>{h.position.set(mix(-8,-1,k),mix(-3.5,-1.5,k),mix(-8,12,k));inside(h,Math.min(1,(k-.08)*5))}});
+    await shot({from:eye([-9,-15,46],[4,6,78]),to:eye([8,-11,45],[7,6.5,78]),ms:8000,cap:cap[1],ease:even,start:()=>{still();h.scale.setScalar(.11);h.rotation.y=-1.1},run:k=>{h.position.set(mix(13,0,k),mix(-9.2,-7.4,k),mix(58,62,k));inside(h)}});
     await shot({from:eye([-5.5,8.6,58.5],[3.4,8.6,74]),to:eye([1.2,8.9,64.5],[3.9,8.7,74]),ms:6500,cap:cap[2],ease:even,start:()=>{h.visible=false}})},
   // Ombra keeps one face to its sun. So: come round out of the dark and into the light; then along the edge, where the farms are, with Meliora's works strung over them; then out over the dry side, and there isn't a cloud
   async ombra(cap,K){await K.space('quiet');const h=ours(.16),S=at(1,.12,-.1).normalize(),w=await world('ombra',40,{night:.06});w.position.set(0,0,90);w.face(.5,.5,S);w.sunAt(S.x,S.y,S.z);day(S,3);const s=star(S.clone().applyAxisAngle(at(0,1,0),0).add(at(0,0,.55)),.9);
@@ -249,7 +255,7 @@ Object.assign(FILMS,{
   // Leaving. Each of these answers the film that you came in by
   // The liner goes away behind us, and she's the only thing out there with a light on. She gets to be a star, and then you can't tell which
   async 'left-pp'(cap,K){await K.space('quiet');const h=ours(.42),l=L.liner();l.rotation.set(.08,-2.6,.05);L.add(l);const key=new T.PointLight(0xffd8a0,1100,90,1.6);L.add(key);day(at(.6,.5,1),1.4,0xffe6c8);const g=glow(0xffdba0,0);L.add(g);
-    await shot({from:eye([8,3.2,25],[0,1,-20]),to:eye([-3,2.6,19],[-3,2,-40]),ms:9500,cap:cap[0],ease:even,start:()=>{music('calm')},run:k=>{const q=k**1.25;l.position.set(mix(-9,-8,k),mix(6,9,k),mix(-36,-205,q));key.position.set(l.position.x-4,l.position.y-10,l.position.z+18);g.position.set(l.position.x,l.position.y,l.position.z+12);g.scale.setScalar(.01+26*q*q);g.material.opacity=.55*q;h.position.set(mix(4,1,k),mix(-3,-2.2,k),0);h.rotation.y=-.08}});await K.dark()},
+    await shot({from:eye([8,3.2,25],[0,1,-20]),to:eye([-3,2.6,19],[-3,2,-40]),ms:9500,cap:cap[0],ease:even,start:()=>{music('calm')},run:k=>{const q=k**1.25;l.position.set(mix(-9,-8,k),mix(6,9,k),mix(-36,-205,q));key.position.set(l.position.x-4,l.position.y-10,l.position.z+18);g.position.set(l.position.x,l.position.y,l.position.z+12);g.scale.setScalar(.01+26*q*q);g.material.opacity=.55*q;h.position.set(mix(4,1,k),mix(-3,-2.2,k),0);h.rotation.y=-.08;inside(h)}});await K.dark()},
   // You came in over the dry side. You go out over the wood. If it's been let rain, there's cloud on it, for the first time in twenty-six years
   async 'left-om'(cap,K){await K.space('quiet');const h=ours(.16),S=at(1,.15,.35).normalize(),w=await world('ombra',40,{night:.05,clouds:K.has('om-choice')?.8:0});w.position.set(0,0,-90);w.face(.5,.5,S);w.sunAt(S.x,S.y,S.z);const sun=day(S,3);L.every(t=>{w.u.turn.value=.3+(t-(w.t0??=t))*.0012});
     await shot({from:eye([24,5,-26],[2,0,-90]),to:eye([16,6,-12],[3,1,-90]),ms:6000,cap:cap[0],ease:even,start:()=>{music('calm')},run:k=>{h.position.set(mix(13,11,k),mix(1,3,k),mix(-46,-27,k));h.rotation.y=.15}});
@@ -284,12 +290,12 @@ FILMS.flight=async(cap,K)=>{const{to='om',n=1}=K.more||{},v=n%3,tint=MAKING[to]|
   const goal=glow(tint,10),core=glow(0xffffff,3.4);goal.position.set(0,8,225);core.position.copy(goal.position);L.add(goal);L.add(core);music('calm');
   const h=ours(v===1?.5:.42),flare=glow(0xffa860,.1);h.add(flare);flare.position.set(0,0,-13);
   // One: she gets going
-  if(v===0)await shot({from:eye([9,1.6,-9],[0,.2,1]),to:eye([7,2.4,-15],[0,.6,20]),ms:3600,ease:soft,start:()=>play('blast',.2),run:k=>{h.position.z=mix(-2,16,k*k);h.rotation.z=.16*(1-k);flare.scale.setScalar(.1+13*Math.sin(Math.min(1,k*1.2)*PI)**2)}});
-  else if(v===1)await shot({from:eye([-3.4,1.9,-4.4],[1.2,1.1,12]),to:eye([-2.6,1.7,-1.2],[1.4,1.4,20]),ms:3800,ease:even,start:()=>play('hum',.3)});
-  else await shot({from:eye([1.5,-1.6,24],[0,0,0]),to:eye([2.2,-2.2,14],[0,.4,0]),ms:3800,ease:even,start:()=>play('blast',.15),run:k=>{h.position.z=mix(-26,30,k**1.5);h.rotation.z=-.12*Math.sin(k*PI)}});
+  if(v===0)await shot({from:tall()?eye([13,3,-21],[0,.2,-1]):eye([9,1.6,-9],[0,.2,1]),to:tall()?eye([9,4,-24],[0,1,16]):eye([7,2.4,-15],[0,.6,20]),ms:3600,ease:soft,start:()=>play('blast',.2),run:k=>{h.position.z=mix(-2,16,k*k);h.rotation.z=.16*(1-k);inside(h);flare.scale.setScalar(.1+13*Math.sin(Math.min(1,k*1.2)*PI)**2)}});
+  else if(v===1)await shot({from:tall()?eye([-9,5,-17],[1,.6,8]):eye([-3.4,1.9,-4.4],[1.2,1.1,12]),to:tall()?eye([-6,4.2,-13],[1,1.2,16]):eye([-2.6,1.7,-1.2],[1.4,1.4,20]),ms:3800,ease:even,start:()=>play('hum',.3)});
+  else await shot({from:eye([1.5,-1.6,24],[0,0,0]),to:eye([2.2,-2.2,14],[0,.4,0]),ms:3800,ease:even,start:()=>play('blast',.15),run:k=>{h.position.z=mix(-26,30,k**1.5);h.rotation.z=-.12*Math.sin(k*PI);inside(h,1-Math.max(0,k-.8)*5)}});
   // Two: and there's a long way to go
   h.scale.setScalar(.2);h.rotation.set(0,0,0);flare.scale.setScalar(.01);still();
-  await shot({from:eye([-5,2,-16],[0,3,60]),to:eye([-3.5,1.2,-10],[0,4.5,80]),ms:6200,cap:cap[0],ease:even,run:k=>{h.rotation.z=.1*Math.sin(k*PI);h.position.set(mix(-2.4,-.4,k),mix(-.9,1.5,k),mix(3,36,k**1.25));goal.scale.setScalar(mix(9,13,k))}});await K.dark()};
+  await shot({from:eye([-5,2,-16],[0,3,60]),to:eye([-3.5,1.2,-10],[0,4.5,80]),ms:6200,cap:cap[0],ease:even,run:k=>{h.rotation.z=.1*Math.sin(k*PI);h.position.set(mix(-2.4,-.4,k),mix(-.9,1.5,k),mix(3,36,k**1.25));goal.scale.setScalar(mix(9,13,k));inside(h)}});await K.dark()};
 Object.assign(FILMS,{
   // The Perpetua misses a step. A row of glasses, and the room behind them; the lights go, the floor leans, and the glasses go an inch to the left
   async stumbles(cap,K){const f=lead_(K),p=f.root.position.clone(),d=at(Math.sin(f.turn),0,Math.cos(f.turn)),s=at(-d.z,0,d.x),c=p.clone().addScaledVector(d,2.6),g=new T.Group();g.position.copy(c);g.rotation.y=f.turn;L.add(g);

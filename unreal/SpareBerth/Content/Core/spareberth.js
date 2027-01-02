@@ -223,9 +223,9 @@ var SpareBerth = (() => {
   // rules/cover.js
   function more(place, foes3, goal3, lead4, level3) {
     if (level3 < 8) return goal3;
-    const m2 = MORE.find((q14) => q14[0].test(place) && foes3.some((f61) => q14[1].test(f61[3] || "")));
+    const m2 = MORE.find((q14) => q14[0].test(place) && foes3.some((f62) => q14[1].test(f62[3] || "")));
     if (!m2 || goal3?.waves?.length > 1) return goal3;
-    const d = (f61) => Math.hypot(f61[1] - (lead4?.x || 0), f61[2] - (lead4?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
+    const d = (f62) => Math.hypot(f62[1] - (lead4?.x || 0), f62[2] - (lead4?.y || 0)), q13 = [...foes3].sort((a, b) => d(b) - d(a))[0];
     return { type: "rout", ...goal3, text: ((goal3?.text || "") + " " + m2[4]).trim(), waves: [...goal3?.waves || [], { at: m2[2], foes: m2[3].map(([k, n, was3], i) => [k, q13[1] + (i % 2 ? 2 : -1) * (i ? 1 : 0), q13[2] + i % 3 - 1, n, ...was3 ? [was3] : []]) }] };
   }
   function cover(list, place = "") {
@@ -289,73 +289,73 @@ var SpareBerth = (() => {
 
   // rules/guide.js
   function main($) {
-    const f61 = (x) => $.has(x), p = $.S.place;
-    if (f61("act2")) return ACT2.main?.($) || [];
-    if (f61("home")) return [["kestrel", !f61("home-told") ? "marrable" : !f61("home-done") ? "pumps" : "ship"]];
-    if (!f61("dockdone")) {
-      if (p === "kestrel") return !f61("mail-marrable") || !f61("mail-quill") || !f61("mail-anselm") ? ["marrable", "quill", "anselm"].filter((k) => !f61("mail-" + k)).map((k) => ["kestrel", k]) : [["kestrel", "ship"]];
-      return !f61("fire") ? f61("underway") ? [["ship", "nap"]] : f61("metjuno") && f61("mettomas") ? [["ship", "seat"]] : [["ship", f61("metjuno") ? "tomas" : "juno"]] : !f61("fireout") ? [["ship", "fire"]] : !f61("answered") ? [["ship", "radio"]] : [["ship", "down"]];
+    const f62 = (x) => $.has(x), p = $.S.place;
+    if (f62("act2")) return ACT2.main?.($) || [];
+    if (f62("home")) return [["kestrel", !f62("home-told") ? "marrable" : !f62("home-done") ? "pumps" : "ship"]];
+    if (!f62("dockdone")) {
+      if (p === "kestrel") return !f62("mail-marrable") || !f62("mail-quill") || !f62("mail-anselm") ? ["marrable", "quill", "anselm"].filter((k) => !f62("mail-" + k)).map((k) => ["kestrel", k]) : [["kestrel", "ship"]];
+      return !f62("fire") ? f62("underway") ? [["ship", "nap"]] : f62("metjuno") && f62("mettomas") ? [["ship", "seat"]] : [["ship", f62("metjuno") ? "tomas" : "juno"]] : !f62("fireout") ? [["ship", "fire"]] : !f62("answered") ? [["ship", "radio"]] : [["ship", "down"]];
     }
-    if (f61("row-eve") && !f61("row-morn")) return [["town", f61("imani-done") || !$.S.crew.includes("juno") ? "fn-supper" : "imani"]];
-    if (f61("summoned") && !f61("hearing-done")) {
+    if (f62("row-eve") && !f62("row-morn")) return [["town", f62("imani-done") || !$.S.crew.includes("juno") ? "fn-supper" : "imani"]];
+    if (f62("summoned") && !f62("hearing-done")) {
       const o2 = [];
-      if (!f61("lead-slip")) o2.push(["town", "slip"]);
-      if (!f61("lead-bond")) o2.push(["town", "bondfile"]);
-      if (!f61("lead-shift")) o2.push(["works", "shift"]);
-      if (!f61("floor-done")) o2.push(!f61("floor-in") ? ["town", "lift"] : ["floor", !f61("fl-mail") ? "mail" : !f61("fl-archive") ? "archive" : !f61("fl-pay") ? "holt" : "leave"]);
-      if (!o2.length && !f61("accused")) o2.push(["works", "confront"]);
+      if (!f62("lead-slip")) o2.push(["town", "slip"]);
+      if (!f62("lead-bond")) o2.push(["town", "bondfile"]);
+      if (!f62("lead-shift")) o2.push(["works", "shift"]);
+      if (!f62("floor-done")) o2.push(!f62("floor-in") ? ["town", "lift"] : ["floor", !f62("fl-mail") ? "mail" : !f62("fl-archive") ? "archive" : !f62("fl-pay") ? "holt" : "leave"]);
+      if (!o2.length && !f62("accused")) o2.push(["works", "confront"]);
       return o2.length ? o2 : [["town", "session"]];
     }
-    if (f61("rowcall") && !f61("rowdone")) {
-      const o2 = ["doors", "stairs", "kids", "watch", "arms"].filter((k) => !f61("n-" + k)).map((k) => ["under", "n-" + k]);
+    if (f62("rowcall") && !f62("rowdone")) {
+      const o2 = ["doors", "stairs", "kids", "watch", "arms"].filter((k) => !f62("n-" + k)).map((k) => ["under", "n-" + k]);
       return o2.length ? o2 : [["under", "supper"]];
     }
-    if (f61("letter-gone") && !f61("letter-back")) return [p === "cutter" ? ["cutter", "safe"] : ["flats", "tracks"]];
-    if (f61("free")) return [["ship", "cast"]];
+    if (f62("letter-gone") && !f62("letter-back")) return [p === "cutter" ? ["cutter", "safe"] : ["flats", "tracks"]];
+    if (f62("free")) return [["ship", "cast"]];
     const o = [];
-    if (!f61("lock-clamps")) {
-      if (f61("collapse")) {
-        const g = ["west", "north", "east"].filter((k) => !f61("deep-" + k));
-        o.push(...g.length ? g.map((k) => ["deep", k]) : [["deep", !f61("deep-heard") ? "listen" : !f61("deep-done") ? "listen" : "pins"]]);
-      } else o.push(!f61("tunnel") ? ["town", "bram"] : !f61("shaftclear") ? ["mine", "crew"] : !f61("gal-done") ? ["gallery", "winch"] : ["mine", "motor"]);
+    if (!f62("lock-clamps")) {
+      if (f62("collapse")) {
+        const g = ["west", "north", "east"].filter((k) => !f62("deep-" + k));
+        o.push(...g.length ? g.map((k) => ["deep", k]) : [["deep", !f62("deep-heard") ? "listen" : !f62("deep-done") ? "listen" : "pins"]]);
+      } else o.push(!f62("tunnel") ? ["town", "bram"] : !f62("shaftclear") ? ["mine", "crew"] : !f62("gal-done") ? ["gallery", "winch"] : ["mine", "motor"]);
     }
-    if (!f61("lock-power")) {
-      if (f61("white-fouled") && !f61("intake-done")) o.push(["intake", !f61("gerald-met") ? "den" : !f61("intake-fight") ? "nest" : "fan"]);
-      else o.push(["works", !f61("br-blue") ? "blue" : !f61("br-white") ? "white" : "amber"]);
+    if (!f62("lock-power")) {
+      if (f62("white-fouled") && !f62("intake-done")) o.push(["intake", !f62("gerald-met") ? "den" : !f62("intake-fight") ? "nest" : "fan"]);
+      else o.push(["works", !f62("br-blue") ? "blue" : !f62("br-white") ? "white" : "amber"]);
     }
-    if (!f61("lock-order")) {
-      if (f61("order-paper")) o.push(f61("pouch") ? ["town", "pouch"] : ["guard", !f61("guard-quiet") && !f61("guard-fought") ? "serge" : "seal"]);
-      else o.push(["town", f61("codes") ? "file" : f61("raid") ? "orlan" : "haskin"]);
+    if (!f62("lock-order")) {
+      if (f62("order-paper")) o.push(f62("pouch") ? ["town", "pouch"] : ["guard", !f62("guard-quiet") && !f62("guard-fought") ? "serge" : "seal"]);
+      else o.push(["town", f62("codes") ? "file" : f62("raid") ? "orlan" : "haskin"]);
     }
-    const first3 = ["clamps", "power", "order"].find((k) => f61("first-" + k) && !f61("lock-" + k)), on2 = { clamps: /^(deep|mine|gallery)$|bram/, power: /^(works|intake)$/, order: /^guard$|pouch|file|orlan|haskin/ };
-    if (first3 && !(f61("collapse") && !f61("deep-done") && p === "deep")) {
+    const first3 = ["clamps", "power", "order"].find((k) => f62("first-" + k) && !f62("lock-" + k)), on2 = { clamps: /^(deep|mine|gallery)$|bram/, power: /^(works|intake)$/, order: /^guard$|pouch|file|orlan|haskin/ };
+    if (first3 && !(f62("collapse") && !f62("deep-done") && p === "deep")) {
       const l = o.filter((q13) => on2[first3].test(q13[0]) || on2[first3].test(q13[1]));
       if (l.length) return l;
     }
     return o;
   }
   function quest($, id) {
-    const f61 = (x) => $.has(x), a = (x) => $.active(x);
+    const f62 = (x) => $.has(x), a = (x) => $.active(x);
     if (!a(id)) return null;
     switch (id) {
       case "plate":
-        return f61("hollis-home") || f61("hollis-stay") ? ["town", "dov"] : ["under", "hollis"];
+        return f62("hollis-home") || f62("hollis-stay") ? ["town", "dov"] : ["under", "hollis"];
       case "air":
-        return !f61("pumplog") ? ["works", "reg"] : !f61("crane-gone") && !f61("air-up") ? ["works", "crane"] : ["under", "hadda"];
+        return !f62("pumplog") ? ["works", "reg"] : !f62("crane-gone") && !f62("air-up") ? ["works", "crane"] : ["under", "hadda"];
       case "promise":
-        return f61("tank-given") || !f61("tank") ? ["under", "tikk"] : ["town", "bram"];
+        return f62("tank-given") || !f62("tank") ? ["under", "tikk"] : ["town", "bram"];
       case "harp":
-        return f61("harp") ? ["under", "oriel"] : ["works", "harp"];
+        return f62("harp") ? ["under", "oriel"] : ["works", "harp"];
       case "lamp":
-        return f61("lamp-done") ? ["under", "sefa"] : ["flats", "crawler"];
+        return f62("lamp-done") ? ["under", "sefa"] : ["flats", "crawler"];
       case "knock":
-        return f61("knock-done") ? ["bay", "bett"] : f61("candle-in") ? ["candle", "crew"] : ["flats", "hauler"];
+        return f62("knock-done") ? ["bay", "bett"] : f62("candle-in") ? ["candle", "crew"] : ["flats", "hauler"];
       case "rain":
-        return f61("rain-valve") ? ["town", "pax"] : ["works", "valve"];
+        return f62("rain-valve") ? ["town", "pax"] : ["works", "valve"];
       case "batch":
-        return f61("batch-file") ? ["town", "ferris"] : ["town", "bfile"];
+        return f62("batch-file") ? ["town", "ferris"] : ["town", "bfile"];
       case "toll":
-        return f61("toll-done") ? ["under", "pim"] : ["under", "nib"];
+        return f62("toll-done") ? ["under", "pim"] : ["under", "nib"];
       case "grinder":
         return ["flats", "grinder"];
       case "file":
@@ -363,19 +363,19 @@ var SpareBerth = (() => {
       case "god":
         return ["town", "god"];
       case "eleven":
-        return !f61("tag-a7") ? ["bay", "a7"] : !f61("tag-a5") ? ["under", "a5"] : ["town", "bram"];
+        return !f62("tag-a7") ? ["bay", "a7"] : !f62("tag-a5") ? ["under", "a5"] : ["town", "bram"];
       case "mail":
-        if (!f61("letter-found")) return ["town", "undel"];
+        if (!f62("letter-found")) return ["town", "undel"];
         {
-          const n = [["bay", "bay"], ["town", "town"], ["works", "works"]].find((q13) => !f61("note-" + q13[0]));
+          const n = [["bay", "bay"], ["town", "town"], ["works", "works"]].find((q13) => !f62("note-" + q13[0]));
           return n ? [n[1], "note-" + n[0]] : null;
         }
       case "six":
-        return !f61("six-in") ? ["six", !f61("six-lamp") ? "lamp" : !f61("six-wall") ? "wall" : "door"] : ["six", !f61("six-cache") ? "cache" : "moll"];
+        return !f62("six-in") ? ["six", !f62("six-lamp") ? "lamp" : !f62("six-wall") ? "wall" : "door"] : ["six", !f62("six-cache") ? "cache" : "moll"];
       case "pawn":
         return ["guard", "vault"];
       case "dice":
-        return !f61("dice-rikk") ? ["under", "rikk"] : null;
+        return !f62("dice-rikk") ? ["under", "rikk"] : null;
     }
     return EXTRA[id]?.($) || null;
   }
@@ -472,9 +472,9 @@ var SpareBerth = (() => {
     const v = of_($), [a, s] = SIDES[k], from = v[a] || 0, turn2 = from * s <= -KNOWN ? Math.ceil(n / 2) : 0;
     let add3 = s * (n + turn2);
     if ($.has?.("act2") && !$.has("ac")) {
-      const P = v.part ||= {}, f61 = (P[a] || 0) + add3 * SLOW;
-      add3 = Math.trunc(f61);
-      P[a] = f61 - add3;
+      const P = v.part ||= {}, f62 = (P[a] || 0) + add3 * SLOW;
+      add3 = Math.trunc(f62);
+      P[a] = f62 - add3;
     }
     const top2 = $.has?.("act2") && !$.has("ac") ? Math.max(NEARLY, Math.abs(from)) : EDGE;
     v[a] = Math.max(-top2, Math.min(top2, from + add3));
@@ -1177,10 +1177,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
           while (q13.length) {
             const n = [];
             for (const [at9, first3] of q13) for (const d of this.doors) if (d.a === at9 && !seen6.has(d.b) && ok($, d.when)) {
-              const f61 = first3 || "to" + d.b;
-              if (d.b === to) return f61;
+              const f62 = first3 || "to" + d.b;
+              if (d.b === to) return f62;
               seen6.add(d.b);
-              n.push([d.b, f61]);
+              n.push([d.b, f62]);
             }
             q13 = n;
           }
@@ -2404,7 +2404,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function vary(foes3, level3, r) {
     if (level3 < 3) return foes3;
-    const n = {}, cap = { pylon: 1, damper: 1, binder: 1, handler: 1, loader: 1, bulwark: 2 }, out = foes3.map((f61) => [...f61]), share = level3 < 5 ? 0.2 : Math.min(0.5, 0.25 + level3 * 0.018);
+    const n = {}, cap = { pylon: 1, damper: 1, binder: 1, handler: 1, loader: 1, bulwark: 2 }, out = foes3.map((f62) => [...f62]), share = level3 < 5 ? 0.2 : Math.min(0.5, 0.25 + level3 * 0.018);
     let left3 = Math.round(out.length * share);
     const idx = out.map((_, i) => i).sort(() => r() - 0.5);
     for (const i of idx) {
@@ -2463,9 +2463,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function aim(s, u, r, range2) {
     let b = null;
-    for (const f61 of foes(s, u)) {
-      if (dist2(u, f61) > range2) continue;
-      for (let y = f61.y - r; y <= f61.y + r; y++) for (let x = f61.x - r; x <= f61.x + r; x++) {
+    for (const f62 of foes(s, u)) {
+      if (dist2(u, f62) > range2) continue;
+      for (let y = f62.y - r; y <= f62.y + r; y++) for (let x = f62.x - r; x <= f62.x + r; x++) {
         if (!open(at2(s, x, y))) continue;
         const n = foes(s, u).filter((e) => dist2(e, { x, y }) <= r).length, v = n * 10 - dist2(u, { x, y }) * 0.1;
         if (!b || v > b.v) b = { v, x, y, n };
@@ -2477,21 +2477,21 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const K = BOSS[kind] || { r: 1 };
     let tiles, c = null;
     if (K.self) {
-      if (!foes(s, u).some((f61) => dist2(f61, u) <= 3)) return false;
+      if (!foes(s, u).some((f62) => dist2(f62, u) <= 3)) return false;
       c = { x: u.x, y: u.y };
       tiles = square(s, c, K.r);
     } else if (K.many) {
-      const l = foes(s, u).filter((f61) => dist2(f61, u) <= 12).sort((a, b) => dist2(a, u) - dist2(b, u)).slice(0, K.many);
+      const l = foes(s, u).filter((f62) => dist2(f62, u) <= 12).sort((a, b) => dist2(a, u) - dist2(b, u)).slice(0, K.many);
       if (!l.length) return false;
       c = { x: l[0].x, y: l[0].y };
       const seen6 = /* @__PURE__ */ new Set();
-      tiles = l.flatMap((f61) => square(s, f61, K.r)).filter((t) => !seen6.has(t.x + "," + t.y) && seen6.add(t.x + "," + t.y));
+      tiles = l.flatMap((f62) => square(s, f62, K.r)).filter((t) => !seen6.has(t.x + "," + t.y) && seen6.add(t.x + "," + t.y));
     } else if (kind === "nade") {
-      const l = foes(s, u).filter((f61) => dist2(u, f61) <= GRANGE && sees(s, u, f61) && !friends(s, u).some((a) => a !== u && !a.machine && dist2(a, f61) <= 1));
+      const l = foes(s, u).filter((f62) => dist2(u, f62) <= GRANGE && sees(s, u, f62) && !friends(s, u).some((a) => a !== u && !a.machine && dist2(a, f62) <= 1));
       let m2 = null;
-      for (const f61 of l) {
-        const n = l.filter((q13) => dist2(q13, f61) <= 1).length, v = n * 10 + cover2(s, u, f61);
-        if ((n > 1 || cover2(s, u, f61) > 0) && (!m2 || v > m2.v)) m2 = { v, f: f61 };
+      for (const f62 of l) {
+        const n = l.filter((q13) => dist2(q13, f62) <= 1).length, v = n * 10 + cover2(s, u, f62);
+        if ((n > 1 || cover2(s, u, f62) > 0) && (!m2 || v > m2.v)) m2 = { v, f: f62 };
       }
       if (!m2) return false;
       c = { x: m2.f.x, y: m2.f.y };
@@ -2501,9 +2501,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (!c) return false;
       tiles = square(s, c, 1);
     } else if (K.line) {
-      const f61 = foes(s, u).filter((f62) => sees(s, u, f62) || dist2(u, f62) < 9).sort((a, b) => dist2(a, u) - dist2(b, u))[0];
-      if (!f61) return false;
-      tiles = ray(s, u, f61, K.go ? 8 : 12, K.go);
+      const f62 = foes(s, u).filter((f63) => sees(s, u, f63) || dist2(u, f63) < 9).sort((a, b) => dist2(a, u) - dist2(b, u))[0];
+      if (!f62) return false;
+      tiles = ray(s, u, f62, K.go ? 8 : 12, K.go);
     } else {
       c = aim(s, u, K.r, kind === "charge_" ? 8 : 7);
       if (!c) return false;
@@ -2544,7 +2544,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function pocket(s, u) {
     if (!u.pack?.length || u.cond.held) return;
-    const has13 = (k) => u.pack.includes(k), F2 = foes(s, u), near3 = F2.filter((f61) => dist2(f61, u) <= 10 && sees(s, u, f61)), eat2 = (k) => {
+    const has13 = (k) => u.pack.includes(k), F2 = foes(s, u), near3 = F2.filter((f62) => dist2(f62, u) <= 10 && sees(s, u, f62)), eat2 = (k) => {
       u.pack.splice(u.pack.indexOf(k), 1);
       use(Object.assign(Object.create(s), { bag: { [k]: 1 } }), u, k);
     };
@@ -2557,7 +2557,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (k) {
         const G = GRENADES[k];
         let b = null;
-        for (const f61 of F2) for (let y = f61.y - 1; y <= f61.y + 1; y++) for (let x = f61.x - 1; x <= f61.x + 1; x++) {
+        for (const f62 of F2) for (let y = f62.y - 1; y <= f62.y + 1; y++) for (let x = f62.x - 1; x <= f62.x + 1; x++) {
           const c = { x, y };
           if (dist2(c, u) > G.range || !sees(s, u, c) || friends(s, u).some((a) => dist2(a, c) <= G.radius)) continue;
           const n = F2.filter((e) => dist2(e, c) <= G.radius).length;
@@ -2643,9 +2643,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     const F2 = foes(s, u), R2 = u.rank || 1;
     if (u.role === "damp") {
-      for (const f61 of F2) if (f61.charge > 0 && dist2(f61, u) <= 5) {
-        f61.charge = Math.max(0, f61.charge - 1 - R2);
-        say2(s, "note", { u: f61, text: "−" + (1 + R2) + " Charge" });
+      for (const f62 of F2) if (f62.charge > 0 && dist2(f62, u) <= 5) {
+        f62.charge = Math.max(0, f62.charge - 1 - R2);
+        say2(s, "note", { u: f62, text: "−" + (1 + R2) + " Charge" });
       }
     }
     if (u.role === "pylon") {
@@ -2662,7 +2662,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (u.role === "bind" && !u.sustain && u.action && s.round % 2) {
       u.powDC = 11 + 2 * R2;
-      const t = F2.filter((f61) => dist2(f61, u) <= 10 && sees(s, u, f61) && !f61.cond.held && !f61.ward).sort((a, b) => b.hp - a.hp)[0];
+      const t = F2.filter((f62) => dist2(f62, u) <= 10 && sees(s, u, f62) && !f62.cond.held && !f62.ward).sort((a, b) => b.hp - a.hp)[0];
       if (t && F2.length > 1) {
         u.action = 0;
         say2(s, "power", { u, id: "hold", target: t });
@@ -2677,7 +2677,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (u.role === "boom") {
       let b = null;
       for (const p of reach(s, u, (u.move ?? u.speed) + u.speed).values()) {
-        const n = F2.filter((f61) => dist2(f61, p) <= 1).length, own3 = friends(s, u).filter((a) => a !== u && dist2(a, p) <= 1).length;
+        const n = F2.filter((f62) => dist2(f62, p) <= 1).length, own3 = friends(s, u).filter((a) => a !== u && dist2(a, p) <= 1).length;
         if (n && (!b || (n - own3) * 10 - p.d > b.v)) b = { v: (n - own3) * 10 - p.d, p };
       }
       if (b) {
@@ -2717,7 +2717,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         wind(s, u, k) || wind(s, u, "slam");
       }
     } else if (u.role === "lob" && !s.danger?.some((d) => d.by === u) && s.round % 2) wind(s, u, "shell");
-    else if (u.role === "cut" && !foes(s, u).some((f61) => dist2(f61, u) <= 1) && !u.cond.hidden && !u.cond.lit) {
+    else if (u.role === "cut" && !foes(s, u).some((f62) => dist2(f62, u) <= 1) && !u.cond.hidden && !u.cond.lit) {
       u.cond.hidden = true;
       say2(s, "note", { u, text: "Gone" });
     } else if (ODDS.belt && u.belt && s.round > 1 && !s.danger?.some((d) => d.side === u.side && d.kind === "nade") && wind(s, u, "nade")) u.belt--;
@@ -3102,15 +3102,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
       case "crowd":
         return Math.min(6, 2 * beside(s, t).length);
       case "vow":
-        return friends(s, a).some((f61) => f61.down) ? 6 : 0;
+        return friends(s, a).some((f62) => f62.down) ? 6 : 0;
       case "rank":
         return t.boss || t.linked || /Captain|Chief|Sergeant|Commander|Colonel|Marshal/.test(t.name) ? 5 : 0;
       case "parting":
         return t.hp < t.hpMax / 2 ? 5 : 0;
       case "last":
-        return foes(s, a).filter((f61) => !f61.down && !f61.dead).length === 1 ? 8 : 0;
+        return foes(s, a).filter((f62) => !f62.down && !f62.dead).length === 1 ? 8 : 0;
       case "many":
-        return Math.min(5, foes(s, a).filter((f61) => !f61.down && !f61.dead).length);
+        return Math.min(5, foes(s, a).filter((f62) => !f62.down && !f62.dead).length);
       case "big":
         return t.machine || /walker|enforcer|bulwark|loader/.test(t.kind || "") ? 5 : 0;
       case "tide":
@@ -3128,9 +3128,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       case "near":
         return dist(a, t) <= 1 ? 6 : 0;
       case "friendly":
-        return friends(s, a).some((f61) => f61 !== a && !f61.down && !f61.dead && dist(f61, t) <= 1) ? 4 : 0;
+        return friends(s, a).some((f62) => f62 !== a && !f62.down && !f62.dead && dist(f62, t) <= 1) ? 4 : 0;
       case "ringed":
-        return foes(s, a).filter((f61) => !f61.down && !f61.dead && dist(f61, a) <= 1).length > 1 ? 6 : 0;
+        return foes(s, a).filter((f62) => !f62.down && !f62.dead && dist(f62, a) <= 1).length > 1 ? 6 : 0;
       case "late":
         return s.round > 3 ? 6 : 0;
       case "stuck":
@@ -3144,7 +3144,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     let n = 0;
     if (a.t.closer && low(t)) n += 2;
     if (a.t.breath && !w2.melee && !a.moved && from.x === a.x && from.y === a.y) n += 2;
-    if (a.t.shoulder) n += Math.min(2, s.units.filter((f61) => f61 !== a && f61.side === a.side && !f61.dead && !f61.down && dist(f61, from) <= 1).length);
+    if (a.t.shoulder) n += Math.min(2, s.units.filter((f62) => f62 !== a && f62.side === a.side && !f62.dead && !f62.down && dist(f62, from) <= 1).length);
     return n;
   }
   function bare(s, from, t, w2) {
@@ -3160,7 +3160,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const d = dist(from, t);
     if (!w2.melee) {
       if (d > w2.range[0] && !a.sharp && !w2.far && !a.brew?.sure) dis++;
-      if (!w2.close && foes(s, a).some((f61) => dist(f61, from) <= 1 && level(s, f61, from) && !f61.cond.held)) dis++;
+      if (!w2.close && foes(s, a).some((f62) => dist(f62, from) <= 1 && level(s, f62, from) && !f62.cond.held)) dis++;
       if (w2.braced && a.moved > a.speed / 2) dis++;
     }
     if (a.cond.jammed || a.cond.pinned || a.cond.prone) dis++;
@@ -3214,7 +3214,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const pro = [], con = [];
     if (!w2.melee) {
       if (d > w2.range[0] && !a.sharp && !w2.far && !a.brew?.sure) con.push(`too far (best within ${w2.range[0]})`);
-      if (!w2.close && foes(s, a).some((f61) => dist(f61, from) <= 1 && level(s, f61, from) && !f61.cond.held)) con.push("an enemy’s right beside you");
+      if (!w2.close && foes(s, a).some((f62) => dist(f62, from) <= 1 && level(s, f62, from) && !f62.cond.held)) con.push("an enemy’s right beside you");
       if (w2.braced && a.moved > a.speed / 2) con.push("you’ve moved too far to brace");
     }
     if (a.cond.jammed) con.push("you’re jammed");
@@ -3242,13 +3242,13 @@ p1|We’ve got a ship. We’ll take them ourselves.
     let p = Math.min(0.95, Math.max(0.05, (21 - need) / 20));
     return adv > 0 ? 1 - (1 - p) ** 2 : adv < 0 ? p * p : p;
   }
-  function threat(s, f61, u, p) {
-    if (f61.cond.held || f61.down || f61.dead) return 0;
+  function threat(s, f62, u, p) {
+    if (f62.cond.held || f62.down || f62.dead) return 0;
     let r = 0;
     const at_ = { ...u, x: p.x, y: p.y };
-    for (const w2 of f61.weapons) {
-      const d = dist(f61, p), e = w2.melee ? d <= f61.speed + (w2.reach || 1) ? 0.65 * (avg(w2.dice) + w2.bonus) : 0 : d <= w2.range[1] && sees(s, f61, p) ? hitChance(s, f61, at_, w2) * (avg(w2.dice) + w2.bonus) : 0;
-      if (e * f61.attacks > r) r = e * f61.attacks;
+    for (const w2 of f62.weapons) {
+      const d = dist(f62, p), e = w2.melee ? d <= f62.speed + (w2.reach || 1) ? 0.65 * (avg(w2.dice) + w2.bonus) : 0 : d <= w2.range[1] && sees(s, f62, p) ? hitChance(s, f62, at_, w2) * (avg(w2.dice) + w2.bonus) : 0;
+      if (e * f62.attacks > r) r = e * f62.attacks;
     }
     return r;
   }
@@ -3362,7 +3362,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     for (let y = t.y - 6; y <= t.y + 6; y++) for (let x = t.x - 6; x <= t.x + 6; x++) {
       const p = { x, y };
       if (!open(at2(s, x, y)) || occupied(s, x, y, t) || !sees(s, t, p)) continue;
-      const v = Math.min(99, ...foes(s, t).map((f61) => dist(f61, p)));
+      const v = Math.min(99, ...foes(s, t).map((f62) => dist(f62, p)));
       if (!b || v > b.v) b = { v, p };
     }
     if (b) {
@@ -3486,7 +3486,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       t.react = false;
       say3(s, "note", { u: t, text: "Told off" });
     }
-    if (a.precision && !a.usedPrecision && adv >= 0 && (w2.finesse || !w2.melee) && (adv > 0 || cov === 0 && !w2.melee || friends(s, a).some((f61) => f61 !== a && !f61.down && dist(f61, t) <= 1))) {
+    if (a.precision && !a.usedPrecision && adv >= 0 && (w2.finesse || !w2.melee) && (adv > 0 || cov === 0 && !w2.melee || friends(s, a).some((f62) => f62 !== a && !f62.down && dist(f62, t) <= 1))) {
       a.usedPrecision = true;
       const pr = () => rollDice(s.r, a.precision + "d6", crit ? 2 : 1);
       n += a.t?.nowitness && unseen ? Math.max(pr(), pr()) : pr();
@@ -3552,15 +3552,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (!t.down && !t.dead) leave(s, a, t, w2, crit);
     if (w2.split && !(w2.split === "once" && a.splat === s.round)) {
       a.splat = s.round;
-      const f61 = foes(s, a).filter((f62) => f62 !== t && dist(f62, t) <= 1).sort((x, y) => x.hp - y.hp)[0];
-      if (f61) {
-        say3(s, "note", { u: f61, text: "Caught it too" });
-        damage(s, f61, n >> 1, w2.type, a);
+      const f62 = foes(s, a).filter((f63) => f63 !== t && dist(f63, t) <= 1).sort((x, y) => x.hp - y.hp)[0];
+      if (f62) {
+        say3(s, "note", { u: f62, text: "Caught it too" });
+        damage(s, f62, n >> 1, w2.type, a);
       }
     }
     if (w2.leech && !a.down && !a.dead && a.hp < a.hpMax) heal(a, w2.leech, s);
     if (t.dead && w2.odd === "warm") {
-      for (const f61 of [a, ...beside(s, a)]) if (f61.hp < f61.hpMax && !f61.down) heal(f61, 5, s);
+      for (const f62 of [a, ...beside(s, a)]) if (f62.hp < f62.hpMax && !f62.down) heal(f62, 5, s);
     }
     if (t.dead && w2.odd === "stay" && unseen) {
       a.cond.hidden = unseen;
@@ -3604,34 +3604,34 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   }
   function after2(s, a, t, w2, n, { crit, first: first3, reaction, mine: mine2 }) {
-    const T7 = a.t, near3 = (r, ok2 = () => true) => foes(s, a).filter((f61) => f61 !== t && dist(f61, t) <= r && ok2(f61)).sort((x, y) => x.hp - y.hp)[0];
+    const T7 = a.t, near3 = (r, ok2 = () => true) => foes(s, a).filter((f62) => f62 !== t && dist(f62, t) <= r && ok2(f62)).sort((x, y) => x.hp - y.hp)[0];
     if (T7.cleave && w2.melee) {
-      const f61 = near3(1, (f62) => dist(f62, a) <= 1);
-      if (f61) {
-        say3(s, "note", { u: f61, text: "Follow through" });
-        damage(s, f61, Math.ceil(n * 0.75), w2.type, a);
+      const f62 = near3(1, (f63) => dist(f63, a) <= 1);
+      if (f62) {
+        say3(s, "note", { u: f62, text: "Follow through" });
+        damage(s, f62, Math.ceil(n * 0.75), w2.type, a);
       }
     }
     if (T7.chain && /shock|thermal|force/.test(w2.type) && !w2.melee) {
-      const f61 = near3(3, (f62) => sees(s, t, f62));
-      if (f61) {
-        say3(s, "note", { u: f61, text: "Arc jump" });
-        damage(s, f61, n, w2.type, a);
+      const f62 = near3(3, (f63) => sees(s, t, f63));
+      if (f62) {
+        say3(s, "note", { u: f62, text: "Arc jump" });
+        damage(s, f62, n, w2.type, a);
       }
     }
     if (T7.through && crit && w2.melee) {
-      const f61 = near3(1);
-      if (f61) {
-        say3(s, "note", { u: f61, text: "Through and through" });
-        damage(s, f61, n, w2.type, a);
+      const f62 = near3(1);
+      if (f62) {
+        say3(s, "note", { u: f62, text: "Through and through" });
+        damage(s, f62, n, w2.type, a);
       }
     }
     if ((t.dead || t.down) && !a.down && !a.dead) {
       if (T7.breakthem) {
-        const f61 = near3(6);
-        if (f61) {
-          f61.cond.shaken = a;
-          say3(s, "note", { u: f61, text: "Shaken" });
+        const f62 = near3(6);
+        if (f62) {
+          f62.cond.shaken = a;
+          say3(s, "note", { u: f62, text: "Shaken" });
         }
       }
       if (T7.goneagain && !a.once?.gone) {
@@ -3673,12 +3673,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function move(s, u, path3) {
     for (const p of path3) {
-      for (const f61 of foes(s, u)) {
-        if (!f61.react || f61.cond.held) continue;
-        const m2 = f61.weapons.find((w2) => w2.melee);
-        if (m2 && !u.disengaged && dist(f61, u) <= 1 && level(s, f61, u) && dist(f61, p) > 1) {
-          f61.react = false;
-          attack(s, f61, u, m2, { reaction: true });
+      for (const f62 of foes(s, u)) {
+        if (!f62.react || f62.cond.held) continue;
+        const m2 = f62.weapons.find((w2) => w2.melee);
+        if (m2 && !u.disengaged && dist(f62, u) <= 1 && level(s, f62, u) && dist(f62, p) > 1) {
+          f62.react = false;
+          attack(s, f62, u, m2, { reaction: true });
         }
       }
       if (u.down || u.dead) return false;
@@ -3687,18 +3687,18 @@ p1|We’ve got a ship. We’ll take them ourselves.
       u.moved++;
       if (u.path !== "ghost" || u.moved > u.speed / 2) delete u.cond.hidden;
       say3(s, "step", { u, x: p.x, y: p.y });
-      for (const f61 of foes(s, u)) {
-        const keen = f61.t?.onwatch && !f61.watched && !f61.down;
-        if (!f61.overwatch && !keen || !f61.react || f61.cond.held) continue;
-        const w2 = f61.weapons.find((w3) => !w3.melee);
-        if (w2 && dist(f61, u) <= w2.range[0] && sees(s, f61, u)) {
-          f61.react = false;
-          if (f61.overwatch) f61.overwatch = false;
+      for (const f62 of foes(s, u)) {
+        const keen = f62.t?.onwatch && !f62.watched && !f62.down;
+        if (!f62.overwatch && !keen || !f62.react || f62.cond.held) continue;
+        const w2 = f62.weapons.find((w3) => !w3.melee);
+        if (w2 && dist(f62, u) <= w2.range[0] && sees(s, f62, u)) {
+          f62.react = false;
+          if (f62.overwatch) f62.overwatch = false;
           else {
-            f61.watched = true;
-            say3(s, "note", { u: f61, text: "On watch" });
+            f62.watched = true;
+            say3(s, "note", { u: f62, text: "On watch" });
           }
-          attack(s, f61, u, w2, { reaction: true });
+          attack(s, f62, u, w2, { reaction: true });
         }
       }
       trip(s, u, true);
@@ -3715,7 +3715,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     return d20(s.r) + Math.max(t.saves[ab] ?? 0, ab === "str" ? Math.max(t.skill?.athletics ?? -9, t.skill?.acrobatics ?? -9) : -9) + (t.brew?.save || 0) + (t.cond.steady ? die(s.r, 4) : 0) >= dc2;
   }
   function power(s, u, id, target, boost = 0) {
-    const p = POWERS[id], twice2 = u.t?.saidtwice && !u.once?.twice && p.tier && !p.sustained && (p.dice || p.save) && target?.side && target.side !== u.side ? foes(s, u).filter((f61) => f61 !== target && dist(f61, target) <= 3).sort((a, b) => dist(a, target) - dist(b, target))[0] : null;
+    const p = POWERS[id], twice2 = u.t?.saidtwice && !u.once?.twice && p.tier && !p.sustained && (p.dice || p.save) && target?.side && target.side !== u.side ? foes(s, u).filter((f62) => f62 !== target && dist(f62, target) <= 3).sort((a, b) => dist(a, target) - dist(b, target))[0] : null;
     const r = power1(s, u, id, target, boost);
     if (twice2 && !twice2.dead && !u.down && !u.dead) {
       u.once.twice = 1;
@@ -3739,8 +3739,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       say3(s, "note", { u, text: "Overload" });
     }
     const up4 = (d) => {
-      const [c, f61] = parse(d);
-      return `${(c + 2 * boost) * (over3 ? 2 : 1)}d${f61}`;
+      const [c, f62] = parse(d);
+      return `${(c + 2 * boost) * (over3 ? 2 : 1)}d${f62}`;
     };
     if (id === "drone" && u.path === "droneop") u.droneOn = true;
     else if (p.sustained) {
@@ -4129,18 +4129,18 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
   }
   function canHide(s, u) {
-    return foes(s, u).every((f61) => dist(f61, u) > 1 && (!sees(s, f61, u) || cover2(s, f61, u) > 0));
+    return foes(s, u).every((f62) => dist(f62, u) > 1 && (!sees(s, f62, u) || cover2(s, f62, u) > 0));
   }
   function hide(s, u) {
-    const need = Math.max(...foes(s, u).map((f61) => 10 + f61.mods.wis)), ok2 = Math.max(d20(s.r), u.level >= 8 ? 10 : 1) + u.skill.stealth >= need;
+    const need = Math.max(...foes(s, u).map((f62) => 10 + f62.mods.wis)), ok2 = Math.max(d20(s.r), u.level >= 8 ? 10 : 1) + u.skill.stealth >= need;
     if (ok2) u.cond.hidden = true;
     say3(s, "note", { u, text: ok2 ? "Hidden" : "Spotted" });
   }
   function droneShot(s, u) {
     if (hasDrone(u) && u.droneReady) {
-      const f61 = droneSees(s, u);
-      if (!f61) say3(s, "note", { u, text: "Drone: nobody in sight" });
-      if (f61) attack(s, u, f61, { id: "sentry", name: "Sentry Drone", dice: "1d8", type: "thermal", range: [99, 99], close: true, atk: u.powAtk, bonus: Math.round(u.powMod * (u.droneX || 1) + (u.droneX > 1 ? 4.5 * (u.droneX - 1) : 0)) });
+      const f62 = droneSees(s, u);
+      if (!f62) say3(s, "note", { u, text: "Drone: nobody in sight" });
+      if (f62) attack(s, u, f62, { id: "sentry", name: "Sentry Drone", dice: "1d8", type: "thermal", range: [99, 99], close: true, atk: u.powAtk, bonus: Math.round(u.powMod * (u.droneX || 1) + (u.droneX > 1 ? 4.5 * (u.droneX - 1) : 0)) });
     }
     u.droneReady = hasDrone(u);
   }
@@ -4174,8 +4174,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     for (const u of units) if (u.t?.vanish || u.lurk || u.sly) u.cond.hidden = true;
     for (const u of units) if (u.t?.salute && !u.down) {
-      const f61 = units.filter((f62) => f62.side !== u.side && !f62.dead && !f62.cond.dared).sort((a, b) => (b.chief ? 1 : 0) - (a.chief ? 1 : 0) || b.hpMax - a.hpMax)[0];
-      if (f61) f61.cond.dared = u;
+      const f62 = units.filter((f63) => f63.side !== u.side && !f63.dead && !f63.cond.dared).sort((a, b) => (b.chief ? 1 : 0) - (a.chief ? 1 : 0) || b.hpMax - a.hpMax)[0];
+      if (f62) f62.cond.dared = u;
     }
     return s;
   }
@@ -4387,8 +4387,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       foes = (s, u) => s.units.filter((v) => v.side !== u.side && !v.dead && !v.down);
       friends = (s, u) => s.units.filter((v) => v.side === u.side && !v.dead);
       occupied = (s, x, y, me) => s.units.some((v) => v !== me && !v.dead && !v.down && v.x === x && v.y === y);
-      beside = (s, u, p = u) => s.units.filter((f61) => f61 !== u && f61.side === u.side && !f61.dead && !f61.down && dist(f61, p) <= 1);
-      oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f61) => f61 !== a && !f61.down && !f61.dead && dist(f61, t) <= 1) ? 3 : 0 : 0;
+      beside = (s, u, p = u) => s.units.filter((f62) => f62 !== u && f62.side === u.side && !f62.dead && !f62.down && dist(f62, p) <= 1);
+      oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f62) => f62 !== a && !f62.down && !f62.dead && dist(f62, t) <= 1) ? 3 : 0 : 0;
       low = (t) => t.hp < t.hpMax / 2;
       guardOf = (s, t) => (t.brew?.ac || 0) + (t.cond.covered ? 4 : 0) + (t.brew?.slip >= s.round - 1 && t.brew.slip <= s.round ? 2 : 0) + (t.path === "reader" && !t.down ? 1 : 0) + (t.t?.immovable && t.hp < t.hpMax / 2 ? 2 : 0) + (t.path === "bulwark" && !t.moved && !t.down ? 2 : 0);
       SIDES2 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -4416,7 +4416,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       canStep = (s, u, p) => dist(u, p) <= 6 && dist(u, p) > 0 && open(at2(s, p.x, p.y)) && !occupied(s, p.x, p.y, u) && sees(s, u, p);
       freeStep = (u) => !!u.t?.threedoors && (u.once?.doors || 0) < 2;
       hasDrone = (u) => !u.down && (u.sustain === "drone" || !!u.droneOn);
-      droneSees = (s, u) => foes(s, u).filter((f61) => dist(u, f61) <= 12 && sees(s, u, f61)).sort((a, b) => a.hp - b.hp)[0];
+      droneSees = (s, u) => foes(s, u).filter((f62) => dist(u, f62) <= 12 && sees(s, u, f62)).sort((a, b) => a.hp - b.hp)[0];
       inZone = (s, u) => s.goal?.zone?.some((z) => z.x === u.x && z.y === u.y);
       coming = (g) => (g?.waves || []).filter((w2) => !w2.call || g.rung);
       canWork = (s, u) => u.side === "hero" && !u.ward && s.goal?.type === "touch" ? [s.goal.left[0]].find((p) => p && dist(p, u) <= 1) : null;
@@ -4434,9 +4434,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
     return true;
   }
   function cast(s, u, id, target, up4) {
-    const p = MORE2[id], roll = () => rollDice(s.r, up4(p.dice)), area = (f61) => {
-      for (const t of [...s.units]) if (!t.dead && dist3(t, target) <= p.radius) f61(t);
-    }, foesIn = (f61) => area((t) => t.side !== u.side && f61(t));
+    const p = MORE2[id], roll = () => rollDice(s.r, up4(p.dice)), area = (f62) => {
+      for (const t of [...s.units]) if (!t.dead && dist3(t, target) <= p.radius) f62(t);
+    }, foesIn = (f62) => area((t) => t.side !== u.side && f62(t));
     switch (id) {
       case "tag":
         target.cond.lit = 3;
@@ -4456,7 +4456,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           damage(s, t, (ok2 ? n >> 1 : n) >> h2, "shock", u);
         };
         hit(target, 0);
-        const o = foes(s, u).filter((f61) => f61 !== target && dist3(f61, target) <= 3).sort((a, b) => dist3(a, target) - dist3(b, target))[0];
+        const o = foes(s, u).filter((f62) => f62 !== target && dist3(f62, target) <= 3).sort((a, b) => dist3(a, target) - dist3(b, target))[0];
         if (o) {
           note(s, o, "Arc jump");
           hit(o, 1);
@@ -4585,9 +4585,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
         break;
       }
       case "borrow": {
-        const f61 = foes(s, target).map((t) => [t, target.weapons.filter((w2) => canHit(s, target, t, w2)).sort((a, b) => hitChance(s, target, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, target, t, a) * (avg(a.dice) + a.bonus))[0]]).filter((q13) => q13[1]).sort((a, b) => a[0].hp - b[0].hp)[0];
-        if (!f61) note(s, target, "Nobody in reach");
-        else for (let i = 0; i < target.attacks && !f61[0].dead; i++) attack(s, target, f61[0], f61[1], { reaction: true });
+        const f62 = foes(s, target).map((t) => [t, target.weapons.filter((w2) => canHit(s, target, t, w2)).sort((a, b) => hitChance(s, target, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, target, t, a) * (avg(a.dice) + a.bonus))[0]]).filter((q13) => q13[1]).sort((a, b) => a[0].hp - b[0].hp)[0];
+        if (!f62) note(s, target, "Nobody in reach");
+        else for (let i = 0; i < target.attacks && !f62[0].dead; i++) attack(s, target, f62[0], f62[1], { reaction: true });
         break;
       }
       case "tear":
@@ -4629,22 +4629,22 @@ p1|We’ve got a ship. We’ll take them ourselves.
     const F2 = foes(s, u), A = friends(s, u).filter((a) => !a.ward);
     switch (k) {
       case "sweep":
-        return F2.some((f61) => dist3(f61, u) <= 1) && u.weapons.some((w2) => w2.melee && !w2.power) || null;
+        return F2.some((f62) => dist3(f62, u) <= 1) && u.weapons.some((w2) => w2.melee && !w2.power) || null;
       case "triple":
-        return F2.some((f61) => best(s, u, f61, (w2) => !w2.melee)) || null;
+        return F2.some((f62) => best(s, u, f62, (w2) => !w2.melee)) || null;
       case "finish":
-        return F2.filter((f61) => f61.hp < f61.hpMax / 3 && best(s, u, f61));
+        return F2.filter((f62) => f62.hp < f62.hpMax / 3 && best(s, u, f62));
       case "bash":
       case "disarm":
       case "opener":
       case "bleed":
-        return F2.filter((f61) => best(s, u, f61));
+        return F2.filter((f62) => best(s, u, f62));
       case "burst":
-        return F2.filter((f61) => best(s, u, f61, (w2) => !w2.melee));
+        return F2.filter((f62) => best(s, u, f62, (w2) => !w2.melee));
       case "through":
-        return u.weapons.some((w2) => w2.melee && !w2.power) ? F2.filter((f61) => dist3(f61, u) <= 1 || beside2(s, u, f61)) : [];
+        return u.weapons.some((w2) => w2.melee && !w2.power) ? F2.filter((f62) => dist3(f62, u) <= 1 || beside2(s, u, f62)) : [];
       case "taunt":
-        return F2.some((f61) => dist3(f61, u) <= 6) || null;
+        return F2.some((f62) => dist3(f62, u) <= 6) || null;
       case "cover":
         return A.filter((a) => a !== u && !a.down && dist3(a, u) <= 8);
       case "pact":
@@ -4667,12 +4667,12 @@ p1|We’ve got a ship. We’ll take them ourselves.
     switch (k) {
       case "sweep": {
         const m2 = u.weapons.find((w3) => w3.melee && !w3.power);
-        for (const f61 of foes(s, u).filter((f62) => dist3(f62, u) <= 1)) attack(s, u, f61, m2);
+        for (const f62 of foes(s, u).filter((f63) => dist3(f63, u) <= 1)) attack(s, u, f62, m2);
         break;
       }
       case "triple": {
-        const l = foes(s, u).map((f61) => [f61, best(s, u, f61, (w3) => !w3.melee)]).filter((q13) => q13[1]).sort((a, b) => hitChance(s, u, b[0], b[1]) - hitChance(s, u, a[0], a[1])).slice(0, 3);
-        for (const [f61, g] of l) if (!f61.dead) attack(s, u, f61, g);
+        const l = foes(s, u).map((f62) => [f62, best(s, u, f62, (w3) => !w3.melee)]).filter((q13) => q13[1]).sort((a, b) => hitChance(s, u, b[0], b[1]) - hitChance(s, u, a[0], a[1])).slice(0, 3);
+        for (const [f62, g] of l) if (!f62.dead) attack(s, u, f62, g);
         break;
       }
       case "bash": {
@@ -4711,9 +4711,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
         note(s, u, "Steady…");
         break;
       case "taunt":
-        for (const f61 of foes(s, u)) if (dist3(f61, u) <= 6) {
-          f61.cond.taunted = u;
-          note(s, f61, "Looking at " + (u.id === "you" ? "you" : u.name));
+        for (const f62 of foes(s, u)) if (dist3(f62, u) <= 6) {
+          f62.cond.taunted = u;
+          note(s, f62, "Looking at " + (u.id === "you" ? "you" : u.name));
         }
         break;
       case "bolster":
@@ -4787,7 +4787,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         u.y = t.y;
         say4(s, "blink", { u, x: t.x, y: t.y });
         const m2 = u.weapons.find((w3) => w3.melee && !w3.power);
-        if (m2) for (const f61 of foes(s, u).filter((f62) => dist3(f62, u) <= 1)) attack(s, u, f61, m2);
+        if (m2) for (const f62 of foes(s, u).filter((f63) => dist3(f63, u) <= 1)) attack(s, u, f62, m2);
         break;
       }
       case "pact":
@@ -4808,7 +4808,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function clever(s, u, blast2) {
     const F2 = foes(s, u);
     if (!F2.length) return;
-    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f61) => dist3(f61, u) <= r && sees(s, u, f61)), val2 = (f61) => f61.hp + f61.sp, big = (l) => l.sort((a, b) => val2(b) - val2(a))[0], go5 = (k, t) => {
+    const A = friends(s, u).filter((a) => !a.ward), top2 = tierAt(u.level), free2 = (k) => u.level >= 14 && POWERS[k].tier === 1 ? 0 : POWERS[k].cost, can = (k, keep = 0) => knows(u, k) && POWERS[k].tier <= top2 && u.charge - free2(k) >= keep, near3 = (l, r) => l.filter((a) => dist3(a, u) <= r), see = (r) => F2.filter((f62) => dist3(f62, u) <= r && sees(s, u, f62)), val2 = (f62) => f62.hp + f62.sp, big = (l) => l.sort((a, b) => val2(b) - val2(a))[0], go5 = (k, t) => {
       const p = POWERS[k];
       u[p.cast] = 0;
       power(s, u, k, t);
@@ -4821,8 +4821,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       else if (can("skin", ch(0.4)) && s.round < 4 && hitter && !hitter.brew?.skin) go5("skin", hitter);
       else if (can("tag", ch(0.5)) && b && val2(b) >= 8 * u.level && !b.cond.lit && !b.boss?.lit) go5("tag", b);
       else if (can("mines", ch(0.6)) && s.round === 1 && F2.length > 2) {
-        const f61 = see(8)[0];
-        if (f61) go5("mines", { x: f61.x, y: f61.y });
+        const f62 = see(8)[0];
+        if (f62) go5("mines", { x: f62.x, y: f62.y });
       }
     }
     if (over2(s) || !u.action) return;
@@ -4848,7 +4848,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (b?.n > 1) return go5("tear", b.c);
     }
     if (can("hijack") && F2.length > 1) {
-      const t = big(see(12).filter((f61) => f61.machine));
+      const t = big(see(12).filter((f62) => f62.machine));
       if (t && val2(t) > 12) return go5("hijack", t);
     }
     if (can("dread") && !u.sustain) {
@@ -4875,14 +4875,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function wise(s, u) {
     const L2 = left(u), F2 = foes(s, u);
     if (!L2.length || !F2.length) return;
-    const near3 = F2.filter((f62) => dist3(f62, u) <= 1), go5 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
+    const near3 = F2.filter((f63) => dist3(f63, u) <= 1), go5 = (k, t) => stunt(s, u, k, t), A = friends(s, u).filter((a) => !a.ward);
     if (u.bonus) {
       const down3 = L2.includes("second") && aimFor(s, u, "second")[0];
       if (down3) go5("second", down3);
       else if (L2.includes("bolster") && A.filter((a) => !a.down && dist3(a, u) <= 4 && a.hp < a.hpMax * 0.6).length > 1) go5("bolster");
       else if (L2.includes("pact") && A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35)) go5("pact", A.find((a) => a !== u && !a.down && dist3(a, u) <= 1 && a.hp < a.hpMax * 0.35));
       else if (L2.includes("guard") && near3.length > 1) go5("guard");
-      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f62) => dist3(f62, u) <= 6).length > 1) go5("taunt");
+      else if (L2.includes("taunt") && u.hp > u.hpMax * 0.6 && F2.filter((f63) => dist3(f63, u) <= 6).length > 1) go5("taunt");
       else if (L2.includes("shout") && A.filter((a) => chorus(s, u, a)).length > 1) go5("shout");
       else if (L2.includes("cover")) {
         const a = A.filter((a2) => a2 !== u && !a2.down && dist3(a2, u) <= 8 && a2.hp < a2.hpMax * 0.5).sort((a2, b) => a2.hp - b.hp)[0];
@@ -4891,11 +4891,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
       else if (L2.includes("mark") && u.action) go5("mark");
     }
     if (over2(s) || !u.action) return;
-    const val2 = (f62) => f62.hp + f62.sp;
+    const val2 = (f63) => f63.hp + f63.sp;
     if (L2.includes("sweep") && near3.length > 1 && aimFor(s, u, "sweep")) return go5("sweep");
     if (L2.includes("blink") && F2.length > 1) {
       let b = null;
-      for (const f62 of F2) for (let y = f62.y - 1; y <= f62.y + 1; y++) for (let x = f62.x - 1; x <= f62.x + 1; x++) {
+      for (const f63 of F2) for (let y = f63.y - 1; y <= f63.y + 1; y++) for (let x = f63.x - 1; x <= f63.x + 1; x++) {
         const p = { x, y };
         if (!landing(s, u, p)) continue;
         const n = F2.filter((e) => dist3(e, p) <= 1).length;
@@ -4903,8 +4903,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
       }
       if (b?.n > 1) return go5("blink", b);
     }
-    const f61 = aimFor(s, u, "finish");
-    if (L2.includes("finish") && f61?.length && f61.some((t) => val2(t) > 10)) return go5("finish", f61.sort((a, b) => val2(b) - val2(a))[0]);
+    const f62 = aimFor(s, u, "finish");
+    if (L2.includes("finish") && f62?.length && f62.some((t) => val2(t) > 10)) return go5("finish", f62.sort((a, b) => val2(b) - val2(a))[0]);
     const big = F2.filter((t) => best(s, u, t)).sort((a, b) => val2(b) - val2(a))[0];
     if (!big) return;
     const tough = val2(big) > avg("2d8") + u.level * 2;
@@ -5050,7 +5050,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         return o;
       };
       left = (u) => (u.stunts || []).filter((k) => !u.done?.[k]);
-      best = (s, u, t, f61 = () => true) => u.weapons.filter((w2) => !w2.power && f61(w2) && canHit(s, u, t, w2)).sort((a, b) => hitChance(s, u, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, u, t, a) * (avg(a.dice) + a.bonus))[0];
+      best = (s, u, t, f62 = () => true) => u.weapons.filter((w2) => !w2.power && f62(w2) && canHit(s, u, t, w2)).sort((a, b) => hitChance(s, u, t, b) * (avg(b.dice) + b.bonus) - hitChance(s, u, t, a) * (avg(a.dice) + a.bonus))[0];
       beside2 = (s, u, t) => {
         let b = null;
         for (let y = t.y - 1; y <= t.y + 1; y++) for (let x = t.x - 1; x <= t.x + 1; x++) {
@@ -5062,7 +5062,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         return b;
       };
       landing = (s, u, p) => dist3(u, p) <= 8 && open(at2(s, p.x, p.y)) && !occupied(s, p.x, p.y, u) && sees(s, u, p);
-      chorus = (s, u, a) => a !== u && !a.ward && !a.down && !a.cond.held && dist3(a, u) <= 8 ? foes(s, a).map((f61) => [f61, best(s, a, f61)]).filter((q13) => q13[1]).sort((x, y) => x[0].hp - y[0].hp)[0] : null;
+      chorus = (s, u, a) => a !== u && !a.ward && !a.down && !a.cond.held && dist3(a, u) <= 8 ? foes(s, a).map((f62) => [f62, best(s, a, f62)]).filter((q13) => q13[1]).sort((x, y) => x[0].hp - y[0].hp)[0] : null;
       canLand = landing;
     }
   });
@@ -9009,7 +9009,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     "rules/berth.js"() {
       init_places();
       init_kit();
-      taken = (S) => ["anchor", "act2", "home", "act1-done"].some((f61) => S.flags.has(f61));
+      taken = (S) => ["anchor", "act2", "home", "act1-done"].some((f62) => S.flags.has(f62));
       fitHull = (S) => {
         const on2 = !!S?.flags && taken(S);
         if (on2) S.flags.add("anchor");
@@ -9444,6 +9444,18 @@ p1|We’ve got a ship. We’ll take them ourselves.
         ["fk-oil", `juno!: He went back and he opened it. Afterward. I don't know what I'm meant to do with that.`],
         ["fk-doubt", `tomas!: His cup rattled. Did you hear it? I've marked a great many essays, and I know what it looks like when somebody's seen it, and doesn't want to.`],
         ["fk-no", `juno!: I've never been threatened before by anybody who did the washing up after.`],
+        ["ce-low", `cass!: They've written to me from the crew decks, sir. They still do it, at six. They take it in turns. Tamsin does the weather.`],
+        ["ce-all", `cass!: I had a note from a gentleman on the Promenade, sir. He'd like to know if Hetty's had a rise. I've written back that he could ask her.`],
+        ["ce-wall", `cass!: Sione's put up a shelf, sir. By that box. There's a chair as well. He says that it isn't for anything.`],
+        ["ph-truth", `cass!: That was the Rain Office, sir. Somebody on the line for you. She says you can take the coat off now, and was it any good?`],
+        ["ph-hale", `cass!: Mr. Hale's written, sir. He's had four hundred and six calls. He says that hardly any of them are about the rain.`],
+        ["ph-soon", `cass!: I keep thinking about that little girl, sir. I said "soon" to her. I don't like having said it.`],
+        ["cf-stand", `cass!: I slept right through, sir. I'd like that put in the log. I don't mean as a fault.`],
+        ["cf-sit", `cass!: I've started taking my boots off, sir. At night. Both of them.`],
+        ["cf-order", `cass!: It's been six hours, sir. I was only wondering if it was a standing order.`],
+        ["cg-dunno", `caldis!: I've said it twice more this week, you know. "I don't know." Nobody's died. I had no idea.`],
+        ["cg-self", `caldis!: I've had a letter from the goat. That is, somebody's signed for her. She's extremely well, and she's the shape of a barrel.`],
+        ["cg-hatch", `caldis!: They've taken out the next wall along. And the one after. I'm told it's spreading, and that I'm to blame.`],
         ["ba-cut", `juno!: I've still got that punch. I keep meaning to drop it in something deep.`],
         ["ba-law", `juno!: "With the mark of a parent." I've written it up on the galley wall. Tomas says that it isn't a recipe.`],
         ["ba-paid", `juno!: A hundred and fifty marks. I worked out what the whole terrace would come to. Don't ask me. It's a stupid number.`],
@@ -10495,7 +10507,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       PAY = { step: 60, fight: 60, job: 120, check: 10 };
       LAST2 = NEED2.length - 1;
       WORLDS = ["pp", "om", "tn"];
-      has4 = (S, f61) => S.flags.has(f61);
+      has4 = (S, f62) => S.flags.has(f62);
       total = (S) => Math.max(S.xp || 0, NEED2[S.level]);
       due = (S) => S.level < LAST2 && total(S) >= NEED2[S.level + 1];
       worth2 = (S, n) => {
@@ -10810,7 +10822,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       curio = (r, l = CURIO, k = "c") => ({ k, i: Math.floor(r() * l.length) });
       LIST2 = { c: CURIO, p: PART, b: BITS };
       mod2 = (S, r) => {
-        const o = [...S.mods || [], ...Object.values(S.fit || {}).flatMap((f61) => Object.values(f61))], hi = tier(S.level) > 2 && r() < 0.6 || tier(S.level) > 1 && r() < 0.3 ? "2" : "", l = Object.keys(MOD).filter((m2) => !o.includes(m2 + hi));
+        const o = [...S.mods || [], ...Object.values(S.fit || {}).flatMap((f62) => Object.values(f62))], hi = tier(S.level) > 2 && r() < 0.6 || tier(S.level) > 1 && r() < 0.3 ? "2" : "", l = Object.keys(MOD).filter((m2) => !o.includes(m2 + hi));
         return { k: "m", id: pick(r, l.length ? l : Object.keys(MOD)) + hi };
       };
       q = (S, r) => Math.min(3, Math.max(1, tier(S.level) + (r() < 0.25 ? 1 : 0) + (tier(S.level) < 1 ? 1 : 0))) || 1;
@@ -11051,8 +11063,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
           this.me = { x: o.start[0], y: o.start[1], move: "slow" };
           this.keen = 1 / (1 + Math.max(0, skill) * 0.075);
           this.guards = o.guards.map((g) => {
-            const [x, y, w2 = 0, f61 = 0] = g.beat[0];
-            return { ...g, x, y, face: f61, wait: w2, i: 0, way: [], state: "beat", alarm: 0, heed: null };
+            const [x, y, w2 = 0, f62 = 0] = g.beat[0];
+            return { ...g, x, y, face: f62, wait: w2, i: 0, way: [], state: "beat", alarm: 0, heed: null };
           });
         }
         // Somebody with their back to you, near enough to take hold of, who hasn’t an idea in their head
@@ -11356,7 +11368,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     s.askedAt = s.round;
     const ok2 = d20(s.r) + best2(u) >= askDC(s, u), l = folk(s).sort((a, b) => a.hp / a.hpMax - b.hp / b.hpMax), n = lost(s) || l.length < 3 ? l.length : Math.ceil(l.length / 2);
     if (s.on) s.on({ t: "ask", u, ok: ok2 });
-    if (ok2) for (const f61 of l.slice(0, n)) quit(s, f61);
+    if (ok2) for (const f62 of l.slice(0, n)) quit(s, f62);
     return ok2;
   }
   function lay(g, map2, party, list) {
@@ -11460,7 +11472,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       lost = (s) => s.units.some((u) => u.side === "enemy" && u.dead && (u.chief || u.trick === "leader"));
       folk = (s) => alive(s).filter((u) => human2(u) && !u.boss && !u.errand && (!u.chief || u.hp < u.hpMax * 0.5));
       canAsk = (s, u) => u.id === "you" && s.round > 1 && (s.asks || 0) < 2 && s.askedAt !== s.round && folk(s).length > 0;
-      askDC = (s, u) => 12 + Math.floor(u.level * 0.6) + Math.round(8 * alive(s).length / (s.many || alive(s).length)) - (lost(s) ? 3 : 0) - 2 * Math.max(0, ...folk(s).map((f61) => f61.yields || 0));
+      askDC = (s, u) => 12 + Math.floor(u.level * 0.6) + Math.round(8 * alive(s).length / (s.many || alive(s).length)) - (lost(s) ? 3 : 0) - 2 * Math.max(0, ...folk(s).map((f62) => f62.yields || 0));
       best2 = (u) => Math.max(u.skill?.persuasion || 0, u.skill?.intimidation || 0);
       askPct = (s, u) => Math.max(5, Math.min(95, (21 - askDC(s, u) + best2(u)) * 5));
       all = (map2, u, n) => [...reach({ map: map2, units: [] }, u, n).values()];
@@ -11510,7 +11522,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       ok2 = roll + o.who.skill[o.skill] + (o.rep || 0) >= o.dc;
     }
     const res = ok2 ? o.win : o.lose;
-    for (const f61 of res.set || []) t.flags.add(f61);
+    for (const f62 of res.set || []) t.flags.add(f62);
     if (!ok2) t.strain++;
     for (const k in res.standing || {}) t.standing[k] = (t.standing[k] || 0) + res.standing[k];
     let lines = res.lines;
@@ -11528,7 +11540,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       init_postage();
       SKILL_NAME = { athletics: "Athletics", acrobatics: "Acrobatics", piloting: "Piloting", sleight: "Sleight", stealth: "Stealth", engineering: "Engineering", lore: "Lore", science: "Science", systems: "Systems", insight: "Insight", medicine: "Medicine", perception: "Perception", survival: "Survival", deception: "Deception", intimidation: "Intimidation", persuasion: "Persuasion" };
       newTalk = (scene) => ({ scene, flags: /* @__PURE__ */ new Set(), used: /* @__PURE__ */ new Set(), strain: 0, standing: {}, end: null });
-      has5 = (t, f61) => (Array.isArray(f61) ? f61 : [f61]).some((x) => t.flags.has(x));
+      has5 = (t, f62) => (Array.isArray(f62) ? f62 : [f62]).some((x) => t.flags.has(x));
       options = (t, heroes) => t.scene.options.filter((o) => !t.used.has(o.id) && (!o.need || has5(t, o.need)) && (!o.not || !has5(t, o.not))).map((o) => look(t, o, heroes));
     }
   });
@@ -11538,104 +11550,105 @@ p1|We’ve got a ship. We’ll take them ourselves.
   var init_edges = __esm({
     "rules/edges.js"() {
       EDGE2 = {
-        "arrivals|Masked Order Captain": [-1.5, -4, -2],
-        "baggage|House Blade Oren": [1, -1, 0],
-        "baggage|Masked Corporal": [2, -4, -3],
-        "baggage|Porter, paid in jam": [-0.5, -5.5, -3],
-        "bay|Commander Sable": [5, 0.5, 3],
-        "bay|Overseer Maddox": [13, 7.5, 8.5],
-        "casino|A Guest With a Knife": [-10, -9.5, -9],
-        "causeway|Captain Merrily Hogg": [7.5, 0, 1],
-        "causeway|Cordon Cleanser": [10, 11.5, 11.5],
-        "causeway|The Street Sweeper": [9, 5.5, 7],
-        "causeway|Wrecker Chief": [0, -4, 0.5],
-        "cells|Wrecker Mate": [-2.5, -3.5, -2.5],
-        "choir|Chief Harker": [-0.5, -4.5, -4],
-        "cloister|House Blade Captain": [7, 4, 4],
-        "crew|Guard Captain Halloran": [4.5, -0.5, 1.5],
-        "cutter|Cutter Sergeant": [13, 1, 1],
-        "dark|The Twelfth": [7, 9, 6.5],
-        "deep|Shaft Stalker": [4, 1.5, 1],
-        "door|Cordon Cleanser": [-0.5, 0, 2],
-        "door|Masked Adept": [12, 6, 10],
-        "drive|Hull Mender": [-4, -4, -3.5],
-        "drive|Masked Rearguard": [-2, -3, -3.5],
-        "el|Continuance Sergeant": [8, 10.5, 11],
-        "floor|Sock Guard": [1.5, 1, 2],
-        "gallery|Gallery Stalker": [7.5, 5, 9.5],
-        "glass|Lieutenant Lisle": [-3.5, -6.5, -5],
-        "guard|Guard": [4, 2, 2.5],
-        "helm|Lieutenant Lisle": [3, -1, 0],
-        "hollow|Old Gardener, the Deaf One": [12.5, 8, 10.5],
-        "hulk|Landfall Sergeant": [-4, -5, -4],
-        "hulk|The Night Nurse": [8, 0, 3.5],
-        "intake|The Sweeper": [0.5, 1, 2.5],
-        "kestrel|Desperate Pilot": [2.5, 3, 3],
-        "kestrel|Varo": [0, -2.5, 0.5],
-        "kettle|Bailiff Boilerman": [3, 2, 3],
-        "kettle|Landfall Welder": [-3, -5, -5.5],
-        "kettle|The Digger’s Left Hand": [4, 1, 4],
-        "lanes|Landfall Captain Voll": [-5, -5.5, -4],
-        "lanes|Masked Adept": [0.5, -3, 1.5],
-        "lanes|Masked Colonel": [1, -4.5, -1.5],
-        "lanes|Masked Sergeant": [-3, -5.5, -4.5],
-        "lantern|Big Olwen": [8.5, 7, 5],
-        "lantern|Old Gardener": [1, -1, 0.5],
-        "laststep|Pruner": [8, 5, 2],
-        "long|Masked Order Captain": [-2.5, -4, -2],
-        "long|Office Guard with a filing cabinet": [11, -7, -5],
-        "loop|Meter Man Doyle": [-2, -6, -5.5],
-        "lungs|The Ship-Lifter": [-2.5, -6, -4.5],
-        "meadow|Masked Handler": [-0.5, -2.5, -2],
-        "mere|Lily Skimmer": [8.5, 0.5, 3],
-        "mere|The Dredger": [1, -2, -2],
-        "mere|Warden Brandt": [2, -3.5, 0],
-        "mile|Bailiff Collector": [0.5, -3, -1],
-        "mile|Ice Hunter": [-0.5, -2, 0],
-        "mile|Landfall Outrider": [0, 2, 2.5],
-        "mile|The Bear": [13, 10.5, 13],
-        "mile|The Digger": [11, 4, 6],
-        "mile|The Old Plow": [1, -1.5, 1.5],
-        "mine|Shaft Gunner": [13, 10.5, 12.5],
-        "ninth|House Captain": [5, -1.5, 2.5],
-        "pier|Meter Captain": [-2, -5, -4],
-        "plague|Cordon Cleanser": [5.5, 9, 7],
-        "post|Freight Cutter": [1.5, -3, -2.5],
-        "post|Marine Sergeant": [-2.5, -7.5, -6],
-        "prom|House Butler, assisting": [-5.5, -8.5, -7.5],
-        "prom|Masked Breaker": [2, 0.5, 2],
-        "redoubt|Landfall Captain Voll": [-0.5, -3, -3.5],
-        "redoubt|Landfall Jonas": [3, -1, 2.5],
-        "refectory|Cordon Proctor Chief": [3, 4.5, 4.5],
-        "residence|Masked Colonel": [4, -0.5, 1.5],
-        "river|Continuance Sergeant": [1.5, 10, 8],
-        "river|Sorting Machine": [7, -6.5, -6.5],
-        "seabed|Pipe Claw": [3.5, -0.5, 1],
-        "seabed|The Trawler": [1.5, -3.5, -2],
-        "ship|Boarding Sergeant": [-0.5, -6.5, -3.5],
-        "ship|Stowaway Drone": [13, 2, 3],
-        "ship|Wrecker": [8, -1, -0.5],
-        "skerry|Bailiff Rifle": [1.5, -3, -1.5],
-        "skerry|Bailiff Sergeant": [0.5, -3, -1.5],
-        "skerry|Landfall Rifle": [2, -2, -2.5],
-        "slips|Continuance Dockmaster": [7.5, 2.5, 4],
-        "spine|Masked Breacher": [13, 10, 13],
-        "stair|Bailiff Chief": [-7.5, -9.5, -9.5],
-        "stair|Man with the Matches": [-6.5, -9, -9.5],
-        "stones|Masked Handler": [3.5, 2.5, 1.5],
-        "strand|Bailiff Sergeant": [8.5, 4, 5],
-        "strand|Mr. Stubbs, from Dray": [7, 9, 6],
-        "strand|Professor Quell": [3.5, 0.5, 5.5],
-        "suites|Academy Porter": [1, -1, 0.5],
-        "suites|House Butler": [2, 1, 1.5],
-        "suites|House Valet": [-4, -6.5, -4.5],
-        "terrace|Clearance Sergeant": [-4.5, -6, -4.5],
-        "thirteen|Chief Harker": [0, -3.5, -3.5],
+        "arrivals|Masked Order Captain": [1.5, -4.5, -3],
+        "baggage|House Blade Oren": [-2, -0.5, 0],
+        "baggage|Masked Corporal": [0.5, -3, -3],
+        "baggage|Porter, paid in jam": [-1, -3.5, -1.5],
+        "bay|Commander Sable": [5.5, 0.5, 3],
+        "bay|Overseer Maddox": [11.5, 8.5, 9],
+        "casino|A Guest With a Knife": [-10, -9, -10],
+        "causeway|Captain Merrily Hogg": [7.5, 0.5, 1],
+        "causeway|Cordon Cleanser": [9, 11, 10.5],
+        "causeway|The Street Sweeper": [9.5, 6, 7],
+        "causeway|Wrecker Chief": [1, -3.5, 0],
+        "cells|Wrecker Mate": [-0.5, -3, -2.5],
+        "choir|Chief Harker": [0, -4.5, -2.5],
+        "cloister|House Blade Captain": [6.5, 4, 4.5],
+        "crew|Guard Captain Halloran": [7, 0.5, 2],
+        "cutter|Cutter Sergeant": [2.5, -1.5, 0.5],
+        "dark|The Twelfth": [9, 10, 7.5],
+        "deep|Shaft Stalker": [4.5, 1.5, 2.5],
+        "door|Cordon Cleanser": [1, 1, 3.5],
+        "door|Masked Adept": [12, 7, 9.5],
+        "drive|Hull Mender": [-3.5, -4.5, -5],
+        "drive|Masked Rearguard": [-2, -4, -1],
+        "el|Continuance Sergeant": [8, 11.5, 9.5],
+        "floor|Sock Guard": [4.5, 1.5, 2.5],
+        "gallery|Gallery Stalker": [9, 5, 8.5],
+        "glass|Lieutenant Lisle": [-2, -6.5, -4],
+        "guard|Guard": [6, 1.5, 3],
+        "helm|Lieutenant Lisle": [4.5, -1.5, 0],
+        "hollow|Old Gardener, the Deaf One": [11, 8.5, 11],
+        "hulk|Landfall Sergeant": [-2.5, -4, -3.5],
+        "hulk|The Night Nurse": [7, 0.5, 3.5],
+        "intake|The Sweeper": [4.5, 2, 2.5],
+        "kestrel|Desperate Pilot": [6, 3, 4.5],
+        "kestrel|Varo": [4, -1, 0],
+        "kettle|Bailiff Boilerman": [3.5, 2, 3],
+        "kettle|Landfall Welder": [-3.5, -5, -4],
+        "kettle|The Digger’s Left Hand": [10.5, 2.5, 2.5],
+        "lanes|Landfall Captain Voll": [-3, -4, -4.5],
+        "lanes|Masked Adept": [2, -3.5, 0.5],
+        "lanes|Masked Colonel": [1, -3, -0.5],
+        "lanes|Masked Sergeant": [-1, -4.5, -3],
+        "lantern|Big Olwen": [7.5, 7.5, 7.5],
+        "lantern|Old Gardener": [1.5, -1.5, 0],
+        "laststep|Pruner": [6.5, 3.5, 2],
+        "long|Masked Order Captain": [-3, -4, -3],
+        "long|Office Guard with a filing cabinet": [-1, -7, -3.5],
+        "loop|Meter Man Doyle": [-2.5, -5.5, -5],
+        "lungs|The Ship-Lifter": [-1.5, -5, -3],
+        "meadow|Masked Handler": [-1.5, -4, -2],
+        "mere|Lily Skimmer": [6, 1.5, 4.5],
+        "mere|The Dredger": [2, -2.5, -0.5],
+        "mere|Warden Brandt": [3, -2.5, -0.5],
+        "mile|Bailiff Collector": [1, -3, 0],
+        "mile|Ice Hunter": [-0.5, -1.5, -2],
+        "mile|Landfall Outrider": [1.5, 1, 3],
+        "mile|Landfall Scout": [4.5, 0, 4],
+        "mile|The Bear": [13, 12, 13],
+        "mile|The Digger": [10.5, 3.5, 8],
+        "mile|The Old Plow": [0.5, -0.5, 1.5],
+        "mine|Shaft Gunner": [12.5, 10, 13],
+        "ninth|House Captain": [5, -1.5, 2],
+        "pier|Meter Captain": [-2, -4, -3],
+        "plague|Cordon Cleanser": [5.5, 9.5, 9],
+        "post|Freight Cutter": [0, -1.5, 0.5],
+        "post|Marine Sergeant": [0.5, -8, -2],
+        "prom|House Butler, assisting": [-5.5, -8, -7.5],
+        "prom|Masked Breaker": [7.5, 0.5, 3.5],
+        "redoubt|Landfall Captain Voll": [1, -2, -1.5],
+        "redoubt|Landfall Jonas": [3, 0, 3],
+        "refectory|Cordon Proctor Chief": [5, 4.5, 5.5],
+        "residence|Masked Colonel": [3, -1, 2],
+        "river|Continuance Sergeant": [2, 10, 6.5],
+        "river|Sorting Machine": [-6.5, -6.5, -7],
+        "seabed|Pipe Claw": [4.5, -0.5, 2],
+        "seabed|The Trawler": [2, -3, -1.5],
+        "ship|Boarding Sergeant": [1, -6, -4],
+        "ship|Stowaway Drone": [4.5, 1, 3],
+        "ship|Wrecker": [6.5, -1, 0],
+        "skerry|Bailiff Rifle": [-0.5, -3.5, -2],
+        "skerry|Bailiff Sergeant": [-0.5, -2.5, -2.5],
+        "skerry|Landfall Rifle": [1.5, -2.5, 1],
+        "slips|Continuance Dockmaster": [8.5, 10, 4.5],
+        "spine|Masked Breacher": [13, 13, 13],
+        "stair|Bailiff Chief": [-6, -9, -7],
+        "stair|Man with the Matches": [-5, -9, -7.5],
+        "stones|Masked Handler": [4, 3.5, 3.5],
+        "strand|Bailiff Sergeant": [10, 4, 5],
+        "strand|Mr. Stubbs, from Dray": [13, -4, 5.5],
+        "strand|Professor Quell": [3, 1, 2.5],
+        "suites|Academy Porter": [-2, -1, -1.5],
+        "suites|House Butler": [2, 2, 1],
+        "suites|House Valet": [-3.5, -6, -5],
+        "terrace|Clearance Sergeant": [-4, -5.5, -6],
+        "thirteen|Chief Harker": [0.5, -4, -2.5],
         "thirteen|Clearance Sergeant": [2, 0.5],
-        "tunnel|Scrubber, off its lead": [5, -1, 3],
+        "tunnel|Scrubber, off its lead": [5.5, -1, 3],
         "undercroft|Steward": [13, 13, 13],
-        "undercroft|The Lung": [12, 5.5, 7.5],
-        "under|Deputy Crane": [3.5, -2, -0.5]
+        "undercroft|The Lung": [12.5, 6, 9],
+        "under|Deputy Crane": [3, -1, 0]
       };
     }
   });
@@ -11960,8 +11973,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
           const S = this.S, p = who2 === "you" ? S.hero : { ...CREW[who2], ...S.train?.[who2] || {}, id: who2 }, now2 = S.arms?.[who2] || [], rest2 = now2.filter((w2) => kindOf(w2) !== kindOf(id)), a = this.figure(p, now2), b = this.figure(p, off ? rest2 : [...rest2, id]), o = [], d = (n, x, y) => {
             if (Math.abs(y - x) > 0.01) o.push([n, Math.round((y - x) * 10) / 10]);
           }, g = (u) => u.weapons.find((w2) => !w2.power && !w2.melee), m2 = (u) => u.weapons.find((w2) => !w2.power && w2.melee), k = (slot) => slot === "gun" ? g : m2;
-          for (const [t, f61] of [["gun", g], ["blade", m2]]) {
-            const x = f61(a), y = f61(b);
+          for (const [t, f62] of [["gun", g], ["blade", m2]]) {
+            const x = f62(a), y = f62(b);
             if (x && y) {
               d(t + " to hit", x.atk, y.atk);
               d(t + " damage", avg(x.dice) + x.bonus, avg(y.dice) + y.bonus);
@@ -11996,15 +12009,15 @@ p1|We’ve got a ship. We’ll take them ourselves.
           });
           this.ui.party?.(this.party);
         }
-        has(...f61) {
-          return f61.every((x) => this.S.flags.has(x));
+        has(...f62) {
+          return f62.every((x) => this.S.flags.has(x));
         }
-        any(...f61) {
-          return f61.some((x) => this.S.flags.has(x));
+        any(...f62) {
+          return f62.some((x) => this.S.flags.has(x));
         }
-        set(...f61) {
-          for (const x of f61) this.S.flags.add(x);
-          if (f61.some((x) => x === "anchor" || x === "act2" || x === "home")) fitHull(this.S);
+        set(...f62) {
+          for (const x of f62) this.S.flags.add(x);
+          if (f62.some((x) => x === "anchor" || x === "act2" || x === "home")) fitHull(this.S);
         }
         goal(t) {
           if (this.S.goal !== t) {
@@ -12231,9 +12244,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
           u.kits++;
           this.ui.note?.(`Medkit for ${u.id === "you" ? "you" : u.name}`);
         }
-        stand(f61, n) {
-          this.S.standing[f61] = Math.max(-3, Math.min(3, (this.S.standing[f61] || 0) + n));
-          this.ui.note?.(`${FACTIONS[f61]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`);
+        stand(f62, n) {
+          this.S.standing[f62] = Math.max(-3, Math.min(3, (this.S.standing[f62] || 0) + n));
+          this.ui.note?.(`${FACTIONS[f62]} ${n > 0 ? "+" : "−"}${Math.abs(n)}`);
         }
         like(id, n, whole) {
           if (stranger(this.S, id)) return;
@@ -12241,9 +12254,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
           const r0 = rank(this.S.likes[id] || 0, id);
           if (n > 0 && this.S.soul?.cool?.[id]) n = Math.ceil(n / 2);
           if (n > 0 && !whole && this.has("act2") && !this.has("ac")) {
-            const P = this.S.likePart ||= {}, f61 = (P[id] || 0) + n * (OLD.includes(id) ? WARM : WARMER);
-            n = Math.floor(f61);
-            P[id] = f61 - n;
+            const P = this.S.likePart ||= {}, f62 = (P[id] || 0) + n * (OLD.includes(id) ? WARM : WARMER);
+            n = Math.floor(f62);
+            P[id] = f62 - n;
           }
           {
             const was3 = this.S.likes[id] || 0, top2 = n > 0 && !whole && this.has("act2") && !this.has("ac") ? Math.max(was3, Math.round(roof(id) * 0.9)) : 99;
@@ -12360,10 +12373,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
         // Bring a fight up to what this level can handle, with more of whoever is already there.
         muscle(foes3, scale, l = foeLevel(this.S)) {
           if (l < 4) return foes3;
-          const kinds = [...new Set(foes3.map((f61) => f61[0]))].filter((k) => !/enforcer|walker|mender|spotter/.test(k)), want = BUDGET[l][0] * scale, sum = () => foes3.reduce((t, f61) => t + THREAT[f61[0]], 0);
+          const kinds = [...new Set(foes3.map((f62) => f62[0]))].filter((k) => !/enforcer|walker|mender|spotter/.test(k)), want = BUDGET[l][0] * scale, sum = () => foes3.reduce((t, f62) => t + THREAT[f62[0]], 0);
           foes3 = [...foes3];
           for (let i = 0; kinds.length && foes3.length < 9 && want - sum() >= THREAT[kinds[i % kinds.length]] * 0.75; i++) {
-            const k = kinds.sort((a, b) => THREAT[b] - THREAT[a])[i % kinds.length], like = foes3.filter((f61) => f61[0] === k), n = like.at(-1);
+            const k = kinds.sort((a, b) => THREAT[b] - THREAT[a])[i % kinds.length], like = foes3.filter((f62) => f62[0] === k), n = like.at(-1);
             foes3.push([k, n[1] + (i % 2 ? 1 : -1), n[2] + i % 3 - 1, n[3].replace(/ \d+$/, "") + " " + (like.length + 1)]);
           }
           return foes3;
@@ -12372,11 +12385,11 @@ p1|We’ve got a ship. We’ll take them ourselves.
         thin(foes3, l = foeLevel(this.S)) {
           this.stout = 1;
           if (l < 5 || foes3.length <= 9) return foes3;
-          const base4 = (f61) => (f61[3] || "").replace(/ \d+$/, ""), sum = () => foes3.reduce((t, f61) => t + THREAT[f61[0]], 0), was3 = sum();
+          const base4 = (f62) => (f62[3] || "").replace(/ \d+$/, ""), sum = () => foes3.reduce((t, f62) => t + THREAT[f62[0]], 0), was3 = sum();
           foes3 = [...foes3];
           while (foes3.length > 9) {
             const by = {};
-            for (const f61 of foes3) (by[base4(f61) + f61[0]] ??= []).push(f61);
+            for (const f62 of foes3) (by[base4(f62) + f62[0]] ??= []).push(f62);
             const g = Object.values(by).sort((a, b) => b.length - a.length)[0];
             if (g.length < 3) break;
             foes3.splice(foes3.indexOf(g.at(-1)), 1);
@@ -12440,16 +12453,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
           {
             const want = LV >= 4 ? BUDGET[LV][0] * scale * D5[0] : 0;
             if (few) {
-              this.stout = Math.min(2.1, Math.max(1, want / foes3.reduce((t, f61) => t + THREAT[f61[0]], 0)));
+              this.stout = Math.min(2.1, Math.max(1, want / foes3.reduce((t, f62) => t + THREAT[f62[0]], 0)));
             } else foes3 = this.thin(vary(this.muscle(foes3, scale * D5[0]), LV, this.r));
-            if (!few && LV >= 5 && foes3.length >= 9) this.stout = Math.min(1.35, Math.max(this.stout, want / foes3.reduce((t, f61) => t + THREAT[f61[0]], 0)));
+            if (!few && LV >= 5 && foes3.length >= 9) this.stout = Math.min(1.35, Math.max(this.stout, want / foes3.reduce((t, f62) => t + THREAT[f62[0]], 0)));
           }
           const stout = this.stout;
           const again2 = (this.S.diff ?? 1) !== 2 ? this.S.lost || 0 : Math.max(0, (this.S.lost || 0) - 2), ease = 0.9 ** Math.min(6, again2);
           if (again2 > 2 && foes3.length > 2) foes3 = foes3.slice(0, Math.ceil(foes3.length * (again2 > 4 ? 0.5 : 0.75)));
-          const lv3 = LV, thin = lv3 < 5 ? 1 : Math.min(1, Math.max(0.62, BUDGET[lv3][0] * scale * D5[0] / foes3.reduce((t, f61) => t + THREAT[f61[0]], 0)));
+          const lv3 = LV, thin = lv3 < 5 ? 1 : Math.min(1, Math.max(0.62, BUDGET[lv3][0] * scale * D5[0] / foes3.reduce((t, f62) => t + THREAT[f62[0]], 0)));
           if ((this.S.diff ?? 1) === 0 && foes3.length > 4) foes3 = foes3.slice(0, Math.ceil(foes3.length * 0.85));
-          const side2 = foes3.some((f61) => MASKED.test(f61[3])) ? "masked" : foes3.some((f61) => SPACER.test(f61[3])) ? "spacer" : "";
+          const side2 = foes3.some((f62) => MASKED.test(f62[3])) ? "masked" : foes3.some((f62) => SPACER.test(f62[3])) ? "spacer" : "";
           const n = {}, taken2 = /* @__PURE__ */ new Set(), make2 = ([k, x, y, name, was3]) => {
             n[k] = (n[k] || 0) + 1;
             const u = makeEnemy(k, n[k], rankFor(LV));
@@ -12481,8 +12494,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
           let g = null;
           if (goal3) {
             const map2 = PLACES[this.S.place].map;
-            g = { ...goal3, zone: (PLACES[this.S.place].moved && goal3.type === "reach" ? clear2(map2, this.party[0], goal3.zone) : goal3.zone)?.filter(([x, y]) => open(map2[y]?.[x] || "#")).map(([x, y]) => ({ x, y })), points: goal3.points?.map(([x, y, label2]) => ({ x, y, label: label2 })), waves: (goal3.waves || []).map((w2) => ({ at: w2.at, call: w2.call, units: w2.foes.map((f61) => {
-              const n0 = taken2.size, u = make2(f61);
+            g = { ...goal3, zone: (PLACES[this.S.place].moved && goal3.type === "reach" ? clear2(map2, this.party[0], goal3.zone) : goal3.zone)?.filter(([x, y]) => open(map2[y]?.[x] || "#")).map(([x, y]) => ({ x, y })), points: goal3.points?.map(([x, y, label2]) => ({ x, y, label: label2 })), waves: (goal3.waves || []).map((w2) => ({ at: w2.at, call: w2.call, units: w2.foes.map((f62) => {
+              const n0 = taken2.size, u = make2(f62);
               if (taken2.size > n0) taken2.delete(u.x + "," + u.y);
               return u;
             }) })) };
@@ -12628,7 +12641,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
             }
           }
           for (const k in t.standing) if (t.standing[k]) this.stand(k, t.standing[k]);
-          for (const f61 of t.flags) this.set("dock-" + f61);
+          for (const f62 of t.flags) this.set("dock-" + f62);
           if (t.end !== "fight") this.xp(PAY.fight);
           return t.end;
         }
@@ -12689,7 +12702,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           this.t = null;
           if (place === "ship") home(this);
           await this.ui.travel(place, x, y);
-          if (place === "ship") for (const f61 of HOME2) await f61(this);
+          if (place === "ship") for (const f62 of HOME2) await f62(this);
           if (!this.ui.later) await this.bank();
         }
         async level(n) {
@@ -12768,7 +12781,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         // A game saved before a scene was written has already gone past it
         catchUp() {
           const F2 = this.S.flags;
-          for (const [later2, f61] of [["tn-una", "tn-out"], ["tn-hold", "tn-lemon"], ["tn-relief", "tn-lemon"], ["a3-eve", "a3-room"]]) if (F2.has(later2)) F2.add(f61);
+          for (const [later2, f62] of [["tn-una", "tn-out"], ["tn-hold", "tn-lemon"], ["tn-relief", "tn-lemon"], ["a3-eve", "a3-room"]]) if (F2.has(later2)) F2.add(f62);
           if (F2.has("mail-marrable") && !["fr-s", "fr-b", "fr-f"].some((k) => F2.has(k))) F2.add("fr-f");
         }
       };
@@ -13036,8 +13049,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     });
   }
   async function drawer($, tell3, choose3) {
-    const S = $.S, f61 = (k) => S.flags.has(k), up4 = (w2) => S.crew.includes(w2) || (S.bench || []).includes(w2);
-    if (!f61("debt-1")) {
+    const S = $.S, f62 = (k) => S.flags.has(k), up4 = (w2) => S.crew.includes(w2) || (S.bench || []).includes(w2);
+    if (!f62("debt-1")) {
       $.set("debt-1");
       await tell3($, `There's a drawer in the chart table that sticks.
    "BILL OF SALE. One courier, secondhand, with rope. SOLD to the bearer. PRICE: one berth, to be kept empty, for whoever needs it next. TERMS: until it's paid. W. Pascoe, Master."
@@ -13051,7 +13064,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       });
       return;
     }
-    if (up4("moru") && !f61("debt-moru")) {
+    if (up4("moru") && !f62("debt-moru")) {
       $.set("debt-moru");
       await tell3($, `Moru doesn't fit in here, so she's reading it from the corridor, at arm's length.
    moru: Walter Pascoe. He is owing me a game of cards.
@@ -13065,7 +13078,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       });
       return;
     }
-    await tell3($, f61("debt-moru") ? "" : `It still says the same thing.`);
+    await tell3($, f62("debt-moru") ? "" : `It still says the same thing.`);
   }
   async function goneAway($) {
     await tell($, `marrable: And there's one of yours come back. Same as last time.
@@ -13172,8 +13185,8 @@ neve moru love-moru|You're jingling. / I am always jingling. / You're jingling *
 caldis moru love-moru|I do believe that you're blushing, madam. How does one tell? / The bells are getting warm.
 neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run out of things to hide behind. / Is it nice? / It's appalling. I recommend it.
 `.trim().split("\n").map((l) => {
-        const i = l.indexOf("|"), [a, b, ...f61] = l.slice(0, i).split(" ");
-        return { who: [a, b], need: f61, lines: l.slice(i + 1).split(" / ") };
+        const i = l.indexOf("|"), [a, b, ...f62] = l.slice(0, i).split(" ");
+        return { who: [a, b], need: f62, lines: l.slice(i + 1).split(" / ") };
       });
       TASTE = {
         juno: [
@@ -13530,15 +13543,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           this.r = rng(seed);
           this.t = 0;
           this.state = "ready";
-          const n = C2.length + 80, f61 = [r() * 6, r() * 6, r() * 6];
+          const n = C2.length + 80, f62 = [r() * 6, r() * 6, r() * 6];
           this.px = [0];
           this.pz = [0];
           this.th = [];
           this.w = [];
           for (let s = 0; s <= n; s++) {
-            const k = clamp2(s / 60, 0, 1), th = C2.bend * k * (0.6 * Math.sin(s / 62 + f61[0]) + 0.4 * Math.sin(s / 27 + f61[1]));
+            const k = clamp2(s / 60, 0, 1), th = C2.bend * k * (0.6 * Math.sin(s / 62 + f62[0]) + 0.4 * Math.sin(s / 27 + f62[1]));
             this.th.push(th);
-            this.w.push(C2.width * (1 + 0.22 * Math.sin(s / 41 + f61[2])) + (s < 30 ? 3 : 0));
+            this.w.push(C2.width * (1 + 0.22 * Math.sin(s / 41 + f62[2])) + (s < 30 ? 3 : 0));
             if (s) {
               this.px.push(this.px[s - 1] + Math.sin(th));
               this.pz.push(this.pz[s - 1] - Math.cos(th));
@@ -21914,10 +21927,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/lanes.js
   function lanes(S) {
-    const f61 = (k) => S.flags.has(k);
-    if (!f61("act2")) return null;
-    let n = 29 - 2 * WORLDS4.filter(f61).length;
-    for (const [k, v] of STEPS2) if (f61(k)) n = Math.min(n, v);
+    const f62 = (k) => S.flags.has(k);
+    if (!f62("act2")) return null;
+    let n = 29 - 2 * WORLDS4.filter(f62).length;
+    for (const [k, v] of STEPS2) if (f62(k)) n = Math.min(n, v);
     return { open: n, all: ALL3 };
   }
   var ALL3, STEPS2, WORLDS4, lanesLine;
@@ -26039,18 +26052,18 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function add2($, place, p) {
     if (!$.has("dockdone")) return;
     for (const [pl, x, y, label2, n, text, give2, keys] of BOXES) {
-      const f61 = "box-" + pl;
-      if (pl === place) $.has(f61) ? p(f61, +x, +y, label2 + " (empty)", ($2) => $2.ui.note?.("It’s empty")) : p(f61, +x, +y, label2, ($2) => openBox($2, f61, label2, n, text, give2, keys));
+      const f62 = "box-" + pl;
+      if (pl === place) $.has(f62) ? p(f62, +x, +y, label2 + " (empty)", ($2) => $2.ui.note?.("It’s empty")) : p(f62, +x, +y, label2, ($2) => openBox($2, f62, label2, n, text, give2, keys));
     }
   }
-  async function openBox($, f61, label2, n, text, give2, keys) {
-    const a = await $.ask($.has(f61 + "-try") ? keys ? "It’s still locked. It’s got a little red light on now." : "It’s still locked. You’ve bent one pick on it already." : label2 + ".", [keys ? { id: "pick", text: "See what it says to you.", skill: "systems", dc: 8 + n * 2, hack: n } : { id: "pick", text: "See if you can open it.", skill: "sleight", dc: 8 + n * 2, lock: n }, { id: "boot", text: "Break it open.", skill: "athletics", dc: 9 + n * 2 }, { id: "no", text: "It isn’t yours." }]);
+  async function openBox($, f62, label2, n, text, give2, keys) {
+    const a = await $.ask($.has(f62 + "-try") ? keys ? "It’s still locked. It’s got a little red light on now." : "It’s still locked. You’ve bent one pick on it already." : label2 + ".", [keys ? { id: "pick", text: "See what it says to you.", skill: "systems", dc: 8 + n * 2, hack: n } : { id: "pick", text: "See if you can open it.", skill: "sleight", dc: 8 + n * 2, lock: n }, { id: "boot", text: "Break it open.", skill: "athletics", dc: 9 + n * 2 }, { id: "no", text: "It isn’t yours." }]);
     if (a.id === "no") return;
     if (!a.ok) {
-      $.set(f61 + "-try");
+      $.set(f62 + "-try");
       return $.say([["", a.id === "pick" ? keys ? "It locks you out, and plays you a short sad tune." : "It isn’t having it. You put the bits of your pick in your pocket." : "You hurt your foot. The box is fine."]]);
     }
-    $.set(f61);
+    $.set(f62);
     if (a.id === "pick") {
       await $.say([["", text]]);
       give2($);
@@ -26139,6 +26152,16 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     ["tn", "tn-hold", "ledger", "They are on a third. I have checked their stores against their log. Their log is honest. That is rarer than their bread."],
     ["tn", "tn-meet2", "caldis", "Nobody voted. It was settled by who could carry what. I’ve sat through a hundred councils that took longer and decided less."],
     ["tn", "tn-meet2", "ledger", "Thirty tons of oats, in the street, and no list. I offered to make one. A woman said that she had it already, in her head, and that I might hold the pencil."],
+    // ---------- Brendan's Rest: Cass and Caldis ----------
+    ["br", "br-land", "cass", "They don’t ask for papers, sir. I had mine out. He asked me if I’d eaten."],
+    ["br", "br-land", "caldis", "I’ve been received by four emperors, Captain. Not one of them ever thought to ask me if I was hungry."],
+    ["br", "br-mother", "cass", "I saluted, sir, and she saluted back, with the headset on upside down. I don’t think she was making fun."],
+    ["br", "br-meet", "cass", "They put their hands up for half a bed, sir. We had a meeting like that at home. It goes very quiet, just before."],
+    ["br", "br-meet", "caldis", "Half a bed each, and it took them a minute. I know two great houses that went to war over a spoon."],
+    ["br", "br-cause", "cass", "I’d had sixteen, sir, in all my time at the Post. I thought that was a lot. …I’m going to need another book."],
+    ["br", "br-cause", "caldis", "I was going to offer somebody my arm. There was a queue of people offering theirs."],
+    ["br", "br-letter", "cass", "“From this end,” sir. That’s a watch. Somebody’s stayed on the wrong side of the door, so that it’d shut."],
+    ["br", "br-stand", "cass", "She took the door *off*, sir. I’ve spent five years keeping one shut. It never once crossed my mind."],
     // ---------- Moru joins last, and so only ever sees these three when it's over. One thing each, the first time she's taken back ----------
     ["pp", ($) => along2($, "moru"), "moru", "There is a door on this ship marked STAFF. I am standing in front of it. I am finding that I do not know which side of it I am for."],
     ["om", ($) => along2($, "moru"), "moru", "It is raining, and nobody is going indoors. I am thinking that this is what a door is for, when you are not needing one."],
@@ -27182,11 +27205,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
   };
   async function dice2($, who2, lines) {
-    const f61 = "dice-" + who2;
+    const f62 = "dice-" + who2;
     if (!$.S.quests?.dice) {
       q9($, "dice", "Threes: roll as often as you dare, closest to thirteen without going over wins the round. First to two rounds. Beat four different players.");
     }
-    await $.say([[who2, $.next(f61, lines)]]);
+    await $.say([[who2, $.next(f62, lines)]]);
     const a = await $.ask("A cup, two mugs and a scatter of bone dice.", [{ id: "play", text: "Deal me in." }, { id: "rules", text: "Remind me how it goes?" }, { id: "bye", text: "Another time." }]);
     if (a.id === "bye") return;
     if (a.id === "rules") await $.say([[who2, "Roll a die. Roll another. Stop when you like. Closest to thirteen, and not a pip over. First to two rounds. And you knock three times for luck, or it’s rude."]]);
@@ -27239,8 +27262,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (me === 2) {
-      if (!$.has(f61)) {
-        $.set(f61);
+      if (!$.has(f62)) {
+        $.set(f62);
         const n = DICE.filter((x) => $.has("dice-" + x)).length;
         await $.say([[who2, "Well, that’s me beaten. There’s a mark on your cup now. People’ll see it."]]);
         if (n >= 4 && $.active("dice")) {
@@ -28008,7 +28031,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.muster(false);
     await $.after.kestrel($);
   }
-  var rescued = ($) => ["deep-west", "deep-north", "deep-east"].filter((f61) => $.has(f61)).length;
+  var rescued = ($) => ["deep-west", "deep-north", "deep-east"].filter((f62) => $.has(f62)).length;
   async function collapse($) {
     $.set("collapse");
     await $.say([["", "Then the floor drops a hand’s breadth, and stops, and everybody in the tunnel stops breathing with it."], ["juno", "That’s level two. Nobody move. Listen."], ["", "Far down, a long way under your boots, there’s a knocking on a pipe."], ["juno", $.has("thin") ? "Somebody’s still counting, then. And the pins are down there too." : "Twelve down there. The pins are down there too. So that’s easy. We were going anyway."]]);
@@ -28245,7 +28268,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     else p("crew", 10, 6, "The crew", rest);
   } };
   Object.assign(EXTRA, {});
-  var seen4 = ($) => ["c-hands", "c-tanks", "c-table"].filter((f61) => $.has(f61)).length;
+  var seen4 = ($) => ["c-hands", "c-tanks", "c-table"].filter((f62) => $.has(f62)).length;
   async function enter($) {
     $.set("candle-in");
     await $.move("candle", 1, 5);
@@ -28393,10 +28416,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     add($, place, p) {
       for (const u of people16[place]?.($) || []) if (/^a\d/.test(u.id)) p(u.id, u.x, u.y, FOLK19[u.id][0], bark(u.id));
       (CACHE[place] || []).forEach(([x, y, label2, text, arm3], i) => {
-        const f61 = `cache-${place}-${i}`;
-        if ($.has("dockdone") && $.has(f61)) p(f61, x, y, label2 + " (empty)", ($2) => $2.ui.note?.("It’s empty"));
-        else if ($.has("dockdone")) p(f61, x, y, label2, async () => {
-          $.set(f61);
+        const f62 = `cache-${place}-${i}`;
+        if ($.has("dockdone") && $.has(f62)) p(f62, x, y, label2 + " (empty)", ($2) => $2.ui.note?.("It’s empty"));
+        else if ($.has("dockdone")) p(f62, x, y, label2, async () => {
+          $.set(f62);
           await $.say([["", text]]);
           $.find();
           if (arm3) $.loot(arm3);
@@ -28811,7 +28834,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     const them = [["enforcer", 4, 7, "Boarding Sergeant"], ["trooper", 5, 8, "Boarder 1"], ["trooper", 8, 2, "Boarder 2"], ["gunner", 3, 8, "Boarding Gunner"], ["trooper", 8, 13, "Boarder 3"], ["trooper", 2, 7, "Boarder 4"], ["mender", 20, 7, "Boarder Medic"], ["gunner", 21, 8, "Boarding Gunner 2"], ["drone", 19, 6, "Breaching Drone 1"], ["drone", 19, 9, "Breaching Drone 2"]].slice(0, 10 - ($.has("cutter-slow") ? 2 : 0));
     if (a.id === "stand") await hold($);
     await $.move("ship", 14, 8);
-    if (a.id === "stand") await reel($, "boarders", them.filter((f61) => f61[1] < 6 && f61[2] > 5));
+    if (a.id === "stand") await reel($, "boarders", them.filter((f62) => f62[1] < 6 && f62[2] > 5));
     const won = a.id !== "stand" || await $.fight(them, { scale: 0.68, goal: { type: "leader", text: "Put the sergeant down, and the rest will go back the way they came." } });
     $.set(won ? "boarders-beaten" : "boarders-left");
     await theft($, won);
@@ -29006,8 +29029,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["", "Carpet. Actual carpet."], ["", "The kettle in the canteen is warm. Thirty desks. Thirty chairs. One person typing, somewhere, a long way off."], ["neve", "Where is everybody?"]]);
     if (onFloor($)) $.goal("Search the Company Floor for anything that shows the hall what Dray was hiding: the mail room, the archive and payroll.");
   }
-  var floorStep = async ($, f61) => {
-    $.set(f61);
+  var floorStep = async ($, f62) => {
+    $.set(f62);
     const n = ["fl-mail", "fl-archive", "fl-pay"].filter((x) => $.has(x)).length;
     $.goal(n < 3 ? `Search the Company Floor. Found ${n} of 3: ${[["fl-mail", "the mail room"], ["fl-archive", "the archive"], ["fl-pay", "payroll"]].filter((x) => !$.has(x[0])).map((x) => x[1]).join(" and ")} still to see.` : "You’ve got what you came up for. Get back to the lift.");
     if (n === 3) await $.say([["neve", "Shh."], ["", "The typing has stopped. In the corridor, on that thick carpet, several people are trying to walk quietly in heavy boots. It nearly works."]]);
@@ -29360,7 +29383,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   // rules/hearing.js
   var FOLK21 = { thorne: ["Counsel Thorne", "thorne"], ...Object.fromEntries(["miner", "cook", "miner-f", "orun-m", "bett", "clerk", "sael-f", "miner", "vash-m"].map((l, i) => ["c" + (i + 1), ["Someone from Inari", l]])) };
   var crowd = (list, turn2) => list.map(([x, y], i) => ({ id: "c" + (i + 1), x, y, turn: turn2 ?? (x + y) % 6 }));
-  var leads = ($) => ["lead-slip", "lead-shift", "lead-bond", "lead-knew"].filter((f61) => $.has(f61)).length;
+  var leads = ($) => ["lead-slip", "lead-shift", "lead-bond", "lead-knew"].filter((f62) => $.has(f62)).length;
   var people18 = {
     under($) {
       return $.has("rowcall") && !$.has("rowdone") ? crowd([[10, 6], [11, 8], [12, 5], [16, 6], [17, 8], [18, 5], [15, 9], [9, 9], [12, 9]]) : [];
@@ -29402,8 +29425,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["orlan", "There’s a lift between the canteen and the clinic. Nobody on this moon has ever been up it."]]);
     $.goal("Before the hearing: find out who told Maddox about the container (Haskin’s office, the Air Works, the Lower Row), and what Dray is hiding on the Company Floor.");
   }
-  var lead3 = async ($, f61) => {
-    $.set(f61);
+  var lead3 = async ($, f62) => {
+    $.set(f62);
     const n = leads($);
     $.goal(n < 3 ? `Find out who told Maddox about the container. Leads found: ${n}. Try Haskin’s office, the Air Works and the Lower Row.` : $.has("accused") ? "You know who told Maddox. Open the hearing in the Assembly hall." : $.has("floor-done") ? "It all points to the night engineer. Talk to Ivo at the Air Works, or go straight to the hearing." : "It all points to the night engineer, Ivo, at the Air Works. And there’s still whatever Dray is hiding, up on the Company Floor.");
     if (n === 3) await $.say([["neve", "The paper’s from the Air Works. The hour’s the night shift. And somebody’s kid got a present that same day."], ["", "She says it lightly. She has gone quite white."]]);
@@ -29632,7 +29655,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if ($.has("g-stairs") || $.has("g-sign")) await $.say([["", $.has("g-sign") ? "They stop at the top. One of them says, “Aunt Sefa?” Three pairs of boots go back the way they came." : "The first one down finds the first step. After that he finds all of them."]]);
     const less = Math.min(5, g);
     const one = [["trooper", 4, 6, "Company Guard 1"], ["trooper", 5, 8, "Company Guard 2"], ["raider", 3, 8, "Hired Gun 1"], ["gunner", 2, 6, "Company Gunner"], ["raider", 6, 6, "Hired Gun 2"], ["trooper", 3, 5, "Company Guard 3"], ["drone", 4, 9, "Company Drone 1"], ["drone", 5, 5, "Company Drone 2"], ["burner", 2, 8, "Company Burner"], ["raider", 7, 5, "Hired Gun 3"]].slice(0, 10 - Math.ceil(less / 2));
-    await reel($, "raid", one.filter((f61) => f61[0] !== "drone"));
+    await reel($, "raid", one.filter((f62) => f62[0] !== "drone"));
     await $.say([["", $.has("g-doors") ? "Then the far doors boom. And boom. And hold. You hear swearing on the other side, and it is music." : "Then the far doors fold in like cardboard."], ["", "They come down the stairs in a block this time. Deputy Crane’s behind them, in an overseer’s armor that wasn’t made for him."], ["crane", "Sefa. Old Bram. Mrs. Pim, behind the door. The midwife. Good evening."], ["crane", "I said I’d remember who came out to cheer."], ["you", "So will they."], ["", "He reads out fourteen names. He knows which corridor each of them lives in."], ...$.has("rusk-held") || $.has("rusk-told") || $.has("truce-juno") ? [["rusk", "Deputy. Stand them down."], ["", "She’s come down behind them, on her own, with her arm strapped up. She hasn’t got a weapon."], ["rusk", "Then you’ll have to do me as well."], ["juno", "…Palm flat, Maddox."], ["rusk", "Palm flat."]] : []]);
     const help = $.has("rusk-held") || $.has("rusk-told") || $.has("truce-juno") ? 1 : 0;
     const two2 = [["enforcer", 5, 7, "Deputy Crane"], ["trooper", 4, 6, "Company Veteran 1"], ["trooper", 4, 8, "Company Veteran 2"], ["gunner", 2, 7, "Company Gunner 1"], ["gunner", 3, 5, "Company Gunner 2"], ["trooper", 6, 5, "Company Guard 5"], ["trooper", 6, 9, "Company Guard 6"], ["raider", 7, 8, "Hired Gun 4"], ["drone", 3, 9, "Company Drone 3"], ["trooper", 23, 6, "Company Guard 7"], ["gunner", 22, 7, "Company Gunner 3"]].slice(0, ($.has("g-doors") ? 9 : 10) - Math.floor(less / 2) - help);
@@ -33541,6 +33564,149 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/worlds.js
   init_threads();
+
+  // rules/offwatch.js
+  init_kit();
+  init_extra1();
+  init_extra2();
+  init_rest();
+  init_tern();
+  var f58 = ($, ...x) => $.has(...x);
+  L.side("evening", "Good Night, Anybody", ($) => f58($, "pp-drive") && !f58($, "pp-told") && aboard($, "cass"), [{
+    f: "ce-1",
+    at: ["crew", 15, 6, "A gray box on the wall, and Cass"],
+    who: [["cass", 16, 6, -1.57], ["sione", 14, 6, 1.57]],
+    text: ($) => f58($, "ce-all") ? "Cass read the crew’s evening log to the whole ship. Some of the guests had never heard the names before." : f58($, "ce-low") ? "Cass read the crew decks their evening log. They said good night to it." : "Cass read the crew decks’ evening log to a wall. Sione listened.",
+    run: async ($) => {
+      await tell($, `There's a gray box on the wall of the crew corridor, with a slot to talk into. Cass has been looking at it for some time.
+   cass!: It goes to every bunk below the line, sir. They only use it for telling people off.
+   sione: Deck Three, shirts. Deck Four, noise. That's all it's ever said.
+   cass!: It's nearly six.
+   sione: What's six?
+   cass!: It's when I do the log. I did it here in the cabin, last night. It felt as though I was reading it to the oranges.
+   He has it written out, on the back of a menu. He's been at it ever since you came aboard.`);
+      await choose($, "Sione's got one finger on the switch. He hasn't pressed it.", {
+        low: ['"Read it to them. Only down here."', `cass!: Evening log, crew decks. Wind, none. Moths in the laundry, still.
+    cass!: The governor slipped four times today, and it was caught four times. That was Engineer Reed. I thought somebody ought to say so.
+    cass!: Seen in the corridor, two stokers, carrying a third one home. All's well below. Good night, anybody.
+    There isn't a sound. Then, a long way along, somebody says, "Good night." And then it's both sides, one door after another, all the way down.`, { set: "ce-low", like: ["cass", 3], lean: "m1" }],
+        all: ['"Turn it all the way round. Upstairs as well."', `Sione looks at you. Then he turns the switch the other way, as far as it goes.
+    cass!: Evening log, the liner *Perpetua*. Six hundred people have been at work underneath you today. I've got some of their names.
+    It takes him a quarter of an hour. Up in the casino, a man puts down his cards, and asks who Hetty is.
+    It's Hetty who tells him. She's been bringing him his breakfast for a year.`, { set: "ce-all", like: ["cass", 2], lean: "p1" }],
+        wall: [`"Not yet. They'd have it off the wall by the morning."`, `cass!: Yes, sir. I expect they would.
+    He reads it anyway, very low, with his forehead nearly against the paint. Sione goes and stands at the corner with his back to you, so that nobody can come round it.
+    sione: …Go on. What did she do about the moths?`, { set: "ce-wall", like: ["cass", 1] }]
+      });
+    }
+  }]);
+  O2.side("phone", "Hello, Rain Office", ($) => f58($, "py-done") && !f58($, "om-choice") && aboard($, "cass"), [{
+    f: "ph-1",
+    at: ["rain", 18, 5, "A telephone, ringing"],
+    who: [["cass", 19, 5, -1.57], ["hale", 17, 5, 1.57]],
+    text: ($) => f58($, "ph-hale") ? "The Rain Office had a telephone that nobody ever answered. Mr. Hale answers it now." : f58($, "ph-truth") ? "The Rain Office had a telephone that nobody ever answered. Cass answered it. She said to take a coat." : "The Rain Office had a telephone that nobody ever answered. Cass answered it, and said what you told him to.",
+    run: async ($) => {
+      await tell($, `There's a telephone on the wall, under a card that says COMPLAINTS. It's ringing. It's been ringing for so long that it's shaken its own dust off.
+   cass!: Isn't anybody going to get that, sir?
+   hale: It does it all day. We don't… We write down that it rang.
+   cass!: But there's somebody on the other end.
+   hale: Well, yes. That's what it's for.
+   Cass has already got it. He's standing up straight to do it.
+   cass!: Rain Office. Idowu speaking.
+   It's a small voice, and a cross one. It wants to know who that is. It says that nobody's ever been in before.
+   cass!: No, ma'am. I'm sorry about that. I'm in now.`);
+      await choose($, `He puts his hand over it. "She's been ringing since she was four, sir. She'd like to know when it's going to rain."`, {
+        truth: [`"Tell her we don't know. Tell her we're going down to look."`, `cass!: The Captain doesn't know, ma'am. The Captain's going down to see about it. …Yes, in person. Yes. I'll pass that on.
+    He hangs it up with both hands.
+    cass!: She says to take a coat, sir. In case it works.`, { set: "ph-truth", like: ["cass", 3], lean: "h1" }],
+        hale: ["Hold it out to Mr. Hale.", `hale: I can't. What do I, what would I say?
+    cass!: You say "Rain Office," sir, and then you listen. It's mostly that.
+    He takes it as if it's hot.
+    hale: …Rain Office. No. No, it's a person. Yes, I know. I *know*. I'm so sorry.
+    He's on it for half an hour. As soon as he's put it down, it rings, and he's got it before anybody else has moved.`, { set: "ph-hale", like: ["cass", 2], lean: "p1" }],
+        soon: ['"Tell her soon."', `cass!: The Captain says soon, ma'am.
+    He listens. He goes a bit pink.
+    cass!: She says that's what it says on the poster.`, { set: "ph-soon", like: ["cass", -1] }]
+      });
+      await tell($, `cass!: We had one of these at the Post, sir. It never rang. I used to pick it up, now and then, to be sure that it was working.`);
+    }
+  }]);
+  B.side("offwatch", "Off Watch", ($) => f58($, "br-full") && !f58($, "br-cause") && aboard($, "cass"), [{
+    f: "cf-1",
+    at: ["wards", 8, 7, "A very well made bed, and Cass"],
+    who: [["cass", 9, 7, -1.57], ["fintan", 8, 8, 3.14], ["oonagh", 7, 7, 1.57]],
+    text: ($) => f58($, "cf-stand") ? "Cass hadn’t slept since the Post. You stood his watch for him, and read the log." : f58($, "cf-sit") ? "Cass hadn’t slept since the Post. You took your boots off, and so did he. Sister Oonagh minded the door." : "Cass hadn’t slept since the Post. You made it an order.",
+    run: async ($) => {
+      await tell($, `Cass is sitting on the end of a bed. He has his coat on, and his boots on, and his hands on his knees.
+   oonagh: He's mended the roof. He's washed two hundred bowls. I asked him was he hungry, and he told me who else was.
+   cass!: I'm quite all right, ma'am.
+   oonagh: He fell asleep in the soup.
+   cass!: Only the once.
+   fintan: I g-gave him a bed. He's made it.
+   It's a beautiful piece of work. He's done the ones on either side as well, and there are people in those.
+   cass!: I've never slept anywhere with somebody else on watch, sir. I don't know how it's done. I keep on listening, to hear if they're listening.`);
+      await choose($, "He's a bad color. It isn't the Gray. Fintan's looked.", {
+        stand: [`"Then I'll stand it. Show me what you look at."`, `He shows you. There's the window, and the door, and the lamp, and a man in the end bed who calls out at about two.
+    cass!: And the log's at six, sir.
+    you: I know when the log is.
+    He lies down on top of the covers, with his boots on. He starts telling you one more thing about the lamp, and he doesn't get to the end of it.
+    At six, you do the log. *Brendan's Rest. Wind, west. One patrolman, off watch.* You read it quietly. The whole row says good night to you.`, { set: "cf-stand", like: ["cass", 4], lean: "p1" }],
+        sit: ["Sit down on the next bed, and take your own boots off.", `It's some time before he says anything.
+    cass!: Are you off watch as well, sir?
+    you: It looks like it.
+    cass!: Then who's…
+    oonagh: I am.
+    She's brought a chair, and a sack of potatoes. She puts the chair in the doorway, and there isn't a great deal of doorway left.
+    oonagh: Thirty years, I've been doing nights. There's nobody got past me yet. Lie *down*.`, { set: "cf-sit", like: ["cass", 3], lean: "m1" }],
+        order: [`"Patrolman. Six hours. That's an order."`, `cass!: Yes, sir.
+    He's asleep before you've got as far as the door.
+    fintan: It's the only k-kind of rest he's ever been given. I'd go on giving it to him, for a bit. And then I'd s-stop.`, { set: "cf-order", like: ["cass", 1], lean: "d1" }]
+      });
+    }
+  }]);
+  T4.side("goat", "Not the Goat", ($) => f58($, "tn-meet1") && !f58($, "tn-out") && aboard($, "caldis"), [{
+    f: "cg-1",
+    at: ["thing", 13, 6, "Caldis, and two women, and a goat"],
+    who: [["caldis", 14, 6, -1.57], ["gudrun", 12, 6, 1.57], ["lotte", 12, 7, 1.57], ["una", 13, 5, 0]],
+    text: ($) => f58($, "cg-hatch") ? "Caldis was asked to say whose goat it was. He had the wall taken out." : f58($, "cg-self") ? "Caldis was asked to say whose goat it was. He found for the goat." : "Caldis was asked to say whose goat it was. He said that he didn’t know. It had been on the list for four years.",
+    run: async ($) => {
+      await tell($, `There's a goat tied to the leg of the Speaker's table. It's eaten one corner of the minutes.
+   una: No. I said, not the goat.
+   gudrun: He's a prince. He must be able to do goats.
+   lotte: He'd be fair. He doesn't know either of us.
+   caldis!: Madam, I was brought up to do precisely this. My grandfather heard petitions every morning. I sat next to him, on a smaller chair.
+   gudrun: What did he do about goats?
+   caldis!: He fined both parties, and he kept the goat.
+   Nobody laughs. He looks at them not laughing. Then he sits down on the floor, so that he's about as high as the goat is.
+   caldis!: Tell me about her.
+   gudrun: I had her from a kid. I fed her out of a glove.
+   lotte: She walked in at my door, the second winter. She's had the end of my bed ever since. I never shut it on her.
+   caldis!: I gave a judgment once. I was twenty. It was about a well, and I was extremely clever. There were two villages, before that.`);
+      await choose($, "He's looking at you. He's taking some trouble not to seem to be.", {
+        dunno: [`"You're allowed not to know."`, `caldis!: I don't know.
+    He tries it again, to see if it'll hold his weight.
+    caldis!: I haven't the faintest idea whose goat that is. I was always told that somebody had to say.
+    gudrun: …Well, I don't know either. Not if I'm honest.
+    lotte: You *don't*?
+    gudrun: She's very fond of your bed.
+    una: Four years, that's been on the list.`, { set: "cg-dunno", like: ["caldis", 4], lean: "h1" }],
+        self: ['"Ask the goat."', `He unties her. She looks at Gudrun, and she looks at Lotte. Then she walks right between them, and eats the rest of the minutes.
+    caldis!: I find that she belongs to herself. You may each have the honor of feeding her. I'd suggest that neither of you ever admits to it.
+    lotte: She'll get fat.
+    gudrun: She'll get *fat*.
+    They're both delighted.`, { set: "cg-self", like: ["caldis", 2], lean: "m1" }],
+        hatch: [`"You live next door. What's the wall made of?"`, `gudrun: It's only a bulkhead. There's a hatch in it.
+    lotte: It's been stuck since your mother.
+    Caldis looks at the goat, and then at the pair of them. He's started to smile.
+    caldis!: Then I rule on the hatch. The goat's only a witness.
+    It takes four people and a crowbar. By suppertime it's one long room with two stoves, and there's a goat lying exactly in the middle of it.`, { set: "cg-hatch", like: ["caldis", 3], lean: "p1" }]
+      });
+      await tell($, `una: You can come again.
+   caldis!: I don't think that anybody's ever said that to me, after a verdict.`);
+    }
+  }]);
+
+  // rules/worlds.js
   init_setbacks();
   init_stakes();
   init_deepen();
@@ -33559,7 +33725,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring2();
   init_chicago();
   init_remarks();
-  var f58 = ($, ...x) => $.has(...x);
+  var f59 = ($, ...x) => $.has(...x);
   var rich = ($, n) => ($.S.money || 0) >= n;
   L.cast({ dunmore: ["Sir Piers Dunmore, in Suite Nine", "walk7"] });
   L.side("quiet", "Two Rooms, for the Quiet", ["pp-truth"], [{
@@ -33567,7 +33733,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["suites", 18, 6, "Three doors, and two of them are sealed"],
     who: [["dunmore", 18, 5, 1.57]],
     goal: "There are people sleeping in the corridors below. Sir Piers Dunmore has a suite, and the empty cabin on either side of it.",
-    text: ($) => f58($, "qu-paid") ? "You paid Sir Piers Dunmore for his two empty rooms. He counted it." : f58($, "qu-odile") ? "Odile opened Sir Piers Dunmore’s two empty rooms with her own keys. She was put off at the next port." : f58($, "qu-pick") ? "Neve opened Sir Piers Dunmore’s two empty rooms. He had the locks changed, and sent you the bill." : "Sir Piers Dunmore kept his two empty rooms. He said that he’d paid for the quiet.",
+    text: ($) => f59($, "qu-paid") ? "You paid Sir Piers Dunmore for his two empty rooms. He counted it." : f59($, "qu-odile") ? "Odile opened Sir Piers Dunmore’s two empty rooms with her own keys. She was put off at the next port." : f59($, "qu-pick") ? "Neve opened Sir Piers Dunmore’s two empty rooms. He had the locks changed, and sent you the bill." : "Sir Piers Dunmore kept his two empty rooms. He said that he’d paid for the quiet.",
     run: async ($) => {
       await tell($, `There's wax on the keyholes of Eight and Ten. There's a card on each: TAKEN. DO NOT AIR.
    dunmore: I bought them at Kestrel. Both. I don't care for noise through a wall. One hears people *turning over*.
@@ -33584,8 +33750,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       He has the locks changed by supper, with the family inside, and the steward sends you the bill for two locks and a carpet. It's sixty marks.`, { if: aboard($, "neve"), set: "qu-pick", lean: "d1", like: ["neve", 2] }],
         go: ['"Good night, Sir Piers."', `dunmore: Good night. Mind the child.`, { set: "qu-left", lean: "w1" }]
       });
-      if (f58($, "qu-paid")) $.pay(-500);
-      if (f58($, "qu-pick")) $.pay(-60);
+      if (f59($, "qu-paid")) $.pay(-500);
+      if (f59($, "qu-pick")) $.pay(-60);
     }
   }]);
   O2.cast({ maud: ["Maud Tansley, sweeping her step", "walk5"] });
@@ -33594,7 +33760,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["terrace", 12, 7, "The only step on the terrace that's been swept"],
     who: [["maud", 12, 6, 1.57]],
     goal: "Somebody on Terrace Nine told Clearance where the smoke was coming from.",
-    text: ($) => f58($, "to-barrels") ? "Maud Tansley told Clearance about the village, for two barrels of water. You took the barrels down the hill. She’s written it down." : f58($, "to-said") ? "Maud Tansley told Clearance about the village, for two barrels of water. You told the terrace. Half of them already knew." : "Maud Tansley told Clearance about the village, for two barrels of water. She says that she’d do it tomorrow.",
+    text: ($) => f59($, "to-barrels") ? "Maud Tansley told Clearance about the village, for two barrels of water. You took the barrels down the hill. She’s written it down." : f59($, "to-said") ? "Maud Tansley told Clearance about the village, for two barrels of water. You told the terrace. Half of them already knew." : "Maud Tansley told Clearance about the village, for two barrels of water. She says that she’d do it tomorrow.",
     run: async ($) => {
       await tell($, `Everybody else is out looking at the sky. She's sweeping.
    maud: It was me. You needn't go round asking. I saw the smoke, and I went up to the office, and I said.
@@ -33618,7 +33784,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["strand", 12, 13, "A table, a pot, and a line of children"],
     who: [["brannock", 12, 14, 0]],
     goal: "There's a man from Landfall on the Strand with a pot of stew and a stack of papers. The line is all children.",
-    text: ($) => f58($, "la-fed") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You fed them for a day. He was still there in the morning." : f58($, "la-moved") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You moved him along the Strand, out of sight of the ship." : "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. The papers you tore up were copies.",
+    text: ($) => f59($, "la-fed") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You fed them for a day. He was still there in the morning." : f59($, "la-moved") ? "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. You moved him along the Strand, out of sight of the ship." : "Mr. Brannock signs Tern’s children to Landfall for five years, for a dinner. The papers you tore up were copies.",
     run: async ($) => {
       await tell($, `The smallest one's holding her bowl in both hands. She can't be more than ten.
    brannock: Name. Age. Make your mark, there. Go and get your dinner.
@@ -33636,7 +33802,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       cass: I can see him from the tower, sir.`, lose: `brannock: Or what, Captain? You'll shoot a man for ladling? In front of them?
       He gives the next one her bowl.`, won: "la-moved", set: "la-tried" }]
       });
-      if (f58($, "la-fed")) $.pay(-150);
+      if (f59($, "la-fed")) $.pay(-150);
     }
   }]);
   B.cast({ lorcan: ["Lorcan, with a book of tickets", "hand1"] });
@@ -33645,7 +33811,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["stair", 18, 6, "A man selling tickets for a bed"],
     who: [["lorcan", 19, 6, 3.14]],
     goal: "Somebody on the Stair is selling tickets for a bed at Brendan's Rest. The beds are free.",
-    text: ($) => f58($, "lor-told") ? "Lorcan sells tickets on the Stair for beds that are free. You went down and told everybody. About half had already paid." : f58($, "lor-bought") ? "Lorcan sells tickets on the Stair for beds that are free. You bought the book. He had another." : "Lorcan sells tickets on the Stair for beds that are free. The monks know. They feed him.",
+    text: ($) => f59($, "lor-told") ? "Lorcan sells tickets on the Stair for beds that are free. You went down and told everybody. About half had already paid." : f59($, "lor-bought") ? "Lorcan sells tickets on the Stair for beds that are free. You bought the book. He had another." : "Lorcan sells tickets on the Stair for beds that are free. The monks know. They feed him.",
     run: async ($) => {
       await tell($, `He's got a good step, in the sun, and a book of pink tickets.
    lorcan: Bed tonight, two marks. Bed by the stove, five. You're in luck: I've one left by the stove.
@@ -33662,7 +33828,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         tell: ["Go down the Stair, and tell every one of them that it's free.", `It takes you an hour. They thank you. About half of them have paid already.
       One man says that he'd rather keep his ticket, all the same. Just in case.`, { set: "lor-told", lean: "h1", like: ["moru", 2] }]
       });
-      if (f58($, "lor-bought")) $.pay(-60);
+      if (f59($, "lor-bought")) $.pay(-60);
     }
   }]);
   S3.cast({ farrant: ["Mrs. Farrant, wholesale", "walk6"] });
@@ -33671,7 +33837,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["long", 15, 10, "A bakery, with a card in the window"],
     who: [["farrant", 15, 11, 0]],
     goal: "Somebody has bought every sandwich on Secunda. There's a queue outside a bakery on the Long Parade, and it goes round the corner.",
-    text: ($) => f58($, "fa-paid") ? "Mrs. Farrant owns every sandwich on Secunda. You bought a day of them for the queue. She gave you a receipt." : f58($, "fa-robbed") ? "Mrs. Farrant owns every sandwich on Secunda. Her storeroom was emptied onto the Parade. She was insured, and it’s gone on the price." : "Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal.",
+    text: ($) => f59($, "fa-paid") ? "Mrs. Farrant owns every sandwich on Secunda. You bought a day of them for the queue. She gave you a receipt." : f59($, "fa-robbed") ? "Mrs. Farrant owns every sandwich on Secunda. Her storeroom was emptied onto the Parade. She was insured, and it’s gone on the price." : "Mrs. Farrant owns every sandwich on Secunda. It’s quite legal. She had it made legal.",
     run: async ($) => {
       await tell($, `There's nothing in the window but a card. ALL STOCK SOLD. ENQUIRE WITHIN.
    farrant: Mrs. Farrant. Do come in. You'll want the price. It's eight marks.
@@ -33687,7 +33853,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         rob: ['"Neve. The back door."', "", { if: aboard($, "neve"), skill: "stealth", dc: 19, win: `By the morning there's a loaf on every step of the Parade, and no lock on her storeroom.
       farrant: I'm insured, dear. I put in for it before breakfast. It's gone on the price.`, lose: `She's had the lock changed. She's put up your picture, next to the card. It's quite a good likeness.`, won: "fa-robbed", set: "fa-tried", like: ["neve", 1] }]
       });
-      if (f58($, "fa-paid")) $.pay(-600);
+      if (f59($, "fa-paid")) $.pay(-600);
     }
   }]);
   C.cast({ prewitt: ["Mr. Prewitt, with a cash box", "walk4"] });
@@ -33696,7 +33862,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     at: ["union", 30, 7, "A card table, by the ticket windows"],
     who: [["prewitt", 31, 7, 3.14]],
     goal: "There's a man in Union Station selling places on Miss Whitcombe's list.",
-    text: ($) => f58($, "se9-table") ? "Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one." : f58($, "se9-paid") ? "Mr. Prewitt sells places on the Continuance’s list. You paid for a stranger’s. Nobody could tell you if the card went anywhere." : "Mr. Prewitt sells places on the Continuance’s list. Miss Whitcombe has never asked him how the seats get filled.",
+    text: ($) => f59($, "se9-table") ? "Mr. Prewitt sells places on the Continuance’s list. You turned his table over. He says that he’s the cheap one." : f59($, "se9-paid") ? "Mr. Prewitt sells places on the Continuance’s list. You paid for a stranger’s. Nobody could tell you if the card went anywhere." : "Mr. Prewitt sells places on the Continuance’s list. Miss Whitcombe has never asked him how the seats get filled.",
     run: async ($) => {
       await tell($, `He's got a card table, and a cash box, and a line of people who aren't looking at one another.
    prewitt: It's a seat. Under the lake. Miss Whitcombe's list. I can't put you *on* it, pal. I can put you near the top.
@@ -33712,7 +33878,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         pay: ["Pay for the man at the front. (200 marks)", `Prewitt takes it. He writes the man's name on a card, and puts the card in the box.
       You can't tell, from here, if it's a list.`, { if: rich($, 200), set: "se9-paid", lean: "p1", like: ["tomas", 1] }]
       });
-      if (f58($, "se9-paid")) $.pay(-200);
+      if (f59($, "se9-paid")) $.pay(-200);
     }
   }]);
   REM.push(
@@ -33734,13 +33900,13 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_ring();
   init_chicago();
   init_aboard();
-  var f59 = ($, ...x) => $.has(...x);
+  var f60 = ($, ...x) => $.has(...x);
   var lv = ($, a) => a + Math.round($.S.level * 0.55);
   for (const w2 of [L, O2, T4, B, S3, C]) w2.cast({ fairw: ["Colonel Augusta Fairweather, retired", "edda"], olwen: ["Big Olwen", "raider-f"], quell: ["Professor Quell, who’s in", "n-quell"], hogg: ["Captain Merrily Hogg", "landfall-f"], pym: ["Under-Secretary Pym", "inspector"], ninth2: ["The Ninth Postman", "n-ninth2"], bag: ["A mailbag, on a nail", null] });
   var after9 = ($, n) => tell($, n === 1 && `You cross it off. There are five left.`, n > 1 && n < 6 && `You cross ${["", "", "that", "that", "that", "that"][n]} one off. ${["", "", "Four", "Three", "Two", "One"][n]} left.`);
-  var count4 = ($) => ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f59($, k)).length + 1;
+  var count4 = ($) => ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f60($, k)).length + 1;
   var bag2 = async ($) => {
-    if (f59($, "wl-bag")) return;
+    if (f60($, "wl-bag")) return;
     $.set("wl-bag");
     await tell($, `There's a mailbag on a nail, at about head height. It has your ship's name on it, and a bullet hole.
    There are six letters in it, and a card. It's been typed by somebody with a missing e.
@@ -33855,7 +34021,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      She holds it for some time. Then she puts it back in her coat, on the left.
      hogg: Then I'm to go on owing it. Well. I've had the practice.`, { like: ["ledger", 2], lean: "h1", set: "wl-shut" }]
     });
-    if (f59($, "wl-paid")) $.pay(-4);
+    if (f60($, "wl-paid")) $.pay(-4);
     $.pay(150 + $.S.level * 9);
     $.loot("w.tricorne");
     await after9($, count4($) - 1);
@@ -33886,7 +34052,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     $.loot("inkwell");
     await after9($, count4($) - 1);
   } }]);
-  C.side("letters6", "Dead Letters: The Ninth Postman", ($) => f59($, "ci-winnie") && ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f59($, k)).length > 1, [{ f: "wl-6", at: ["river", 22, 6, "A hut under the bridge, with a mail slot"], who: [["ninth2", 24, 5, -1.2]], text: "The last one was for a postman. He'd been carrying it himself for eighteen years.", run: async ($) => {
+  C.side("letters6", "Dead Letters: The Ninth Postman", ($) => f60($, "ci-winnie") && ["wl-1", "wl-2", "wl-3", "wl-4", "wl-5"].filter((k) => f60($, k)).length > 1, [{ f: "wl-6", at: ["river", 22, 6, "A hut under the bridge, with a mail slot"], who: [["ninth2", 24, 5, -1.2]], text: "The last one was for a postman. He'd been carrying it himself for eighteen years.", run: async ($) => {
     await bag2($);
     await tell($, `The last one hasn't got a name on it. It's only got a drawing of a bridge.
    There's a hut under the bridge, with a mail slot, and a gun in the slot.
@@ -33923,7 +34089,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var SPOT = [[9, 6], [12, 5], [13, 9], [8, 9], [15, 6], [14, 9], [9, 4], [12, 11]];
   var RUNGS = [3, 6, 10];
   var spot2 = ($, p) => {
-    if (fitted($.S, "gym") && f59($, "act2")) p("ring", 3, 9, "The practice ring", ring);
+    if (fitted($.S, "gym") && f60($, "act2")) p("ring", 3, 9, "The practice ring", ring);
   };
   var met = ($, ok2) => Object.keys($.S.foes || {}).filter((k) => ok2(k) && k !== "walker");
   var side = ($, ok2, n) => {
@@ -33959,7 +34125,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (a.id !== "go") return tell($, who2 && $.next("ring" + won, won ? [`juno: Not bad. You dropped your left.`, `juno: That'll do. Again tomorrow.`, `juno: Now you're getting it. Drink some water.`] : [`juno: You're all right. Up you get. What did we learn?`, `juno: That's what it's for. Better in here.`, `juno: I've seen worse. I've *been* worse.`]));
     await tell($, `That's ${n} in a row.`, who2 && (n > best5 && best5 ? `juno: That's a new best. I'll write it on the wall.` : n ? `juno: Sit down before you fall down.` : `juno: …We'll say that one was a warm-up.`));
     const G = [["dot2", "A sight that Tomas has been fiddling with"], ["w.sunday", "An emitter, in tissue paper"], ["handshake", "A pair of gloves"]];
-    for (let i = 0; i < 3; i++) if (n >= RUNGS[i] && !f59($, "ring-" + RUNGS[i])) {
+    for (let i = 0; i < 3; i++) if (n >= RUNGS[i] && !f60($, "ring-" + RUNGS[i])) {
       $.set("ring-" + RUNGS[i]);
       await tell($, [`There's something on the bench, with your name on it. "THREE. Anybody can do three. Well done. T."`, `There's something on the bench, with your name on it. "SIX. I had to sit down just watching. T."`, `There's something on the bench. It isn't Tomas's writing.
     juno: They were mine. They're a bit big for you. …Ten in a row.`][i]);
@@ -33978,7 +34144,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_leave();
   init_talks();
   init_talks();
-  var f60 = ($, k) => $.has(k);
+  var f61 = ($, k) => $.has(k);
   wire2(S3);
   var Rest = { ...rest3_exports, sample: ($, base4) => sample3($, base4, sample4) };
   var Ring2 = { ...ring_exports, sample: ($, base4) => sample($, base4, Rest.sample) };
@@ -33986,17 +34152,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   var EXTRAS = [L, O2];
   for (const [k, w2] of [["ac", L], ["ac", O2], ["ac", T4], ["ac", B], ["ac-done", S3], ["chi-done", C]]) closes(k, w2.titles);
   var ACT3 = [{ w: S3, on: "ac", off: "ac-done" }, { w: C, on: "ch", off: "chi-done" }];
-  var now = ($) => ACT3.find((o) => f60($, o.on) && !f60($, o.off));
+  var now = ($) => ACT3.find((o) => f61($, o.on) && !f61($, o.off));
   var SHORE = { pp: { main: main8, route: route3 }, om: { main: main7, route: route2 }, tn: { main: ($) => T4.aim($), route: ($, to) => T4.route($, to) }, br: { main: ($) => B.aim($), route: ($, to) => B.route($, to) } };
   ACT2.main = ($) => {
     if (now($)) return now($).w.aim($);
-    if (f60($, "chi-done")) return [];
+    if (f61($, "chi-done")) return [];
     const k = port($.S), s = SHORE[k];
-    if (s && !over($.S, k) && (k !== "pp" || f60($, "pp"))) {
+    if (s && !over($.S, k) && (k !== "pp" || f61($, "pp"))) {
       const l = s.main($);
       if (l?.length) return l;
     }
-    return f60($, "ac") ? [] : supper($) ? [["ship", "supper"], ["ship", "chart"]] : due3($) ? [["ship", "guess"], ["ship", "chart"]] : [["ship", "chart"]];
+    return f61($, "ac") ? [] : supper($) ? [["ship", "supper"], ["ship", "chart"]] : due3($) ? [["ship", "guess"], ["ship", "chart"]] : [["ship", "chart"]];
   };
   ACT2.route = ($, to) => {
     const n = now($);
@@ -34005,7 +34171,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   };
   for (const o of ACT3) {
     const open5 = o.w.open;
-    o.w.open = ($) => open5($) && !f60($, o.off);
+    o.w.open = ($) => open5($) && !f61($, o.off);
   }
   {
     const s = T4.spots;
@@ -34108,8 +34274,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     },
     bay: () => [],
     town($) {
-      const f61 = $.S.flags, o = [{ id: "reyes", x: 25, y: 7, turn: -1.6 }, { id: "dov", x: 8, y: 13, turn: 0.5 }, { id: "amal", x: 10, y: 13, turn: -0.5 }, { id: "bram", x: 5, y: 14, turn: 1.6 }, { id: "voss", x: 20, y: 2, turn: 0 }, { id: "haskin", x: 4, y: 2, turn: 0 }, { id: "orlan", x: 12, y: 3, turn: 0 }, { id: "pia", x: 15, y: 9, turn: 0 }, { id: "imani", x: 20, y: 14, turn: 3.1 }];
-      return o.filter((p) => !(p.id === "imani" && $.any("imani-aboard")) && !(p.id === "haskin" && f61.has("raid")));
+      const f62 = $.S.flags, o = [{ id: "reyes", x: 25, y: 7, turn: -1.6 }, { id: "dov", x: 8, y: 13, turn: 0.5 }, { id: "amal", x: 10, y: 13, turn: -0.5 }, { id: "bram", x: 5, y: 14, turn: 1.6 }, { id: "voss", x: 20, y: 2, turn: 0 }, { id: "haskin", x: 4, y: 2, turn: 0 }, { id: "orlan", x: 12, y: 3, turn: 0 }, { id: "pia", x: 15, y: 9, turn: 0 }, { id: "imani", x: 20, y: 14, turn: 3.1 }];
+      return o.filter((p) => !(p.id === "imani" && $.any("imani-aboard")) && !(p.id === "haskin" && f62.has("raid")));
     },
     mine: () => [],
     space: () => []
@@ -34471,7 +34637,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     let end = await $.scene(DOCK);
     if (end === "fight") {
       let foes3 = [["enforcer", ...STAGE.foes[0], "Overseer Maddox"], ["trooper", ...STAGE.foes[1], "Dray Trooper"], ["raider", ...STAGE.foes[2], "Hired Gun 1"], ["raider", ...STAGE.foes[3], "Hired Gun 2"], ["drone", ...STAGE.foes[4], "Dray Drone"]];
-      foes3 = foes3.filter((f61) => f61[0] !== "drone" && (f61[0] !== "raider" || !$.has("walked") && f61[3] === "Hired Gun 1"));
+      foes3 = foes3.filter((f62) => f62[0] !== "drone" && (f62[0] !== "raider" || !$.has("walked") && f62[3] === "Hired Gun 1"));
       end = await $.fight(foes3, { goal: { type: "clock", rounds: 8, text: "The air in the container is running out." } }) ? "won" : "lost";
     }
     $.set("dock-end-" + end, "dockdone");
@@ -34524,7 +34690,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (n < 3) return goals($);
     await freed($);
   }
-  var proof = ($) => ["dock-log", "charts", "ledger", "witness", "pumplog"].filter((f61) => $.has(f61)).length;
+  var proof = ($) => ["dock-log", "charts", "ledger", "witness", "pumplog"].filter((f62) => $.has(f62)).length;
   async function reyes($) {
     if ($.has("metreyes") && $.any("witness", "reyes-no")) return $.say([["reyes", $.has("witness") ? "I pressed the uniform. It still fits. Mostly." : "Nothing to report, Captain. There never is."]]);
     if (!$.has("metreyes")) {
@@ -34808,8 +34974,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.fx?.("lights", false);
     await $.say([["", "Someone is standing between you and the ship."], ["sable", "Captain. You’ve had a long day, so I’ll be short. You’re carrying a letter."]]);
     let help = 0;
-    const ally = async (f61, lines, who2) => {
-      if (!f61 || help > 2) return;
+    const ally = async (f62, lines, who2) => {
+      if (!f62 || help > 2) return;
       help++;
       await $.ui.fx?.("ally", who2);
       return $.say(lines);
@@ -34889,17 +35055,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.ui.end?.(summary11($));
   }
   function summary11($) {
-    const f61 = (x) => $.has(x), o = [`They’ve started calling you “${title($.S)}.”`], q13 = $.S.quests || {};
-    o.push(f61("late") ? "Twenty-seven of thirty-one walked out of the container." : f61("dock-end-give") ? "Thirty walked free. Wen did not." : "All thirty-one walked out of the container.");
-    o.push(f61("deal") ? "You signed the shift back to Dray to lift the lockdown." : f61("vote") ? "The Assembly stood up, and lifted the lockdown under the oldest law there is." : "You lifted the lockdown with a stolen release.");
-    o.push(f61("thin") ? "You took the clamps first. Twelve lamps went down Shaft Nine. Eleven came up." : "You freed the clamps, and nobody in Shaft Nine ran short of air.");
-    o.push(f61("row-held") ? "The Lower Row held its doors, and knows now that it can." : f61("row-left") ? "You left while the Lower Row was being raided." : "The Lower Row fell, and stood up again without you.");
-    if (f61("imani-done")) o.push(f61("imani-free") ? f61("imani-aboard") ? "Imani owes nothing to anyone, and has a cabin with a window." : "Imani owes nothing to anyone." : f61("imani-aboard") ? "Imani is aboard." : "Imani stayed with her aunt, and started a new wall.");
+    const f62 = (x) => $.has(x), o = [`They’ve started calling you “${title($.S)}.”`], q13 = $.S.quests || {};
+    o.push(f62("late") ? "Twenty-seven of thirty-one walked out of the container." : f62("dock-end-give") ? "Thirty walked free. Wen did not." : "All thirty-one walked out of the container.");
+    o.push(f62("deal") ? "You signed the shift back to Dray to lift the lockdown." : f62("vote") ? "The Assembly stood up, and lifted the lockdown under the oldest law there is." : "You lifted the lockdown with a stolen release.");
+    o.push(f62("thin") ? "You took the clamps first. Twelve lamps went down Shaft Nine. Eleven came up." : "You freed the clamps, and nobody in Shaft Nine ran short of air.");
+    o.push(f62("row-held") ? "The Lower Row held its doors, and knows now that it can." : f62("row-left") ? "You left while the Lower Row was being raided." : "The Lower Row fell, and stood up again without you.");
+    if (f62("imani-done")) o.push(f62("imani-free") ? f62("imani-aboard") ? "Imani owes nothing to anyone, and has a cabin with a window." : "Imani owes nothing to anyone." : f62("imani-aboard") ? "Imani is aboard." : "Imani stayed with her aunt, and started a new wall.");
     for (const k in q13) if (q13[k].d) o.push(q13[k].s);
-    if (f61("fooled")) o.push("You sold Commander Sable your docking fees.");
-    o.push(f61("boarders-beaten") ? "Commander Sable boarded your ship. While she was out, you took hers." : "Commander Sable had you on the deck. Neve had her ship.");
-    if (f61("home-done")) o.push(f61("pumps-pool") ? "Nine ships left Kestrel together, with nobody left behind." : f61("pumps-half") ? "The pilots took half of Kestrel’s fuel, and nobody was shot." : f61("pumps-chart") ? "You traded your charts for Kestrel’s fuel." : f61("pumps-held") ? "You held Kestrel’s pumps against desperate people." : "Two ships ran from Kestrel with the fuel. The rest came back.");
-    o.push(f61("letter-keep") ? "The letter is still sealed." : "The letter is one piece of four.");
+    if (f62("fooled")) o.push("You sold Commander Sable your docking fees.");
+    o.push(f62("boarders-beaten") ? "Commander Sable boarded your ship. While she was out, you took hers." : "Commander Sable had you on the deck. Neve had her ship.");
+    if (f62("home-done")) o.push(f62("pumps-pool") ? "Nine ships left Kestrel together, with nobody left behind." : f62("pumps-half") ? "The pilots took half of Kestrel’s fuel, and nobody was shot." : f62("pumps-chart") ? "You traded your charts for Kestrel’s fuel." : f62("pumps-held") ? "You held Kestrel’s pumps against desperate people." : "Two ships ran from Kestrel with the fuel. The rest came back.");
+    o.push(f62("letter-keep") ? "The letter is still sealed." : "The letter is one piece of four.");
     return o;
   }
 
@@ -35054,23 +35220,23 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     let b = null;
     const enemies = foes(s, u);
     const base4 = u.move - u.moved, far2 = u.rush && u.bonus ? u.speed : 0;
-    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f61) => dist5(f61, p))) : null;
+    const T7 = u.temper, close2 = T7 === "rush" && enemies.length ? (p) => Math.min(...enemies.map((f62) => dist5(f62, p))) : null;
     for (const p of reach(s, u, base4 + far2).values()) {
       if (T7 === "guard" && u.post && dist5(p, u.post) > 3) continue;
-      if (p.d > base4 && !enemies.some((f61) => dist5(f61, p) <= 1)) continue;
+      if (p.d > base4 && !enemies.some((f62) => dist5(f62, p) <= 1)) continue;
       let risk = 0;
-      for (const f61 of enemies) {
-        if (f61.cond.held) continue;
+      for (const f62 of enemies) {
+        if (f62.cond.held) continue;
         let r = 0;
-        for (const w2 of f61.weapons) {
-          const e = w2.melee ? dist5(f61, p) <= f61.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist5(f61, p) <= w2.range[1] && sees(s, f61, p) ? hitChance(s, f61, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
-          if (e * f61.attacks > r) r = e * f61.attacks;
+        for (const w2 of f62.weapons) {
+          const e = w2.melee ? dist5(f62, p) <= f62.speed + 1 ? 0.6 * (avg(w2.dice) + w2.bonus) : 0 : dist5(f62, p) <= w2.range[1] && sees(s, f62, p) ? hitChance(s, f62, { ...u, x: p.x, y: p.y }, w2) * (avg(w2.dice) + w2.bonus) : 0;
+          if (e * f62.attacks > r) r = e * f62.attacks;
         }
         risk += r;
       }
       if (s.danger?.length && inDanger(s, p.x, p.y, u)) risk += u.hpMax * (u.side === "enemy" && s.danger.every((d) => d.place || d.side === u.side) ? 0.1 : 0.6);
       if (!u.disengaged) {
-        for (const f61 of enemies) if (dist5(f61, u) <= 1 && dist5(f61, p) > 1 && f61.react && f61.weapons.some((w2) => w2.melee)) risk += 6;
+        for (const f62 of enemies) if (dist5(f62, u) <= 1 && dist5(f62, p) > 1 && f62.react && f62.weapons.some((w2) => w2.melee)) risk += 6;
       }
       const w02 = u.moved;
       u.moved = w02 + p.d;
@@ -35096,8 +35262,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (u.errand === "stop") return { say: "Getting away" };
     const v = { ...u, moved: 0, move: u.cond.prone ? Math.floor(u.speed / 2) : u.speed, bonus: 1, action: 1, cond: { ...u.cond } }, units = s.units.map((x) => x === u ? v : x), b = best4({ ...s, units }, v);
     if (!b) {
-      const f61 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
-      return f61 ? { say: "Moving up" } : null;
+      const f62 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
+      return f62 ? { say: "Moving up" } : null;
     }
     if (u.role === "mend" && friends(s, u).some((a) => a !== u && !a.ward && dist5(a, u) <= 7 && a.hp < a.hpMax * 0.7)) return { say: "Patching somebody up" };
     const p = hitChance(s, v, b.t, b.w, b.p);
@@ -35113,11 +35279,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   };
   function strike4(s, u, b) {
     if (u.side === "enemy") marked(s, u, b.t);
-    const gentle = u.side === "enemy" && s.round < 3, others = () => foes(s, u).filter((f61) => canHit(s, u, f61, b.w));
+    const gentle = u.side === "enemy" && s.round < 3, others = () => foes(s, u).filter((f62) => canHit(s, u, f62, b.w));
     for (let i = 0; i < u.attacks; i++) {
       let t = b.t;
       if (gentle && i && !t.down && !t.dead && (i > 1 || t.hp + t.sp < (t.hpMax + t.spMax) * 0.5)) {
-        const q13 = others().filter((f61) => f61 !== t).sort((x, y) => aimed(s, x) - aimed(s, y) || y.hp - x.hp)[0];
+        const q13 = others().filter((f62) => f62 !== t).sort((x, y) => aimed(s, x) - aimed(s, y) || y.hp - x.hp)[0];
         if (q13) {
           t = q13;
           marked(s, u, t);
@@ -35139,10 +35305,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function blast(s, u, id) {
     const p = POWERS[id];
     let b = null;
-    for (const f61 of foes(s, u)) {
-      if (dist5(u, f61) > p.range || !sees(s, u, f61)) continue;
+    for (const f62 of foes(s, u)) {
+      if (dist5(u, f62) > p.range || !sees(s, u, f62)) continue;
       for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
-        const c = { x: f61.x + dx, y: f61.y + dy };
+        const c = { x: f62.x + dx, y: f62.y + dy };
         if (friends(s, u).some((a) => dist5(a, c) <= p.radius)) continue;
         const hit = foes(s, u).filter((e) => dist5(e, c) <= p.radius);
         const n = id === "emp" ? hit.filter((e) => e.sp > 3 || e.machine).length : hit.length;
@@ -35152,11 +35318,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     return b;
   }
   function lob(s, u) {
-    const F2 = foes(s, u).filter((f61) => dist5(u, f61) <= lobRange(u) + 1), A = friends(s, u);
+    const F2 = foes(s, u).filter((f62) => dist5(u, f62) <= lobRange(u) + 1), A = friends(s, u);
     if (!F2.length) return null;
     let b = null;
-    for (const f61 of F2) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
-      const c = { x: f61.x + dx, y: f61.y + dy };
+    for (const f62 of F2) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
+      const c = { x: f62.x + dx, y: f62.y + dy };
       if (dist5(u, c) > lobRange(u) || !sees(s, u, c) || at2(s, c.x, c.y) === "#" || A.some((a) => !a.dead && dist5(a, c) <= 1)) continue;
       const hit = F2.filter((e) => dist5(e, c) <= 1), v = hit.length + hit.filter((e) => cover2(s, u, e) >= ODDS.low).length * 0.4;
       if (!b || v > b.v) b = { v, c, n: hit.length };
@@ -35287,7 +35453,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
         if (u.action && T7 >= 5 && u.charge >= 5 && u.cls === "fieldtech" && knows(u, "lance")) {
           const b2 = blast(s, u, "lance");
-          if (b2?.n >= 2 || b2 && foes(s, u).some((f61) => f61.hp > 120)) {
+          if (b2?.n >= 2 || b2 && foes(s, u).some((f62) => f62.hp > 120)) {
             power(s, u, "lance", b2.c);
             u.action = 0;
           }
@@ -35300,7 +35466,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           }
         }
         if (u.action && T7 >= 4 && u.charge >= 8 && u.cls === "adept" && knows(u, "sunder")) {
-          const t = foes(s, u).filter((f61) => f61.hp + f61.sp >= 60 && dist5(u, f61) <= 12 && sees(s, u, f61)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f62) => f62.hp + f62.sp >= 60 && dist5(u, f62) <= 12 && sees(s, u, f62)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "sunder", t);
             u.action = 0;
@@ -35308,14 +35474,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
         const area = u.action && u.level >= 5 && u.charge >= 3 && knows(u, u.cls === "adept" ? "well" : "plasma") ? blast(s, u, u.cls === "adept" ? "well" : "plasma") : null;
         const emp = u.action && u.cls === "fieldtech" && u.level >= 3 && u.charge >= 2 && knows(u, "emp") ? blast(s, u, "emp") : null;
-        if (area?.n >= 2 || area?.n === 1 && u.charge > u.chargeMax * 0.5 && foes(s, u).some((f61) => f61.hp + f61.sp >= 25)) {
+        if (area?.n >= 2 || area?.n === 1 && u.charge > u.chargeMax * 0.5 && foes(s, u).some((f62) => f62.hp + f62.sp >= 25)) {
           power(s, u, u.cls === "adept" ? "well" : "plasma", area.c, spare);
           u.action = 0;
-        } else if (emp && (emp.n >= 2 || emp.n === 1 && foes(s, u).some((f61) => f61.kind === "walker"))) {
+        } else if (emp && (emp.n >= 2 || emp.n === 1 && foes(s, u).some((f62) => f62.kind === "walker"))) {
           power(s, u, "emp", emp.c);
           u.action = 0;
         } else if (u.action && u.cls === "adept" && u.level >= 3 && u.charge >= 2 && !u.sustain && knows(u, "hold")) {
-          const t = foes(s, u).filter((f61) => !f61.machine && f61.hp >= 20 && dist5(u, f61) <= 10 && sees(s, u, f61)).sort((a, b2) => b2.hp - a.hp)[0];
+          const t = foes(s, u).filter((f62) => !f62.machine && f62.hp >= 20 && dist5(u, f62) <= 10 && sees(s, u, f62)).sort((a, b2) => b2.hp - a.hp)[0];
           if (t) {
             power(s, u, "hold", t);
             u.action = 0;
@@ -35337,10 +35503,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         const b2 = best4(s, u);
         if (!b2 || !b2.w.melee || u.path === "edge" && u.charge > 1) {
           let g2 = null;
-          for (const f61 of foes(s, u)) for (let x = f61.x - 1; x <= f61.x + 1; x++) for (let y = f61.y - 1; y <= f61.y + 1; y++) {
+          for (const f62 of foes(s, u)) for (let x = f62.x - 1; x <= f62.x + 1; x++) for (let y = f62.y - 1; y <= f62.y + 1; y++) {
             const p = { x, y };
             if (!canStep(s, u, p)) continue;
-            const v = (f61.sp + f61.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist5(e, p) <= 1).length;
+            const v = (f62.sp + f62.hp) * 0.2 + 3 * foes(s, u).filter((e) => dist5(e, p) <= 1).length;
             if (!g2 || v < g2.v) g2 = { v, p };
           }
           if (g2) step(s, u, g2.p);
@@ -35360,15 +35526,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (t) mend(s, u, t);
     }
     if (u.role === "spot" && u.bonus) {
-      const t = foes(s, u).filter((f61) => f61.cond.marked !== u && sees(s, u, f61)).sort((a, b2) => a.hp - b2.hp)[0];
-      if (t && !foes(s, u).some((f61) => f61.cond.marked === u)) mark(s, u, t);
+      const t = foes(s, u).filter((f62) => f62.cond.marked !== u && sees(s, u, f62)).sort((a, b2) => a.hp - b2.hp)[0];
+      if (t && !foes(s, u).some((f62) => f62.cond.marked === u)) mark(s, u, t);
     }
     if (u.role === "burn") {
       let b2 = null;
-      for (const p of reach(s, u, u.move - u.moved).values()) for (const f61 of foes(s, u)) {
-        if (dist5(p, f61) > 4 || !sees(s, p, f61)) continue;
-        const n = foes(s, u).filter((q13) => dist5(q13, f61) <= 1).length;
-        if (!b2 || n * 10 - p.d > b2.v) b2 = { v: n * 10 - p.d, n, p, f: f61 };
+      for (const p of reach(s, u, u.move - u.moved).values()) for (const f62 of foes(s, u)) {
+        if (dist5(p, f62) > 4 || !sees(s, p, f62)) continue;
+        const n = foes(s, u).filter((q13) => dist5(q13, f62) <= 1).length;
+        if (!b2 || n * 10 - p.d > b2.v) b2 = { v: n * 10 - p.d, n, p, f: f62 };
       }
       if (b2 && b2.n > 1) {
         if (!move(s, u, path2(b2.p)) || over2(s)) return;
@@ -35397,7 +35563,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (b2 && b2.p.d) move(s, u, path2(b2.p));
         };
         const near3 = () => F2.get(u.y * 100 + u.x) ?? 999;
-        if (near3() > u.move && u.action && !foes(s, u).some((f61) => dist5(f61, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
+        if (near3() > u.move && u.action && !foes(s, u).some((f62) => dist5(f62, u) <= 8 && u.hp < u.hpMax * 0.4) && near3() > u.move + 2) {
           u.action = 0;
           u.move += u.speed;
         }
@@ -35419,7 +35585,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     if (u.action && s.barrels?.length) {
-      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f61) => dist5(f61, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
+      const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f62) => dist5(f62, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
       if (z && z.n >= 2) {
         shootBarrel(s, u, z.q);
         u.action = 0;
@@ -35435,17 +35601,17 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         for (let k = 0; k < 2 && u.overdrive && !over2(s); k++) {
           u.overdrive--;
           const c = best4(s, { ...u, move: u.moved });
-          const again2 = foes(s, u).filter((f61) => canHit(s, u, f61, b.w))[0];
+          const again2 = foes(s, u).filter((f62) => canHit(s, u, f62, b.w))[0];
           if (c && again2) strike4(s, u, { t: again2, w: b.w });
         }
       }
     } else if (!b) {
-      const f61 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
-      if (f61) {
+      const f62 = foes(s, u).sort((a, c) => dist5(a, u) - dist5(c, u))[0];
+      if (f62) {
         let g2 = null;
         const way = trail(s, foes(s, u));
         for (const p of reach(s, u, u.move - u.moved).values()) {
-          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist5(p, f61)) * 10 - cover2(s, f61, p);
+          const v = (way.get(p.y * 100 + p.x) ?? 50 + dist5(p, f62)) * 10 - cover2(s, f62, p);
           if (!g2 || v < g2.v) g2 = { v, p };
         }
         if (move(s, u, path2(g2.p)) && u.action && u.weapons.some((w2) => !w2.melee)) {
@@ -35604,7 +35770,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       return A.slice(0, 3);
     }
     actions() {
-      const s = this.s, me = this.me, out = [], quick = me.cls === "infiltrator" && me.bonus, shoot = me.action || this.strikes > 0, B2 = (id, name, o) => out.push({ id, name, on: true, cost: "action", aim: "none", ...o }), sight = (t) => foes(s, me).filter((f61) => sees(s, me, f61));
+      const s = this.s, me = this.me, out = [], quick = me.cls === "infiltrator" && me.bonus, shoot = me.action || this.strikes > 0, B2 = (id, name, o) => out.push({ id, name, on: true, cost: "action", aim: "none", ...o }), sight = (t) => foes(s, me).filter((f62) => sees(s, me, f62));
       const hit = (w2, l) => l.map((t) => ({ unit: this.ref(t), chance: this.chance(w2, t), damage: Math.round((avg(w2.dice) + w2.bonus) * (t.linked && minders(s, t).length ? 0.5 : 1)), because: this.plain(whyHit(s, me, t, w2)) }));
       for (const w2 of me.weapons) B2("weapon:" + w2.id, w2.name, { kind: "weapon", aim: "unit", on: !!(w2.power ? me.action : shoot), strikes: w2.power ? 1 : this.strikes || me.attacks, weapon: weapon(w2), targets: hit(w2, foes(s, me).filter((t) => canHit(s, me, t, w2))) });
       for (const id of me.powers || []) {
@@ -35640,7 +35806,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       if (me.weapons.some((g) => g.suppress || me.path === "gunner" && g.twoHanded)) B2("suppress", "Suppress", { aim: "tile", radius: me.supR || 1, range: 14, on: !!me.action, tiles: this.tilesIn(14, (c) => sees(s, me, c)) });
       if (me.weapons.some((g) => !g.melee && !g.power)) B2("overwatch", "Overwatch", { on: !!me.action, tell: "Waits, then fires" });
       B2("dash", "Dash", { on: !!(me.action || quick), cost: quick ? "bonus" : "action" });
-      if (foes(s, me).some((f61) => dist6(f61, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
+      if (foes(s, me).some((f62) => dist6(f62, me) <= 1)) B2("disengage", "Disengage", { on: !!(me.action || quick) && !me.disengaged, cost: quick ? "bonus" : "action" });
       B2("hide", "Hide", { on: !!(me.action || quick) && canHide(s, me) && !me.cond.hidden, cost: quick ? "bonus" : "action" });
       if (me.path === "shock") B2("rush", "Rush", { cost: "bonus", on: !!me.bonus });
       if (me.path === "saboteur") B2("plant", "Plant mine", { cost: "bonus", aim: "tile", radius: 0, range: 1, on: !!me.bonus, tiles: this.tilesIn(1, (c) => open(at2(s, c.x, c.y)) && !occupied(s, c.x, c.y)) });
@@ -35677,8 +35843,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       const s = this.s, me = this.me, F2 = foes(s, me);
       this.map = reach(s, me, Math.max(0, me.move - me.moved));
       return [...this.map.values()].filter((t) => t.d).map((t) => {
-        const see = F2.filter((f61) => sees(s, f61, t));
-        return { x: t.x, y: t.y, d: t.d, seenBy: see.length, coveredFrom: see.filter((f61) => cover2(s, f61, t) > 0).length, threat: Math.round(F2.reduce((q13, f61) => q13 + threat(s, f61, me, t), 0)), red: !!inDanger(s, t.x, t.y, me) };
+        const see = F2.filter((f62) => sees(s, f62, t));
+        return { x: t.x, y: t.y, d: t.d, seenBy: see.length, coveredFrom: see.filter((f62) => cover2(s, f62, t) > 0).length, threat: Math.round(F2.reduce((q13, f62) => q13 + threat(s, f62, me, t), 0)), red: !!inDanger(s, t.x, t.y, me) };
       });
     }
     plans() {
@@ -35980,7 +36146,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   init_places();
   var met2 = (w2) => (S) => !!S.met?.[w2] || [...S.crew || [], ...S.bench || []].includes(w2);
   var seen5 = (...p) => (S) => p.some((q13) => (S.seen || []).includes(q13) || S.place === q13);
-  var has12 = (...f61) => (S) => f61.every((x) => S.flags.has(x));
+  var has12 = (...f62) => (S) => f62.every((x) => S.flags.has(x));
   var yes = () => true;
   var CODEX = {
     "The letter and the lanes": [
@@ -36069,8 +36235,8 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     const pl = [.../* @__PURE__ */ new Set([S.place, ...S.seen || [], "ship"])].filter((p) => PLACE_LINE[p]).sort((a, b) => Object.keys(PLACE_LINE).indexOf(a) - Object.keys(PLACE_LINE).indexOf(b)).map((p) => [PLACES[p]?.name || p, PLACE_LINE[p]]);
     o.push(["Places", pl, Object.keys(PLACE_LINE).length]);
-    const f61 = Object.keys(S.foes || {}).filter((k) => BEAST[k]).map((k) => [BEAST[k][0], `${BEAST[k][1]} ${BEAST[k][2]} You’ve met ${S.foes[k]}.`]);
-    if (f61.length) o.push(["What’s tried to kill you", f61, Object.keys(BEAST).length]);
+    const f62 = Object.keys(S.foes || {}).filter((k) => BEAST[k]).map((k) => [BEAST[k][0], `${BEAST[k][1]} ${BEAST[k][2]} You’ve met ${S.foes[k]}.`]);
+    if (f62.length) o.push(["What’s tried to kill you", f62, Object.keys(BEAST).length]);
     return o;
   }
   var HOWTO = [
@@ -36088,130 +36254,130 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/record.js
   var R = [
-    [(f61) => f61("late"), "You were late to the container.", "Twenty-seven of thirty-one walked out. The canteen has put up four more plates."],
-    [(f61) => f61("dock-end-give"), "You gave up Wen Osei so that thirty could walk.", (f61) => f61("got-wen2") ? "She’s out. She’s got a toothbrush." : f61("wen-help") ? "They’re paying for a lawyer, and some of the money’s yours." : "She isn’t home."],
-    [(f61) => f61("vote"), "You let the Assembly decide.", "It lifted the lockdown under its own law, and it hasn’t stopped meeting since."],
-    [(f61) => f61("deal"), "You signed the long shift back to Dray.", (f61) => f61("orr-stool") ? "Orr has a stool." : "It’s twelve hours again on the ore dock."],
-    [(f61) => f61("thin"), "You took the clamps before the pump.", (f61) => f61("anders-wrote") ? "Eleven lamps came up. You wrote to the widow." : "Twelve lamps went down Shaft Nine, and eleven came up."],
-    [(f61) => f61("row-held"), "You stood with the Lower Row.", "They know now that they can."],
-    [(f61) => f61("row-left"), "You left while the Lower Row was being raided.", "They looked round for you."],
-    [(f61) => f61("six-tell") || f61("six-both") || f61("six-told-late"), "You told them about Scrubber Six.", "There are thirty volunteers. They’re all useless."],
-    [(f61) => f61("six-quiet") && !f61("six-told-late"), "You kept Scrubber Six quiet.", "Thorne isn’t sleeping."],
-    [(f61) => f61("letter-keep") && !f61("letter-2"), "You left the letter sealed.", "Nobody knows yet what’s in it."],
-    [(f61) => f61("pumps-pool"), "You talked Kestrel into sharing its fuel.", "Nine ships left together."],
-    [(f61) => f61("pumps-half"), "You let the pilots take half of Kestrel’s fuel.", "Nobody was shot."],
-    [(f61) => f61("pumps-held"), "You held Kestrel’s pumps against desperate people.", "Some of them remember it."],
-    [(f61) => f61("pp-tell"), "You told the Perpetua the truth.", (f61) => f61("job-done") ? "Nobody screamed. The Ninth Deck lost its nerve before you ever reached it." : "Nobody screamed. It’s catching."],
-    [(f61) => f61("pp-done") && !f61("pp-tell"), "You told the Perpetua that it was a small adjustment.", (f61) => f61("od-tells") ? "You’ve asked Odile to put it right." : "They’re calm. Some of them have started to ask."],
-    [(f61) => f61("dest-pell"), "You sent the liner to Pell.", "She got there with four hours in hand."],
-    [(f61) => f61("dest-round"), "You sent the liner round again.", "She’s still going."],
-    [(f61) => f61("dest-halfway"), "You sent the liner to Halfway Station.", "There’s a queue for the baths."],
-    [(f61) => f61("pp-scar"), "You cut the charge out of the drive.", "She’ll never run at full speed again. Tamsin has all ten fingers."],
-    [(f61) => f61("hal-friend"), "You gave Captain Halloran a reason to look away.", "She’s a bad liar. She’s doing her best."],
-    [(f61) => f61("mo-no"), "You told the barn not to sign.", "Fourteen of them signed it anyway. It took fifty."],
-    [(f61) => f61("mo-half"), "You gave the barn until Thursday.", "Fourteen of them couldn’t wait."],
-    [(f61) => f61("mo-yours"), "You told the barn that it wasn’t your land.", "It was the first time anybody had said so."],
-    [(f61) => f61("mo-honest"), "You got Mr. Hale to say it out loud.", "He hasn’t stopped, since."],
-    [(f61) => f61("kip-friend"), "You asked a boy in green what was on his glove.", (f61) => f61("kp-done") ? "It was a bean. He’s planting them now." : "It was a bean."],
-    [(f61) => f61("dr-share"), "You had Nasrin tell the valley about the thieves.", "They moved the thieves in."],
-    [(f61) => f61("dr-secret"), "You said you’d seen nobody.", "There are two barrels on the step every night, and one of them’s got a bow on it."],
-    [(f61) => f61("de-done"), "You gave the Deaf One her ear back.", (f61) => f61("vi-done") ? "She came to the village with all sixty lamps lit." : "She’s telling the others that you’re guests."],
-    [(f61) => f61("we-done"), "You went down the Blind Well.", (f61) => f61("rk-bolt") ? "Nasrin put the bolt on the table, in front of a director." : "There was a river under it."],
-    [(f61) => f61("fl-done") && (f61("fi-done") || f61("dr-done") || f61("de-done") || f61("pu-cup")), "You stopped for people on Ombra, when you didn’t have to.", "They were all there, in the water, when the flood came."],
-    [(f61) => f61("una-self"), "You walked out next to Una Thorsen, and she told them why.", "Next to. Not in front."],
-    [(f61) => f61("una-told"), "You told Skerry why Una Thorsen had done it.", "She said, “Good.” She said it twice."],
-    [(f61) => f61("una-kept") && f61("tn-meet2"), "You told Una Thorsen to stay in by the stove.", "Nobody’s ever asked her why. They nod."],
-    [(f61) => f61("co-neve"), "You let Neve tell Cass about Corrigan Station.", "She knew what number he was."],
-    [(f61) => f61("co-you"), "You told Cass about Corrigan Station.", "It was surprising how short it was."],
-    [(f61) => f61("co-lie"), "You lied to Cass about Corrigan Station.", "He’s been listening to people on a radio for two years. He knew."],
-    [(f61) => f61("tn-earth"), "You talked Tern into signing the Common Air again.", "“As equals.” It’s in quite big letters."],
-    [(f61) => f61("tn-league"), "You sent Tern in with Landfall.", "They’ve got it holding meetings."],
-    [(f61) => f61("tn-trade"), "You told Tern that Halfway needed them.", "They were delighted. They’d had no idea."],
-    [(f61) => f61("tn-own"), "You left Tern owing nobody.", (f61) => f61("tn-lost") ? "It took nine days. Harald Sorley said he wasn’t hungry." : "It took nine days. They managed."],
-    [(f61) => f61("va-turned"), "You turned the Constancy round.", "She left sixty tons of dinner."],
-    [(f61) => f61("va-beaten"), "You held Post Eleven against its own side.", "Vane reported twelve men."],
-    [(f61) => f61("rs-cold"), "You took the core, and let the quarry go dark.", "There were children in those tents."],
-    [(f61) => f61("rask-home"), "You brought Aksel Rask home.", (f61) => f61("gr-ask") ? "His mother needs something." : "He’s on potatoes."],
-    [(f61) => f61("rask-gone") && f61("tn-night"), "You let Aksel Rask walk away.", "He came back with everybody who was cold."],
-    [(f61) => f61("ea-no"), "You put Una’s lamp in Otto’s hands.", "He put it down on the step. They’d made their own."],
-    [(f61) => f61("om-off"), "You took the collar off the oldest tree.", "Nobody will ever own the rain again. It came down hard."],
-    [(f61) => f61("om-farm"), "You gave the farmers the key to the rain.", "There’ll be a meeting."],
-    [(f61) => f61("om-hale") && f61("om-choice") && !f61("om-off") && !f61("om-farm"), "You gave Mr. Hale the key to the rain.", "He stayed."],
-    [(f61) => f61("rk-end-hire"), "You got Meliora to hire the valley.", "A director had to ask nicely."],
-    [(f61) => f61("rk-end-bill"), "You sent Meliora a bill.", "It’s for two hundred years, less one egg."],
-    [(f61) => f61("rk-end-go"), "You let the Director go home.", "Her hand was wet."],
-    [(f61) => f61("me-land"), "You had the plague ship land on the first tide.", "Three hundred and twelve bowls. Nobody’s been sorry yet."],
-    [(f61) => f61("me-tents") && !f61("me-land"), "You put the Second Wind’s people on the strand, in tents.", "They could see the lamps. Moru never said a word about it."],
-    [(f61) => f61("me-swap"), "You asked the ward who was well enough to go home.", "Sixty hands went up. One of them had a bandage on it."],
-    [(f61) => f61("un-name"), "You asked Moru what the other ship was called.", "She’s told six people since. She says it more quickly every time."],
-    [(f61) => f61("il-in"), "You asked Moru to find Commander Sable a bed.", "She’s got the one with the blanket that somebody knitted by accident."],
-    [(f61) => f61("il-know"), "You asked Caldis if he’d known.", "He had. Since Inari."],
-    [(f61) => f61("ct-trust"), "You told Caldis that you’d have invited her.", "He hasn’t made a single joke about it."],
-    [(f61) => f61("ct-angry"), "You told Caldis what he’d risked.", "He’s washing up. Nobody asked him to go on after the month."],
-    [(f61) => f61("be-both"), "You had two people ring the Amity’s bell.", "It’s got a crack in it. You can hear it from the ship."],
-    [(f61) => f61("le-tell"), "You had the letter read out on every channel.", "On the hour, after the bell. Secunda has started jamming it. That’s how everybody knows that it’s true."],
-    [(f61) => f61("le-where"), "You asked where page two was.", "Governor Achterberg has it. She’s had it for eleven weeks."],
-    [(f61) => f61("mi-calm"), "You stopped a riot on the Long Parade.", "They’ve moved it to the first Thursday. There’s a band."],
-    [(f61) => f61("gu-stand") || f61("gu-law") || f61("gu-shame"), "You got four fleets to open their doors.", "There’s jam on everything."],
-    [(f61) => f61("vo-air"), "You gave the Echoes your air.", "There are handprints in the frost, on the Long Parade. They’re all open."],
-    [(f61) => f61("sc-ask") || f61("sc-larka"), "You let thirty children out of a school with ponies.", "They’ve all got names now. One of them’s called Edmund. He found it on a shed."],
-    [(f61) => f61("a3-coup"), "Julian Slade never did put it down.", "They’ve kept his figures. Somebody checks them every morning, and is glad to be wrong."],
-    [(f61) => f61("end-league"), "You asked for a league of nineteen worlds.", "It meets on Tuesdays."],
-    [(f61) => f61("end-reform"), "You asked them to keep the flag, and make it tell the truth.", "Every world’s got a key."],
-    [(f61) => f61("end-charter"), "You let the companies run the air, with a cap.", "Overseer Maddox has been seen reading the rules."],
-    [(f61) => f61("end-none"), "You told every world to choose its own friends.", "Una rings round on Sundays."],
-    [(f61) => f61("ti-told") || f61("ti-relieved") || f61("ti-lever"), "You found the man who was closing the roads.", "He’s opened nineteen. He’s been singing."],
-    [(f61) => f61("do-perfect"), "You made the last true Chicago dog.", "It had everything on it. It didn’t have ketchup."],
-    [(f61) => f61("cb-lost"), "You struck out, on purpose.", "It’s next year."],
-    [(f61) => f61("cb-hit"), "You hit a sock through the roof of Union Station.", "They’ve decided to leave the hole."],
-    [(f61) => f61("gage-turn"), "You asked Captain Gage about her sister.", "Row nine."],
-    [(f61) => f61("wh-won"), "You changed Honor Whitcombe’s mind.", "She’s found seven thousand welders."],
-    [(f61) => f61("wh-lost"), "You stopped Honor Whitcombe. You didn’t change her mind.", "She checks the sums, every January."],
-    [(f61) => f61("an-both"), "You opened the road to Earth, both ways.", "There’s one from every world."],
-    [(f61) => f61("an-know"), "You sent Earth everybody who knew how.", "Class starts at nine."],
-    [(f61) => f61("an-berth"), "You told Earth that there was a berth.", "The seven fifteen’s boarding."],
-    [(f61) => f61("an-no"), "You told Earth no, and then you stayed.", "Nobody’s ever mentioned it."],
-    [(f61) => f61("oy-nine"), "You gave Mr. Oyelaran nine days.", "Nobody ran."],
-    [(f61) => f61("oy-order"), "You had Mr. Oyelaran read out the queue.", "They kept to it. He’s still surprised."],
-    [(f61) => f61("oy-no"), "You wouldn’t keep quiet for Mr. Oyelaran.", "He rang you up on the Thursday. He only said, “It was the Corrigan. They’re all right.”"],
-    [(f61) => f61("oy-taygeta"), "You spent the last key on the Patience.", (f61) => f61("oy-cost") ? "Sixty-one came home. Thirty-eight didn’t." : "He’s on his way."],
-    [(f61) => f61("oy-merope"), "You spent the last key on the hospital ship.", (f61) => f61("oy-home") ? "All five hundred and ninety-four got out. And then you found the lever." : "All five hundred and ninety-four got out. The Patience is still holding."],
-    [(f61) => f61("oy-tables"), "You had Mr. Oyelaran give the lane tables away.", (f61) => f61("oy-cost") ? "Everybody got home but the Merry Andrew." : "There’s nobody keeping the queue."],
-    [(f61) => f61("fr-told"), "You told somebody what you’d said to Frankie.", "You weren’t full."],
-    [(f61) => f61("fr-said"), "You told Frankie the truth, on the dock.", "That one didn’t get stamped."],
-    [(f61) => f61("ha-boy"), "You asked Clemency Hart to open the doors.", "She wrote down “beautiful”."],
-    [(f61) => f61("debt-paid"), "You closed the account on the *Spare Berth*.", "PAID. It’s been framed. It’s a bit crooked.".replace(/\*/g, "")],
-    [(f61) => f61("debt-open"), "You left the ship’s debt open.", "Balance outstanding."],
-    [(f61) => f61("sn-sum"), "You gave Director Solheim lunch.", "It was a minus number. She sent the bill anyway. It’s thirty days."],
-    [(f61) => f61("sn-sea"), "You were nearly arrested, on some steps.", "The lieutenant’s radio is at the bottom of the sea."],
-    [(f61) => f61("sg-sit"), "You let Juno read out her own bond.", "She did up his top button."],
-    [(f61) => f61("jv-shield"), "You took half of Juno’s list.", "You know them by heart. She checks."],
-    [(f61) => f61("jv-lead"), "You told Juno to put the list down.", "It’s on the galley wall, with a fish on it."],
-    [(f61) => f61("tv-home"), "You told Tomas that he had a chair.", "There’s a lamp in the port by the engine room."],
-    [(f61) => f61("tv-word"), "You told Tomas to finish the dictionary.", "They’re furious, at Tern."],
-    [(f61) => f61("nv-stay"), "You told Neve that you’d all go.", "There’s a building with a parking space, and forty doors."],
-    [(f61) => f61("nv-teach"), "You taught Neve to break a door from the outside.", "Forty doors. That’s ten each."],
-    [(f61) => f61("cv-sword"), "You left Caldis’s crest blank.", "The House of One needs a dining room."],
-    [(f61) => f61("cv-spoon"), "You gave Caldis new words.", "The N’s the wrong way round."],
-    [(f61) => f61("lv-count"), "You asked Ledger to count the living.", "Nobody’s ever late for it."],
-    [(f61) => f61("lv-hat"), "You asked Ledger what he liked.", "Rain. Hats. Being interrupted."]
+    [(f62) => f62("late"), "You were late to the container.", "Twenty-seven of thirty-one walked out. The canteen has put up four more plates."],
+    [(f62) => f62("dock-end-give"), "You gave up Wen Osei so that thirty could walk.", (f62) => f62("got-wen2") ? "She’s out. She’s got a toothbrush." : f62("wen-help") ? "They’re paying for a lawyer, and some of the money’s yours." : "She isn’t home."],
+    [(f62) => f62("vote"), "You let the Assembly decide.", "It lifted the lockdown under its own law, and it hasn’t stopped meeting since."],
+    [(f62) => f62("deal"), "You signed the long shift back to Dray.", (f62) => f62("orr-stool") ? "Orr has a stool." : "It’s twelve hours again on the ore dock."],
+    [(f62) => f62("thin"), "You took the clamps before the pump.", (f62) => f62("anders-wrote") ? "Eleven lamps came up. You wrote to the widow." : "Twelve lamps went down Shaft Nine, and eleven came up."],
+    [(f62) => f62("row-held"), "You stood with the Lower Row.", "They know now that they can."],
+    [(f62) => f62("row-left"), "You left while the Lower Row was being raided.", "They looked round for you."],
+    [(f62) => f62("six-tell") || f62("six-both") || f62("six-told-late"), "You told them about Scrubber Six.", "There are thirty volunteers. They’re all useless."],
+    [(f62) => f62("six-quiet") && !f62("six-told-late"), "You kept Scrubber Six quiet.", "Thorne isn’t sleeping."],
+    [(f62) => f62("letter-keep") && !f62("letter-2"), "You left the letter sealed.", "Nobody knows yet what’s in it."],
+    [(f62) => f62("pumps-pool"), "You talked Kestrel into sharing its fuel.", "Nine ships left together."],
+    [(f62) => f62("pumps-half"), "You let the pilots take half of Kestrel’s fuel.", "Nobody was shot."],
+    [(f62) => f62("pumps-held"), "You held Kestrel’s pumps against desperate people.", "Some of them remember it."],
+    [(f62) => f62("pp-tell"), "You told the Perpetua the truth.", (f62) => f62("job-done") ? "Nobody screamed. The Ninth Deck lost its nerve before you ever reached it." : "Nobody screamed. It’s catching."],
+    [(f62) => f62("pp-done") && !f62("pp-tell"), "You told the Perpetua that it was a small adjustment.", (f62) => f62("od-tells") ? "You’ve asked Odile to put it right." : "They’re calm. Some of them have started to ask."],
+    [(f62) => f62("dest-pell"), "You sent the liner to Pell.", "She got there with four hours in hand."],
+    [(f62) => f62("dest-round"), "You sent the liner round again.", "She’s still going."],
+    [(f62) => f62("dest-halfway"), "You sent the liner to Halfway Station.", "There’s a queue for the baths."],
+    [(f62) => f62("pp-scar"), "You cut the charge out of the drive.", "She’ll never run at full speed again. Tamsin has all ten fingers."],
+    [(f62) => f62("hal-friend"), "You gave Captain Halloran a reason to look away.", "She’s a bad liar. She’s doing her best."],
+    [(f62) => f62("mo-no"), "You told the barn not to sign.", "Fourteen of them signed it anyway. It took fifty."],
+    [(f62) => f62("mo-half"), "You gave the barn until Thursday.", "Fourteen of them couldn’t wait."],
+    [(f62) => f62("mo-yours"), "You told the barn that it wasn’t your land.", "It was the first time anybody had said so."],
+    [(f62) => f62("mo-honest"), "You got Mr. Hale to say it out loud.", "He hasn’t stopped, since."],
+    [(f62) => f62("kip-friend"), "You asked a boy in green what was on his glove.", (f62) => f62("kp-done") ? "It was a bean. He’s planting them now." : "It was a bean."],
+    [(f62) => f62("dr-share"), "You had Nasrin tell the valley about the thieves.", "They moved the thieves in."],
+    [(f62) => f62("dr-secret"), "You said you’d seen nobody.", "There are two barrels on the step every night, and one of them’s got a bow on it."],
+    [(f62) => f62("de-done"), "You gave the Deaf One her ear back.", (f62) => f62("vi-done") ? "She came to the village with all sixty lamps lit." : "She’s telling the others that you’re guests."],
+    [(f62) => f62("we-done"), "You went down the Blind Well.", (f62) => f62("rk-bolt") ? "Nasrin put the bolt on the table, in front of a director." : "There was a river under it."],
+    [(f62) => f62("fl-done") && (f62("fi-done") || f62("dr-done") || f62("de-done") || f62("pu-cup")), "You stopped for people on Ombra, when you didn’t have to.", "They were all there, in the water, when the flood came."],
+    [(f62) => f62("una-self"), "You walked out next to Una Thorsen, and she told them why.", "Next to. Not in front."],
+    [(f62) => f62("una-told"), "You told Skerry why Una Thorsen had done it.", "She said, “Good.” She said it twice."],
+    [(f62) => f62("una-kept") && f62("tn-meet2"), "You told Una Thorsen to stay in by the stove.", "Nobody’s ever asked her why. They nod."],
+    [(f62) => f62("co-neve"), "You let Neve tell Cass about Corrigan Station.", "She knew what number he was."],
+    [(f62) => f62("co-you"), "You told Cass about Corrigan Station.", "It was surprising how short it was."],
+    [(f62) => f62("co-lie"), "You lied to Cass about Corrigan Station.", "He’s been listening to people on a radio for two years. He knew."],
+    [(f62) => f62("tn-earth"), "You talked Tern into signing the Common Air again.", "“As equals.” It’s in quite big letters."],
+    [(f62) => f62("tn-league"), "You sent Tern in with Landfall.", "They’ve got it holding meetings."],
+    [(f62) => f62("tn-trade"), "You told Tern that Halfway needed them.", "They were delighted. They’d had no idea."],
+    [(f62) => f62("tn-own"), "You left Tern owing nobody.", (f62) => f62("tn-lost") ? "It took nine days. Harald Sorley said he wasn’t hungry." : "It took nine days. They managed."],
+    [(f62) => f62("va-turned"), "You turned the Constancy round.", "She left sixty tons of dinner."],
+    [(f62) => f62("va-beaten"), "You held Post Eleven against its own side.", "Vane reported twelve men."],
+    [(f62) => f62("rs-cold"), "You took the core, and let the quarry go dark.", "There were children in those tents."],
+    [(f62) => f62("rask-home"), "You brought Aksel Rask home.", (f62) => f62("gr-ask") ? "His mother needs something." : "He’s on potatoes."],
+    [(f62) => f62("rask-gone") && f62("tn-night"), "You let Aksel Rask walk away.", "He came back with everybody who was cold."],
+    [(f62) => f62("ea-no"), "You put Una’s lamp in Otto’s hands.", "He put it down on the step. They’d made their own."],
+    [(f62) => f62("om-off"), "You took the collar off the oldest tree.", "Nobody will ever own the rain again. It came down hard."],
+    [(f62) => f62("om-farm"), "You gave the farmers the key to the rain.", "There’ll be a meeting."],
+    [(f62) => f62("om-hale") && f62("om-choice") && !f62("om-off") && !f62("om-farm"), "You gave Mr. Hale the key to the rain.", "He stayed."],
+    [(f62) => f62("rk-end-hire"), "You got Meliora to hire the valley.", "A director had to ask nicely."],
+    [(f62) => f62("rk-end-bill"), "You sent Meliora a bill.", "It’s for two hundred years, less one egg."],
+    [(f62) => f62("rk-end-go"), "You let the Director go home.", "Her hand was wet."],
+    [(f62) => f62("me-land"), "You had the plague ship land on the first tide.", "Three hundred and twelve bowls. Nobody’s been sorry yet."],
+    [(f62) => f62("me-tents") && !f62("me-land"), "You put the Second Wind’s people on the strand, in tents.", "They could see the lamps. Moru never said a word about it."],
+    [(f62) => f62("me-swap"), "You asked the ward who was well enough to go home.", "Sixty hands went up. One of them had a bandage on it."],
+    [(f62) => f62("un-name"), "You asked Moru what the other ship was called.", "She’s told six people since. She says it more quickly every time."],
+    [(f62) => f62("il-in"), "You asked Moru to find Commander Sable a bed.", "She’s got the one with the blanket that somebody knitted by accident."],
+    [(f62) => f62("il-know"), "You asked Caldis if he’d known.", "He had. Since Inari."],
+    [(f62) => f62("ct-trust"), "You told Caldis that you’d have invited her.", "He hasn’t made a single joke about it."],
+    [(f62) => f62("ct-angry"), "You told Caldis what he’d risked.", "He’s washing up. Nobody asked him to go on after the month."],
+    [(f62) => f62("be-both"), "You had two people ring the Amity’s bell.", "It’s got a crack in it. You can hear it from the ship."],
+    [(f62) => f62("le-tell"), "You had the letter read out on every channel.", "On the hour, after the bell. Secunda has started jamming it. That’s how everybody knows that it’s true."],
+    [(f62) => f62("le-where"), "You asked where page two was.", "Governor Achterberg has it. She’s had it for eleven weeks."],
+    [(f62) => f62("mi-calm"), "You stopped a riot on the Long Parade.", "They’ve moved it to the first Thursday. There’s a band."],
+    [(f62) => f62("gu-stand") || f62("gu-law") || f62("gu-shame"), "You got four fleets to open their doors.", "There’s jam on everything."],
+    [(f62) => f62("vo-air"), "You gave the Echoes your air.", "There are handprints in the frost, on the Long Parade. They’re all open."],
+    [(f62) => f62("sc-ask") || f62("sc-larka"), "You let thirty children out of a school with ponies.", "They’ve all got names now. One of them’s called Edmund. He found it on a shed."],
+    [(f62) => f62("a3-coup"), "Julian Slade never did put it down.", "They’ve kept his figures. Somebody checks them every morning, and is glad to be wrong."],
+    [(f62) => f62("end-league"), "You asked for a league of nineteen worlds.", "It meets on Tuesdays."],
+    [(f62) => f62("end-reform"), "You asked them to keep the flag, and make it tell the truth.", "Every world’s got a key."],
+    [(f62) => f62("end-charter"), "You let the companies run the air, with a cap.", "Overseer Maddox has been seen reading the rules."],
+    [(f62) => f62("end-none"), "You told every world to choose its own friends.", "Una rings round on Sundays."],
+    [(f62) => f62("ti-told") || f62("ti-relieved") || f62("ti-lever"), "You found the man who was closing the roads.", "He’s opened nineteen. He’s been singing."],
+    [(f62) => f62("do-perfect"), "You made the last true Chicago dog.", "It had everything on it. It didn’t have ketchup."],
+    [(f62) => f62("cb-lost"), "You struck out, on purpose.", "It’s next year."],
+    [(f62) => f62("cb-hit"), "You hit a sock through the roof of Union Station.", "They’ve decided to leave the hole."],
+    [(f62) => f62("gage-turn"), "You asked Captain Gage about her sister.", "Row nine."],
+    [(f62) => f62("wh-won"), "You changed Honor Whitcombe’s mind.", "She’s found seven thousand welders."],
+    [(f62) => f62("wh-lost"), "You stopped Honor Whitcombe. You didn’t change her mind.", "She checks the sums, every January."],
+    [(f62) => f62("an-both"), "You opened the road to Earth, both ways.", "There’s one from every world."],
+    [(f62) => f62("an-know"), "You sent Earth everybody who knew how.", "Class starts at nine."],
+    [(f62) => f62("an-berth"), "You told Earth that there was a berth.", "The seven fifteen’s boarding."],
+    [(f62) => f62("an-no"), "You told Earth no, and then you stayed.", "Nobody’s ever mentioned it."],
+    [(f62) => f62("oy-nine"), "You gave Mr. Oyelaran nine days.", "Nobody ran."],
+    [(f62) => f62("oy-order"), "You had Mr. Oyelaran read out the queue.", "They kept to it. He’s still surprised."],
+    [(f62) => f62("oy-no"), "You wouldn’t keep quiet for Mr. Oyelaran.", "He rang you up on the Thursday. He only said, “It was the Corrigan. They’re all right.”"],
+    [(f62) => f62("oy-taygeta"), "You spent the last key on the Patience.", (f62) => f62("oy-cost") ? "Sixty-one came home. Thirty-eight didn’t." : "He’s on his way."],
+    [(f62) => f62("oy-merope"), "You spent the last key on the hospital ship.", (f62) => f62("oy-home") ? "All five hundred and ninety-four got out. And then you found the lever." : "All five hundred and ninety-four got out. The Patience is still holding."],
+    [(f62) => f62("oy-tables"), "You had Mr. Oyelaran give the lane tables away.", (f62) => f62("oy-cost") ? "Everybody got home but the Merry Andrew." : "There’s nobody keeping the queue."],
+    [(f62) => f62("fr-told"), "You told somebody what you’d said to Frankie.", "You weren’t full."],
+    [(f62) => f62("fr-said"), "You told Frankie the truth, on the dock.", "That one didn’t get stamped."],
+    [(f62) => f62("ha-boy"), "You asked Clemency Hart to open the doors.", "She wrote down “beautiful”."],
+    [(f62) => f62("debt-paid"), "You closed the account on the *Spare Berth*.", "PAID. It’s been framed. It’s a bit crooked.".replace(/\*/g, "")],
+    [(f62) => f62("debt-open"), "You left the ship’s debt open.", "Balance outstanding."],
+    [(f62) => f62("sn-sum"), "You gave Director Solheim lunch.", "It was a minus number. She sent the bill anyway. It’s thirty days."],
+    [(f62) => f62("sn-sea"), "You were nearly arrested, on some steps.", "The lieutenant’s radio is at the bottom of the sea."],
+    [(f62) => f62("sg-sit"), "You let Juno read out her own bond.", "She did up his top button."],
+    [(f62) => f62("jv-shield"), "You took half of Juno’s list.", "You know them by heart. She checks."],
+    [(f62) => f62("jv-lead"), "You told Juno to put the list down.", "It’s on the galley wall, with a fish on it."],
+    [(f62) => f62("tv-home"), "You told Tomas that he had a chair.", "There’s a lamp in the port by the engine room."],
+    [(f62) => f62("tv-word"), "You told Tomas to finish the dictionary.", "They’re furious, at Tern."],
+    [(f62) => f62("nv-stay"), "You told Neve that you’d all go.", "There’s a building with a parking space, and forty doors."],
+    [(f62) => f62("nv-teach"), "You taught Neve to break a door from the outside.", "Forty doors. That’s ten each."],
+    [(f62) => f62("cv-sword"), "You left Caldis’s crest blank.", "The House of One needs a dining room."],
+    [(f62) => f62("cv-spoon"), "You gave Caldis new words.", "The N’s the wrong way round."],
+    [(f62) => f62("lv-count"), "You asked Ledger to count the living.", "Nobody’s ever late for it."],
+    [(f62) => f62("lv-hat"), "You asked Ledger what he liked.", "Rain. Hats. Being interrupted."]
   ];
   var decisions = ($) => {
-    const f61 = (k) => $.S.flags.has(k);
-    return R.filter((r) => r[0](f61)).map((r) => [r[1], typeof r[2] === "function" ? r[2](f61) : r[2]]).reverse();
+    const f62 = (k) => $.S.flags.has(k);
+    return R.filter((r) => r[0](f62)).map((r) => [r[1], typeof r[2] === "function" ? r[2](f62) : r[2]]).reverse();
   };
   function soFar($) {
-    const f61 = (k) => $.S.flags.has(k), o = [], p = (...l) => o.push(l.filter(Boolean).join(" "));
-    if (!f61("fireout") && !f61("dockdone") && !f61("act2")) return o;
-    p("You fly the *Spare Berth*, and you carry the mail. This run, it was a sealed letter from Earth. Juno Abara came along to get her daughter back. Tomas Reyhani came along with the engine.", f61("dockdone") && (f61("late") ? "On Inari you opened a container with thirty-one people in it, and you were four people late." : f61("dock-end-give") ? "On Inari you got thirty people out of a container, and gave up one to do it." : "On Inari you got thirty-one people out of a container, with the air going."), f61("dockdone") && "Neve Calloway had been the one knocking on the radio.", f61("nv-owes") ? "She came away with you because you owed Wen Osei, and she wanted to be there when you paid." : f61("nv-lift") ? "She only wanted a lift as far as Halfway. That was a while ago." : f61("nv-stays") && "She’d been through all your things, and she couldn’t find what was wrong with you, so she took the cabin with the pump in it.");
-    if (f61("free") || f61("act1-done") || f61("act2")) p("The company locked your ship down, so you took the locks off, one at a time.", f61("hearing-done") && "You argued for the thirty-one in front of the whole town.", f61("row-held") ? "You stood with the Lower Row, and it held." : f61("row-left") ? "You left while the Lower Row was being raided." : "", f61("letter-back") && "Somebody in good boots stole the letter, and you stole it back. She’s called Commander Sable.", (f61("act1-done") || f61("act2")) && "And then the gate to Earth went out.");
-    if (f61("act2")) p("The letter had been cut in four, so that no one person could bury it.", f61("pp-done") || f61("din-on") ? "One part was aboard the *Perpetua*, a liner that never docks, because the lady who owned it couldn’t bear to say where the lanes had gone." : "Three more parts went out with other couriers: to the *Perpetua*, to Ombra and to Tern.", f61("pp-done") && (f61("pp-tell") ? "You got up on the stage and told them." : "You told them it was a small adjustment."), f61("pp-done") && "Caldis Vo Annath came away with you. He’d only lost eleven wars.");
-    if (f61("om-done") || f61("la-done")) p("On Ombra, a company had turned the rain off. There was a part of the letter in a clerk’s drawer.", f61("om-done") && "It wasn’t the pumps that made the rain. It was the wood, and the wood had learned four thousand names. Ledger had been writing them down.", f61("om-off") ? "You took the collar off the oldest tree." : f61("om-farm") ? "You gave the farmers the key to the rain." : f61("om-hale") ? "You gave Mr. Hale the key to the rain, and he stayed." : "");
-    if (f61("tn-done") || f61("tn-rask")) p("On Tern, everybody had a lamp in the window, and nobody had any dinner.", f61("tn-done") && "Earth had sent them a ship. Landfall had shot it down, and nobody’d liked to say. The town’s part of the letter was in Aksel Rask’s sewing box. Patrolman Cass Idowu came with you, all twelve of him.", f61("tn-earth") ? "Tern signed the Common Air again, as equals." : f61("tn-league") ? "Tern went in with Landfall." : f61("tn-trade") ? "Tern’s sending ice and ships to Halfway." : f61("tn-own") ? "Tern owes nobody." : "");
-    if (f61("br-done") || f61("br-full")) p("Brendan’s Rest takes in anybody, and it was full.", f61("br-done") && "The plague was only a bad filter. You rang the bells, and the four parts turned into one page: Earth was closing the lanes itself, and it was sorry. It said, “One of two.” Moru Keeps-the-Door took the door off, and came along. So did Commander Sable, who turned out to be Caldis’s sister, and tired.");
-    if (f61("ac-done") || f61("a3-page")) p("On Secunda, five fleets were pointing guns at one another, and the Resident was on the kitchen floor. She had page two. Earth had run out of air. It hadn’t liked to mention it.", f61("ac-done") && (f61("end-league") ? "You asked for a league of nineteen worlds, and you got one." : f61("end-reform") ? "They’ve kept the flag. Every world’s got a key to it." : f61("end-charter") ? "The companies run the air, with a cap, and an inspector." : f61("end-none") ? "Every world’s choosing its own friends." : ""));
-    if (f61("fr-s") || f61("fr-b") || f61("fr-f")) p("And there’s Frankie. You’ve written six letters, and they’ve all come back.", (f61("fr-told") || f61("fr-wood")) && "Seven years ago Frankie asked you for a berth, and you said you were full. You weren’t.", f61("fr-rest") ? "Frankie had read every one, at Brendan’s Rest, and borrowed the stamp to send them back with." : f61("fr-cass") ? "Cass pulled somebody off a raft who drew ducks. They went on to Brendan’s Rest." : "", f61("fr-aboard") && "Frankie’s aboard now. It hasn’t been forgiven. It’s only for one night.");
-    if (f61("ch")) p("So you went.", f61("chi-done") ? `There were thirty-one million people in Chicago, and three old engines under the lake, and one of them had stopped. She’s going again.` : "Chicago’s got thirty-one million people, a year of air, and a mayor who didn’t want to be one. The engines are under the lake.");
+    const f62 = (k) => $.S.flags.has(k), o = [], p = (...l) => o.push(l.filter(Boolean).join(" "));
+    if (!f62("fireout") && !f62("dockdone") && !f62("act2")) return o;
+    p("You fly the *Spare Berth*, and you carry the mail. This run, it was a sealed letter from Earth. Juno Abara came along to get her daughter back. Tomas Reyhani came along with the engine.", f62("dockdone") && (f62("late") ? "On Inari you opened a container with thirty-one people in it, and you were four people late." : f62("dock-end-give") ? "On Inari you got thirty people out of a container, and gave up one to do it." : "On Inari you got thirty-one people out of a container, with the air going."), f62("dockdone") && "Neve Calloway had been the one knocking on the radio.", f62("nv-owes") ? "She came away with you because you owed Wen Osei, and she wanted to be there when you paid." : f62("nv-lift") ? "She only wanted a lift as far as Halfway. That was a while ago." : f62("nv-stays") && "She’d been through all your things, and she couldn’t find what was wrong with you, so she took the cabin with the pump in it.");
+    if (f62("free") || f62("act1-done") || f62("act2")) p("The company locked your ship down, so you took the locks off, one at a time.", f62("hearing-done") && "You argued for the thirty-one in front of the whole town.", f62("row-held") ? "You stood with the Lower Row, and it held." : f62("row-left") ? "You left while the Lower Row was being raided." : "", f62("letter-back") && "Somebody in good boots stole the letter, and you stole it back. She’s called Commander Sable.", (f62("act1-done") || f62("act2")) && "And then the gate to Earth went out.");
+    if (f62("act2")) p("The letter had been cut in four, so that no one person could bury it.", f62("pp-done") || f62("din-on") ? "One part was aboard the *Perpetua*, a liner that never docks, because the lady who owned it couldn’t bear to say where the lanes had gone." : "Three more parts went out with other couriers: to the *Perpetua*, to Ombra and to Tern.", f62("pp-done") && (f62("pp-tell") ? "You got up on the stage and told them." : "You told them it was a small adjustment."), f62("pp-done") && "Caldis Vo Annath came away with you. He’d only lost eleven wars.");
+    if (f62("om-done") || f62("la-done")) p("On Ombra, a company had turned the rain off. There was a part of the letter in a clerk’s drawer.", f62("om-done") && "It wasn’t the pumps that made the rain. It was the wood, and the wood had learned four thousand names. Ledger had been writing them down.", f62("om-off") ? "You took the collar off the oldest tree." : f62("om-farm") ? "You gave the farmers the key to the rain." : f62("om-hale") ? "You gave Mr. Hale the key to the rain, and he stayed." : "");
+    if (f62("tn-done") || f62("tn-rask")) p("On Tern, everybody had a lamp in the window, and nobody had any dinner.", f62("tn-done") && "Earth had sent them a ship. Landfall had shot it down, and nobody’d liked to say. The town’s part of the letter was in Aksel Rask’s sewing box. Patrolman Cass Idowu came with you, all twelve of him.", f62("tn-earth") ? "Tern signed the Common Air again, as equals." : f62("tn-league") ? "Tern went in with Landfall." : f62("tn-trade") ? "Tern’s sending ice and ships to Halfway." : f62("tn-own") ? "Tern owes nobody." : "");
+    if (f62("br-done") || f62("br-full")) p("Brendan’s Rest takes in anybody, and it was full.", f62("br-done") && "The plague was only a bad filter. You rang the bells, and the four parts turned into one page: Earth was closing the lanes itself, and it was sorry. It said, “One of two.” Moru Keeps-the-Door took the door off, and came along. So did Commander Sable, who turned out to be Caldis’s sister, and tired.");
+    if (f62("ac-done") || f62("a3-page")) p("On Secunda, five fleets were pointing guns at one another, and the Resident was on the kitchen floor. She had page two. Earth had run out of air. It hadn’t liked to mention it.", f62("ac-done") && (f62("end-league") ? "You asked for a league of nineteen worlds, and you got one." : f62("end-reform") ? "They’ve kept the flag. Every world’s got a key to it." : f62("end-charter") ? "The companies run the air, with a cap, and an inspector." : f62("end-none") ? "Every world’s choosing its own friends." : ""));
+    if (f62("fr-s") || f62("fr-b") || f62("fr-f")) p("And there’s Frankie. You’ve written six letters, and they’ve all come back.", (f62("fr-told") || f62("fr-wood")) && "Seven years ago Frankie asked you for a berth, and you said you were full. You weren’t.", f62("fr-rest") ? "Frankie had read every one, at Brendan’s Rest, and borrowed the stamp to send them back with." : f62("fr-cass") ? "Cass pulled somebody off a raft who drew ducks. They went on to Brendan’s Rest." : "", f62("fr-aboard") && "Frankie’s aboard now. It hasn’t been forgiven. It’s only for one night.");
+    if (f62("ch")) p("So you went.", f62("chi-done") ? `There were thirty-one million people in Chicago, and three old engines under the lake, and one of them had stopped. She’s going again.` : "Chicago’s got thirty-one million people, a year of air, and a mayor who didn’t want to be one. The engines are under the lake.");
     return o.map((t) => t.replace(/\*/g, ""));
   }
 
@@ -37417,12 +37583,12 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
         o.ranks = me.ranks = known2({ ...me, ranks: put3 }, l).ranks;
       } else if (q13.many) {
-        const ok2 = Array.isArray(a.powers) && a.powers.length === q13.many && new Set(a.powers).size === q13.many && a.powers.every((k) => q13.from.some((f61) => f61[0] === k));
+        const ok2 = Array.isArray(a.powers) && a.powers.length === q13.many && new Set(a.powers).size === q13.many && a.powers.every((k) => q13.from.some((f62) => f62[0] === k));
         o.powers = me.powers = ok2 ? [...a.powers] : q13.have;
-      } else if (q13.what === "last") o.last = me.last = q13.from.some((f61) => f61[0] === a.last) ? a.last : want.last;
+      } else if (q13.what === "last") o.last = me.last = q13.from.some((f62) => f62[0] === a.last) ? a.last : want.last;
       else {
         const have = known2(crewlike(me), l - 1, true)[q13.what], v = a[q13.what], list = [...Array(q13.slot)].map((_, i) => (p[q13.what] || [])[i] || have[i]);
-        list[q13.slot] = q13.from.some((f61) => f61[0] === v) ? v : want[q13.what][q13.slot] && q13.from.some((f61) => f61[0] === want[q13.what][q13.slot]) ? want[q13.what][q13.slot] : q13.from[0][0];
+        list[q13.slot] = q13.from.some((f62) => f62[0] === v) ? v : want[q13.what][q13.slot] && q13.from.some((f62) => f62[0] === want[q13.what][q13.slot]) ? want[q13.what][q13.slot] : q13.from[0][0];
         o[q13.what] = me[q13.what] = list;
       }
     }
