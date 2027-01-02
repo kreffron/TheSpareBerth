@@ -34,7 +34,7 @@ Nothing here decides what the game does. Every screen shows a message from the s
 
 ### The menu's seven pages
 
-- **Character.** Four sections that open: the numbers, reputation, training (path, trees, skill points), and what you carry into a fight. Closed by default except the numbers. The browser's page was two screens long; this is why.
+- **Character.** From 1.71 it's two pages behind one tab, with a pair of buttons under the faces: **Who you are** (the numbers, reputation, how you look) and **Training** (path, trees, skill points, knacks, techniques, powers). Keep whichever was open when somebody changes the face. The data for both still comes in the one `character` page. The browser's page was two screens long; this is why.
 - **Crew.** New in 1.67. One row for each person who has joined: face, with you or aboard, how they feel about you and how far to the next rank, the last thing that changed it, and what they do while aboard. Read-only.
 - **Inventory.** What's worn by whom. A thing you can't use says why.
 - **Map.** The place fills the box. Numbered spots, with the main story's marked in red and a followed mission's in blue. One button makes it larger.

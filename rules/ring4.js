@@ -4,7 +4,7 @@ const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 S3.cast({billy:['Billy, off the Ninepence','kc2'],eight:['Corporal Toft, number eight','ensign'],ordcap:['An officer of the order guard','trooper'],mrsk:['Mrs. Kettridge, whose boy got hurt','n-mrsk'],joss:['Joss Kettridge, aged eleven','bootboy'],soon:['Auntie Soon, noodles','n-soon'],bosun:['A bosun with a fiddle case','x-bosun'],keir:['Keir, of Landfall','jonas'],petra:['Petra Dunn, of Accounts','n-petra'],josune:['Big Josune, hiding','n-josune'],sched:['The Scheduler',null],stampb:['A boy who used to do the stamps','teo'],sweep:['A man with a broom','walk7'],gran4:['A small old lady','gran4'],soldl:['A Landfall girl in somebody else\'s boots','sunniva'],nurse4:['A nurse, asleep on her feet','walk6'],garden:['The gardener, and a donkey','gardn']});
 // ---------- thirty names ----------
 S3.side('names','Thirty Names',['a3-school'],[
- {f:'nm-1',at:['meadow',12,9,'A boy with a form he can\'t finish'],who:[['kidr2',12,8,1],['kidr',15,8,-1]],text:'The children in the meadow have only ever had numbers. There\'s a box on Mrs. Pruett\'s form, and it says NAME.',run:async $=>{await tell($,`He has a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
+ {f:'ty-1',at:['meadow',12,9,'A boy with a form he can\'t finish'],who:[['kidr2',12,8,1],['kidr',15,8,-1]],text:'The children in the meadow have only ever had numbers. There\'s a box on Mrs. Pruett\'s form, and it says NAME.',run:async $=>{await tell($,`He has a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
    kidr2: I'm stuck on number one.
    Number one says NAME.
    kidr2: I put "Fourteen." The stamp lady said it was a nice number, but it wouldn't go in the box.
@@ -13,7 +13,7 @@ S3.side('names','Thirty Names',['a3-school'],[
    await choose($,'All thirty of them have come over. They\'ve formed a line. Nobody told them to.',{ask:['"There are a lot of people on this ring. They\'ve all got names. Let\'s ask if they\'ve any to spare."',`kidr2: Can you do that? Have spare ones?
      tomas: My mother had nine for me. She only used the one.`,{lean:'p1',like:['neve',2]}],choose:['"You can call yourselves anything you want."',`It seems to be a bit too big for them.
      kidr: Could we *look* at some, first?`,{like:['neve',1]}]})}},
- {f:'nm-2',goal:'Ask around the ring for names that nobody\'s using. Five people ought to do it.',need:5,text:'You\'ve got a pocket full of names. Some of them are written down, and one\'s folded over twice.',parts:[
+ {f:'ty-2',goal:'Ask around the ring for names that nobody\'s using. Five people ought to do it.',need:5,text:'You\'ve got a pocket full of names. Some of them are written down, and one\'s folded over twice.',parts:[
   {f:'nn-pru',at:['arrivals',8,2,'Mrs. Pruett, and a drawer'],who:[['pruett',8,1,0]],run:async $=>{await tell($,`pruett: *Spare* ones? Well. There's the drawer.
      It's lost property. It's umbrellas, mostly. But there's a biscuit tin, and it's full of luggage tags.
      pruett: They're the ones who never came back for their bags. Thirty-one years of them. I couldn't throw them out. You can't, can you, once they're written down.
@@ -46,7 +46,7 @@ S3.side('names','Thirty Names',['a3-school'],[
      voll: I had one. It was only used for nine years.
      He tears the corner off a cartridge box. He folds it over, and then he folds it over again.
      voll: Don't read it out. Not where I can hear it. Give it to somebody who runs.`);$.set('nm-folded');$.like('moru',1)}}]},
- {f:'nm-3',id:'kidr2',at:['meadow',13,10,'Thirty children, sitting in a ring'],who:[['kidr2',12,8,1],['kidr',15,8,-1],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],text:'Thirty children have got thirty names. There\'s one who\'s still thinking about it.',run:async $=>{await tell($,`You put them all out on the grass, with a stone on each one so that they don't blow away.
+ {f:'ty-3',id:'kidr2',at:['meadow',13,10,'Thirty children, sitting in a ring'],who:[['kidr2',12,8,1],['kidr',15,8,-1],['pup1',17,10,-1.5],['pup2',11,11,2],['pup3',18,12,-2],['pup4',14,12,2.8]],text:'Thirty children have got thirty names. There\'s one who\'s still thinking about it.',run:async $=>{await tell($,`You put them all out on the grass, with a stone on each one so that they don't blow away.
    They go round, slowly, with their hands behind their backs. They read each one out loud to see what it does to their mouths.
    pup1: *Barnaby Rudge.* I'm having both of it.
    pup2: Is Zita taken? Zita sounds like you're falling off something.

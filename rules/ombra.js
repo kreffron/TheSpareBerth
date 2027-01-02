@@ -152,8 +152,8 @@ const LINK={ship:{'*':'tender'},terrace:{ship:'toship',rain:'torain','*':'down'}
 export const route=($,to)=>{const e=L2.extraRoute($,to);if(e)return e;const l=LINK[$.S.place];return l?l[to]||l['*']||null:null};
 export function main($){const x=k=>f($,k);
   // Juno's and Neve's (threads.js) come first where they stand, so that nobody's sent back for them: the band at the landing, as soon as Ledger's met; the parcel in the village, as soon as it's found
-  if(x('om')&&!x('om-done')){if(x('om-ledger')&&!x('ba-1')&&!x('la-done'))return[['lantern','ba-1']];if(x('om-thirteen')&&!x('pc-1')&&!x('ki-done')&&!x('om-voice'))return[['thirteen','pc-1']]}
-  const l=x('om')&&(L3.main($)||L2.main($));if(l)return l;if(!x('om-farid'))return[['terrace','farid']];if(!x('om-hale'))return[['rain','hale']];if(!x('ls-fight'))return[['laststep','on']];if(!x('om-ledger'))return[['lantern','ledger']];if(!x('me-pump'))return[['mere','pump']];if(!x('om-thirteen'))return[['thirteen','houses']];if(!x('om-voice'))return[['choir','tree']];if(!x('om-choice'))return[['choir','hale']];if(!x('om-done'))return[['ship','leave']];return[]}
+  if(x('om')&&!x('om-done')){if(x('me-pump')&&!x('fk-1')&&!x('om-thirteen')&&!x('om-voice'))return[['mere','fk-1']];if(x('om-ledger')&&!x('jb-1')&&!$.S.quests?.band?.d&&!x('la-done'))return[['lantern','jb-1']];if(x('om-thirteen')&&!x('pc-1')&&!x('ki-done')&&!x('om-voice'))return[['thirteen','pc-1']]}
+  const l=x('om')&&(L3.main($)||L2.main($));if(l)return l;if(!x('om-farid'))return[['terrace','farid']];if(!x('om-hale'))return[['rain','hale']];if(!x('ls-fight'))return[['laststep',x('ga-1')?'on':'ga-1']];if(!x('om-ledger'))return[['lantern','ledger']];if(!x('me-pump'))return[['mere','pump']];if(!x('om-thirteen'))return[['thirteen','houses']];if(!x('om-voice'))return[['choir','tree']];if(!x('om-choice'))return[['choir','hale']];if(!x('om-done'))return[['ship','leave']];return[]}
 Object.assign(EXTRA,NEXT,L3.NEXT,L4.NEXT,Play.NEXT);
 export const here=$=>f($,'om')||f($,'pp-done');
 export const ENTRY={ship:[20,2],terrace:[1,6],rain:[1,5],moot:[13,12],laststep:[1,2],hollow:[1,7],lantern:[1,4],mere:[1,4],thirteen:[1,6]};

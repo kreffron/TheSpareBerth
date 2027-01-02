@@ -94,6 +94,12 @@ Seven kinds of enemy use another kind's model. Each has one mark that nobody els
 
 From 1.70 you don't have to work out which: after each `travel` the core sends `weather`, with `kind` (`snow`, `mist`, `rain` or null) and `hard` from 0 to 1, whenever it's changed. Draw what it says, and keep it until the next one. It's all in `rules/weather.js`.
 
+From 1.71 the Winter Garden on the Perpetua does the same with `gloom`. When the roof closes (the film `petals`), it stays closed, and the lamps stay out: `shut` is true and `lit` is 0. Each of the three breakers brings back a third of them, and `lit` says how many. When it's over, `shut` is false, and the petals open again. While it's dark, the light that the captain carries does most of the work, so turn it up.
+
+**The gate on the Last Step** (Ombra, from 1.71). Where the way down narrows to one square, at 10,4, two leaves of old iron stand open between two stone piers, with a bolt as long as your arm on the upper side. On the lower side the paint's been worn off in two bands, one at chest height and one at the height of a child's hands. There's a wooden bucket just below it, against the wall. A whole chapter is about these things, so build them to be looked at from a meter away.
+
+**A crate laid for tea** (Ombra, the mere, from 1.71). Chief Harker's upturned crate, at 25,10: a flask, three steel cups, and his helmet on the ground beside it.
+
 ## Who's who in a fight, at a glance
 
 Seven sorts of enemy do one particular thing, and each carries a mark after its name, on the tag over its head. The browser draws them as plain characters, each in its own color. Use them as they are, or draw your own to match: what matters is that the same sort always has the same mark.

@@ -9436,6 +9436,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
         ["pip-ear", `cass!: Pipaluk's put a mark on the ice, sir, where your ear was. She says it's the best listening place on the Strand.`],
         ["pip-ice", `tomas!: I've been over your sum about the ice. I hoped that you'd got it wrong. You'd got it right, and you'd spelled "thickness" two ways.`],
         ["sw-board", `tomas!: All those green lights, and I didn't look. I was too happy. That's how it's done, you know. That's how every one of them's done.`],
+        ["ga-carry", `tomas!: The bucket's out at the end of Farid's beans. He writes that it leaks. He's put "still."`],
+        ["ga-bolt", `juno!: You know that bolt? The wood's still doing it. Nan Orla wrote. Every night, clang, clang, clang. She says it's very proud of it.`],
+        ["ga-oil", `neve!: I keep thinking about those hinges. I'd rather it had been rusty. I can't tell you why.`],
+        ["ga-left", `tomas!: I moved it an inch, you know. The bucket. I've been wondering whether I ought to have.`],
+        ["fk-form", `ledger!: Chief Harker said that he kept my form. I did keep a copy. I have now written on it who was at the gate.`],
+        ["fk-oil", `juno!: He went back and he opened it. Afterward. I don't know what I'm meant to do with that.`],
+        ["fk-doubt", `tomas!: His cup rattled. Did you hear it? I've marked a great many essays, and I know what it looks like when somebody's seen it, and doesn't want to.`],
+        ["fk-no", `juno!: I've never been threatened before by anybody who did the washing up after.`],
         ["ba-cut", `juno!: I've still got that punch. I keep meaning to drop it in something deep.`],
         ["ba-law", `juno!: "With the mark of a parent." I've written it up on the galley wall. Tomas says that it isn't a recipe.`],
         ["ba-paid", `juno!: A hundred and fifty marks. I worked out what the whole terrace would come to. Don't ask me. It's a stupid number.`],
@@ -11530,104 +11538,104 @@ p1|We’ve got a ship. We’ll take them ourselves.
   var init_edges = __esm({
     "rules/edges.js"() {
       EDGE2 = {
-        "arrivals|Masked Order Captain": [-1, -4, 0],
-        "baggage|House Blade Oren": [2, -1, 0.5],
-        "baggage|Masked Corporal": [0, -3, -1.5],
-        "baggage|Porter, paid in jam": [-1.5, -3, -0.5],
-        "bay|Commander Sable": [5, 0, 1],
-        "bay|Overseer Maddox": [8.5, 8, 9],
-        "casino|A Guest With a Knife": [-9.5, -7.5, -7],
-        "causeway|Captain Merrily Hogg": [7.5, -3, -1.5],
-        "causeway|Cordon Cleanser": [10, 12, 11],
-        "causeway|The Street Sweeper": [11, 4.5, 7],
-        "causeway|Wrecker Chief": [0.5, -3.5, 0.5],
-        "cells|Wrecker Mate": [-3.5, -5.5, -3.5],
-        "choir|Chief Harker": [-1.5, -3.5, -3],
-        "cloister|House Blade Captain": [4, 3, 3.5],
-        "crew|Guard Captain Halloran": [5, -1, 1.5],
-        "cutter|Cutter Sergeant": [-1, 1, 0.5],
-        "dark|The Twelfth": [6.5, 8, 5.5],
-        "deep|Shaft Stalker": [2.5, 1, 2],
-        "door|Cordon Cleanser": [2, -0.5, 1.5],
-        "door|Masked Adept": [10.5, 7, 8],
-        "drive|Hull Mender": [-3.5, -4, -3.5],
-        "drive|Masked Rearguard": [1, -2.5, -2],
-        "el|Continuance Sergeant": [3.5, 10, 11.5],
-        "floor|Sock Guard": [0.5, 1.5, 2.5],
-        "gallery|Gallery Stalker": [7, 5, 9],
-        "glass|Lieutenant Lisle": [-2.5, -6.5, -3.5],
-        "guard|Guard": [3, 2, 4],
-        "helm|Lieutenant Lisle": [3.5, -2.5, 0.5],
-        "hollow|Old Gardener, the Deaf One": [11.5, 8, 10.5],
-        "hulk|Landfall Sergeant": [-2.5, -4.5, -3.5],
-        "hulk|The Night Nurse": [6.5, 0.5, 4],
-        "intake|The Sweeper": [3, 2, 3],
-        "kestrel|Desperate Pilot": [4, 2, 4.5],
-        "kestrel|Varo": [2, 0, 3.5],
-        "kettle|Bailiff Boilerman": [3, 2, 2.5],
-        "kettle|Landfall Welder": [-2.5, -5, -4.5],
-        "kettle|The Digger’s Left Hand": [6, 1, 5],
-        "lanes|Landfall Captain Voll": [-3, -5.5, -5],
-        "lanes|Masked Adept": [-1, -4, 0.5],
-        "lanes|Masked Colonel": [-0.5, -3, -1.5],
-        "lanes|Masked Sergeant": [-1, -5, -4.5],
-        "lantern|Big Olwen": [10.5, 5.5, 5.5],
-        "lantern|Old Gardener": [3.5, 0, 2],
-        "laststep|Pruner": [9, 7, 4.5],
-        "long|Masked Order Captain": [0.5, -3.5, -1.5],
-        "long|Office Guard with a filing cabinet": [-2.5, -5, -5],
-        "loop|Meter Man Doyle": [-3.5, -6, -4.5],
-        "lungs|The Ship-Lifter": [-1.5, -6, -3],
-        "meadow|Masked Handler": [-0.5, -3, -1],
-        "mere|Lily Skimmer": [6, 0, 3.5],
-        "mere|The Dredger": [1, -2, -0.5],
-        "mere|Warden Brandt": [1.5, -2, 1],
-        "mile|Bailiff Collector": [0, -4, 0],
-        "mile|Ice Hunter": [0.5, -2, -1],
-        "mile|Landfall Outrider": [1.5, 1, 1.5],
-        "mile|The Bear": [13, 10, 12.5],
-        "mile|The Digger": [12, 4, 4.5],
-        "mile|The Old Plow": [-0.5, -2.5, 0],
-        "mine|Shaft Gunner": [13, 10.5, 12],
-        "ninth|House Captain": [4, -1.5, 1.5],
-        "pier|Meter Captain": [-1, -5.5, -6],
-        "plague|Cordon Cleanser": [3.5, 9, 7],
-        "post|Freight Cutter": [-1, -3, -1.5],
-        "post|Marine Sergeant": [1, -7.5, -6.5],
-        "prom|House Butler, assisting": [-5.5, -7, -7.5],
-        "prom|Masked Breaker": [5, 0.5, 4.5],
-        "redoubt|Landfall Captain Voll": [1, -3.5, -2.5],
-        "redoubt|Landfall Jonas": [3, -2, 1.5],
-        "refectory|Cordon Proctor Chief": [2, 4, 3],
-        "residence|Masked Colonel": [3.5, -0.5, 1.5],
-        "river|Continuance Sergeant": [3.5, 10.5, 6.5],
-        "river|Sorting Machine": [-8, -8.5, -6],
-        "seabed|Pipe Claw": [5.5, 0, 1.5],
-        "seabed|The Trawler": [1, -3.5, -1.5],
-        "ship|Boarding Sergeant": [0.5, -5, -4.5],
-        "ship|Stowaway Drone": [0.5, 1, 3],
-        "ship|Wrecker": [8, 0.5, 1.5],
-        "skerry|Bailiff Rifle": [4, -1.5, -1],
-        "skerry|Bailiff Sergeant": [0, -3.5, -1],
-        "skerry|Landfall Rifle": [2, -3, -1.5],
-        "slips|Continuance Dockmaster": [9, 3, 5.5],
-        "spine|Masked Breacher": [13, 9, 10.5],
-        "stair|Bailiff Chief": [-6, -9, -8],
-        "stair|Man with the Matches": [-8.5, -8, -6.5],
-        "stones|Masked Handler": [3.5, 3, 2.5],
-        "strand|Bailiff Sergeant": [6, 6, 6],
-        "strand|Mr. Stubbs, from Dray": [3.5, 1.5, 2],
-        "strand|Professor Quell": [4, 0.5, 4],
-        "suites|Academy Porter": [6, 3.5, 1.5],
-        "suites|House Butler": [0.5, 1.5, 1.5],
-        "suites|House Valet": [-2, -6, -4],
-        "terrace|Clearance Sergeant": [-3.5, -5, -4.5],
-        "thirteen|Chief Harker": [0, -3.5, -2.5],
+        "arrivals|Masked Order Captain": [-1.5, -4, -2],
+        "baggage|House Blade Oren": [1, -1, 0],
+        "baggage|Masked Corporal": [2, -4, -3],
+        "baggage|Porter, paid in jam": [-0.5, -5.5, -3],
+        "bay|Commander Sable": [5, 0.5, 3],
+        "bay|Overseer Maddox": [13, 7.5, 8.5],
+        "casino|A Guest With a Knife": [-10, -9.5, -9],
+        "causeway|Captain Merrily Hogg": [7.5, 0, 1],
+        "causeway|Cordon Cleanser": [10, 11.5, 11.5],
+        "causeway|The Street Sweeper": [9, 5.5, 7],
+        "causeway|Wrecker Chief": [0, -4, 0.5],
+        "cells|Wrecker Mate": [-2.5, -3.5, -2.5],
+        "choir|Chief Harker": [-0.5, -4.5, -4],
+        "cloister|House Blade Captain": [7, 4, 4],
+        "crew|Guard Captain Halloran": [4.5, -0.5, 1.5],
+        "cutter|Cutter Sergeant": [13, 1, 1],
+        "dark|The Twelfth": [7, 9, 6.5],
+        "deep|Shaft Stalker": [4, 1.5, 1],
+        "door|Cordon Cleanser": [-0.5, 0, 2],
+        "door|Masked Adept": [12, 6, 10],
+        "drive|Hull Mender": [-4, -4, -3.5],
+        "drive|Masked Rearguard": [-2, -3, -3.5],
+        "el|Continuance Sergeant": [8, 10.5, 11],
+        "floor|Sock Guard": [1.5, 1, 2],
+        "gallery|Gallery Stalker": [7.5, 5, 9.5],
+        "glass|Lieutenant Lisle": [-3.5, -6.5, -5],
+        "guard|Guard": [4, 2, 2.5],
+        "helm|Lieutenant Lisle": [3, -1, 0],
+        "hollow|Old Gardener, the Deaf One": [12.5, 8, 10.5],
+        "hulk|Landfall Sergeant": [-4, -5, -4],
+        "hulk|The Night Nurse": [8, 0, 3.5],
+        "intake|The Sweeper": [0.5, 1, 2.5],
+        "kestrel|Desperate Pilot": [2.5, 3, 3],
+        "kestrel|Varo": [0, -2.5, 0.5],
+        "kettle|Bailiff Boilerman": [3, 2, 3],
+        "kettle|Landfall Welder": [-3, -5, -5.5],
+        "kettle|The Digger’s Left Hand": [4, 1, 4],
+        "lanes|Landfall Captain Voll": [-5, -5.5, -4],
+        "lanes|Masked Adept": [0.5, -3, 1.5],
+        "lanes|Masked Colonel": [1, -4.5, -1.5],
+        "lanes|Masked Sergeant": [-3, -5.5, -4.5],
+        "lantern|Big Olwen": [8.5, 7, 5],
+        "lantern|Old Gardener": [1, -1, 0.5],
+        "laststep|Pruner": [8, 5, 2],
+        "long|Masked Order Captain": [-2.5, -4, -2],
+        "long|Office Guard with a filing cabinet": [11, -7, -5],
+        "loop|Meter Man Doyle": [-2, -6, -5.5],
+        "lungs|The Ship-Lifter": [-2.5, -6, -4.5],
+        "meadow|Masked Handler": [-0.5, -2.5, -2],
+        "mere|Lily Skimmer": [8.5, 0.5, 3],
+        "mere|The Dredger": [1, -2, -2],
+        "mere|Warden Brandt": [2, -3.5, 0],
+        "mile|Bailiff Collector": [0.5, -3, -1],
+        "mile|Ice Hunter": [-0.5, -2, 0],
+        "mile|Landfall Outrider": [0, 2, 2.5],
+        "mile|The Bear": [13, 10.5, 13],
+        "mile|The Digger": [11, 4, 6],
+        "mile|The Old Plow": [1, -1.5, 1.5],
+        "mine|Shaft Gunner": [13, 10.5, 12.5],
+        "ninth|House Captain": [5, -1.5, 2.5],
+        "pier|Meter Captain": [-2, -5, -4],
+        "plague|Cordon Cleanser": [5.5, 9, 7],
+        "post|Freight Cutter": [1.5, -3, -2.5],
+        "post|Marine Sergeant": [-2.5, -7.5, -6],
+        "prom|House Butler, assisting": [-5.5, -8.5, -7.5],
+        "prom|Masked Breaker": [2, 0.5, 2],
+        "redoubt|Landfall Captain Voll": [-0.5, -3, -3.5],
+        "redoubt|Landfall Jonas": [3, -1, 2.5],
+        "refectory|Cordon Proctor Chief": [3, 4.5, 4.5],
+        "residence|Masked Colonel": [4, -0.5, 1.5],
+        "river|Continuance Sergeant": [1.5, 10, 8],
+        "river|Sorting Machine": [7, -6.5, -6.5],
+        "seabed|Pipe Claw": [3.5, -0.5, 1],
+        "seabed|The Trawler": [1.5, -3.5, -2],
+        "ship|Boarding Sergeant": [-0.5, -6.5, -3.5],
+        "ship|Stowaway Drone": [13, 2, 3],
+        "ship|Wrecker": [8, -1, -0.5],
+        "skerry|Bailiff Rifle": [1.5, -3, -1.5],
+        "skerry|Bailiff Sergeant": [0.5, -3, -1.5],
+        "skerry|Landfall Rifle": [2, -2, -2.5],
+        "slips|Continuance Dockmaster": [7.5, 2.5, 4],
+        "spine|Masked Breacher": [13, 10, 13],
+        "stair|Bailiff Chief": [-7.5, -9.5, -9.5],
+        "stair|Man with the Matches": [-6.5, -9, -9.5],
+        "stones|Masked Handler": [3.5, 2.5, 1.5],
+        "strand|Bailiff Sergeant": [8.5, 4, 5],
+        "strand|Mr. Stubbs, from Dray": [7, 9, 6],
+        "strand|Professor Quell": [3.5, 0.5, 5.5],
+        "suites|Academy Porter": [1, -1, 0.5],
+        "suites|House Butler": [2, 1, 1.5],
+        "suites|House Valet": [-4, -6.5, -4.5],
+        "terrace|Clearance Sergeant": [-4.5, -6, -4.5],
+        "thirteen|Chief Harker": [0, -3.5, -3.5],
         "thirteen|Clearance Sergeant": [2, 0.5],
-        "tunnel|Scrubber, off its lead": [5.5, -1.5, 3],
+        "tunnel|Scrubber, off its lead": [5, -1, 3],
         "undercroft|Steward": [13, 13, 13],
-        "undercroft|The Lung": [9, 5.5, 8],
-        "under|Deputy Crane": [2.5, -1, 0]
+        "undercroft|The Lung": [12, 5.5, 7.5],
+        "under|Deputy Crane": [3.5, -2, -0.5]
       };
     }
   });
@@ -11849,6 +11857,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (side2 === "masked") return { trooper: "masked", raider: "masked", gunner: "maskgun", enforcer: "maskboss" }[kind];
     if (own3) return pick3(kind);
     if (side2 === "spacer" && /trooper|gunner/.test(kind)) return pick3("raider");
+  }
+  function unpick(S) {
+    const F2 = S.flags, q13 = S.quests || {};
+    if (q13.band && !F2.has("jb-1")) {
+      F2.add("jb-1");
+      if (!q13.batch2) F2.delete("ba-1");
+    }
+    if (q13.names && !q13.name) {
+      for (const i of [1, 2, 3]) if (F2.has("nm-" + i)) F2.add("ty-" + i);
+    }
   }
   var FACE, MASKED, SPACER, MEN, AS, own_k, own, halve, WARM, WARMER, OLD, HOME2, LEAN2, FACTIONS, SPOILS, DIFFICULTY, SLOW2, TAG, METAL, STEEP, Story;
   var init_story = __esm({
@@ -12737,6 +12755,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
           }
           d.mv = 2;
           this.S = { ...d, flags: new Set(d.flags), money: d.money ?? 60, bag: d.bag ?? { frag: 1 } };
+          unpick(this.S);
           if (fitHull(this.S) && !d.flags.includes("anchor")) {
             if (d.place === "ship") [this.S.x, this.S.y] = at3("ship", d.x, d.y);
             for (const q13 of d.left?.ship || []) [q13.x, q13.y] = at3("ship", q13.x, q13.y);
@@ -14726,7 +14745,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         dunes: ["The dunes, at sunset."]
       };
       hold = ($) => $.ui.fx?.("reel", { k: "hold", cap: [] });
-      reel = ($, k, more3) => $.ui.fx ? $.ui.fx("reel", { k, cap: WORDS[k], more: more3 }) : $.say(WORDS[k].map((t) => ["", t]));
+      reel = ($, k, more3, cap = WORDS[k]) => $.ui.fx ? $.ui.fx("reel", { k, cap, more: more3 }) : $.say(cap.map((t) => ["", t]));
     }
   });
 
@@ -14924,6 +14943,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           await $.say(a2.ok ? [["", a2.id === "bread" ? "It takes a ration bar out of your hand, wrapper and all, and it goes away to be sick in private." : "It goes on for about a minute. Neither of you blinks. In the end, it remembers something that it had to do on the other side of the pond."]] : [["", "It has a beak like a bolt cutter. You do get the switch. You’ll have the mark for a month."]]);
         }
         $.set(k);
+        await $.ui.refresh?.();
         const left3 = Object.keys(LAMP).filter((q13) => !f10($, q13)).length;
         if (left3) return $.goal(`${left3 === 1 ? "One more breaker" : "Two more breakers"} to find in the Winter Garden.`);
         await $.say([["", "The lamps come up, green and gold. The petals stop, with about a hand’s breadth to go, and there’s one single flake of frost, coming down through the gap, turning over and over."], ["", "She’s sitting on the bench, in the big coat. She’s been crying. She doesn’t seem to mind that you can see."], ["varma", "He was so bad at dying. He kept on making plans. He’d say, “When we get to Brendan’s Rest,” and I’d say, “Yes.” I said yes to everything. I thought that it was kind."], ["varma", "And he looked at me, right at the end, and he said, “Ishani. You do know that I know?”"], ["varma", "And I said, “Know what, darling?”"]]);
@@ -17855,7 +17875,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       f21 = ($, ...x) => $.has(...x);
       O2.cast({ osgood: ["Mr. Osgood, of Accounts", "walk5"], mahin: ["Mahin, from row four", "walk4"], sami: ["Sami, who was a Pruner", "walk"] });
       O2.side("band", "Six Days Old", ($) => f21($, "om-ledger"), [{
-        f: "ba-1",
+        f: "jb-1",
         at: ["lantern", 14, 2, "A clerk with a punch, and a baby"],
         who: [["osgood", 15, 2, -1.5], ["mahin", 13, 2, 1.5]],
         text: ($) => f21($, "ba-law") ? "The company bands every baby on Ombra with its share of the terrace’s debt. You found the line that says a parent has to agree. Mahin didn’t." : f21($, "ba-paid") ? "The company bands every baby on Ombra with its share of the terrace’s debt. You paid one share off. Juno counted the others." : f21($, "ba-on") ? "The company bands every baby on Ombra with its share of the terrace’s debt. You let the clerk do his job." : "The company bands every baby on Ombra with its share of the terrace’s debt. This one hasn’t got a band. She hasn’t got a water book, either.",
@@ -17894,6 +17914,91 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if (a.id === "pay") $.pay(-150);
           if (!f21($, "ba-on")) await tell($, `mahin: I hadn't given her a name yet. I didn't want them to have it.
    juno!: Give her a long one. Make them write it out.`);
+        }
+      }]);
+      O2.side("gate", "The Gate", ($) => f21($, "om-hale", "sd-done", "py-done") && !f21($, "om-thirteen"), [{
+        f: "ga-1",
+        at: ["laststep", 9, 4, "An iron gate, standing open"],
+        text: ($) => f21($, "ga-carry") ? "There’s a gate on the Last Step, with the bolt on the upper side. Parisa’s bucket was on the lower side. Tomas has it now." : f21($, "ga-bolt") ? "There’s a gate on the Last Step. It had a bolt on the upper side. It hasn’t now." : f21($, "ga-oil") ? "There’s a gate on the Last Step, with the bolt on the upper side. It’s been shut once. Somebody still comes down and oils it." : "There’s a gate on the Last Step, with the bolt on the upper side. Parisa’s bucket is on the lower side, where she left it.",
+        run: async ($) => {
+          await tell($, `There's a gate across the steps. You'd nearly walked straight through it, because it's open. It's iron, and it's a good deal higher than it needs to be.
+   juno!: That isn't a lock. It's only a bolt.
+   tomas!: I expect it's to keep things from coming up.
+   juno!: What things?
+   She puts her lamp against the lower side. The paint's come off it, in a band, at about the height of your chest. There's another band underneath, at the height of your knee.
+   neve!: That's hands.
+   neve!: Those ones are small.
+   There's a bucket, just below the gate. Somebody's stood it in against the wall, so that nobody would fall over it. There are two letters on the handle, done with a hot wire.
+   tomas!: P. R.
+   He doesn't pick it up.
+   tomas!: She put her name on everything. We only had the one bucket. I don't know who she thought would take it.
+   tomas!: Farid wrote that she'd died on the steps, of the heat. I've thought about it a good deal. I'd always given her somewhere to sit down.`);
+          const a = await choose($, "You can still see the light from here. It's about thirty steps up. Tomas has put his hands in his pockets.", {
+            carry: ['"It was on its way up. Bring it."', `He picks it up. There's a split down one side. He looks into it, as if there might be something left.
+    tomas!: It's very light.
+    tomas!: No, it would be. I'm being silly.
+    He carries it by the handle, a little way out from his leg, the way you carry a full one.`, { set: "ga-carry", like: ["tomas", 3], lean: "m1" }],
+            bolt: ['"Juno. Have that bolt off."', `It's as long as her arm. It takes her four minutes, and she doesn't say one word to it. Then she throws it down the steps, and it rings on every one.
+    When it's stopped, something a long way below you has a try at it.
+    wood: …Clang. Clang. Clang.
+    juno!: That's it. You've got it.`, { set: "ga-bolt", like: ["juno", 2], lean: "p1" }],
+            look: ["Have a look at the bolt.", "", { skill: "perception", dc: 14, win: `There's a plate on it, under the rust. *Fitted by Meliora Clearance, for the safety of the public.* There's a date, in the dry year.
+    And there's no rust on the hinges. You put your thumb on one, and it comes away black, and wet.
+    juno!: That's oil. That's this year's.
+    neve!: Who comes down here to oil a gate that's open?
+    Nobody can think of anybody that they'd like to meet.`, lose: `It's rust, mostly. It comes off in your hand. Tomas asks whether you'd mind leaving it alone, and he asks very nicely.`, won: "ga-oil", lost: "ga-left", lean: "h1" }],
+            leave: ["Leave it all where it is.", `tomas!: Yes. She'd put it out of the way. She'd want it there, in case somebody… Yes.
+    He moves it an inch nearer the wall. Then he comes after you, and he doesn't put his lamp on for quite some time.`, { set: "ga-left", like: ["tomas", 1] }]
+          });
+          if (a.id !== "leave") await tell($, `You go through it one at a time. Everybody keeps their elbows in.`);
+        }
+      }]);
+      O2.side("flask", "Three Cups", ($) => f21($, "me-pump"), [{
+        f: "fk-1",
+        at: ["mere", 25, 10, "A man with a flask of tea"],
+        who: [["harker", 26, 10, -1.57]],
+        text: ($) => f21($, "fk-doubt") ? "Chief Harker asked you, over a cup of tea, to turn round. You asked him what he’d do if the gate had been for nothing. He thought about it." : "Chief Harker asked you, over a cup of tea, to turn round. He was very civil. You didn’t.",
+        run: async ($) => {
+          await tell($, `There's a man at the end of the boards, by himself, next to an upturned crate. He's about sixty, with short gray hair. He's laid the crate like a table, with a flask and three cups, and he's put his helmet on the ground, where nobody will trip on it.
+   harker: Good morning, Captain. Mr. Reyhani. Good morning, both of you. I've only brought three cups. I'm sorry about that.
+   juno!: Where's everybody else?
+   harker: At breakfast. I don't care for an audience, when I'm asking for something.
+   He pours. He wipes the neck of the flask, and he holds out a cup with the handle toward you.
+   harker: I'm Harker. There's a path behind me that isn't on my map. I think that you're about to go down it. I'd like you to go home instead, and I'd like to tell you why.
+   harker: There are two hundred people up there. They get their water from a company. If there's no company, then there isn't any water. I've seen that. I was here.
+   harker: Everybody thinks it's a wicked man who shuts a gate. It's only whoever can count.
+   tomas!: And what did you count?
+   harker: Four days of water. There were more people than that.
+   He looks at Tomas for a moment, quite kindly.
+   harker: Reyhani. I think I knew a Reyhani.
+   tomas!: It's a common name.
+   harker: It used to be.`);
+          const a = await choose($, "It's good tea. Behind him, a long way off across the water, there's a row of white lamps, and none of them's moving.", {
+            form: ['"Who told you that it was four days?"', `harker: It came on a form. I never met whoever wrote it. I'd have liked to. It was the only thing that anybody sent me, that whole year, that was clear.
+    He holds his cup in both hands.
+    harker: I've still got it. I don't know if he kept a copy.`, { set: "fk-form", lean: "h1" }],
+            oil: f21($, "ga-oil") && ['"You oil the hinges."', `He's pouring, and he doesn't spill any.
+    harker: Every spring. It's a good gate. It oughtn't to squeak.
+    juno!: It's open.
+    harker: Yes. I came back and opened it, afterward. You'd be surprised how few people ask me about that.
+    Nobody asks him about that.`, { set: "fk-oil", like: ["juno", 1], lean: "h1" }],
+            why: ['"What if it was never the company that made the rain?"', "", { skill: "persuasion", dc: 15, win: `He takes the question seriously. He turns his cup round, a quarter at a time, until the handle's back where it was.
+    harker: Then there'd have been enough. And I'd have shut it for nothing.
+    There's a small noise. It's the cup, against the side of the flask. He puts it down.
+    harker: So you can see that it can't be that.`, lose: `harker: Then somebody would have told me.
+    He says it straightaway. He's sure of it. You think that he's been sure of it for a long time.`, won: "fk-doubt", lost: "fk-no", lean: "h1" }],
+            no: ['"Thank you for the tea. No."', `harker: No. I thought not.
+    He rinses your cup out in the mere, and dries it, and looks at it against the light.
+    harker: It was nice to be asked, I expect. It was nice to ask.`, { set: "fk-no", like: ["juno", 1] }]
+          });
+          if (a.id === "form") await tell($, `ledger: I have a question about the form. It will keep.`);
+          await tell($, `harker: I'll be along this evening, then. I'd have any children somewhere else.
+   He picks up the flask, and puts his helmet under his arm. He says good morning to all of you again, one at a time. Then he goes off along the boards, and he doesn't look round to see whether you've changed your mind.
+   neve!: He's left us the crate.
+   neve!: I didn't tell him my name. Did anybody tell him my name?
+   Something's moving, under the boards. It's trying something out. It's got his voice very nearly right.
+   wood: Good morning. Good morning. Good morning.
+   juno!: No. Don't you learn that one.`);
         }
       }]);
       O2.side("parcel", "One Parcel", ($) => f21($, "om-thirteen"), [{
@@ -19902,7 +20007,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await $.say([["dacre", "Mind the big one. She’s a bit deaf."], ["", "He’s sitting in the roots as if somebody had built them to fit him. One’s round his ankle. Another one’s come up by his hand, with its end curled over, and there’s water in it."], ["dacre", "Dacre. I was the driver. Turned my ankle. The others heard the voice, and they were off, no lights, no signals. So I sat down, and I thought, well, that’s me."], ["dacre", "And it brought me a drink."]]);
     const a = await $.ask("He’s been here for eight days. He looks better than you do.", [{ id: "hold", text: "“It’s got you by the ankle.”" }, { id: "say", text: "“What does it say to you?”" }, { as: "medic", id: "ank", to: "hold", text: "Have a look at the ankle.", say: [["", "It’s been set well. There’s a twist of bark in it that’s taken the swelling down. You’ve known surgeons who’d have made more of a mess of it."]] }, { id: "home", like: ["neve", 1], text: "“There’ll be people looking for you.”" }]);
     await $.say(a.id === "hold" ? [["dacre", "That’s a splint."], ["", "It is."]] : a.id === "say" ? [["dacre", "Names, mostly. I didn’t know what they were. So I told it some of mine. My mum. My old dog. It does the dog really well."], ["wood", "*Biscuit*. Good boy. Biscuit."]] : [["dacre", "There won’t, you know. There’s a form. After three days, they fill in the form."], ["you", "Not if nobody hands it in."]]);
-    await $.say([["dacre", "It’s the Chief you want to worry about, mate. Harker. I drove him nine years. He never once said where to. He’d just say left."], ["dacre", "He was here in the dry year. There was a gate, at the Last Step, with people coming up to it. He’d been told to shut it, and he shut it."], ["dacre", "I never heard him raise his voice. He’d say good morning to you by name."], ["", "He’s stopped smiling."]]);
+    await $.say([["dacre", "It’s the Chief you want to worry about, mate. Harker. I drove him nine years. He never once said where to. He’d just say left."], ["dacre", "He was here in the dry year. There was a gate, at the Last Step, with people coming up to it. He’d been told to shut it, and he shut it."], ...f27($, "ga-1") && has8($, "tomas") ? [["tomas", "Yes. We came through it."]] : [], ["dacre", "I never heard him raise his voice. He’d say good morning to you by name."], ["", "He’s stopped smiling."]]);
     await $.say(only($, [["", "Then the root lets go of his ankle. They all do: all over the hollow, there’s a sort of rustle, as they pull their hands in."], ["dacre", "That’s her. That’s the big one. She does this bit every night."], ["juno", "I don’t do shrub."]]));
     const won = await $.fight([["walker", 14, 7, "Old Gardener, the Deaf One"], ["drone", 11, 8, "Pruner 1"], ["drone", 12, 4, "Pruner 2"], ["tender", 14, 11, "The Grafter"], ["gnats", 12, 10, "Saw Flies"]], { scale: 0.6, goal: { type: "guard", ward: ["enforcer", 24, 5, "Dacre", "dacre"], text: "She thinks that he’s a weed. Keep Dacre on his feet.", waves: [{ at: 3, foes: [["drone", 8, 6, "Pruner 5"], ["walker", 9, 9, "Old Gardener 2"]] }] } });
     await $.say(won ? [["", "She has a brass plate, under the moss: *No. 1. Please be patient. I am learning.*"], ["tomas", "Two hundred years. She’s been doing the same thirty meters. She’s been so careful."]].filter((l) => !CREW2.has(l[0]) || has8($, l[0])) : [["", "You’ve been planted, up to the elbows, in a nice straight line. Dacre’s digging you out with a boot."], ["dacre", "She’s gone off. She was ever so pleased with you."]]);
@@ -19976,7 +20081,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     await (await Promise.resolve().then(() => (init_deepen(), deepen_exports))).lapse($, "hide");
     await $.say([["", "There are a great many of them. They’re coming up the path between the arches with the tanks on their backs, and the ones in front have stopped, because there’s a small boy in the way."], ["teo", "You can’t come in. You’ve not wiped yourselves."], ["kip", "There’s a kid. Sarge, there’s a… There’s doors. They’re all different colors."]].map((l) => l[0] === "kip" && f27($, "kip-friend") ? ["brandt", "There’s a child. It’s not on the… There’s doors. They’re all different colors."] : l));
     if (f27($, "brandt-doubt")) await $.say([["brandt", "I said I was lost! Stand down! These are, there are people here, I’ve counted them! There are thirteen!"], ["ledger", "That is correct."]]);
-    await $.say([["", "The man at the back hasn’t got a mask on. He’s about sixty, with short gray hair, and he’s carrying his helmet under his arm, as you would in a friend’s house."], ["harker", "Thirteen. I’d thought there might be."], ["harker", "Orla Brannigan. Addresses, second floor. I had you down for the dry year. I’ve always wondered."], ["orla", "You were at the gate."], ["harker", "Yes."], ["harker", "The yellow door first, please. Then work along."]]);
+    await $.say([...f27($, "fk-1") ? [["", "The man at the back hasn’t got a mask on. He’s carrying his helmet under his arm, as you would in a friend’s house."], ["harker", "Good evening, Captain. I did say."]] : [["", "The man at the back hasn’t got a mask on. He’s about sixty, with short gray hair, and he’s carrying his helmet under his arm, as you would in a friend’s house."]], ["harker", "Thirteen. I’d thought there might be."], ["harker", "Orla Brannigan. Addresses, second floor. I had you down for the dry year. I’ve always wondered."], ["orla", "You were at the gate."], ["harker", "Yes."], ["harker", "The yellow door first, please. Then work along."]]);
     const a = await $.ask("Nan Orla hasn’t moved off her step. Behind you, thirteen little round windows have gone dark.", [{ id: "line", text: "Nobody gets past the first door." }, { id: "wood", text: "Put your hand on the ground. “Help.”", if: f27($, "ra-name") || f27($, "ra-ask") || f27($, "ha-name") }, { as: "soldier", id: "sol", to: "names", text: "“Squad! Ground arms!”", say: [["", "You’ve still got the voice. Thirty years of drill sergeants come up with it."], ["", "Eight tanks hit the ground, before anybody’s had time to wonder who you are."], ["you", "Now, look at who’s in front of you. They’re going to tell you their names."]] }, { id: "names", text: "“Tell them your names. All of you. Loudly.”", skill: "persuasion", dc: 15, lever: ["su-done"] }]);
     if (f27($, "de-done")) await $.say([["", "And there’s something else, coming up through the trees behind them, as big as a hay cart, with all sixty of its lamps lit. “EXCUSE ME,” it says. “THESE ARE GUESTS.”"]]);
     const ease = f27($, "de-done") || a.id === "wood" || a.id === "names" && a.ok;
@@ -20292,7 +20397,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   async function tuesday($) {
     await $.ui.fx?.("fade");
-    await $.say(every2($, [["", "You’d meant to leave on Monday. Then there was a gate to hang, and a hole in the Rain Office. And now it’s Tuesday."], ["", "It’s still raining. It’s got better at it. Everybody’s standing out in it."], ["nasrin", "Two things. Two things, and then there’s cake. It’s mushroom. I’ve apologized already."], ["nasrin", "Item one. We’re having the map done again. It’s going to have a village on it."], ["hale", f28($, "py-burn") ? "I’d got quite a nice hand. I’m doing it with the other one. It’s come out a bit wobbly." : "I’ve got quite a nice hand."], ["nasrin", "Two. Orange Runners. " + (f28($, "sd-lost") ? "There’s seven of them come up. She went over that floor with a hairpin. Zahra says" : f28($, "sd-four") ? "There’s eleven of them come up. They’d rolled under the wall, when the cart went off. Zahra says" : "There’s eighty-one of them come up. Zahra says") + " they go to whoever’s hands are cleanest, and then she looked round, so it’s whoever’s are dirtiest."], ["zahra", "There’s one for the wood. It’s going down there, and it’s having a stick."], ["", "A yellow door’s leaning up against the barn, drying. It hasn’t got a house yet."]]));
+    await $.say(every2($, [["", "You’d meant to leave on Monday. Then there was a gate to hang, and a hole in the Rain Office. And now it’s Tuesday."], ["", "It’s still raining. It’s got better at it. Everybody’s standing out in it."], ["nasrin", "Two things. Two things, and then there’s cake. It’s mushroom. I’ve apologized already."], ["nasrin", "Item one. We’re having the map done again. It’s going to have a village on it."], ["hale", f28($, "py-burn") ? "I’d got quite a nice hand. I’m doing it with the other one. It’s come out a bit wobbly." : "I’ve got quite a nice hand."], ["nasrin", "Two. Orange Runners. " + (f28($, "sd-lost") ? "There’s seven of them come up. She went over that floor with a hairpin. Zahra says" : f28($, "sd-four") ? "There’s eleven of them come up. They’d rolled under the wall, when the cart went off. Zahra says" : "There’s eighty-one of them come up. Zahra says") + " they go to whoever’s hands are cleanest, and then she looked round, so it’s whoever’s are dirtiest."], ["zahra", "There’s one for the wood. It’s going down there, and it’s having a stick."], ...f28($, "ga-carry") ? [["", "There’s a bucket at the end of row six, with a split down one side. It’s full, and it’s running out of the split, and nobody will let you move it."], ["farid", "It never did hold water. You couldn’t tell her."]] : [], ["", "A yellow door’s leaning up against the barn, drying. It hasn’t got a house yet."]]));
     {
       const a2 = await $.ask("You’ve been given a plate.", [{ id: "cake", text: "Try the mushroom cake." }, { id: "door", text: "Go and look at the yellow door." }, { id: "rain", text: "Stand out in the rain with the rest of them." }]);
       await $.say(a2.id === "cake" ? [["", "She drinks some of it. It’s terrible. You have a second piece, because Nasrin’s watching."]] : a2.id === "door" ? [["", "There’s a bell on it already. Two of the children are holding the door up, so that a third one can ring it."]] : [["", "It goes down the back of your neck. Nobody tells you to come in out of it. On this terrace, nobody would."]]);
@@ -21312,14 +21417,15 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   function main7($) {
     const x = (k) => f30($, k);
     if (x("om") && !x("om-done")) {
-      if (x("om-ledger") && !x("ba-1") && !x("la-done")) return [["lantern", "ba-1"]];
+      if (x("me-pump") && !x("fk-1") && !x("om-thirteen") && !x("om-voice")) return [["mere", "fk-1"]];
+      if (x("om-ledger") && !x("jb-1") && !$.S.quests?.band?.d && !x("la-done")) return [["lantern", "jb-1"]];
       if (x("om-thirteen") && !x("pc-1") && !x("ki-done") && !x("om-voice")) return [["thirteen", "pc-1"]];
     }
     const l = x("om") && (main6($) || main5($));
     if (l) return l;
     if (!x("om-farid")) return [["terrace", "farid"]];
     if (!x("om-hale")) return [["rain", "hale"]];
-    if (!x("ls-fight")) return [["laststep", "on"]];
+    if (!x("ls-fight")) return [["laststep", x("ga-1") ? "on" : "ga-1"]];
     if (!x("om-ledger")) return [["lantern", "ledger"]];
     if (!x("me-pump")) return [["mere", "pump"]];
     if (!x("om-thirteen")) return [["thirteen", "houses"]];
@@ -22374,7 +22480,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       any9 = ($, ...x) => $.any(...x);
       S3.cast({ billy: ["Billy, off the Ninepence", "kc2"], eight: ["Corporal Toft, number eight", "ensign"], ordcap: ["An officer of the order guard", "trooper"], mrsk: ["Mrs. Kettridge, whose boy got hurt", "n-mrsk"], joss: ["Joss Kettridge, aged eleven", "bootboy"], soon: ["Auntie Soon, noodles", "n-soon"], bosun: ["A bosun with a fiddle case", "x-bosun"], keir: ["Keir, of Landfall", "jonas"], petra: ["Petra Dunn, of Accounts", "n-petra"], josune: ["Big Josune, hiding", "n-josune"], sched: ["The Scheduler", null], stampb: ["A boy who used to do the stamps", "teo"], sweep: ["A man with a broom", "walk7"], gran4: ["A small old lady", "gran4"], soldl: ["A Landfall girl in somebody else's boots", "sunniva"], nurse4: ["A nurse, asleep on her feet", "walk6"], garden: ["The gardener, and a donkey", "gardn"] });
       S3.side("names", "Thirty Names", ["a3-school"], [
-        { f: "nm-1", at: ["meadow", 12, 9, "A boy with a form he can't finish"], who: [["kidr2", 12, 8, 1], ["kidr", 15, 8, -1]], text: "The children in the meadow have only ever had numbers. There's a box on Mrs. Pruett's form, and it says NAME.", run: async ($) => {
+        { f: "ty-1", at: ["meadow", 12, 9, "A boy with a form he can't finish"], who: [["kidr2", 12, 8, 1], ["kidr", 15, 8, -1]], text: "The children in the meadow have only ever had numbers. There's a box on Mrs. Pruett's form, and it says NAME.", run: async ($) => {
           await tell($, `He has a real form. He's done FAVORITE FOOD, and it says ALL OF IT.
    kidr2: I'm stuck on number one.
    Number one says NAME.
@@ -22385,7 +22491,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
      tomas: My mother had nine for me. She only used the one.`, { lean: "p1", like: ["neve", 2] }], choose: ['"You can call yourselves anything you want."', `It seems to be a bit too big for them.
      kidr: Could we *look* at some, first?`, { like: ["neve", 1] }] });
         } },
-        { f: "nm-2", goal: "Ask around the ring for names that nobody's using. Five people ought to do it.", need: 5, text: "You've got a pocket full of names. Some of them are written down, and one's folded over twice.", parts: [
+        { f: "ty-2", goal: "Ask around the ring for names that nobody's using. Five people ought to do it.", need: 5, text: "You've got a pocket full of names. Some of them are written down, and one's folded over twice.", parts: [
           { f: "nn-pru", at: ["arrivals", 8, 2, "Mrs. Pruett, and a drawer"], who: [["pruett", 8, 1, 0]], run: async ($) => {
             await tell($, `pruett: *Spare* ones? Well. There's the drawer.
      It's lost property. It's umbrellas, mostly. But there's a biscuit tin, and it's full of luggage tags.
@@ -22438,7 +22544,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
             $.like("moru", 1);
           } }
         ] },
-        { f: "nm-3", id: "kidr2", at: ["meadow", 13, 10, "Thirty children, sitting in a ring"], who: [["kidr2", 12, 8, 1], ["kidr", 15, 8, -1], ["pup1", 17, 10, -1.5], ["pup2", 11, 11, 2], ["pup3", 18, 12, -2], ["pup4", 14, 12, 2.8]], text: "Thirty children have got thirty names. There's one who's still thinking about it.", run: async ($) => {
+        { f: "ty-3", id: "kidr2", at: ["meadow", 13, 10, "Thirty children, sitting in a ring"], who: [["kidr2", 12, 8, 1], ["kidr", 15, 8, -1], ["pup1", 17, 10, -1.5], ["pup2", 11, 11, 2], ["pup3", 18, 12, -2], ["pup4", 14, 12, 2.8]], text: "Thirty children have got thirty names. There's one who's still thinking about it.", run: async ($) => {
           await tell($, `You put them all out on the grass, with a stone on each one so that they don't blow away.
    They go round, slowly, with their hands behind their backs. They read each one out loud to see what it does to their mouths.
    pup1: *Barnaby Rudge.* I'm having both of it.
@@ -23576,15 +23682,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     S.port = k;
     const first3 = !begun($, k);
     await leaving($, was3);
-    await $.ui.fx?.("space", "flying");
-    await tell($, $.next("fly", [
+    await reel($, "flight", { to: k, n: S.flew = (S.flew || 0) + 1 }, [$.next("fly", [
       `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,
       `Five days.`,
       `Quiet, between places.`,
       `Juno flies with her boots off. She says she can feel it through the floor.`,
       `Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,
       `There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`
-    ].filter((t, i) => i || over(S, "pp"))));
+    ].filter((t, i) => i || over(S, "pp"))).replace(/'/g, "’")]);
     await $.move("ship", 21, 7);
     await $.floor();
     $.muster(false);
@@ -36489,6 +36594,11 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/weather.js
   init_places();
+  function gloom($, place = $.S.place) {
+    if (place !== "garden" || !$.has("gd-walk") || $.has("gd-done")) return null;
+    const n = ["gb1", "gb2", "gb3"].filter((k) => $.has(k)).length;
+    return n > 2 ? null : { shut: true, lit: +(n / 3).toFixed(2) };
+  }
   var SKY = { strand: ["snow", 0.45], skerry: ["snow", 0.35], mile: ["snow", 1], redoubt: ["snow", 0.6], farlight: ["snow", 0.8], door: ["mist", 0.5], stair: ["mist", 0.9], causeway: ["mist", 1], stones: ["mist", 0.6], orchard: ["mist", 0.35] };
   function weather($, place = $.S.place) {
     const g = SKY[place];
@@ -37348,7 +37458,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         people: (people21[$.place]?.(S) || []).map((q13) => ({ id: q13.id, x: q13.x, y: q13.y, turn: q13.turn || 0, pose: q13.rest || null }))
       };
     };
-    let sky = { kind: null, hard: 0 };
+    let sky = { kind: null, hard: 0 }, dim = "null";
+    const roof2 = (place) => {
+      const g = gloom(S, place), t = JSON.stringify(g);
+      if (t !== dim) {
+        dim = t;
+        send({ t: "gloom", shut: !!g, lit: g ? g.lit : 1 });
+      }
+    };
     const io = { send, ask: ask2, r: () => S.r(), seed: () => 1 + Math.floor(S.r() * 1e6) };
     const ui = {
       line: (w2, t, o) => ask2({ t: "line", who: w2, name: PEOPLE[w2]?.[0] || null, text: t, radio: !!o?.radio, came: !!o?.came, ...w2 ? {} : { how: how(t) } }).then(() => {
@@ -37380,8 +37497,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           sky = w2;
           send({ t: "weather", kind: w2.kind, hard: w2.hard });
         }
+        roof2(place);
       },
       refresh() {
+        roof2(S.S.place);
       },
       party(us) {
         send({ t: "party", party: us.map(plainUnit) });

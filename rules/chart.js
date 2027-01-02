@@ -38,9 +38,10 @@ async function open($){const l=chart($),ui=$.ui.chart;let k;
 const leaving=async($,was)=>{if(MAP[was]&&over($.S,was)&&WORDS['left-'+was]&&!f($,'left-'+was)){$.set('left-'+was);await reel($,'left-'+was)}};
 export async function fly($,k){const S=$.S,was=port(S);if(k===was)return;if(hot($))return tell($,STAY[was]);await parting($);
   if(k==='ac'){if(!await goodbye($,'ac','to any of them'))return;await leaving($,was);S.port='ac';await undone($);return Ring.start($)}
-  (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await leaving($,was);await $.ui.fx?.('space','flying');await tell($,$.next('fly',[
+  (S.goals||={})[was]=S.goal;S.port=k;const first=!begun($,k);await leaving($,was);// The days in between. One line, over the ship; more says where you're going and which of its looks to use
+  await reel($,'flight',{to:k,n:S.flew=(S.flew||0)+1},[$.next('fly',[
     `The *Perpetua* had a string quartet. You've got Tomas, telling the engine about his knee.`,`Five days.`,`Quiet, between places.`,
-    `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))));
+    `Juno flies with her boots off. She says she can feel it through the floor.`,`Six days, and one shower. There's a rota. There's a second rota, for arguing about the rota.`,`There's a star that you steer by, and it isn't where it was when the light left. Nobody mentions it.`].filter((t,i)=>i||over(S,'pp'))).replace(/'/g,'’')]);
   await $.move('ship',21,7);await $.floor();$.muster(false);if(!await hail($))await grain($);await onTheWay($);await late($,k);
   if(first)return BEGIN[k]($);
   $.goal(over(S,k)?chartGoal(S):S.goals[k]||S.goal);if(over(S,k))await arrive($,k);await $.ui.refresh?.()}

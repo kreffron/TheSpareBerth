@@ -18,16 +18,17 @@ for x in a:
     if x=='--':groups.append([])
     else:groups[-1].append(x)
 if len(groups)==1 and len(groups[0])==2:groups=[[groups[0][0]],[groups[0][1]]]
+BOSS={k:int(u)/100 for u,l in json.load(open('tools/bosses.json')).items() if u.isdigit() for k in l}
 def target(i,act,big,lv):
     t=TARGET[i][act]
-    return min(.985,t-UNDER[i] if big else t+OVER[i]+(.01 if lv<=2 and i==0 else 0))
+    return min(.985,t-big if big else t+OVER[i]+(.01 if lv<=2 and i==0 else 0))
 for i,files in enumerate(groups[:3]):
     T={}
     for f in files:
         for o in json.load(open(f)):
             if o['n']:q=T.setdefault(o['place']+'|'+o['lead'],[0,0,[],o.get('world')]);q[0]+=o['w'];q[1]+=o['n'];q[2]+=o['lv']
     for k,(w,n,lv,world) in T.items():
-        l=sorted(lv)[len(lv)//2];act=ACT.get(world,0 if l<=7 else 1 if l<=16 else 2);t=target(i,act,bool(BIG.search(k)),l)
+        l=sorted(lv)[len(lv)//2];act=ACT.get(world,0 if l<=7 else 1 if l<=16 else 2);t=target(i,act,BOSS.get(k,0),l)
         p=(w+4*t)/(n+4);d=(L(min(.985,max(.02,p)))-L(t))/.41*.9;e=E.setdefault(k,[2,0]);d=max(-6,min(5,d))
         if i<2:e[i]=round(max(-10,min(13,e[i]+d))*2)/2
         else:

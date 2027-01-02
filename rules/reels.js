@@ -53,4 +53,4 @@ export const WORDS={
 // Go dark, and stay dark while the next place is got ready, because there’s a film waiting on the far side of it
 export const hold=$=>$.ui.fx?.('reel',{k:'hold',cap:[]});
 // Whatever’s drawing the game shows it. If nothing is, the words still get said
-export const reel=($,k,more)=>$.ui.fx?$.ui.fx('reel',{k,cap:WORDS[k],more}):$.say(WORDS[k].map(t=>['',t]));
+export const reel=($,k,more,cap=WORDS[k])=>$.ui.fx?$.ui.fx('reel',{k,cap,more}):$.say(cap.map(t=>['',t]));

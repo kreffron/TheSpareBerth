@@ -10,7 +10,7 @@ The words live in `rules/reels.js`, so they are in the script. Never write a cap
 
 `game/reel.js` has every shot of these: where the camera starts and ends, how long, and what moves. Build each one to match it. The gate to Earth closing is an effect of its own, `gateclose`, not a film.
 
-## Act 2 (15 films, directed in the browser in version 1.70)
+## Act 2 (15 films and the flight, directed in the browser in versions 1.70 and 1.71)
 
 These are no longer placeholders. `game/reel.js` has every one, under "Act 2, shot properly" and "Act 2's big moments": where the camera stands and what it looks at for each shot (`eye([where], [at what])`, in meters), how long it lasts, and what moves. Match the framing and the order. Make it look better than the browser can.
 
@@ -32,6 +32,8 @@ Worlds are spheres with the painted surfaces in `unreal/Reference/planets/`. Lig
 | `left-tn` | The first time you leave Tern | `tern` backwards | 1. Looking back past us. 2. Start on the town's lamps, close enough to count; pull back until they're one light; and the sun comes up over the edge behind it. 10 s. |
 | `left-br` | The first time you leave Brendan's Rest | You're the only one going the other way | 1. Us, going out. 2. The island, and lights still coming in. |
 
+| `flight` | Every trip between worlds, from 1.71 | The road, and where it goes | Short, about 7.5 s, and seen often, so it's never quite the same. `with.more.to` is where you're going (`pp`, `om`, `tn`, `br`, `ac`) and `with.more.n` counts the trips: take it modulo three. 1. One of three: she comes up past us and away; she passes over our heads; she swings round and lines up. 2. From behind, going away: the galaxy low across the frame, and one star straight ahead, the color of the world you're going to. She gets smaller until she's nearly it. The caption is how long it takes. This takes the place of the old `space` `flying`. |
+
 ### In the place, with the people who are there
 
 These take the place of effects that used to have no camera of their own (`stumble`, `house`, `rain`, `unhinge`, `lamps`). The core still sends `house`, `rain` and `lamps` as effects as well: `house` just before its film, and the other two just after, to leave the place as it should be. Don't play anything for those if the film's just shown it. Put everybody back where they were at the end.
@@ -39,7 +41,7 @@ These take the place of effects that used to have no camera of their own (`stumb
 | Film | Where | The idea | Shots |
 |---|---|---|---|
 | `stumbles` | The Perpetua, the casino | The ship misses a step | 1. A row of full glasses on a dark shelf, close, with the crew out past them. The lights go. 2. The same, and the whole picture leans six degrees and comes back. The glasses slide an inch to the left. |
-| `petals` | The Perpetua, the Winter Garden | The sky goes away | 1. The floor goes: a lurch, seen from the knees. 2. Straight up. Ten great petals come over, one after another, and the stars go out behind them. 3. Dark. One click. Leave it dark for the next lines. |
+| `petals` | The Perpetua, the Winter Garden | The sky goes away | 1. The floor goes: a lurch, seen from the knees. 2. Straight up. Ten great petals come over, one after another, and the stars go out behind them. 3. Dark. One click. **The roof stays shut** (1.71): leave it shut and dark for the walk, and do what `gloom` says from then on. The petals don't quite meet: there's a gap the width of a hand in the middle, with one star in it, and the story uses it. |
 | `house` | The Perpetua, the opera | How many of them, and how little of you | 1. From behind the captain, slowly in past the shoulder, to all those faces. 2. From the back row, over their heads: a tiny figure on a big stage. The spotlight comes on. |
 | `rains` | Ombra, the Choir | One drop, and then all of it | 1. The captain, close. One drop goes by the face. Everybody looks up. 2. From the ground, looking up the trunks: it arrives. 3. Back and up, until they're small, in a wood full of rain. |
 | `lampsout` | Tern, Skerry, at night | They go to her | 1. A lit window, across the street. It goes out, and a lantern comes out of the door. 2. High, over the whole hill: window after window goes out, and from each one a lantern sets off, all toward one house. 3. Down in the snow with them, walking, to Una's door. |

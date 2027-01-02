@@ -2,7 +2,7 @@
 # seven plays of a fight in one game are nearly the same sample.   python3 tools/edgepool.py edgesA.js 'A_%d_*.json' edgesB.js 'B_%d_*.json' …      (%d: 1 Normal, 2 Hard, 3 Tough)
 import json,sys,math,re,glob,collections
 src=open('tools/edgefit.py').read();BIG=re.compile(re.search(r"BIG=re\.compile\(r'([^']*)'",src)[1]);L=lambda p:math.log(p/(1-p))
-ACT={'a1':0,'pp':1,'om':1,'tn':1,'br':1,'ac':2,'ch':2};TARGET={1:[.97,.93,.90],2:[.80,.75,.70],3:[.90,.85,.80]};UNDER={1:.06,2:.09,3:.075};OVER={1:.008,2:.012,3:.01}
+ACT={'a1':0,'pp':1,'om':1,'tn':1,'br':1,'ac':2,'ch':2};TARGET={1:[.97,.93,.90],2:[.80,.75,.70],3:[.90,.85,.80]};BOSS={k:int(u)/100 for u,l in json.load(open('tools/bosses.json')).items() if u.isdigit() for k in l};OVER={1:.008,2:.012,3:.01}
 def load(f):return {k:[float(x) for x in v.split(',')] for k,v in re.findall(r'"((?:[^"])+)":\[([^\]]+)\]',open(f).read())}
 def edge(E,k,d):
     t=E.get(k)
@@ -25,11 +25,17 @@ for v in D.values():
     if len(pts)<2:continue
     N=sum(p[2] for p in pts);me=sum(p[0]*p[2] for p in pts)/N;ml=sum(p[1]*p[2] for p in pts)/N
     num+=sum(n*(e-me)*(l-ml) for e,l,n in pts);den+=sum(n*(e-me)**2 for e,l,n in pts)
-S=-num/den;print('one step of edge moves the odds by',round(S,3));S=min(.45,max(.2,S))
+S=-num/den if den else .414;print('one step of edge moves the odds by',round(S,3));S=min(.45,max(.2,S))
 out={k:list(v) for k,v in cur.items()};moved=0;pred=collections.defaultdict(lambda:[0,0])
 for (k,d),v in D.items():
-    world,lv=W[k];act=ACT.get(world,1);t=TARGET[d][act]-UNDER[d] if BIG.search(k) else min(.985,TARGET[d][act]+OVER[d]);n=sum(q[2] for q in v)
-    c=(sum(q[2]*(L(min(.985,max(.03,(q[1]+4*t)/(q[2]+4))))+S*q[0]) for q in v))/n;now=edge(cur,k,d);want=(c-L(t))/S;new=now+(want-now)*n/(n+21);new=max(-10,min(13,round(new*2)/2))
+    world,lv=W[k];act=ACT.get(world,1);t=TARGET[d][act]-BOSS[k] if k in BOSS else min(.985,TARGET[d][act]+OVER[d]);n=sum(q[2] for q in v)
+    # the level at which all the batches together would have won as often as they did. (Averaging each batch's own odds flatters a fight that goes very well for one party and very badly for another)
+    lo,hi=-8,12;won=sum(q[1] for q in v)+1.2*t
+    for _ in range(40):
+        c=(lo+hi)/2;e_=sum(q[2]/(1+math.exp(-(c-S*q[0]))) for q in v)+1.2*t
+        if e_<won:lo=c
+        else:hi=c
+    now=edge(cur,k,d);want=(c-L(t))/S;new=now+(want-now)*n/(n+9);new=max(-10,min(13,round(new*2)/2))
     e=out.setdefault(k,[1.0,0.0])
     if d==3:
         while len(e)<3:e.append((e[0]+e[1])/2)

@@ -5,7 +5,7 @@ const f=($,...x)=>$.has(...x);
 O2.cast({osgood:['Mr. Osgood, of Accounts','walk5'],mahin:['Mahin, from row four','walk4'],sami:['Sami, who was a Pruner','walk']});
 
 // ---------- Juno: the band ----------
-O2.side('band','Six Days Old',$=>f($,'om-ledger'),[{f:'ba-1',at:['lantern',14,2,'A clerk with a punch, and a baby'],who:[['osgood',15,2,-1.5],['mahin',13,2,1.5]],
+O2.side('band','Six Days Old',$=>f($,'om-ledger'),[{f:'jb-1',at:['lantern',14,2,'A clerk with a punch, and a baby'],who:[['osgood',15,2,-1.5],['mahin',13,2,1.5]],
  text:$=>f($,'ba-law')?'The company bands every baby on Ombra with its share of the terrace’s debt. You found the line that says a parent has to agree. Mahin didn’t.':f($,'ba-paid')?'The company bands every baby on Ombra with its share of the terrace’s debt. You paid one share off. Juno counted the others.':f($,'ba-on')?'The company bands every baby on Ombra with its share of the terrace’s debt. You let the clerk do his job.':'The company bands every baby on Ombra with its share of the terrace’s debt. This one hasn’t got a band. She hasn’t got a water book, either.',
  run:async $=>{
   await tell($,`There's a folding table on the landing, with a cash box on it, and a thing like a stapler. A woman's standing in front of it with a baby. She's holding it the way you hold something that you've been told to hand over.
@@ -41,6 +41,86 @@ O2.side('band','Six Days Old',$=>f($,'om-ledger'),[{f:'ba-1',at:['lantern',14,2,
   if(a.id==='pay')$.pay(-150);
   if(!f($,'ba-on'))await tell($,`mahin: I hadn't given her a name yet. I didn't want them to have it.
    juno!: Give her a long one. Make them write it out.`)}}]);
+
+// ---------- Tomas: the gate (1.71) ----------
+// Farid says she died on the steps. Dacre, Harker and the wood all talk about a gate. This is where you walk through it, before any of them has.
+O2.side('gate','The Gate',$=>f($,'om-hale','sd-done','py-done')&&!f($,'om-thirteen'),[{f:'ga-1',at:['laststep',9,4,'An iron gate, standing open'],
+ text:$=>f($,'ga-carry')?'There’s a gate on the Last Step, with the bolt on the upper side. Parisa’s bucket was on the lower side. Tomas has it now.':f($,'ga-bolt')?'There’s a gate on the Last Step. It had a bolt on the upper side. It hasn’t now.':f($,'ga-oil')?'There’s a gate on the Last Step, with the bolt on the upper side. It’s been shut once. Somebody still comes down and oils it.':'There’s a gate on the Last Step, with the bolt on the upper side. Parisa’s bucket is on the lower side, where she left it.',
+ run:async $=>{
+  await tell($,`There's a gate across the steps. You'd nearly walked straight through it, because it's open. It's iron, and it's a good deal higher than it needs to be.
+   juno!: That isn't a lock. It's only a bolt.
+   tomas!: I expect it's to keep things from coming up.
+   juno!: What things?
+   She puts her lamp against the lower side. The paint's come off it, in a band, at about the height of your chest. There's another band underneath, at the height of your knee.
+   neve!: That's hands.
+   neve!: Those ones are small.
+   There's a bucket, just below the gate. Somebody's stood it in against the wall, so that nobody would fall over it. There are two letters on the handle, done with a hot wire.
+   tomas!: P. R.
+   He doesn't pick it up.
+   tomas!: She put her name on everything. We only had the one bucket. I don't know who she thought would take it.
+   tomas!: Farid wrote that she'd died on the steps, of the heat. I've thought about it a good deal. I'd always given her somewhere to sit down.`);
+  const a=await choose($,'You can still see the light from here. It\'s about thirty steps up. Tomas has put his hands in his pockets.',{
+   carry:['"It was on its way up. Bring it."',`He picks it up. There's a split down one side. He looks into it, as if there might be something left.
+    tomas!: It's very light.
+    tomas!: No, it would be. I'm being silly.
+    He carries it by the handle, a little way out from his leg, the way you carry a full one.`,{set:'ga-carry',like:['tomas',3],lean:'m1'}],
+   bolt:['"Juno. Have that bolt off."',`It's as long as her arm. It takes her four minutes, and she doesn't say one word to it. Then she throws it down the steps, and it rings on every one.
+    When it's stopped, something a long way below you has a try at it.
+    wood: …Clang. Clang. Clang.
+    juno!: That's it. You've got it.`,{set:'ga-bolt',like:['juno',2],lean:'p1'}],
+   look:['Have a look at the bolt.','',{skill:'perception',dc:14,win:`There's a plate on it, under the rust. *Fitted by Meliora Clearance, for the safety of the public.* There's a date, in the dry year.
+    And there's no rust on the hinges. You put your thumb on one, and it comes away black, and wet.
+    juno!: That's oil. That's this year's.
+    neve!: Who comes down here to oil a gate that's open?
+    Nobody can think of anybody that they'd like to meet.`,lose:`It's rust, mostly. It comes off in your hand. Tomas asks whether you'd mind leaving it alone, and he asks very nicely.`,won:'ga-oil',lost:'ga-left',lean:'h1'}],
+   leave:['Leave it all where it is.',`tomas!: Yes. She'd put it out of the way. She'd want it there, in case somebody… Yes.
+    He moves it an inch nearer the wall. Then he comes after you, and he doesn't put his lamp on for quite some time.`,{set:'ga-left',like:['tomas',1]}]});
+  if(a.id!=='leave')await tell($,`You go through it one at a time. Everybody keeps their elbows in.`)}}]);
+
+// ---------- Chief Harker: three cups (1.71) ----------
+// He burns a village, and he’d only ever been talked about. Now he’s asked you first.
+O2.side('flask','Three Cups',$=>f($,'me-pump'),[{f:'fk-1',at:['mere',25,10,'A man with a flask of tea'],who:[['harker',26,10,-1.57]],
+ text:$=>f($,'fk-doubt')?'Chief Harker asked you, over a cup of tea, to turn round. You asked him what he’d do if the gate had been for nothing. He thought about it.':'Chief Harker asked you, over a cup of tea, to turn round. He was very civil. You didn’t.',
+ run:async $=>{
+  await tell($,`There's a man at the end of the boards, by himself, next to an upturned crate. He's about sixty, with short gray hair. He's laid the crate like a table, with a flask and three cups, and he's put his helmet on the ground, where nobody will trip on it.
+   harker: Good morning, Captain. Mr. Reyhani. Good morning, both of you. I've only brought three cups. I'm sorry about that.
+   juno!: Where's everybody else?
+   harker: At breakfast. I don't care for an audience, when I'm asking for something.
+   He pours. He wipes the neck of the flask, and he holds out a cup with the handle toward you.
+   harker: I'm Harker. There's a path behind me that isn't on my map. I think that you're about to go down it. I'd like you to go home instead, and I'd like to tell you why.
+   harker: There are two hundred people up there. They get their water from a company. If there's no company, then there isn't any water. I've seen that. I was here.
+   harker: Everybody thinks it's a wicked man who shuts a gate. It's only whoever can count.
+   tomas!: And what did you count?
+   harker: Four days of water. There were more people than that.
+   He looks at Tomas for a moment, quite kindly.
+   harker: Reyhani. I think I knew a Reyhani.
+   tomas!: It's a common name.
+   harker: It used to be.`);
+  const a=await choose($,'It\'s good tea. Behind him, a long way off across the water, there\'s a row of white lamps, and none of them\'s moving.',{
+   form:['"Who told you that it was four days?"',`harker: It came on a form. I never met whoever wrote it. I'd have liked to. It was the only thing that anybody sent me, that whole year, that was clear.
+    He holds his cup in both hands.
+    harker: I've still got it. I don't know if he kept a copy.`,{set:'fk-form',lean:'h1'}],
+   oil:f($,'ga-oil')&&['"You oil the hinges."',`He's pouring, and he doesn't spill any.
+    harker: Every spring. It's a good gate. It oughtn't to squeak.
+    juno!: It's open.
+    harker: Yes. I came back and opened it, afterward. You'd be surprised how few people ask me about that.
+    Nobody asks him about that.`,{set:'fk-oil',like:['juno',1],lean:'h1'}],
+   why:['"What if it was never the company that made the rain?"','',{skill:'persuasion',dc:15,win:`He takes the question seriously. He turns his cup round, a quarter at a time, until the handle's back where it was.
+    harker: Then there'd have been enough. And I'd have shut it for nothing.
+    There's a small noise. It's the cup, against the side of the flask. He puts it down.
+    harker: So you can see that it can't be that.`,lose:`harker: Then somebody would have told me.
+    He says it straightaway. He's sure of it. You think that he's been sure of it for a long time.`,won:'fk-doubt',lost:'fk-no',lean:'h1'}],
+   no:['"Thank you for the tea. No."',`harker: No. I thought not.
+    He rinses your cup out in the mere, and dries it, and looks at it against the light.
+    harker: It was nice to be asked, I expect. It was nice to ask.`,{set:'fk-no',like:['juno',1]}]});
+  if(a.id==='form')await tell($,`ledger: I have a question about the form. It will keep.`);
+  await tell($,`harker: I'll be along this evening, then. I'd have any children somewhere else.
+   He picks up the flask, and puts his helmet under his arm. He says good morning to all of you again, one at a time. Then he goes off along the boards, and he doesn't look round to see whether you've changed your mind.
+   neve!: He's left us the crate.
+   neve!: I didn't tell him my name. Did anybody tell him my name?
+   Something's moving, under the boards. It's trying something out. It's got his voice very nearly right.
+   wood: Good morning. Good morning. Good morning.
+   juno!: No. Don't you learn that one.`)}}]);
 
 // ---------- Neve: one parcel ----------
 O2.side('parcel','One Parcel',$=>f($,'om-thirteen'),[{f:'pc-1',at:['thirteen',21,9,'Somebody asleep, under the boat racks'],who:[['sami',22,9,-1.5]],
