@@ -164,11 +164,11 @@ B.chapter({f:'br-tune',goal:'Brother Malachy left his tune lying about: in the b
      A horrible noise comes from the Long Ward. It's beds. They've gone to push them together, without waiting to be asked.
      ita: Is that a yes?
      There's one man still at the table, with his arms folded. His wife's in bed nine.`,{set:'me-land',like:['moru',3]}],
-    tents:['"Put them on the strand. Tents, and boats. We take the filters to them, and nobody inside has to move."',`vance: It'd work. It's sensible. It'd halve the risk, if the cordon comes. They'd be outside.
+    tents:['"Put them on the strand. Tents, and boats. We take the filters out to them."',`vance: It'd work. It's sensible. It'd halve the risk, if the cordon comes. They'd be outside.
      moru!: Outside.
      moru!: Yes. It is better than nothing. It is a good deal better than nine minutes.
      She's looking at the hinge.`,{set:'me-tents',like:['cass',1]}],
-    swap:['"Who here is well enough to go? There are beds at Tern. There are beds at Halfway. Make the room."',`Two hundred people look hard at the ceiling. Then somebody puts his hand up, and he's got a bandage on it.
+    swap:['"Who here is well enough to go? There are beds at Tern, and at Halfway."',`Two hundred people look hard at the ceiling. Then somebody puts his hand up, and he's got a bandage on it.
      He says it was nice, that's all, and he hadn't liked to say.
      Sixty of them, in the end.
      ita: Well, you shower of chancers.`,{if:any($,'tn-trade','tn-earth','tn-league','pp-tell'),set:'me-swap',like:['moru',2]}]});

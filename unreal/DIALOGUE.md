@@ -27,6 +27,11 @@ Both fonts are in `assets/font` and are SIL OFL.
 ## Which message does what
 
 - `line`: `name` null means the narrator. `*Stars*` are italics. Answer `{}` on Space, Enter, click or A.
+- The narrator's lines carry `how`. Decided on 2 January 2027: act out what can be seen, and keep a narrator for the rest.
+  - `how: "act"`: somebody does something you could watch (“She folds it in half.”). Stage it: play the movement on whoever the line's about, hold for about as long as the line would take to read, and don't show or speak the words. If you haven't got a movement for it yet, show the line as before. Nothing's lost that way.
+  - `how: "tell"`: a narrator says it, over the picture, in the same box with no name. About eleven in twelve of the narrator's lines are this sort: what something's like, what somebody's thinking, what the place has been through.
+  - It's a first guess, made by `core/narrate.js`, and it's careful: when in doubt it says `tell`. When you find one it's got wrong, tell me how the line starts and I'll put it in the list there (`FIX`).
+- The options in a `choice` can carry a `note`: small print under the option's own words.
 - `choice`: `text` is the question, `note` goes under it. Answer with `index`.
 - The chance: use `chance`, from 0 to 1. Don't work it out yourself. When `advantage` is 1, put "with an edge" after who's rolling; when it's -1, put "the hard way".
 - `rolled` comes just after you answer a choice that had a roll. The result's already settled by then: the throw only shows it. Hold the next `line` until the player moves on.

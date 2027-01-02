@@ -1,5 +1,5 @@
 // Brendan’s Rest, the last of it: who comes to the Door at night, the sixty-fourth change, and what becomes of a good hinge.
-import {title} from './character.js';
+import {reel} from './reels.js';import {title} from './character.js';
 import {tell,choose,chat,crew,aboard,known} from './kit.js';
 import {must} from './perpetua.js';
 import {battle} from './tern2.js';
@@ -182,11 +182,8 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    vance: There are forty on the stair. They can't be moved.
    moru!: Ah.
    moru!: No, thank you.`);
-  await tell($,`She bends down. She gets hold of the hinge.
-   It's as thick as your body, and somebody's oiled it every day for sixty years. It comes out like a cork.
-   She takes the Door off. She carries it four paces, out into the open, and she plants it in the ground, on its edge, in front of the forty people on the stair.
-   moru!: There. Now it is a wall.
-   moru!: I am always thinking that I am the one who shuts it. And I could have been doing *this*.`);$.set('mo-door');await $.ui.fx?.('unhinge');
+  await tell($,`She bends down.`);await reel($,'thedoor');$.set('mo-door');await tell($,`moru!: There. Now it is a wall.
+   moru!: I am always thinking that I am the one who shuts it. And I could have been doing *this*.`);
   await battle($,[['burner',10,14,'Cordon Cleanser 1'],['drone',14,14,'Cordon Drone 1'],['burner',18,13,'Cordon Cleanser 2'],['drone',22,12,'Cordon Drone 2']],{scale:.55,goal:{type:'hold',rounds:6,ward:['mender',14,9,'Dr. Nwosu','vance'],text:'Dr. Nwosu is talking to the cordon. She needs six rounds, and she needs to be standing up.',waves:[{at:2,foes:[['walker',12,15,'Cordon Marshal'],['drone',6,12,'Cordon Drone 3']]},{at:4,foes:[['burner',25,11,'Cordon Cleanser 3'],['stalker',24,7,'Mule 1']]},{at:6,foes:[['walker',10,15,'Cordon Marshal 2']]}]}},`There are about sixty of you behind it. Somebody's doing bandages, and somebody's doing sandwiches.
     vance: I've got through to the menu. Keep going!`);
   await tell($,`vance: This is Dr. Adaeze Nwosu, Secunda Health. I'm the one who wrote you.
@@ -223,7 +220,7 @@ B.chapter({f:'br-sable',id:'stool',at:['door',14,8,'An empty stool, and a door t
    ilune: I know every lock on that ring. I put half of them in.
    ilune: I'll need to be told when to go to bed.
    moru!: Now.
-   Nine cabins. Eleven plates.`);
+   Five cabins. Seven plates.`);
   await tell($,`There's Earth's light, out past everything. It left there a hundred and fifty years ago.
    And behind you, on the hour, there's a bell.`);
   const{finish}=await import('./chart.js');await finish($,'br',summary($),{title:'Brendan’s Rest',text:'Page one of two. Every world in the Hyades has heard it. That’s the end of Act 2.'})}});
@@ -244,5 +241,5 @@ B.talk('stair','colm',14,8,-1.5,'Colm',['br-land','!br-hail'],chat('bcolm',`colm
 .talk('wards','pilar',18,8,-1.5,'Pilar',['br-stand'],chat('bpil',`pilar: He left me his window. In his will. He'd got a will. It's just the window.`,`pilar: Fintan says they'll go by the summer. I've told him, I'd rather have wheels.`))
 .talk('causeway','ros',30,6,0,'Captain Tovar',['br-cause','!br-stand'],chat('bros',`ros: She's a good ship. She was. She got us here on one engine and a scarf.`))
 .stand('wards','nurse',18,7,1);
-export async function start($){$.set('br');$.S.port='br';B.begin($);const c=B.now($);await B.done($,c,c)}
+export async function start($){$.set('br');$.S.port='br';await reel($,'rest');await $.move('ship',21,7);B.begin($);const c=B.now($);await B.done($,c,c)}
 export function sample($,base,prior){prior($,base);$.set('tn','cass-in','tn-done','tn-over','tn-trade','una-self','co-neve','co-wept','va-turned','rask-home','letter-4','sab-room','sr-book','sab-glove');Object.assign($.S,{level:15,place:'ship',x:18,y:7,crew:['juno','tomas','cass'],bench:['neve','caldis','ledger'],money:900});$.S.likes={juno:12,tomas:12,neve:12,caldis:5,ledger:5,cass:5};$.muster()}

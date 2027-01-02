@@ -20,7 +20,7 @@ put('names',{abilities:H.ABILITIES,skills:D.SKILLS,factions:ST.FACTIONS,ranks:B.
 put('people',Object.entries(PEOPLE).map(([k,v])=>({Name:k,title:v[0],look:v[1]||null,role:ROLE[k]||null})));
 // Every place as a grid. One square is 1.5 m. walk: 0 floor, 1 low cover, 2 high cover or wall. height in meters.
 P.hull(false);const places=[...Object.values(P.PLACES),P.hull(true)].map(p=>{const m=p.map,h=m.length,w=m[0].length,walk=[],height=[];for(let y=0;y<h;y++){let a='',b=[];for(let x=0;x<w;x++){const c=m[y][x];a+=E.open(c)?'0':/[#PX]/.test(c)?'2':'1';b.push(+(E.up({map:m},x,y)||0).toFixed(3))}walk.push(a);height.push(b)}const flat=height.every(r=>r.every(v=>!v));
-  return{Name:p.hull||p.id,title:p.name,style:p.style,bend:p.bend||0,width:w,depth:h,square:1.5,rows:[...m].map(r=>Array.isArray(r)?r.join(''):r),walk,height:flat?null:height,barrels:p.barrels||[],cover:(p.props||[]).map(q=>({piece:q.n,x:q.x,y:q.y,turn:q.r,scale:q.s})),doors:(P.WAYS[p.id]||[]).map(d=>({x:d[0],y:d[1],side:d[2],width:d[3],kind:d[4]||'rust'}))}});
+  return{Name:p.hull||p.id,title:p.name,style:p.style,bend:p.bend||0,width:w,depth:h,square:1.5,rows:[...m].map(r=>Array.isArray(r)?r.join(''):r),walk,height:flat?null:height,barrels:p.barrels||[],fixed:[...(m.fixed||[])].map(k=>k.split(',').map(Number)),cover:(p.props||[]).map(q=>({piece:q.n,x:q.x,y:q.y,turn:q.r,scale:q.s})),doors:(P.WAYS[p.id]||[]).map(d=>({x:d[0],y:d[1],side:d[2],width:d[3],kind:d[4]||'rust'}))}});
 P.hull(false);put('places',places);console.log(JSON.stringify(L));
 
 // The people with no model of their own. In the browser they are sewn together from a recipe (game/wardrobe.js); Unreal gets the recipe, and the plain figure to dress or tint until each has a model.

@@ -97,7 +97,7 @@ export const wants=(w,n)=>TASTE[w][0][n]?2:TASTE[w][1].test(n)?1:0;
 export const ready=(S,w)=>(S.gave||={})[w]!==(S.homes||0);
 export function offer($,w){const S=$.S,o=[];(S.curios||[]).forEach(([k,i],at)=>{const n=LIST[k][i][0];if(!o.some(q=>q.n===n))o.push({at,k,i,n})});return o}
 export function give($,w,at){const S=$.S,c=S.curios?.[at];if(!c||!ready(S,w))return null;const n=LIST[c[0]][c[1]][0],q=wants(w,n),K=(S.kept||={})[w]||=[],again=K.includes(n);S.curios.splice(at,1);S.gave[w]=S.homes||0;S.given=(S.given||0)+1;
-  if(q===2&&!again){K.push(n);$.like(w,2);return{n,q,t:TASTE[w][0][n]}}if(q)$.like(w,1);return{n,q:q?1:0,t:$.next('gift'+w+(q?1:0),TASTE[w][q?2:3])}}
+  if(q===2&&!again){K.push(n);$.like(w,2,1);return{n,q,t:TASTE[w][0][n]}}if(q)$.like(w,1,1);return{n,q:q?1:0,t:$.next('gift'+w+(q?1:0),TASTE[w][q?2:3])}}
 // Everything there is, for anybody who wants to check that somebody wants it
 export const ALL=[...CURIO,...PART].map(c=>c[0]);
 

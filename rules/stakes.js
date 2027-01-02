@@ -11,9 +11,10 @@ const aboard=($,c)=>$.S.crew.includes(c)||($.S.bench||[]).includes(c),likes=($,c
 // ---------- terms ----------
 export const TERMS={
   caldis:$=>$.has('pp-tell')?'good':$.has('pp-cover')?'poor':'fair',
-  ledger:$=>$.has('om-off')?'good':$.has('om-hale')?'poor':'fair',
+  ledger:$=>$.has('om-off')?'good':$.has('om-farm')?'fair':'poor',
   cass:$=>$.has('tn-earth')?'good':$.has('tn-league')?'poor':'fair',
   moru:$=>$.has('ha-law')&&$.has('me-land')?'good':$.has('ha-sums')?'poor':'fair'};
+const WHEN={caldis:'pp-done',ledger:'om-done',cass:'tn-done',moru:'br-done'};
 const WELCOME={
   caldis:{good:`caldis!: You told them. Four thousand people, and you told them. I've waited a long time to be on a side that I didn't have to apologize for.`,
     poor:`caldis!: You covered it up very well, Captain. I've seen it done worse by professionals. I'll come. I'd like it understood that I'm coming for the ship.`},
@@ -26,8 +27,9 @@ const WELCOME={
 export const termsOf=($,c)=>['good','fair','poor'].find(k=>$.has(`terms-${c}-${k}`))||null;
 // Called as a scene ends. The first time one of the four is aboard, it's settled how
 export async function settle($){if(!$.has('act2'))return;const J=$.S.joined||={};for(const c of['juno','tomas','neve'])if(aboard($,c)&&J[c]===undefined)J[c]=0;
-  for(const c in TERMS){if(!aboard($,c)||termsOf($,c))continue;const t=TERMS[c]($),n=likes($,c),k=t==='good'||n>=6?'good':t==='poor'&&n<3?'poor':'fair';$.set(`terms-${c}-${k}`);J[c]=doneOf($.S);
-    if(k==='good'){$.like(c,3);await tell($,WELCOME[c].good);$.ui.note?.(`${NAME[c]} has come aboard gladly`)}else if(k==='poor'){$.like(c,-2);await tell($,WELCOME[c].poor);chill($,c,6)}}
+  // Not when they come aboard, but once their own world's been settled: it's what you did there that they're judging. (Until 1.70 it was asked too soon, and the answer was always the same.)
+  for(const c in TERMS){if(!aboard($,c))continue;if(J[c]===undefined)J[c]=doneOf($.S);if(termsOf($,c)||!$.has(WHEN[c]))continue;const t=TERMS[c]($),n=likes($,c),k=t==='good'?n<0?'fair':'good':t==='poor'?n>=10?'fair':'poor':n>=9?'good':n<0?'poor':'fair';$.set(`terms-${c}-${k}`);
+    if(k==='good'){$.like(c,3,1);await tell($,WELCOME[c].good);$.ui.note?.(`${NAME[c]} has come aboard gladly`)}else if(k==='poor'){$.like(c,-2,1);await tell($,WELCOME[c].poor);chill($,c,6)}}
   for(const c in NAME)if(aboard($,c)&&likes($,c)<=-4)strike($,c)}
 
 // ---------- leaving ----------
@@ -105,7 +107,7 @@ const BAG={
 export {BAG};
 const bag=c=>async $=>{const B=BAG[c];await $.ui.fx?.('private',c);await tell($,B.open);
   const a=await $.ask(B.ask,[{id:'own',text:B.own[0]},{id:'talk',text:B.talk[0],skill:'persuasion',dc:15},{id:'let',text:'Say nothing.'}]);
-  if(a.id==='own'){await tell($,B.own[1]);$.like(c,3);$.set('stay-'+c)}else if(a.id==='talk'&&a.ok){await tell($,B.talk[1]);$.like(c,1);$.set('stay-'+c)}else{if(a.id==='talk')await tell($,B.talk[2]);await go($,c)}
+  if(a.id==='own'){await tell($,B.own[1]);$.like(c,3,1);$.set('stay-'+c)}else if(a.id==='talk'&&a.ok){await tell($,B.talk[1]);$.like(c,1,1);$.set('stay-'+c)}else{if(a.id==='talk')await tell($,B.talk[2]);await go($,c)}
   await $.ui.fx?.('private');await $.ui.refresh?.()};
 async function go($,c){const S=$.S;if((S.walked||0)>=2){$.set('stay-'+c);return tell($,`${NAME[c]} looks at the ramp, and then at how few of you are left. The bag goes back where it came from. Nobody says anything about it.`)}await tell($,BAG[c].gone);S.crew=S.crew.filter(x=>x!==c);S.bench=(S.bench||[]).filter(x=>x!==c);(S.gone||=[]).push(c);S.walked=(S.walked||0)+1;$.set('gone-'+c);$.muster(false);$.ui.note?.(`${NAME[c]} has left the ship`)}
 // Leaving port with a bag still by the ramp: nobody waits to be asked twice

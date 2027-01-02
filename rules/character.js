@@ -3,7 +3,7 @@
 export const SIDES={m:['mercy',1],s:['mercy',-1],h:['word',1],w:['word',-1],p:['heart',1],d:['heart',-1]};
 export const SCALES=[['mercy','m','s','Merciful','Strict'],['word','h','w','Honest','Shrewd'],['heart','p','d','People','Duty']];
 export const WORD={m:'Merciful',s:'Strict',h:'Honest',w:'Shrewd',p:'People first',d:'Duty first'};
-export const KNOWN=8,FAMOUS=22;
+export const KNOWN=8,FAMOUS=22;const SLOW=+(globalThis.process?.env?.REPK||.5);
 export const of_=$=>($.S.soul||={mercy:0,word:0,heart:0,did:[]});
 const at=($,k)=>{const[a,s]=SIDES[k];return(of_($)[a]||0)*s};
 export const known=($,k)=>at($,k)>=KNOWN;
@@ -145,7 +145,7 @@ s2|“Go back upstairs. Lock the door. You’ll answer
 h1|“They’re bits of clay. They’ve always been
 p1|“They’re worth a day’s work each.
 p2|“There’s four thousand people on the floor at Halfway.
-p2|Halfway Station. They’ve got eleven hundred
+p2|Halfway Station. Eleven hundred beds
 p1|He’s taken his cap off.>>Ask them.
 p1|“Keep it. And let me carry the other end.”
 h1|“Don’t sign it.”
@@ -356,10 +356,13 @@ const LEAN=T.trim().split('\n').map(l=>{const[k,...r]=l.split('|'),t=r.join('|')
 export const LEANS=LEAN;
 export function leanOf(prompt,o){if(o.lean)return{k:o.lean[0],n:+o.lean[1]};const hit=LEAN.filter(l=>o.text.startsWith(l.t)&&prompt.startsWith(l.p)&&(l.p||l.t.length>7||o.text===l.t));return hit.find(l=>l.p)||hit[0]||null}
 // How far a scale can go. It stops here, so that nobody’s ever too far gone to change.
-export const EDGE=34;
+export const EDGE=34,NEARLY=Math.round(EDGE*.9);
 export const OPP={m:'s',s:'m',h:'w',w:'h',p:'d',d:'p'};
 // Move a scale. When you’re known for one thing and you do the other, people notice, so it counts for more.
-export function shift($,k,n){const v=of_($),[a,s]=SIDES[k],from=v[a]||0,turn=from*s<=-KNOWN?Math.ceil(n/2):0;v[a]=Math.max(-EDGE,Math.min(EDGE,from+s*(n+turn)));(v.late||=[]).push([k,n]);if(v.late.length>12)v.late.shift();$.ui.sway?.(a,from,v[a],k);return v[a]-from}
+export function shift($,k,n){const v=of_($),[a,s]=SIDES[k],from=v[a]||0,turn=from*s<=-KNOWN?Math.ceil(n/2):0;let add=s*(n+turn);
+  // In the second act a name is made more slowly, so that somebody who answers one way throughout gets to about nine tenths of the way by the end of it, and has the rest to earn
+  if($.has?.('act2')&&!$.has('ac')){const P=v.part||={},f=(P[a]||0)+add*SLOW;add=Math.trunc(f);P[a]=f-add}
+  const top=$.has?.('act2')&&!$.has('ac')?Math.max(NEARLY,Math.abs(from)):EDGE;v[a]=Math.max(-top,Math.min(top,from+add));(v.late||=[]).push([k,n]);if(v.late.length>12)v.late.shift();$.ui.sway?.(a,from,v[a],k);return v[a]-from}
 // Which way you’ve been going, just recently
 export const lately=S=>{const o={};for(const[k,n]of S.soul?.late||[])o[k]=(o[k]||0)+n;for(const k in o)o[k]-=o[OPP[k]]||0;const l=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];return l&&l[1]>=4?l[0]:''};
 // Somebody chose something. Each choice counts once, however often you make it.

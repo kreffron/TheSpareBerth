@@ -66,7 +66,7 @@ export const LEDGE=.8;export const up=(s,x,y)=>{const u=s.map.ups;return u?u[y]?
 export const level=(s,a,b)=>Math.abs(up(s,a.x,a.y)-up(s,b.x,b.y))<=LEDGE;
 export const over_=(s,a,b)=>up(s,a.x,a.y)-up(s,b.x,b.y)>.6;
 export const climbs=(s,x,y,X,Y)=>{if(!s.map.ups)return true;const h=up(s,x,y),ok=(a,b)=>Math.abs(up(s,a,b)-h)<=LEDGE;return ok(X,Y)&&(x===X||y===Y||ok(X,y)&&ok(x,Y))};
-export const withUps=(map,from)=>{if(from.ups)map.ups=from.ups;return map};
+export const withUps=(map,from)=>{if(from.ups)map.ups=from.ups;if(from.fixed)map.fixed=from.fixed;return map};
 export function line(a,b){ // same tiles whichever end you start from
   if(a.x>b.x||(a.x===b.x&&a.y>b.y))return line(b,a).reverse();
   const n=dist(a,b),out=[];for(let i=1;i<n;i++)out.push({x:Math.round(a.x+(b.x-a.x)*i/n),y:Math.round(a.y+(b.y-a.y)*i/n)});return out}
@@ -138,7 +138,10 @@ export function threat(s,f,u,p){if(f.cond.held||f.down||f.dead)return 0;let r=0;
 // Whoever's still looking after them (cover.js)
 export const minders=(s,t)=>t.linked?s.units.filter(u=>t.linked.includes(u.id)&&!u.dead&&!u.down):[];
 export function damage(s,t,n,type,src){ // returns HP lost
-  if(n<=0||t.dead)return 0;if(t.linked&&minders(s,t).length){n=Math.max(1,n>>1);say(s,'note',{u:t,text:'Covered'})}if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
+  if(n<=0||t.dead)return 0;
+  // The one you’re after has his people in front of him to begin with: nobody ends a fight before it’s started
+  if(t.chief&&t.side==='enemy'&&s.round<=1&&(s.goal?.type==='stop'||s.goal?.type==='leader')){n=Math.max(1,n>>1);say(s,'note',{u:t,text:'Covered'})}
+  if(t.linked&&minders(s,t).length){n=Math.max(1,n>>1);say(s,'note',{u:t,text:'Covered'})}if(t.thick)n=s.single?Math.max(1,n>>1):n*2;t.hit=true;const sp0=t.sp;
   const ms=type==='shock'?2:type==='kinetic'?.5:1;
   if(t.sp>0&&!s.pierce){const toShield=Math.floor(n*ms);if(toShield<=t.sp){t.sp=Math.max(0,t.sp-Math.max(1,toShield));say(s,'hurt',{u:t,lost:0,shield:sp0-t.sp,hp:t.hp,sp:t.sp});retune(s,t,sp0);return 0}n-=Math.ceil(t.sp/ms);t.sp=0}
   if(type==='shock')n=t.machine?n*2:Math.floor(n/2);
@@ -250,7 +253,7 @@ export function push(s,u,t,n,src=u){if(t.kind==='walker'||t.kind==='pylon'||t.ki
 export const barrelDice=l=>(2+Math.ceil(l/3))+'d6';
 export const canBurst=(s,u,b)=>{const w=u.weapons.find(w=>!w.melee&&dist(u,b)<=w.range[1]);return w&&sees(s,u,b)?w:null};
 // What a blast does to the furniture. Low cover goes; high cover comes down to low. Walls stay, and so does anything the fight needs
-export function wreck(s,c,r=1){if(!ODDS.breaks)return;const keep=new Set([...(s.barrels||[]),...(s.goal?.points||[]),...(s.goal?.left||[]),...(s.stage?.levers||[])].map(q=>q.x+','+q.y));let map=null;for(let y=c.y-r;y<=c.y+r;y++)for(let x=c.x-r;x<=c.x+r;x++){const k=at(s,x,y);if(k!=='o'&&k!=='P'||keep.has(x+','+y))continue;map??=s.map.map(q=>q);const n=k==='P'?'o':'.';map[y]=typeof map[y]==='string'?map[y].slice(0,x)+n+map[y].slice(x+1):map[y].map((q,i)=>i===x?n:q);(s.broken??=[]).push({x,y,now:n==='o'?'low':'none'});say(s,'break',{x,y,now:n==='o'?'low':'none'})}if(map)s.map=withUps(map,s.map)}
+export function wreck(s,c,r=1){if(!ODDS.breaks)return;const keep=new Set([...(s.barrels||[]),...(s.goal?.points||[]),...(s.goal?.left||[]),...(s.stage?.levers||[])].map(q=>q.x+','+q.y));let map=null;for(let y=c.y-r;y<=c.y+r;y++)for(let x=c.x-r;x<=c.x+r;x++){const k=at(s,x,y);if(k!=='o'&&k!=='P'||keep.has(x+','+y)||s.map.fixed?.has(x+','+y))continue;map??=s.map.map(q=>q);const n=k==='P'?'o':'.';map[y]=typeof map[y]==='string'?map[y].slice(0,x)+n+map[y].slice(x+1):map[y].map((q,i)=>i===x?n:q);(s.broken??=[]).push({x,y,now:n==='o'?'low':'none'});say(s,'break',{x,y,now:n==='o'?'low':'none'})}if(map)s.map=withUps(map,s.map)}
 export function detonate(s,u,b){if(!s.barrels.includes(b))return;s.barrels=s.barrels.filter(o=>o!==b);s.map=withUps(s.map.map((r,y)=>y===b.y?r.slice(0,b.x)+'.'+r.slice(b.x+1):r),s.map);say(s,'burst',{x:b.x,y:b.y,cold:b.cold});
   const n=rollDice(s.r,barrelDice(u.level||4)),dc=13+Math.floor((u.level||4)/4);for(const t of s.units){if(t.dead||dist(t,b)>1)continue;const ok=save(s,t,'dex',dc);if(b.cold){damage(s,t,(ok?n>>1:n)>>1,'force',u);if(!ok&&!t.dead&&!t.down){t.cond.pinned=u;say(s,'note',{u:t,text:'Frozen'})}}else{damage(s,t,ok?n>>1:n,'thermal',u);if(!ok&&!t.dead&&!t.down)push(s,b,t,1,u)}}
   if(!b.cold)wreck(s,b);for(const o of[...s.barrels])if(dist(o,b)<=1)detonate(s,u,o)}

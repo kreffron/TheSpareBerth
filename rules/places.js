@@ -1,4 +1,4 @@
-import {SOLID,WET} from './tops.js';
+import {SOLID,WET} from './tops.js';import {SHUT} from './shut.js';
 // Every map in the game. One character is one tile (5 ft). Letters are furniture; see KEY.
 // Cover: o low, P high, # wall. A space is outside the hull.
 import {BAY} from './bay.js';
@@ -1216,16 +1216,16 @@ export const PLACES={
   farlight:{name:'Farewell Light',style:'ice',grid:[
     '########################',
     '####.......#############',
-    '###..........###########',
+    '###..].......###########',
     '##............###....###',
     '#........._....##.....##',
     '#.....................##',
-    '...............####....#',
+    '...............####.^..#',
     '#....@........######...#',
     '#.............######...#',
-    '##...[.........####....#',
+    '##..([...}.....####_...#',
     '###...................##',
-    '####........^........###',
+    '####....._..^........###',
     '#######...^^.......#####',
     '##########......########',
     '########################']},
@@ -1935,18 +1935,18 @@ export const PLACES={
   cells:{name:'The Beehive Cells',style:'isle',grid:[
     '##############################',
     '######...........#############',
-    '####....#..........######..###',
-    '###....###...........###....##',
-    '##......#.....#..............#',
-    '#............###......#......#',
+    '####..:.#..........######..###',
+    '###....###.".........###...:##',
+    '##......#.....#....".........#',
+    '#...........:###......#......#',
     '..............#......###.....#',
     '....?.................#......#',
-    '#.........#..............#...#',
-    '##.......###.....?......###..#',
-    '###.......#..............#..##',
+    '#.........#........,,....#...#',
+    '##..-....###.....?......###..#',
+    '###.......#.."...........#..##',
     '####.............#.........###',
-    '######..........###....|..####',
-    '########.........#......######',
+    '######........-.###....|..####',
+    '########.........#:.....######',
     '############.........#########',
     '##############################']},
   library:{name:'The Scriptorium',style:'grand',grid:[
@@ -2314,6 +2314,8 @@ export const along=([x,y,d,n])=>Array.from({length:n+4},(_,i)=>[x+(d==='e'?i:0),
 for(const id in PLACES){const p=PLACES[id];p.id=id;p.props=[];p.map=p.style==='bay'?p.grid:p.grid.map((row,y)=>[...row].map((c,x)=>{const k=KEY[c];if(!k)return c===' '?'#':c;if(k[1])p.props.push({n:k[1],c,x,y,r:k[2],s:k[3]});return k[0]}).join(''));if(p.rise||WAYS[id]){const u=p.map.map(r=>new Array(r.length).fill(0));for(const[x0,y0,x1,y1,h]of p.rise||[])for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)u[y][x]=/[.oP^]/.test(p.map[y][x])?h:0;p.map.ups=u;u.soft=!p.rise||!!p.soft;if(WAYS[id]){u.base=u.map(r=>[...r]);for(const w of WAYS[id])for(const[x,y,h]of along(w))u[y][x]=h}}}
 // What's on the raised floors and under the walkways takes up room as well
 for(const[l,c]of[[SOLID,'o'],[WET,'~']])for(const id in l){const p=PLACES[id],m=p.map.map(r=>[...r]),deck=new Set((WAYS[id]||[]).flatMap(w=>along(w).map(q=>q[0]+','+q[1])));for(const[x,y]of l[id])if(m[y]?.[x]==='.'&&!deck.has(x+','+y))m[y][x]=c;const u=p.map.ups;p.map=m.map(r=>r.join(''));if(u)p.map.ups=u}
+// Scenery that stands on open floor (shut.js, measured from the view): low cover, nowhere to stand, and it doesn't blow up. map.fixed says which
+for(const id in SHUT){const p=PLACES[id];if(!p||p.style==='bay')continue;const m=p.map.map(r=>[...r]),l=SHUT[id],fixed=new Set();for(let i=0;i<l.length;i+=2){const x=l[i],y=l[i+1];if(m[y]?.[x]==='.'||m[y]?.[x]==='^'){m[y][x]='o';fixed.add(x+','+y)}}const u=p.map.ups;p.map=m.map(r=>r.join(''));if(u)p.map.ups=u;p.map.fixed=fixed}
 for(const[x,y]of[[44,20],[44,21]]){const p=PLACES.river,u=p.map.ups,r=[...p.map[y]];r[x]='.';p.map[y]=r.join('');p.map.ups=u}
 // Things in the scenery that go off when shot
 for(const id in PLACES){const p=PLACES[id];p.barrels=[];p.grid.forEach((r,y)=>[...r].forEach((c,x)=>{if(p.style==='bay'?c==='o'&&(x*7+y*13)%10>5&&(x*7+y*13)%10<8:c==='n'||c==='b')p.barrels.push({x,y,cold:c==='b'})}))}

@@ -1,5 +1,5 @@
 // Tern, the end of it: the Hundred Steps, a name nobody wanted said, the relief of Post Eleven, and who feeds whom.
-import {tell,choose,chat,crew,aboard,known} from './kit.js';import {parts,Count} from './leave.js';
+import {reel} from './reels.js';import {tell,choose,chat,crew,aboard,known} from './kit.js';import {parts,Count} from './leave.js';
 import {must} from './perpetua.js';
 import {T} from './tern.js';
 import {battle} from './tern2.js';
@@ -13,7 +13,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       By the time you get to the top of the steps there are a dozen hats on the ground.`,lose:`recruit: That's what he said you'd say.`,won:'rs-left',like:['cass',1]}],
       join:['"Where do I sign up?"','',{skill:'deception',dc:19,win:`They're so pleased. They find you a hat. They tell you where everything is, all at once: the guns, and the grain, and the big warm box that runs the heaters.`,lose:`"You're old," says somebody, not unkindly.`,won:'rs-hat'}],
       leave:['Leave them to their breakfast.',`You take the long way round. Behind you, one of them starts to sing. It's the same thing that Eskil was singing.`]})}},
-  {f:'rs-core',at:['redoubt',19,13,'A big square box, humming'],run:async $=>{await tell($,`It's the core. It's about as big as a coffin, and it's got forty heaters hung off it, on a string.
+  {f:'rs-core',at:['redoubt',19,13,'A big square box, humming'],run:async $=>{await tell($,`It's the core. It's about as big as a coffin, and it's got sixty heaters hung off it, on a string.
      tomas: Hello. Oh, you poor thing. What have they got you doing?`);
     await choose($,'It\'s the only thing between twenty children and thirty below. It\'s the only thing between six hundred people and no fish.',{swap:['Rig their heaters to the generator on the crawler. Take the core.','',{skill:'engineering',dc:20,win:`tomas: You see? You only ever had to ask it.`,lose:`Half of the heaters go out. You've got it on the sledge, though, and you're not giving it back.`,won:'rs-warm',like:['tomas',1]}],
       take:['Take it now. They\'ve got coats.',`The lights go down all along the quarry, one step at a time. It's quiet, and then it isn't.
@@ -187,7 +187,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
       una: "As equals". You'd have to write that down for us, Captain. In quite big letters.`,{if:f($,'va-turned'),set:'tn-earth',like:['cass',1]}],
     landfall:['"Rask had one thing right. There are ten more worlds like this one. Stand with them, and feed each other."',`ilse: I'd bring you the names. All of them. There's good people on that list. It's only the one at the top that needs crossing out.
       ragna: No more charges. No more secrets. If we join it, then we'll be it, and it'll have to put up with us.`,{if:f($,'ilse-turned')||f($,'rask-home'),set:'tn-league',like:['neve',1]}],
-    trade:['"Four thousand people at Halfway have got no beds and no water. You\'ve got two hundred empty ships, and a world made of ice. *They* need *you*."',`magnus: How many beds?
+    trade:['"Four thousand people at Halfway have got no beds. You\'ve got empty ships. *They* need *you*."',`magnus: How many beds?
       ragna: You mean they're in trouble? Well, why didn't you say so? Those poor people! Birk, how many of those hulls'll still hold heat? We've too much ice. We've more than we know what to do with!
       cass: Sir. Sir, that was beautiful.`,{set:'tn-trade',like:['cass',2]}],
     own:['Put it down on the nearest step. "It\'s yours. You don\'t owe anybody for it."',`birk: That's not my step. That's next door's.
@@ -220,8 +220,7 @@ T.chapter({f:'tn-steps',goal:'Landfall is camped in the old quarry, the Hundred 
     gudrun: Budge up, then.
     Another door opens. Then there's Birk, with a fish. And there's Magnus, and he's got a real cheese; you don't know where he's had it. There's Eskil${f($,'tn-toes')?', on his stick':''}, and Pipaluk, and Lotte with the baby.`,
     f($,'tn-lost')?`Harald Sorley's chair goes by, with nobody in it. They thought it ought to come.`:`Old Harald Sorley's got the cake plate. There's a cake on it.`);
-  await $.ui.fx?.('lamps');await tell($,`And then there's a window that goes dark, across the street. All the way down the hill, one after the other, they're putting them out. And every time one goes out, a door opens.
-    solveig: Would you look at that. That's the best thing I've ever seen, and I've seen the Pope.
+  await reel($,'lampsout');await $.ui.fx?.('lamps');await tell($,`solveig: Would you look at that. That's the best thing I've ever seen, and I've seen the Pope.
     cass: Sir? Have we got anything?`);
   await choose($,'It\'s completely dark, and the whole street\'s full of people carrying dinner.',{biscuits:['"We\'ve got biscuits. It\'s Thursday."',`He goes home.`,{like:['cass',2]}],
     ask:['Put your own lamp out.',`You stand there, in the dark, with nothing in your hands. It's a good deal harder than you'd have thought.
@@ -259,5 +258,5 @@ T.talk('post','cass',9,7,0,'Cass, on watch','cass-gone',chat('tcass','cass: All 
    Somebody's touched up her left eye. It's a good job. It makes her look as if she's thought of something.`,`Two of the children are up on the step. She isn't going anywhere. Nobody's told them, either.
    "PLEASE," says Bertha, "HOLD. ON."`,`There's a list of stops painted down her side. School's the last one. It's been gone over in fresh paint.`))
 .talk('skerry','eskil',6,10,.8,'Old Eskil','eskil-ok',$=>tell($,$.next('tesk',[...(f($,'tn-toes')?[`eskil: Eight's plenty. I've got a stick, now. I've always wanted a stick. You can point with it.`]:[]),`eskil: She's a good girl, Bertha. She did the school run for sixty years. She's never been told that there isn't one.`,`eskil: I'd got a bite, you know. I'd have had it, if you hadn't come. It was this big.`])));
-export async function start($){$.set('act2','tn');$.S.port='tn';T.begin($);const c=T.now($);await T.done($,c,c)}
+export async function start($){$.set('act2','tn');$.S.port='tn';await reel($,'tern');await $.move('ship',21,7);T.begin($);const c=T.now($);await T.done($,c,c)}
 export function sample($,base){base($);$.set('act2','pp','pp-in','pp-caldis','pp-done','pp-tell','pp-told','letter-2','cal-trust','drift','om','om-farid','om-hale','sd-done','ls-fight','om-ledger','om-thirteen','om-voice','om-choice','om-off','om-done','letter-3','ho-done','la-done','dg-done','me-pump','su-done','se-done','vi-done','ki-done','bu-done','fl-done','rk-done','ep-done','bo-done','py-done','ra-done','mo-done','la-done');Object.assign($.S,{level:12,place:'ship',x:18,y:7,crew:['juno','tomas','neve'],bench:['caldis','ledger'],money:600});$.muster()}

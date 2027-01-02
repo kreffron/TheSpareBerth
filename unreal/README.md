@@ -21,6 +21,8 @@ The story, the rules and the dice stay exactly as they are, in JavaScript. Unrea
 | `Shells/` | Walls, floors and ceilings of the ship, Kestrel Station and the docking bay, as the browser game builds them |
 | `Reference/` | The browser version, to compare with: talking, walking, Kestrel, a fight (the portraits are only blank because of how the picture was taken) |
 | `tools/` | How the shells and the positions were recorded from the browser game |
+| `ROMANCE.md` | The twenty romance scenes and the two friendship evenings, as a staging sheet |
+| `CAST2.md` | Everybody who speaks in Act 2, with how much, for casting |
 
 ## Setting it up, once
 
@@ -68,10 +70,11 @@ If 1 or 5 fails, stop. The better use of the time is the browser version.
 - **Meshy skeletons.** People are rigged with Mixamo-style names. Make one IK Rig for them and one retargeter from Unreal’s mannequin, and they can all share animations. The browser’s 182 movements are listed in `Data/movements.json` with the file each was cut from.
 - **Unreal’s glTF importer** applies an import offset twice to skinned models, by a report on Epic’s forum in December 2026. Leave the offset at nothing.
 - **Hands-on games** (locks, hacking, sneaking, flying, cards, bells) are dice rolls through this door for now.
+- **Where you can stand.** In `Data/places.json` each place has `walk`: a row of characters for every row of squares, `0` open, `1` low cover, `2` wall or high cover. From 1.70 it also has `fixed`: the squares that are `1` because scenery is standing on them in the browser (a barn, a fountain, a tree), not because there's a crate. The rule for your level is short. Every `0` square must have room at its middle for somebody to stand, and every `1` and `2` square must not. Check it with a capsule sweep at the middle of each square, 1.5 m apart, once the level's dressed, and print the ones that disagree. If a `fixed` square is empty in your level, either put something on it or tell me and I'll give it back. The story never stands anybody on a `1` or a `2`, and that's checked here (`tools/standcheck.mjs`, `tools/fightcheck.mjs`).
 - **Licenses.** Everything here may be used in a sold game, with the credits in `game/credits.js`. Epic takes 5% after the first million dollars a game earns. Check that your Meshy plan gives you the right to sell what you made with it.
 
 ## What’s proved, and what isn’t
 
 **Proved here:** the whole game, start to end of Act 3, played through the messages alone, in Node, and in the C++ library on Windows, Mac and Linux (GitHub runs that test by itself whenever the library changes, and keeps the built library under Actions › story core), with no faults. The ship rebuilt from the plain model files and the position list alone, with everything where it should be. The Unreal C++ read by a compiler against a stand-in for Unreal, which catches slips of the pen and nothing more.
 
-**Not proved:** that the project builds in a real Unreal 5.9, that the import script’s option names are right, or that any of it looks good.
+**Not proved:** anything from 1.69 or 1.70 inside Unreal (the menu pages and the hands-on games as messages, `weather`, `how` on the narrator's lines, `note` on options, `fixed` squares, the romance scenes): all of it is tested here through the messages, and none of it has been seen running in the engine. Also not proved: that the project builds in a real Unreal 5.9, that the import script’s option names are right, or that any of it looks good.

@@ -114,7 +114,7 @@ B.chapter({f:'br-call',at:['ship',22,7,'A bell, on the radio'],goal:'There\'s a 
       She points at a chair, with the ladle. He sits. She puts a tea towel over him, like a budgerigar.`,{set:'an-sleep',like:['moru',1]}]})}},
  {f:'fu-cells',at:['cells',5,5,'An old man, telling a hole about God'],who:[['cuddy',4,5,1.2]],run:async $=>{await tell($,`They're stone. They're round, and they're about as big as a bathtub, and they've been here for a hundred and fifty years, and the wind goes straight through them.
     cuddy: Shh! She's laying. That's a puffin, that is. She'd no business surviving the trip. I've told her so.
-    cuddy: These are for being on your own in. It's good for you, about once. I've got nine families in them. There's a set of twins in Saint Kevin's. He'd have had a fit.`);
+    cuddy: These are for being on your own in. It's good for you, about once. I've got five families in them. There's a set of twins in Saint Kevin's. He'd have had a fit.`);
    await choose($,'There\'s a baby crying in the next one, and its father\'s singing to it in Vashenti.',{stone:['Fill up the gaps. There\'s plenty of moss.',`It takes the afternoon.`,{like:['moru',1]}],
      goats:['"What do they eat?"',`cuddy: Apples. Honey. Whatever Oonagh's got. There was a man here who only ate the weather. He was holy. He died.
       He gives you an apple. It's small, and it's green, and it's the best one you'll ever have.`],

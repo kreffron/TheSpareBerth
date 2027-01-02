@@ -14,7 +14,7 @@ async function ringers($){const R=$.S.bells||={best:{}};if(!f($,'ri-met')){$.set
    kit7: I've been doing it for a year. I've only been up to the ceiling twice.`);$.quest('ring',B.titles.ring,'There are eight ropes in the tower, and not enough hands. There are three things to learn: Plain Hunt, Kestrel Bob, and Two Ropes.')}
   const pick=['hunt','bob','two'],o={};for(const k of pick){if(k==='bob'&&!R.best.hunt||k==='two'&&!R.best.bob)continue;o[k]=[`${METHODS[k].name}. ${METHODS[k].text}`,'']}o.no=['Listen for a bit.',`You sit on the bench. After a while, you couldn't say how long you've been there.`];
   const a=await choose($,'The ropes are moving a little, by themselves.',o);if(a.id==='no')return;const r=$.ui.bells?await $.ui.bells(a.id):autoRing(a.id,()=>$.r(),.3);if(!r)return;const first=r.good&&!R.best[a.id];if(r.good)R.best[a.id]=Math.max(R.best[a.id]||0,r.share);
-  if(first){if(METHODS[a.id].pay)$.pay(METHODS[a.id].pay);await tell($,{hunt:`kit7: You did it! You went all the way to the back!
+  if(first){if(METHODS[a.id].pay)$.pay(METHODS[a.id].pay,1);await tell($,{hunt:`kit7: You did it! You went all the way to the back!
      `,bob:`colm: Now. *That's* ringing. My father'd have cried. He cried at everything, mind you.
      Your hands hurt. You'd like to do it again.`,two:`Afterward, there's a hum in the wood.
      ita: Who was on three and six?
@@ -181,7 +181,7 @@ B.side('sit','We\'ll Go and Sit Down',['br-under','wi-amity'],[
    moru!: She is in there. I am bringing her home, and I am putting her where it is warm. I am not going in. I have been meaning to.
    ros: Could I?
    moru: Yes. I would like to hold the light.`);await tell($,`It's like getting into a wardrobe. There are nineteen seats, in rows, and there's dust on all of them.
-   And something wakes up. It's a very little machine, and it's got a duster. It's been keeping them tidy, for two hundred years. It's called its friends.`);await battle($,[['drone',19,7,'Steward 1'],['drone',14,3,'Steward 2'],['stalker',17,2,'Bell Hop'],['walker',22,7,'The Old Purser'],['mender',13,6,'First-Aid Box']],{scale:.86},`You've been strapped in. There's a blanket on your knees, and somebody's left you a mint.`)}},
+   And something wakes up. It's a very little machine, and it's got a duster. It's been keeping them tidy, for two hundred years. It's called its friends.`);await battle($,[['drone',19,7,'Steward 1'],['drone',14,3,'Steward 2'],['stalker',17,2,'Bell Hop'],['walker',22,7,'The Old Purser'],['mender',13,6,'First-Aid Box']],{scale:.7},`You've been strapped in. There's a blanket on your knees, and somebody's left you a mint.`)}},
  {f:'si-2',at:['undercroft',20,3,'Nineteen seats'],who:[['ros',19,4,1]],text:'They\'d sat down in rows. They\'d put the children in the middle. Rosalind Tovar read the rest of the log, out loud, to all of them.',run:async $=>{await tell($,`amity: This is Lena Tovar. I've turned the pump off, so that it'll be quiet. They've asked for a story. I'm doing the one about the whale.
    amity: There's a girl on the other side of the glass. I hope somebody's being kind to her. I'd like her to know it was a good whale.
    Moru's holding the lamp. She has her other hand over her mouth.

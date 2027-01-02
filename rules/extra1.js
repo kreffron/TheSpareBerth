@@ -3,7 +3,7 @@ import {World,tell,choose,chat,crew,aboard} from './kit.js';
 import {battle} from './tern2.js';import {port} from './leave.js';
 const f=($,...x)=>$.has(...x),any=($,...x)=>$.any(...x);
 export const L=new World('liner',$=>f($,'pp-in')&&port($.S)==='pp');
-L.cast({serel:['Advocate Serel, with a folding table','x-serel'],wren:['Cordelia Wren, aged eight','kc5'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','x-lark'],larka:['Mrs. Lark, of the Academy','larka'],tilly:['Bosun Tilly Marsden','n-tilly'],ambrose:['Ambrose, a waiter','n-ambrose'],foss:['Sir Peregrine Foss','n-foss'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Forty trays',null],sweep:['The Exterminator','guest3']});
+L.cast({serel:['Advocate Serel, with a folding table','x-serel'],wren:['Cordelia Wren, aged eight','kc5'],wrenm:['Mrs. Wren','guest6'],lark:['Mr. Lark, of the Academy','x-lark'],larka:['Mrs. Lark, of the Academy','larka'],tilly:['Bosun Tilly Marsden','n-tilly'],ambrose:['Ambrose, a waiter','n-ambrose'],foss:['Sir Peregrine Foss','n-foss'],bibi:['Contessa Bibi','guest2'],edda:['Mrs. Edda Lyle, aged ninety','edda'],tray:['A tray',null],trays:['Fifty trays',null],sweep:['The Exterminator','guest3']});
 // ---------- a prince’s debts ----------
 L.side('debts','A Prince\'s Debts',['pp-table','pp-ilya'],[
  {f:'pd-1',at:['suites',9,6,'A Vashenti lady, with a folding table'],who:[['serel',9,5,0]],text:'Advocate Serel has a bill for Caldis. It isn\'t for what he\'s lost. It\'s for what he\'s sent.',run:async $=>{await tell($,`She's set it up in the middle of the corridor. She has a cloth on it, and an inkwell, and a small bell. There's a queue of nobody.
@@ -85,11 +85,11 @@ L.side('wren','Hide and Seek',['dressed','pp-below'],[
    wren: Neve? I don't like this game.
    neve!: No.
    It's all she says. The lights go down, all along the corridor, one after another.`);
-   await battle($,[['enforcer',16,5,'Academy Porter'],['trooper',19,6,'Academy Boy 1'],['trooper',21,5,'Academy Boy 2'],['raider',17,6,'Academy Boy 3'],['spotter',26,6,'Mr. Lark'],['mender',27,5,'Mrs. Lark']],{scale:.84,goal:{type:'reach',zone:[[11,5],[12,5],[13,5],[11,6],[12,6],[13,6]],text:'Get to the hamper before they get it to the lift.'}},`You wake up in the hamper. Down the corridor, somebody's shouting, "Not on *my* floor!" and there's the crunch of a tray.`);
+   await battle($,[['enforcer',16,5,'Academy Porter'],['trooper',19,6,'Academy Boy 1'],['trooper',21,5,'Academy Boy 2'],['raider',17,6,'Academy Boy 3'],['spotter',26,6,'Mr. Lark'],['mender',27,5,'Mrs. Lark']],{scale:.84,goal:{type:'reach',from:2,need:2,zone:[[11,5],[12,5],[13,5],[11,6],[12,6],[13,6]],text:'Get two of you to the hamper before they get it to the lift.'}},`You wake up in the hamper. Down the corridor, somebody's shouting, "Not on *my* floor!" and there's the crunch of a tray.`);
    await tell($,`larka: You've no idea what you're doing. Do you know what she'd be worth?
    wrenm: I do, actually.
    And she picks up an ottoman.`);$.like('neve',2)}},
- {f:'ly-5',at:['prom',6,5,'Cordelia, not counting'],who:[['wren',6,6,.4],['wrenm',7,5,-1.4]],text:$=>f($,'ly-pell')?'Cordelia\'s going to Neve\'s people, on Pell. They\'ve got forty bunks, and nobody there wears a number.':f($,'ly-stay')?'Cordelia\'s staying with her mother, and practicing being ordinary. She\'s getting quite bad at hide-and-seek.':'Cordelia\'s coming to see Neve on Saturdays, until the liner turns round.',run:async $=>{await tell($,`wrenm: I thought I was doing the right thing. They'd got a crest.
+ {f:'ly-5',at:['prom',6,5,'Cordelia, not counting'],who:[['wren',6,6,.4],['wrenm',7,5,-1.4]],text:$=>f($,'ly-pell')?'Cordelia\'s going to Neve\'s people, on Pell. They\'ve got sixty bunks, and nobody there wears a number.':f($,'ly-stay')?'Cordelia\'s staying with her mother, and practicing being ordinary. She\'s getting quite bad at hide-and-seek.':'Cordelia\'s coming to see Neve on Saturdays, until the liner turns round.',run:async $=>{await tell($,`wrenm: I thought I was doing the right thing. They'd got a crest.
    wrenm: What do I do? Everybody's going to find out. She told the Captain what he was having for lunch.`);
    await choose($,'She\'s holding her daughter\'s hood.',{pell:['"There are people on Pell. They know what she is. They\'d take you both."',`neve!: You'd have to work. It's mostly washing up. But there's a rule. Nobody's allowed to say "gifted." You put a mark in the jar.
      wren: Can I bring my rabbit?
@@ -128,7 +128,7 @@ L.side('strike','The Spoon Strike',['pp-chief','pp-drive'],[
    caldis: You needn't look at me like that. I know what it says about me.
    juno: I'm not looking at you. I'm looking at the four of them.
    They don't speak to each other again until the evening.`);
-   await choose($,'A steward would only have to walk across the room. There are six hundred of them downstairs, and they aren\'t going to.',{teach:['Take them down to the kitchens, forty at a time, and show them how.',`There's a duchess who's never held a bread knife. She holds it like a fish. By three o'clock she's made eleven sandwiches, and she's put her name on all of them.
+   await choose($,'A steward would only have to walk across the room. There are six hundred of them downstairs, and they aren\'t going to.',{teach:['Take them down to the kitchens, forty at a time, and show them how.',`There's a duchess who's never held a bread knife. She holds it like a fish. By three o'clock she's made fifteen sandwiches, and she's put her name on all of them.
      Then she sees the plates.
      "Does somebody do that every *day?*" she says.`,{set:'st-taught',like:['caldis',2]}],
      kids:['"Children first. Everybody else can wait, and see what it\'s like."',`The Bosun sends up ninety boiled eggs, and a note. CHILDREN ONLY. WE CAN COUNT.

@@ -103,9 +103,9 @@ export const rift=id=>async $=>{const v=of_($),R=RIFT[id],good=R.own[2],side=OPP
   if(!v.had_.includes(id)){v.had_.push(id);await $.ui.fx?.('private',id);await tell($,R.open);const dc=12+Math.floor($.S.level/3);
     // Written out here, so that what they say can be found and recorded
     const a=await $.ask(R.ask.replace(/'/g,'’'),[{id:'own',text:curled(R.own[0])},{id:'talk',text:curled(R.talk[0]),skill:'persuasion',dc},{id:'stand',text:curled(R.stand[0])}]);
-    if(a.id==='own'){await tell($,R.own[1]);shift($,good,4);$.like(id,3);$.set('rift-own-'+id)}
-    else if(a.id==='talk'){await tell($,a.ok?R.talk[1]:R.talk[2]);if(a.ok){$.like(id,2);$.set('rift-heard-'+id)}else chill($,id,3)}
-    else{await tell($,R.stand[1]);shift($,side,2);$.like(id,-2);chill($,id,5);$.set('rift-stood-'+id)}
+    if(a.id==='own'){await tell($,R.own[1]);shift($,good,4);$.like(id,3,1);$.set('rift-own-'+id)}
+    else if(a.id==='talk'){await tell($,a.ok?R.talk[1]:R.talk[2]);if(a.ok){$.like(id,2,1);$.set('rift-heard-'+id)}else chill($,id,3)}
+    else{await tell($,R.stand[1]);shift($,side,2);$.like(id,-2,1);chill($,id,5);$.set('rift-stood-'+id)}
     await $.ui.fx?.('private')}
   else{await tell($,`${NAME[id]} doesn't say anything this time. That's the trouble.`);chill($,id,4);strike($,id)}
   v.sore[id]=0;await $.ui.refresh?.()};

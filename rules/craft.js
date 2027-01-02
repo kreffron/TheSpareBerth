@@ -13,7 +13,8 @@ export function make($,id){if(!canMake($,id))return false;$.S.scrap-=cost($,id);
 export const partScrap=i=>Math.max(2,Math.round(PART[i][2]/3));
 export const parts=S=>(S.curios||[]).filter(q=>q[0]==='p');
 export function strip($){const S=$.S,n=parts(S).reduce((t,q)=>t+partScrap(q[1]),0);if(!n)return 0;S.curios=S.curios.filter(q=>q[0]!=='p');S.scrap=(S.scrap||0)+n;return n}
-export const gearScrap=id=>Math.max(4,Math.round((PRICE[id]||150)/16));
+// Sixteen recorded games of Act 2 (1.69) broke down for 30 to 115 scrap in all, against recipes at 7 to 24 and 16 or 34 to better a thing: now about half as much again
+export const gearScrap=id=>Math.max(5,Math.round((PRICE[id]||150)/11));
 export function salvage($,id){const S=$.S;if(!$.spares().includes(id))return 0;S.armory.splice(S.armory.indexOf(id),1);const n=gearScrap(id);S.scrap=(S.scrap||0)+n;return n}
 // All of the junk at once
 export function salvageAll($){let n=0;for(const id of $.junk())n+=salvage($,id);return n}

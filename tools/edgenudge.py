@@ -28,7 +28,7 @@ for i,files in enumerate(groups[:3]):
             if o['n']:q=T.setdefault(o['place']+'|'+o['lead'],[0,0,[],o.get('world')]);q[0]+=o['w'];q[1]+=o['n'];q[2]+=o['lv']
     for k,(w,n,lv,world) in T.items():
         l=sorted(lv)[len(lv)//2];act=ACT.get(world,0 if l<=7 else 1 if l<=16 else 2);t=target(i,act,bool(BIG.search(k)),l)
-        p=(w+4*t)/(n+4);d=(L(min(.985,max(.02,p)))-L(t))/.30*.9;e=E.setdefault(k,[2,0]);d=max(-6,min(5,d))
+        p=(w+4*t)/(n+4);d=(L(min(.985,max(.02,p)))-L(t))/.41*.9;e=E.setdefault(k,[2,0]);d=max(-6,min(5,d))
         if i<2:e[i]=round(max(-10,min(13,e[i]+d))*2)/2
         else:
             mid=(e[0]+e[1])/2;base=e[2] if len(e)>2 else mid;new=round(max(-10,min(13,base+d))*2)/2

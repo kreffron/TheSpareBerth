@@ -1,5 +1,6 @@
 // What people leave behind, and what’s in the cupboards. Everything here can be missed, and nothing here is needed.
 import {WEAPONS,ARMOR,PRICE} from './data.js';import {STIM,stimName,bagNote,isStim} from './stims.js';import {MOD,nameOf,what,isMod} from './mods.js';import {PLACES} from './places.js';import {DECKS} from './decks.js';import {tell} from './kit.js';import {floor} from './engine.js';import {armsOf,wearOf,seenTo,itemName,itemNote,isRare} from './items.js';
+import {even} from './purse.js';
 const pick=(r,l)=>l[Math.floor(r()*l.length)],tier=l=>l<6?0:l<12?1:l<17?2:3;
 // Things worth a little to somebody. [what, a word about it, marks]
 export const CURIO=[
@@ -22,7 +23,7 @@ const curio=(r,l=CURIO,k='c')=>({k,i:Math.floor(r()*l.length)}),LIST={c:CURIO,p:
 const mod=(S,r)=>{const o=[...(S.mods||[]),...Object.values(S.fit||{}).flatMap(f=>Object.values(f))],hi=tier(S.level)>2&&r()<.6||tier(S.level)>1&&r()<.3?'2':'',l=Object.keys(MOD).filter(m=>!o.includes(m+hi));return{k:'m',id:pick(r,l.length?l:Object.keys(MOD))+hi}};
 const q=(S,r)=>Math.min(3,Math.max(1,tier(S.level)+(r()<.25?1:0)+(tier(S.level)<1?1:0)))||1,plain=(S,r,kind)=>r()<.62?{k:'g',id:(id=>r()<.45?seenTo(id,r):id)(armsOf(kind,q(S,r),r))}:{k:'g',id:wearOf(tier(S.level),r)};
 const gear=(S,r)=>{const cap=[190,470,700,9999][tier(S.level)],l=Object.keys(PRICE).filter(i=>(WEAPONS[i]||ARMOR[i])&&!(WEAPONS[i]||ARMOR[i]).common&&PRICE[i]<=cap&&PRICE[i]>=cap*.3&&!(S.armory||[]).includes(i));return l.length?{k:'g',id:pick(r,l)}:mod(S,r)};
-const cash=(S,r,a,b)=>({k:'n',n:Math.round((a+r()*(b-a))*(1+tier(S.level)*.6))}),charge=r=>({k:'t',id:pick(r,['frag','frag','cryo','cryo','spike','spike','flash','fire','pull','breach','dust','stick','jacks','haze'])}),stim=(S,r)=>{const t=tier(S.level)>1?2:tier(S.level),l=Object.keys(STIM).filter(k=>STIM[k][4]<=t);return{k:'t',id:pick(r,l)}},kit=()=>({k:'h'});
+const cash=(S,r,a,b)=>({k:'n',n:even(S,Math.round((a+r()*(b-a))*(1+tier(S.level)*.6)))}),charge=r=>({k:'t',id:pick(r,['frag','frag','cryo','cryo','spike','spike','flash','fire','pull','breach','dust','stick','jacks','haze'])}),stim=(S,r)=>{const t=tier(S.level)>1?2:tier(S.level),l=Object.keys(STIM).filter(k=>STIM[k][4]<=t);return{k:'t',id:pick(r,l)}},kit=()=>({k:'h'});
 const machine=u=>u.machine,leader=u=>u.boss||u.trick==='leader'||/^(enforcer|rogue|walker)$/.test(u.kind);
 // What one of them was carrying
 export function carried(S,u,r){const o=(u.pack||[]).map(id=>({k:'t',id}));u.pack=null;if(u.kind==='stalker'||/echo|Echo|Voice/.test(u.name)){if(r()<.4)o.push(curio(r,BITS,'b'));return o}if(machine(u)){if(r()<.6)o.push(curio(r,PART,'p'));if(leader(u)){o.push(curio(r,PART,'p'));if(r()<.65)o.push(mod(S,r))}else if(r()<.05)o.push(mod(S,r));return o}
@@ -35,10 +36,10 @@ export function spill($,list){const S=$.S,r=$.r,down=list.filter(u=>u.dead);if(!
   for(const p of piles)if(p.items.length){for(const q of L)if(q.x===p.x&&q.y===p.y)q.gone=true;L.push(p)}S.left[S.place]=L.filter(q=>!q.gone)}
 function stack(l,i){const o=l.find(q=>q.k===i.k&&(q.k==='n'||q.k==='h'||q.k==='t'&&q.id===i.id));if(!o)return l.push({...i});if(i.k==='n')o.n+=i.n;else o.c=(o.c||1)+1}
 export const label=i=>{const c=i.c>1?` ×${i.c}`:'';return i.k==='n'?[`${i.n} marks`,'']:i.k==='h'?['Medkit'+c,'Goes to whoever has fewest.']:i.k==='t'?[stimName(i.id)+c,bagNote(i.id)+(isStim(i.id)?' '+STIM[i.id][5]:'')]:i.k==='m'?[nameOf(i.id),what(i.id)+'.',1]:i.k==='g'?[itemName(i.id),itemNote(i.id),isRare(i.id)]:[LIST[i.k][i.i][0],LIST[i.k][i.i][1]+` Worth ${LIST[i.k][i.i][2]} marks.`]};
-export function take($,i){const S=$.S;if(i.k==='n')$.pay(i.n);else if(i.k==='h')for(let c=i.c||1;c--;)$.find();else if(i.k==='t')$.charge(i.id,i.c||1);else if(i.k==='m')$.gain(i.id);else if(i.k==='g')$.loot(i.id);else{(S.curios||=[]).push([i.k,i.i]);S.odds=(S.odds||0)+1}}
+export function take($,i){const S=$.S;if(i.k==='n')$.pay(i.n,1);else if(i.k==='h')for(let c=i.c||1;c--;)$.find();else if(i.k==='t')$.charge(i.id,i.c||1);else if(i.k==='m')$.gain(i.id);else if(i.k==='g')$.loot(i.id);else{(S.curios||=[]).push([i.k,i.i]);S.odds=(S.odds||0)+1}}
 // Everything you’ve picked up that somebody else might like more than you do
 export const worth=S=>(S.curios||[]).reduce((t,[k,i])=>t+LIST[k][i][2],0),curios=S=>(S.curios||[]).map(([k,i])=>LIST[k][i]);
-export function sell($){const n=worth($.S);if(!n)return;$.S.curios=[];$.pay(n)}
+export function sell($){const n=worth($.S);if(!n)return;$.S.curios=[];$.pay(n,1)}
 // Leaving: nobody walks off without the good bits
 export function sweep($,from){const S=$.S,L=S.left?.[from];if(!L)return;let n=0;for(const p of L)for(const i of p.items){take($,i);n++}delete S.left[from];if(n)$.ui.note?.('You pick up what was left on the way out')}
 // ---------- cupboards ----------

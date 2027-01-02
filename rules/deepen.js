@@ -16,7 +16,8 @@ export async function hart($){if(f($,'ht-met')||!f($,'om-choice'))return;$.set('
    ledger!: "A dry fortnight concentrates the mind."
    hart: It does, though. Doesn't it? Look at you all.`);
   await tell($,`hart: Here's my difficulty. There are nine worlds on our weather. If it gets about that it was only ever trees, then nobody's going to pay for a cloud again. And then nobody mends the pumps. I don't mean farmers, Captain. I mean anybody who breathes.
-   She has a sheet of paper. It's been typed already, and it's got your name on it.
+   She has a sheet of paper. It's been typed already, and it's got your name on it. There's a gray slip pinned to the corner. *Approved. J. Slade, Secretary.*
+   ledger!: "Approved." By a Secretary, on Secunda, and in advance. I should like to see the minutes.
    hart: "Mechanical fault, now corrected." That's all it says. You sign it, as a witness, and I tear up what Terrace Nine owes us. Twenty-six years of it. They'd start on Monday owing nobody.
    tomas!: She means it. That's what's so dreadful. She'll really do it.`);
   const say={sign:['Sign it. They start on Monday.',`It's a lovely pen. She says that you can keep it.
@@ -30,7 +31,7 @@ export async function hart($){if(f($,'ht-met')||!f($,'om-choice'))return;$.set('
      hart: It comes on a Tuesday. It's typed. "Close this. That week." There's no name on it. It only says which office, and that's the Secretary's, on Secunda. I remember thinking that it was a funny sort of thing for a Secretary to want.
      hart: But one doesn't *ask*. One would never get anything done.
      She's folded the paper up. She puts it back in the diary, and she doesn't get it out again.`,lose:`hart: Oh, the calendar, mostly.`,won:'ht-slade',lean:'w1',like:['neve',2]}]});
-  if(a.id==='who'&&!a.ok)await choose($,PAPER,say);
+  if(a.id==='who')await choose($,PAPER,say);
   await tell($,`hart: Do mind the ramp. It's wet.
    She goes off up the terrace with her umbrella. Everybody else on Ombra's standing out in the rain with their faces turned up. They let her by.`)}
 
@@ -82,7 +83,7 @@ const THEORY={
     shame:['"Tomas is right. They\'re in trouble, and they\'d sooner we didn\'t know."',`tomas!: I do hope I'm not. I'd have to be very cross with them.
      He squares up all four of the pieces, and puts the biscuit tin on top, so that they won't blow about.`,{set:'gs-shame',like:['tomas',3]}],
     nobody:['"Whatever it is, somebody\'s found it useful. I want to know who."',`juno!: *That's* the one. That's what gets me. Never mind what Earth's done. Who's been sitting on it?`,{set:'gs-who',like:['juno',2]}]})}};
-async function guess($){const n=due($);if(!n)return;const a=await THEORY[n]($);$.set('gu-'+n);$.S.guess={war:'war',shame:'shame',sick:'sick',broke:'broke',nobody:'who'}[a.id]||$.S.guess||'wait';await $.ui.refresh?.()}
+export async function guess($){const n=due($);if(!n)return;const a=await THEORY[n]($);$.set('gu-'+n);$.S.guess={war:'war',shame:'shame',sick:'sick',broke:'broke',nobody:'who'}[a.id]||$.S.guess||'wait';await $.ui.refresh?.()}
 export const spots=($,p)=>{if(due($))p('guess',10,6,'The letter, on the long table',guess)};
 // Said when page two's been read, on Secunda: what you'd thought
 const WAS={war:`juno!: So it wasn't a war.
@@ -107,7 +108,7 @@ O2.side('yusra','Row Two',['late-om'],[{f:'ye-1',at:['terrace',7,11,'A hat, tied
      you: I don't know.
      zahra: No. Well. Don't you go making it about you. Get hold of that end.
      You help her with the post. It's been put in crooked. Yusra's were always crooked.`,{set:'ye-ours',lean:'h2',like:['tomas',2]}],
-   water:['Carry a bucket over to row two.',`It's forty steps each way. The ground's drunk it before you've straightened up, so you do it again. By the fifth time, there are a dozen people doing it.
+   water:['Carry a bucket over to row two.',`It's thirty steps each way. The ground's drunk it before you've straightened up, so you do it again. By the fifth time, there are a dozen people doing it.
      Nothing's going to come up in row two this year. Nobody mentions it.`,{set:'ye-water',lean:'p2',like:['juno',2]}],
    name:['"Is she on the list? The one they read out?"',`zahra: That's for the dry year.
      zahra: …This *is* a dry year, isn't it? It's only that nobody's called it one.
@@ -122,7 +123,7 @@ T.side('ingrid','The North Side',['late-tn','tn-houses'],[{f:'ig-1',at:['skerry'
    una: She'd not have liked it.`);
   await choose($,'There\'s a can on the step. Somebody\'s polished it.',{
    said:['"What was it of?"',`una: She was seventy-eight.
-     una: It was the cold. It was the cold, and she hadn't any oil, and there are forty houses on this side, and every one of them had got a drop put by, and was saying nothing.
+     una: It was the cold. It was the cold, and she hadn't any oil, and there are fifty houses on this side, and every one of them had got a drop put by, and was saying nothing.
      She's said it a good deal louder than she'd meant to. Two doors have come open. Somebody's holding a jug.
      una: Well. There it is.`,{set:'ig-said',lean:'h2',like:['cass',2]}],
    round:['Pick up the can. It\'s nearly four o\'clock.',`It takes you an hour and a half. At every house there's somebody on the step, and they say they've got far too much, and they put a little in the can, and you take a little out.
@@ -169,3 +170,10 @@ first(T,'tn-kettle',nudge('be-nag','bear',`Nils is at the top of the ladder. He'
 first(T,'tn-una',$=>lapse($,'bear'));
 first(B,'br-hail',nudge('da-nag','dahl',`There's a light going down the rocks, and coming back up, and going down again. It's Sergeant Dahl. He's working out where the steps are.`));
 first(B,'br-meet',$=>lapse($,'dahl'));
+// ---------- the man on Secunda (the liner's and Ombra's are in threads.js and above) ----------
+const after=(w,k,fn)=>{const c=w.story.find(c=>c.f===k);if(!c)throw new Error('No chapter '+k);const run=c.run;c.run=async $=>{const r=await run?.($);await fn($);return r}};
+first(T,'tn-log',async $=>{if(f($,'sl-tn'))return;$.set('sl-tn');await tell($,`There's a gray slip folded into the front of the log. It's typed. *Post Eleven is to expect no relief this season. The ration is sufficient. J. Slade, Secretary, for the Resident.*
+  cass!: That's how we were told, sir. We thought that "Slade" was a department.`)});
+after(B,'br-sable',async $=>{if(f($,'sl-br'))return;$.set('sl-br');await tell($,`One of the gray masks has dropped something on the step. It's a slip of gray paper, and it's typed. *Recover the letter. The Rest may be considered closed. J. Slade, Secretary, for the Resident.*
+  caldis!: Julian Slade. I knew a Julian Slade. He kept the minutes, at a dinner that I once ruined.
+  moru!: He is closing a door that he is never seeing.`)});

@@ -2839,7 +2839,7 @@
  },
  {
   "Name": "trays",
-  "title": "Forty trays",
+  "title": "Fifty trays",
   "look": null,
   "role": null
  },
@@ -2997,6 +2997,24 @@
   "Name": "hobb",
   "title": "Mrs. Hobb",
   "look": "walk2",
+  "role": null
+ },
+ {
+  "Name": "osgood",
+  "title": "Mr. Osgood, of Accounts",
+  "look": "walk5",
+  "role": null
+ },
+ {
+  "Name": "mahin",
+  "title": "Mahin, from row four",
+  "look": "walk4",
+  "role": null
+ },
+ {
+  "Name": "sami",
+  "title": "Sami, who was a Pruner",
+  "look": "walk",
   "role": null
  },
  {

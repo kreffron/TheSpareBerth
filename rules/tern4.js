@@ -228,7 +228,7 @@ async function yachts($){const R=$.S.race||={best:{},won:{}};
   const pick=['bay','teeth','whole'],nx=pick.find(k=>!R.won[k]),o={};for(const k of pick){const C=COURSES[k];if(k==='teeth'&&!R.won.bay||k==='whole'&&!R.won.teeth)continue;o[k]=[`${C.name}. ${C.stake} marks to enter, ${C.purse} to win.`,'',{if:($.S.money||0)>=C.stake}]}o.no=['Not today.',''];
   const a=await choose($,nx?'The sails are slapping. Everything on the ice wants to be going somewhere.':'You\'ve won them all. Pipaluk would like another go at you.',o);if(a.id==='no')return;const C=COURSES[a.id];$.pay(-C.stake);
   const r=$.ui.race?await $.ui.race(a.id):autoRace(a.id,Math.floor($.r()*1e6),1.2);const best=R.best[a.id];if(r.time&&(!best||r.time<best))R.best[a.id]=r.time;
-  if(r.place===1){const first=!R.won[a.id];R.won[a.id]=1;$.pay(C.purse);await tell($,first?{bay:`pip: You've done that before.
+  if(r.place===1){const first=!R.won[a.id];R.won[a.id]=1;$.pay(C.purse,1);await tell($,first?{bay:`pip: You've done that before.
      pip: Then don't tell anybody. They'll put you in the choir.`,teeth:`sten: That was my best sail! It was my mum's!`,whole:`You go through the flags so fast that you take one with you. Somewhere behind you, there's a long, low, musical groan, and a crack runs down the whole of the White Mile.
      "THE COUNCIL," says Bertha, coming in third, "IS VERY PROUD."
      una: That's Breakup! That's *Breakup*! Everybody off the ice!`}[a.id]:`pip: Again? You're showing off.`);if(a.id==='whole'&&first){$.quest('sails',T.titles.sails,'You won the Breakup Cup. It’s a saucepan. There are ninety-one names on it, and now there’s yours.',true);$.like('cass',1);$.loot('surveyor')}}

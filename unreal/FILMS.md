@@ -10,23 +10,47 @@ The words live in `rules/reels.js`, so they are in the script. Never write a cap
 
 `game/reel.js` has every shot of these: where the camera starts and ends, how long, and what moves. Build each one to match it. The gate to Earth closing is an effect of its own, `gateclose`, not a film.
 
-## Acts 2 and 3 (16 films, words only in the browser)
+## Act 2 (15 films, directed in the browser in version 1.70)
 
-In the browser these are the words over a slow look at wherever the captain is standing. They are meant to be made properly here. Each row is one shot, in the order of the words.
+These are no longer placeholders. `game/reel.js` has every one, under "Act 2, shot properly" and "Act 2's big moments": where the camera stands and what it looks at for each shot (`eye([where], [at what])`, in meters), how long it lasts, and what moves. Match the framing and the order. Make it look better than the browser can.
 
-Two models are used here that nothing else uses: the *Perpetua* and Secunda's ring. Both are in `unreal/Models/` (`perpetua-upper.glb` with `perpetua-lower.glb`, and `secunda.glb`; read the README there first). The pictures they were made from, and the page that draws them, are in `unreal/Reference/exteriors/`. Planets are spheres with a surface material and clouds; they need no model. The surfaces for Ombra, Tern and Brendan's Rest are painted and in `unreal/Reference/planets/`, with a README that says how to use them.
+**How they're directed.** One idea to a film, and every shot adds something the last one didn't have. Our ship is there for size: small, clear of the thing you're meant to look at, and never across it. The camera moves slowly and once. The picture carries the meaning, and the caption says what the picture can't. Each goodbye answers its arrival.
+
+Worlds are spheres with the painted surfaces in `unreal/Reference/planets/`. Light them from one side, always. No speed streaks when something's meant to be still.
+
+### From orbit
+
+| Film | Plays | The idea | Shots |
+|---|---|---|---|
+| `acttwo` | Start of Act 2 | You're shut out, and there are four ways on | 1. Title. The dead gate square on: a dark ring with one cold star in the middle. Two lines of ships' lights run up to it, and stop. We're small, below. 5.6 s. 2. Close on one red lamp, blinking on the ring; crane back and round to the left until the whole ring's in, and the queue is turning away, one after another, past us. 9 s. 3. We've turned round. Stars. Four roads draw themselves out from our nose: one gold, with a light at the end, then three cold blue. 9 s. |
+| `perpetua` | Taking the tender across, the first time | Too big, and too bright | 1. She's a bright thing in the distance, and we come up from the bottom of the frame. 2. From underneath, drifting along her, with our ship going by below for size. 3. Close along the turning ring, near enough to count the windows. Every one is lit. Neve's line plays over the last of it, so hold on her. |
+| `ombra` | Arriving at Ombra | One face to its sun | 1. Round out of the dark side until the lit side opens: desert, a belt of green, and black. 2. Along the edge, with Meliora's works strung over it like beads. 3. Over the dry side, with the curve of the world, and no cloud anywhere. Ombra must have no cloud at all here. |
+| `tern` | Arriving at Tern | All that white, and one light | 1. White, filling the frame, and us on it like a fly. 2. Low over the ice to the horizon. 3. The night side. One warm light. Push in, a long way, and it turns out to be a town. 8.5 s. |
+| `rest` | Arriving at Brendan's Rest | Everybody's come | 1. One blue world, and us. 2. Sea, and weather, and nothing. 3. One small pale island in its own lagoon, at evening, and every light in the sky going to it. |
+| `left-pp` | The first time you leave her, once she's finished with | She becomes a star | One shot, from in front of our nose, looking back past us: she shrinks to a point, still lit. 9.5 s. |
+| `left-om` | The first time you leave Ombra | It was mostly wood all along | 1. Looking back past us. 2. Swing round to the dark side as your eyes get used to it: the wood covers far more than the farms. There's cloud on it now, for the first time in twenty-six years. |
+| `left-tn` | The first time you leave Tern | `tern` backwards | 1. Looking back past us. 2. Start on the town's lamps, close enough to count; pull back until they're one light; and the sun comes up over the edge behind it. 10 s. |
+| `left-br` | The first time you leave Brendan's Rest | You're the only one going the other way | 1. Us, going out. 2. The island, and lights still coming in. |
+
+### In the place, with the people who are there
+
+These take the place of effects that used to have no camera of their own (`stumble`, `house`, `rain`, `unhinge`, `lamps`). The core still sends `house`, `rain` and `lamps` as effects as well: `house` just before its film, and the other two just after, to leave the place as it should be. Don't play anything for those if the film's just shown it. Put everybody back where they were at the end.
+
+| Film | Where | The idea | Shots |
+|---|---|---|---|
+| `stumbles` | The Perpetua, the casino | The ship misses a step | 1. A row of full glasses on a dark shelf, close, with the crew out past them. The lights go. 2. The same, and the whole picture leans six degrees and comes back. The glasses slide an inch to the left. |
+| `petals` | The Perpetua, the Winter Garden | The sky goes away | 1. The floor goes: a lurch, seen from the knees. 2. Straight up. Ten great petals come over, one after another, and the stars go out behind them. 3. Dark. One click. Leave it dark for the next lines. |
+| `house` | The Perpetua, the opera | How many of them, and how little of you | 1. From behind the captain, slowly in past the shoulder, to all those faces. 2. From the back row, over their heads: a tiny figure on a big stage. The spotlight comes on. |
+| `rains` | Ombra, the Choir | One drop, and then all of it | 1. The captain, close. One drop goes by the face. Everybody looks up. 2. From the ground, looking up the trunks: it arrives. 3. Back and up, until they're small, in a wood full of rain. |
+| `lampsout` | Tern, Skerry, at night | They go to her | 1. A lit window, across the street. It goes out, and a lantern comes out of the door. 2. High, over the whole hill: window after window goes out, and from each one a lantern sets off, all toward one house. 3. Down in the snow with them, walking, to Una's door. |
+| `thedoor` | Brendan's Rest, the Door | A door can be a wall | 1. Moru from the side, with both hands on the hinge, and the Door over her. It shifts. 2. From the side, wide: she carries it out. It's more than twice her height. It lands, and the ground shakes. 3. From inside, through the arch where it used to be: the Door, standing in the field, and Moru with her hand on it. |
+
+## Act 3 (7 films, words only in the browser)
+
+In the browser these are still the words over a slow look at wherever the captain is standing. They are meant to be made properly here. Each row is one shot, in the order of the words. Secunda's ring is in `unreal/Models/` (`secunda.glb`; read the README there first).
 
 | Film | Plays | Shots |
 |---|---|---|
-| `acttwo` | Start of Act 2, at Halfway Station | 1. Title card over black. 2. The shut gate: a dark ring where the light was, with ships turning away from it. 3. The chart table aboard, with one light on it and three places where lights should be. |
-| `perpetua` | Taking the tender across, the first time | 1. The tender's window, and a bright point ahead. 2. Slow approach from below: nine tiers of light hanging from a spine, lifeboats under each like drops. 3. Track up past the Promenade tier to the glass dome. Every window is lit. End on the tender pad. |
-| `left-pp` | Leaving the *Perpetua* for good | 1. From the Spare Berth's stern: the liner shrinking, every light still on. |
-| `ombra` | Arriving at Ombra | 1. The planet from orbit: brown, with a dark green band. 2. Down through thin cloud to the terraces: dust, dry channels, pipes with the company's mark. 3. A terrace at noon, a washing line, nobody looking up. |
-| `left-om` | Leaving Ombra | 1. Climbing away from the terraces. 2. The wood below them, far bigger than the terraces, from high up. |
-| `tern` | Arriving at Tern | 1. The planet from orbit: white. 2. Low over the ice toward a line of dark shapes. 3. The town: hulls turned upside down for roofs, a lamp in most windows, snow blowing between. |
-| `left-tn` | Leaving Tern | 1. Rising over the town at night. 2. Higher: the lamps as points you can count. |
-| `rest` | Arriving at Brendan's Rest | 1. The planet from orbit: nearly all sea. 2. Down to the water: boats of every kind, and more coming in. 3. The Stair going up out of the sea, with people sitting on it, and the Door at the top standing open. |
-| `left-br` | Leaving Brendan's Rest | 1. Climbing away from the Stair. 2. The top of it: a blanket hung where the Door used to be. |
 | `secunda` | Arriving at Secunda | 1. Title card over black. 2. A point of light that becomes a wheel: ten miles across, six spokes, a hub with docking arms, turning once in three minutes. 3. Title card over the wheel. One slice of the rim is dark. Five fleets sit nose to nose at the docks. |
 | `parade` | First time on the Long Parade | 1. Street level, looking along it. 2. Tilt up: the street climbs away up the sky at both ends, and the far side of the ring hangs overhead as a line of lamps. This is the one place the curve of the floor must be seen. |
 | `lanes` | Entering the Lane Hall | 1. A round room as big as a cathedral. 2. In the middle, turning, a model of every lane: forty-one wires of light should be lit, and nineteen are. |

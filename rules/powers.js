@@ -26,7 +26,7 @@ L.side('oyel1','A Man with Two Watches',['pp-bomb'],[{f:'oy-1',at:['helm',15,6,'
      oyel: I'll read it out myself. I'd be glad if you'd be listening. I should like there to be somebody to be ashamed in front of.
      juno: And whoever books a ticket tomorrow?
      oyel: Will be told that we're full.`,{set:'oy-nine',like:['cass',1]}],
-   order:['"Tell them now. But read them the queue, out loud, in order. Everybody can wait if they know who\'s in front."','',{skill:'persuasion',dc:15,win:`oyel: In order.
+   order:['"Tell them now, and read the queue out loud. Anybody can wait if they know who\'s in front."','',{skill:'persuasion',dc:15,win:`oyel: In order.
      He turns that over. You can see him looking for what's wrong with it.
      oyel: My grandmother ran the first ferry. She used to stand on the ramp, and shout the names. We stopped it when we could afford a sign.`,lose:`oyel: They wouldn't keep to it. They never have.
      He says it like a man who'd pay a good deal to be contradicted.`,won:'oy-order',like:['ledger',2]}],

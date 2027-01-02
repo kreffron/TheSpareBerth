@@ -30,10 +30,17 @@ export const WORDS={
   ombra:['Ombra.','Meliora makes air here, for nine worlds, and sends out the bill.','It hasn’t rained in twenty-six years.'],
   tern:['Tern.','It’s ice, from one side of the sky to the other.','The town’s built out of ships, turned upside down. There’s a lamp in every window that can spare one.'],
   rest:['Brendan’s Rest.','It’s nearly all sea.','Nobody’s ever been turned away here. This year, everybody’s come.'],
+  // The big moments, played where they happen
+  stumbles:['Everything stops. The lamps, the wheel, the little orchestra.','For the length of a breath the whole floor leans, and four hundred glasses slide an inch to the left.'],
+  petals:['The floor goes out from under you, and comes back.','Over your heads, one after another, the great glass petals of the roof start to close.','And then it’s completely dark, and there’s a click.'],
+  house:['The Little Opera, full to the ceiling. Eleven hundred seats, and people on the stairs.','It goes quiet for you. They think you’re the first act.'],
+  rains:['It’s a drop, first. It lands on the word “bucket.”','Then it’s everywhere, all at once, warm, coming down through a mile of leaves.','Up on the terraces, they’re shouting. You can hear them from here.'],
+  lampsout:['And then a window goes dark, across the street.','All the way down the hill, one after the other, they’re putting them out.','And every time one goes out, a door opens.'],
+  thedoor:['She gets hold of the hinge. It’s as thick as your body, and somebody’s oiled it every day for sixty years.','It comes out like a cork. She takes the Door off, and she carries it four paces, out into the open.','She plants it in the ground, on its edge, in front of the forty people on the stair.'],
   'left-pp':['The *Perpetua* gets smaller behind you. She’s still got every light on.'],
   'left-om':['Ombra, from above.','You can see the wood from here. It’s bigger than the terraces. It always was.'],
   'left-tn':['Tern, from above.','You can count the lamps.'],
-  'left-br':['Brendan’s Rest, from above.','There’s a gap where the Door was. They haven’t mended it.'],
+  'left-br':['Brendan’s Rest, from above.','They’re still coming. There isn’t a Door to knock on any more.'],
   // ---------- Act 3 ----------
   secunda:['ACT THREE','Nine days out from Brendan’s Rest.','SECUNDA'],
   parade:['The Long Parade.','It climbs away up the sky at both ends. The far side of the ring hangs overhead, like a line of lamps.'],

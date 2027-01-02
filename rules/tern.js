@@ -252,7 +252,7 @@ T.chapter({f:'tn-call',at:['ship',22,7,'A formal radio'],goal:'Somebody is calli
    una: You've been not quite finished since the autumn, Magnus.
    una: Captain. Those are honest boots. Go and help him with it.`)}},
 {f:'tn-store',goal:'Help Magnus Bly count what\'s in the Store.',parts:[
-  {f:'st-a',at:['larder',9,2,'Forty barrels marked HERRING'],run:async $=>tell($,`They're beautifully stacked. You knock on one, and it goes *tock*.
+  {f:'st-a',at:['larder',9,2,'Thirty barrels marked HERRING'],run:async $=>tell($,`They're beautifully stacked. You knock on one, and it goes *tock*.
     You lift a lid. It's full of ice, with one herring on the top, looking up.
     tomas: He's put a face on it.`)},
   {f:'st-b',at:['larder',3,5,'Flour, in sacks'],run:async $=>tell($,`The top barrel's flour. The rest are heavy, and they don't give. You put your knife in.

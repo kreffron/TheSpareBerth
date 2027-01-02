@@ -66,7 +66,7 @@ after('br-scrub',{f:'br-coal',meet:['refectory',15,8,`You all carry it back to t
   const a=await choose($,'He\'s a big, gentle, frightened man. There\'s a catch in his breathing.',{breathe:['"Take the mask off. Just for a minute. Smell the bread."','',{skill:'medicine',dc:22,win:`He looks at Dr. Nwosu. She nods.
       There's a click. He breathes in. You watch it go all the way down. You watch his shoulders come after it.
       proctor: …I haven't had a proper breath since August.`,lose:`proctor: Please don't make this hard. I don't know what to do if it's hard.`,won:'pr-half',like:['moru',1]}],
-    rep:known($,'m')&&['"You know who I am. Nobody\'s going to get hurt in here today. Sit down, and have some soup."',`proctor: They said that you'd say that as well.
+    rep:known($,'m')&&['"You know who I am. Nobody gets hurt in here today. Sit down, and have some soup."',`proctor: They said that you'd say that as well.
      Two of them have sat down already. One of them's got the glass up, and a spoon in.`,{set:'pr-half',like:['tomas',1]}],
     stand:['Stand in front of her.',`You stand in front of her. So does Sister Oonagh. So does Mrs. Osei, with a rolling pin. In a minute or so, there are two hundred people standing in front of her.
      proctor: Oh, dear.`,{like:['juno',1]}]});

@@ -27,9 +27,9 @@ export const chartGoal=S=>{const n=doneOf(S);return over(S,'br')?'Secunda has pa
 export const CLOSES={};
 export const closes=(flag,...titles)=>{const was=CLOSES[flag];CLOSES[flag]=()=>[...(was?was():[]),...titles.flatMap(t=>Object.keys(t))]};
 export const lapsed=(S,id)=>Object.keys(CLOSES).some(k=>S.flags.has(k)&&CLOSES[k]().includes(id));
-// Fights grow with you by themselves. This does the same for anything that’s a roll. The liner and Ombra were written to be first, and Tern to be third:
+// Fights grow with you by themselves. This does the same for anything that’s a roll. The liner and Ombra were written to be first, and Tern to be third (and the liner’s were 4 too easy whenever you came):
 // every world you’ve already finished makes the next one’s rolls 2 harder, and Tern starts 4 easier to make up for it. The Rest is always fourth, and is as written.
-const FIRST={pp:0,om:0,tn:-4};
+const FIRST={pp:4,om:0,tn:-4};
 export const tilt=S=>{const k=F(S).has('act2')&&!F(S).has('ac')?port(S):null;return k in FIRST?FIRST[k]+2*THREE.filter(w=>w!==k&&over(S,w)).length:0};
 // The last way out of somewhere: says what you’d be leaving unfinished, and lets you think again
 export async function goodbye($,flag,where){const l=Object.entries($.S.quests||{}).filter(([k,q])=>!q.d&&CLOSES[flag]().includes(k)).map(([,q])=>q.t);if(!l.length)return true;

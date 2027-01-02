@@ -24,8 +24,8 @@ A message with a number in `reply` is waiting. Nothing else happens until you se
 
 | `t` | What’s in it | Answer |
 | --- | --- | --- |
-| `line` | `who` (an id, or null for the narrator), `name`, `text`, `radio` (they’re aboard, not here), `came` (they’ve just walked up). `*Stars*` mean italics | `{}` when the player moves on |
-| `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1), `chance` (0 to 1), `help` (who’s lending a hand, or null) | `{"index":n}` or `{"id":"…"}` |
+| `line` | `who` (an id, or null for the narrator), `name`, `text`, `radio` (they’re aboard, not here), `came` (they’ve just walked up), and for the narrator’s lines only `how`: `act` (somebody does something you could watch, so stage it and don’t read it out) or `tell` (give it to the narrator). It’s a first guess from `core/narrate.js` and it’s cautious: about one narrator line in twelve comes out `act`. `*Stars*` mean italics | `{}` when the player moves on |
+| `choice` | `text`, `note`, `options[]`: `id`, `text`, `tag`, `note` (a line of small print under the answer, or null), and for a dice roll `skill`, `dc`, `bonus`, `who`, `advantage` (1, 0 or −1), `chance` (0 to 1), `help` (who’s lending a hand, or null) | `{"index":n}` or `{"id":"…"}` |
 | `again` | A throw’s come back, and they’ve got `stamps` to spend. It follows the `rolled` that failed | `{"yes":true}` to put a stamp on it and throw again, or `{}` |
 | `walk` | You’re free to walk about: `place`, `x`, `y`, `goal`, `party[]`, `people[]`, `spots[]` (`id`, `x`, `y`, `label`, `kind` main or side) | `{"go":"<spot id>"}`, `{"do":"rest","full":true}`, `{"do":"save"}`, or anything from the menu: see “The menu” below |
 | `turn` | Somebody’s turn in a fight. See below | See below |
@@ -90,7 +90,7 @@ Until the end of Act 1 the ship is the place called `ship`. After the theft it's
 
 ## Out, just so you know
 
-`party`, `travel` (place, x, y), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, dice, bonus, total, dc, ok; `dice` holds two when there’s an edge, and `roll` is the one that counted; `sure` means it couldn’t have gone wrong, so don’t show a throw; `again` means it’s the second try; `stamps` is how many they could still spend on this one), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
+`party`, `travel` (place, x, y), `weather` (`kind`: `snow`, `mist`, `rain` or null; `hard` from 0 to 1; sent after a `travel` whenever it changes, so draw what it says and keep it until the next one), `stand` (x, y), `goal`, `note`, `xp`, `rolled` (roll, dice, bonus, total, dc, ok; `dice` holds two when there’s an edge, and `roll` is the one that counted; `sure` means it couldn’t have gone wrong, so don’t show a throw; `again` means it’s the second try; `stamps` is how many they could still spend on this one), `sound`, `music`, `tip`, `saved` (keep `data`), `summary` (end of an act), `the-end`, `refused`, and `fault`, which is always a bug: log it.
 
 The party can change without anybody joining or leaving for good. On Secunda one of the crew is held for a few chapters (`S.held` in a save): they are in neither the crew nor the people left aboard, they say nothing, and the first of the people left aboard comes along in their place. A `party` message follows each change, so draw whoever it lists.
 

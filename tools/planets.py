@@ -71,7 +71,7 @@ def rest():
     save('rest.jpg',rgb)
     cl=fbm(3.5,24,6,warp=1.6);c2=fbm(9,25,5,warp=.8);cloud=np.clip(ss(.52,.78,cl)*.9+ss(.6,.85,c2)*.35,0,1)
     gray('rest-clouds.jpg',cloud)                                                                            # a second sphere, just outside the first, turning a little faster
-    la,lo=.35,-.6;d=np.arccos(np.clip(np.sin(la)*Y+np.cos(la)*(np.cos(lo)*X+np.sin(lo)*Z),-1,1))
+    la,lo=-.0518,-.4958;d=np.arccos(np.clip(np.sin(la)*Y+np.cos(la)*(np.cos(lo)*X+np.sin(lo)*Z),-1,1))
     save('rest-lights.jpg',np.clip(np.exp(-(d/.008)**2),0,1)[...,None]*col('ffe2b0'))                        # the Door's lamp, and nothing else
     gray('rest-rough.jpg',np.clip(.12+land*.75,0,1))
 os.makedirs(OUT,exist_ok=True);ombra();tern();rest()

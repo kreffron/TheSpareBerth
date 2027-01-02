@@ -24,7 +24,7 @@ export const BANDS={
         They fold up the table.`,lose:`"That's the wear," he says.`},
       {text:'"I\'ll want to see your permit. Both sides."',skill:'deception',dc:13,win:`He goes through all his pockets. Then he goes through his cousins' pockets. They're still at it when they go over the hill.`,lose:`"This is my permit," says his aunt. She's got it in both hands, and it's loaded.`}],
     jump:`His aunt's the only one who's looking the right way, and she's asleep.`,fall:`They charge you for lying down as well. It's four marks.`,
-    take:[14,32,'A cash tin, on a rock',`There's sixty marks in it, and a button, and a slip that says I.O.U. ONE BUTTON.`,$=>$.pay(60)]},
+    take:[14,32,'A cash tin, on a rock',`There's sixty marks in it, and a button, and a slip that says I.O.U. ONE BUTTON.`,$=>$.pay(60,1)]},
   pegs:{at:'terrace',when:$=>f($,'om')&&!f($,'om-done'),label:'Some people in green, hammering',foes:[['trooper',19,22,'Clearance Hand 1'],['trooper',22,23,'Clearance Hand 2'],['raider',18,24,'Clearance Hand 3'],['spotter',21,21,'Clearance Surveyor']],
     seen:`They're knocking little green pegs into the ground, in a line, right through the beans.
       "You can't stand there," says the one with the string. "That's the car park."`,

@@ -3,7 +3,7 @@
 //   ro-<id>-<n>   that step's happened      ro-door-<id>, ro-vow-<id>   how the last night before Secunda went      ro-over-<id>   it stopped
 // Tomas is married, and Ledger's an audit machine in a hat. They get an evening each as well, and it isn't a smaller thing.
 // Nothing here is ever more than a kiss. After that, somebody shuts the door.
-import {tell,choose,aboard} from './kit.js';import {rank} from './bonds.js';import {doneOf} from './leave.js';
+import {tell,choose,aboard} from './kit.js';import {HOME} from './story.js';import {rank} from './bonds.js';import {doneOf} from './leave.js';
 const f=($,...x)=>$.has(...x);
 export const FIVE=['juno','neve','caldis','cass','moru'];
 const NAME={juno:'Juno',neve:'Neve',caldis:'Caldis',cass:'Cass',moru:'Moru',tomas:'Tomas',ledger:'Ledger'};
@@ -329,7 +329,7 @@ async function settle($,id){const other=FIVE.find(w=>w!==id&&level($,w)>=2&&aboa
    Nobody's done anything wrong, quite. But there are two people aboard who'd each thought that they were the one you'd saved a place for.`);
   const a=await choose($,'You\'d better say. They\'ll both hear it, whoever you say it to.',{[id]:[`Go after ${NAME[other]}. Tell the truth: it's ${NAME[id]}.`,`It's short. You don't dress it up. ${AFTER[other]} says thank you, after a while, and that ${AFTER[other].toLowerCase()}'d sooner it was you who said it.`,{lean:'h1'}],
    [other]:[`Knock on ${NAME[id]}'s door. Tell the truth: it's ${NAME[other]}.`,`It's short. You don't dress it up. ${AFTER[id]} doesn't say anything for some time. Then ${AFTER[id].toLowerCase()} says that it was brave of you, and would you mind going away now.`,{lean:'h1'}]});
-  const lost=a.id===id?other:id;put($,lost,0);$.S.flags.delete('love-'+lost);$.set('ro-over-'+lost);$.like(lost,-2);if(a.id===other)put($,other,Math.max(2,level($,other)))}
+  const lost=a.id===id?other:id;put($,lost,0);$.S.flags.delete('love-'+lost);$.set('ro-over-'+lost);$.like(lost,-2,1);if(a.id===other)put($,other,Math.max(2,level($,other)))}
 
 // ---------- when ----------
 const GATE=[$=>true,$=>doneOf($.S)>=1,$=>doneOf($.S)>=2,$=>f($,'br-done')],RANK=[1,2,2,2],gap=($,id)=>($.S.homes||0)-(($.S.heartAt||{})[id]??-9);
@@ -339,15 +339,24 @@ export function due($,id){if(!aboard($,id)||!f($,'act2'))return null;const r=ran
   const n=next($,id);if(n<0||r<RANK[n]||!GATE[n]($)||n&&level($,id)<(n===3?2:1)||gap($,id)<2)return null;return{n,label:STEP[id][n].label}}
 const KEYS=['far','some','hold','door','vow','back'];
 async function step($,id){const d=due($,id);if(!d)return;
-  if(d.friend){const F=FRIEND[id];$.set('ro-pal-'+id);await $.ui.fx?.('private',id);await tell($,F.say($));const a=await choose($,F.q,F.a);$.set(`pal-${id}-${a.id}`);await $.ui.fx?.('private');$.like(id,3);return $.ui.refresh?.()}
+  if(d.friend){const F=FRIEND[id];$.set('ro-pal-'+id);await $.ui.fx?.('private',id);await tell($,F.say($));const a=await choose($,F.q,F.a);$.set(`pal-${id}-${a.id}`);await $.ui.fx?.('private');$.like(id,3,1);return $.ui.refresh?.()}
   const n=d.n,E=STEP[id][n],was=level($,id);$.set(`ro-${id}-${n+1}`);($.S.heartAt||={})[id]=$.S.homes||0;await $.ui.fx?.('private',id);await tell($,E.say($));
   const a=await choose($,E.q,Object.fromEntries(KEYS.filter(k=>E[k]).map(k=>[k,[E[k][0],E[k][1].replace('{name}',you($))]])));
   if(a.id==='back'){put($,id,0);$.S.flags.delete('love-'+id);$.set('ro-over-'+id)}
-  else if(a.id==='far'){$.ui.mood?.('artemis');put($,id,n===0?2:3);$.like(id,2)}
-  else if(a.id==='some'){put($,id,Math.max(was,n===0?1:2));$.like(id,2)}
-  else if(a.id==='door'||a.id==='vow'){$.ui.mood?.('artemis');$.set(`ro-${a.id}-${id}`);put($,id,3);$.like(id,3);if(a.id==='door')await $.ui.fx?.('fade')}
-  else{put($,id,Math.max(was,1));$.like(id,1)}
+  else if(a.id==='far'){$.ui.mood?.('artemis');put($,id,n===0?2:3);$.like(id,2,1)}
+  else if(a.id==='some'){put($,id,Math.max(was,n===0?1:2));$.like(id,2,1)}
+  else if(a.id==='door'||a.id==='vow'){$.ui.mood?.('artemis');$.set(`ro-${a.id}-${id}`);put($,id,3);$.like(id,3,1);if(a.id==='door')await $.ui.fx?.('fade')}
+  else{put($,id,Math.max(was,1));$.like(id,1,1)}
   await $.ui.fx?.('private');if(level($,id)>=3&&was<3){await settle($,id);if(level($,id)>=3)await seen($,id)}await $.ui.refresh?.()}
+// They come and find you. When you get back to the ship and somebody's ready, they're at the top of the ramp: once a homecoming, one of them at a time.
+// Say "later" and they'll be where they usually are, and they won't ask again until you've been away twice more
+export async function waiting($){const S=$.S;if(!$.has('act2')||$.has('chi-done')||S.place!=='ship'||S.heartAsked===S.homes||$.hush)return;
+  // Nobody queues. Once there's somebody, it's only that one who comes looking; and nobody makes the first move until they trust you
+  const close=FIVE.find(w=>level($,w)>=2&&aboard($,w)),keen=w=>FRIEND[w]?true:close?w===close:level($,w)>=1||rank(S.likes?.[w]||0,w)>=2;
+  const id=[...FIVE,...Object.keys(FRIEND)].find(w=>due($,w)&&keen(w)&&(S.homes||0)-((S.heartLater||{})[w]??-9)>=2);if(!id)return;S.heartAsked=S.homes;const d=due($,id);
+  const a=await $.ask(`${d.label}, at the top of the ramp. It looks as if it's you that's being waited for.`.replace(/'/g,'’'),[{id:'stop',text:'Stop, and find out.'},{id:'later',text:'“Later. I’m sorry.”'}]);
+  if(a.id==='stop')return step($,id);(S.heartLater||={})[id]=S.homes||0;$.ui.note?.(`${NAME[id]} will be about, when you’ve a minute`)}
+HOME.push(waiting);
 export const spot=($,p,id,x,y)=>{const d=due($,id);if(!d)return false;p('heart-'+id,x,y,d.label,$=>step($,id));return true};
 // For the Crew page: how it is between you, in a few words
 export const word=(S,id)=>{const n=(S.heart||{})[id]||0;return S.flags.has('ro-pal-'+id)?'A friend, and you both know it':S.flags.has('ro-over-'+id)?'Friends. You talked about it':n>=3?S.flags.has('ro-vow-'+id)?'Together. You’ve promised':'Together':n===2?'Something’s started':n===1?'There might be something':''};

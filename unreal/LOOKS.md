@@ -92,6 +92,24 @@ Seven kinds of enemy use another kind's model. Each has one mark that nobody els
 - **Brendan's Rest** has sea mist coming in low: thick on the Stair and the causeway, thin in the orchard.
 - **Ombra** has rain, but only once the collar's been settled. Before that, it mustn't look as though it might.
 
+From 1.70 you don't have to work out which: after each `travel` the core sends `weather`, with `kind` (`snow`, `mist`, `rain` or null) and `hard` from 0 to 1, whenever it's changed. Draw what it says, and keep it until the next one. It's all in `rules/weather.js`.
+
+## Who's who in a fight, at a glance
+
+Seven sorts of enemy do one particular thing, and each carries a mark after its name, on the tag over its head. The browser draws them as plain characters, each in its own color. Use them as they are, or draw your own to match: what matters is that the same sort always has the same mark.
+
+| Sort | Mark | Color | What it's telling you |
+|---|---|---|---|
+| `bulwark` | ▮ | #f0c020 | Long shots bounce off it |
+| `cutthroat` | ◆ | #e0283a | It hides, and comes back |
+| `lobber` | ●●● | #ff7a1a | Get off the red squares |
+| `damper` | ◯ | #39b8ff | Drains Charge nearby |
+| `fencer` | ╲ | #f6f2e6 | Answers a missed blow |
+| `handler` | ⟟ | #46ff7a | Its hounds are lost without it |
+| `binder` | ≋ | #a45cff | Can hold one of you still |
+
+The list is `SIGN` in `game/view.js`. A unit's sort is its `kind` in `turn` and in `Data/enemies.json`.
+
 ## What the browser can't show you
 
 The reference pictures are taken from above, with the walls cut low and the rooms mostly empty. Unreal has a camera at the captain's shoulder, so it has to add these:
