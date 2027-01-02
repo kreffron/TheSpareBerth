@@ -12,6 +12,8 @@ const tidy=t=>t.replace(/shields while/g,'shield. While').replace(/(\d+) more sh
 const same=(got,text,also={},label='')=>{const w=reads(tidy(text)).o;for(const k in also)w[k]=(w[k]||0)+also[k];assert.deepEqual(got,w,`${label}: “${text}”`)};
 test('talents: the numbers',()=>{const T=(t,cls='vanguard',l=12)=>{const base=['study','silver','quick','arm'].filter(x=>x!==t).slice(0,3);return diff(sum(P(cls,{talents:base},l)),sum(P(cls,{talents:[t,...base.slice(0,2)]},l)))};const drop=o=>{for(const k in o)if(k.startsWith('s.'))delete o[k];return o};
   assert.equal(drop(T('tough')).hp,24);assert.deepEqual(drop(T('critical')),{guncrit:1,bladecrit:1});assert.equal(drop(T('tuner')).shield,12);assert.equal(drop(T('swift')).move,2);for(const c of['adept','fieldtech','riftblade'])assert.equal(drop(T('reserves',c)).charge,6,c);for(const t of['silver','study']){const a=P('keeper',{talents:['tough','swift','wind']},12),b=P('keeper',{talents:['tough','swift',t]},12),d=diff(sum(a),sum(b));same(d,KNACK[t][1].replace(/\.$/,''),{},t)}});
+// These are about what a talent or a weapon adds, so where everybody’s standing is left out of it here (cover.test.js has that)
+Object.assign(E.ODDS,{low:2,high:5,wall:2,open:0,flank:0,flankCrit:20,close:0,melee:0});
 test('talents: what they do in a fight',()=>{const mk=(t,cls='pathfinder')=>clean(P(cls,{talents:[t]},6)),with_=(t,f)=>f(mk(t))-f(mk(t==='tough'?'swift':'tough'));
   // Backs to the Wall: +2 to hit and damage below half
   assert.equal(with_('grit',u=>{const f=foe(),s=set([u],[f]);u.hp=1;return hit(s,u,f,gun(u)).n}),2);assert.equal(with_('grit',u=>{const f=foe(),s=set([u],[f]);u.hp=1;return E.attackMods(s,u,f,gun(u)).aid}),2);assert.equal(with_('grit',u=>{const f=foe(),s=set([u],[f]);return hit(s,u,f,gun(u)).n}),0);

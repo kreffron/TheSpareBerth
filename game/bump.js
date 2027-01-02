@@ -25,4 +25,6 @@ export function settle(p,ts){TS=ts;map=p.map;W=map[0].length;H=map.length;const 
     for(let y=Y-2;y<=Y+2;y++)for(let x=X-2;x<=X+2;x++){const k=y*W+x;(by.get(k)||by.set(k,[]).get(k)).push(q)}}
   walk=withUps(map.map((r,y)=>Array.from(r,(c,x)=>open(c)&&!tiles[y*W+x]?'#':c)),map);return{kept,out}}
 export const hit=(x,z)=>{const l=by.get(Math.floor(z/TS+H/2)*W+Math.floor(x/TS+W/2));if(l)for(const q of l)if(inside(q,x,z,GAP))return true;return false};
+// Something's been blown up: whatever stood on this spot isn't in the way any more
+export function drop(x,z){const X=Math.floor(x/TS+W/2),Y=Math.floor(z/TS+H/2),on=q=>Math.floor(q.x/TS+W/2)===X&&Math.floor(q.z/TS+H/2)===Y;kept=kept.filter(q=>!on(q));for(const[k,l]of by)by.set(k,l.filter(q=>!on(q)));if(walk){const r=[...walk[Y]];r[X]='.';const u=walk.ups;walk=walk.map((q,j)=>j===Y?r:q);if(u)walk.ups=u}}
 export const list=()=>kept,every=()=>about;

@@ -59,12 +59,17 @@ The party can change without anybody joining or leaving for good. On Secunda one
   - `unit`: pick one of `targets[]`. A weapon’s targets carry `chance`, `damage` and `because` (the reasons for the number, for the tooltip).
   - `tile`: pick one of `tiles[]`. `radius` is how far it spreads.
   - `group`, `none`: nothing to pick.
+- The blast charge on their belt is the action `belt` (`kind: "belt"`, `aim: "tile"`, `radius` 1, `left` how many). It’s separate from `throw:<kind>`, which uses up a special one from the bag. Everybody gets theirs back at the start of each fight.
 - `plans[]`: what each enemy means to do, to draw over its head.
 - `state`: everybody and everything, after whatever just happened.
 
 Answers: `{"do":"move","to":[x,y]}`, `{"do":"<action id>","target":"<unit>"}`, `{"do":"<action id>","tile":[x,y]}`, `{"do":"swap","unit":"<ready one>"}`, `{"do":"auto"}` (let them play it themselves) or `{"do":"end"}`.
 
-`events` is what happened, in order, to be played as animation: `step`, `attack`, `hurt`, `heal`, `shield`, `drop`, `round`, `power`, `stunt`, `strike`, `warn`, `slide`, `boom`, `quit` and so on. game/battle.js, `act`, shows how the browser plays each one. `state` in the same message is how things stand once they’ve all been played. `fight-over` closes it with `won`.
+`events` is what happened, in order, to be played as animation: `step`, `attack`, `hurt`, `heal`, `shield`, `drop`, `round`, `power`, `stunt`, `strike`, `warn`, `slide`, `boom`, `break`, `windup`, `land`, `quit` and so on. game/battle.js, `act`, shows how the browser plays each one. `state` in the same message is how things stand once they’ve all been played.
+
+**Cover that breaks.** `break` has `x`, `y` and `now`: `low` (high cover that’s been knocked down to half its height) or `none` (gone: the square can be walked on). One blast sends several at once. `state.broken[]` is every square that’s changed since the fight began, with how it is now, so a screen that joins late can catch up. Walls never break.
+
+**A pulled pin.** `windup` with `kind: "nade"`: `u` is who threw it, `tiles` the squares it’ll cover, `c` the middle. They stay in `state.danger[]` until the matching `land` at the start of that enemy’s next turn. If the enemy goes down first, it never goes off and the squares just leave `state.danger`. `fight-over` closes it with `won`.
 
 ## Space
 

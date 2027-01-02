@@ -1,0 +1,13 @@
+// The same fights, with the old rules for cover and the new ones. node tools/combatab.mjs old|new [games] [difficulty] [seed] → /tmp/ab_<which>.json
+// Prints, by act: how often you win, how long it takes, how many go down, how often shots land on each side, and what each kind of fighter does.
+import fs from 'fs';const E=await import('../rules/engine.js');const which=process.argv[2]||'new';
+if(which==='old')Object.assign(E.ODDS,{low:2,high:5,wall:2,open:0,flank:0,flankCrit:20,close:0,melee:0,belt:0,breaks:0,care:.3});
+if(process.env.TUNE)Object.assign(E.ODDS,JSON.parse(process.env.TUNE));
+const C={hero:{},enemy:{}},bands={};E.ODDS.log=(s,a,t,w)=>{const m=E.attackMods(s,a,t,w),p=E.hitChance(s,a,t,w),b=C[a.side]||(C[a.side]={}),k=w.melee?'melee':m.cov>=E.ODDS.high?'high':m.cov>0?'low':m.round?'flanked':'open';(b[k]||=[0,0]);b[k][0]++;b[k][1]+=p;const q=Math.min(9,Math.floor(p*10));(bands[a.side]||=Array(10).fill(0))[q]++};
+const ev={},cls={};globalThis.WATCH_=(e,s)=>{const k=e.t==='grenade'?'thrown by '+e.u.side:e.t==='windup'&&e.kind==='nade'?'pin pulled by enemy':e.t==='land'&&e.kind==='nade'?'enemy charge lands':e.t==='break'?'cover '+(e.now==='low'?'knocked down':'gone'):null;if(k)ev[k]=(ev[k]||0)+1;if(e.t==='attack'&&e.a.side==='hero'&&e.a.cls){const c=cls[e.a.cls]||=[0,0];c[0]++;if(e.hit)c[1]++}};
+const[,,,g='5',d='1',seed='9700']=process.argv,out=`/tmp/ab_${which}${process.env.TAG||''}_${d}_${seed}.json`;process.argv=[process.argv[0],process.argv[1],g,'2',d,out,seed,String(g)];await import('./fightlist.mjs');
+let N_=0;const A={a1:1,pp:2,om:2,tn:2,br:2,ac:3,ch:3},by={};for(const o of JSON.parse(fs.readFileSync(out))){N_+=o.n;const b=by[A[o.world]]||=[0,0,0,0,0,0];b[0]+=o.w;b[1]+=o.n;b[2]+=o.rd;b[3]+=o.dn;b[4]+=o.e2;b[5]+=o.hp}
+for(const k in by){const b=by[k];console.log(which,'act',k,'won',(100*b[0]/b[1]).toFixed(1),'rounds',(b[2]/b[1]).toFixed(1),'somebody down %',(100*b[3]/b[1]).toFixed(0),'down by round 2 %',(100*b[4]/b[1]).toFixed(0),'health left %',(100*b[5]/b[1]).toFixed(0),'n',b[1])}
+for(const s in C){const t=Object.values(C[s]).reduce((a,b)=>a+b[0],0);console.log(which,s,Object.entries(C[s]).map(([k,v])=>`${k} ${(100*v[0]/t).toFixed(0)}% of attacks at ${(100*v[1]/v[0]).toFixed(0)}%`).join(', '))}
+for(const s in bands){const t=bands[s].reduce((a,b)=>a+b,0);console.log(which,s,'chance bands 0-10…90-100 %:',bands[s].map(n=>Math.round(100*n/t)).join(' '))}
+console.log(which,'per fight:',Object.entries(ev).map(([k,v])=>k+' '+(v/N_).toFixed(2)).join(', '));console.log(which,'attacks a fight and hit rate by class:',Object.entries(cls).sort().map(([k,v])=>k+' '+(v[0]/N_).toFixed(1)+' at '+Math.round(100*v[1]/v[0])+'%').join(', '));

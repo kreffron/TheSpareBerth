@@ -1,0 +1,23 @@
+// Cover, open ground, hands and blast charges: what each is worth, to both sides, and that the reasons shown add up to the number shown.
+import test from 'node:test';import assert from 'node:assert/strict';import * as E from '../rules/engine.js';import * as Tr from '../rules/tricks.js';import {GRENADES} from '../rules/data.js';import {autoFight} from '../rules/ai.js';
+const MAP=['############','#..........#','#..........#','#....o.....#','#..........#','#....P.....#','#..........#','#..........#','############'];
+const SC={str:15,dex:14,con:14,int:12,wis:10,cha:12},hero=(cls,level)=>E.makeHero({name:cls,cls,level,scores:SC,armor:'weave',weapons:['carbine','knife'],skills:[]});
+const gun=u=>u.weapons.find(w=>!w.melee&&!w.power),blade=u=>u.weapons.find(w=>w.melee);
+const set=(hx,hy,ex,ey,cls='vanguard')=>{const h=hero(cls,3),e=E.makeEnemy('trooper',1,1);Object.assign(h,{x:hx,y:hy});Object.assign(e,{x:ex,y:ey});const s=E.newFight({map:MAP,units:[h,e],seed:4});return{s,h,e}};
+test('low cover, high cover, open ground and being got round',()=>{
+  {const{s,h,e}=set(9,3,4,3);assert.equal(E.cover(s,h,e),E.ODDS.low);assert.equal(E.attackMods(s,h,e,gun(h)).aid,0)}
+  {const{s,h,e}=set(9,5,4,5);assert.equal(E.cover(s,h,e),E.ODDS.high);assert.ok(E.ODDS.high>E.ODDS.low)}
+  {const{s,h,e}=set(1,3,4,3);/* round the other side of the crate */assert.equal(E.bare(s,h,e,gun(h)),2);const m=E.attackMods(s,h,e,gun(h));assert.equal(m.spot.flank,E.ODDS.flank);assert.ok(m.round)}
+  {const{s,h,e}=set(9,1,2,1);assert.equal(E.bare(s,h,e,gun(h)),1);assert.equal(E.attackMods(s,h,e,gun(h)).spot.open,E.ODDS.open)}
+  {const{s,h,e}=set(9,3,4,3);/* and it's the same for them */assert.ok(E.cover(s,e,h)>=0);e.x=9;e.y=3;h.x=4;h.y=3;assert.equal(E.cover(s,e,h),E.ODDS.low)}});
+test('hands are easier to land than a shot, and a gun is better close up',()=>{const{s,h,e}=set(3,1,2,1);const m=E.attackMods(s,h,e,blade(h));assert.equal(m.spot.melee,E.ODDS.melee);assert.equal(m.cov,0);h.x=5;assert.equal(E.attackMods(s,h,e,gun(h)).spot.close,E.ODDS.close);h.x=6;assert.equal(E.attackMods(s,h,e,gun(h)).spot.close,0)});
+test('the reasons add up to the number',()=>{for(const[a,b,c,d]of[[9,3,4,3],[1,3,4,3],[9,1,2,1],[5,1,2,1],[9,5,4,5]]){const{s,h,e}=set(a,b,c,d),w=gun(h),y=E.whyHit(s,h,e,w);assert.ok(Math.abs(y.start+y.steps.reduce((t,q)=>t+q[1],0)+(y.roll||0)-y.end)<=2,JSON.stringify(y));assert.equal(y.end,Math.round(100*E.hitChance(s,h,e,w)));if(a===1)assert.ok(y.steps.some(q=>/got round/.test(q[0])))}});
+test('everybody has a charge on the belt, a Vanguard has two and throws farther, and it comes back next fight',()=>{const a=set(9,1,2,1).h,b=set(9,1,2,1,'marshal').h;assert.equal(a.belt,2);assert.equal(b.belt,1);assert.equal(E.lobRange(a),GRENADES.frag.range+2);
+  const{s,h,e}=set(9,1,3,1);E.grenade(s,h,'frag',{x:3,y:1},'belt');assert.equal(h.belt,1);h.belt=0;assert.throws(()=>E.grenade(s,h,'frag',{x:3,y:1},'belt'));const t=E.newFight({map:MAP,units:[h,e],seed:5});assert.equal(h.belt,2);assert.ok(t)});
+test('a blast takes low cover away, brings high cover down to low, and leaves walls and what the fight needs',()=>{const{s,h}=set(9,1,2,1);const seen=[];s.on=e=>e.t==='break'&&seen.push(e);
+  E.grenade(s,h,'frag',{x:5,y:4},'belt');assert.equal(E.at(s,5,3),'.');assert.equal(E.at(s,5,5),'o');assert.equal(seen.length,2);assert.equal(s.broken.length,2);assert.equal(MAP[3][5],'o','the place itself isn’t touched');
+  E.grenade(s,h,'frag',{x:5,y:4},'belt');assert.equal(E.at(s,5,5),'.');h.belt=1;E.grenade(s,h,'frag',{x:1,y:1},'belt');assert.equal(E.at(s,0,0),'#');
+  const k=set(9,1,2,1);k.s.goal={points:[{x:5,y:3}],left:[]};E.wreck(k.s,{x:5,y:4});assert.equal(E.at(k.s,5,3),'o')});
+test('smoke and glue don’t break the furniture',()=>{const{s,h}=set(9,1,2,1);s.bag={haze:1,stick:1,cryo:1};for(const k of['haze','stick','cryo'])E.grenade(s,h,k,{x:5,y:4});assert.equal(E.at(s,5,3),'o')});
+test('they give you a turn’s warning, and it misses if you’ve moved',()=>{const{s,h,e}=set(4,3,9,3);e.belt=1;s.round=2;Tr.after(s,e);const d=s.danger?.find(q=>q.kind==='nade');assert.ok(d,'pulled a pin');assert.equal(e.belt,0);assert.ok(d.tiles.some(t=>t.x===4&&t.y===3));h.x=1;h.y=7;const hp=h.hp+h.sp;Tr.before(s,e);assert.equal(h.hp+h.sp,hp);assert.equal(E.at(s,5,3),'.','the crate went')});
+test('a fight with all of it still ends',()=>{for(let i=0;i<12;i++){const H=['vanguard','marshal','fieldtech'].map((c,k)=>Object.assign(hero(c,5),{x:1+k,y:1+k})),F=Array.from({length:5},(_,k)=>Object.assign(E.makeEnemy('trooper',k+1,2),{x:8+k%2,y:2+k,belt:k<2?1:0}));const s=E.newFight({map:MAP,units:[...H,...F],seed:i});assert.match(String(autoFight(s,60)),/hero|enemy/)}});

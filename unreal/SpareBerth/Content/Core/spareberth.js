@@ -2094,6 +2094,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
       bags--;
     }
   }
+  function belts(list, level2, r) {
+    if (!ODDS.belt || level2 < 3) return;
+    let n = Math.max(1, Math.floor(list.length * (level2 >= 11 ? 0.4 : 0.3)));
+    for (const u of [...list].sort(() => r() - 0.5)) {
+      if (n <= 0) break;
+      if (!human(u) || u.boss || u.role || u.ward || !u.weapons.some((w2) => !w2.melee)) continue;
+      u.belt = 1;
+      n--;
+    }
+  }
   function vary(foes3, level2, r) {
     if (level2 < 3) return foes3;
     const n = {}, cap = { pylon: 1, damper: 1, binder: 1, handler: 1, loader: 1, bulwark: 2 }, out = foes3.map((f58) => [...f58]), share = level2 < 5 ? 0.2 : Math.min(0.5, 0.25 + level2 * 0.018);
@@ -2178,6 +2188,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
       c = { x: l[0].x, y: l[0].y };
       const seen4 = /* @__PURE__ */ new Set();
       tiles = l.flatMap((f58) => square(s, f58, K.r)).filter((t) => !seen4.has(t.x + "," + t.y) && seen4.add(t.x + "," + t.y));
+    } else if (kind === "nade") {
+      const l = foes(s, u).filter((f58) => dist2(u, f58) <= GRANGE && sees(s, u, f58) && !friends(s, u).some((a) => a !== u && !a.machine && dist2(a, f58) <= 1));
+      let m2 = null;
+      for (const f58 of l) {
+        const n = l.filter((q13) => dist2(q13, f58) <= 1).length, v = n * 10 + cover2(s, u, f58);
+        if ((n > 1 || cover2(s, u, f58) > 0) && (!m2 || v > m2.v)) m2 = { v, f: f58 };
+      }
+      if (!m2) return false;
+      c = { x: m2.f.x, y: m2.f.y };
+      tiles = square(s, c, 1);
     } else if (kind === "shell") {
       c = aim(s, u, 1, 16);
       if (!c) return false;
@@ -2193,7 +2213,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     }
     if (!tiles.length) return false;
     (s.danger ??= []).push({ by: u, side: u.side, kind, tiles, c, round: s.round });
-    say2(s, "windup", { u, kind, tiles, text: (BOSS[kind] || TRICK.sapper).text || TRICK.sapper[1] });
+    say2(s, "windup", { u, kind, tiles, text: kind === "nade" ? "Pulls a pin" : (BOSS[kind] || TRICK.sapper).text || TRICK.sapper[1] });
     return true;
   }
   function land(s, u, d) {
@@ -2214,9 +2234,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (!d.tiles.some((q13) => q13.x === t.x && q13.y === t.y)) continue;
       hit++;
       const n = rollDice(s.r, d.kind === "shell" ? `${2 + (u.rank || 1)}d8` : dice(u, big)) + (big ? u.rank * 2 : 0), ok2 = save(s, t, "dex", dc2);
-      damage(s, t, ok2 ? n >> 1 : n, d.kind === "beam" || d.kind === "shell" ? "thermal" : "kinetic", u);
-      if (!ok2 && !t.down && !t.dead && d.kind !== "beam" && d.kind !== "volley") flat(t);
+      damage(s, t, ok2 ? n >> 1 : n, d.kind === "beam" || d.kind === "shell" || d.kind === "nade" ? "thermal" : "kinetic", u);
+      if (!ok2 && !t.down && !t.dead && d.kind !== "beam" && d.kind !== "volley" && d.kind !== "nade") flat(t);
     }
+    if (d.kind === "nade" || d.kind === "shell") wreck(s, d.c);
     if (big && !hit) {
       u.wide = u.missed = true;
       say2(s, "note", { u, text: "Wide open!" });
@@ -2401,7 +2422,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     else if (u.role === "cut" && !foes(s, u).some((f58) => dist2(f58, u) <= 1) && !u.cond.hidden && !u.cond.lit) {
       u.cond.hidden = true;
       say2(s, "note", { u, text: "Gone" });
-    } else if (u.trick === "sapper" && (s.round + u.x) % 3 === 0 && !s.danger?.some((d) => d.by === u)) wind(s, u, "charge0");
+    } else if (ODDS.belt && u.belt && s.round > 1 && !s.danger?.some((d) => d.side === u.side && d.kind === "nade") && wind(s, u, "nade")) u.belt--;
+    else if (u.trick === "sapper" && (s.round + u.x) % 3 === 0 && !s.danger?.some((d) => d.by === u)) wind(s, u, "charge0");
   }
   function dying(s, t) {
     if (s.danger) s.danger = s.danger.filter((d) => d.by !== t);
@@ -2458,7 +2480,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       };
       PLANS = [[/Gardener|Plow|Bear|Digger|Trawler|Grinder/, ["slam", "charge", "spin"], "roar"], [/Dredger|Lung|Ship-Lifter|Crab/, ["crush", "beam", "volley"], "help"], [/Warden|Purser|Dues|Breacher|Siege/, ["beam", "slam", "spin"], "shield"], [/Cordon|Assessor|Nurse|Mender/, ["beam", "volley", "slam"], "help"], [/Sweeper|Bed|Wardrobe|Lint/, ["charge", "spin", "slam"], "roar"]];
       human = (u) => !u.machine && u.kind !== "stalker";
-      POCKET = [["booster", 4], ["bun", 4], ["ration9", 4], ["steadyhand", 5], ["red", 5], ["shellpatch", 5], ["gel", 4], ["smoke", 7], ["iron", 10], ["brandy", 6], ["frag", 5], ["cryo", 5], ["flash", 6], ["fire", 8], ["pull", 10]];
+      POCKET = [["booster", 4], ["bun", 4], ["ration9", 4], ["steadyhand", 5], ["red", 5], ["shellpatch", 5], ["gel", 4], ["smoke", 7], ["iron", 10], ["brandy", 6], ["cryo", 5], ["flash", 6], ["fire", 8], ["pull", 10]];
       turnout = (arms2 = [], fit = {}) => arms2.reduce((t, id) => {
         const w2 = WEAPONS[id] || ARMOR[id];
         return t + (w2 ? Math.max(1, w2.plus || 0) : WEAR[id.slice(2)] ? WEAR[id.slice(2)][3] + 1 : 0);
@@ -2479,7 +2501,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
   // rules/engine.js
   var engine_exports = {};
   __export(engine_exports, {
+    GRANGE: () => GRANGE,
     LEDGE: () => LEDGE,
+    ODDS: () => ODDS,
     TUNE: () => TUNE,
     adrenal: () => adrenal,
     alight: () => alight,
@@ -2488,7 +2512,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
     attack: () => attack,
     attackMods: () => attackMods,
     avg: () => avg,
+    bare: () => bare,
     barrelDice: () => barrelDice,
+    beltOf: () => beltOf,
     breather: () => breather,
     canBurst: () => canBurst,
     canHide: () => canHide,
@@ -2525,6 +2551,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     kitReach: () => kitReach,
     level: () => level,
     line: () => line,
+    lobRange: () => lobRange,
     makeEnemy: () => makeEnemy,
     makeHero: () => makeHero,
     mark: () => mark,
@@ -2566,7 +2593,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
     up: () => up2,
     whyHit: () => whyHit,
     withUps: () => withUps,
-    work: () => work
+    work: () => work,
+    wreck: () => wreck
   });
   function rng(seed) {
     let a = seed >>> 0;
@@ -2714,9 +2742,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function rawCover(s, a, t) {
     if (dist(a, t) < 2) return 0;
     const dx = a.x - t.x, dy = a.y - t.y, d = Math.hypot(dx, dy);
-    let best5 = over_(s, t, a) ? 2 : 0;
+    let best5 = over_(s, t, a) ? ODDS.low : 0;
     for (const [x, y, min] of BESIDE) {
-      const c = at2(s, t.x + x, t.y + y), k = c === "P" ? 5 : c === "#" ? 2 : c === "o" && !over_(s, a, t) ? 2 : 0;
+      const c = at2(s, t.x + x, t.y + y), k = c === "P" ? ODDS.high : c === "#" ? ODDS.wall : c === "o" && !over_(s, a, t) ? ODDS.low : 0;
       if (k > best5 && (dx * x + dy * y) / (d * Math.hypot(x, y)) >= min && !(x && y && c === "#")) best5 = k;
     }
     return best5;
@@ -2821,6 +2849,13 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (a.t.shoulder) n += Math.min(2, s.units.filter((f58) => f58 !== a && f58.side === a.side && !f58.dead && !f58.down && dist(f58, from) <= 1).length);
     return n;
   }
+  function bare(s, from, t, w2) {
+    if (w2.melee || dist(from, t) < 2 || cover2(s, from, t) > 0 || t.cond.prone || t.cond.held) return 0;
+    return SIDES2.some(([x, y]) => {
+      const c = at2(s, t.x + x, t.y + y);
+      return c === "o" || c === "P";
+    }) ? 2 : 1;
+  }
   function attackMods(s, a, t, w2, from = a) {
     w2 = loaded(a, w2);
     let adv = 0, dis = 0;
@@ -2844,17 +2879,17 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (t.wide) adv++;
     let cov = w2.melee ? 0 : cover2(s, from, t);
     const shield = t.role === "wall" && !w2.melee && w2.type !== "force" && d > 3 && !t.cond.prone && !t.cond.held;
-    if ((a.sharp || w2.pierce) && cov === 2) cov = 0;
+    if ((a.sharp || w2.pierce) && cov && cov <= ODDS.low) cov = 0;
     if (a.brew?.sure) cov = 0;
     if (cov && t.t?.dig) cov += 2;
     if (shield) cov += 4;
     if (cov && a.t?.cleanshot && !a.once?.clean && !w2.melee) cov = 0;
     const high = !w2.melee && over_(s, from, t) ? 2 : 0;
     if (a.edge) adv++;
-    const mk = t.cond.marked, aid = (mk?.path === "spotter" && mk.side === a.side ? 2 : 0) + (a.path === "longshot" && !w2.melee && a.moved <= a.speed / 2 ? 2 : 0) + (a.grit && a.hp < a.hpMax / 2 ? 2 : 0) + (a.t ? knack2(s, a, t, w2, from) : 0) + (t.cond.lit ? 2 : 0) + (w2.still && !a.moved && from.x === a.x && from.y === a.y ? w2.still : 0) + leading(s, a) + (w2.odd ? oddAim(s, a, t, w2) : 0) - (a.cond.shaken ? 2 : 0) - (dare === t ? 2 : 0);
+    const mk = t.cond.marked, bare_ = bare(s, from, t, w2), spot2 = { open: bare_ === 1 ? ODDS.open : 0, flank: bare_ === 2 ? ODDS.flank : 0, close: !w2.melee && d <= 3 ? ODDS.close : 0, melee: w2.melee ? ODDS.melee : 0 }, aid = spot2.open + spot2.flank + spot2.close + spot2.melee + (mk?.path === "spotter" && mk.side === a.side ? 2 : 0) + (a.path === "longshot" && !w2.melee && a.moved <= a.speed / 2 ? 2 : 0) + (a.grit && a.hp < a.hpMax / 2 ? 2 : 0) + (a.t ? knack2(s, a, t, w2, from) : 0) + (t.cond.lit ? 2 : 0) + (w2.still && !a.moved && from.x === a.x && from.y === a.y ? w2.still : 0) + leading(s, a) + (w2.odd ? oddAim(s, a, t, w2) : 0) - (a.cond.shaken ? 2 : 0) - (dare === t ? 2 : 0);
     let aura = 0;
     for (const k of s.units) if (k.aura && k.side === t.side && !k.down && !k.dead && !k.cond.held && k.aura > aura && dist(k, t) <= k.auraR) aura = k.aura;
-    return { adv: adv && dis ? 0 : adv ? 1 : dis ? -1 : 0, cov, high, aid, aura };
+    return { adv: adv && dis ? 0 : adv ? 1 : dis ? -1 : 0, cov, high, aid, aura, spot: spot2, round: bare_ === 2 };
   }
   function whyHit(s, a, t, w2, from = a) {
     w2 = loaded(a, w2);
@@ -2868,10 +2903,14 @@ p1|We’ve got a ship. We’ll take them ourselves.
       out.push([name, q13 - p]);
       p = q13;
     };
+    step4("hand to hand", m2.spot.melee);
+    step4("point blank", m2.spot.close);
+    step4("they’re in the open", m2.spot.open);
+    step4("you’ve got round their cover", m2.spot.flank);
     step4("high ground", m2.high);
-    step4("your training and orders", m2.aid);
+    step4("your training and orders", m2.aid - m2.spot.open - m2.spot.flank - m2.spot.close - m2.spot.melee);
     step4("steadied", a.cond.steady ? 2.5 : 0);
-    step4(m2.cov >= 5 ? "behind high cover" : "behind cover", -m2.cov);
+    step4(m2.cov >= ODDS.high ? "behind high cover" : "behind cover", -m2.cov);
     step4("dug in", -guardOf(s, t));
     step4("shelter nearby", -m2.aura);
     const pro = [], con = [];
@@ -3062,7 +3101,8 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function attack(s, a, t, w2, { reaction = false, order: order2 = null } = {}) {
     w2 = loaded(a, w2);
-    let { adv, cov, high, aid, aura } = attackMods(s, a, t, w2);
+    ODDS.log?.(s, a, t, w2);
+    let { adv, cov, high, aid, aura, round: round2 } = attackMods(s, a, t, w2);
     const unseen = a.cond.hidden;
     delete a.cond.hidden;
     a.edge = false;
@@ -3073,7 +3113,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     let total2 = roll + w2.atk + high + aid + (a.cond.steady ? die(s.r, 4) : 0) + (beat ? 2 : 0), ac = t.ac + guardOf(s, t) + cov + aura;
     const sure = a.brew?.sure || 0, once = a.brew?.once || 20;
     if (a.brew) a.brew.sure = a.brew.once = 0;
-    let crit = roll >= Math.min(a.critOn || 20, w2.crit || 20, once) || t.cond.held && dist(a, t) <= 1 && total2 >= ac;
+    let crit = roll >= Math.min(a.critOn || 20, w2.crit || 20, once, round2 ? ODDS.flankCrit : 20) || t.cond.held && dist(a, t) <= 1 && total2 >= ac;
     if (w2.odd === "seven" && roll === 7) crit = true;
     if (t.brew?.nerve) crit = false;
     let ward = false, hit = roll !== 1 && (roll === 20 || total2 >= ac || w2.odd === "seven" && roll === 7);
@@ -3542,6 +3582,21 @@ p1|We’ve got a ship. We’ll take them ourselves.
       if (t.dead || t.down) return;
     }
   }
+  function wreck(s, c, r = 1) {
+    if (!ODDS.breaks) return;
+    const keep = new Set([...s.barrels || [], ...s.goal?.points || [], ...s.goal?.left || [], ...s.stage?.levers || []].map((q13) => q13.x + "," + q13.y));
+    let map2 = null;
+    for (let y = c.y - r; y <= c.y + r; y++) for (let x = c.x - r; x <= c.x + r; x++) {
+      const k = at2(s, x, y);
+      if (k !== "o" && k !== "P" || keep.has(x + "," + y)) continue;
+      map2 ??= s.map.map((q13) => q13);
+      const n = k === "P" ? "o" : ".";
+      map2[y] = typeof map2[y] === "string" ? map2[y].slice(0, x) + n + map2[y].slice(x + 1) : map2[y].map((q13, i) => i === x ? n : q13);
+      (s.broken ??= []).push({ x, y, now: n === "o" ? "low" : "none" });
+      say3(s, "break", { x, y, now: n === "o" ? "low" : "none" });
+    }
+    if (map2) s.map = withUps(map2, s.map);
+  }
   function detonate(s, u, b) {
     if (!s.barrels.includes(b)) return;
     s.barrels = s.barrels.filter((o) => o !== b);
@@ -3562,6 +3617,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
         if (!ok2 && !t.dead && !t.down) push(s, b, t, 1, u);
       }
     }
+    if (!b.cold) wreck(s, b);
     for (const o of [...s.barrels]) if (dist(o, b) <= 1) detonate(s, u, o);
   }
   function shootBarrel(s, u, b) {
@@ -3804,6 +3860,10 @@ p1|We’ve got a ship. We’ll take them ourselves.
   function newFight({ map: map2, units, seed, barrels: barrels2 = [], goal: goal3 = null, bag: bag3 = null, mines = [] }) {
     if (goal3?.who) units = [...units, goal3.who];
     const s = { map: map2, units: [...units], goal: goal3 && { ...goal3, left: goal3.points?.map((p) => ({ ...p })) || [], waves: [...goal3.waves || []] }, bag: bag3 || {}, mines: [...mines], barrels: barrels2.map((b) => ({ ...b })), r: rng(seed), round: 1, on: null, many: units.filter((u) => u.side === "enemy").length };
+    for (const u of units) {
+      const n = beltOf(u);
+      if (n) u.belt = n;
+    }
     for (const u of units) u.init = d20(s.r) + u.mods.dex + (u.quick ? 8 : 0) + (u.sling || 0) + (u.eager || 0) - (u.slow || 0) + s.r() * 0.01;
     s.order = [...units].sort((a, b) => b.init - a.init);
     const up4 = units.filter((u) => u.side === "hero" && u.t).filter((u) => u.t.shields)[0];
@@ -3889,13 +3949,16 @@ p1|We’ve got a ship. We’ll take them ourselves.
   }
   function grenade(s, u, kind, c, own3 = false) {
     const G = GRENADES[kind], lv3 = u.level || (u.rank || 1) * 3;
-    if (!own3) {
+    if (own3 === "belt") {
+      if (!u.belt) throw new Error("None left");
+      u.belt--;
+    } else if (!own3) {
       if (!s.bag[kind]) throw new Error("None left");
       s.bag[kind]--;
     }
     delete u.cond.hidden;
     say3(s, "grenade", { u, kind, x: c.x, y: c.y });
-    const n = rollDice(s.r, (2 + Math.ceil(lv3 / 3) + (u.arm ? 2 : 0)) * (G.heavy ? 2 : 1) + "d6"), dc2 = (u.arm ? 13 : 10) + u.pb + Math.max(u.mods.dex, u.mods.str, u.mods.int);
+    const n = rollDice(s.r, ((own3 === "belt" ? 1 : 2) + Math.ceil(lv3 / 3) + (u.arm ? 2 : 0)) * (G.heavy ? 2 : 1) + "d6"), dc2 = (u.arm ? 13 : 10) + u.pb + Math.max(u.mods.dex, u.mods.str, u.mods.int);
     for (const t of [...s.units]) {
       if (t.dead || dist(t, c) > G.radius) continue;
       const ok2 = save(s, t, G.save, dc2), d = (ok2 ? n >> 1 : n) >> (G.half ? 1 : 0);
@@ -3940,6 +4003,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (!G.none) {
       for (const b of [...s.barrels]) if (dist(b, c) <= G.radius) detonate(s, u, b);
     }
+    if (G.type === "thermal" && !G.burn) wreck(s, c, G.radius);
   }
   function drag(s, c, t) {
     if (t.kind === "walker" || t.kind === "pylon" || t.kind === "turret" || t.brew?.anchor) return;
@@ -3971,7 +4035,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
     if (u.poolMax) u.pool = Math.min(u.poolMax, u.pool + Math.ceil(u.poolMax / 2));
     if (u.rallyMax) u.rallies = u.rallyMax;
   }
-  var say3, mod, prof, die, parse, avg, d20, dist, TUNE, at2, open, LEDGE, up2, level, over_, climbs, withUps, memo, sees, cover2, BESIDE, floors, foes, friends, occupied, beside, oddAim, low, guardOf, minders, kitReach, touchReach, flat, barrelDice, canBurst, kitDice, hands, touchSize, worth, stepCost, canStep, freeStep, hasDrone, droneSees, inZone, coming, canWork;
+  var say3, mod, prof, die, parse, avg, d20, dist, TUNE, ODDS, at2, open, LEDGE, up2, level, over_, climbs, withUps, memo, sees, cover2, BESIDE, floors, foes, friends, occupied, beside, oddAim, low, guardOf, SIDES2, minders, kitReach, touchReach, flat, barrelDice, canBurst, kitDice, hands, touchSize, worth, stepCost, canStep, freeStep, hasDrone, droneSees, inZone, coming, canWork, GRANGE, beltOf, lobRange;
   var init_engine = __esm({
     "rules/engine.js"() {
       init_tricks();
@@ -3993,6 +4057,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       d20 = (r, adv = 0) => dice20(r, adv).roll;
       dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
       TUNE = { mark: (l) => Math.ceil(l / 4), smite: (l) => Math.ceil(l / 3), pool: (l) => 5 * l, command: (l) => Math.ceil(l / 5), rift: (l) => Math.ceil(l / 3) };
+      ODDS = { low: 3, high: 7, wall: 3, open: 1, flank: 2, flankCrit: 19, close: 1, melee: 2, belt: 1, breaks: 1, care: 0.6, log: null };
       at2 = (s, x, y) => s.map[y]?.[x] ?? "#";
       open = (c) => c === "." || c === "^";
       LEDGE = 0.8;
@@ -4023,6 +4088,7 @@ p1|We’ve got a ship. We’ll take them ourselves.
       oddAim = (s, a, t, w2) => w2.odd === "again" ? a.missed ? 5 : 0 : w2.odd === "tune" ? friends(s, a).some((f58) => f58 !== a && !f58.down && !f58.dead && dist(f58, t) <= 1) ? 3 : 0 : 0;
       low = (t) => t.hp < t.hpMax / 2;
       guardOf = (s, t) => (t.brew?.ac || 0) + (t.cond.covered ? 4 : 0) + (t.brew?.slip >= s.round - 1 && t.brew.slip <= s.round ? 2 : 0) + (t.path === "reader" && !t.down ? 1 : 0) + (t.t?.immovable && t.hp < t.hpMax / 2 ? 2 : 0) + (t.path === "bulwark" && !t.moved && !t.down ? 2 : 0);
+      SIDES2 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
       minders = (s, t) => t.linked ? s.units.filter((u) => t.linked.includes(u.id) && !u.dead && !u.down) : [];
       kitReach = (u) => u.t?.nobodyleft ? 3 : 1;
       touchReach = (u) => u.t?.opendoor ? 3 : 2;
@@ -4051,6 +4117,9 @@ p1|We’ve got a ship. We’ll take them ourselves.
       inZone = (s, u) => s.goal?.zone?.some((z) => z.x === u.x && z.y === u.y);
       coming = (g) => (g?.waves || []).filter((w2) => !w2.call || g.rung);
       canWork = (s, u) => u.side === "hero" && !u.ward && s.goal?.type === "touch" ? [s.goal.left[0]].find((p) => p && dist(p, u) <= 1) : null;
+      GRANGE = 8;
+      beltOf = (u) => ODDS.belt && u.side === "hero" && !u.ward && u.cls ? (u.cls === "vanguard" ? 2 : 1) * ODDS.belt : 0;
+      lobRange = (u) => GRENADES.frag.range + (u.cls === "vanguard" ? 2 : 0);
     }
   });
 
@@ -16412,7 +16481,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     if (x("fo-done")) o.push("In the Rain Office, there’s a clerk called Toast.");
     return o;
   }
-  var f23, has9, CREW3, only2, near2, FOLK11, TITLES5, q6, down, NEXT5, people8, spots18, SW, sw, boatEnd, every2, PG, page, wreck, late2, post3, verse;
+  var f23, has9, CREW3, only2, near2, FOLK11, TITLES5, q6, down, NEXT5, people8, spots18, SW, sw, boatEnd, every2, PG, page, wreck2, late2, post3, verse;
   var init_ombra3 = __esm({
     "rules/ombra3.js"() {
       f23 = ($, ...x) => $.has(...x);
@@ -16500,7 +16569,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           if ($.active("small") && !f23($, "sm-done")) p("ama", 22, 14, "Ama, sitting still", small);
         },
         mere($, p) {
-          if ($.active("post") && !f23($, "po-found")) p("wreck", 6, 12, "A boat, on its side", wreck);
+          if ($.active("post") && !f23($, "po-found")) p("wreck", 6, 12, "A boat, on its side", wreck2);
           if ($.active("reeds") && !f23($, "re-done")) p("reeds", 18, 12, "The torn nets", reeds);
         },
         thirteen($, p) {
@@ -16551,7 +16620,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         $.perk("mk");
         q6($, "page", "He’s read all of them. He’s going to start again.", true);
       };
-      wreck = async ($) => {
+      wreck2 = async ($) => {
         await $.say([["", "There’s a mail sack in the bow, all wrapped up in oilcloth, and tied by somebody who meant it. In the stern there are two big ears."], ["", "That’s all you notice, really. He’s sitting up. There’s a bag next to him, with crumbs in it, and there are little round scratches all along the bench, where something small used to come and be fed."], ["", "He’d stopped to pick up the post."]]);
         await $.say([["", "Something’s coming through the lilies. It’s low, and there’s more than one."]]);
         const won = await $.fight([["drone", 9, 12, "Lily Skimmer 1"], ["drone", 12, 12, "Lily Skimmer 2"], ["drone", 10, 13, "Lily Skimmer 3"], ["drone", 5, 11, "Lily Skimmer 4"], ["walker", 14, 12, "Old Gardener"]], { scale: 0.9, goal: { type: "seize", need: 4, text: "Keep them off the post. Stand on it, if you’ve got to.", waves: [{ at: 3, foes: [["drone", 6, 9, "Lily Skimmer 5"], ["drone", 16, 12, "Lily Skimmer 6"]] }] } });
@@ -22863,104 +22932,104 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
 
   // rules/edges.js
   var EDGE2 = {
-    "arrivals|Masked Order Captain": [-0.5, -3.5, -2.5],
-    "baggage|House Blade Oren": [7, 0, 4.5],
-    "baggage|Masked Corporal": [6.5, 0.5, 3.5],
-    "baggage|Porter, paid in jam": [4.5, 0, 3],
-    "bay|Commander Sable": [9.5, 3.5, 4.5],
-    "bay|Overseer Maddox": [10.5, 6.5],
-    "casino|A Guest With a Knife": [-7.5, -0.5, 0],
-    "causeway|Captain Merrily Hogg": [3.5, -0.5, 1],
-    "causeway|Cordon Cleanser": [10, 12, 10.5],
-    "causeway|The Street Sweeper": [12.5, 8.5, 11.5],
-    "causeway|Wrecker Chief": [5.5, 1, 7],
-    "cells|Wrecker Mate": [3, 5, 4.5],
-    "choir|Chief Harker": [3, -1.5, 3],
-    "cloister|House Blade Captain": [10, 7, 9.5],
-    "crew|Guard Captain Halloran": [6, 2, 6],
-    "cutter|Cutter Sergeant": [0, 0.5, 0.5],
-    "dark|The Twelfth": [9, 4],
-    "deep|Shaft Stalker": [6, 2.5, 4],
-    "door|Cordon Cleanser": [1, 1, 2],
-    "door|Masked Adept": [9, 4.5, 9.5],
-    "drive|Hull Mender": [-1, -2, 2.5],
-    "drive|Masked Rearguard": [2.5, -0.5, 2],
-    "el|Continuance Sergeant": [1, 10, 7],
-    "floor|Sock Guard": [4.5, 3, 4.5],
-    "gallery|Gallery Stalker": [9.5, 3, 7.5],
-    "glass|Lieutenant Lisle": [0.5, -5.5, -2.5],
-    "guard|Guard": [7.5, 7, 9.5],
-    "helm|Lieutenant Lisle": [6, 0.5, 6],
-    "hollow|Old Gardener, the Deaf One": [12, 10, 13],
-    "hulk|Landfall Sergeant": [2.5, -2, 0],
-    "hulk|The Night Nurse": [10.5, 2.5],
-    "intake|The Sweeper": [5.5, 4, 3.5],
-    "kestrel|Desperate Pilot": [3.5, 1, 4],
-    "kestrel|Varo": [1, -2, -1.5],
-    "kettle|Bailiff Boilerman": [3.5, 0, 2.5],
-    "kettle|Landfall Welder": [-3.5, -4.5, -6],
-    "kettle|The Digger’s Left Hand": [7, 5, 5],
-    "lanes|Landfall Captain Voll": [-2.5, -5, -6.5],
-    "lanes|Masked Adept": [2.5, -2.5, -1.5],
-    "lanes|Masked Colonel": [2, -1, -3.5],
-    "lanes|Masked Sergeant": [-1.5, -3.5, -3],
-    "lantern|Big Olwen": [4, 5.5, 6],
-    "lantern|Old Gardener": [9, 4, 8],
-    "laststep|Pruner": [11.5, 10.5],
-    "long|Masked Order Captain": [-0.5, -3, -0.5],
-    "long|Office Guard with a filing cabinet": [-2.5, -1.5, -1.5],
-    "loop|Meter Man Doyle": [1.5, -1, -1],
-    "lungs|The Ship-Lifter": [-0.5, -5.5, -1.5],
-    "meadow|Masked Handler": [-1.5, -3, -2],
-    "mere|Lily Skimmer": [8, 4, 4],
-    "mere|The Dredger": [3, -3, 2],
-    "mere|Warden Brandt": [3.5, 1, 2.5],
-    "mile|Bailiff Collector": [2.5, -2, 1],
-    "mile|Ice Hunter": [-3.5, -5.5, -7.5],
-    "mile|Landfall Outrider": [4, 5.5, 7.5],
-    "mile|The Bear": [12.5, 11.5],
-    "mile|The Digger": [11, 4.5, 9],
-    "mile|The Old Plow": [4, -1.5, 0.5],
-    "mine|Shaft Gunner": [12.5, 13],
-    "ninth|House Captain": [4.5, 1, 6],
-    "pier|Meter Captain": [-2.5, -4.5, -7.5],
-    "plague|Cordon Cleanser": [8, 10.5, 9.5],
-    "post|Freight Cutter": [-0.5, -2, -0.5],
-    "post|Marine Sergeant": [0.5, -2.5, -4.5],
-    "prom|House Butler, assisting": [1, -3.5],
-    "prom|Masked Breaker": [9, 3.5, 4],
-    "redoubt|Landfall Captain Voll": [4, 0.5],
-    "redoubt|Landfall Jonas": [-1.5, 1.5, 1],
-    "refectory|Cordon Proctor Chief": [3, 4.5, 3],
-    "residence|Masked Colonel": [6, 3, 3.5],
-    "river|Continuance Sergeant": [7.5, 9, 9.5],
-    "river|Sorting Machine": [-6.5, -5.5, -8.5],
-    "seabed|Pipe Claw": [3.5, -1, 0.5],
-    "seabed|The Trawler": [4, -1, 2],
-    "ship|Boarding Sergeant": [4, 0.5, 0],
-    "ship|Stowaway Drone": [-0.5, -0.5, -0.5],
-    "ship|Wrecker": [8.5, 6, 6],
-    "skerry|Bailiff Rifle": [4, -2, 0],
-    "skerry|Bailiff Sergeant": [6, 2, 5.5],
-    "skerry|Landfall Rifle": [5.5, -1, 2],
-    "slips|Continuance Dockmaster": [10, -1],
-    "spine|Masked Breacher": [10, 4.5, 8],
-    "stair|Bailiff Chief": [-4.5, -5, -6.5],
-    "stair|Man with the Matches": [3.5, 1.5, 1.5],
-    "stones|Masked Handler": [11, 10, 8.5],
-    "strand|Bailiff Sergeant": [11, 9, 11.5],
+    "arrivals|Masked Order Captain": [-4.5, -5, -4],
+    "baggage|House Blade Oren": [-2, 2.5, 6],
+    "baggage|Masked Corporal": [0.5, -2, 2],
+    "baggage|Porter, paid in jam": [0.5, -2, 4],
+    "bay|Commander Sable": [5, 1, 2],
+    "bay|Overseer Maddox": [8, 10],
+    "casino|A Guest With a Knife": [-9, -4, 0],
+    "causeway|Captain Merrily Hogg": [6.5, -0.5, -1.5],
+    "causeway|Cordon Cleanser": [12.5, 12, 9.5],
+    "causeway|The Street Sweeper": [8.5, 5.5, 8],
+    "causeway|Wrecker Chief": [0.5, -3, 2.5],
+    "cells|Wrecker Mate": [0, 1.5, 2.5],
+    "choir|Chief Harker": [-1, -4, -2],
+    "cloister|House Blade Captain": [4, 3.5, 7.5],
+    "crew|Guard Captain Halloran": [3.5, -2, 3.5],
+    "cutter|Cutter Sergeant": [1.5, -1.5, 1.5],
+    "dark|The Twelfth": [8, 6.5, 5.5],
+    "deep|Shaft Stalker": [3, -1.5, -0.5],
+    "door|Cordon Cleanser": [-2, -1, -2],
+    "door|Masked Adept": [8.5, 5.5, 7],
+    "drive|Hull Mender": [-4, -6, -2.5],
+    "drive|Masked Rearguard": [1, 0, -2.5],
+    "el|Continuance Sergeant": [5, 10, 9.5],
+    "floor|Sock Guard": [-1, 3, 4],
+    "gallery|Gallery Stalker": [5, 1.5, 4],
+    "glass|Lieutenant Lisle": [-3, -7, -3.5],
+    "guard|Guard": [4.5, 2.5, 2.5],
+    "helm|Lieutenant Lisle": [5.5, 0, 4],
+    "hollow|Old Gardener, the Deaf One": [10.5, 5.5, 12],
+    "hulk|Landfall Sergeant": [-0.5, -3, -3],
+    "hulk|The Night Nurse": [7, 0, 4.5],
+    "intake|The Sweeper": [2.5, 2.5, 0.5],
+    "kestrel|Desperate Pilot": [3.5, 1.5, 7.5],
+    "kestrel|Varo": [1, -2, 6],
+    "kettle|Bailiff Boilerman": [6.5, 1, 5],
+    "kettle|Landfall Welder": [-3, -6.5, -5],
+    "kettle|The Digger’s Left Hand": [3.5, 3, 6],
+    "lanes|Landfall Captain Voll": [-3.5, -7.5, -5.5],
+    "lanes|Masked Adept": [1, -3.5, -2.5],
+    "lanes|Masked Colonel": [-0.5, -3, -1.5],
+    "lanes|Masked Sergeant": [-2.5, -4.5, -5.5],
+    "lantern|Big Olwen": [6.5, 4, 7.5],
+    "lantern|Old Gardener": [5.5, 4, 5.5],
+    "laststep|Pruner": [10, 12, 7],
+    "long|Masked Order Captain": [-1, -4.5, -3.5],
+    "long|Office Guard with a filing cabinet": [-6, -3.5, -4],
+    "loop|Meter Man Doyle": [-2, -4.5, -4],
+    "lungs|The Ship-Lifter": [0.5, -7, -4],
+    "meadow|Masked Handler": [-3.5, 0, 0],
+    "mere|Lily Skimmer": [8.5, -0.5, 1.5],
+    "mere|The Dredger": [1.5, -3.5, -2],
+    "mere|Warden Brandt": [1.5, 0.5, 1.5],
+    "mile|Bailiff Collector": [0, -4, -1.5],
+    "mile|Ice Hunter": [4, -0.5, -4],
+    "mile|Landfall Outrider": [1, 1, 4],
+    "mile|The Bear": [12.5, 9.5, 13],
+    "mile|The Digger": [9, 6, 6],
+    "mile|The Old Plow": [1.5, -2, 2.5],
+    "mine|Shaft Gunner": [11.5, 11, 8],
+    "ninth|House Captain": [6, 2, 3.5],
+    "pier|Meter Captain": [0, -7, -5],
+    "plague|Cordon Cleanser": [3, 9, 6],
+    "post|Freight Cutter": [-1.5, 0, -2.5],
+    "post|Marine Sergeant": [4.5, -4.5, -4.5],
+    "prom|House Butler, assisting": [-5.5, -7.5, -7],
+    "prom|Masked Breaker": [6.5, 1, 3],
+    "redoubt|Landfall Captain Voll": [2, -1.5, -5],
+    "redoubt|Landfall Jonas": [6, -0.5, 2],
+    "refectory|Cordon Proctor Chief": [1.5, 4.5, 3],
+    "residence|Masked Colonel": [4.5, 0, 1],
+    "river|Continuance Sergeant": [6, 10.5, 5.5],
+    "river|Sorting Machine": [-3.5, -5.5, -7.5],
+    "seabed|Pipe Claw": [5, -1, 2.5],
+    "seabed|The Trawler": [2.5, -2.5, -0.5],
+    "ship|Boarding Sergeant": [-2, -2, -0.5],
+    "ship|Stowaway Drone": [-0.5, -0.5, 1.5],
+    "ship|Wrecker": [5, 1.5, 5.5],
+    "skerry|Bailiff Rifle": [5, -1, 2],
+    "skerry|Bailiff Sergeant": [4.5, 0, 1],
+    "skerry|Landfall Rifle": [2.5, -4.5, 3],
+    "slips|Continuance Dockmaster": [12, 0.5, 6.5],
+    "spine|Masked Breacher": [10.5, 9, 10.5],
+    "stair|Bailiff Chief": [-7.5, -6.5, -7],
+    "stair|Man with the Matches": [-1.5, -4, -1.5],
+    "stones|Masked Handler": [9, 3.5, 5.5],
+    "strand|Bailiff Sergeant": [9, 7.5, 7.5],
     "strand|Mr. Stubbs, from Dray": [7, 1.5],
-    "strand|Professor Quell": [8, 4, 5.5],
-    "suites|Academy Porter": [11, 12, 12.5],
-    "suites|House Butler": [3, 6.5, 6],
-    "suites|House Valet": [0.5, -4, -2],
-    "terrace|Clearance Sergeant": [-3.5, -4.5],
-    "thirteen|Chief Harker": [3, -2.5, 0],
+    "strand|Professor Quell": [3.5, 1, 3.5],
+    "suites|Academy Porter": [11, 11.5, 10],
+    "suites|House Butler": [2.5, 2.5, 5],
+    "suites|House Valet": [-3.5, -3, -3],
+    "terrace|Clearance Sergeant": [-6.5, -3.5, -4.5],
+    "thirteen|Chief Harker": [-0.5, -3.5, -2],
     "thirteen|Clearance Sergeant": [2, -1],
-    "tunnel|Scrubber, off its lead": [6.5, 0.5, -1],
-    "undercroft|Steward": [11, 12],
-    "undercroft|The Lung": [12, 9.5, 12],
-    "under|Deputy Crane": [7, 2.5, 5]
+    "tunnel|Scrubber, off its lead": [4, -0.5, 3],
+    "undercroft|Steward": [13, 9.5, 9.5],
+    "undercroft|The Lung": [9.5, 6, 8.5],
+    "under|Deputy Crane": [3, -2, 0]
   };
 
   // rules/edge.js
@@ -23742,6 +23811,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         }
       }
       arm(list, LV, this.r);
+      belts(list, LV, rng(list.length * 131 + LV * 17 + Math.round(list[0]?.hpMax || 0)));
       wary([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], LV, this.r);
       match([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], this.party.reduce((t, u) => t + turnout(this.S.arms?.[u.id], this.S.fit?.[u.id]), 0) / this.party.length, [0.5, 1, 1.2, 1.1][this.S.diff ?? 1]);
       assign([...list, ...(g?.waves || []).flatMap((w2) => w2.units)], this.r);
@@ -33094,7 +33164,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         if ((u.smite || u.rift) && w2.melee) d += 4.5 * (u.smite || u.rift) / u.attacks;
         if (u.precision && (cover2(s, p, t) === 0 || u.cond.hidden)) d += 3.5 * u.precision;
         const e = hitChance(s, u, t, w2, p) * Math.min(d, t.hp + t.sp) * u.attacks, soft = u.side === "enemy" && s.round < 3, kill = !soft && d >= t.hp + t.sp ? 2 : 0;
-        const v = e * (t.linked && minders(s, t).length ? 0.4 : 1) * (foes(s, u).some((x) => x.linked?.includes(t.id)) ? 1.9 : 1) * (t.ward && s.round < 3 ? 0.4 : t.ward ? 0.7 : 1) * (t.chief && /leader|stop|alarm/.test(s.goal?.type) ? 1.8 : 1) + kill + (soft ? 0 : 2 * (1 - t.hp / t.hpMax)) + (u.side === "enemy" ? crowding(s, t, e) : 0) - risk * (u.rush || u.brave || T7 === "rush" ? 0.1 : T7 === "flank" ? 0.2 : 0.3 + (u.wit ? nervous(u) : 0)) - p.d * 0.01 + (u.wit && u.side === "enemy" ? cunning(s, u, p, w2, t, e) : 0) - (close2 ? close2(p) * 0.3 : 0) + (T7 === "flank" && !w2.melee && cover2(s, p, t) === 0 ? e * 0.3 : 0) - (T7 === "flank" && friends(s, u).some((a) => a !== u && dist5(a, p) < 3) ? 1 : 0) + (T7 === "sharp" ? 2.5 * up2(s, p.x, p.y) + (dist5(p, t) >= 6 ? 2 : -2) : 0) + (s.goal?.type === "seize" && inZone(s, p) ? 5 : 0);
+        const v = e * (t.linked && minders(s, t).length ? 0.4 : 1) * (foes(s, u).some((x) => x.linked?.includes(t.id)) ? 1.9 : 1) * (t.ward && s.round < 3 ? 0.4 : t.ward ? 0.7 : 1) * (t.chief && /leader|stop|alarm/.test(s.goal?.type) ? 1.8 : 1) + kill + (soft ? 0 : 2 * (1 - t.hp / t.hpMax)) + (u.side === "enemy" ? crowding(s, t, e) : 0) - risk * (u.rush || u.brave || T7 === "rush" ? 0.1 : T7 === "flank" ? 0.2 : ODDS.care * (w2.melee ? 0.75 : 1) + (u.wit ? nervous(u) : 0)) - p.d * 0.01 + (u.wit && u.side === "enemy" ? cunning(s, u, p, w2, t, e) : 0) - (close2 ? close2(p) * 0.3 : 0) + (T7 === "flank" && !w2.melee && cover2(s, p, t) === 0 ? e * 0.3 : 0) - (T7 === "flank" && friends(s, u).some((a) => a !== u && dist5(a, p) < 3) ? 1 : 0) + (T7 === "sharp" ? 2.5 * up2(s, p.x, p.y) + (dist5(p, t) >= 6 ? 2 : -2) : 0) + (s.goal?.type === "seize" && inZone(s, p) ? 5 : 0);
         if (!b || v > b.v) b = { v, p, w: w2, t };
       }
       u.moved = w02;
@@ -33103,7 +33173,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
   }
   function foresee(s, u) {
     if (u.cond.held) return { say: "Can’t move" };
-    if (s.danger?.some((d) => d.by === u)) return { say: "About to strike the red" };
+    if (s.danger?.some((d) => d.by === u)) return { say: s.danger.some((d) => d.by === u && d.kind === "nade") ? "A charge, about to go off" : "About to strike the red" };
     if (u.kind === "pylon") return { say: "Holding a shield up" };
     if (u.errand === "alarm" && !s.goal?.rung) return { say: "Going for the alarm" };
     if (u.errand === "stop") return { say: "Getting away" };
@@ -33163,6 +33233,21 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
     }
     return b;
+  }
+  function lob(s, u) {
+    const F2 = foes(s, u).filter((f58) => dist5(u, f58) <= lobRange(u) + 1), A = friends(s, u);
+    if (!F2.length) return null;
+    let b = null;
+    for (const f58 of F2) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) {
+      const c = { x: f58.x + dx, y: f58.y + dy };
+      if (dist5(u, c) > lobRange(u) || !sees(s, u, c) || at2(s, c.x, c.y) === "#" || A.some((a) => !a.dead && dist5(a, c) <= 1)) continue;
+      const hit = F2.filter((e) => dist5(e, c) <= 1), v = hit.length + hit.filter((e) => cover2(s, u, e) >= ODDS.low).length * 0.4;
+      if (!b || v > b.v) b = { v, c, n: hit.length };
+    }
+    if (!b) return null;
+    if (b.n >= 2) return b.c;
+    const q13 = best4(s, u);
+    return b.v > 1 && (!q13 || hitChance(s, u, q13.t, q13.w, q13.p) < 0.5) ? b.c : null;
   }
   function field(s, to) {
     const m2 = /* @__PURE__ */ new Map(), q13 = [];
@@ -33408,6 +33493,14 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         u.move = u.moved;
       }
     }
+    if (hero && u.action && u.belt) {
+      const z = lob(s, u);
+      if (z) {
+        u.action = 0;
+        grenade(s, u, "frag", z, "belt");
+        if (over2(s) || u.down || u.dead) return;
+      }
+    }
     if (u.action && s.barrels?.length) {
       const z = s.barrels.filter((q13) => canBurst(s, u, q13) && !friends(s, u).some((a) => dist5(a, q13) <= 1)).map((q13) => ({ q: q13, n: foes(s, u).filter((f58) => dist5(f58, q13) <= 1).length })).sort((x, y) => y.n - x.n)[0];
       if (z && z.n >= 2) {
@@ -33546,6 +33639,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
         charge: u.charge ?? null,
         chargeMax: u.chargeMax ?? null,
         medkits: u.kits ?? 0,
+        belt: u.belt || 0,
         guards: (u.linked || []).map((id) => this.s.units.find((v) => v.id === id)).filter(Boolean).map((v) => this.ref(v)),
         guardText: u.linkSay || null,
         weapons: (u.weapons || []).map(weapon)
@@ -33559,7 +33653,7 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
     }
     state() {
       const s = this.s;
-      return { round: s.round, order: s.order.filter((u) => !u.dead).map((u) => this.ref(u)), now: s.now ? this.ref(s.now) : null, units: s.units.map((u) => this.unit(u)), goal: this.goal(), barrels: s.barrels.map((b) => ({ x: b.x, y: b.y, cold: !!b.cold })), levers: (s.levers || []).filter((l) => l.left > 0).map((l) => ({ x: l.x, y: l.y, label: l.label, left: l.left })), danger: (s.danger || []).map((d) => ({ kind: d.kind || null, by: d.by ? this.ref(d.by) : null, tiles: (d.tiles || []).map((t) => [t.x, t.y]) })), mines: (s.mines || []).map((m2) => ({ x: m2.x, y: m2.y, side: m2.side })), bag: { ...s.bag } };
+      return { round: s.round, order: s.order.filter((u) => !u.dead).map((u) => this.ref(u)), now: s.now ? this.ref(s.now) : null, units: s.units.map((u) => this.unit(u)), goal: this.goal(), broken: [...new Map((s.broken || []).map((b) => [b.x + "," + b.y, b])).values()], barrels: s.barrels.map((b) => ({ x: b.x, y: b.y, cold: !!b.cold })), levers: (s.levers || []).filter((l) => l.left > 0).map((l) => ({ x: l.x, y: l.y, label: l.label, left: l.left })), danger: (s.danger || []).map((d) => ({ kind: d.kind || null, by: d.by ? this.ref(d.by) : null, tiles: (d.tiles || []).map((t) => [t.x, t.y]) })), mines: (s.mines || []).map((m2) => ({ x: m2.x, y: m2.y, side: m2.side })), bag: { ...s.bag } };
     }
     flush() {
       const l = this.events.splice(0);
@@ -33644,6 +33738,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
       }
       if (shoot) {
         for (const b of s.barrels) if (canBurst(s, me, b)) B2(`barrel:${b.x},${b.y}`, b.cold ? "Shoot the coolant tank" : "Shoot the barrel", { cost: "attack", tiles: [[b.x, b.y]], radius: 1 });
+      }
+      if (me.belt) {
+        const R = lobRange(me);
+        B2("belt", "Blast charge", { kind: "belt", aim: "tile", radius: GRENADES.frag.radius, range: R, on: !!me.action, left: me.belt, tell: "On your belt: a fresh one every fight. Takes cover with it", tiles: this.tilesIn(R, (c) => sees(s, me, c)) });
       }
       for (const k of Object.keys(GRENADES)) if (s.bag[k]) B2("throw:" + k, GRENADES[k].name, { kind: "bag", aim: "tile", radius: GRENADES[k].radius, range: GRENADES[k].range, on: !!me.action, left: s.bag[k], tell: GRENADES[k].note, tiles: this.tilesIn(GRENADES[k].range, (c) => sees(s, me, c)) });
       for (const k of Object.keys(STIM)) if (s.bag[k]) {
@@ -33732,6 +33830,10 @@ neve caldis love-caldis|You've gone all quiet. You never go quiet. / I've run ou
           shootBarrel(s, m2, b);
           break;
         }
+        case "belt":
+          m2.action = 0;
+          grenade(s, m2, "frag", tile, "belt");
+          break;
         case "throw":
           m2.action = 0;
           grenade(s, m2, id, tile);

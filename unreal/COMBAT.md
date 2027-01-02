@@ -1,7 +1,7 @@
-# Fights: what changed, and what is coming
+# Fights: what changed
 
 The rules of a fight run in the JavaScript in `/rules`, through the door in `/core`. Unreal draws them. So nothing in here
-has to be re-implemented: pull, and the new rules are running. This page is the list of what the **screen** has to be ready for.
+has to be re-implemented: pull, and the new rules are running. This page is the list of what the **screen** has to be ready for. Start with "In 1.68": it's the bigger change.
 
 `core/PROTOCOL.md` ("Fights") is the message format. `unreal/MENUS.md` has the layout of the fight screen.
 
@@ -26,43 +26,79 @@ Every band of ten matched. Show `chance` exactly as sent, and show `because` (th
 | | Act 1 | Act 2 | Act 3 |
 |---|---|---|---|
 | Normal, aimed at | 97% | 93% | 90% |
-| Normal, measured | 94% | 93% | 93% |
+| Normal, measured in 1.68 | 98% | 91% | 87% |
 | Tough, aimed at | 90% | 85% | 80% |
-| Tough, measured | 90% | 84% | 86% |
+| Tough, measured in 1.68 | 88% | 84% | 87% |
 | Hard, aimed at | 80% | 75% | 70% |
-| Hard, measured | 80% | 77% | 75% |
+| Hard, measured in 1.68 | 84% | 73% | 70% |
 
-Measured on 14 computer-played games at each setting. The fight that ends a chapter sits 6 to 9 points under its act.
-Act 3 is still a little easy; it will be tuned again with the changes below.
+Measured on computer-played games: 14 on Normal, 7 each on Tough and Hard. The fight that ends a chapter sits 6 to 9 points under its act.
 
 **Crew jobs.** Everybody aboard does something for the ship whether or not they are in the fight (Juno: +4 shield for all;
 Ledger: +1 damage; Cass: +1 speed; and so on). These are already in the numbers sent. The Crew page lists them (`unreal/MENUS.md`).
 
 **Nobody is singled out.** The enemy's choice of target is weighted against piling onto one person. Nothing to draw.
 
-## Coming next (agreed, NOT built yet: do not build these, but leave room for them)
+## In 1.68 (built, tested, in the repo)
 
-These are decided in outline. They will be tried against the present rules on the same fights, and the numbers may move.
-When they land, this section moves up and `core/PROTOCOL.md` gets the new messages.
+Cover, open ground, hands, and a grenade on every belt. All of it works the same way for both sides.
 
-1. **Cover matters more, for both sides.** Low cover +3 to armor (now +2), high cover +7 (now +5).
-2. **Being in the open hurts.** Caught with no cover at all: +2 to be hit. Flanked: +2, and a critical on 19 or 20.
-3. **Point blank.** A gun at three squares or closer: +2 to hit.
-4. **Melee is easy to land.** +2 to hit, and cover does not help against it.
-5. **Grenades on the belt.** Everybody starts a fight with one frag grenade (a Vanguard two, and throws farther).
-   Special grenades stay as items in the bag. Some enemies throw them as well, with the red-square warning a turn ahead.
-6. **Grenades break cover.** A frag destroys low cover, and knocks high cover down to low. Walls do not break.
+| What | Worth |
+|---|---|
+| Low cover (crate, rail, console, the corner of a wall) | +3 to armor (was +2) |
+| High cover (pillar, container, door frame) | +7 to armor (was +5) |
+| Out in the open: nothing beside them to hide behind | +1 to hit them with a gun |
+| Got round: they have cover, and you've come to the other side of it | +2 to hit, and a critical on 19 or 20 |
+| Point blank: a gun within three squares | +1 to hit |
+| Hand to hand | +2 to hit, and cover doesn't count |
+| The belt | One blast charge each, every fight. A Vanguard has two, and throws two squares farther |
+| Blasts and cover | Low cover is destroyed. High cover comes down to low. Walls stay, and so does anything the fight needs |
 
-What that means for the Unreal build, so that nothing has to be torn up later:
+Two of these came out smaller than first planned (open ground and point blank were going to be +2). At +2 each, nearly every
+shot in the open landed, and choosing where to stand stopped mattering.
 
-- **Cover pieces need three states:** whole, knocked down to low, and gone (rubble that can be walked on). Build cover as
-  separate actors, not as part of the room's mesh.
-- **A new event will say so:** something like `{"e":"break","tile":[x,y],"now":"low"|"none"}`, and `state` will carry the
-  map as it now stands. The name is not final.
-- **A thrown arc.** `aim: "tile"` with a `radius` is already how area actions are aimed. Grenades will use it. Draw the arc
-  and the squares it covers before the throw.
-- **The red squares.** `moves[].red` already marks a square that something is about to land on. There will be more of them.
-- **Cover in the tooltip.** `because` will name the cover and the open ground. Leave room for four or five reasons.
+### What the fight screen has to do
+
+1. **A "Blast charge" button**, next to the weapons. It's the action `belt` in `actions[]`: `aim: "tile"`, `radius` 1,
+   `tiles` (where it can land), `left` (how many). Show the number left. Draw the arc and the squares before the throw.
+   The bag button stays as it is, for the special ones.
+2. **Cover that breaks.** Build every cover piece as its own actor, with three states: whole, low, gone. Listen for
+   `{"t":"break","x":..,"y":..,"now":"low"|"none"}` in `events`. `state.broken[]` lists every changed square.
+   When it's `none`, the square can be walked on, so clear its collision. A little rubble is enough.
+   They all go back to whole when the place is next loaded.
+3. **The red squares.** When an enemy pulls a pin, `windup` arrives with `kind: "nade"`, `tiles` and `c` (the middle).
+   Draw the charge lying on `c` and the squares in red. `land` with the same kind is the explosion, at the start of that
+   enemy's next turn. If they go down first, the squares leave `state.danger[]` and nothing goes off.
+4. **The reasons.** `because` on a target can now hold these as well: "hand to hand", "point blank", "they're in the open",
+   "you've got round their cover". Leave room for five or six.
+5. **Cover on the squares you could move to.** `moves[]` already says how many of them you'd be covered from
+   (`coveredFrom`) out of how many could see you (`seenBy`). It matters a good deal more now, so make it easy to read.
+6. **How many are left on the belt** is `belt` on each unit in `state.units[]`.
+
+`core/PROTOCOL.md` ("Fights") has the exact messages. `tests/core.test.js` plays fights through the door using the belt.
+
+### How it was checked
+
+The same fights were played by the computer under the old rules and the new ones.
+
+| 618 fights each way, Normal | Old rules | New rules |
+|---|---|---|
+| Your shots at somebody in the open | 80% to hit | 81% |
+| …with low cover | 65% | 62% |
+| …with high cover | 50% | 39% |
+| …when you've come round their cover | 79% | 85% |
+| Your blows, hand to hand | 84% | 89% |
+| Their shots at you in the open | 62% | 68% |
+| …with low cover | 50% | 44% |
+| …with high cover | 31% | 23% |
+| Charges you throw in a fight | 0 | 2.2 |
+| Pieces of cover broken or knocked down in a fight | 0 | 1.2 |
+| Rounds in a fight (Act 1, 2, 3) | 3.7, 5.5, 7.1 | 3.6, 5.0, 7.0 |
+
+So cover is worth more to both sides, and going round somebody is worth the walk. Fights are about as long as before.
+The new rules made every fight harder, so all of them were then adjusted back toward the targets in the table above.
+
+It was the computer playing, not a person, and none of it has been seen in Unreal.
 
 ## Not decided
 

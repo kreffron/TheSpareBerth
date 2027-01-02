@@ -1,5 +1,5 @@
 # The Spare Berth: rulebook
-These are the rules as they stand in version 1.67.0. Every table comes straight out of the game’s own numbers.
+These are the rules as they stand in version 1.68.0. Every table comes straight out of the game’s own numbers.
 
 ## The game in a minute
 You play a ship’s captain, with up to three of your crew beside you. You walk about, you talk, and now and then you fight, one turn at a time, on a grid of squares, called tiles. The rules underneath are fifth edition, with four big changes:
@@ -530,12 +530,22 @@ Cover is whatever you’re standing next to. It protects you from anybody shooti
 
 | Cover | Armor | Examples |
 | --- | --- | --- |
-| Low | +2 | Crate, railing, console, the corner of a wall |
-| High | +5 | Pillar, container, door frame |
+| Low | +3 | Crate, railing, console, the corner of a wall |
+| High | +7 | Pillar, container, door frame |
 
-- If they get round to your other side, it’s no use at all.
-- A blade doesn’t care about cover.
-- Explosives go over it.
+- It works the same way for both sides.
+- **Out in the open**, with nothing beside them to hide behind: +1 to hit them with a gun.
+- **Got round**, when they have cover but you’ve come to the other side of it: +2, and a critical on 19 or 20.
+- **Point blank**, within three tiles: +1 with a gun.
+- **Hand to hand**: +2, and cover doesn’t count.
+- None of it counts for a gun when they’re right beside you, except point blank.
+
+### Blast charges
+Everybody starts a fight with one on the belt, and a Vanguard has two and throws farther. Throwing takes your action. It hurts everybody within a tile, or half as much if they get down in time. The special ones you’ve bought or found are in the bag as before.
+
+- **Low cover** in the blast is gone. **High cover** comes down to low. Walls stay up. So does anything the fight needs.
+- Burning barrels do the same.
+- Some of the enemy carry one. They pull the pin on one turn, and it goes off at the start of their next. The red tiles show you where. If they go down first, it never goes off.
 
 ### Damage and shields
 Damage comes off the shield first, then hit points. A shield starts to refill on your turn if nothing’s hit you since the last one.
