@@ -19,6 +19,9 @@ P.hull(false);put('places',places);console.log(JSON.stringify(L));
 {const{NAMED,HATS}=await import(new URL('../game/wardrobe.js',import.meta.url).href),hex=n=>n==null?null:'#'+n.toString(16).padStart(6,'0'),f=out+'looks.json',looks=JSON.parse(fs.readFileSync(f));let n=0;
  for(const l of looks){if(!/^fk-/.test(l.model||''))continue;const r=NAMED[l.model.slice(3)];if(!r)continue;n++;const kid=/child|small/.test(r.build||'');
   l.stand_in=kid?(r.sex==='f'?'p-girl':'p-boy'):r.sex==='f'?'p-town-f':'p-town-m';l.sewn={sex:r.sex,build:r.build,skin:hex(r.skin),hair:r.hair,hair_color:hex(r.dye),wear:r.wear.map(([g,c,p])=>({piece:g,color:hex(c),pattern:p})),beard:!!r.beard,hat:HATS[l.model.slice(3)]||null,stout:+(r.shape?.fat??r.fat??0).toFixed(2)}}
+ // and anybody sewn who was added since the looks were last listed
+ const have=new Set(looks.map(l=>l.Name)),row=(k,r)=>{const kid=/child|small/.test(r.build||'');return{Name:k,model:'fk-'+k,skeleton:'Meshy person',holds:null,size:r.size||1,reach:1,tint:null,stand_in:kid?(r.sex==='f'?'p-girl':'p-boy'):r.sex==='f'?'p-town-f':'p-town-m',sewn:{sex:r.sex,build:r.build,skin:hex(r.skin),hair:r.hair,hair_color:hex(r.dye),wear:r.wear.map(([g,c,p])=>({piece:g,color:hex(c),pattern:p})),beard:!!r.beard,hat:HATS[k]||null,stout:+(r.shape?.fat??r.fat??0).toFixed(2)}}};
+ for(const k in NAMED)if(!have.has(k)&&NAMED[k]?.wear){looks.push(row(k,NAMED[k]));n++;L.sewn_added=(L.sewn_added||0)+1}
  fs.writeFileSync(f,JSON.stringify(looks,null,1));L.sewn_people=n}
 // The side stories that the journal puts first
 {const{PICKS}=await I('picks');put('picks',[...PICKS])}

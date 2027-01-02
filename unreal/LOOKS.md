@@ -1,0 +1,143 @@
+# What each world should look like
+
+For whoever builds Act 2 in Unreal. The browser game is the reference for *what is where*: every place has a picture in `unreal/Reference/places/<name>.jpg`, taken from above with the walls cut low so that you can see in. It is not the reference for *how good it looks*. Unreal should keep the layout, the colors and the mood, and replace the toy-like kit pieces with proper materials, full-height walls, ceilings and real light.
+
+Three rules for all four worlds
+
+1. **Everything is old and looked after.** Nothing in the Hyades is new. Nothing is filthy either: somebody polishes the brass plate. Wear shows at hands and feet: thresholds, rails, switch plates.
+2. **Air is the thing that costs money.** Show it: vents with price plates, a gauge by every door, a fan somewhere in earshot. On a rich deck the vents are hidden behind grilles; below stairs they are bare pipe.
+3. **Warm light means people.** Lamps that people have lit are warm (about 2700 K). Light that a company or a machine provides is cold and even. Use that difference everywhere, and a player will read a room before anybody speaks.
+
+## The *Perpetua*: a liner that has never docked
+
+**Feel.** A grand hotel from a century that never ended, going round in a circle. There isn't a dark window on her. It should be slightly too much: the third rule aboard is that nobody says anything sad before dinner.
+
+**Palette.** Ivory, brass and navy upstairs, with oxblood and deep green in the rooms for pleasure. Lamps are warm ivory (`#FFE2B0`). Below stairs it turns to cream tile and brick red (`#F4E4BC`, `#B8542F`), then to gray steel and hazard orange in the Drive Gallery (`#9AA4AA`, `#D97A1C`).
+
+**Materials.** Chequered marble on the Promenade. Parquet with a brass sunburst inlaid in the Long Corridor. Star-patterned navy carpet on the Bridge and the Ninth Deck, red in the Meridian Room and the Little Opera. Velvet, gilt plaster, etched glass, potted palms. Below stairs: glazed tile to shoulder height, painted pipe, lino.
+
+**Light.** Chandeliers and sconces, many small warm sources, soft shadows, a little bloom. No daylight anywhere except the Stargazers' Walk and the Winter Garden, where the light is starlight and the room's own lamps reflected in glass.
+
+**Shape.** The Promenade, the Long Corridor, the Ninth Deck and the Stargazers' Walk curve round the ship's spine (`bend` in `places.json`; see `unreal/FILMS.md`). Ceilings are high upstairs, and low enough to touch below.
+
+**Sound.** A waltz from somewhere, always, until the Captain finds the switch.
+
+**Don't.** Don't make it sinister. The wrongness is that it's lovely and six hundred people are sleeping three to a bunk underneath it.
+
+## Ombra: farms in the light, a forest in the dark
+
+**Feel.** One face of Ombra always has the sun and the other never does. The terraces sit in a permanent late afternoon. The wood begins where the light stops, and it has been listening for two hundred years.
+
+**Palette.** Terraces: rust-red soil, bean green, galvanized pipe, a low orange sky that never changes. Company buildings (the Rain Office) are pale wallpaper and chequered floor, far too clean for where they are. The wood: black-green trunks as wide as houses, blue-green glowing fungus, and small amber lanterns where people live.
+
+**Materials.** Dry earth, stone retaining walls, timber frame and plank (the Long Barn), tin roofs, water pipe everywhere with a meter on every tap. In the wood: bark, moss, standing water, rope bridges, stilt houses at Lantern Landing.
+
+**Light.** On the terraces the sun is low and fixed, so shadows are long and never move: bake them. It rains for three hours by schedule; when it does, the light goes flat and silver. In the wood there is no sky light at all. Everything is lit by what people carry and by the fungus, and the player should usually be able to see about ten paces.
+
+**Shape.** The terraces must read as steps cut into a hillside, with a wall and a drop between each. The browser draws them flat; Unreal should not.
+
+**Sound.** The wood repeats what it hears, a little late and a little wrong. Keep it quiet enough that the player notices.
+
+**Don't.** Don't light the wood evenly so that people can see. The dark is the point; give them lanterns.
+
+## Tern: a free town on the ice
+
+**Feel.** White all the way round, with one light on it. People who have plenty and people who are starving behave exactly alike here, and that is the story.
+
+**Palette.** Whites and blue shadows by day; at Skerry it is always dusk, deep blue above and a band of rose at the horizon (`#16254A`, `#C8705A`). Every lit window is orange. House paint is oxblood red and dark green, weathered. Post Eleven and the two ships are Protectorate gray-blue with a stripe.
+
+**Materials.** Wind-packed snow, clear blue ice with cracks in it, black timber, tarred rope, ships' hulls frozen in up to the windows and lived in. Inside: plank floors, iron stoves, wool, one harmonium.
+
+**Light.** Low sun, long blue shadows, breath visible. Interiors are dark brown and lit from one stove or one lamp. Under the Ice is green and moving. The Store is an ice cave: light comes through the walls.
+
+**Sound.** Wind, the ice talking, a radio in every kitchen at supper.
+
+**Don't.** Don't make it bleak. It's poor and proud and very tidy.
+
+## Brendan's Rest: where nobody is turned away
+
+**Feel.** A small green island in a world that is nearly all sea, and a house on it that has taken in everybody who ever knocked. It's a hospice built round the first ship that landed here, and it is full.
+
+**Palette.** Gray stone, lichen yellow, sea gray-blue, grass. Pale overcast light (`#7A96A8` above, `#E4DCCB` at the horizon) and a sea mist that closes in at about 140 m. Candle and hearth inside. The wards are green and white tile.
+
+**Materials.** Dry-stone wall, slate, lime plaster, oak tables worn pale, brass bells. But look closely and the oldest walls are hull plate: the cloister's columns are ship's ribs, and the undercroft *is* the first ship, mossed over, with one machine still breathing in it.
+
+**Light.** Soft and directionless outdoors; it has usually just rained. The Causeway is crossed at night, with lamps floating on the water. The Field of Bells is always seen at dusk.
+
+**Sound.** Bells on the hour, the sea, somebody singing badly in a kitchen.
+
+**Don't.** Don't build a fantasy village. The browser version uses medieval kit pieces and it shows. This is a spacefaring people who chose stone because it lasts, so there should be a cable run behind the ivy and a pressure door behind the oak one.
+
+## The ships and the post
+
+Patrol Post Eleven, the *Good Intent* and the *Constancy* on Tern, and the *Second Wind* at Brendan's Rest, are all interiors from the same shipbuilding tradition: rounded bulkheads, painted steel, a colored stripe at waist height. Tell them apart by who lives there. Post Eleven is spotless, with eleven made beds and one slept in. The *Good Intent* is a wreck, dark and iced. The *Constancy* is a working ship of the fleet. The *Second Wind* carries three hundred sick people on one engine, and every flat surface has somebody lying on it.
+
+## Every place
+
+Sizes are in squares of 1.5 m. Sky is the color overhead and then at the horizon; fog is its color and where it starts and ends, in meters. Indoor places have neither.
+
+### The *Perpetua*
+
+| Place | Name in the data | Picture | Size | Curves | Sky | Fog |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Promenade | `prom` | `places/prom.jpg` | 86×28 | yes |  |  |
+| The Meridian Room | `casino` | `places/casino.jpg` | 28×18 |  |  |  |
+| The Long Corridor | `suites` | `places/suites.jpg` | 35×20 | yes |  |  |
+| The Little Opera | `opera` | `places/opera.jpg` | 28×15 |  |  |  |
+| The Bridge | `helm` | `places/helm.jpg` | 24×12 |  |  |  |
+| The Ninth Deck | `ninth` | `places/ninth.jpg` | 28×13 | yes |  |  |
+| The Winter Garden | `garden` | `places/garden.jpg` | 26×20 |  |  |  |
+| The Stargazers’ Walk | `glass` | `places/glass.jpg` | 28×13 | yes |  |  |
+| Below Stairs | `crew` | `places/crew.jpg` | 28×20 |  |  |  |
+| The Drive Gallery | `drive` | `places/drive.jpg` | 34×20 |  |  |  |
+| The Baggage Hold | `baggage` | `places/baggage.jpg` | 35×20 |  |  |  |
+
+### Ombra
+
+| Place | Name in the data | Picture | Size | Curves | Sky | Fog |
+| --- | --- | --- | --- | --- | --- | --- |
+| Terrace Nine | `terrace` | `places/terrace.jpg` | 78×52 |  |  |  |
+| Terrace Eleven | `eleven` | `places/eleven.jpg` | 28×14 |  |  |  |
+| The Rain Office | `rain` | `places/rain.jpg` | 28×16 |  |  |  |
+| The Long Barn | `moot` | `places/moot.jpg` | 35×14 |  |  |  |
+| The Seed House | `seedhouse` | `places/seedhouse.jpg` | 35×14 |  |  |  |
+| The Last Step | `laststep` | `places/laststep.jpg` | 24×14 |  |  |  |
+| The Hollow Way | `hollow` | `places/hollow.jpg` | 74×46 |  |  |  |
+| Lantern Landing | `lantern` | `places/lantern.jpg` | 30×16 |  |  |  |
+| The Black Mere | `mere` | `places/mere.jpg` | 30×16 |  |  |  |
+| The Village That Isn’t There | `thirteen` | `places/thirteen.jpg` | 28×15 |  |  |  |
+| The Listening Place | `choir` | `places/choir.jpg` | 26×15 |  |  |  |
+
+### Tern
+
+| Place | Name in the data | Picture | Size | Curves | Sky | Fog |
+| --- | --- | --- | --- | --- | --- | --- |
+| Patrol Post Eleven | `post` | `places/post.jpg` | 24×13 |  |  |  |
+| The Strand | `strand` | `places/strand.jpg` | 88×50 |  | #5F86AD to #F2D3BD | #DCD8D8, 26 to 150 m |
+| Skerry | `skerry` | `places/skerry.jpg` | 78×56 |  | #16254A to #C8705A | #4A4C6C, 24 to 130 m |
+| The Store | `larder` | `places/larder.jpg` | 22×13 |  | #02060C to #02060C | #061222, 9 to 34 m |
+| Under the Ice | `seabed` | `places/seabed.jpg` | 30×18 |  | #0C4A48 to #083432 | #0A3F3C, 5 to 34 m |
+| The White Mile | `mile` | `places/mile.jpg` | 92×56 |  | #86AECE to #F4F2EA | #E6EDF3, 16 to 95 m |
+| The Hundred Steps | `redoubt` | `places/redoubt.jpg` | 28×18 |  | #050A1C to #16304A | #12233A, 20 to 120 m |
+| Farewell Light | `farlight` | `places/farlight.jpg` | 24×15 |  | #31406E to #F0A05A | #B08A80, 30 to 190 m |
+| The Kettle | `kettle` | `places/kettle.jpg` | 26×15 |  |  |  |
+| The Keel, where they meet | `thing` | `places/thing.jpg` | 29×13 |  |  |  |
+| The Good Intent | `hulk` | `places/hulk.jpg` | 32×16 |  |  |  |
+| The relief ship Constancy | `relief` | `places/relief.jpg` | 32×14 |  |  |  |
+
+### Brendan’s Rest
+
+| Place | Name in the data | Picture | Size | Curves | Sky | Fog |
+| --- | --- | --- | --- | --- | --- | --- |
+| The Stair | `stair` | `places/stair.jpg` | 28×17 |  | #7A96A8 to #E4DCCB | #D0D6D4, 24 to 140 m |
+| The Door | `door` | `places/door.jpg` | 78×56 |  | #86A2B4 to #F0E2C4 | #DCDCCC, 40 to 200 m |
+| The Cloister | `cloister` | `places/cloister.jpg` | 24×15 |  | #8FB0C4 to #F4EAD2 | #E4E4D4, 40 to 190 m |
+| The Orchard | `orchard` | `places/orchard.jpg` | 76×50 |  | #7FB0CC to #F8ECCC | #E4E8D0, 34 to 170 m |
+| The Beehive Cells | `cells` | `places/cells.jpg` | 30×16 |  | #5A6E80 to #C8C4B8 | #B4BCC0, 18 to 110 m |
+| The Causeway | `causeway` | `places/causeway.jpg` | 96×40 |  | #141C38 to #5A6A8A | #2A3650, 22 to 120 m |
+| The Field of Bells | `stones` | `places/stones.jpg` | 26×15 |  | #6A86A6 to #F4C89A | #D8B898, 40 to 190 m |
+| The Long Ward | `wards` | `places/wards.jpg` | 32×14 |  |  |  |
+| The Kitchen, and the long table | `refectory` | `places/refectory.jpg` | 26×14 |  |  |  |
+| The Scriptorium | `library` | `places/library.jpg` | 25×15 |  |  |  |
+| The Second Wind | `plague` | `places/plague.jpg` | 34×15 |  |  |  |
+| The First Ship | `undercroft` | `places/undercroft.jpg` | 26×14 |  |  |  |

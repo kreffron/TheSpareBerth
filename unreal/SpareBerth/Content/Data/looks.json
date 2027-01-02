@@ -10188,5 +10188,47 @@
   "size": 1,
   "reach": 1,
   "tint": null
+ },
+ {
+  "Name": "n-marsh",
+  "model": "fk-n-marsh",
+  "skeleton": "Meshy person",
+  "holds": null,
+  "size": 0.93,
+  "reach": 1,
+  "tint": null,
+  "stand_in": "p-town-m",
+  "sewn": {
+   "sex": "m",
+   "build": "man",
+   "skin": "#f6dccb",
+   "hair": "short",
+   "hair_color": "#8e8a86",
+   "wear": [
+    {
+     "piece": "shirt",
+     "color": "#3b4a5c",
+     "pattern": "knit"
+    },
+    {
+     "piece": "jacket",
+     "color": "#4a4436",
+     "pattern": "plain"
+    },
+    {
+     "piece": "trousers",
+     "color": "#2c2e33",
+     "pattern": "plain"
+    },
+    {
+     "piece": "boots",
+     "color": "#241d18",
+     "pattern": "plain"
+    }
+   ],
+   "beard": true,
+   "hat": null,
+   "stout": 0
+  }
  }
 ]
